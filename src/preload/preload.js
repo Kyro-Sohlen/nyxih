@@ -51,6 +51,8 @@ contextBridge.exposeInMainWorld('sarn', {
   setSurfaceBounds: (name, bounds) =>
     ipcRenderer.send('sarn:overlay:surface-bounds', { name, bounds }),
   setSurfaceDragging: (active) => ipcRenderer.send('sarn:overlay:dragging', Boolean(active)),
+  requestTextFocus: () => ipcRenderer.send('sarn:overlay:text-focus'),
+  releaseTextFocus: () => ipcRenderer.send('sarn:overlay:text-blur'),
   toggleMaximize: () => ipcRenderer.invoke('sarn:window:toggle-max'),
   campaignState: () => ipcRenderer.invoke('sarn:campaign:state'),
   campaignSetCharacter: (id) => ipcRenderer.invoke('sarn:campaign:character', String(id || '')),

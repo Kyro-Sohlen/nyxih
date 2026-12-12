@@ -15,6 +15,7 @@ const { spawnSync } = require('node:child_process');
 const { OverlayController, OVERLAY_WINDOW_OPTS } = require('electron-overlay-window');
 const { EventEmitter } = require('node:events');
 const { disableWindowAnimations } = require('./dwm');
+const { focusOverlay } = require('./focus');
 
 let host = null;
 let hostReady = null;
@@ -164,6 +165,9 @@ ipcMain.on('sarn:overlay:dragging', (_event, active) => {
   domDragging = Boolean(active);
 });
 
+ipcMain.on('sarn:overlay:text-focus', () => focusHostForText());
+ipcMain.on('sarn:overlay:text-blur', () => releaseHostFocus());
+
 function isDomDragging() {
   return domDragging;
 }
@@ -310,10 +314,50 @@ function setSuppressFocusRestore(value) {
   suppressFocusRestore = Boolean(value);
 }
 
+function focusHostForText() {
+  if (!host || host.isDestroyed()) return;
+  host.setFocusable(true);
+  host.show();
+  host.moveTop();
+  OverlayController.activateOverlay();
+  interactive = true;
+  setHostIgnoreMouse(false);
+  try {
+    const hwnd = host.getNativeWindowHandle().readBigUInt64LE(0).toString();
+    focusOverlay(hwnd);
+  } catch {
+    /* native focus is best effort */
+  }
+  host.webContents.focus();
+}
+
+function restoreHostFocusability() {
+  if (!host || host.isDestroyed() || !host.isFocusable()) return;
+  // Never clear focusability while Sarn is still the foreground window. Windows
+  // can otherwise leave the session with no valid keyboard focus, which needs a
+  // reboot. Hand foreground back to the game first, then make the host passive.
+  if (attached) OverlayController.focusTarget();
+  setTimeout(() => {
+    try {
+      if (host && !host.isDestroyed() && !host.isFocused()) host.setFocusable(false);
+    } catch {
+      /* window is shutting down */
+    }
+  }, 250).unref?.();
+}
+
+function releaseHostFocus() {
+  if (!host || host.isDestroyed()) return;
+  interactive = false;
+  setHostIgnoreMouse(true);
+  restoreHostFocusability();
+}
+
 function setPassive({ focusGame = false } = {}) {
   if (!attached) return;
   interactive = false;
   setHostIgnoreMouse(true);
+  restoreHostFocusability();
   if (focusGame) OverlayController.focusTarget();
 }
 
@@ -324,6 +368,7 @@ function releaseToGame() {
   // This is Awakened's assertGameActive(). Calling Sarn's separate Win32 focus
   // helper here causes the overlay library to treat the host blur as a hide.
   OverlayController.focusTarget();
+  restoreHostFocusability();
 }
 
 function reactivate() {
@@ -565,6 +610,8 @@ function createSurface(options) {
 module.exports = {
   createHost,
   attachToTitle,
+  focusHostForText,
+  releaseHostFocus,
   isDomDragging,
   findTargetTitle,
   isAttached,

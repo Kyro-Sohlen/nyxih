@@ -20,6 +20,22 @@ public class SarnFocus {
 while ($true) {
   $line = [Console]::In.ReadLine()
   if ($null -eq $line -or $line -eq 'exit') { break }
+  if ($line.StartsWith('overlay ')) {
+    $overlay = [IntPtr]([long]($line.Substring(8)))
+    [void][SarnFocus]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
+    [void][SarnFocus]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+    [void][SarnFocus]::ShowWindow($overlay, 9)
+    $foreground = [SarnFocus]::GetForegroundWindow()
+    $foregroundPid = [uint32]0
+    $foregroundThread = [SarnFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
+    $currentThread = [SarnFocus]::GetCurrentThreadId()
+    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
+    [void][SarnFocus]::SetForegroundWindow($overlay)
+    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
+    Start-Sleep -Milliseconds 90
+    if ([SarnFocus]::GetForegroundWindow() -eq $overlay) { 'ok' } else { 'no' }
+    continue
+  }
   $p = Get-Process -Name 'PathOfExile*' -ErrorAction SilentlyContinue |
     Where-Object { $_.MainWindowHandle -ne 0 } |
     Select-Object -First 1
@@ -108,6 +124,22 @@ function focusGame() {
   });
 }
 
+function focusOverlay(hwnd) {
+  ensureStarted();
+  if (!child || child.killed || !child.stdin.writable) {
+    return Promise.resolve({ ok: false });
+  }
+  return new Promise((resolve) => {
+    pending.push(resolve);
+    try {
+      child.stdin.write(`overlay ${hwnd}\n`);
+    } catch {
+      pending.pop();
+      resolve({ ok: false });
+    }
+  });
+}
+
 function stopFocus() {
   try {
     if (child && child.stdin.writable) child.stdin.write('exit\n');
@@ -121,4 +153,4 @@ function stopFocus() {
   while (pending.length) finish({ ok: false });
 }
 
-module.exports = { focusGame, warmFocus, stopFocus };
+module.exports = { focusGame, focusOverlay, warmFocus, stopFocus };

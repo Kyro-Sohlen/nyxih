@@ -29,6 +29,24 @@ const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./uniqu
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
 
+let bundledIconManifest = null;
+function bundledIcons() {
+  if (bundledIconManifest) return bundledIconManifest;
+  try {
+    const file = path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'base-icons.json');
+    bundledIconManifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    bundledIconManifest = { base: {}, unique: {} };
+  }
+  return bundledIconManifest;
+}
+function bundledIcon(kind, name) {
+  const key = String(name || '').trim().toLowerCase();
+  if (!key) return null;
+  const file = bundledIcons()[kind]?.[key];
+  return file ? `sarn-icon://base/${encodeURIComponent(file)}` : null;
+}
+
 const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
 const LISTING_DEFAULT = 20;
 const LISTING_MAX = 30;
@@ -531,11 +549,16 @@ async function resolveUniqueIcon(item, { league, cacheDir, game = 'poe1' } = {})
   game = normalizeGame(game);
   const name = String(item.tradeName || item.name || '').trim();
   const base = String(item.tradeBase || item.baseType || '').trim();
-  if (!name || !league || String(item.rarity || '').toLowerCase() !== 'unique') return null;
+  if (!name || String(item.rarity || '').toLowerCase() !== 'unique') return null;
+
+  // Bundled local icon first; no API/cache dependency.
+  const local = bundledIcon('unique', name);
+  if (local) return local;
 
   const key = `${game}|${league}|unique|${name.toLowerCase()}|${base.toLowerCase()}`;
   const store = baseIconStore(cacheDir);
   if (store.icons[key]) return store.icons[key];
+  return null;
 
   try {
     const body = {
@@ -573,14 +596,32 @@ async function resolveUniqueIcon(item, { league, cacheDir, game = 'poe1' } = {})
 }
 
 async function resolveResultIcon(item, presentation, options = {}) {
-  if (presentation?.icon) return presentation.icon;
-  let baseIcon = await resolveBaseIcon(item, options);
-  if (!baseIcon) {
-    // The base-art lookup is a separate trade request and can lose a race with
-    // the first result. Give it one calm retry before accepting a text-only card.
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    baseIcon = await resolveBaseIcon(item, options);
+  // Bundled local art always wins; no per-user cache is required.
+  const local =
+    bundledIcon('base', item.baseType || item.tradeBase) ||
+    bundledIcon('unique', item.tradeName || item.name);
+  if (local) return local;
+
+  if (presentation?.icon) {
+    // Cache the base art that arrived with the normal price result. No extra
+    // trade search is ever used to discover icons.
+    try {
+      const game = normalizeGame(options.game || item.game);
+      const base = String(item.baseType || '').trim();
+      if (base && options.league && options.cacheDir) {
+        const key = `${game}|${options.league}|${base.toLowerCase()}`;
+        const store = baseIconStore(options.cacheDir);
+        if (!store.icons[key]) {
+          store.icons[key] = presentation.icon;
+          saveBaseIconStore(store);
+        }
+      }
+    } catch {
+      /* icon cache is decoration */
+    }
+    return presentation.icon;
   }
+  const baseIcon = await resolveBaseIcon(item, options);
   if (baseIcon) return baseIcon;
   return resolveUniqueIcon(item, options);
 }
@@ -594,11 +635,16 @@ async function resolveBaseIcon(item, { league, cacheDir, game = 'poe1' } = {}) {
   game = normalizeGame(game);
   const rarity = String(item.rarity || '').toLowerCase();
   const base = String(item.baseType || '').trim();
-  if (!base || !league || rarity === 'unique') return null;
+  if (!base || rarity === 'unique') return null;
+
+  // Bundled local icon first; no API search and no dependency on user cache.
+  const local = bundledIcon('base', base);
+  if (local) return local;
 
   const key = `${game}|${league}|${base.toLowerCase()}`;
   const store = baseIconStore(cacheDir);
   if (store.icons[key]) return store.icons[key];
+  return null;
 
   try {
     const body = {
@@ -1408,6 +1454,9 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
   if (usePseudoGrouping) {
     for (const { mod, stat } of resolutions) {
       if (!stat) continue;
+      // Rune/soul-core rolls are socketed additions, not explicit affixes. They
+      // stay as their own top filter and must not inflate total resistance/life.
+      if (mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.')) continue;
       const rule = pseudoFor(stat.text);
       if (!rule || !stats.byId.has(rule.id)) continue;
       pseudoCounts.set(rule.id, (pseudoCounts.get(rule.id) || 0) + 1);
@@ -1418,7 +1467,8 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     if (fixed(mod)) continue;
     if (!stat) continue;
 
-    const pseudoRule = usePseudoGrouping ? pseudoFor(stat.text) : null;
+    const isRune = mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.');
+    const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text) : null;
     const pseudoId =
       pseudoRule && stats.byId.has(pseudoRule.id) && (pseudoCounts.get(pseudoRule.id) || 0) > 1
         ? pseudoRule.id
@@ -2788,7 +2838,10 @@ async function priceCheck({
 
   const fixedTexts = new Set();
   const grouped = groupFilters(resolutions, stats, {
-    pseudo: game === 'poe1' && item.rarity !== 'unique',
+    // PoE2 exposes the same pseudo aggregate ids (total elemental resistance,
+    // total life, etc.). Only uniques are excluded because they are searched by
+    // name/roll instead of by comparable rare affixes.
+    pseudo: item.rarity !== 'unique',
     fixedTexts
   });
   const heistGroups = blueprintGroups(item);
@@ -2797,6 +2850,14 @@ async function priceCheck({
   // Unique modifiers have no affix side, so they stay in their original order.
   const groupRank = (group) => {
     const mods = group.mods || [];
+    // Rune/soul-core rolls print above the base implicit in PoE2 and must stay
+    // at the top of the price-check filter list as well.
+    if (
+      group.rune ||
+      mods.some((mod) => mod.type === 'rune' || mod.label === 'rune')
+    ) {
+      return -1;
+    }
     if (mods.some((mod) => /^crafted$/i.test(String(mod.label || '')) || mod.type === 'crafted' || mod.sourceType === 'crafted')) {
       return 3;
     }

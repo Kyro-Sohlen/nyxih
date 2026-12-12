@@ -698,7 +698,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const flags = [
     item.variant ? item.variant : '',
     ...(Array.isArray(item.influences) ? item.influences.map((name) => String(name).replace(/_/g, ' ')) : []),
-    item.quality ? `+${item.quality}% quality` : '',
+    item.quality ? `Qlt. ${item.quality}%` : '',
     item.mercenaryLevel ? `Mercenary Lv ${item.mercenaryLevel}` : '',
     item.mercenaryBuild ? item.mercenaryBuild : '',
     item.visceraSlotLabel ? item.visceraSlotLabel : '',
@@ -753,7 +753,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
-  const subtitle = [esc(kind), ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
+  const subtitle = [ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)

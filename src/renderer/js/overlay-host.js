@@ -226,3 +226,31 @@ function attachSurfaceControls(host, name, body) {
 
 window.sarn.overlayReady();
 
+// Text fields need real OS keyboard focus; every other interaction stays in the
+// non-activating host so PoE remains foreground at 120 FPS.
+document.addEventListener(
+  'mousedown',
+  (event) => {
+    const target = event.target;
+    if (!target || !target.closest || !target.closest('input, textarea')) return;
+    window.sarn.requestTextFocus();
+    setTimeout(() => {
+      if (target.isConnected) target.focus();
+    }, 60);
+  },
+  true
+);
+document.addEventListener('focusin', (event) => {
+  if (event.target && event.target.closest && event.target.closest('input, textarea')) {
+    window.sarn.requestTextFocus();
+  }
+});
+document.addEventListener('focusout', (event) => {
+  if (!event.target || !event.target.closest || !event.target.closest('input, textarea')) return;
+  setTimeout(() => {
+    const active = document.activeElement;
+    if (active && active.closest && active.closest('input, textarea')) return;
+    window.sarn.releaseTextFocus();
+  }, 0);
+});
+

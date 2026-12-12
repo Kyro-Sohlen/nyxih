@@ -471,8 +471,8 @@
 .mode-switch {
   position: relative;
   display: inline-flex;
-  width: 102px;
-  height: 21px;
+  width: 122px;
+  height: 27px;
   padding: 2px;
   border: 1px solid var(--stroke);
   border-radius: 999px;
@@ -484,7 +484,7 @@
   top: 2px;
   left: 2px;
   width: calc(50% - 2px);
-  height: 17px;
+  height: 21px;
   border-radius: 999px;
   border: 1px solid rgba(200, 168, 96, 0.45);
   background: rgba(200, 168, 96, 0.22);
@@ -504,7 +504,9 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 9.5px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   cursor: pointer;
 }
 

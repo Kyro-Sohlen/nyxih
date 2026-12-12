@@ -905,6 +905,9 @@ async function pasteRegex(id) {
   await new Promise((resolve) => setTimeout(resolve, 55));
   const sent = sendCtrlV();
   writeHotkeyDebug({ event: 'regex-paste', name: entry.name, sent });
+  // Paste needs the game foreground; restore only mouse interactivity afterwards.
+  // The host stays non-activating, so PoE keeps 120 FPS.
+  setTimeout(() => overlay.reactivate(), 140).unref?.();
   return { ok: sent, name: entry.name };
 }
 
@@ -1023,10 +1026,13 @@ function registerIconProtocol() {
   const { iconsDir } = require('./trade/icon-store');
   protocol.handle('sarn-icon', async (request) => {
     try {
-      const { pathname } = new URL(request.url);
-      const name = path.basename(decodeURIComponent(pathname));
+      const parsed = new URL(request.url);
+      const name = path.basename(decodeURIComponent(parsed.pathname));
       if (!/^[a-z0-9._-]+\.png$/i.test(name)) return new Response('bad request', { status: 400 });
-      const target = path.join(iconsDir(path.join(app.getPath('userData'), 'cache')), name);
+      const target =
+        parsed.hostname === 'base'
+          ? path.join(app.getAppPath(), 'data', 'poe2', 'base-icons', name)
+          : path.join(iconsDir(path.join(app.getPath('userData'), 'cache')), name);
       const data = await fs.promises.readFile(target);
       return new Response(data, {
         headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' }
