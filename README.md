@@ -12,6 +12,15 @@ need is always there, and the part you only need for a second gets out of the wa
   <img src="Documentation/media/icon.png" width="56" alt="Sarn lens">
 </p>
 
+
+## Install on Windows
+
+Sarn is unsigned — no code-signing certificate yet — so Windows SmartScreen will
+show **“Windows protected your PC”** on every release. Click **More info**, then
+**Run anyway**. This is expected for a new unsigned app.
+
+Download the latest `Sarn-x.y.z-setup.exe` from
+[GitHub Releases](https://github.com/Kyro-Sohlen/sarn/releases/latest).
 ## The windows
 
 | Window | When | Size | Behaviour |
@@ -150,3 +159,4 @@ replace files in `%APPDATA%\Sarn\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
