@@ -335,17 +335,11 @@ function focusHostForText() {
 
 function restoreHostFocusability() {
   if (!host || host.isDestroyed() || !host.isFocusable()) return;
-  // Never clear focusability while Sarn is still the foreground window. Windows
-  // can otherwise leave the session with no valid keyboard focus, which needs a
-  // reboot. Hand foreground back to the game first, then make the host passive.
+  // Returning foreground to the game is enough. Do NOT clear the focusable
+  // window style here: toggling WS_EX_NOACTIVATE immediately after Sarn was
+  // foreground is what wedged mouse input and required a reboot. Keeping the
+  // host focusable while the game is foreground does not cost idle FPS.
   if (attached) OverlayController.focusTarget();
-  setTimeout(() => {
-    try {
-      if (host && !host.isDestroyed() && !host.isFocused()) host.setFocusable(false);
-    } catch {
-      /* window is shutting down */
-    }
-  }, 250).unref?.();
 }
 
 function releaseHostFocus() {

@@ -315,7 +315,26 @@ function acceleratorFromEvent(event) {
 function startCapture(action) {
   ctx.capturing = action;
   renderActive();
+  // The overlay is non-activating. Hotkey capture is a keyboard mode, so request
+  // OS focus explicitly; otherwise "press keys..." never receives keydown.
+  window.sarn.requestTextFocus?.();
+  // renderActive() replaces the button. Focus an element inside the capture row
+  // after the native host focus lands, otherwise the document body owns no
+  // keyboard target and keydown never bubbles to the document listener.
+  const focusCapture = () => {
+    if (ctx.capturing !== action) return;
+    const button = document.querySelector(`[data-rebind="${action}"]`);
+    if (button) button.focus({ preventScroll: true });
+  };
+  requestAnimationFrame(focusCapture);
+  setTimeout(focusCapture, 120);
   toast('Press the new key combination');
+}
+
+function stopCapture() {
+  ctx.capturing = null;
+  window.sarn.releaseTextFocus?.();
+  renderActive();
 }
 
 document.addEventListener('keydown', async (event) => {
@@ -323,8 +342,7 @@ document.addEventListener('keydown', async (event) => {
 
   if (event.key === 'Escape') {
     event.preventDefault();
-    ctx.capturing = null;
-    renderActive();
+    stopCapture();
     return;
   }
 
@@ -340,8 +358,7 @@ document.addEventListener('keydown', async (event) => {
     ([name, value]) => name !== action && value === accelerator
   );
   if (conflict) {
-    ctx.capturing = null;
-    renderActive();
+    stopCapture();
     toast(`${accelerator} is already used by ${HOTKEY_NAMES[conflict[0]] || conflict[0]}.`, 'error');
     return;
   }
@@ -354,6 +371,7 @@ document.addEventListener('keydown', async (event) => {
   // left the row stuck on "press keys…" even after the setting was saved.
   renderActive();
   await save({ hotkeys: { [action]: accelerator } });
+  window.sarn.releaseTextFocus?.();
 
   const failure = (ctx.state.hotkeyFailures || []).find((item) => item.action === action);
   toast(
