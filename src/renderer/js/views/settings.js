@@ -99,20 +99,6 @@ export function render(ctx) {
       </section>
 
       <section class="card">
-        <div class="card-head"><span class="eyebrow">Companion</span></div>
-        <div class="row-between">
-          <div>
-            <div>Close when clicking away</div>
-            <div class="muted small">Clicking in the game hides the panel. Off = only S, Esc, Hide or X close it.</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="close-on-click-away" ${(settings.companion?.closeOnClickAway ?? true) ? 'checked' : ''} />
-            <span class="track"></span>
-          </label>
-        </div>
-      </section>
-
-      <section class="card">
         <div class="card-head">
           <span class="eyebrow">Notes &amp; regex files</span>
           <span class="chip">plain files</span>
@@ -216,13 +202,6 @@ export function bind(panel, ctx) {
   panel.querySelectorAll('[data-rebind]').forEach((button) => {
     button.addEventListener('click', () => ctx.startCapture(button.dataset.rebind));
   });
-
-  const closeAway = panel.querySelector('#close-on-click-away');
-  if (closeAway) {
-    closeAway.addEventListener('change', () => {
-      ctx.save({ companion: { closeOnClickAway: closeAway.checked } });
-    });
-  }
 
   const restoreClipboard = panel.querySelector('#restore-clipboard');
   if (restoreClipboard) {

@@ -1187,14 +1187,12 @@ async function start() {
       if (hideOnBlur !== false && !insideWindow(priceWindow)) closePrice();
     }
 
-    // Companion: clicking in the game hides the panel. Clicks on the lens are not
-    // "away" — the lens toggle handler owns those, otherwise S would hide then reopen.
+    // Companion: clicking in the game always hides the panel. Clicks on the lens
+    // are not "away" — the lens toggle handler owns those.
     if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      const { closeOnClickAway } = settingsStore.get().companion || {};
       const noteActive =
         noteWindow && !noteWindow.isDestroyed() && noteWindow.isVisible();
       if (
-        closeOnClickAway !== false &&
         !noteActive &&
         !insideWindow(companionWindow) &&
         !insideWindow(iconWindow, 2) &&
@@ -1463,7 +1461,7 @@ async function runSmoke() {
     closeRegexPalette();
     await wait(150);
 
-    await click(companionWindow, '#btn-refresh');
+    await companionWindow.webContents.executeJavaScript('window.sarn.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'refreshed');
 
@@ -1476,18 +1474,6 @@ async function runSmoke() {
     await click(companionWindow, '[data-view="settings"]');
     await wait(300);
     await capture(companionWindow, 'settings');
-
-    const closeAwayToggleWorks = await companionWindow.webContents.executeJavaScript(`(() => {
-      const el = document.querySelector('#close-on-click-away');
-      if (!el) return false;
-      el.checked = false;
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    })()`);
-    await wait(400);
-    const closeAwayStored = settingsStore.get().companion?.closeOnClickAway === false;
-    settingsStore.update({ companion: { closeOnClickAway: true } });
-    await wait(200);
 
     // A rebind must replace the live global shortcut, not only the saved text.
     const originalHotkey = settingsStore.get().hotkeys.refresh;
@@ -1507,7 +1493,7 @@ async function runSmoke() {
     await wait(700);
     await click(companionWindow, '[data-view="feed"]');
     await wait(300);
-    await click(companionWindow, '#btn-refresh');
+    await companionWindow.webContents.executeJavaScript('window.sarn.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'poe2');
     await click(companionWindow, '[data-view="settings"]');
@@ -1605,7 +1591,7 @@ async function runSmoke() {
     await wait(250);
     showCompanion();
     await wait(300);
-    await click(companionWindow, '#btn-hide');
+    await companionWindow.webContents.executeJavaScript('window.sarn.hideWindow()');
     await wait(350);
     const panelHiddenByButton = !companionWindow.isVisible();
     showCompanion();
@@ -1660,8 +1646,6 @@ async function runSmoke() {
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
-      closeAwayToggleWorks,
-      closeAwayStored,
       hotkeyStored,
       hotkeyRegistered,
       clickThroughRecovered,
@@ -1692,7 +1676,6 @@ async function runSmoke() {
     if (!manualClickWorks) throw new Error('manual result click did not open the editor');
     if (!iconMovedPersisted) throw new Error('lens position was not persisted');
     if (!moveIconWorks) throw new Error('moveIcon did not move the lens');
-    if (!closeAwayToggleWorks || !closeAwayStored) throw new Error('close-on-click-away toggle failed');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');

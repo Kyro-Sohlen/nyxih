@@ -71,7 +71,9 @@ function renderChrome() {
   }
   document.getElementById('status-version').textContent = `v${ctx.state.version}`;
 
-  document.getElementById('btn-clickthrough').classList.toggle('is-on', Boolean(ctx.state.clickThrough));
+  if (document.getElementById('btn-clickthrough')) {
+    document.getElementById('btn-clickthrough').classList.toggle('is-on', Boolean(ctx.state.clickThrough));
+  }
 
   document.querySelectorAll('[data-view]').forEach((button) => {
     button.classList.toggle('is-active', button.dataset.view === ctx.view);
@@ -388,14 +390,15 @@ function bindChrome() {
     button.addEventListener('click', () => setView(button.dataset.view));
   });
 
-  document.getElementById('btn-clickthrough').addEventListener('click', async () => {
+  const clickThroughButton = document.getElementById('btn-clickthrough');
+  clickThroughButton?.addEventListener('click', async () => {
     const next = await window.sarn.setClickThrough(!ctx.state.clickThrough);
     applyState({ ...ctx.state, clickThrough: next });
   });
 
-  document.getElementById('btn-hide').addEventListener('click', () => window.sarn.hideWindow());
+  document.getElementById('btn-hide')?.addEventListener('click', () => window.sarn.hideWindow());
   document.getElementById('btn-close-companion')?.addEventListener('click', () => window.sarn.hideWindow());
-  document.getElementById('btn-refresh').addEventListener('click', () => refresh());
+  document.getElementById('btn-refresh')?.addEventListener('click', () => refresh());
 
   const pinButton = document.getElementById('btn-pin');
   pinButton?.addEventListener('click', async () => {
