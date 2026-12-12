@@ -268,8 +268,9 @@ function repaintHost(delay = 30) {
   }, delay).unref?.();
 }
 
-function setHostIgnoreMouse(ignore) {
-  if (!host || host.isDestroyed() || hostIgnoringMouse === ignore) return;
+function setHostIgnoreMouse(ignore, force = false) {
+  if (!host || host.isDestroyed()) return;
+  if (!force && hostIgnoringMouse === ignore) return;
   hostIgnoringMouse = ignore;
   try {
     host.setIgnoreMouseEvents(ignore);
@@ -278,12 +279,13 @@ function setHostIgnoreMouse(ignore) {
   }
 }
 
-function activateInteractive() {
+function activateInteractive(force = false) {
   if (!attached) return;
-  if (!interactive) {
-    interactive = true;
-    setHostIgnoreMouse(false);
-  }
+  // The overlay library changes the native ignore-mouse state on game/target
+  // focus events, so our cache can disagree with Windows. A forced activation
+  // from a real click/panel open always re-asserts mouse input.
+  interactive = true;
+  setHostIgnoreMouse(false, force);
   // Awakened/EE2: assertOverlayActive does work only on the transition. Doing
   // moveTop/repaint on every mousemove made the regex palette visibly flicker.
   if (host && !host.isDestroyed() && !host.isFocused()) {
@@ -373,7 +375,7 @@ function releaseToGame() {
 
 function reactivate() {
   if (!attached) return;
-  activateInteractive();
+  activateInteractive(true);
 }
 
 function hideHost() {
