@@ -152,8 +152,11 @@ function initUpdater() {
   // Check once after startup so the Settings button already knows the answer.
   autoCheckTimer = setTimeout(() => {
     autoCheckTimer = null;
+    // A launch check is a full update: download and install automatically.
+    installWanted = true;
     checkForUpdates(false).catch(() => {});
   }, 5000);
 }
 
 module.exports = { initUpdater, checkForUpdates, installUpdate };
+

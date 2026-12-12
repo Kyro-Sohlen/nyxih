@@ -15,6 +15,31 @@
 const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
+const overlay = require('./overlay');
+
+let overlayEnabled = false;
+let overlayAttached = false;
+
+function initOverlay(preloadPath) {
+  if (process.argv.includes('--smoke') || process.env.SARN_OVERLAY === '0') return false;
+  overlayEnabled = true;
+  overlay.createHost(preloadPath);
+  return true;
+}
+
+function attachOverlay(title) {
+  if (!overlayEnabled || overlayAttached || !title) return false;
+  overlayAttached = overlay.attachToTitle(title);
+  return overlayAttached;
+}
+
+function findOverlayTitle(game) {
+  return overlay.findTargetTitle(game);
+}
+
+function surface(html, preloadPath, bounds, name, interactive = true) {
+  return overlay.createSurface({ html, preloadPath, bounds, name, interactive });
+}
 
 const COMPANION = { width: 420, height: 780, minWidth: 360, minHeight: 460 };
 const ICON_SIZE = 56;
@@ -85,6 +110,11 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     height,
     fallback: (area) => ({ x: area.width - width - 24, y: 48 })
   });
+  if (overlayEnabled) {
+    const win = surface('index.html', preloadPath, { ...position, width, height }, 'companion');
+    rememberPosition(win, onBoundsChange);
+    return win;
+  }
 
   const win = new BrowserWindow({
     ...position,
@@ -151,6 +181,9 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     height: ICON_SIZE,
     fallback: (area) => ({ x: 18, y: Math.round(area.height / 2 - ICON_SIZE / 2) })
   });
+  if (overlayEnabled) {
+    return surface('icon.html', preloadPath, { ...position, width: ICON_SIZE, height: ICON_SIZE }, 'icon', false);
+  }
 
   const win = new BrowserWindow({
     ...position,
@@ -254,8 +287,13 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     }
   });
 
+  const panelPosition = position;
+  if (overlayEnabled) {
+    return surface('tasks.html', preloadPath, { ...panelPosition, width, height }, 'tasks');
+  }
+
   const panel = new BrowserWindow({
-    ...position,
+    ...panelPosition,
     width,
     height,
     frame: false,
@@ -308,6 +346,11 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
     height,
     fallback: (area) => ({ x: area.x + 80, y: area.y + 80 })
   });
+  if (overlayEnabled) {
+    const win = surface('note.html', preloadPath, { ...position, width, height }, 'note');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
 
   const win = new BrowserWindow({
     ...NOTE,
@@ -346,6 +389,16 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
           height: PRICE.height
         })
       : {};
+  if (overlayEnabled) {
+    const win = surface(
+      'price.html',
+      preloadPath,
+      { x: 0, y: 0, ...position, width: PRICE.width, height: PRICE.height },
+      'price'
+    );
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
   const win = new BrowserWindow({
     width: PRICE.width,
     height: PRICE.height,
@@ -396,6 +449,18 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
           height
         })
       : {};
+  if (overlayEnabled) {
+    const win = surface(
+      'regex-palette.html',
+      preloadPath,
+      { x: 0, y: 0, ...position, width, height },
+      'regex',
+      true,
+      true
+    );
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
   const win = new BrowserWindow({
     width,
     height,
@@ -487,6 +552,9 @@ function fitPriceWindow(win, compact = false) {
 }
 
 module.exports = {
+  initOverlay,
+  attachOverlay,
+  findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
   createNoteWindow,

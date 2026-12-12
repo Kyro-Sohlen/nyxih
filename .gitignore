@@ -1,11 +1,7 @@
 node_modules/
 dist/
-out/
+dist-dom*/
+dist-*/
 .smoke/
+.price.css
 *.log
-npm-debug.log*
-.DS_Store
-Thumbs.db
-.tools/
-data/poe2/game/
-data/poe1/game/

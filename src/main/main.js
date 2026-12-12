@@ -18,12 +18,9 @@ const { loadItems } = require('./trade/items-data');
 const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { createTray, updateTray, destroyTray } = require('./tray');
+const overlay = require('./overlay');
 
-// Overlays over a fullscreen game should not run through the GPU compositor:
-// transparent always-on-top windows plus D3D swap chains can make the display
-// driver flip modes, which shows up as both monitors blanking for a moment.
-// Sarn has no GPU-heavy content, so software compositing costs nothing.
-app.disableHardwareAcceleration();
+// The one-DOM host is a transparent fullscreen window; keep GPU composition on.
 
 // Some Windows/driver combinations still reset the GPU when transparent
 // always-on-top windows go through DirectComposition. Opt-in compatibility mode
@@ -48,6 +45,9 @@ const library = require('./library');
 const tradeHttp = require('./trade/http');
 const { copyHoveredItem, sendCtrlF, sendCtrlV, stop: stopInput, available: inputAvailable, prepare: prepareInput, onMouseDown, onMouseUp, onMouseMove } = require('./input');
 const {
+  initOverlay,
+  attachOverlay,
+  findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
   createNoteWindow,
@@ -291,8 +291,12 @@ let lensHideTimer = null;
 let gameBlurTimer = null;
 
 function sarnWindowFocused() {
-  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow].some(
-    (win) => win && !win.isDestroyed() && win.isFocused()
+  return (
+    overlay.isInteractive() ||
+    overlay.isOverlayFocused() ||
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow].some(
+      (win) => win && !win.isDestroyed() && win.isFocused()
+    )
   );
 }
 
@@ -303,6 +307,17 @@ function clearGameBlurTimer() {
 }
 
 function hideSurfacesForGameBlur() {
+  // The regex palette is a deliberate, explicitly-closed surface. A game focus
+  // blip after Ctrl+F/Ctrl+V used to hide the whole overlay, including the S;
+  // the next click then looked like a reload/animation. Keep it visible until
+  // the user closes it or switches away intentionally.
+  if (
+    regexPaletteWindow &&
+    !regexPaletteWindow.isDestroyed() &&
+    regexPaletteWindow.isVisible()
+  ) {
+    return;
+  }
   if (gameRunning && !gameFocused && !sarnWindowFocused()) {
     for (const win of [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow]) {
       if (win && !win.isDestroyed() && win.isVisible()) win.hide();
@@ -762,7 +777,9 @@ async function openPriceCheck(options = {}) {
   });
   writeHotkeyDebug({ event: 'begin-sent', itemChars: itemText ? itemText.length : 0, copyFailed });
   await painted;
-  revealWindow(win, { focus: true });
+  // Awakened/EE2 price widget opens inactive; the track area activates it when
+  // the pointer enters. Taking focus here causes the game/overlay flicker.
+  revealWindow(win, { focus: false });
   revealLens();
   // Do not call moveTop() here: on Windows it can activate the popup and take focus
   // from the game, which makes a second Alt+D fail to copy. alwaysOnTop already
@@ -835,7 +852,10 @@ function openRegexPalette() {
   const win = ensureRegexPalette();
   const stored = settingsStore.get().regexPalette || {};
   if (!Number.isFinite(stored.x) || !Number.isFinite(stored.y)) positionNearCursor(win, 14);
-  revealWindow(win, { focus: true });
+  // Size for the actual library; long lists scroll inside the palette.
+  const regexCount = library.list('regex').length;
+  win.setBounds({ height: Math.min(720, Math.max(360, 90 + regexCount * 38)) });
+  revealWindow(win, { focus: false });
   win.webContents.send('sarn:regex:refresh');
   writeHotkeyDebug({ event: 'regex-palette' });
 }
@@ -845,14 +865,19 @@ async function pasteRegex(id) {
   if (!entry) return { ok: false, reason: 'not-found' };
   const written = clipboard.writeText(entry.body);
   if (written && typeof written.then === 'function') await written;
-  // Clicking the palette made it focused. Return to the game, then explicitly
-  // focus its search field before pasting.
-  await focusGame(settingsStore.get().gameProfile).catch(() => {});
+  // Clicking the palette made it focused. Use OverlayController's focusTarget
+  // path, exactly like Awakened's assertGameActive(); the Win32 focusGame helper
+  // bypasses the overlay library and causes the host to hide, then re-show with
+  // a DWM animation on the next click.
+  overlay.releaseToGame();
   await new Promise((resolve) => setTimeout(resolve, 70));
   sendCtrlF();
   await new Promise((resolve) => setTimeout(resolve, 55));
   const sent = sendCtrlV();
   writeHotkeyDebug({ event: 'regex-paste', name: entry.name, sent });
+  // Keep the palette interactive. Returning focus to the game leaves every
+  // subsequent mousedown racing activation, which swallowed the 3rd+ clicks.
+  setTimeout(() => overlay.reactivate(), 120).unref?.();
   return { ok: sent, name: entry.name };
 }
 
@@ -990,6 +1015,10 @@ app.on('before-quit', shutdownCleanly);
 
 async function start() {
   app.setAppUserModelId('net.sarn.overlay');
+  // The host renderer must know sarn-icon:// before its first navigation.
+  registerIconProtocol();
+  // One DOM host must exist before the game title is available.
+  initOverlay(PRELOAD);
   // Electron keeps file:// CSS/JS in its disk cache across updates. A new
   // installer can then show the previous build's styles until the cache is
   // manually cleared. Start each run with a clean renderer cache.
@@ -998,7 +1027,6 @@ async function start() {
   } catch {
     /* cache cleanup is best effort */
   }
-  registerIconProtocol();
   Menu.setApplicationMenu(null);
   initUpdater();
   warmFocus();
@@ -1020,7 +1048,7 @@ async function start() {
 
   // Start the input hook now, not inside the hotkey handler: the first
   // synthetic keystroke is lost while the hook thread spins up.
-  prepareInput();
+  writeHotkeyDebug({ event: 'input-init', ready: prepareInput() });
 
   // Record display reconfigurations so a "monitors blink" report has evidence.
   watchDisplays();
@@ -1046,6 +1074,13 @@ async function start() {
       return;
     }
     const insideWindow = (win, pad = 0) => pointInWindow(win, cursor, pad);
+
+    // Awakened/EE2 WidgetAreaTracker: pointer inside a surface activates the
+    // overlay before the click is dispatched.
+    if (overlay.isAttached()) {
+      const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
+      if (hit) overlay.reactivate();
+    }
 
     // The companion is shown without activation so opening it over a fullscreen
     // game does not drop the game out of fullscreen. A real click inside it must
@@ -1099,8 +1134,17 @@ async function start() {
   });
 
   onMouseMove(() => {
-    if (!lensDrag) return;
     const cursor = screen.getCursorScreenPoint();
+    if (overlay.isDomDragging()) return;
+    if (overlay.isAttached()) {
+      const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
+      if (hit) {
+        overlay.reactivate();
+      } else if (overlay.isInteractive()) {
+        overlay.setPassive({ focusGame: true });
+      }
+    }
+    if (!lensDrag) return;
     const dx = cursor.x - lensDrag.startX;
     const dy = cursor.y - lensDrag.startY;
     if (!lensDrag.moved && Math.hypot(dx, dy) < 4) return;
@@ -1125,6 +1169,9 @@ async function start() {
     toggleCompanion,
     hideCompanion,
     openNote: openNoteWindow,
+    closeNote: () => {
+      if (noteWindow && !noteWindow.isDestroyed()) noteWindow.hide();
+    },
     moveIcon,
     closePrice,
     campaign: () => campaignService,
@@ -1208,6 +1255,10 @@ async function start() {
       gameRunning = status.running;
       gameFocused = status.focused;
       if (status.game) adoptDetectedGame(status.game);
+      if (!overlay.isAttached()) {
+        const title = findOverlayTitle(status.game);
+        if (title) attachOverlay(title);
+      }
       writeHotkeyDebug({
         event: 'game-focus',
         running: gameRunning,
@@ -1607,3 +1658,4 @@ if (!app.requestSingleInstanceLock()) {
     app.exit(1);
   });
 }
+

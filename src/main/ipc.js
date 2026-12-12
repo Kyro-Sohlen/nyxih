@@ -257,12 +257,19 @@ function registerIpc(ctx) {
     ctx.openNote?.(payload || {});
     return true;
   });
+  ipcMain.handle('sarn:note:close', () => {
+    ctx.closeNote?.();
+    return true;
+  });
   ipcMain.handle('sarn:window:close', (event) => {
+    // One-DOM overlay: never let a surface close the host window itself.
+    if (String(event.senderFrame?.url || '').includes('overlay-host.html')) return false;
     const win = BrowserWindow.fromWebContents(event.sender);
     if (win && !win.isDestroyed()) win.close();
     return true;
   });
   ipcMain.handle('sarn:window:toggle-max', (event) => {
+    if (String(event.senderFrame?.url || '').includes('overlay-host.html')) return false;
     const win = BrowserWindow.fromWebContents(event.sender);
     if (!win || win.isDestroyed()) return false;
     if (win.isMaximized()) win.unmaximize();

@@ -38,6 +38,13 @@ contextBridge.exposeInMainWorld('sarn', {
   openNote: (payload) => ipcRenderer.invoke('sarn:note:open', payload || {}),
   onNoteData: listen('sarn:note:data'),
   closeSelf: () => ipcRenderer.invoke('sarn:window:close'),
+  closeNote: () => ipcRenderer.invoke('sarn:note:close'),
+  overlayReady: () => ipcRenderer.send('sarn:overlay:host-ready'),
+  overlayDebug: () => ipcRenderer.invoke('sarn:overlay:debug'),
+  onOverlaySurface: listen('sarn:overlay:surface'),
+  setSurfaceBounds: (name, bounds) =>
+    ipcRenderer.send('sarn:overlay:surface-bounds', { name, bounds }),
+  setSurfaceDragging: (active) => ipcRenderer.send('sarn:overlay:dragging', Boolean(active)),
   toggleMaximize: () => ipcRenderer.invoke('sarn:window:toggle-max'),
   campaignState: () => ipcRenderer.invoke('sarn:campaign:state'),
   campaignSetCharacter: (id) => ipcRenderer.invoke('sarn:campaign:character', String(id || '')),

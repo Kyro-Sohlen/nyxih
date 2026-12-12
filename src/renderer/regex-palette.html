@@ -29,13 +29,22 @@
         flex-direction: column;
         gap: 4px;
         height: 100%;
+        max-height: 100%;
         padding: 27px 5px 5px;
         border: 1px solid var(--line);
         border-radius: 10px;
         background: linear-gradient(180deg, #141821, #0b0d11);
         box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
         overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(200, 168, 96, 0.55) transparent;
         -webkit-app-region: drag;
+      }
+      .palette::-webkit-scrollbar { width: 7px; }
+      .palette::-webkit-scrollbar-track { background: transparent; }
+      .palette::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+        background: rgba(200, 168, 96, 0.5);
       }
       .palette-title {
         position: absolute;

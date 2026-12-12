@@ -36,7 +36,7 @@ function disableWindowAnimations(nativeHandle) {
       {
         windowsHide: true,
         stdio: 'ignore',
-        timeout: 1200,
+        timeout: 8000,
         env: { ...process.env, SARN_DWM_HWND: hwnd.toString() }
       }
     );

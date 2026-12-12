@@ -55,7 +55,7 @@ async function save() {
 }
 
 async function close() {
-  window.sarn.closeSelf();
+  window.sarn.closeNote();
 }
 
 nameInput.addEventListener('input', markDirty);
