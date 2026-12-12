@@ -182,7 +182,9 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     fallback: (area) => ({ x: 18, y: Math.round(area.height / 2 - ICON_SIZE / 2) })
   });
   if (overlayEnabled) {
-    return surface('icon.html', preloadPath, { ...position, width: ICON_SIZE, height: ICON_SIZE }, 'icon', false);
+    const win = surface('icon.html', preloadPath, { ...position, width: ICON_SIZE, height: ICON_SIZE }, 'icon', false);
+    rememberPosition(win, (bounds) => onBoundsChange({ x: bounds.x, y: bounds.y }));
+    return win;
   }
 
   const win = new BrowserWindow({

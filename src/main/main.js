@@ -341,6 +341,8 @@ function hideSurfacesForGameBlur() {
       if (tasksPinned && win === tasksWindow) continue;
       win.hide();
     }
+    // The S lens is permanent only while the game is focused or a Sarn panel
+    // is open. Alt-tabbing away with no panel must hide it.
     if (!tasksPinned) hideLensNow();
   }
 }
@@ -1095,7 +1097,7 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = screen.getCursorScreenPoint();
-    if (event.button === 1 && pointInWindow(iconWindow, cursor)) {
+    if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
         startX: cursor.x,
@@ -1224,7 +1226,7 @@ async function start() {
 
   onMouseUp((event) => {
     if (!lensDrag) return;
-    if (event.button !== 1) return;
+    if (event.button !== 0 && event.button !== 1) return;
     const moved = lensDrag.moved;
     lensDrag = null;
     if (!moved) toggleCompanion();
@@ -1307,9 +1309,20 @@ async function start() {
     }
   });
   campaignService.start();
-  // The permanent S lens and Mini Guide are intentionally removed. Companion
-  // is opened on demand with its hotkey; no always-on Sarn surface remains.
-  iconWindow = null;
+  iconWindow = createIconWindow({
+    preloadPath: PRELOAD,
+    settings: settingsStore.get(),
+    autoShow: false,
+    onBoundsChange: (position) => settingsStore.update({ icon: position })
+  });
+  watchRenderer(iconWindow, 'icon');
+  iconWindow.on('show', repaintLens);
+  iconWindow.once('ready-to-show', () => {
+    if (gameRunning) revealLens(true);
+  });
+  iconWindow.on('closed', () => {
+    iconWindow = null;
+  });
 
   if (!SMOKE) {
     stopGameWatch = startGameWatch((status) => {

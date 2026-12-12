@@ -63,9 +63,8 @@ resizeStyle.textContent =
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {
-  // Permanent lens and Mini Guide surfaces are removed. Only on-demand panels
-  // are created in the host DOM.
-  if (name === 'icon' || name === 'tasks') continue;
+  // The permanent S lens is back. Mini Guide remains on-demand only.
+  if (name === 'tasks') continue;
   const host = document.createElement('div');
   host.className = 'sarn-surface';
   host.id = `sarn-${name}`;
