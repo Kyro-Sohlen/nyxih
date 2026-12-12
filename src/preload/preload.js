@@ -18,7 +18,13 @@ function listen(channel) {
 
 contextBridge.exposeInMainWorld('sarn', {
   platform: process.platform || 'win32',
-  getState: () => ipcRenderer.invoke('sarn:get-state'),
+  getState: () =>
+    ipcRenderer.invoke('sarn:get-state').catch(
+      () =>
+        new Promise((resolve) =>
+          setTimeout(() => resolve(ipcRenderer.invoke('sarn:get-state')), 1500)
+        )
+    ),
   setClickThrough: (value) => ipcRenderer.invoke('sarn:set-click-through', Boolean(value)),
   updateSettings: (patch) => ipcRenderer.invoke('sarn:settings:update', patch),
   inspectLog: () => ipcRenderer.invoke('sarn:log:inspect'),

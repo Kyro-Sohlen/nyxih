@@ -29,8 +29,7 @@ const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./uniqu
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
 
-const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';
-const FETCH_BATCH = 10;
+const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
 const LISTING_DEFAULT = 20;
 const LISTING_MAX = 30;
 
@@ -1621,6 +1620,25 @@ async function runSearch(item, specs, league, category, options = {}) {
 const OFFER_CACHE_MS = 2 * 60 * 1000;
 const offerCache = new Map();
 
+/**
+ * PoE's bulk-exchange page accepts the same exchange query as the API under
+ * ?q=. Without it the browser lands on an empty exchange page, which is why a
+ * currency price check looked like it had "not selected" the item.
+ */
+function exchangePageUrl(game, league, have, want) {
+  const site = gameConfig(game).site;
+  const exchangePath = game === 'poe2' ? 'exchange/poe2' : 'exchange';
+  const query = {
+    exchange: {
+      status: { option: 'online' },
+      have: [have],
+      want: [want],
+      minimum: 1
+    }
+  };
+  return `${site}/${exchangePath}/${encodeURIComponent(league || '')}?q=${encodeURIComponent(JSON.stringify(query))}`;
+}
+
 const round2 = (value) => Math.round(value * 100) / 100;
 
 /**
@@ -1699,8 +1717,7 @@ async function liveBuyOffers({ league, wantId, payId, cacheDir, game = 'poe1' })
   return result;
 }
 
-async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, game = 'poe1' } = {}) {
-  const name = item.baseType || item.name;
+async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, game = 'poe1' } = {}) {  const name = item.baseType || item.name;
   const [id, meta] = await Promise.all([
     currencyIdFor(name, { cacheDir, game }),
     currencyMetaFor(name, { cacheDir, game })
@@ -1857,7 +1874,7 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
                 quality: null,
                 mods: []
               })),
-              url: `https://www.pathofexile.com/trade/exchange/${encodeURIComponent(league || '')}`
+              url: exchangePageUrl(game, league, 'chaos', id)
             };
           }
         } catch {
@@ -1940,6 +1957,7 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
       return {
         ...base,
         total: live.total,
+        url: exchangePageUrl(game, league, payId, id),
         listings: liveListings,
         currency: {
           id,

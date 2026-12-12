@@ -275,6 +275,10 @@ function openManual() {
   ctx.manualFallback = false;
   ctx.manualReturn = false;
   draw();
+  setTimeout(() => {
+    const input = root.querySelector('[data-manual-query]');
+    if (input) input.focus();
+  }, 30);
 }
 
 async function editManual() {

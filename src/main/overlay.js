@@ -109,6 +109,9 @@ function createHost(preloadPath) {
     host = new BrowserWindow({
       ...OVERLAY_WINDOW_OPTS,
       show: false,
+      // Never become the OS foreground; PoE drops to 30 FPS when it loses
+      // foreground. Mouse interaction still works; explicit close returns game.
+      focusable: false,
       width: 1280,
       height: 720,
       backgroundColor: '#00000000',
@@ -190,8 +193,6 @@ function wireEvents() {
     host.setSkipTaskbar(true);
     host.setIgnoreMouseEvents(true);
     host.showInactive();
-    host.setAlwaysOnTop(true, 'screen-saver');
-    host.moveTop();
     flushSurfaces();
   });
   OverlayController.events.on('focus', () => {
@@ -213,6 +214,13 @@ function attachToTitle(title) {
   wireEvents();
   try {
     OverlayController.attachByTitle(host, title);
+    // The library hides the whole host when focus leaves. Sarn windows must stay
+    // open until an outside click, so replace that handler with a passive state.
+    host.removeAllListeners('blur');
+    host.on('blur', () => {
+      interactive = false;
+      setHostIgnoreMouse(true);
+    });
     attachedTitle = title;
     attached = true;
     host.setSkipTaskbar(true);
@@ -291,14 +299,6 @@ function releaseInteractive() {
   if (!attached) return;
   if (![...surfaces].some((surface) => surface.isVisible() && surface.interactive)) {
     interactive = false;
-    // A surface can hide because the user Alt-Tabbed away. Only hand focus
-    // back to the game if Sarn still owned focus at that moment; otherwise
-    // this yanks the user out of the application they switched to.
-    const hostHadFocus = Boolean(host && !host.isDestroyed() && host.isFocused());
-    if (!suppressFocusRestore && hostHadFocus) {
-      OverlayController.focusTarget();
-      if (focusRestore) focusRestore();
-    }
   }
 }
 
@@ -341,7 +341,6 @@ function showHost() {
   host.setSkipTaskbar(true);
   setHostIgnoreMouse(true);
   hostIgnoringMouse = true;
-  host.setAlwaysOnTop(true, 'screen-saver');
   repaintHost(20);
   repaintHost(180);
 }

@@ -94,8 +94,8 @@ function initUpdater() {
     return;
   }
 
-  updater.autoDownload = true;
-  updater.autoInstallOnAppQuit = true;
+  updater.autoDownload = false;
+  updater.autoInstallOnAppQuit = false;
 
   updater.on('checking-for-update', () => {
     setState({ status: 'checking', message: 'Checking for updates…' });
@@ -104,9 +104,12 @@ function initUpdater() {
     setState({
       status: 'available',
       availableVersion: info.version,
-      message: `Update ${info.version} is available — downloading…`,
+      message: `Update ${info.version} is available — open Settings to download it.`,
       percent: 0
     });
+    // Automatic checks only report availability. A manual Check/Download is
+    // the only path that starts a download.
+    if (installWanted) downloadUpdate().catch(() => {});
   });
   updater.on('update-not-available', () => {
     installWanted = false;
@@ -149,14 +152,16 @@ function initUpdater() {
     setState({ status: 'error', message: `Update error: ${error.message}` });
   });
 
-  // Check once after startup so the Settings button already knows the answer.
+  // Check once after startup and then every hour. Automatic checks never
+  // download or install; that stays a manual action in Settings.
   autoCheckTimer = setTimeout(() => {
     autoCheckTimer = null;
-    // A launch check is a full update: download and install automatically.
-    installWanted = true;
     checkForUpdates(false).catch(() => {});
   }, 5000);
+  setInterval(() => {
+    if (state.status === 'checking' || state.status === 'downloading' || state.status === 'downloaded') return;
+    checkForUpdates(false).catch(() => {});
+  }, 60 * 60 * 1000).unref?.();
 }
 
 module.exports = { initUpdater, checkForUpdates, installUpdate };
-

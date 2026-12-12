@@ -24,7 +24,7 @@ function updateCard(state) {
         <span class="eyebrow">Updates</span>
         <span class="chip" id="update-version">v${esc(state.version)}</span>
       </div>
-      <p class="small" id="update-status" style="margin:0">Checking for updates…</p>
+      <p class="small update-status" id="update-status" style="margin:0">Checking for updates…</p>
       <div class="row" style="margin-top:10px">
         <button class="btn" id="update-button" type="button">Check for updates</button>
       </div>
@@ -161,7 +161,7 @@ export function bind(panel, ctx) {
       dev: ['Installed build only', 'Updates apply to the installed version.'],
       idle: ['Check for updates', 'Not checked yet.'],
       checking: ['Checking…', 'Checking for updates…'],
-      available: ['Downloading…', `Update ${version} is available — downloading…`],
+      available: ['Download update', `Update ${version} is available — download it when ready.`],
       downloading: [
         'Downloading…',
         `Downloading ${version}… ${current.percent || 0}%`
@@ -172,7 +172,7 @@ export function bind(panel, ctx) {
     };
     const [label, status] = labels[current.status] || ['Check for updates', current.message || ''];
     updateButton.textContent = label;
-    updateButton.disabled = current.status === 'checking' || current.status === 'downloading' || current.status === 'available' || current.status === 'dev';
+    updateButton.disabled = current.status === 'checking' || current.status === 'downloading' || current.status === 'dev';
     updateStatus.textContent = status;
   };
 
@@ -188,7 +188,15 @@ export function bind(panel, ctx) {
         await window.sarn.updateInstall();
         return;
       }
-      if (current.status === 'checking' || current.status === 'downloading' || current.status === 'available') return;
+      if (current.status === 'available') {
+        try {
+          drawUpdate(await window.sarn.updateDownload());
+        } catch (error) {
+          drawUpdate({ ...current, status: 'error', message: error.message });
+        }
+        return;
+      }
+      if (current.status === 'checking' || current.status === 'downloading') return;
       try {
         drawUpdate(await window.sarn.updateCheck());
       } catch (error) {

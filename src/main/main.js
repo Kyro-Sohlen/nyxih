@@ -112,6 +112,7 @@ let campaignService = null;
 let tasksWindow = null;
 let noteWindow = null;
 let tasksPinned = Boolean(settingsStore.get().companion && settingsStore.get().companion.tasksPinned);
+let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
 
@@ -255,6 +256,17 @@ function setClickThrough(value, { focus = true } = {}) {
  * lens). The fallback shows the window with focusable temporarily off: a window that
  * cannot be focused cannot steal the game's foreground.
  */
+function beginExternalFocus() {
+  // A browser/file picker now owns the foreground. Keep this latched until Sarn
+  // or the game is deliberately activated, so closing Sarn cannot reclaim focus.
+  externalFocusHold = 1;
+}
+
+function endExternalFocus() {
+  // Intentionally persistent; cleared by showCompanion/openPriceCheck/openRegex
+  // or when the game focus watcher reports the game active again.
+}
+
 function presentCompanion() {
   if (!companionWindow || companionWindow.isDestroyed()) return;
   if (!companionWindow.isVisible()) {
@@ -307,6 +319,9 @@ function clearGameBlurTimer() {
 }
 
 function hideSurfacesForGameBlur() {
+  // Active Sarn windows stay open. They are closed only by an outside click or
+  // their own X button. Mini guide/regex are explicitly exempt from click-away.
+  return;
   // The regex palette is a deliberate, explicitly-closed surface. A game focus
   // blip after Ctrl+F/Ctrl+V used to hide the whole overlay, including the S;
   // the next click then looked like a reload/animation. Keep it visible until
@@ -320,9 +335,13 @@ function hideSurfacesForGameBlur() {
   }
   if (gameRunning && !gameFocused && !sarnWindowFocused()) {
     for (const win of [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow]) {
-      if (win && !win.isDestroyed() && win.isVisible()) win.hide();
+      if (!win || win.isDestroyed() || !win.isVisible()) continue;
+      // Mini mode is pinned on purpose: the task panel and S must stay visible
+      // even though the panel itself never takes focus.
+      if (tasksPinned && win === tasksWindow) continue;
+      win.hide();
     }
-    hideLensNow();
+    if (!tasksPinned) hideLensNow();
   }
 }
 
@@ -412,7 +431,10 @@ function revealLens(force = false) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
   }
-  if (!iconWindow.isVisible()) iconWindow.showInactive();
+  // Companion open/close and game-focus changes call this repeatedly. Repainting
+  // an already-visible lens makes it visibly vibrate for one frame.
+  if (iconWindow.isVisible()) return;
+  iconWindow.showInactive();
   // Force a fresh frame after showInactive; Windows can otherwise present the
   // transparent lens as an empty white circle until the next paint.
   repaintLens();
@@ -460,8 +482,9 @@ function showCompanion() {
   // game's fullscreen state and reveal the taskbar/Start menu. showInactive() draws
   // the panel; the first real click inside it focuses it as usual.
   if (clickThrough) setClickThrough(false, { focus: false });
-  if (tasksPinned) hideTasks();
+  externalFocusHold = 0;
   presentCompanion();
+  overlay.reactivate();
   if (companionWindow && !companionWindow.isDestroyed()) {
     writeHotkeyDebug({
       event: 'companion-show',
@@ -484,6 +507,7 @@ function hideCompanion({ refocusGame = true } = {}) {
   // That timer must not fire after we deliberately close the panel.
   clearGameBlurTimer();
   companionWindow.hide();
+  overlay.setPassive();
   // Pinned mode: closing the full panel hands over to the mini task panel.
   if (tasksPinned) showTasks();
   // Closing the panel returns you to the game; the S must not vanish while
@@ -499,11 +523,9 @@ function hideCompanion({ refocusGame = true } = {}) {
   // Windows gives the game focus, leaving an invisible Sarn window as foreground
   // and the lens hidden forever.
   if (refocusGame && !SMOKE && gameRunning && !gameFocused) {
-    focusGame().then((result) => {
-      if (!result.ok) return;
-      gameFocused = true;
-      syncLensVisibility();
-    });
+    overlay.releaseToGame();
+    gameFocused = true;
+    syncLensVisibility();
   }
   broadcast();
 }
@@ -518,7 +540,9 @@ function openNoteWindow(payload = {}) {
   if (noteWindow && !noteWindow.isDestroyed()) {
     if (noteWindow.isMinimized()) noteWindow.restore();
     noteWindow.webContents.send('sarn:note:data', note);
-    revealWindow(noteWindow, { focus: true });
+    revealWindow(noteWindow, { focus: false });
+    externalFocusHold = 0;
+    overlay.reactivate();
     return noteWindow;
   }
 
@@ -543,7 +567,8 @@ function openNoteWindow(payload = {}) {
   });
   noteWindow.once('ready-to-show', () => {
     if (!noteWindow || noteWindow.isDestroyed()) return;
-    revealWindow(noteWindow, { focus: true });
+    revealWindow(noteWindow, { focus: false });
+    overlay.reactivate();
   });
   noteWindow.webContents.once('did-finish-load', () => {
     if (noteWindow && !noteWindow.isDestroyed()) noteWindow.webContents.send('sarn:note:data', note);
@@ -578,10 +603,7 @@ function pushTasksState() {
 }
 
 function showTasks() {
-  const panel = ensureTasksWindow();
-  pushTasksState();
-  revealWindow(panel, { focus: false });
-  revealLens();
+  // Mini Guide removed.
 }
 
 function hideTasks() {
@@ -591,17 +613,9 @@ function hideTasks() {
 }
 
 function setTasksPinned(value) {
-  tasksPinned = Boolean(value);
-  settingsStore.update({ companion: { tasksPinned } });
-  if (tasksPinned) {
-    showTasks();
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      companionWindow.hide();
-    }
-    syncLensVisibility();
-  } else {
-    hideTasks();
-  }
+  tasksPinned = false;
+  settingsStore.update({ companion: { tasksPinned: false } });
+  hideTasks();
   broadcast();
   return snapshot();
 }
@@ -781,6 +795,8 @@ async function openPriceCheck(options = {}) {
   // the pointer enters. Taking focus here causes the game/overlay flicker.
   revealWindow(win, { focus: false });
   revealLens();
+  externalFocusHold = 0;
+  overlay.reactivate();
   // Do not call moveTop() here: on Windows it can activate the popup and take focus
   // from the game, which makes a second Alt+D fail to copy. alwaysOnTop already
   // keeps it above the game.
@@ -816,6 +832,11 @@ function closePrice() {
   if (!priceWindow || priceWindow.isDestroyed()) return;
   clearGameBlurTimer();
   priceWindow.hide();
+  overlay.setPassive();
+  if (gameRunning && !gameFocused && externalFocusHold === 0) {
+    overlay.releaseToGame();
+    gameFocused = true;
+  }
   syncLensVisibility({ delayHide: 260 });
 }
 
@@ -840,7 +861,14 @@ function closeRegexPalette() {
   if (!regexPaletteWindow || regexPaletteWindow.isDestroyed()) return;
   clearGameBlurTimer();
   regexPaletteWindow.hide();
+  overlay.setPassive();
+  // Explicit close returns to the game; outside clicks never reach this path.
+  if (gameRunning && !gameFocused) {
+    overlay.releaseToGame();
+    gameFocused = true;
+  }
   syncLensVisibility({ delayHide: 220 });
+  broadcast();
 }
 
 function openRegexPalette() {
@@ -856,6 +884,8 @@ function openRegexPalette() {
   const regexCount = library.list('regex').length;
   win.setBounds({ height: Math.min(720, Math.max(360, 90 + regexCount * 38)) });
   revealWindow(win, { focus: false });
+  externalFocusHold = 0;
+  overlay.reactivate();
   win.webContents.send('sarn:regex:refresh');
   writeHotkeyDebug({ event: 'regex-palette' });
 }
@@ -875,9 +905,6 @@ async function pasteRegex(id) {
   await new Promise((resolve) => setTimeout(resolve, 55));
   const sent = sendCtrlV();
   writeHotkeyDebug({ event: 'regex-paste', name: entry.name, sent });
-  // Keep the palette interactive. Returning focus to the game leaves every
-  // subsequent mousedown racing activation, which swallowed the 3rd+ clicks.
-  setTimeout(() => overlay.reactivate(), 120).unref?.();
   return { ok: sent, name: entry.name };
 }
 
@@ -1075,6 +1102,43 @@ async function start() {
     }
     const insideWindow = (win, pad = 0) => pointInWindow(win, cursor, pad);
 
+    // Any click inside a Sarn window activates it; clicks on the S lens are
+    // handled by the drag/up path. A click outside every main window closes the
+    // active windows without focusing the game. Regex mini and mini guide are
+    // exempt: they stay until their own X.
+    const insideSarn =
+      insideWindow(companionWindow, 2) ||
+      insideWindow(priceWindow, 2) ||
+      insideWindow(noteWindow, 2) ||
+      insideWindow(regexPaletteWindow, 2) ||
+      insideWindow(tasksWindow, 2) ||
+      insideWindow(iconWindow, 2);
+    if (insideSarn) {
+      externalFocusHold = 0;
+      if (!overlay.isOverlayFocused()) overlay.reactivate();
+      return;
+    }
+    const activeWindows = [companionWindow, priceWindow, noteWindow, regexPaletteWindow].filter(
+      (win) => win && !win.isDestroyed() && win.isVisible()
+    );
+    if (activeWindows.length) {
+      const sarnOwnedMouse = overlay.isOverlayFocused();
+      if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
+        hideCompanion({ refocusGame: false });
+      }
+      if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) closePrice();
+      if (noteWindow && !noteWindow.isDestroyed() && noteWindow.isVisible()) noteWindow.hide();
+      if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
+        closeRegexPalette();
+      }
+      overlay.setPassive();
+      // The click was outside Sarn. If Sarn owned the mouse, that click was aimed
+      // at the game and must focus it once. If Sarn was passive, Chrome/desktop
+      // already owns the click; never steal it back.
+      if (externalFocusHold === 0) overlay.releaseToGame();
+      return;
+    }
+
     // Awakened/EE2 WidgetAreaTracker: pointer inside a surface activates the
     // overlay before the click is dispatched.
     if (overlay.isAttached()) {
@@ -1128,7 +1192,7 @@ async function start() {
         !insideWindow(iconWindow, 2) &&
         !insideWindow(noteWindow)
       ) {
-        hideCompanion();
+        hideCompanion({ refocusGame: false });
       }
     }
   });
@@ -1136,13 +1200,13 @@ async function start() {
   onMouseMove(() => {
     const cursor = screen.getCursorScreenPoint();
     if (overlay.isDomDragging()) return;
+    // Chrome, a folder picker or another external dialog owns the foreground.
+    // Do not yank focus back to the game while the user is interacting there.
+    if (externalFocusHold > 0) return;
     if (overlay.isAttached()) {
       const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
-      if (hit) {
-        overlay.reactivate();
-      } else if (overlay.isInteractive()) {
-        overlay.setPassive({ focusGame: true });
-      }
+      if (hit) overlay.reactivate();
+      else if (overlay.isInteractive()) overlay.setPassive();
     }
     if (!lensDrag) return;
     const dx = cursor.x - lensDrag.startX;
@@ -1171,10 +1235,14 @@ async function start() {
     openNote: openNoteWindow,
     closeNote: () => {
       if (noteWindow && !noteWindow.isDestroyed()) noteWindow.hide();
+      overlay.setPassive();
     },
     moveIcon,
     closePrice,
     campaign: () => campaignService,
+    beginExternalFocus,
+    endExternalFocus,
+    passiveOverlay: () => overlay.setPassive(),
     tasksPin: setTasksPinned,
     tasksRefresh: () => {
       campaignService?.refresh();
@@ -1233,27 +1301,15 @@ async function start() {
     }
   });
   campaignService.start();
-  if (tasksPinned) showTasks();
-
-  iconWindow = createIconWindow({
-    preloadPath: PRELOAD,
-    settings: settingsStore.get(),
-    autoShow: gameRunning,
-    onBoundsChange: (position) => settingsStore.update({ icon: position })
-  });
-  watchRenderer(iconWindow, 'icon');
-  iconWindow.on('show', repaintLens);
-  iconWindow.once('ready-to-show', () => {
-    if (gameFocused) revealLens();
-  });
-  iconWindow.on('closed', () => {
-    iconWindow = null;
-  });
+  // The permanent S lens and Mini Guide are intentionally removed. Companion
+  // is opened on demand with its hotkey; no always-on Sarn surface remains.
+  iconWindow = null;
 
   if (!SMOKE) {
     stopGameWatch = startGameWatch((status) => {
       gameRunning = status.running;
       gameFocused = status.focused;
+      if (status.focused) externalFocusHold = 0;
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
         const title = findOverlayTitle(status.game);

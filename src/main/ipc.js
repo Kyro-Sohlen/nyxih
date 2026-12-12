@@ -142,7 +142,11 @@ function registerIpc(ctx) {
 
   ipcMain.handle('sarn:open-external', (_event, url) => {
     if (typeof url !== 'string' || !/^https:\/\/[^\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };
-    shell.openExternal(url);
+    ctx.beginExternalFocus?.();
+    ctx.passiveOverlay?.();
+    Promise.resolve(shell.openExternal(url)).finally(() => {
+      setTimeout(() => ctx.endExternalFocus?.(), 3000);
+    });
     return { ok: true };
   });
 
@@ -233,22 +237,27 @@ function registerIpc(ctx) {
 
   ipcMain.handle('sarn:library:choose', async () => {
     const settings = ctx.settings.get();
-    const result = await dialog.showOpenDialog(getWindow(), {
-      title: 'Choose the Sarn notes and regex folder',
-      defaultPath: settings.libraryPath || library.root(),
-      properties: ['openDirectory', 'createDirectory']
-    });
-    if (result.canceled || !result.filePaths || !result.filePaths[0]) {
-      return { ok: false, canceled: true, path: library.root() };
+    ctx.beginExternalFocus?.();
+    try {
+      const result = await dialog.showOpenDialog(getWindow(), {
+        title: 'Choose the Sarn notes and regex folder',
+        defaultPath: settings.libraryPath || library.root(),
+        properties: ['openDirectory', 'createDirectory']
+      });
+      if (result.canceled || !result.filePaths || !result.filePaths[0]) {
+        return { ok: false, canceled: true, path: library.root() };
+      }
+      const chosen = result.filePaths[0];
+      ctx.settings.update({ libraryPath: chosen });
+      library.configure(chosen, { migrateLegacy: false });
+      watchLibraries();
+      broadcastLibrary('notes');
+      broadcastLibrary('regex');
+      onSettingsChanged?.();
+      return { ok: true, path: library.root() };
+    } finally {
+      ctx.endExternalFocus?.();
     }
-    const chosen = result.filePaths[0];
-    ctx.settings.update({ libraryPath: chosen });
-    library.configure(chosen, { migrateLegacy: false });
-    watchLibraries();
-    broadcastLibrary('notes');
-    broadcastLibrary('regex');
-    onSettingsChanged?.();
-    return { ok: true, path: library.root() };
   });
 
   watchLibraries();
