@@ -1,0 +1,15 @@
+{
+  "name": "sarn",
+  "productName": "Sarn",
+  "version": "0.80.75",
+  "private": true,
+  "description": "Campaign companion & price lens for Path of Exile 1 & 2",
+  "license": "GPL-3.0-only",
+  "author": "Sarn contributors",
+  "main": "src/main/main.js",
+  "dependencies": {
+    "electron-overlay-window": "^5.0.1",
+    "electron-updater": "^6.8.11",
+    "uiohook-napi": "^1.5.5"
+  }
+}

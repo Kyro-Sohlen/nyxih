@@ -1,0 +1,525 @@
+/* Small always-on-top window styles: the lens button and the price popup. */
+
+/* ---------- lens ---------- */
+
+.icon-body {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.icon-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lens {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 196, 141, 0.8);
+  background:
+    radial-gradient(120% 120% at 30% 18%, rgba(255, 255, 255, 0.14), transparent 55%),
+    radial-gradient(140% 140% at 50% 120%, #33291a, #100e0a 72%);
+  /* Only inset shadows: an outer glow is clipped by the 56×56 window and shows up
+     as a rectangular halo around the circle. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
+}
+
+.lens:hover {
+  border-color: #f0d9a6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(224, 196, 141, 0.35);
+}
+
+.lens:active {
+  transform: scale(0.94);
+}
+
+.lens-mark {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: #f2dcae;
+  display: block;
+  line-height: 1;
+  transform: translateY(-1px);
+  text-shadow: 0 1px 8px rgba(201, 169, 106, 0.55);
+}
+
+.lens.is-open {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.4), 0 8px 26px rgba(201, 169, 106, 0.35);
+}
+
+.lens.is-open .lens-mark {
+  color: #fff4dc;
+}
+
+/* ---------- price popup ---------- */
+
+.popup-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-radius: 16px;
+}
+
+.popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 6px;
+  -webkit-app-region: drag;
+}
+
+.popup-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.popup-close {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--faint);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  color: var(--text);
+  border-color: var(--stroke);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.popup-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 2px 12px 12px;
+}
+
+/* The item card stays pinned; the stat filters and listings scroll under it. */
+.price-fixed {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.price-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.price-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.price-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Popup cards are slightly tighter than the companion panel's. */
+.popup-body .card {
+  padding: 10px 11px;
+}
+
+.popup-body .stack {
+  gap: 8px;
+}
+
+.popup-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.popup-foot .btn {
+  height: 26px;
+  font-size: 11.5px;
+}
+
+.popup-foot .btn[hidden] {
+  display: none;
+}
+
+.found-line {
+  margin: 8px 0 0;
+  color: var(--good, #7fbf6a);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+
+.price .coin {
+  width: 18px;
+  height: 18px;
+  margin-left: 0;
+}
+
+.stat-range-fields {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.popup-foot .btn.is-dirty {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px rgba(200, 168, 96, 0.35) inset;
+}
+
+.popup-foot .btn:disabled {
+  opacity: 0.5;
+}
+
+.popup-actions .chip-btn {
+  cursor: pointer;
+  border-color: var(--stroke);
+}
+
+.popup-actions #league-chip {
+  height: 16px;
+  padding: 0 6px;
+  font-size: 9px;
+}
+
+.popup-actions #league-chip::after {
+  margin-left: 3px;
+  font-size: 8px;
+}
+
+.popup-actions .chip-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.popup-actions .chip-btn::after {
+  content: '▾';
+  margin-left: 5px;
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.league-menu {
+  position: absolute;
+  top: 34px;
+  right: 14px;
+  z-index: 20;
+  min-width: 150px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stroke);
+  background: #11131a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+  transform-origin: top right;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.league-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.league-item {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.league-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.league-item.is-current {
+  color: var(--brass-bright);
+  background: rgba(200, 168, 96, 0.12);
+}
+
+.league-empty {
+  padding: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-actions {
+  margin-top: 10px;
+}
+
+.stat-actions .btn {
+  width: 100%;
+}
+
+.stat-actions .btn.is-dirty {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px rgba(200, 168, 96, 0.35) inset;
+}
+
+/* Footer actions sit on the right; the Search button is compact and centred. */
+.popup-foot {
+  justify-content: flex-end;
+}
+
+.stat-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.stat-actions .btn {
+  width: auto;
+  min-width: 132px;
+  height: 30px;
+  padding: 0 18px;
+  justify-content: center;
+  text-align: center;
+}
+
+.stat-number.is-custom {
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+
+.currency-offers {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.currency-offers li {
+  padding: 2px 0;
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 34px;
+}
+
+.sibling-head {
+  margin: 14px 0 4px;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sibling-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sibling {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.sibling-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: 0 0 24px;
+}
+
+.sibling-name {
+  flex: 1;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sibling-price {
+  color: var(--brass-bright);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.currency-head {
+  align-items: flex-start;
+}
+
+.currency-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.currency-side {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.currency-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.currency-title-row .item-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+
+.currency-title-row .item-price {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.item-price strong {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.coin {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  vertical-align: -0.18em;
+}
+
+.trend.up {
+  color: #7fbf6a;
+}
+
+.trend.down {
+  color: #d97b6c;
+}
+
+/* stats | base switch: the two search modes of the price check. */
+.mode-switch {
+  position: relative;
+  display: inline-flex;
+  width: 102px;
+  height: 21px;
+  padding: 2px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mode-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: 17px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 168, 96, 0.45);
+  background: rgba(200, 168, 96, 0.22);
+  transition: transform 140ms ease;
+}
+
+.mode-thumb.is-base {
+  transform: translateX(100%);
+}
+
+.mode-option {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.mode-option.is-active {
+  color: var(--text);
+}
+
+/* Number fields: no spinner arrows (they do not fit the small stat fields). */
+.stat-number::-webkit-outer-spin-button,
+.stat-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stat-number {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

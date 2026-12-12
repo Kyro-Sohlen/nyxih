@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/tasks.css" />
+    <title>Sarn — Tasks</title>
+  </head>
+  <body>
+    <div class="tasks-shell" id="tasks-shell">
+      <header class="tasks-head">
+        <div class="tasks-title">
+          <span class="tasks-title-label">Tasks</span>
+        </div>
+        <div class="tasks-tools">
+          <button class="tasks-btn" data-action="refresh" title="Refresh area guidance">↻</button>
+          <button class="tasks-btn" data-action="expand" title="Open the Companion">⤢</button>
+          <button class="tasks-btn" data-action="unpin" title="Hide the task panel" aria-label="Hide the task panel">✕</button>
+        </div>
+      </header>
+      <ul class="tasks-list" id="tasks-list"></ul>
+    </div>
+    <script src="./js/tasks.js"></script>
+  </body>
+</html>
