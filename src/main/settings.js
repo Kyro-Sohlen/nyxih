@@ -29,6 +29,8 @@ const DEFAULTS = {
   companion: { closeOnClickAway: true, tasksPinned: false },
   // Pinned mini task panel position (per machine).
   tasks: { x: null, y: null },
+  // Standalone Sarn Mini timer window position.
+  miniTimer: { x: null, y: null },
   // Price popup, note editor and regex palette remember their last screen position.
   price: { x: null, y: null },
   regexPalette: { x: null, y: null, width: 300, height: 390 },

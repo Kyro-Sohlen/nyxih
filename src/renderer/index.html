@@ -82,6 +82,10 @@
         <path d="M6 3h9l4 4v14H6z" />
         <path d="M15 3v5h5M9 12h7M9 16h7" />
       </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="7" />
+        <path d="M12 9v4l3 2M9 2h6M12 2v4" />
+      </symbol>
     </svg>
 
     <div class="shell">
@@ -96,6 +100,9 @@
           </button>
           <button class="rail-btn" data-view="notes" title="Notes" aria-label="Notes">
             <svg class="icon"><use href="#i-notes" /></svg>
+          </button>
+          <button class="rail-btn" data-view="mini" title="Sarn Mini" aria-label="Sarn Mini">
+            <svg class="icon"><use href="#i-timer" /></svg>
           </button>
           <button class="rail-btn" data-view="settings" title="Settings" aria-label="Settings">
             <svg class="icon"><use href="#i-settings" /></svg>
@@ -122,6 +129,9 @@
           <section class="view is-active" data-view-panel="feed" id="view-feed"></section>
           <section class="view" data-view-panel="regex" id="view-regex" hidden></section>
           <section class="view" data-view-panel="notes" id="view-notes" hidden></section>
+          <section class="view" data-view-panel="mini" id="view-mini" hidden></section>
+          <section class="view" data-view-panel="mini-categories" id="view-mini-categories" hidden></section>
+          <section class="view" data-view-panel="mini-runs" id="view-mini-runs" hidden></section>
           <section class="view" data-view-panel="settings" id="view-settings" hidden></section>
         </div>
 

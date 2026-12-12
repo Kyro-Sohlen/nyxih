@@ -63,8 +63,6 @@ resizeStyle.textContent =
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {
-  // The permanent S lens is back. Mini Guide remains on-demand only.
-  if (name === 'tasks') continue;
   const host = document.createElement('div');
   host.className = 'sarn-surface';
   host.id = `sarn-${name}`;
@@ -140,7 +138,7 @@ function attachSurfaceControls(host, name, body) {
   const handle =
     name === 'regex'
       ? body
-      : body.querySelector('.popup-head, .note-head, .tasks-head, .topbar, .palette-title');
+      : body.querySelector('.popup-head, .note-head, .tasks-head, .timer-head, .topbar, .palette-title');
 
   function beginMove(event) {
     if (event.button !== 0) return;

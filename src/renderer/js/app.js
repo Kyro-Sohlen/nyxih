@@ -2,9 +2,33 @@ import { esc, toast, debounce } from './lib.js';
 import * as feedView from './views/feed.js';
 import * as settingsView from './views/settings.js';
 import { regexView, notesView } from './views/library.js';
+import {
+  render as renderMini,
+  bind as bindMini,
+  renderRuns as renderMiniRuns,
+  bindRuns as bindMiniRuns,
+  renderCategories as renderMiniCategories,
+  bindCategories as bindMiniCategories
+} from './views/mini.js';
 
-const VIEWS = { feed: feedView, regex: regexView, notes: notesView, settings: settingsView };
-const TITLES = { feed: 'Companion', regex: 'Regex', notes: 'Notes', settings: 'Settings' };
+const VIEWS = {
+  feed: feedView,
+  regex: regexView,
+  notes: notesView,
+  mini: { render: renderMini, bind: bindMini },
+  'mini-categories': { render: renderMiniCategories, bind: bindMiniCategories },
+  'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
+  settings: settingsView
+};
+const TITLES = {
+  feed: 'Companion',
+  regex: 'Regex',
+  notes: 'Notes',
+  mini: 'Sarn Mini',
+  'mini-categories': 'Timer categories',
+  'mini-runs': 'Saved timers',
+  settings: 'Settings'
+};
 const HOTKEY_NAMES = {
   toggleClickThrough: 'click-through',
   toggleVisibility: 'show / hide overlay',
@@ -18,11 +42,15 @@ const panels = {
   feed: document.getElementById('view-feed'),
   regex: document.getElementById('view-regex'),
   notes: document.getElementById('view-notes'),
+  mini: document.getElementById('view-mini'),
+  'mini-categories': document.getElementById('view-mini-categories'),
+  'mini-runs': document.getElementById('view-mini-runs'),
   settings: document.getElementById('view-settings')
 };
 
 const ctx = {
   state: null,
+  mini: null,
   campaign: null,
   tracker: null,
   log: null,
@@ -60,14 +88,12 @@ function renderChrome() {
   document.getElementById('game-label').textContent =
     settings.gameProfile === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2';
   document.getElementById('view-title').textContent = TITLES[ctx.view] || 'Sarn';
-  const pinned = Boolean(settings.companion && settings.companion.tasksPinned);
+  const pinned = ctx.view === 'mini' || ctx.view === 'mini-runs';
   const pinButton = document.getElementById('btn-pin');
   if (pinButton) {
     pinButton.classList.toggle('is-on', pinned);
     pinButton.setAttribute('aria-pressed', String(pinned));
-    pinButton.title = pinned
-      ? 'Unpin the mini task panel'
-      : 'Pin the mini task panel — stays visible when the companion is closed';
+    pinButton.title = 'Open Sarn Mini';
   }
   document.getElementById('status-version').textContent = `v${ctx.state.version}`;
 
@@ -112,6 +138,7 @@ function renderActive() {
 function applyState(next, { renderView = false } = {}) {
   const previousGame = ctx.state && ctx.state.settings.gameProfile;
   ctx.state = next;
+  if (next.mini) ctx.mini = next.mini;
   renderChrome();
   if (renderView || previousGame !== next.settings.gameProfile) renderActive();
 }
@@ -401,15 +428,7 @@ function bindChrome() {
   document.getElementById('btn-refresh')?.addEventListener('click', () => refresh());
 
   const pinButton = document.getElementById('btn-pin');
-  pinButton?.addEventListener('click', async () => {
-    await togglePinned();
-    const pinned = Boolean(ctx.state.settings.companion && ctx.state.settings.companion.tasksPinned);
-    pinButton.classList.toggle('is-on', pinned);
-    pinButton.setAttribute('aria-pressed', String(pinned));
-    pinButton.title = pinned
-      ? 'Unpin the mini task panel'
-      : 'Pin the mini task panel — stays visible when the companion is closed';
-  });
+  pinButton?.addEventListener('click', () => setView('mini'));
 
   // Escape is the panic hatch: whatever state you are in, hand the mouse back.
   document.addEventListener('keydown', (event) => {
@@ -424,6 +443,11 @@ function bindChrome() {
 
 async function boot() {
   ctx.state = await window.sarn.getState();
+  ctx.mini = ctx.state.mini;
+  ctx.setView = setView;
+  ctx.renderActive = renderActive;
+  ctx.miniRunId = null;
+  ctx.miniRunPreset = 'all';
   ctx.campaign = await window.sarn.getCampaign(ctx.state.settings.gameProfile);
   await loadTracker();
 
@@ -462,6 +486,15 @@ window.sarn.onState((next) => {
     });
   }
 });
+
+window.sarn.onMiniState((next) => {
+  ctx.mini = next;
+  // Do not rebuild the Start-new dialog under the player's cursor.
+  if (ctx.view === 'mini' && ctx.miniDialogOpen) return;
+  if (ctx.view === 'mini' || ctx.view === 'mini-runs') renderActive();
+});
+
+window.sarn.onMiniOpen(() => setView('mini'));
 
 window.sarn.onRefresh(() => refresh());
 

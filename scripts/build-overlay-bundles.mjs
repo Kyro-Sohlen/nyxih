@@ -7,6 +7,7 @@ const surfaces = [
   ['icon', 'icon.html'],
   ['regex', 'regex-palette.html'],
   ['tasks', 'tasks.html'],
+  ['timer', 'timer.html'],
   ['note', 'note.html'],
   ['companion', 'index.html'],
   ['price', 'price.html']

@@ -161,6 +161,13 @@ function registerIpc(ctx) {
     return true;
   });
 
+  ipcMain.handle('sarn:mini:get', () => ctx.miniState?.() || null);
+  ipcMain.handle('sarn:mini:command', (_event, payload) => ctx.miniCommand?.(payload) || null);
+  ipcMain.handle('sarn:mini:open', () => {
+    ctx.openMini?.();
+    return true;
+  });
+
   ipcMain.handle('sarn:companion:toggle', () => {
     ctx.toggleCompanion?.();
     return true;

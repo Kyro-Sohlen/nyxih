@@ -41,6 +41,7 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 const settingsStore = require('./settings');
+const mini = require('./mini');
 const library = require('./library');
 const tradeHttp = require('./trade/http');
 const { copyHoveredItem, sendCtrlF, sendCtrlV, stop: stopInput, available: inputAvailable, prepare: prepareInput, onMouseDown, onMouseUp, onMouseMove } = require('./input');
@@ -50,10 +51,11 @@ const {
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
+  createTasksWindow,
+  createTimerWindow,
   createNoteWindow,
   createPriceWindow,
   createRegexPaletteWindow,
-  createTasksWindow,
   positionNearCursor,
   fitPriceWindow,
   placeOnDisplay,
@@ -110,8 +112,9 @@ let gameFocused = SMOKE;
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
+let timerWindow = null;
 let noteWindow = null;
-let tasksPinned = Boolean(settingsStore.get().companion && settingsStore.get().companion.tasksPinned);
+let tasksPinned = false;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
@@ -130,8 +133,9 @@ function snapshot() {
     electron: process.versions.electron,
     clickThrough,
     companionOpen: Boolean(companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()),
-    inputAvailable: inputAvailable(),
     hotkeyFailures,
+    inputAvailable: inputAvailable(),
+    mini: mini.state(),
     platform: process.platform,
     poe2Matrix: POE2_MATRIX,
     settings: settingsStore.get()
@@ -139,7 +143,9 @@ function snapshot() {
 }
 
 function liveWindows() {
-  return [companionWindow, iconWindow, priceWindow].filter((win) => win && !win.isDestroyed());
+  return [companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow].filter(
+    (win) => win && !win.isDestroyed()
+  );
 }
 
 function broadcast() {
@@ -282,7 +288,7 @@ function presentCompanion() {
 }
 
 function overlayVisible() {
-  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow].some(
+  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -306,7 +312,7 @@ function sarnWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -336,9 +342,7 @@ function hideSurfacesForGameBlur() {
   if (gameRunning && !gameFocused && !sarnWindowFocused()) {
     for (const win of [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow]) {
       if (!win || win.isDestroyed() || !win.isVisible()) continue;
-      // Mini mode is pinned on purpose: the task panel and S must stay visible
-      // even though the panel itself never takes focus.
-      if (tasksPinned && win === tasksWindow) continue;
+      // Mini surfaces are managed by applyMiniSurfaces(), not by this legacy flag.
       win.hide();
     }
     // The S lens is permanent only while the game is focused or a Sarn panel
@@ -352,6 +356,7 @@ function scheduleGameBlurHide() {
   gameBlurTimer = setTimeout(() => {
     gameBlurTimer = null;
     hideSurfacesForGameBlur();
+    applyMiniSurfaces();
   }, 350);
 }
 
@@ -377,7 +382,8 @@ function suspendForCapture() {
     ['price', priceWindow],
     ['note', noteWindow],
     ['regex', regexPaletteWindow],
-    ['icon', iconWindow]
+    ['icon', iconWindow],
+    ['timer', timerWindow]
   ];
   for (const [name, win] of surfaces) {
     if (!win || win.isDestroyed() || !win.isVisible()) continue;
@@ -395,7 +401,8 @@ function resumeAfterCapture() {
     ['tasks', tasksWindow],
     ['price', priceWindow],
     ['note', noteWindow],
-    ['regex', regexPaletteWindow]
+    ['regex', regexPaletteWindow],
+    ['timer', timerWindow]
   ];
   for (const [name, win] of restore) {
     if (!previous[name] || !win || win.isDestroyed()) continue;
@@ -499,6 +506,7 @@ function showCompanion() {
   // The lens stays as the way back in while the panel is open, even though the
   // panel now owns focus and gameFocused is false.
   syncLensVisibility();
+  applyMiniSurfaces();
   broadcast();
 }
 
@@ -510,8 +518,7 @@ function hideCompanion({ refocusGame = true } = {}) {
   clearGameBlurTimer();
   companionWindow.hide();
   overlay.setPassive();
-  // Pinned mode: closing the full panel hands over to the mini task panel.
-  if (tasksPinned) showTasks();
+  // Mini surfaces are applied at the end of this function.
   // Closing the panel returns you to the game; the S must not vanish while
   // Windows is still handing focus back. The blur watcher will hide it only if
   // focus actually goes to another app.
@@ -529,6 +536,7 @@ function hideCompanion({ refocusGame = true } = {}) {
     gameFocused = true;
     syncLensVisibility();
   }
+  applyMiniSurfaces();
   broadcast();
 }
 
@@ -605,7 +613,17 @@ function pushTasksState() {
 }
 
 function showTasks() {
-  // Mini Guide removed.
+  if (!gameRunning && !SMOKE) return;
+  const win = ensureTasksWindow();
+  if (!win || win.isDestroyed()) return;
+  pushTasksState();
+  revealWindow(win, { focus: false });
+  overlay.reactivate();
+  try {
+    win.setAlwaysOnTop?.(true, 'screen-saver');
+  } catch {
+    /* surface */
+  }
 }
 
 function hideTasks() {
@@ -614,10 +632,66 @@ function hideTasks() {
   syncLensVisibility({ delayHide: 260 });
 }
 
+function showTimer() {
+  if (!gameRunning && !SMOKE) return;
+  if (!timerWindow || timerWindow.isDestroyed()) {
+    timerWindow = createTimerWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ miniTimer: bounds }),
+      anchor: iconWindow && !iconWindow.isDestroyed() ? iconWindow.getBounds() : null
+    });
+    watchRenderer(timerWindow, 'timer');
+    timerWindow.on('closed', () => {
+      timerWindow = null;
+    });
+  }
+  revealWindow(timerWindow, { focus: false });
+  overlay.reactivate();
+  try {
+    timerWindow.webContents.send('sarn:mini:state', mini.state());
+  } catch {
+    /* surface */
+  }
+}
+
+function hideTimer() {
+  if (timerWindow && !timerWindow.isDestroyed()) timerWindow.hide();
+}
+
+function miniPanelActive() {
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow].some(
+    (win) => win && !win.isDestroyed() && win.isVisible()
+  );
+}
+
+/** Apply the two independent Mini surfaces without touching the lens. */
+function applyMiniSurfaces() {
+  const state = mini.state();
+  const active = gameRunning && (gameFocused || miniPanelActive());
+  if (state.guideOn && active) showTasks();
+  else hideTasks();
+  if (state.timerOn && active) showTimer();
+  else hideTimer();
+  pushMiniState();
+}
+
+function pushMiniState() {
+  const state = mini.state();
+  for (const win of [companionWindow, timerWindow]) {
+    if (!win || win.isDestroyed()) continue;
+    try {
+      win.webContents.send('sarn:mini:state', state);
+    } catch {
+      /* surface */
+    }
+  }
+}
+
 function setTasksPinned(value) {
-  tasksPinned = false;
-  settingsStore.update({ companion: { tasksPinned: false } });
-  hideTasks();
+  // The old Mini button now controls the always-on area guide switch.
+  mini.setGuide(Boolean(value));
+  applyMiniSurfaces();
   broadcast();
   return snapshot();
 }
@@ -840,6 +914,7 @@ function closePrice() {
     gameFocused = true;
   }
   syncLensVisibility({ delayHide: 260 });
+  applyMiniSurfaces();
 }
 
 /* ---------------- regex palette ---------------- */
@@ -870,6 +945,7 @@ function closeRegexPalette() {
     gameFocused = true;
   }
   syncLensVisibility({ delayHide: 220 });
+  applyMiniSurfaces();
   broadcast();
 }
 
@@ -1002,8 +1078,14 @@ function watchRenderer(win, label) {
 }
 
 function shutdownCleanly() {
+  mini.shutdown();
   try {
     if (tasksWindow && !tasksWindow.isDestroyed()) tasksWindow.destroy();
+  } catch {
+    /* closing is best effort */
+  }
+  try {
+    if (timerWindow && !timerWindow.isDestroyed()) timerWindow.destroy();
   } catch {
     /* closing is best effort */
   }
@@ -1050,6 +1132,12 @@ app.on('before-quit', shutdownCleanly);
 
 async function start() {
   app.setAppUserModelId('net.sarn.overlay');
+  mini.on('change', () => {
+    applyMiniSurfaces();
+    broadcast();
+  });
+  mini.on('tick', () => pushMiniState());
+  mini.init(app.getPath('userData'));
   // The host renderer must know sarn-icon:// before its first navigation.
   registerIconProtocol();
   // One DOM host must exist before the game title is available.
@@ -1120,6 +1208,7 @@ async function start() {
       insideWindow(noteWindow, 2) ||
       insideWindow(regexPaletteWindow, 2) ||
       insideWindow(tasksWindow, 2) ||
+      insideWindow(timerWindow, 2) ||
       insideWindow(iconWindow, 2);
     if (insideSarn) {
       externalFocusHold = 0;
@@ -1260,6 +1349,14 @@ async function start() {
     },
     tasksUnpin: () => setTasksPinned(false),
     fitTasks: fitTasksWindow,
+    miniState: () => mini.state(),
+    miniCommand: (payload) => mini.command(payload),
+    openMini: () => {
+      showCompanion();
+      if (companionWindow && !companionWindow.isDestroyed()) {
+        companionWindow.webContents.send('sarn:mini:open');
+      }
+    },
     regexPaste: (id) => pasteRegex(String(id || '')),
     regexHide: () => closeRegexPalette(),
     onSettingsChanged: () => {
@@ -1327,6 +1424,7 @@ async function start() {
       gameRunning = status.running;
       gameFocused = status.focused;
       if (status.focused) externalFocusHold = 0;
+      applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
         const title = findOverlayTitle(status.game);
@@ -1363,6 +1461,7 @@ async function start() {
         if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
           regexPaletteWindow.hide();
         }
+        hideTimer();
         hideLensNow();
       } else {
         // Stash/loading focus blips should not make the S flicker.

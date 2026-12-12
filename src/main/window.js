@@ -333,6 +333,61 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
   return panel;
 }
 
+/* ---------------- Sarn Mini timer ---------------- */
+
+const MINI_TIMER = { width: 238, height: 132 };
+
+function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
+  const stored = settings.miniTimer || {};
+  const { width, height } = MINI_TIMER;
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => {
+      if (anchor) {
+        return {
+          x: Math.max(area.x + 8, Math.min(anchor.x + 68, area.x + area.width - width - 8)),
+          y: Math.max(area.y + 8, Math.min(anchor.y + 68, area.y + area.height - height - 8))
+        };
+      }
+      return { x: area.x + 24, y: area.y + 24 };
+    }
+  });
+  if (overlayEnabled) {
+    const win = surface('timer.html', preloadPath, { ...position, width, height }, 'timer');
+    rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    hasShadow: false,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    focusable: false,
+    show: false,
+    title: 'Sarn — Timer',
+    webPreferences: webPreferences(preloadPath)
+  });
+  disableWindowAnimations(win.getNativeWindowHandle());
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'timer.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
 /* ---------------- note editor ---------------- */
 
 const NOTE = { width: 680, height: 620, minWidth: 420, minHeight: 320 };
@@ -559,6 +614,7 @@ module.exports = {
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
+  createTimerWindow,
   createNoteWindow,
   createPriceWindow,
   createRegexPaletteWindow,
