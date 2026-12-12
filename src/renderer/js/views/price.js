@@ -927,7 +927,13 @@ export function render(ctx) {
     `<section class="card">
       <div class="card-head">
         <span class="eyebrow">Listings</span>
-        <span class="chip">${result.previewOnly ? 'not searched' : `${result.listings.length} shown`}</span>
+        <span class="chip" title="${
+          result.listingOrder === 'chaos-value'
+            ? 'Ordered by live chaos conversion of each listing'
+            : 'Official trade-site order'
+        }">${result.previewOnly ? 'not searched' : `${result.listings.length} shown`}${
+          result.listingOrder === 'chaos-value' ? ' · chaos value' : ''
+        }</span>
       </div>
       ${
         result.previewOnly

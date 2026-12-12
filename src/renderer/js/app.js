@@ -381,6 +381,18 @@ document.addEventListener('keydown', async (event) => {
     toast('Use at least one modifier key.', 'error');
     return;
   }
+  // Shift + a printable key is how people type capitals/punctuation. A global
+  // shortcut on that combination fires everywhere, including text fields.
+  if (
+    event.shiftKey &&
+    !event.ctrlKey &&
+    !event.altKey &&
+    !event.metaKey &&
+    (event.key.length === 1 || event.key === ' ')
+  ) {
+    toast('Shift + a letter/number is a typing shortcut — add Ctrl or Alt.', 'error');
+    return;
+  }
 
   const action = ctx.capturing;
   const conflict = Object.entries(ctx.state.settings.hotkeys || {}).find(

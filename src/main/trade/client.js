@@ -1669,6 +1669,88 @@ async function runSearch(item, specs, league, category, options = {}) {
 
 const OFFER_CACHE_MS = 2 * 60 * 1000;
 const offerCache = new Map();
+const chaosRateCache = new Map();
+const CHAOS_RATE_MS = 5 * 60 * 1000;
+
+function median(values) {
+  const sorted = values.filter((value) => Number.isFinite(value) && value > 0).sort((a, b) => a - b);
+  if (!sorted.length) return null;
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+/**
+ * Chaos value for every non-chaos currency present in the listings, using GGG's
+ * live bulk exchange. Cached for five minutes; any missing/failed rate simply
+ * leaves those listings in official order.
+ */
+async function chaosRates({ game, league, cacheDir, currencies }) {
+  const wanted = [...new Set(currencies)].filter((currency) => currency && currency !== 'chaos');
+  if (!wanted.length) return { chaos: 1 };
+  const key = `${game}|${league}`;
+  const cached = chaosRateCache.get(key);
+  let rates = cached && Date.now() - cached.at < CHAOS_RATE_MS ? cached.rates : { chaos: 1 };
+  const errors = {};
+  let changed = false;
+  for (const currency of wanted) {
+    if (Number.isFinite(rates[currency])) continue;
+    try {
+      // The two sides of the book are not symmetric: one side often has 1:1
+      // troll listings. Query both and use the cheaper implied value.
+      const [direct, reverse] = await Promise.all([
+        liveBuyOffers({ league, wantId: currency, payId: 'chaos', cacheDir, game }).catch(() => null),
+        liveBuyOffers({ league, wantId: 'chaos', payId: currency, cacheDir, game }).catch(() => null)
+      ]);
+      const directRate = median((direct?.offers || []).map((offer) => offer.unit));
+      const reverseUnit = median((reverse?.offers || []).map((offer) => offer.unit));
+      const reverseRate = Number.isFinite(reverseUnit) && reverseUnit > 0 ? 1 / reverseUnit : null;
+      const candidates = [directRate, reverseRate].filter((value) => Number.isFinite(value) && value > 0);
+      const rate = candidates.length ? Math.min(...candidates) : null;
+      if (Number.isFinite(rate) && rate > 0) {
+        rates[currency] = rate;
+        changed = true;
+      } else {
+        errors[currency] =
+          `no usable rate (direct ${directRate ?? 'none'}, inverse ${reverseRate ?? 'none'})`;
+      }
+    } catch (error) {
+      errors[currency] = error.message;
+    }
+  }
+  if (changed || !cached || Date.now() - cached.at >= CHAOS_RATE_MS) {
+    chaosRateCache.set(key, { at: Date.now(), rates: { ...rates } });
+  }
+  return { ...rates, __errors: errors };
+}
+
+async function orderListingsByChaos(listings, options) {
+  if (listings.length < 2) return { listings, ordering: 'official' };
+  const currencies = listings.map((listing) => listing.price?.currency).filter(Boolean);
+  if (new Set(currencies).size < 2) return { listings, ordering: 'official' };
+  const rates = await chaosRates({ ...options, currencies });
+  const errors = rates.__errors || {};
+  delete rates.__errors;
+  const indexed = listings.map((listing, index) => {
+    const rate = rates[listing.price?.currency];
+    return {
+      listing,
+      index,
+      value: Number.isFinite(rate) ? Number(listing.price.amount) * rate : null
+    };
+  });
+  if (!indexed.some((entry) => Number.isFinite(entry.value))) {
+    return { listings, ordering: 'official' };
+  }
+  indexed.sort((a, b) => {
+    const aKnown = Number.isFinite(a.value);
+    const bKnown = Number.isFinite(b.value);
+    if (aKnown && bKnown && a.value !== b.value) return a.value - b.value;
+    if (aKnown !== bKnown) return aKnown ? -1 : 1;
+    return a.index - b.index;
+  });
+  return { listings: indexed.map((entry) => entry.listing), ordering: 'chaos-value' };
+}
+
 
 /**
  * PoE's bulk-exchange page accepts the same exchange query as the API under
@@ -2177,9 +2259,11 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
           }
         })()
       : null;
-  const listings = fetched.entries
+  const mappedListings = fetched.entries
     .map((entry) => mapListing(entry, new Map(), influenceLabels, game))
     .filter(Boolean);
+  const ordered = await orderListingsByChaos(mappedListings, { game, league, cacheDir });
+  const listings = ordered.listings;
   try {
     const icons = await loadCurrencyIcons({ cacheDir, game });
     for (const listing of listings) {
@@ -2196,6 +2280,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
     cached: Boolean(search.__cached),
     icon,
     priceSummary: presentation.priceSummary,
+    listingOrder: ordered.ordering,
     listings
   };
 }
@@ -3383,9 +3468,11 @@ async function priceCheck({
       influenceLabels = null;
     }
   }
-  const listings = fetched.entries
+  const mappedListings = fetched.entries
     .map((entry) => mapListing(entry, userModsByText, influenceLabels, game))
     .filter(Boolean);
+  const ordered = await orderListingsByChaos(mappedListings, { game, league, cacheDir });
+  const listings = ordered.listings;
 
   // Currency icons come from GGG's static data (the same images the trade site
   // uses); a failure here must not break the price list.
@@ -3409,6 +3496,7 @@ async function priceCheck({
     cached: Boolean(search.__cached) || Boolean(fetched.cached),
     icon,
     priceSummary: presentation.priceSummary,
+    listingOrder: ordered.ordering,
     listings
   };
 }

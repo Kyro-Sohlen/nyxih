@@ -1008,6 +1008,31 @@ function writeHotkeyDebug(entry) {
   }
 }
 
+function unsafeShiftHotkey(accelerator) {
+  const parts = String(accelerator || '').split('+');
+  const key = parts[parts.length - 1] || '';
+  const strong = parts.some((part) => part === 'Control' || part === 'Alt' || part === 'Super');
+  return !strong && parts.includes('Shift') && (key.length === 1 || key === 'Space');
+}
+
+/** Shift + letter/number is a typing combination; migrate it instead of firing globally. */
+function migrateUnsafeHotkeys() {
+  const hotkeys = { ...(settingsStore.get().hotkeys || {}) };
+  let changed = false;
+  for (const [action, accelerator] of Object.entries(hotkeys)) {
+    if (!unsafeShiftHotkey(accelerator)) continue;
+    const candidate = `Control+${accelerator}`;
+    if (Object.entries(hotkeys).some(([name, value]) => name !== action && value === candidate)) continue;
+    hotkeys[action] = candidate;
+    changed = true;
+  }
+  if (changed) {
+    settingsStore.update({ hotkeys });
+    writeHotkeyDebug({ event: 'hotkey-migrated', hotkeys });
+  }
+  return changed;
+}
+
 function registerHotkeys() {
   const hotkeys = settingsStore.get().hotkeys;
   const signature = JSON.stringify(hotkeys);
@@ -1038,6 +1063,11 @@ function registerHotkeys() {
   for (const [action, accelerator] of Object.entries(hotkeys)) {
     const run = actions[action];
     if (!run || !accelerator) continue;
+    if (unsafeShiftHotkey(accelerator)) {
+      hotkeyFailures.push({ action, accelerator, error: 'Shift + letter is a typing shortcut' });
+      writeHotkeyDebug({ event: 'register', action, accelerator, ok: false, error: 'typing shortcut' });
+      continue;
+    }
     try {
       const ok = globalShortcut.register(accelerator, run);
       writeHotkeyDebug({ event: 'register', action, accelerator, ok });
@@ -1475,6 +1505,7 @@ async function start() {
     });
   }
 
+  migrateUnsafeHotkeys();
   registerHotkeys();
 
   if (SMOKE) {
