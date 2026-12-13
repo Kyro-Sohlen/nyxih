@@ -1142,7 +1142,11 @@ function applyMiniSurfaces() {
   else hideTasks();
   if (tasksWindow && !tasksWindow.isDestroyed()) {
     try {
-      tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough), { forward: true });
+      // The guide is a normal interactive window in the native path. Toggling
+      // per-element click-through makes Windows flip between the game and
+      // desktop cursor continuously; that is worse than blocking the few game
+      // pixels under the guide.
+      tasksWindow.setIgnoreMouseEvents(false, { forward: true });
     } catch {
       /* window closing */
     }
@@ -2594,16 +2598,6 @@ async function start() {
       broadcast();
     },
     fitTasks: fitTasksWindow,
-    tasksPointerMode: (interactive) => {
-      if (!tasksWindow || tasksWindow.isDestroyed()) return;
-      if (!mini.state().tasksClickThrough) {
-        tasksWindow.setIgnoreMouseEvents(false, { forward: true });
-        return;
-      }
-      // Body is click-through; re-enable native input while the cursor is over
-      // the header controls (drag grip, minimize, X).
-      tasksWindow.setIgnoreMouseEvents(!interactive, { forward: true });
-    },
     closeCompare: closeCompareWindow,
     miniState: () => mini.state(),
     miniCommand: (payload) => {

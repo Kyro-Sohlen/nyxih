@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.94.4 - 2026-12-14 - stable guide input
+
+- Removed per-element click-through toggling from the native area guide; it no longer flickers the cursor between game and desktop.
+- Guide header and X are always natively clickable; drag/minimize/close verified.
+- Removed the now-unused Click-through guide switch from Mini.
+
 ## 0.94.3 - 2026-12-14 - game-attached trade search + clean lens
 
 - Trade Search is game-owned and no longer stays topmost over Chrome or the desktop.
@@ -2049,6 +2055,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

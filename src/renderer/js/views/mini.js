@@ -117,13 +117,6 @@ export function render(ctx) {
             <span class="track"></span>
           </span>
         </label>
-        <label class="mini-map-row">
-          <span>Click-through guide</span>
-          <span class="switch">
-            <input type="checkbox" id="mini-click-through" ${state.tasksClickThrough ? 'checked' : ''} />
-            <span class="track"></span>
-          </span>
-        </label>
       </div>
     </section>
 
@@ -182,9 +175,6 @@ export function bind(panel, ctx) {
   });
   panel.querySelector('#mini-map-timer-auto')?.addEventListener('change', (event) => {
     command(ctx, 'map-timer-autostart', { value: event.target.checked });
-  });
-  panel.querySelector('#mini-click-through')?.addEventListener('change', (event) => {
-    command(ctx, 'tasks-click-through', { value: event.target.checked });
   });
   panel.querySelectorAll('[data-mini-action]').forEach((button) => {
     button.addEventListener('click', () => {

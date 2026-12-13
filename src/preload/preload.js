@@ -83,8 +83,6 @@ contextBridge.exposeInMainWorld('sarn', {
   tasksRefresh: () => ipcRenderer.invoke('sarn:tasks:refresh'),
   tasksExpand: () => ipcRenderer.invoke('sarn:tasks:expand'),
   fitTasks: (height) => ipcRenderer.send('sarn:tasks:fit', height),
-  tasksPointerMode: (interactive) =>
-    ipcRenderer.send('sarn:tasks:pointer-mode', Boolean(interactive)),
   campaignRefresh: () => ipcRenderer.invoke('sarn:campaign:refresh'),
   onCampaign: listen('sarn:campaign:changed'),
   miniState: () => ipcRenderer.invoke('sarn:mini:get'),

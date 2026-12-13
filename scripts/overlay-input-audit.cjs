@@ -61,11 +61,11 @@ check(
   'guide needs its own X close control'
 );
 check(
-  'guide click-through keeps header controls interactive',
-  read('src/preload/preload.js').includes('tasksPointerMode') &&
-    read('src/renderer/js/tasks.js').includes("closest('.tasks-head')") &&
-    main.includes('tasksPointerMode:'),
-  'native guide must forward moves and re-enable input over its header'
+  'native guide never toggles click-through',
+  main.includes('tasksWindow.setIgnoreMouseEvents(false, { forward: true })') &&
+    !main.includes('tasksPointerMode:') &&
+    !read('src/preload/preload.js').includes('tasksPointerMode'),
+  'guide input must stay native; per-element passthrough flickers the cursor'
 );
 
 // 1. Native window styles/ownership must not be rewritten from every mousemove.
