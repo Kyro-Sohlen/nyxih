@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.94.3 - 2026-12-14 - game-attached trade search + clean lens
+
+- Trade Search is game-owned and no longer stays topmost over Chrome or the desktop.
+- S lens window is transparent/circular again (no opaque rounded-square frame).
+
 ## 0.94.2 - 2026-12-14 - interactive guide header
 
 - Guide click-through uses forwarded mousemove and re-enables native input over the header controls, so minimize/X remain clickable.
@@ -2044,6 +2049,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

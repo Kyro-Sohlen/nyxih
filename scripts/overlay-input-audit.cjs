@@ -46,6 +46,16 @@ check(
   'native windows must be owned by the game and never stay topmost'
 );
 check(
+  'trade search is not excluded from game ownership',
+  !main.includes('win === searchWindow || win === tradeLoginWindow'),
+  'trade search must not stay topmost over the desktop'
+);
+check(
+  'lens window is transparent (no square frame)',
+  /function createIconWindow[\s\S]*?transparent: true/.test(windowSource),
+  'the circular S must not paint an opaque rectangular window'
+);
+check(
   'area guide has a close button',
   read('src/renderer/tasks.html').includes('data-action="close"'),
   'guide needs its own X close control'

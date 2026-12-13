@@ -88,6 +88,8 @@ Sarn now applies that to every native panel:
   native guide window is click-through over the checklist body, but forwarded
   mousemove over the header re-enables native input for the drag grip, minimize,
   and X controls.
+- the S lens window is transparent again, so the circular button has no opaque
+  rectangular frame around it.
 
 ## Repeatable audit
 

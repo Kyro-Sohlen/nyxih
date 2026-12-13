@@ -176,7 +176,7 @@ function applyNativeGameOwnership() {
   if (!nativeGameOwnerHwnd) return;
   for (const win of BrowserWindow.getAllWindows()) {
     if (!win.__sarnGameWindow || win.isDestroyed() || !win.isVisible()) continue;
-    if (win === searchWindow || win === tradeLoginWindow) continue;
+    if (win === tradeLoginWindow) continue;
     const hwnd = windowHwndString(win);
     if (!hwnd) continue;
     try {
@@ -1628,6 +1628,8 @@ function openSearchWindow() {
   } else {
     searchWindow.showInactive();
   }
+  // Trade search is an in-game panel too; never leave it above the desktop.
+  applyNativeGameOwnership();
   // Ask the surface to initialize only when it is first shown.
   sendWhenReady(searchWindow, 'sarn:trade-search:open');
 }
