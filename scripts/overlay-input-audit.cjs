@@ -50,6 +50,13 @@ check(
   read('src/renderer/tasks.html').includes('data-action="close"'),
   'guide needs its own X close control'
 );
+check(
+  'guide click-through keeps header controls interactive',
+  read('src/preload/preload.js').includes('tasksPointerMode') &&
+    read('src/renderer/js/tasks.js').includes("closest('.tasks-head')") &&
+    main.includes('tasksPointerMode:'),
+  'native guide must forward moves and re-enable input over its header'
+);
 
 // 1. Native window styles/ownership must not be rewritten from every mousemove.
 const hoverBody = overlay.slice(

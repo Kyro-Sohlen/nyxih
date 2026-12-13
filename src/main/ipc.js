@@ -150,6 +150,9 @@ function registerIpc(ctx) {
   ipcMain.handle('sarn:tasks:refresh', () => ctx.tasksRefresh?.() || { ok: false });
   ipcMain.handle('sarn:tasks:expand', () => ctx.tasksExpand?.() || { ok: false });
   ipcMain.on('sarn:tasks:fit', (_event, height) => ctx.fitTasks?.(height));
+  ipcMain.on('sarn:tasks:pointer-mode', (_event, interactive) => {
+    ctx.tasksPointerMode?.(Boolean(interactive));
+  });
   ipcMain.handle('sarn:compare:close', () => {
     ctx.closeCompare?.();
     return true;

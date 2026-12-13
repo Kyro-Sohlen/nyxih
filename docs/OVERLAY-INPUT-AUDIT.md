@@ -84,6 +84,10 @@ Sarn now applies that to every native panel:
 - minimizing the game hides its owned windows with it;
 - the S lens and area guide stay attached to the game surface, not the desktop;
 - the area guide has its own X close button.
+- the guide's click-through mode uses PoE Overlay's forwarded-hover pattern: the
+  native guide window is click-through over the checklist body, but forwarded
+  mousemove over the header re-enables native input for the drag grip, minimize,
+  and X controls.
 
 ## Repeatable audit
 

@@ -2327,6 +2327,7 @@ async function start() {
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = hookPointer(event);
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
+      writeHotkeyDebug({ event: 'lens-down', cursor, attached: overlay.isAttached() });
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
         startX: cursor.x,
@@ -2553,6 +2554,7 @@ async function start() {
     if (event.button !== 0 && event.button !== 1) return;
     const moved = lensDrag.moved;
     lensDrag = null;
+    writeHotkeyDebug({ event: 'lens-up', moved });
     if (!moved) toggleCompanion();
   });
 
@@ -2590,6 +2592,16 @@ async function start() {
       broadcast();
     },
     fitTasks: fitTasksWindow,
+    tasksPointerMode: (interactive) => {
+      if (!tasksWindow || tasksWindow.isDestroyed()) return;
+      if (!mini.state().tasksClickThrough) {
+        tasksWindow.setIgnoreMouseEvents(false, { forward: true });
+        return;
+      }
+      // Body is click-through; re-enable native input while the cursor is over
+      // the header controls (drag grip, minimize, X).
+      tasksWindow.setIgnoreMouseEvents(!interactive, { forward: true });
+    },
     closeCompare: closeCompareWindow,
     miniState: () => mini.state(),
     miniCommand: (payload) => {

@@ -7,6 +7,32 @@ const zoneEl = document.getElementById('tasks-zone');
 const actEl = document.getElementById('tasks-act');
 
 let state = null;
+let clickThrough = false;
+let lastPointerInteractive = null;
+
+function configureClickThrough(value) {
+  clickThrough = Boolean(value);
+  lastPointerInteractive = null;
+}
+
+window.addEventListener(
+  'mousemove',
+  (event) => {
+    if (!clickThrough) return;
+    const interactive = Boolean(event.target.closest && event.target.closest('.tasks-head'));
+    if (interactive === lastPointerInteractive) return;
+    lastPointerInteractive = interactive;
+    window.sarn.tasksPointerMode(interactive);
+  },
+  true
+);
+window.addEventListener('mouseleave', () => {
+  if (!clickThrough || lastPointerInteractive === false) return;
+  lastPointerInteractive = false;
+  window.sarn.tasksPointerMode(false);
+});
+window.sarn.onMiniState?.((next) => configureClickThrough(next && next.tasksClickThrough));
+window.sarn.miniState?.().then((next) => configureClickThrough(next && next.tasksClickThrough)).catch(() => {});
 
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => {

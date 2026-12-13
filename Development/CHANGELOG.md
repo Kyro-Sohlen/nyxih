@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.94.2 - 2026-12-14 - interactive guide header
+
+- Guide click-through uses forwarded mousemove and re-enables native input over the header controls, so minimize/X remain clickable.
+- Added lens down/up diagnostics for input auditing.
+
 ## 0.94.1 - 2026-12-14 - game-owned native overlays
 
 - Native panels are owned by the game HWND and clear topmost: above the game, below normal apps, never on the desktop.
@@ -2039,6 +2044,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
