@@ -158,6 +158,7 @@ let regexPaletteWindow = null;
 
 let clickThrough = false;
 let lensDrag = null;
+let lastCompanionToggleAt = 0;
 let guideTogglePress = false;
 let surfaceDrag = null;
 let hotkeyFailures = [];
@@ -354,6 +355,17 @@ function presentCompanion() {
 
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow, guideToggleWindow].some(
+    (win) => win && !win.isDestroyed() && win.isVisible()
+  );
+}
+
+/**
+ * Panels that are their own reason to keep the lens around when the game loses
+ * foreground. The area guide does not qualify: it should stay over the game, but
+ * the S must not float over the desktop/Start menu.
+ */
+function panelKeepsLens() {
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -621,12 +633,25 @@ function toggleMiniGuide() {
 
 function revealLens(force = false) {
   if (captureSuspended) return;
-  if (!force && (!gameRunning || !gameFocused) && !overlayVisible()) return;
+  if (!force && !gameFocused && !panelKeepsLens()) return;
   if (!overlay.debugState().hostVisible) overlay.showHost();
   if (!iconWindow || iconWindow.isDestroyed()) return;
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
+  }
+  // The S is a game control, not a desktop widget. Hiding it when the game
+  // loses foreground also prevents a click-through S over the Start button.
+  if (!gameFocused && !panelKeepsLens() && !SMOKE) {
+    if (delayHide > 0) {
+      lensHideTimer = setTimeout(() => {
+        lensHideTimer = null;
+        if (!gameFocused && !panelKeepsLens()) hideLensNow();
+      }, delayHide);
+    } else {
+      hideLensNow();
+    }
+    return;
   }
   // Companion open/close and game-focus changes call this repeatedly. Repainting
   // an already-visible lens makes it visibly vibrate for one frame.
@@ -696,6 +721,10 @@ function syncLensVisibility({ delayHide = 0 } = {}) {
   // to the game, clicks would fall through to whatever is underneath (often the
   // Windows Start button).
   if (gameRunning && !overlay.isAttached() && !SMOKE) {
+    hideLensNow();
+    return;
+  }
+  if (!gameFocused && !panelKeepsLens() && !SMOKE) {
     hideLensNow();
     return;
   }
@@ -1164,6 +1193,9 @@ function moveIcon(position) {
 }
 
 function toggleCompanion() {
+  const now = Date.now();
+  if (now - lastCompanionToggleAt < 350) return;
+  lastCompanionToggleAt = now;
   if (!companionWindow || companionWindow.isDestroyed()) return;
   // With the task panel pinned, the lens toggles between the full panel and the mini.
   if (companionWindow.isVisible()) hideCompanion();

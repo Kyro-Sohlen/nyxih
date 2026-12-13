@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.92.3 - 2026-12-13 - S behaves like a game control
+
+- Added a DOM-click fallback for the S lens when the global hook misses a click.
+- The S now hides when the game loses foreground instead of floating over the desktop or Start menu.
+- Guide fit/shape changes can no longer swallow a lens click.
+
 ## 0.92.2 - 2026-12-13 - S lens always clickable
 
 - The S lens and the little i button now take input priority even when the click-through guide overlaps them.
@@ -1978,5 +1984,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
