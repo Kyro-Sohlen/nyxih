@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.92.8 - 2026-12-13 - forgiving S clicks
+
+- S clicks tolerate up to 12px of movement, so fast clicks and small hand jitter no longer turn into failed drags.
+- Added a de-duplicated DOM click fallback for the lens when the global hook misses the click.
+
 ## 0.92.7 - 2026-12-13 - non-overlapping default layout
 
 - Companion opens bottom-left by default.
@@ -2002,6 +2007,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

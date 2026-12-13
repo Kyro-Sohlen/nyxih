@@ -157,6 +157,7 @@ let regexPaletteWindow = null;
 
 let clickThrough = false;
 let lensDrag = null;
+let lastCompanionToggleAt = 0;
 let guideTogglePress = false;
 let surfaceDrag = null;
 let hotkeyFailures = [];
@@ -433,7 +434,7 @@ function updateSurfaceDrag(cursor) {
   if (!surfaceDrag) return false;
   const dx = cursor.x - surfaceDrag.startX;
   const dy = cursor.y - surfaceDrag.startY;
-  if (!surfaceDrag.moved && Math.hypot(dx, dy) < 4) return false;
+  if (!surfaceDrag.moved && Math.hypot(dx, dy) < 12) return false;
   surfaceDrag.moved = true;
   const bounds = surfaceDrag.bounds;
   if (surfaceDrag.mode === 'move') {
@@ -1122,6 +1123,9 @@ function moveIcon(position) {
 }
 
 function toggleCompanion() {
+  const now = Date.now();
+  if (now - lastCompanionToggleAt < 300) return;
+  lastCompanionToggleAt = now;
   if (!companionWindow || companionWindow.isDestroyed()) return;
   // With the task panel pinned, the lens toggles between the full panel and the mini.
   if (companionWindow.isVisible()) hideCompanion();
@@ -2414,7 +2418,7 @@ async function start() {
     if (!lensDrag) return;
     const dx = cursor.x - lensDrag.startX;
     const dy = cursor.y - lensDrag.startY;
-    if (!lensDrag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!lensDrag.moved && Math.hypot(dx, dy) < 12) return;
     lensDrag.moved = true;
     moveIcon({ x: Math.round(lensDrag.winX + dx), y: Math.round(lensDrag.winY + dy) });
   });

@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.92.7",
+  "latestAppVersion": "0.92.8",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-13",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.92.7: non-overlapping default window layout.",
+  "notes": "Sarn 0.92.8: forgiving S clicks with slight mouse movement and DOM click fallback.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"
