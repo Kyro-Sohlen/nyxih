@@ -38,6 +38,18 @@ check(
     /if \(!process\.argv\.includes\('--one-dom'\)\) return false;/.test(windowSource),
   'initOverlay must only create the DOM host behind --one-dom'
 );
+check(
+  'native panels are game-owned, not globally topmost',
+  main.includes('function applyNativeGameOwnership') &&
+    main.includes('clickthrough.setOwner(hwnd, nativeGameOwnerHwnd)') &&
+    main.includes('win.setAlwaysOnTop(false)'),
+  'native windows must be owned by the game and never stay topmost'
+);
+check(
+  'area guide has a close button',
+  read('src/renderer/tasks.html').includes('data-action="close"'),
+  'guide needs its own X close control'
+);
 
 // 1. Native window styles/ownership must not be rewritten from every mousemove.
 const hoverBody = overlay.slice(

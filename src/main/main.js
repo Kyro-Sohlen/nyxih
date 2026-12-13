@@ -17,6 +17,7 @@ const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
+const clickthrough = require('./clickthrough');
 
 // The one-DOM host is a transparent fullscreen window; keep GPU composition on.
 
@@ -154,6 +155,44 @@ let mapTimerDismissed = false;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
+
+let nativeGameOwnerHwnd = '';
+let nativeOwnershipTimer = null;
+
+function windowHwndString(win) {
+  try {
+    return win.getNativeWindowHandle().readBigUInt64LE(0).toString();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Stable UI = normal native windows owned by the game window. They stay above
+ * the game while it is visible (even when unfocused), but normal windows cover
+ * them, and minimizing the game hides them with their owner. No global topmost.
+ */
+function applyNativeGameOwnership() {
+  if (!nativeGameOwnerHwnd) return;
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.__sarnGameWindow || win.isDestroyed() || !win.isVisible()) continue;
+    if (win === searchWindow || win === tradeLoginWindow) continue;
+    const hwnd = windowHwndString(win);
+    if (!hwnd) continue;
+    try {
+      win.setAlwaysOnTop(false);
+    } catch {
+      /* closing */
+    }
+    clickthrough.setOwner(hwnd, nativeGameOwnerHwnd).catch(() => {});
+  }
+}
+
+function startNativeOwnershipWatch() {
+  if (nativeOwnershipTimer) return;
+  nativeOwnershipTimer = setInterval(applyNativeGameOwnership, 500);
+  nativeOwnershipTimer.unref?.();
+}
 
 let clickThrough = false;
 let lensDrag = null;
@@ -2744,7 +2783,13 @@ async function start() {
       gameRunning = status.running;
       gameFocused = status.focused;
       captureFrontActive = Boolean(status.capture);
-      if (status.hwnd) overlay.setGameOwner(status.hwnd);
+      if (status.hwnd) {
+        nativeGameOwnerHwnd = String(status.hwnd);
+        overlay.setGameOwner(status.hwnd);
+        applyNativeGameOwnership();
+      } else if (!status.running) {
+        nativeGameOwnerHwnd = '';
+      }
       if (status.focused) overlay.reassertGameOwner();
       // A screenshot/snipping front end deliberately owns the foreground. Do
       // not treat that as leaving the game and close the search.
@@ -2826,6 +2871,7 @@ async function start() {
 
   migrateUnsafeHotkeys();
   startCursorPoll();
+  startNativeOwnershipWatch();
   registerHotkeys();
 
   if (SMOKE) {

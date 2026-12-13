@@ -147,6 +147,9 @@ function render() {
 document.querySelector('[data-action="minimize"]').addEventListener('click', () => {
   window.sarn.tasksUnpin();
 });
+document.querySelector('[data-action="close"]').addEventListener('click', () => {
+  window.sarn.tasksUnpin();
+});
 
 document.getElementById('tasks-list').addEventListener('click', async (event) => {
   const dismiss = event.target.closest('[data-dismiss-zone]');

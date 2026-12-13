@@ -20,6 +20,17 @@ const overlay = require('./overlay');
 let overlayEnabled = false;
 let overlayAttached = false;
 
+/**
+ * Every stable-UI panel is a normal native window. Mark them so the main
+ * process can keep the whole set game-owned (above the game, below other apps)
+ * instead of globally topmost.
+ */
+function nativeWindow(options) {
+  const win = new BrowserWindow(options);
+  win.__sarnGameWindow = true;
+  return win;
+}
+
 function initOverlay(preloadPath) {
   // Stable UI path: one normal frameless window per panel, directly hit-tested
   // by Windows (same model as PoE Overlay II's declared ingame-* windows). The
@@ -138,7 +149,7 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     return win;
   }
 
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -215,7 +226,7 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     return win;
   }
 
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width: ICON_SIZE,
     height: ICON_SIZE,
@@ -276,7 +287,7 @@ function createGuideToggleWindow({ preloadPath, bounds }) {
       false
     );
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     x: bounds.x,
     y: bounds.y,
     width: GUIDE_TOGGLE_SIZE,
@@ -355,7 +366,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     return win;
   }
 
-  const panel = new BrowserWindow({
+  const panel = nativeWindow({
     ...panelPosition,
     width,
     height,
@@ -421,7 +432,7 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -470,7 +481,7 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
     return win;
   }
 
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...NOTE,
     ...position,
     width,
@@ -517,7 +528,7 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     width: PRICE.width,
     height: PRICE.height,
     ...position,
@@ -579,7 +590,7 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     width,
     height,
     ...position,
@@ -693,7 +704,7 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -738,7 +749,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -779,7 +790,7 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
   }
   const width = clamp(Math.round(stored.width || 250), 200, 500);
   const height = clamp(Math.round(stored.height || 260), 180, 700);
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -820,7 +831,7 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,
@@ -863,7 +874,7 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
     }
     return win;
   }
-  const win = new BrowserWindow({
+  const win = nativeWindow({
     ...position,
     width,
     height,

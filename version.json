@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.94.0",
+  "latestAppVersion": "0.94.1",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.94.0: native per-panel windows are the default UI; fixes delayed/dragging/click-through behavior by removing the single-DOM host from the stable path.",
+  "notes": "Sarn 0.94.1: native panels are game-owned overlay windows; guide gets X close; S stays attached to the game.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

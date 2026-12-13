@@ -72,6 +72,19 @@ Sarn already had before the single-DOM experiment. `initOverlay()` now only
 creates the DOM host when `--one-dom` is passed explicitly; the native window
 path is the default.
 
+### Round 4 — game-owned native windows
+
+The live PoE Overlay II guide shows the required lifetime: visible over the game
+even after alt-tabbing, never over the desktop, independent of game foreground.
+
+Sarn now applies that to every native panel:
+
+- each Sarn window's Win32 owner is the Path of Exile HWND;
+- `WS_EX_TOPMOST` is cleared (normal z-order: above the game, below normal apps);
+- minimizing the game hides its owned windows with it;
+- the S lens and area guide stay attached to the game surface, not the desktop;
+- the area guide has its own X close button.
+
 ## Repeatable audit
 
 ```powershell
@@ -90,7 +103,7 @@ Current status:
 
 ## Known remaining limitations
 
-- Native windows are always-on-top (`screen-saver`); the next iteration should
-  owner them to the game window so normal apps can cover them where they overlap.
+- Game ownership is reapplied on a 500 ms watchdog for newly shown panels; this
+  is intentionally lightweight and only touches visible native windows.
 - The single-DOM host code remains for `--one-dom` experiments and is covered by
   the overlay input audit, but it is not the shipped UI path.

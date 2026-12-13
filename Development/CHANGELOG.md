@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.94.1 - 2026-12-14 - game-owned native overlays
+
+- Native panels are owned by the game HWND and clear topmost: above the game, below normal apps, never on the desktop.
+- S lens and area guide remain attached to the game after alt-tab, matching the PoE Overlay II guide behavior.
+- Area guide has its own X close control.
+
 ## 0.94.0 - 2026-12-14 - native windows are the stable UI
 
 - Restored one native frameless window per panel as the default (Companion, lens, area guide, timer, trade, market). This matches the working PoE Overlay II model and removes full-screen host hit-testing from normal use.
@@ -2033,6 +2039,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
