@@ -31,6 +31,12 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
+      - name: Verify updater metadata
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist/latest.yml)) { throw "latest.yml missing" }
+          if (-not (Get-ChildItem dist -Filter "Sarn-*-setup.exe.blockmap")) { throw "installer blockmap missing" }
+
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
