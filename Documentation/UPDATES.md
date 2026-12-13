@@ -54,8 +54,13 @@ Pushing a `v*` tag triggers `.github/workflows/release.yml` on windows-latest:
 - `npm ci`
 - `npm run validate:data`
 - `npx electron-builder --win portable nsis --publish never`
-- attaches `Sarn-<version>-portable.exe` and `Sarn-<version>-setup.exe` to the release
-  with generated notes.
+- fails if `dist/latest.yml` or the installer blockmap is missing
+- attaches `Sarn-<version>-portable.exe`, `Sarn-<version>-setup.exe`,
+  `Sarn-<version>-setup.exe.blockmap` and `latest.yml` to the release with generated notes.
+
+**`latest.yml` is mandatory.** The installed app's updater reads it to discover a new
+version and verify the installer checksum. A release without it is invisible to existing
+installs even when the EXEs are present.
 
 `version.json` is **not** updated by CI — bump `latestAppVersion` and `dataVersion`
 in the same commit as the tag, deliberately. Automatic manifest rewrites from CI are
