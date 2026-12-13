@@ -124,7 +124,11 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     y: stored.y,
     width,
     height,
-    fallback: (area) => ({ x: area.width - width - 24, y: 48 })
+    // Bottom-left corner: never sits under the S lens.
+    fallback: (area) => ({
+      x: area.x + 24,
+      y: area.y + area.height - height - 24
+    })
   });
   if (overlayEnabled) {
     const win = surface('index.html', preloadPath, { ...position, width, height }, 'companion');
@@ -197,9 +201,10 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     y: stored.y,
     width: ICON_SIZE,
     height: ICON_SIZE,
+    // Default lens position: bottom-right, above the in-game clock.
     fallback: (area) => ({
-      x: MINI_DEFAULT.x + 6,
-      y: Math.max(8, area.height - MINI_DEFAULT.guideHeight - MINI_DEFAULT.chatReserve - ICON_SIZE - MINI_DEFAULT.gap)
+      x: area.x + area.width - ICON_SIZE - 72,
+      y: area.y + area.height - ICON_SIZE - 172
     })
   });
   if (overlayEnabled) {
@@ -334,9 +339,10 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     y: stored.y,
     width,
     height,
+    // Area guide default: left edge, upper-middle of the screen.
     fallback: (area) => ({
-      x: MINI_DEFAULT.x,
-      y: Math.max(8, area.height - MINI_DEFAULT.guideHeight - MINI_DEFAULT.chatReserve)
+      x: area.x + 12,
+      y: area.y + Math.round(area.height * 0.22)
     })
   });
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.92.7 - 2026-12-13 - non-overlapping default layout
+
+- Companion opens bottom-left by default.
+- S lens opens bottom-right above the in-game clock.
+- Mini guide opens at the left edge in the upper-middle.
+- Trade and market windows stay centered.
+
 ## 0.92.6 - 2026-12-13 - reliable lens and panel movement
 
 - The S lens now uses the polling-backed drag path, so dragging works even when hook mouse-move events are missed.
@@ -1995,6 +2002,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
