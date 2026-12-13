@@ -1,0 +1,30 @@
+[
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Interrogator1"
+    },
+    "_1": 2
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Illusionist1"
+    },
+    "_1": 2
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/TheBoss"
+    },
+    "_1": 1
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Driver"
+    },
+    "_1": 3
+  }
+]

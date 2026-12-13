@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "1",
+    "_1": 0,
+    "Voidstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasUpgrades/AtlasUpgradePrimordial1"
+    },
+    "_3": 219,
+    "Objective": "Defeat The Maven",
+    "GrantAtlasUpgrade": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2151
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "AtlasInsertWatchstoneMaven"
+    }
+  },
+  {
+    "Id": "2",
+    "_1": 1,
+    "Voidstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasUpgrades/AtlasUpgradePrimordial2"
+    },
+    "_3": 220,
+    "Objective": "Defeat The Elder in\r\nThe Shaper's Realm",
+    "GrantAtlasUpgrade": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2156
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "AtlasInsertWatchstoneElder"
+    }
+  },
+  {
+    "Id": "3",
+    "_1": 2,
+    "Voidstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasUpgrades/AtlasUpgradePrimordial3"
+    },
+    "_3": 221,
+    "Objective": "Defeat\r\nThe Eater of Worlds",
+    "GrantAtlasUpgrade": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2157
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "AtlasInsertWatchstoneTangle"
+    }
+  },
+  {
+    "Id": "4",
+    "_1": 3,
+    "Voidstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasUpgrades/AtlasUpgradePrimordial4"
+    },
+    "_3": 222,
+    "Objective": "Defeat\r\nThe Searing Exarch",
+    "GrantAtlasUpgrade": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2158
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "AtlasInsertWatchstoneCleansing"
+    }
+  }
+]

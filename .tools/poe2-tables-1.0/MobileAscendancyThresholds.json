@@ -1,0 +1,34 @@
+[
+  {
+    "Id": "0",
+    "Level": 20,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2690
+    }
+  },
+  {
+    "Id": "1",
+    "Level": 40,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2691
+    }
+  },
+  {
+    "Id": "2",
+    "Level": 50,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2692
+    }
+  },
+  {
+    "Id": "3",
+    "Level": 60,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2693
+    }
+  }
+]

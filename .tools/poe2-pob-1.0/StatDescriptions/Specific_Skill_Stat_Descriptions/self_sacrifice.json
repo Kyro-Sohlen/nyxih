@@ -1,0 +1,24 @@
+{
+  "parent":"skill_stat_descriptions",
+  "self_sacrifice_%_of_maximum_life_to_sacrifice":1,
+  "self_sacrifice_energy_shield_recovery_duration_ms":2,
+  "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield":2,
+  "1":{
+    "stats":["self_sacrifice_%_of_maximum_life_to_sacrifice"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Sacrifices {0}% of maximum Life"
+      }]
+  },
+  "2":{
+    "stats":["self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield","self_sacrifice_energy_shield_recovery_duration_ms"],
+    "1":[{
+        "limit":[["#","#"],["#","#"]],
+        "text":"Recovers {0}% of sacrificed Life as Energy Shield over {1} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":2
+        }
+      }]
+  }
+}

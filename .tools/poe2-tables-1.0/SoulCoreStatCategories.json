@@ -1,0 +1,420 @@
+[
+  {
+    "Id": "All",
+    "TargetItemClasses": [],
+    "Display": "All Equipment",
+    "_3": 8
+  },
+  {
+    "Id": "Martial Weapon",
+    "TargetItemClasses": [],
+    "Display": "[MartialWeapon|Martial Weapon]",
+    "_3": 0
+  },
+  {
+    "Id": "Caster Weapon",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand",
+        "Staff",
+        "Sceptre"
+      ]
+    },
+    "Display": "[CasterWeapon|Caster Weapon]",
+    "_3": 8
+  },
+  {
+    "Id": "Wand or Staff",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand",
+        "Staff"
+      ]
+    },
+    "Display": "Wand or Staff",
+    "_3": 8
+  },
+  {
+    "Id": "Armour",
+    "TargetItemClasses": [],
+    "Display": "Armour",
+    "_3": 5
+  },
+  {
+    "Id": "Body Armour",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Body Armour"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Boots",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Bow",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Bow"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Focus",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Focus"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Gloves",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Helmet",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Sceptre",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Sceptre"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Shield",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TowerShield",
+        "Targe",
+        "CrestShield",
+        "Buckler"
+      ]
+    },
+    "Display": "Shields",
+    "_3": 8
+  },
+  {
+    "Id": "Buckler",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Buckler"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Buckler or Targe",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Buckler",
+        "Targe"
+      ]
+    },
+    "Display": "[ParryingShield|Parrying Shields]",
+    "_3": 8
+  },
+  {
+    "Id": "Shield or Buckler",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TowerShield",
+        "Targe",
+        "CrestShield",
+        "Buckler"
+      ]
+    },
+    "Display": "Shields",
+    "_3": 8
+  },
+  {
+    "Id": "Non-parrying Shields",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TowerShield",
+        "CrestShield"
+      ]
+    },
+    "Display": "Other Shields",
+    "_3": 8
+  },
+  {
+    "Id": "Two Hand Mace",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Two Hand Mace"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "One Hand Mace",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Mace"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Crossbow",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Crossbow"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Spear",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Spear"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Quarterstaff",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Warstaff"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Wand",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Staff",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Staff"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Talisman",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Dagger",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Dagger"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Sword",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ]
+    },
+    "Display": "Sword",
+    "_3": 8
+  },
+  {
+    "Id": "One Hand Sword",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Sword"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Two Hand Sword",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Two Hand Sword"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Trap",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TrapTool"
+      ]
+    },
+    "Display": "",
+    "_3": 8
+  },
+  {
+    "Id": "Martial Or Caster Weapon",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand",
+        "Staff",
+        "Sceptre"
+      ]
+    },
+    "Display": "Weapon",
+    "_3": 0
+  },
+  {
+    "Id": "Martial Weapon Wand or Staff",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand",
+        "Staff"
+      ]
+    },
+    "Display": "[MartialWeapon|Martial Weapon], Wand or Staff",
+    "_3": 0
+  },
+  {
+    "Id": "Quarterstaff or Spear",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Warstaff",
+        "Spear"
+      ]
+    },
+    "Display": "Quarterstaff or Spear",
+    "_3": 8
+  },
+  {
+    "Id": "Two Handed Weapon",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Warstaff",
+        "Two Hand Mace",
+        "Talisman",
+        "Crossbow",
+        "Bow",
+        "Staff"
+      ]
+    },
+    "Display": "Two Handed Weapon",
+    "_3": 8
+  },
+  {
+    "Id": "Maces or Talisman",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Mace",
+        "Two Hand Mace",
+        "Talisman"
+      ]
+    },
+    "Display": "One Hand Mace, Two Hand Mace or Talisman",
+    "_3": 8
+  },
+  {
+    "Id": "Crossbow Bow or Spear",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Spear",
+        "Crossbow",
+        "Bow"
+      ]
+    },
+    "Display": "Crossbow, Bow or Spear",
+    "_3": 8
+  },
+  {
+    "Id": "One Hand Mace or Quarterstaff",
+    "TargetItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Mace",
+        "Warstaff"
+      ]
+    },
+    "Display": "One Hand Mace or Quarterstaff",
+    "_3": 8
+  }
+]

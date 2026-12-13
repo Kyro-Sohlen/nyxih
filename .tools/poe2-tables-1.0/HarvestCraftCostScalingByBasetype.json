@@ -1,0 +1,57 @@
+[
+  {
+    "Craft": {
+      "TableName": "HarvestCraftOptions",
+      "Id": "RerollTimelessSplinters"
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyLegionFragmentKarui"
+    },
+    "Scale": 100
+  },
+  {
+    "Craft": {
+      "TableName": "HarvestCraftOptions",
+      "Id": "RerollTimelessSplinters"
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyLegionFragmentMaraketh"
+    },
+    "Scale": 100
+  },
+  {
+    "Craft": {
+      "TableName": "HarvestCraftOptions",
+      "Id": "RerollTimelessSplinters"
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyLegionFragmentEternal"
+    },
+    "Scale": 100
+  },
+  {
+    "Craft": {
+      "TableName": "HarvestCraftOptions",
+      "Id": "RerollTimelessSplinters"
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyLegionFragmentTemplar"
+    },
+    "Scale": 100
+  },
+  {
+    "Craft": {
+      "TableName": "HarvestCraftOptions",
+      "Id": "RerollTimelessSplinters"
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyLegionFragmentVaal"
+    },
+    "Scale": 100
+  }
+]

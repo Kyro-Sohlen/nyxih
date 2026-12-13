@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "Default_Foil",
+    "Description": "",
+    "DDSFile": ""
+  },
+  {
+    "Id": "TealPurple",
+    "Description": "Amethyst",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/TealPurple.dds"
+  },
+  {
+    "Id": "Green",
+    "Description": "Verdant",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/Emerald.dds"
+  },
+  {
+    "Id": "Pink",
+    "Description": "Ruby",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/Pink.dds"
+  },
+  {
+    "Id": "OceanBlue",
+    "Description": "Cobalt",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/OceanBlue.dds"
+  },
+  {
+    "Id": "Sunset",
+    "Description": "Sunset",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/Sunrise.dds"
+  },
+  {
+    "Id": "Gold",
+    "Description": "Aureate",
+    "DDSFile": "Art/2DArt/Lookup/Gradients/Golden.dds"
+  }
+]

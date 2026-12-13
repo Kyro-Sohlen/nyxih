@@ -1,0 +1,134 @@
+[
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_fungal_chest_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisPoisonCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_abyss_bone_chest_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisSkeletonCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_volatile_barrel_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisExplosiveCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_bloodworm_barrel_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisBloodwormCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_parasite_barrel_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisParasiteCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_cursed_pot_clusters"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "SynthesisCursedCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_zombie_sarcophagi_chest"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_scroll_rack_chest"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_normal_ambush_chest"
+    },
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/SynthesisChests/SynthesisChestAmbushNormal"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_magic_ambush_chest"
+    },
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/SynthesisChests/SynthesisChestAmbushMagic"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_synthesis_spawn_additional_rare_ambush_chest"
+    },
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/SynthesisChests/SynthesisChestAmbushRare"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_spawn_additional_chests_or_clusters_index"
+    },
+    "ChestClustersKey": {
+      "TableName": "ChestClusters",
+      "Id": "FungalBloomCluster"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_cleansed_boss"
+    },
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Cleansed/MinibossChasm"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_corruption_strongbox"
+    },
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/GemStrongbox"
+    }
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "Id": "PerformDance",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ShowTimePlayed",
+    "Command": "played",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "played",
+    "Description": "/played displays how long you have played this character for",
+    "_5": true
+  },
+  {
+    "Id": "ShowCharacterAge",
+    "Command": "age",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "age",
+    "Description": "/age displays how long ago you created this character",
+    "_5": true
+  },
+  {
+    "Id": "ShowMonstersRemaining",
+    "Command": "remaining",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "remaining",
+    "Description": "/remaining displays the number of monsters remaining in the area",
+    "_5": true
+  },
+  {
+    "Id": "ShowDeaths",
+    "Command": "deaths",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "deaths",
+    "Description": "/deaths displays how many deaths you have incurred",
+    "_5": true
+  },
+  {
+    "Id": "ShowPvPStats",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ShowLadder",
+    "Command": "ladder",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "ladder",
+    "Description": "/ladder shows the top ten characters on the current ladder",
+    "_5": true
+  },
+  {
+    "Id": "ForceResync",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "DestroyCursorItem",
+    "Command": "destroy",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "destroy",
+    "Description": "/destroy destroys the item on your cursor (be careful!)",
+    "_5": true
+  },
+  {
+    "Id": "Whois",
+    "Command": "whois",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "whois",
+    "Description": "/whois displays some information about a character by name",
+    "_5": true
+  },
+  {
+    "Id": "ShowHelp",
+    "Command": "help",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "help",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ShowCursorItemLevel",
+    "Command": "itemlevel",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "itemlevel",
+    "Description": "/itemlevel displays the level of an item on your cursor",
+    "_5": true
+  },
+  {
+    "Id": "FixMyHelmet",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ReportBug",
+    "Command": "bug",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "bug",
+    "Description": "/bug reports a bug and gives you the report reference number",
+    "_5": true
+  },
+  {
+    "Id": "Debug",
+    "Command": "debug",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "debug",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "Ignore1",
+    "Command": "ignore",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "ignore",
+    "Description": "/ignore ignores an account by character name",
+    "_5": true
+  },
+  {
+    "Id": "Ignore2",
+    "Command": "squelch",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "squelch",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "Unignore1",
+    "Command": "unignore",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "unignore",
+    "Description": "/unignore stops ignoring an account by character name",
+    "_5": true
+  },
+  {
+    "Id": "Unignore2",
+    "Command": "unsquelch",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "unsquelch",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ClearIgnoreList",
+    "Command": "clear_ignore_list",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "clear_ignore_list",
+    "Description": "/clear_ignore_list removes all accounts from your ignore list",
+    "_5": true
+  },
+  {
+    "Id": "SetStatus",
+    "Command": "status",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "status",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "InviteToParty",
+    "Command": "invite",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "invite",
+    "Description": "/invite invites someone to your party by name",
+    "_5": true
+  },
+  {
+    "Id": "AddFriend",
+    "Command": "friend",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "friend",
+    "Description": "/friend adds a friend to your list by name",
+    "_5": true
+  },
+  {
+    "Id": "RemoveFriend",
+    "Command": "unfriend",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "unfriend",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "AcceptFriend",
+    "Command": "accept",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "accept",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "KickPartyMember",
+    "Command": "kick",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "kick",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SetPartyDescription",
+    "Command": "party_description",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "party_description",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "InitiateTrade",
+    "Command": "tradewith",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "tradewith",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ClearMessage1",
+    "Command": "cls",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "cls",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ClearMessage2",
+    "Command": "clear",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "clear",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ToggleNoChat1",
+    "Command": "nochat",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "nochat",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ToggleNoChat2",
+    "Command": "togglenochat",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "togglenochat",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "AutoReply",
+    "Command": "autoreply",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "autoreply",
+    "Description": "/autoreply [message] Autoreply to whispers with a custom message.",
+    "_5": true
+  },
+  {
+    "Id": "SetAFK",
+    "Command": "afk",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "afk",
+    "Description": "/afk [message] Autoreply to whispers that you are AFK. Performing any action, including chatting, will cancel AFK mode.",
+    "_5": true
+  },
+  {
+    "Id": "DoNotDisturb1",
+    "Command": "dnd",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "dnd",
+    "Description": "/dnd [message] Autoreply to whispers that you are DND and ignore all incoming messages.",
+    "_5": true
+  },
+  {
+    "Id": "DoNotDisturb2",
+    "Command": "donotdisturb",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "donotdisturb",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ExitToCharacterSelection",
+    "Command": "exit",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "exit",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SpectatePvP",
+    "Command": "spectate",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "spectate",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SpectatePvPReturn",
+    "Command": "town",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "town",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SetGlobalChatChannel",
+    "Command": "global",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "global",
+    "Description": "/global [X] changes to global chat channel X.",
+    "_5": true
+  },
+  {
+    "Id": "SetTradeChatChannel",
+    "Command": "trade",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "trade",
+    "Description": "/trade [X] changes to trade chat channel X.",
+    "_5": true
+  },
+  {
+    "Id": "RecheckAchievements",
+    "Command": "recheck_achievements",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "recheck_achievements",
+    "Description": "/recheck_achievements Forces a recheck of certain achievements",
+    "_5": true
+  },
+  {
+    "Id": "WarpToHideout",
+    "Command": "hideout",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "hideout",
+    "Description": "/hideout warps you to your personal Hideout.",
+    "_5": true
+  },
+  {
+    "Id": "WarpToGuildHideout",
+    "Command": "guild",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "guild",
+    "Description": "/guild warps you to your Guild's Hideout.",
+    "_5": true
+  },
+  {
+    "Id": "ResetExperiencePerHour",
+    "Command": "reset_xp",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "reset_xp",
+    "Description": "/reset_xp Resets your experience per hour calculation.",
+    "_5": true
+  },
+  {
+    "Id": "WarpToMenagerie",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "WarpToDelveMineHub",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SaveHideout",
+    "Command": "save_hideout",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "save_hideout",
+    "Description": "/save_hideout Saves the current Hideout layout to a file that can be later loaded or shared.",
+    "_5": true
+  },
+  {
+    "Id": "RecoverOldCraftingBenchItem",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ForceResyncPlayer",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "SetItemFilter",
+    "Command": "itemfilter",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "itemfilter",
+    "Description": "/itemfilter allows you to specify a filter by name to instantly switch to using it",
+    "_5": true
+  },
+  {
+    "Id": "WarpToKiracVault",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ShowKills",
+    "Command": "kills",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "kills",
+    "Description": "/kills displays how many experience granting kills you have accrued",
+    "_5": true
+  },
+  {
+    "Id": "Feedback",
+    "Command": "",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "",
+    "Description": "/feedback submits feedback to the dev team",
+    "_5": true
+  },
+  {
+    "Id": "Flip",
+    "Command": "flip",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "flip",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "LeaveParty",
+    "Command": "leave",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "leave",
+    "Description": "/leave Leaves the current party",
+    "_5": true
+  },
+  {
+    "Id": "ReloadItemFilter",
+    "Command": "reloaditemfilter",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "reloaditemfilter",
+    "Description": "",
+    "_5": false
+  },
+  {
+    "Id": "WarpToSanctumEntrance",
+    "Command": "",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ResetAtlas",
+    "Command": "resetatlas",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "resetatlas",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ConvertRaceRewardToMicro",
+    "Command": "convertracereward",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "convertracereward",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ReclaimJewels",
+    "Command": "reclaimjewels",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "reclaimjewels",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ReclaimExpeditionInventories",
+    "Command": "reclaimexpeditioninventories",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "reclaimexpeditioninventories",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "ReclaimSocketBoundTattooedRunes",
+    "Command": "reclaimsocketboundtattoos",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "reclaimsocketboundtattoos",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "Verify",
+    "Command": "verify",
+    "SendsGenericCommandPacket": true,
+    "EnglishCommand": "verify",
+    "Description": "",
+    "_5": true
+  },
+  {
+    "Id": "Emote",
+    "Command": "",
+    "SendsGenericCommandPacket": false,
+    "EnglishCommand": "",
+    "Description": "/emote [X] Has your character play the X emote animation. Leaving X blank will provide the list of emotes available to you.",
+    "_5": true
+  }
+]

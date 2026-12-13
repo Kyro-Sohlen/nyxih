@@ -1,0 +1,1031 @@
+[
+  {
+    "Id": "AxiomDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ImpDemon/ImpDemon/ImpDemon_emerge.ao",
+    "_3": 1
+  },
+  {
+    "Id": "LunarisDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/Demon/Demon_emerge/Demon_emerge.ao",
+    "_3": 2
+  },
+  {
+    "Id": "VaalDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/Demon2/Demon2_emerge/Demon2_emerge.ao",
+    "_3": 3
+  },
+  {
+    "Id": "HighgateDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ArchDemon/ArchDemon/ArchDemon_emerge.ao",
+    "_3": 4
+  },
+  {
+    "Id": "BatSwarm",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/BatSwarm/BatSwarm.ao",
+    "_3": 5
+  },
+  {
+    "Id": "TencentBadge1_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A01.ao",
+    "_3": 6
+  },
+  {
+    "Id": "TencentBadge1_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B01.ao",
+    "_3": 7
+  },
+  {
+    "Id": "TencentBadge1_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C01.ao",
+    "_3": 8
+  },
+  {
+    "Id": "TencentBadge1_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D01.ao",
+    "_3": 9
+  },
+  {
+    "Id": "TencentBadge1_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E01.ao",
+    "_3": 10
+  },
+  {
+    "Id": "TencentBadge1_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F01.ao",
+    "_3": 11
+  },
+  {
+    "Id": "TencentBadge1_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G01.ao",
+    "_3": 12
+  },
+  {
+    "Id": "TencentBadge2_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A02.ao",
+    "_3": 13
+  },
+  {
+    "Id": "TencentBadge2_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B02.ao",
+    "_3": 14
+  },
+  {
+    "Id": "TencentBadge2_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C02.ao",
+    "_3": 15
+  },
+  {
+    "Id": "TencentBadge2_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D02.ao",
+    "_3": 16
+  },
+  {
+    "Id": "TencentBadge2_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E02.ao",
+    "_3": 17
+  },
+  {
+    "Id": "TencentBadge2_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F02.ao",
+    "_3": 18
+  },
+  {
+    "Id": "TencentBadge2_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G02.ao",
+    "_3": 19
+  },
+  {
+    "Id": "TencentBadge3_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A03.ao",
+    "_3": 20
+  },
+  {
+    "Id": "TencentBadge3_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B03.ao",
+    "_3": 21
+  },
+  {
+    "Id": "TencentBadge3_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C03.ao",
+    "_3": 22
+  },
+  {
+    "Id": "TencentBadge3_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D03.ao",
+    "_3": 23
+  },
+  {
+    "Id": "TencentBadge3_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E03.ao",
+    "_3": 24
+  },
+  {
+    "Id": "TencentBadge3_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F03.ao",
+    "_3": 25
+  },
+  {
+    "Id": "TencentBadge3_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G03.ao",
+    "_3": 26
+  },
+  {
+    "Id": "TencentBadge4_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A04.ao",
+    "_3": 27
+  },
+  {
+    "Id": "TencentBadge4_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B04.ao",
+    "_3": 28
+  },
+  {
+    "Id": "TencentBadge4_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C04.ao",
+    "_3": 29
+  },
+  {
+    "Id": "TencentBadge4_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D04.ao",
+    "_3": 30
+  },
+  {
+    "Id": "TencentBadge4_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E04.ao",
+    "_3": 31
+  },
+  {
+    "Id": "TencentBadge4_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F04.ao",
+    "_3": 32
+  },
+  {
+    "Id": "TencentBadge4_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G04.ao",
+    "_3": 33
+  },
+  {
+    "Id": "TencentBadge5_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A05.ao",
+    "_3": 34
+  },
+  {
+    "Id": "TencentBadge5_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B05.ao",
+    "_3": 35
+  },
+  {
+    "Id": "TencentBadge5_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C05.ao",
+    "_3": 36
+  },
+  {
+    "Id": "TencentBadge5_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D05.ao",
+    "_3": 37
+  },
+  {
+    "Id": "TencentBadge5_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E05.ao",
+    "_3": 38
+  },
+  {
+    "Id": "TencentBadge5_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F05.ao",
+    "_3": 39
+  },
+  {
+    "Id": "TencentBadge5_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G05.ao",
+    "_3": 40
+  },
+  {
+    "Id": "TencentBadge6_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A06.ao",
+    "_3": 41
+  },
+  {
+    "Id": "TencentBadge6_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B06.ao",
+    "_3": 42
+  },
+  {
+    "Id": "TencentBadge6_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C06.ao",
+    "_3": 43
+  },
+  {
+    "Id": "TencentBadge6_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D06.ao",
+    "_3": 44
+  },
+  {
+    "Id": "TencentBadge6_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E06.ao",
+    "_3": 45
+  },
+  {
+    "Id": "TencentBadge6_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F06.ao",
+    "_3": 46
+  },
+  {
+    "Id": "TencentBadge6_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G06.ao",
+    "_3": 47
+  },
+  {
+    "Id": "TencentBadge7_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A07.ao",
+    "_3": 48
+  },
+  {
+    "Id": "TencentBadge7_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B07.ao",
+    "_3": 49
+  },
+  {
+    "Id": "TencentBadge7_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C07.ao",
+    "_3": 50
+  },
+  {
+    "Id": "TencentBadge7_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D07.ao",
+    "_3": 51
+  },
+  {
+    "Id": "TencentBadge7_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E07.ao",
+    "_3": 52
+  },
+  {
+    "Id": "TencentBadge7_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F07.ao",
+    "_3": 53
+  },
+  {
+    "Id": "TencentBadge7_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G07.ao",
+    "_3": 54
+  },
+  {
+    "Id": "TencentBadge8_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A08.ao",
+    "_3": 55
+  },
+  {
+    "Id": "TencentBadge8_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B08.ao",
+    "_3": 56
+  },
+  {
+    "Id": "TencentBadge8_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C08.ao",
+    "_3": 57
+  },
+  {
+    "Id": "TencentBadge8_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D08.ao",
+    "_3": 58
+  },
+  {
+    "Id": "TencentBadge8_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E08.ao",
+    "_3": 59
+  },
+  {
+    "Id": "TencentBadge8_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F08.ao",
+    "_3": 60
+  },
+  {
+    "Id": "TencentBadge8_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G08.ao",
+    "_3": 61
+  },
+  {
+    "Id": "TencentBadge9_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A09.ao",
+    "_3": 62
+  },
+  {
+    "Id": "TencentBadge9_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B09.ao",
+    "_3": 63
+  },
+  {
+    "Id": "TencentBadge9_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C09.ao",
+    "_3": 64
+  },
+  {
+    "Id": "TencentBadge9_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D09.ao",
+    "_3": 65
+  },
+  {
+    "Id": "TencentBadge9_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E09.ao",
+    "_3": 66
+  },
+  {
+    "Id": "TencentBadge9_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F09.ao",
+    "_3": 67
+  },
+  {
+    "Id": "TencentBadge9_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G09.ao",
+    "_3": 68
+  },
+  {
+    "Id": "TencentBadge10_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A10.ao",
+    "_3": 69
+  },
+  {
+    "Id": "TencentBadge10_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B10.ao",
+    "_3": 70
+  },
+  {
+    "Id": "TencentBadge10_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C10.ao",
+    "_3": 71
+  },
+  {
+    "Id": "TencentBadge10_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D10.ao",
+    "_3": 72
+  },
+  {
+    "Id": "TencentBadge10_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E10.ao",
+    "_3": 73
+  },
+  {
+    "Id": "TencentBadge10_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F10.ao",
+    "_3": 74
+  },
+  {
+    "Id": "TencentBadge10_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G10.ao",
+    "_3": 75
+  },
+  {
+    "Id": "VanguardDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/VanguardDemon/VanguardDemon.ao",
+    "_3": 76
+  },
+  {
+    "Id": "PitfighterDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/PitfighterDemon/PitfighterDemon.ao",
+    "_3": 77
+  },
+  {
+    "Id": "EmpyreanDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/EmpyreanDemon/EmpyreanDemon.ao",
+    "_3": 78
+  },
+  {
+    "Id": "ArcticCrystalDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ArcticCrystalDemon/ArcticCrystalDemon.ao",
+    "_3": 79
+  },
+  {
+    "Id": "AssassinDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/AssassinDemon/AssassinDemon.ao",
+    "_3": 80
+  },
+  {
+    "Id": "CrucibleDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/CrucibleDemon/CrucibleDemon.ao",
+    "_3": 81
+  },
+  {
+    "Id": "PurpleCrystalDemon",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/PurpleCrystalDemon/PurpleCrystalDemon.ao",
+    "_3": 82
+  },
+  {
+    "Id": "LostSoulsApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/LostSouls/rig.ao",
+    "_3": 83
+  },
+  {
+    "Id": "DragonApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/DragonBlueDemon/DragonBlueDemon.ao",
+    "_3": 84
+  },
+  {
+    "Id": "ZenithBarrage",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ZenithBarrage/ZenithBarrage.ao",
+    "_3": 85
+  },
+  {
+    "Id": "ChiyouApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ChiyouDemon/ChiyouDemon.ao",
+    "_3": 86
+  },
+  {
+    "Id": "JudicatorGauntletApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/Judicator/Judicator.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionJudicatorGauntlet"
+    },
+    "_3": 87
+  },
+  {
+    "Id": "CrusaderApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/CrusaderApp/CrusaderApparition.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionCrusaderDemon"
+    },
+    "_3": 88
+  },
+  {
+    "Id": "BasiliskApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/BasiliskDemon/BasiliskDemon.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBasiliskDemon"
+    },
+    "_3": 89
+  },
+  {
+    "Id": "EyrieApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/EyrieDemon/EyrieApparition.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ApparitionEffectEyrieDemon"
+    },
+    "_3": 90
+  },
+  {
+    "Id": "OrionApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/OrionDemon/OrionDemon.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionOrionDemon"
+    },
+    "_3": 91
+  },
+  {
+    "Id": "JudicatorApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/JudicatorDemon/JudicatorDemon.ao",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionJudicatorDemon"
+    },
+    "_3": 92
+  },
+  {
+    "Id": "DragonHunterApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/DragonhunterDemon/DragonHunterDemon.ao",
+    "_3": 93
+  },
+  {
+    "Id": "TencentBadge11_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A11.ao",
+    "_3": 94
+  },
+  {
+    "Id": "TencentBadge11_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B11.ao",
+    "_3": 95
+  },
+  {
+    "Id": "TencentBadge11_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C11.ao",
+    "_3": 96
+  },
+  {
+    "Id": "TencentBadge11_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D11.ao",
+    "_3": 97
+  },
+  {
+    "Id": "TencentBadge11_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E11.ao",
+    "_3": 98
+  },
+  {
+    "Id": "TencentBadge11_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F11.ao",
+    "_3": 99
+  },
+  {
+    "Id": "TencentBadge11_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G11.ao",
+    "_3": 100
+  },
+  {
+    "Id": "TencentBadge12_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A12.ao",
+    "_3": 101
+  },
+  {
+    "Id": "TencentBadge12_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B12.ao",
+    "_3": 102
+  },
+  {
+    "Id": "TencentBadge12_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C12.ao",
+    "_3": 103
+  },
+  {
+    "Id": "TencentBadge12_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D12.ao",
+    "_3": 104
+  },
+  {
+    "Id": "TencentBadge12_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E12.ao",
+    "_3": 105
+  },
+  {
+    "Id": "TencentBadge12_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F12.ao",
+    "_3": 106
+  },
+  {
+    "Id": "TencentBadge12_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G12.ao",
+    "_3": 107
+  },
+  {
+    "Id": "TencentBadge13_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A13.ao",
+    "_3": 108
+  },
+  {
+    "Id": "TencentBadge13_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B13.ao",
+    "_3": 109
+  },
+  {
+    "Id": "TencentBadge13_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C13.ao",
+    "_3": 110
+  },
+  {
+    "Id": "TencentBadge13_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D13.ao",
+    "_3": 111
+  },
+  {
+    "Id": "TencentBadge13_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E13.ao",
+    "_3": 112
+  },
+  {
+    "Id": "TencentBadge13_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F13.ao",
+    "_3": 113
+  },
+  {
+    "Id": "TencentBadge13_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G13.ao",
+    "_3": 114
+  },
+  {
+    "Id": "TencentBadge14_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A14.ao",
+    "_3": 115
+  },
+  {
+    "Id": "TencentBadge14_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B14.ao",
+    "_3": 116
+  },
+  {
+    "Id": "TencentBadge14_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C14.ao",
+    "_3": 117
+  },
+  {
+    "Id": "TencentBadge14_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D14.ao",
+    "_3": 118
+  },
+  {
+    "Id": "TencentBadge14_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E14.ao",
+    "_3": 119
+  },
+  {
+    "Id": "TencentBadge14_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F14.ao",
+    "_3": 120
+  },
+  {
+    "Id": "TencentBadge14_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G14.ao",
+    "_3": 121
+  },
+  {
+    "Id": "TencentBadge15_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A15.ao",
+    "_3": 122
+  },
+  {
+    "Id": "TencentBadge15_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B15.ao",
+    "_3": 123
+  },
+  {
+    "Id": "TencentBadge15_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C15.ao",
+    "_3": 124
+  },
+  {
+    "Id": "TencentBadge15_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D15.ao",
+    "_3": 125
+  },
+  {
+    "Id": "TencentBadge15_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E15.ao",
+    "_3": 126
+  },
+  {
+    "Id": "TencentBadge15_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F15.ao",
+    "_3": 127
+  },
+  {
+    "Id": "TencentBadge15_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G15.ao",
+    "_3": 128
+  },
+  {
+    "Id": "TencentBadge16_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A16.ao",
+    "_3": 129
+  },
+  {
+    "Id": "TencentBadge16_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B16.ao",
+    "_3": 130
+  },
+  {
+    "Id": "TencentBadge16_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C16.ao",
+    "_3": 131
+  },
+  {
+    "Id": "TencentBadge16_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D16.ao",
+    "_3": 132
+  },
+  {
+    "Id": "TencentBadge16_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E16.ao",
+    "_3": 133
+  },
+  {
+    "Id": "TencentBadge16_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F16.ao",
+    "_3": 134
+  },
+  {
+    "Id": "TencentBadge16_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G16.ao",
+    "_3": 135
+  },
+  {
+    "Id": "TencentBadge17_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A17.ao",
+    "_3": 136
+  },
+  {
+    "Id": "TencentBadge17_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B17.ao",
+    "_3": 137
+  },
+  {
+    "Id": "TencentBadge17_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C17.ao",
+    "_3": 138
+  },
+  {
+    "Id": "TencentBadge17_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D17.ao",
+    "_3": 139
+  },
+  {
+    "Id": "TencentBadge17_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E17.ao",
+    "_3": 140
+  },
+  {
+    "Id": "TencentBadge17_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F17.ao",
+    "_3": 141
+  },
+  {
+    "Id": "TencentBadge17_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G17.ao",
+    "_3": 142
+  },
+  {
+    "Id": "TencentBadge18_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A18.ao",
+    "_3": 143
+  },
+  {
+    "Id": "TencentBadge18_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B18.ao",
+    "_3": 144
+  },
+  {
+    "Id": "TencentBadge18_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C18.ao",
+    "_3": 145
+  },
+  {
+    "Id": "TencentBadge18_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D18.ao",
+    "_3": 146
+  },
+  {
+    "Id": "TencentBadge18_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E18.ao",
+    "_3": 147
+  },
+  {
+    "Id": "TencentBadge18_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F18.ao",
+    "_3": 148
+  },
+  {
+    "Id": "TencentBadge18_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G18.ao",
+    "_3": 149
+  },
+  {
+    "Id": "TencentBadge19_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A19.ao",
+    "_3": 150
+  },
+  {
+    "Id": "TencentBadge19_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B19.ao",
+    "_3": 151
+  },
+  {
+    "Id": "TencentBadge19_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C19.ao",
+    "_3": 152
+  },
+  {
+    "Id": "TencentBadge19_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D19.ao",
+    "_3": 153
+  },
+  {
+    "Id": "TencentBadge19_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E19.ao",
+    "_3": 154
+  },
+  {
+    "Id": "TencentBadge19_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F19.ao",
+    "_3": 155
+  },
+  {
+    "Id": "TencentBadge19_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G19.ao",
+    "_3": 156
+  },
+  {
+    "Id": "TencentBadge20_1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/A20.ao",
+    "_3": 157
+  },
+  {
+    "Id": "TencentBadge20_2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/B20.ao",
+    "_3": 158
+  },
+  {
+    "Id": "TencentBadge20_3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/C20.ao",
+    "_3": 159
+  },
+  {
+    "Id": "TencentBadge20_4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/D20.ao",
+    "_3": 160
+  },
+  {
+    "Id": "TencentBadge20_5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/E20.ao",
+    "_3": 161
+  },
+  {
+    "Id": "TencentBadge20_6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/F20.ao",
+    "_3": 162
+  },
+  {
+    "Id": "TencentBadge20_7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons/G20.ao",
+    "_3": 163
+  },
+  {
+    "Id": "ThunderstormApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/Thundercloud/Thundercloud.ao",
+    "_3": 164
+  },
+  {
+    "Id": "GoddessApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/TencentGoddess/TencentGoddess.ao",
+    "_3": 165
+  },
+  {
+    "Id": "FrostVikingBackAttachmentApparition",
+    "AOFile": "Metadata/Pet/EyrieFalcon/WinterVikingFalcon.ao",
+    "_3": 166
+  },
+  {
+    "Id": "FlutterofButterfliesApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/Butterflies/ButterfliesApparition.ao",
+    "_3": 167
+  },
+  {
+    "Id": "JingweiApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/JingweiDemon/JingweiCraneAmulate.ao",
+    "_3": 168
+  },
+  {
+    "Id": "DoomcrowApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/DoomcrowApparition/DoomcrowApparitionMask.ao",
+    "_3": 169
+  },
+  {
+    "Id": "WinterDragonApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/DragonhunterDemon/WinterDragonHunterDemon.ao",
+    "_3": 170
+  },
+  {
+    "Id": "WyrmlordApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/WyrmLordApparition/WyrmLordApparition.ao",
+    "_3": 171
+  },
+  {
+    "Id": "SupremeEmberkeepApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/EmberkeepApparition/EmberkeepApparition.ao",
+    "_3": 172
+  },
+  {
+    "Id": "GodofThunderApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/GodOfThunder/GodOfThunderApparition.ao",
+    "_3": 173
+  },
+  {
+    "Id": "ReaperApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ReaperApparition/ReaperApparition.ao",
+    "_3": 174
+  },
+  {
+    "Id": "TimelessJewelHyrriEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Jewels/TimelessJewels/Apparitions/LegionKaruiGeneral.ao",
+    "_3": 175
+  },
+  {
+    "Id": "TimelessJewelLioneyeEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Jewels/TimelessJewels/Apparitions/LegionEternalEmpireGeneral.ao",
+    "_3": 176
+  },
+  {
+    "Id": "TimelessJewelViperEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Jewels/TimelessJewels/Apparitions/LegionVaalGeneral.ao",
+    "_3": 177
+  },
+  {
+    "Id": "TimelessJewelVoxEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Jewels/TimelessJewels/Apparitions/LegionTemplarGeneral.ao",
+    "_3": 178
+  },
+  {
+    "Id": "TimelessJewelAukunaEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Jewels/TimelessJewels/Apparitions/LegionMarakethGeneralDismounted.ao",
+    "_3": 179
+  },
+  {
+    "Id": "CultistSpiritWeaponApparition",
+    "AOFile": "Metadata/Effects/Microtransactions/Weapon_effects/Weapon_effects/Possessed/Cultist.ao",
+    "_3": 180
+  },
+  {
+    "Id": "MercenarySpiritWeaponApparition",
+    "AOFile": "Metadata/Effects/Microtransactions/Weapon_effects/Weapon_effects/Possessed/Mercenary.ao",
+    "_3": 181
+  },
+  {
+    "Id": "PyromaniacSpiritWeaponApparition",
+    "AOFile": "Metadata/Effects/Microtransactions/Weapon_effects/Weapon_effects/Possessed/Pyromaniac.ao",
+    "_3": 182
+  },
+  {
+    "Id": "TemplarZealotSpiritWeaponApparition",
+    "AOFile": "Metadata/Effects/Microtransactions/Weapon_effects/Weapon_effects/Possessed/TemplarZealot.ao",
+    "_3": 183
+  },
+  {
+    "Id": "PredatoryFarrulsFurApparition",
+    "AOFile": "Metadata/Pet/CultDarkness/FarrulsFurPanther.ao",
+    "_3": 184
+  },
+  {
+    "Id": "OshabisHeaddressStrApparition",
+    "AOFile": "Metadata/Items/Armours/Helmets/OshabisHeaddress/Apparitions/BearBossHeld.ao",
+    "_3": 185
+  },
+  {
+    "Id": "OshabisHeaddressDexApparition",
+    "AOFile": "Metadata/Items/Armours/Helmets/OshabisHeaddress/Apparitions/CatBossHeld.ao",
+    "_3": 186
+  },
+  {
+    "Id": "OshabisHeaddressIntApparition",
+    "AOFile": "Metadata/Items/Armours/Helmets/OshabisHeaddress/Apparitions/RavenBossHeld.ao",
+    "_3": 187
+  },
+  {
+    "Id": "TencentGradeBadge1",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/01.ao",
+    "_3": 188
+  },
+  {
+    "Id": "TencentGradeBadge2",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/02.ao",
+    "_3": 189
+  },
+  {
+    "Id": "TencentGradeBadge3",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/03.ao",
+    "_3": 190
+  },
+  {
+    "Id": "TencentGradeBadge4",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/04.ao",
+    "_3": 191
+  },
+  {
+    "Id": "TencentGradeBadge5",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/05.ao",
+    "_3": 192
+  },
+  {
+    "Id": "TencentGradeBadge6",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/06.ao",
+    "_3": 193
+  },
+  {
+    "Id": "TencentGradeBadge7",
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/tencent/prestige_icons_blank/07.ao",
+    "_3": 194
+  },
+  {
+    "Id": "HateforgeAtziriApparition",
+    "AOFile": "Metadata/Items/Armours/Gloves/Hateforge/Atziri/AtziriHateforgeHeld.ao",
+    "_3": 195
+  },
+  {
+    "Id": "VentorsGambleBoxCars",
+    "AOFile": "Metadata/Effects/Microtransactions/Rings/VentorsGambleRing/VentorsGambleDiceRoll2Held.ao",
+    "_3": 196
+  },
+  {
+    "Id": "VentorsGambleSnakeEyes",
+    "AOFile": "Metadata/Effects/Microtransactions/Rings/VentorsGambleRing/VentorsGambleDiceRollHeld.ao",
+    "_3": 197
+  },
+  {
+    "Id": "LunarApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/LunarApparition/LunarApparition.ao",
+    "_3": 198
+  },
+  {
+    "Id": "GoldenChiyouApparitionEffect",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ChiyouDemon/Gold_ChiyouDemon.ao",
+    "_3": 199
+  },
+  {
+    "Id": "WuzhiqiApparitionEffect",
+    "AOFile": "Metadata/Effects/Auras/WaterGoblinGorillaApparition/WaterGoblinGorillaApparition.ao",
+    "_3": 203
+  },
+  {
+    "Id": "ZodiacDragonApparition",
+    "AOFile": "Metadata/Effects/Microtransactions/Aura/ZodiacDragonApparitionEffect/ZodiacDragonApparitionEffect.ao",
+    "_3": 204
+  }
+]

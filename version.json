@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.92.5",
+  "latestAppVersion": "0.92.6",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-13",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.92.5: overlay panels no longer become click-through when the game loses foreground.",
+  "notes": "Sarn 0.92.6: reliable S and panel dragging, and lens clicks take priority over overlapping guide.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

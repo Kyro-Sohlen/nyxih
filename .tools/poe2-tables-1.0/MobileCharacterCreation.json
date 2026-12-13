@@ -1,0 +1,131 @@
+[
+  {
+    "Id": "Witch",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "summon_skeletons",
+        "temporal_chains"
+      ]
+    }
+  },
+  {
+    "Id": "Sorceress",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "spark",
+        "frost_bomb",
+        "arc"
+      ]
+    }
+  },
+  {
+    "Id": "Maurader",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "axe_chop",
+        "axe_slash",
+        "axe_leaping_chop"
+      ]
+    }
+  },
+  {
+    "Id": "Brute",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "ground_slam",
+        "infernal_cry",
+        "armour_breaker"
+      ]
+    }
+  },
+  {
+    "Id": "Ranger",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "burning_arrow",
+        "ice_shot",
+        "split_arrow"
+      ]
+    }
+  },
+  {
+    "Id": "Huntress",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "whirling_slash",
+        "spearfield",
+        "rapid_assault"
+      ]
+    }
+  },
+  {
+    "Id": "Templar",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "glacial_hammer",
+        "herald_of_ice",
+        "chain_strike"
+      ]
+    }
+  },
+  {
+    "Id": "Druid",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "thunderstorm",
+        "wolf_pack",
+        "bear_maul"
+      ]
+    }
+  },
+  {
+    "Id": "Duelist",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "arc",
+        "armour_breaker",
+        "cyclone_channelled"
+      ]
+    }
+  },
+  {
+    "Id": "Mercenary",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "weapon_granted_firebolt",
+        "artillery_ballista"
+      ]
+    }
+  },
+  {
+    "Id": "Assasssin",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "viper_strike",
+        "backstab"
+      ]
+    }
+  },
+  {
+    "Id": "Monk",
+    "ActiveSkills": {
+      "TableName": "ActiveSkills",
+      "Ids": [
+        "falling_thunder",
+        "killing_palm",
+        "ice_strike"
+      ]
+    }
+  }
+]

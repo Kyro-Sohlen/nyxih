@@ -1,0 +1,1622 @@
+[
+  {
+    "Id": "EventFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEvent",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerEventDefault",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "StandardFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandard",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandard",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconStandard",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HardcoreFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHardcore",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcore",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconStandard",
+    "LogoArt": ""
+  },
+  {
+    "Id": "OnslaughtFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueOnslaught",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerOnslaught",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AnarchyFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAnarchy",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerAnarchy",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "VoidFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueVoid",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EventLargeStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEventLargeStandard",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EventLargeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEventLargeHardcore",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DominationFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDomination",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerDomination",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "NemesisFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueNemesis",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerNemesis",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AmbushFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAmbush",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerAmbush",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "InvasionFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueInvasion",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerInvasion",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "RampageFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueRampage",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerRampage",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BeyondFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBeyond",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBeyond",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "TormentFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueTorment",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerTorment",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BloodlinesFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBloodlines",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBloodlines",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "WarbandsFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueWarbands",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerWarbands",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "TempestFlag",
+    "Image": "Art/2DArt/UIImages/Common/LeagueTempest",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerTempest",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "TalismanStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueTalisman",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerTalisman",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "TalismanHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueTalismanHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreTalisman",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "PerandusStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeaguePerandus",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerPerandus",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "PerandusHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeaguePerandusHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcorePerandus",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ProphecyStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueProphecy",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerProphecy",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ProphecyHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueProphecyHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreProphecy",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EventCutthroatShort",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEventCutthroatShort",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EventCutthroatLong",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEventCutthroatLong",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EssenceStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEssence",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerEssence",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "EssenceHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueEssenceHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreEssence",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BreachStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBreach",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBreach",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BreachHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBreachHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreBreach",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ClassicStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueClassic",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerLegacy",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ClassicHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueClassicHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreLegacy",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ClassicStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueClassicSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ClassicHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueClassicHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "StandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardSSF",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconStandard",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHardcoreSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreSSF",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconStandard",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarbingerStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarbinger",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHarbinger",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarbingerHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarbingerHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHarbinger",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarbingerStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarbingerSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarbingerHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarbingerHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AbyssStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAbyss",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerAbyss",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AbyssHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAbyssHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreAbyss",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AbyssStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAbyssSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "AbyssHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueAbyssHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BestiaryStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBeastiary",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBestiary",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BestiaryHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBeastiaryHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreBestiary",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BestiaryStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBeastiarySSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BestiaryHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBeastiaryHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "IncursionStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueIncursion",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerIncursion",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "IncursionHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueIncursionHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreIncursion",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "IncursionStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueIncursionSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "IncursionHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueIncursionHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DelveStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDelve",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerDelve",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DelveHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDelveHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreDelve",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DelveStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDelveSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DelveHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDelveHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BetrayalStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBetrayal",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBetrayal",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BetrayalHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBetrayalHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreBetrayal",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BetrayalStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBetrayalSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BetrayalHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBetrayalHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SynthesisStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSynthesis",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerSynthesis",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SynthesisHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSynthesisHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreSynthesis",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SynthesisStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSynthesisSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SynthesisHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSynthesisHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "PoEMStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeaguePoEM",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "PoEMCombaDemo",
+    "Image": "Art/2DArt/UIImages/Common/LeaguePoEM_Combat",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LegionStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLegion",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerLegion",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LegionHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLegionHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreLegion",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LegionStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLegionSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueLegionSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LegionHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLegionHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueLegionHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BlightStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBlight",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerBlight",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BlightHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBlightHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreBlight",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BlightStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBlightSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueBlightSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "BlightHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueBlightHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueBlightHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "MetamorphosisStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueMetamorph",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerMetamorph",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "MetamorphosisHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueMetamorphHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreMetamorph",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "MetamorphosisStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueMetamorphSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueMetamorphSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "MetamorphosisHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueMetamorphHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueMetamorphHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DeliriumStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDelirium",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerDelirium",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DeliriumHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDeliriumHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreDelirium",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DeliriumStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDeliriumSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueDeliriumSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DeliriumHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueDeliriumHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueDeliriumHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarvestStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarvest",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHarvest",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarvestHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarvestHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHarvest",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarvestStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarvestSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHarvestSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HarvestHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHarvestHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHarvestHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HeistStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHeist",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHeist",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HeistHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHeistHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHeist",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HeistStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHeistSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHeistSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HeistHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHeistHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHeistHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "RitualStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueRitual",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerRitual",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "RitualHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueRitualHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreRitual",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "RitualStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueRitualSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueRitualSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "RitualHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueRitualHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueRitualHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "UltimatumStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueUltimatum",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerUltimatum",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "UltimatumHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueUltimatumHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreUltimatum",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "UltimatumStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueUltimatumSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueUltimatumSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "UltimatumHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueUltimatumHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueUltimatumHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ExpeditionStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueExpedition",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerExpedition",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ExpeditionHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueExpeditionHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreExpedition",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ExpeditionStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueExpeditionSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueExpeditionSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ExpeditionHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueExpeditionHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueExpeditionHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HellscapeStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueScourge",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHellscape",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HellscapeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueScourgeHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHellscape",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HellscapeStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueScourgeSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHellscapeSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HellscapeHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueScourgeHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueHellscapeHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ArchnemesisStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueArchnemesis",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerArchnemesis",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ArchnemesisHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueArchnemesisHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreArchnemesis",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ArchnemesisStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueArchnemesisSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueArchnemesisSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "ArchnemesisHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueArchnemesisHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueArchnemesisHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SentinelStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSentinel",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerSentinel",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SentinelHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSentinelHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreSentinel",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SentinelStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSentinelSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueSentinelSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SentinelHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSentinelHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueSentinelHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LakeStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLake",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerLake",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LakeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLakeHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreLake",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LakeStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLakeSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueLakeSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "LakeHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueLakeHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueLakeHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSanctum",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerSanctum",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSanctumHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreSanctum",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSanctumSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueSanctumSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueSanctumHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueSanctumHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "Hardmode",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmode",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmode",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HardmodeSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmodeSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HardmodeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHardmodeHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmode",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "HardmodeHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmodeHCSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardmodeStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeSanctum",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmodeSanctum",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardmodeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHardmodeSanctumHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmodeSanctum",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardmodeStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeSanctumSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmodeSanctumSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "SanctumHardmodeHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeSanctumHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmodeSanctumHCSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueCrucible",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerCrucible",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueCrucibleHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreCrucible",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueCrucibleSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueCrucibleSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueCrucibleHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/LeagueCrucibleHCSSF",
+    "IsRuthless": false,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardmodeStandard",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeCrucible",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmodeCrucible",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardmodeHardcore",
+    "Image": "Art/2DArt/UIImages/Common/LeagueHardmodeCrucibleHC",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmodeCrucible",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardmodeStandardSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeCrucibleSSF",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerStandardHardmodeCrucibleSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "CrucibleHardmodeHardcoreSSF",
+    "Image": "Art/2DArt/UIImages/Common/LeagueStandardHardmodeCrucibleHCSSF",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "Art/2DArt/UIImages/Login/BannerHardcoreHardmodeCrucibleHCSSF",
+    "IsRuthless": true,
+    "BannerArt": "",
+    "LogoArt": ""
+  },
+  {
+    "Id": "DawnOfTheHuntStandard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconDawnoftheHunt",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoDawnoftheHunt.dds"
+  },
+  {
+    "Id": "DawnOfTheHuntHardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconDawnoftheHunt",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoDawnoftheHunt.dds"
+  },
+  {
+    "Id": "DawnOfTheHuntStandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconDawnoftheHunt",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoDawnoftheHunt.dds"
+  },
+  {
+    "Id": "DawnOfTheHuntHardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconDawnoftheHunt",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoDawnoftheHunt.dds"
+  },
+  {
+    "Id": "RiseOfTheAbyssalStandard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconAbyss",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRiseoftheAbyssal.dds"
+  },
+  {
+    "Id": "RiseOfTheAbyssalHardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconAbyss",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRiseoftheAbyssal.dds"
+  },
+  {
+    "Id": "RiseOfTheAbyssalStandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconAbyss",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRiseoftheAbyssal.dds"
+  },
+  {
+    "Id": "RiseOfTheAbyssalHardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconAbyss",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRiseoftheAbyssal.dds"
+  },
+  {
+    "Id": "IncursionTwoStandard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconVaal",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoFateoftheVaal.dds"
+  },
+  {
+    "Id": "IncursionTwoHardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconVaal",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoFateoftheVaal.dds"
+  },
+  {
+    "Id": "IncursionTwoStandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconVaal",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoFateoftheVaal.dds"
+  },
+  {
+    "Id": "IncursionTwoHardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconVaal",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoFateoftheVaal.dds"
+  },
+  {
+    "Id": "Expedition2Standard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconRunesofAlduur",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRunesofAldur.dds"
+  },
+  {
+    "Id": "Expedition2Hardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconRunesofAlduur",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRunesofAldur.dds"
+  },
+  {
+    "Id": "Expedition2StandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconRunesofAlduur",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRunesofAldur.dds"
+  },
+  {
+    "Id": "Expedition2HardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/LeagueBannerIconRunesofAlduur",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoRunesofAldur.dds"
+  },
+  {
+    "Id": "RitualGroupsStandard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/RitualFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoForbiddenRites.dds"
+  },
+  {
+    "Id": "RitualGroupsHardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/RitualFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoForbiddenRites.dds"
+  },
+  {
+    "Id": "RitualGroupsStandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/RitualFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoForbiddenRites.dds"
+  },
+  {
+    "Id": "RitualGroupsHardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/RitualFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoForbiddenRites.dds"
+  },
+  {
+    "Id": "ConquerorsStandard",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/ConquerorsofWraeclastFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoConquerorsofWraeclast.dds"
+  },
+  {
+    "Id": "ConquerorsHardcore",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": false,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/ConquerorsofWraeclastFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoConquerorsofWraeclast.dds"
+  },
+  {
+    "Id": "ConquerorsStandardSSF",
+    "Image": "",
+    "IsHC": false,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/ConquerorsofWraeclastFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoConquerorsofWraeclast.dds"
+  },
+  {
+    "Id": "ConquerorsHardcoreSSF",
+    "Image": "",
+    "IsHC": true,
+    "IsSSF": true,
+    "Banner": "",
+    "IsRuthless": false,
+    "BannerArt": "Art/2DArt/UIImages/InGame/CharacterCreation/ConquerorsofWraeclastFlagIcon",
+    "LogoArt": "Art/2DArt/Logos/POELeagueLogoConquerorsofWraeclast.dds"
+  }
+]

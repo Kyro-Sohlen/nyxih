@@ -1,0 +1,104 @@
+[
+  {
+    "Id": "ShaperInfluenceOutcome1",
+    "_1": 62584,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ShaperInfluenceOutcome2",
+    "_1": 57353,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ShaperInfluenceOutcome3",
+    "_1": 48007,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ShaperInfluenceOutcome4",
+    "_1": 25190,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "AfflictionPlugin",
+    "_1": 2161,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "UltimatumPlugin",
+    "_1": 31963,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ExpeditionPlugin",
+    "_1": 2154,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "SanctumPlugin",
+    "_1": 8373,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CaravanTravel",
+    "_1": 59728,
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ZigguratTown",
+    "_1": 57974,
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "TreasureVaultPlugin",
+    "_1": 64173,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DominusEstatePlugin",
+    "_1": 24485,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PairedRoomLayoutPlugin",
+    "_1": 62942,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "AzmeriPlugin",
+    "_1": 17645,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ShipPlugin",
+    "_1": 11470,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PortTown",
+    "_1": 42361,
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "IncursionTemplePlugin",
+    "_1": 26226,
+    "_2": false,
+    "_3": false
+  }
+]

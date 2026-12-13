@@ -1,0 +1,44 @@
+[
+  {
+    "Id": "SpawnOutsideRandom",
+    "_1": 0,
+    "SpawnOrder": [
+      "Outside"
+    ],
+    "_3": true
+  },
+  {
+    "Id": "Circle",
+    "_1": 3,
+    "SpawnOrder": [
+      "Outside"
+    ],
+    "_3": true
+  },
+  {
+    "Id": "OutsideFirst",
+    "_1": 1,
+    "SpawnOrder": [
+      "Outside",
+      "Inside"
+    ],
+    "_3": true
+  },
+  {
+    "Id": "SpawnInsideRandom",
+    "_1": 0,
+    "SpawnOrder": [
+      "Inside"
+    ],
+    "_3": true
+  },
+  {
+    "Id": "InsideFirst",
+    "_1": 2,
+    "SpawnOrder": [
+      "Inside",
+      "Outside"
+    ],
+    "_3": true
+  }
+]

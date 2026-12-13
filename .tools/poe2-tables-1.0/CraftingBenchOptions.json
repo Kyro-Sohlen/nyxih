@@ -1,0 +1,3016 @@
+[
+  {
+    "Id": "ConvertResistsToFire",
+    "_1": "[DNT-UNUSED] ConvertResistsToFire",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 0,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield",
+        "Ring",
+        "Amulet",
+        "Belt"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "ConvertResistsToCold",
+    "_1": "[DNT-UNUSED] ConvertResistsToCold",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 1,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield",
+        "Ring",
+        "Amulet",
+        "Belt"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "ConvertResistsToLightning",
+    "_1": "[DNT-UNUSED] ConvertResistsToLightning",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 2,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield",
+        "Ring",
+        "Amulet",
+        "Belt"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "ConvertResistsToChaos",
+    "_1": "[DNT-UNUSED] ConvertResistsToChaos",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 3,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield",
+        "Ring",
+        "Amulet",
+        "Belt"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel1",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel1",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 4,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel2",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel2",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 5,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel3",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel3",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 6,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel4",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel4",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 7,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel5",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel5",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 8,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel6",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel6",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 9,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel7",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel7",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 10,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel8",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel8",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 11,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel9",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel9",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 12,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel10",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel10",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 13,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel11",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel11",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 14,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel12",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel12",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 15,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel13",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel13",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 16,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel14",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel14",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 17,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel15",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel15",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 18,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel16",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel16",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 19,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel17",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel17",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 20,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel18",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel18",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 21,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel19",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel19",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 22,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetInherentSkillLevel20",
+    "_1": "[DNT-UNUSED] SetInherentSkillLevel20",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 23,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "OneHandMelee",
+        "TwoHandMelee",
+        "OneHandRanged",
+        "TwoHandRanged",
+        "BodyArmour",
+        "Gloves",
+        "Boots",
+        "Helmet",
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel1",
+    "_1": "[DNT-UNUSED] SetGemLevel1",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 24,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel2",
+    "_1": "[DNT-UNUSED] SetGemLevel2",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 25,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel3",
+    "_1": "[DNT-UNUSED] SetGemLevel3",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 26,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel4",
+    "_1": "[DNT-UNUSED] SetGemLevel4",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 27,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel5",
+    "_1": "[DNT-UNUSED] SetGemLevel5",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 28,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel6",
+    "_1": "[DNT-UNUSED] SetGemLevel6",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 29,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel7",
+    "_1": "[DNT-UNUSED] SetGemLevel7",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 30,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel8",
+    "_1": "[DNT-UNUSED] SetGemLevel8",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 31,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel9",
+    "_1": "[DNT-UNUSED] SetGemLevel9",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 32,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel10",
+    "_1": "[DNT-UNUSED] SetGemLevel10",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 33,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel11",
+    "_1": "[DNT-UNUSED] SetGemLevel11",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 34,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel12",
+    "_1": "[DNT-UNUSED] SetGemLevel12",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 35,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel13",
+    "_1": "[DNT-UNUSED] SetGemLevel13",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 36,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel14",
+    "_1": "[DNT-UNUSED] SetGemLevel14",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 37,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel15",
+    "_1": "[DNT-UNUSED] SetGemLevel15",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 38,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel16",
+    "_1": "[DNT-UNUSED] SetGemLevel16",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 39,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel17",
+    "_1": "[DNT-UNUSED] SetGemLevel17",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 40,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel18",
+    "_1": "[DNT-UNUSED] SetGemLevel18",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 41,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel19",
+    "_1": "[DNT-UNUSED] SetGemLevel19",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 42,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SetGemLevel20",
+    "_1": "[DNT-UNUSED] SetGemLevel20",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 43,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "ActiveSkillGem",
+        "UncutSkillGem",
+        "UncutReservationGem"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BootsSpirit1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BootsMinionLimit1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BootsCooldownRecovery1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BootsSprintSpeed1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "GlovesElementalPenetration1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "GlovesAttackAreaOfEffect1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "GlovesCastSpeed1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "GlovesRemnantCollectionRange1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BodyArmourPresenceRadius1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BodyArmourAllAttributes1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "BodyArmour"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "HelmetSpellAreaOfEffect1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "HelmetManaCostEfficiency1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingAddedWard1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingDamageAsExtraFire1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingAttackSpeed",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingFireAndColdResistance1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingFireAndLightningResistance1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingColdAndLightningResistance1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "AmuletGlobalMaximumWard1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Prefix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "AmuletAllResistances1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "AmuletEnergyGeneration1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "AmuletReviveSpeed1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BeltFlaskGeneration1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Belt"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "WeaponSocketEffect1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Weapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "WeaponDamagePerAilment1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "MartialWeapon",
+        "CasterWeapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "MartialWeaponAilmentChance1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "MartialWeapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "CasterWeaponMaximumElementalInfusion1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "CasterWeapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "CasterWeaponMaximumEnergyShield1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "CasterWeapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "CasterWeaponFocusExposureEffect1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "CasterWeapon"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BucklerParriedMagnitude1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Buckler"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "QuiverAdditionalChainChance1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Quiver"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "ShieldBucklerIncreasedStunThreshold1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Shield"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SceptreOfferingEffect1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Sceptre"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "SceptreMinionMovespeed1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Sceptre"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "FocusCurseMagnitude1",
+    "_1": "",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Suffix"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Focus"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "HelmetCursedMarkedEnemies1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "RingWardEfficiency1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": {
+      "TableName": "CraftingItemClassCategories",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "BeltRunicWardOnCharmUse1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": [],
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "2HCasterWeaponDamageAsExtraColdWhileNotFullWard1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": [],
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "1HCasterWeaponDamageAsExtraColdWhileNotFullWard1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": [],
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  },
+  {
+    "Id": "ShieldBucklerWardGainOnBlock1",
+    "_1": "[DNT-UNUSED] Coming Soon",
+    "_2": [],
+    "_3": "",
+    "SortCategory": {
+      "TableName": "CraftingBenchSortCategories",
+      "Id": "Other"
+    },
+    "_5": 44,
+    "_6": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_7": {
+      "RowIndices": [
+        25769803777
+      ]
+    },
+    "CraftingCategory": [],
+    "_9": [],
+    "_10": [],
+    "_11": false,
+    "_12": [],
+    "_13": [],
+    "_16": false
+  }
+]

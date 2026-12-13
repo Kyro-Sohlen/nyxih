@@ -1,0 +1,712 @@
+[
+  {
+    "Original": "Metadata/Terrain/Beach/SwampStream_Test/beachwaterfall_v01_01_animated_waterfall.ao",
+    "HASH32": 2544221087,
+    "Replacement": "Metadata/Terrain/Beach/SwampStream_Test/beachwaterfall_v01_01_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/Transitions/BeachToWatercave_v2/Beach_to_watercave_v2_waterfall.ao",
+    "HASH32": 4002713441,
+    "Replacement": "Metadata/Terrain/Beach/Transitions/BeachToWatercave_v2/Beach_to_watercave_v2_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/Mudflats/waterdrop.ao",
+    "HASH32": 2716490697,
+    "Replacement": "Metadata/Terrain/Beach/Mudflats/waterdrop_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdrips.ao",
+    "HASH32": 1346676573,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdrips_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdripswide.ao",
+    "HASH32": 1201313142,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdripswide_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips.ao",
+    "HASH32": 1666924854,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips1.ao",
+    "HASH32": 4024282997,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips2.ao",
+    "HASH32": 2434440204,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterfall_drips2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Features/cave_water_drips_v01_01_animated_abyss_waterfall_drips.ao",
+    "HASH32": 3208057605,
+    "Replacement": "Metadata/Terrain/Cave/Features/cave_wall_crevice_v01_03_animated_abyss_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Features/cave_wall_crevice_v01_03_animated_abyss_waterfall.ao",
+    "HASH32": 2080477417,
+    "Replacement": "Metadata/Terrain/Cave/Features/cave_wall_crevice_v01_03_animated_abyss_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Features/cave_water_drips_v01_02_animated_abyss_waterfall_drips.ao",
+    "HASH32": 920991597,
+    "Replacement": "Metadata/Terrain/Cave/Features/cave_water_drips_v01_02_animated_abyss_waterfall_drips_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Features/cave_water_drips_v01_03_animated_abyss_waterfall_drips.ao",
+    "HASH32": 1664906414,
+    "Replacement": "Metadata/Terrain/Cave/Features/cave_water_drips_v01_03_animated_abyss_waterfall_drips_blood.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Spells/monsters_effects/act1/hazardcrab/bubbles.ao",
+    "HASH32": 827308067,
+    "Replacement": "Metadata/Effects/Spells/monsters_effects/act1/hazardcrab/bubbles_blood.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Spells/monsters_effects/act1/hazardcrab/splash.ao",
+    "HASH32": 3081234284,
+    "Replacement": "Metadata/Effects/Spells/monsters_effects/act1/hazardcrab/splash_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdrips_thick.ao",
+    "HASH32": 1435254645,
+    "Replacement": "Metadata/Terrain/Doodads/ForestCave/animated_forestcave_waterdrips_thick_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Pools_FlowingWater/forestpool_flowingwater_dune_v01_01_forestdunewaterfall.ao",
+    "HASH32": 2713379969,
+    "Replacement": "Metadata/Terrain/Forest/Pools_FlowingWater/forestpool_flowingwater_dune_v01_01_forestdunewaterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Pools_FlowingWater/flowingwater_overledge_v01_animated_forestcliff_waterfall_01.ao",
+    "HASH32": 877926390,
+    "Replacement": "Metadata/Terrain/Forest/Pools_FlowingWater/flowingwater_overledge_v01_animated_forestcliff_waterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Pools_FlowingWater/flowingwater_overledge_v01_animated_forestcliff_waterfall_02.ao",
+    "HASH32": 306311882,
+    "Replacement": "Metadata/Terrain/Forest/Pools_FlowingWater/flowingwater_overledge_v01_animated_forestcliff_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/LargeCliffToRiver/forest_largecliff_to_river_waterfall_v01_01_waterfallhugeforest_01.ao",
+    "HASH32": 30719964,
+    "Replacement": "Metadata/Terrain/Forest/LargeCliffToRiver/forest_largecliff_to_river_waterfall_v01_01_waterfallhugeforest_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/forest_large_cliffs_waterfall_animated_forestwaterfall.ao",
+    "HASH32": 3324478148,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/forest_large_cliffs_waterfall_animated_forestwaterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/forest_large_cliffs_waterfall_pool_animated_forestwaterfall_pool.ao",
+    "HASH32": 1018822645,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/forest_large_cliffs_waterfall_pool_animated_forestwaterfall_pool_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_convex_waterfall_convexwaterfall.ao",
+    "HASH32": 1609227247,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_convex_waterfall_convexwaterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_convex_waterfall_pool_convexwaterfall_pool.ao",
+    "HASH32": 3148188889,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_convex_waterfall_pool_convexwaterfall_pool_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_waterfall_v01_01_waterfallcorner.ao",
+    "HASH32": 3485878889,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/forest_largecliffs_corner_waterfall_v01_01_waterfallcorner_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_01_animated_waterfall_01.ao",
+    "HASH32": 1160585319,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_01_animated_waterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_02_animated_waterfall_02.ao",
+    "HASH32": 1386394771,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_02_animated_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_03_animated_waterfall_03.ao",
+    "HASH32": 2394168965,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/foreststream_waterfall_to_river_v01_03_animated_waterfall_03_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/largecliff_corner_waterfall_flowingwater_v01_waterfallcorner.ao",
+    "HASH32": 3262066526,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/largecliff_corner_waterfall_flowingwater_v01_waterfallcorner_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/streamovercliff_tile_forestream_cliff_v01_01_animated_forestcliff_waterfall_01.ao",
+    "HASH32": 2984073340,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/streamovercliff_tile_forestream_cliff_v01_01_animated_forestcliff_waterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Waterfalls/streamovercliff_tile_forestream_cliff_v01_02_animated_forestcliff_waterfall_02.ao",
+    "HASH32": 1664448949,
+    "Replacement": "Metadata/Terrain/Forest/Waterfalls/streamovercliff_tile_forestream_cliff_v01_02_animated_forestcliff_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_02_waterdropbig.ao",
+    "HASH32": 3082929479,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_02_waterdropbig_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_03_waterdropsmall.ao",
+    "HASH32": 3809984607,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_03_waterdropsmall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_04_smallwaterfall.ao",
+    "HASH32": 3233537204,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_04_smallwaterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_05_waterfalllarge.ao",
+    "HASH32": 1403637684,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v01_05_waterfalllarge_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v02_02_waterdropsmall2.ao",
+    "HASH32": 1735883322,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v02_02_waterdropsmall2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v02_03_waterdropbig2.ao",
+    "HASH32": 794528979,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Abyss/sewer_ledge_straight_v02_03_waterdropbig2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/DocksLedgeWalkable/act3_walkablelargecliff_straight_01_01_pipewater.ao",
+    "HASH32": 3696132314,
+    "Replacement": "Metadata/Terrain/RuinedCity/DocksLedgeWalkable/act3_walkablelargecliff_straight_01_01_pipewater_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/DocksLedgeWalkable/act3_walkablelargecliff_convex_01_01_pipewater1.ao",
+    "HASH32": 4031393347,
+    "Replacement": "Metadata/Terrain/RuinedCity/DocksLedgeWalkable/act3_walkablelargecliff_convex_01_01_pipewater1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_01_glowworms_08.ao",
+    "HASH32": 2039091201,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_02_glowworms_09.ao",
+    "HASH32": 1521142228,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_03_glowworms_010.ao",
+    "HASH32": 2921243265,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_04_glowworms_011.ao",
+    "HASH32": 1554133879,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_05_glowworms_012.ao",
+    "HASH32": 939593308,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_06_glowworms_013.ao",
+    "HASH32": 521276942,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_glowworms_07_glowworms_014.ao",
+    "HASH32": 4001900827,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_01_glowworms_017.ao",
+    "HASH32": 76453742,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_02_glowworms_016.ao",
+    "HASH32": 1368856323,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_03_glowworms_015.ao",
+    "HASH32": 2608750474,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_04_glowworms_018.ao",
+    "HASH32": 2227630977,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_05_glowworms_021.ao",
+    "HASH32": 4243899349,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_06_glowworms_020.ao",
+    "HASH32": 1264727561,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Cave/Fills/cave_river_glowworms_07_glowworms_019.ao",
+    "HASH32": 607484506,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/tidal_passage/lightbeam_16.ao",
+    "HASH32": 3588911499,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/tidal_passage/lightbeam_17.ao",
+    "HASH32": 2358635246,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/tidal_passage/lightbeam_18.ao",
+    "HASH32": 3496551930,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest19.ao",
+    "HASH32": 1418491507,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest01.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest20.ao",
+    "HASH32": 233177257,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest06.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest18.ao",
+    "HASH32": 1173038690,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest01.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest01.ao",
+    "HASH32": 142065958,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest05.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest02.ao",
+    "HASH32": 3854151261,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest06.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest03.ao",
+    "HASH32": 2095768307,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest07.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest04.ao",
+    "HASH32": 399349081,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest04.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest05.ao",
+    "HASH32": 2270333757,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest02.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest06.ao",
+    "HASH32": 812198502,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest03.ao"
+  },
+  {
+    "Original": "Metadata/Chests/OriathChests/TemplarChest07.ao",
+    "HASH32": 3949981850,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest01.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest21.ao",
+    "HASH32": 1891596368,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest02.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest22.ao",
+    "HASH32": 3705754617,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest03.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest23.ao",
+    "HASH32": 2526434437,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest04.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest24.ao",
+    "HASH32": 2718939573,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest05.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest25.ao",
+    "HASH32": 3323176866,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest06.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest26.ao",
+    "HASH32": 1018067904,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest07.ao"
+  },
+  {
+    "Original": "Metadata/Chests/Chests/Chest27.ao",
+    "HASH32": 2937280670,
+    "Replacement": "Metadata/Chests/LeagueHellscape/HellscapeChest08.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeam_11.ao",
+    "HASH32": 3634273222,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeam_12.ao",
+    "HASH32": 2802705154,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeam_13.ao",
+    "HASH32": 2696921354,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeam_14.ao",
+    "HASH32": 1639112567,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeam_15.ao",
+    "HASH32": 947581965,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_01.ao",
+    "HASH32": 3234545147,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_02.ao",
+    "HASH32": 4209631258,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_03.ao",
+    "HASH32": 730610262,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_04.ao",
+    "HASH32": 1725834809,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_05.ao",
+    "HASH32": 2198432596,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_06.ao",
+    "HASH32": 1206312343,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_06_fixed.ao",
+    "HASH32": 2210359676,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_07.ao",
+    "HASH32": 256544210,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_08.ao",
+    "HASH32": 1762830520,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_09.ao",
+    "HASH32": 3090082590,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/act2/vfx/lightbeams/lightbeamforest_10.ao",
+    "HASH32": 2656203353,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_04_grass_sewerwallstraight2.ao",
+    "HASH32": 1327689875,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_04_grass_sewerwallstraight2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_04_sewerwallstraight.ao",
+    "HASH32": 1312404820,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_04_sewerwallstraight_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_07_sewerwallstraight1.ao",
+    "HASH32": 4176612514,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_07_sewerwallstraight1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_08_walldribblestuff.ao",
+    "HASH32": 1635834398,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_08_walldribblestuff_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_08_grass_walldribblestuff1.ao",
+    "HASH32": 1909826583,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_straight_v01_08_grass_walldribblestuff1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_02_sewerwater.ao",
+    "HASH32": 3262133286,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_02_sewerwater_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_05_water_tubes2.ao",
+    "HASH32": 3492070690,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_05_water_tubes2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_05_grass_water_tubes4.ao",
+    "HASH32": 2718954270,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thick_vertical_straight_v01_05_grass_water_tubes4_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thin_v01_03_water_tubes.ao",
+    "HASH32": 4051430546,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thin_v01_03_water_tubes_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thin_v01_03_grass_water_tubes5.ao",
+    "HASH32": 962087699,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Wall/sewerwall_thin_v01_03_grass_water_tubes5_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/RuinedCity/GardenWall/waterspout_01.ao",
+    "HASH32": 3589945916,
+    "Replacement": "Metadata/Terrain/Doodads/RuinedCity/GardenWall/waterspout_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/AreaTransitions/act3_temple_entrance_v01_01_waterfalls.ao",
+    "HASH32": 2308962025,
+    "Replacement": "Metadata/Terrain/RuinedCity/AreaTransitions/act3_temple_entrance_v01_01_waterfalls_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_stairs_v01_01_waterfall.ao",
+    "HASH32": 2283794407,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_stairs_v01_01_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_stairs_v01_02_waterfall1.ao",
+    "HASH32": 1761840578,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_stairs_v01_02_waterfall1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_v01_01_waterfall2.ao",
+    "HASH32": 1565620029,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/battlefield_deepstream_ledge_v01_01_waterfall2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/battlefield_streamoutlet_stairs_v01_01_waterFall.ao",
+    "HASH32": 3969902866,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/battlefield_streamoutlet_stairs_v01_01_waterFall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/battlefield_wateredge_deepstream_connection_v01_01_waterfallbig.ao",
+    "HASH32": 762085554,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/battlefield_wateredge_deepstream_connection_v01_01_waterfallbig_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Stream/promenade_waterfall_v01_01_waterfallbig.ao",
+    "HASH32": 2524037756,
+    "Replacement": "Metadata/Terrain/RuinedCity/Stream/promenade_waterfall_v01_01_waterfallbig_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Special/Bridge/act3_brokenbridge_v01_01_battlefront_sheildwatefall.ao",
+    "HASH32": 338372710,
+    "Replacement": "Metadata/Terrain/RuinedCity/Special/Bridge/act3_brokenbridge_v01_01_battlefront_sheildwatefall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Special/Bridge/act3_brokenbridge_v01_01_battlefront_sheildwatefall1.ao",
+    "HASH32": 548725428,
+    "Replacement": "Metadata/Terrain/RuinedCity/Special/Bridge/act3_brokenbridge_v01_01_battlefront_sheildwatefall1_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_stairs_v01_01_bloodwaterfall_duel.ao",
+    "HASH32": 3164547307,
+    "Replacement": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_stairs_v01_01_bloodwaterfall_duel_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_stairs_v01_02_bloodwaterfall_duel.ao",
+    "HASH32": 2799082583,
+    "Replacement": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_stairs_v01_02_bloodwaterfall_duel_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_straight_v01_02_bloodwaterfall_01.ao",
+    "HASH32": 2432923422,
+    "Replacement": "Metadata/Terrain/Temple/LunarisWater/templeclean_bloodpool_ledge_straight_v01_02_bloodwaterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Temple/Features/LunarisWater/templeclean_prepiety_rounddetail_03_bloodwaterfalls_piety_prefight.ao",
+    "HASH32": 1542839116,
+    "Replacement": "Metadata/Terrain/Temple/Features/LunarisWater/templeclean_prepiety_rounddetail_03_bloodwaterfalls_piety_prefight_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/AreaTransitions_Part2/act3_temple_entrance_v01_01_waterfalls.ao",
+    "HASH32": 2683597047,
+    "Replacement": "Metadata/Terrain/RuinedCity/AreaTransitions_Part2/act3_temple_entrance_v01_01_waterfalls_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/RuinedCity/ElegantHouse/waterspout_01.ao",
+    "HASH32": 2843160201,
+    "Replacement": "Metadata/Terrain/Doodads/RuinedCity/ElegantHouse/waterspout_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Dam/forest_dam_v01_01_animated_forestcliff_waterfall_01.ao",
+    "HASH32": 546783784,
+    "Replacement": "Metadata/Terrain/Forest/Dam/forest_dam_v01_01_animated_forestcliff_waterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Dam/forest_dam_v01_02_animated_forestcliff_waterfall_02.ao",
+    "HASH32": 3819924048,
+    "Replacement": "Metadata/Terrain/Forest/Dam/forest_dam_v01_02_animated_forestcliff_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Dam/forest_dam_v04_01_animated_forestcliff_waterfall_01.ao",
+    "HASH32": 1021504458,
+    "Replacement": "Metadata/Terrain/Forest/Dam/forest_dam_v04_01_animated_forestcliff_waterfall_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Transitions/waterfall_cave_entrance_v01_01_animated_waterfall_02.ao",
+    "HASH32": 1242545512,
+    "Replacement": "Metadata/Terrain/Forest/Transitions/waterfall_cave_entrance_v01_01_animated_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Transitions/waterfall_cave_no_entrance_v01_01_animated_waterfall_02.ao",
+    "HASH32": 242954145,
+    "Replacement": "Metadata/Terrain/Forest/Transitions/waterfall_cave_no_entrance_v01_01_animated_waterfall_02_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Quay/BuildingWarehouse/quay_warehouse_water_straight_pipewater_01_pipewater.ao",
+    "HASH32": 1470136001,
+    "Replacement": "Metadata/Terrain/RuinedCity/Quay/BuildingWarehouse/quay_warehouse_water_straight_pipewater_01_pipewater_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Quay/LedgeLow/quay_low_ledge_straight_01_01_pipewater.ao",
+    "HASH32": 2183373066,
+    "Replacement": "Metadata/Terrain/RuinedCity/Quay/LedgeLow/quay_low_ledge_straight_01_01_pipewater_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/SwampStream/beachwaterfall_v01_01_animated_waterfall.ao",
+    "HASH32": 155464389,
+    "Replacement": "Metadata/Terrain/Beach/SwampStream/beachwaterfall_v01_01_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/SwampStream/beachwaterfall_v01_02_animated_waterfall.ao",
+    "HASH32": 2135623846,
+    "Replacement": "Metadata/Terrain/Beach/SwampStream/beachwaterfall_v01_02_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Act4/Aqueduct/Inca_calmwater.ao",
+    "HASH32": 2652025460,
+    "Replacement": "Metadata/Terrain/Doodads/Act4/Aqueduct/Inca_calmwater_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/FlowingWater/sewerflowingwater_ledge_straight_v02_02_waterdropsmall2.ao",
+    "HASH32": 3546723509,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/FlowingWater/sewerflowingwater_ledge_straight_v02_02_waterdropsmall2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/FlowingWater/sewerflowingwater_ledge_straight_v02_03_waterdropbig2.ao",
+    "HASH32": 23988169,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/FlowingWater/sewerflowingwater_ledge_straight_v02_03_waterdropbig2_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/RuinedCity/Sewers/Features/infestatedvalley_sewerfall_01_waterfall.ao",
+    "HASH32": 113282925,
+    "Replacement": "Metadata/Terrain/RuinedCity/Sewers/Features/infestatedvalley_sewerfall_01_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/SwampDeepPools/updated/beachlargecliff_forestriver_waterfall_v01_01_animated_waterfall.ao",
+    "HASH32": 2669263584,
+    "Replacement": "Metadata/Terrain/Beach/SwampDeepPools/updated/beachlargecliff_forestriver_waterfall_v01_01_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/SwampDeepPools/updated/largecliff_deepool_waterfall_v01_01_animated_waterfall.ao",
+    "HASH32": 3517752751,
+    "Replacement": "Metadata/Terrain/Beach/SwampDeepPools/updated/largecliff_deepool_waterfall_v01_01_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Forest/Hollows/hollows_waterfall_v01_01_waterfallhugeforest_01.ao",
+    "HASH32": 117402571,
+    "Replacement": "Metadata/Terrain/Forest/Hollows/hollows_waterfall_v01_01_waterfallhugeforest_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/waterfall.ao",
+    "HASH32": 3486824540,
+    "Replacement": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/rocksplash.ao",
+    "HASH32": 2431837261,
+    "Replacement": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/rocksplash_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Beach/SwampStream_Test/beachwaterfall_v01_02_animated_waterfall.ao",
+    "HASH32": 2529880280,
+    "Replacement": "Metadata/Terrain/Beach/SwampStream_Test/beachwaterfall_v01_02_animated_waterfall_blood.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/wisp_swarm_green_glow.ao",
+    "HASH32": 2620200990,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Lights/lightsource_darkblue_high_intensity.ao",
+    "HASH32": 2002643646,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Act4/Colosseum/colosseumlightbeam_01.ao",
+    "HASH32": 2269356846,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Act4/Colosseum/colosseumlightbeam_02.ao",
+    "HASH32": 4247779892,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Beach/mudflat_ground_fog.ao",
+    "HASH32": 2115651597,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/waterfall_mask.ao",
+    "HASH32": 3533313395,
+    "Replacement": "Metadata/Terrain/EndGame/MapForkingRiver/Tiles/ForkingRiver/waterfall_mask_blood.ao"
+  },
+  {
+    "Original": "Metadata/Terrain/Doodads/Act4/Aqueduct/underground_river_flow_v01_01.ao",
+    "HASH32": 880983182,
+    "Replacement": "Metadata/Terrain/Doodads/Act4/Aqueduct/underground_river_flow_v01_01_blood.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/animate_willowisp_01.ao",
+    "HASH32": 103578059,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  },
+  {
+    "Original": "Metadata/Effects/Environment/wisp_swarm.ao",
+    "HASH32": 4240301303,
+    "Replacement": "Metadata/Effects/InvisibleEffectFMT.ao"
+  }
+]

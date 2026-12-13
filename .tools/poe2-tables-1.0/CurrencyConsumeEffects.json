@@ -1,0 +1,443 @@
+[
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeRecoverCharges"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeFullyHeal"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosPrefix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosSuffix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalPrefix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalSuffix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddTwoMods"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenShrineAdditionalEffect"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenStrongboxOpenableAgain"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenTormentedMonsterReleased"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenRogueExileSummonsPartyMember"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddExistingModType"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalAddExistingModType"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenGambleNoGoldCost"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenSellVendorRandomise"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapPackSize"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceNotDestroy"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceAncientOrb"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineSanctify"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltConsumeQuality"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssRerollOptions"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod1"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod2"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod3"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssVeilAllAndCorrupt"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssAddPrefixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssAddSuffixes"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookSpecial"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookMedved"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookVorana"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookUhtred"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  },
+  {
+    "BaeItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookOlroth"
+    },
+    "_1": "",
+    "ConsumeEffect": "FourOmenConsume",
+    "_3": 1.0
+  }
+]

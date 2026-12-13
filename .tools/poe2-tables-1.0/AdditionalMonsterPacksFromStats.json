@@ -1,0 +1,1174 @@
+[
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_shaper_influence_spawn_boss_pack"
+    },
+    "_1": 1,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_shaper_influence_additional_packs_of_space_monsters"
+    },
+    "_1": 1,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "PackCountStatsKey": {
+      "TableName": "Stats",
+      "Id": "number_of_packs_to_summon"
+    },
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0,
+    "PackSizeStatsKey": {
+      "TableName": "Stats",
+      "Id": "map_shaper_influence_pack_size_+%"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_elder_influence_additional_packs_of_elder_monsters"
+    },
+    "_1": 1,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "PackCountStatsKey": {
+      "TableName": "Stats",
+      "Id": "number_of_packs_to_summon"
+    },
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0,
+    "PackSizeStatsKey": {
+      "TableName": "Stats",
+      "Id": "map_elder_influence_pack_size_+%"
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_vaal_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_fire_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_chaos_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_physical_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_x_additional_animated_weapon_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_lightning_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_additional_packs_of_cold_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_x_additional_healing_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_x_additional_poison_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_x_additional_packs_that_convert_on_death"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "monster_converts_on_death"
+      ]
+    },
+    "StatsValues": [
+      1
+    ],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_x_additional_packs_on_their_own_team"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 15
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_watchstone_additional_packs_of_elder_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "monster_additional_elder_item_drop_chance_%"
+      ]
+    },
+    "StatsValues": [
+      1
+    ],
+    "_7": 126
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_watchstone_additional_packs_of_shaper_monsters"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "monster_additional_shaper_item_drop_chance_%"
+      ]
+    },
+    "StatsValues": [
+      1
+    ],
+    "_7": 127
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "delve_biome_area_contains_x_extra_packs_of_insects"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 0,
+    "PackCountStatsKey": {
+      "TableName": "Stats",
+      "Id": "delve_biome_area_contains_x_extra_packs_of_insects"
+    },
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_contains_heist_bounty_pack_%_chance"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": [],
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_undead_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        963,
+        964,
+        965
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_ezomyte_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        966
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_faridun_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        967,
+        967
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_vaal_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        969,
+        970,
+        971,
+        972,
+        973
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_ezomyte_invader_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        966
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_faridun_invader_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        967,
+        967
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_vaal_invader_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        969,
+        970,
+        971,
+        972,
+        973
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_beasts_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        974,
+        975,
+        976
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_beasts_packs_rare"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        974,
+        975,
+        976
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 126,
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_baron_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        977,
+        978,
+        979
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_perennial_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        980,
+        981,
+        982
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_doryani_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        983,
+        984,
+        985,
+        986
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_bramble_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        987,
+        988,
+        989
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_sanctified_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1167,
+        1168,
+        1169,
+        1170,
+        1171
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_abyssal_monolithic_slug_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1220
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_SoulCoreQuadrilla_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_SoulcoreFusedSkeleton_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1294
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_VaalSentinelBoss_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1295
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_VaalColossusBoss_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1296
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_VaalSunPriestBoss_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1297
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_incursion_ChainedBeastBoss_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1298
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_karui_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        858
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_ezomyte_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        966
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_maraketh_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        687
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_karui_packs_invaders"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        858
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_ezomyte_packs_invaders"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        966
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_maraketh_packs_invaders"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        687
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_karui_leader_%_chance"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_ezomyte_leader_%_chance"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_maraketh_leader_%_chance"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_karui_leader_%_chance_invaders"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_ezomyte_leader_%_chance_invaders"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_maraketh_leader_%_chance_invaders"
+    },
+    "_1": 3,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1293
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 1,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_conqueror_vampire_packs"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        687
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 3
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-crowbell"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1453
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-mudburrowerhead"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1454
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-chimerawetlands"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1455
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-rathbreaker"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1456
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-quadrilla"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1457
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-mutantbird2"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1458
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-shakari"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1459
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_standalone_boss-greatwhiteone"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        1460
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-crowbell"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        656,
+        663,
+        664,
+        722,
+        872
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-mudburrowerhead"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        655,
+        742,
+        743,
+        797,
+        882
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-chimerawetlands"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        684,
+        685,
+        693,
+        702,
+        801
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-rathbreaker"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        682,
+        685,
+        732,
+        802
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-quadrilla"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        794,
+        743,
+        795,
+        900
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-mutantbird2"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        797,
+        637,
+        643,
+        742,
+        805,
+        825
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-shakari"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        643,
+        655,
+        722,
+        688,
+        718,
+        893,
+        936
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_monster_additional_packs_for_boss-greatwhiteone"
+    },
+    "_1": 2,
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        824,
+        841,
+        851,
+        852
+      ]
+    },
+    "AdditionalMonsterPacksStatMode": 0,
+    "StatsKeys": [],
+    "StatsValues": [],
+    "_7": 0
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "ItemInLeague",
+    "Whisper": "Hi, I would like to buy your {{ITEM}} in {{LEAGUE}}",
+    "InStash": false,
+    "IsPriced": false
+  },
+  {
+    "Id": "ItemInLeaguePriced",
+    "Whisper": "Hi, I would like to buy your {{ITEM}} listed for {{PRICE}} in {{LEAGUE}}",
+    "InStash": false,
+    "IsPriced": true
+  },
+  {
+    "Id": "ItemInLeagueInStash",
+    "Whisper": "Hi, I would like to buy your {{ITEM}} in {{LEAGUE}} (stash tab \"{{STASH}}\"; position: left {{LEFT}}, top {{TOP}})",
+    "InStash": true,
+    "IsPriced": false
+  },
+  {
+    "Id": "ItemInLeaguePricedInStash",
+    "Whisper": "Hi, I would like to buy your {{ITEM}} listed for {{PRICE}} in {{LEAGUE}} (stash tab \"{{STASH}}\"; position: left {{LEFT}}, top {{TOP}})",
+    "InStash": true,
+    "IsPriced": true
+  }
+]

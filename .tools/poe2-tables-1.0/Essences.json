@@ -1,0 +1,3025 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceLife"
+    },
+    "HASH32": 1581488878,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      500
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModLife1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLife"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_life_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceMana"
+    },
+    "HASH32": 4038862538,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      500
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModMana1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceMana"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_mana_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceDefences"
+    },
+    "HASH32": 404371406,
+    "DropLevel": [
+      16
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      500
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModDefences1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceDefences"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_armour_evasion_energy_shield_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssencePhysical"
+    },
+    "HASH32": 713030073,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      300
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModPhysical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssencePhysical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_physical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceFire"
+    },
+    "HASH32": 1420525388,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      300
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModFire1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceFire"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceCold"
+    },
+    "HASH32": 2802997777,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      300
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModCold1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCold"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceLightning"
+    },
+    "HASH32": 1890661100,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      300
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModLightning1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLightning"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceChaos"
+    },
+    "HASH32": 2734094101,
+    "DropLevel": [
+      25
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModChaos1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceChaos"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_chaos_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceAttack"
+    },
+    "HASH32": 3054260940,
+    "DropLevel": [
+      20
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModAttack1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAttack"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attack_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceCaster"
+    },
+    "HASH32": 636482231,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      360
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_caster_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceSpeed"
+    },
+    "HASH32": 1183177425,
+    "DropLevel": [
+      22
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModSpeed1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceSpeed"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceAttribute"
+    },
+    "HASH32": 823975920,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModAttribute1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAttribute"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attribute_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLife"
+    },
+    "HASH32": 606369470,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      250
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModLife1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLife"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_life_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceMana"
+    },
+    "HASH32": 1860412592,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      250
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModMana1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceMana"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_mana_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceDefences"
+    },
+    "HASH32": 3614522244,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      250
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModDefences1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceDefences"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_armour_evasion_energy_shield_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssencePhysical"
+    },
+    "HASH32": 371926669,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      150
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModPhysical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssencePhysical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_physical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceFire"
+    },
+    "HASH32": 2825035247,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      150
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModFire1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFire"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCold"
+    },
+    "HASH32": 558387611,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      150
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModCold1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCold"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLightning"
+    },
+    "HASH32": 4217435183,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      150
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModLightning1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightning"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceChaos"
+    },
+    "HASH32": 3288707393,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModChaos1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceChaos"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_chaos_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAttack"
+    },
+    "HASH32": 3519825351,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModAttack1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttack"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attack_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCaster"
+    },
+    "HASH32": 2208274413,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      180
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_caster_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceSpeed"
+    },
+    "HASH32": 1505875072,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModSpeed1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAttribute"
+    },
+    "HASH32": 2438800725,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModAttribute1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attribute_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLife"
+    },
+    "HASH32": 3073452723,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      125
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModLife1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLife"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_life_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceMana"
+    },
+    "HASH32": 394938549,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      125
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModMana1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceMana"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_mana_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceDefences"
+    },
+    "HASH32": 2074231179,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      125
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModDefences1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceDefences"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_armour_evasion_energy_shield_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssencePhysical"
+    },
+    "HASH32": 577438355,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      75
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModPhysical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssencePhysical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_physical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFire"
+    },
+    "HASH32": 4172909234,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      75
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModFire1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFire"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCold"
+    },
+    "HASH32": 3587074643,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      75
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModCold1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCold"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightning"
+    },
+    "HASH32": 1764598813,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      75
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModLightning1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightning"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceChaos"
+    },
+    "HASH32": 3691047882,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModChaos1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceChaos"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_chaos_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttack"
+    },
+    "HASH32": 122023020,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModAttack1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttack"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attack_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCaster"
+    },
+    "HASH32": 3406251003,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      90
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_caster_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed"
+    },
+    "HASH32": 890988114,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModSpeed1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute"
+    },
+    "HASH32": 1170564337,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModAttribute1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attribute_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLife"
+    },
+    "HASH32": 3082131804,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25,
+      38
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModLife1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_life_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceMana"
+    },
+    "HASH32": 1814360593,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25,
+      38
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModMana1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_mana_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceDefences"
+    },
+    "HASH32": 2043338289,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25,
+      38
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModDefences1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_armour_evasion_energy_shield_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssencePhysical"
+    },
+    "HASH32": 3441434657,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      13,
+      19
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModPhysical1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_physical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFire"
+    },
+    "HASH32": 811232995,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      13,
+      19
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModFire1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCold"
+    },
+    "HASH32": 1259888164,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      13,
+      19
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModCold1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightning"
+    },
+    "HASH32": 2669748968,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      13,
+      19
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModLightning1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceChaos"
+    },
+    "HASH32": 2201626548,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      5,
+      8
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModChaos1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_chaos_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttack"
+    },
+    "HASH32": 3479967054,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      10,
+      15
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModAttack1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attack_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCaster"
+    },
+    "HASH32": 834557288,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      15,
+      23
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModCaster1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_caster_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed"
+    },
+    "HASH32": 4116848427,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      8,
+      13
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModSpeed1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute"
+    },
+    "HASH32": 2013073791,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25,
+      38
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModAttribute1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_attribute_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHysteria"
+    },
+    "HASH32": 1148714083,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptedEssenceHysteria"
+    },
+    "Perfect": false,
+    "Tier": 2,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceDelirium"
+    },
+    "HASH32": 3401098377,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptedEssenceDelirium"
+    },
+    "Perfect": false,
+    "Tier": 2,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHorror"
+    },
+    "HASH32": 1764541432,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptedEssenceHorror"
+    },
+    "Perfect": false,
+    "Tier": 2,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceInsanity"
+    },
+    "HASH32": 194206808,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptedEssenceInsanity"
+    },
+    "Perfect": false,
+    "Tier": 2,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceCritical"
+    },
+    "HASH32": 1024067320,
+    "DropLevel": [
+      23
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceCritical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCritical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_critical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceCritical"
+    },
+    "HASH32": 1420583519,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceCritical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCritical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_critical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCritical"
+    },
+    "HASH32": 399696080,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceCritical1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCritical"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_critical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCritical"
+    },
+    "HASH32": 580066300,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      8,
+      13
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceCritical1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_critical_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceAbyss"
+    },
+    "HASH32": 34102149,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceAbyss"
+    },
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach"
+    },
+    "HASH32": 3392551269,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorruptedEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      0
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceBreach"
+    },
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": {
+      "TableName": "EssenceReplacementType",
+      "RowIndices": [
+        0
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceFireResist"
+    },
+    "HASH32": 1718054723,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      360
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModFireResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceFireResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceFireResist"
+    },
+    "HASH32": 2544437208,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      180
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModFireResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFireResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFireResist"
+    },
+    "HASH32": 3051184520,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      90
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModFireResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFireResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFireResist"
+    },
+    "HASH32": 502436840,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      15,
+      23
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModFireResist1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_fire_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceColdResist"
+    },
+    "HASH32": 1067115702,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      360
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModColdResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceColdResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceColdResist"
+    },
+    "HASH32": 1418935077,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      180
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModColdResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceColdResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceColdResist"
+    },
+    "HASH32": 1427106997,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      90
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModColdResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist"
+    },
+    "HASH32": 3017116631,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      15,
+      23
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModColdResist1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_cold_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceLightningResist"
+    },
+    "HASH32": 472623513,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      360
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModLightningResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLightningResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceLightningResist"
+    },
+    "HASH32": 1456015503,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      180
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModLightningResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightningResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightningResist"
+    },
+    "HASH32": 2997493258,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      90
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModLightningResist1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightningResist"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightningResist"
+    },
+    "HASH32": 1739217668,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      15,
+      23
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModLightningResist1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_lightning_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceSpeedCaster"
+    },
+    "HASH32": 3508467054,
+    "DropLevel": [
+      23
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModSpeedCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceSpeedCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceSpeedCaster"
+    },
+    "HASH32": 1817924168,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModSpeedCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeedCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeedCaster"
+    },
+    "HASH32": 4178397039,
+    "DropLevel": [
+      60
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModSpeedCaster1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeedCaster"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeedCaster"
+    },
+    "HASH32": 3413429276,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      8,
+      13
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModSpeedCaster1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_speed_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceRarity"
+    },
+    "HASH32": 3709100264,
+    "DropLevel": [
+      25
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModRarity1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceRarity"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_rarity_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceRarity"
+    },
+    "HASH32": 83609341,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModRarity1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceRarity"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_rarity_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceRarity"
+    },
+    "HASH32": 3553204409,
+    "DropLevel": [
+      65
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModRarity1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceRarity"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_rarity_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceRarity"
+    },
+    "HASH32": 2549076704,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      5,
+      8
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModRarity1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_rarity_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyLesserEssenceAlly"
+    },
+    "HASH32": 2830504193,
+    "DropLevel": [
+      12
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLesserEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      200
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterLesserEssenceModAlly1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAlly"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_ally_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyEssenceAlly"
+    },
+    "HASH32": 1396958324,
+    "DropLevel": [
+      40
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      100
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterEssenceModAlly1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAlly"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_ally_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAlly"
+    },
+    "HASH32": 3608355944,
+    "DropLevel": [
+      65
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGreaterEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      50
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterGreaterEssenceModAlly1"
+    },
+    "Perfect": false,
+    "UpgradeResult": {
+      "TableName": "Essences",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAlly"
+    },
+    "Tier": 0,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_ally_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAlly"
+    },
+    "HASH32": 2990892347,
+    "DropLevel": [
+      72,
+      77
+    ],
+    "MonsterTankMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPerfectEssenceTankiness1"
+      ]
+    },
+    "_4": [
+      8,
+      13
+    ],
+    "MonsterMod": {
+      "TableName": "Mods",
+      "Id": "MonsterPerfectEssenceModAlly1"
+    },
+    "Perfect": true,
+    "Tier": 1,
+    "MapStat": {
+      "TableName": "Stats",
+      "Id": "map_essence_ally_chance_+%"
+    },
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy1"
+    },
+    "HASH32": 4183126860,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy2"
+    },
+    "HASH32": 2740752248,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy3"
+    },
+    "HASH32": 3193917950,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy4"
+    },
+    "HASH32": 3309037859,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy5"
+    },
+    "HASH32": 4294568566,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy6"
+    },
+    "HASH32": 1874977686,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy7"
+    },
+    "HASH32": 358576893,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy8"
+    },
+    "HASH32": 1779744128,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy9"
+    },
+    "HASH32": 3394640835,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy10"
+    },
+    "HASH32": 3363113969,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy11"
+    },
+    "HASH32": 2592520543,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy12"
+    },
+    "HASH32": 255808918,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumAlloy13"
+    },
+    "HASH32": 1987133379,
+    "DropLevel": [
+      1
+    ],
+    "MonsterTankMods": [],
+    "_4": [
+      0
+    ],
+    "Perfect": false,
+    "Tier": 1,
+    "_11": [],
+    "ReplacementType": []
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "Id": "Currency",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedCurrency"
+  },
+  {
+    "Id": "Uniques",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedUniques"
+  },
+  {
+    "Id": "Gems",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedGems"
+  },
+  {
+    "Id": "Maps",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedMaps"
+  },
+  {
+    "Id": "Trinkets",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedTrinkets"
+  },
+  {
+    "Id": "Armour",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedArmour"
+  },
+  {
+    "Id": "Weapon",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedWeapons"
+  },
+  {
+    "Id": "Abyss",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedAbyss"
+  },
+  {
+    "Id": "Harbinger",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedHarbinger"
+  },
+  {
+    "Id": "Breach",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedBreach"
+  },
+  {
+    "Id": "Essences",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedEssence"
+  },
+  {
+    "Id": "Essences2",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedEssence"
+  },
+  {
+    "Id": "Fragments",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedFragments"
+  },
+  {
+    "Id": "Scarabs",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedScarabs"
+  },
+  {
+    "Id": "Fossils",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedFossils"
+  },
+  {
+    "Id": "DivinationCards",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedDivination"
+  },
+  {
+    "Id": "Generic",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedGeneric"
+  },
+  {
+    "Id": "Talismans",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedTalismans"
+  },
+  {
+    "Id": "Labyrinth",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedLabyrinth"
+  },
+  {
+    "Id": "Legion",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedLegion"
+  },
+  {
+    "Id": "Blight",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedBlight"
+  },
+  {
+    "Id": "HardModeOil",
+    "Icon": ""
+  },
+  {
+    "Id": "HardModeNone",
+    "Icon": ""
+  },
+  {
+    "Id": "HardModeGeneric",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedGeneric"
+  },
+  {
+    "Id": "HardModeArmour",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedArmour"
+  },
+  {
+    "Id": "HardModeWeapon",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedWeapons"
+  },
+  {
+    "Id": "HardModeTrinkets",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedTrinkets"
+  },
+  {
+    "Id": "HardModeCurrency",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedCurrency"
+  },
+  {
+    "Id": "HardModeGems",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedGems"
+  },
+  {
+    "Id": "HardModeMaps",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedMaps"
+  },
+  {
+    "Id": "HardModeBlight",
+    "Icon": "Art/2DArt/UIImages/InGame/Blight/ChestRewards/ChestUnopenedBlight"
+  }
+]

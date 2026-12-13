@@ -1,0 +1,17 @@
+[
+  {
+    "Size": "Small",
+    "Description": "Small",
+    "Ratio": 1.5
+  },
+  {
+    "Size": "Medium",
+    "Description": "Medium",
+    "Ratio": 2.0
+  },
+  {
+    "Size": "Large",
+    "Description": "Large",
+    "Ratio": 4.0
+  }
+]

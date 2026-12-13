@@ -1,0 +1,268 @@
+[
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_ancestral_bond"
+    },
+    "DisplayText": "[AncestralBond|Ancestral Bond]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_giants_blood"
+    },
+    "DisplayText": "[GiantsBlood|Giant's Blood]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_unwavering_stance_"
+    },
+    "DisplayText": "[UnwaveringStance|Unwavering Stance]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_avatar_of_fire"
+    },
+    "DisplayText": "[AvatarOfFire|Avatar of Fire]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_blood_magic"
+    },
+    "DisplayText": "[BloodMagic|Blood Magic]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_resolute_technique"
+    },
+    "DisplayText": "[ResoluteTechnique|Resolute Technique]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_pain_attunement"
+    },
+    "DisplayText": "[PainAttunement|Pain Attunement]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_chaos_inoculation"
+    },
+    "DisplayText": "[ChaosInoculation|Chaos Inoculation]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_eldritch_battery__"
+    },
+    "DisplayText": "[EldritchBattery|Eldritch Battery]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_mind_over_matter"
+    },
+    "DisplayText": "[MindOverMatter|Mind Over Matter]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_whispers_of_doom"
+    },
+    "DisplayText": "[WhispersOfDoom|Whispers of Doom]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_necromantic_talisman"
+    },
+    "DisplayText": "[NecromanticTalisman|Necromantic Talisman]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_conduit"
+    },
+    "DisplayText": "[Conduit]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_resonance"
+    },
+    "DisplayText": "[ChargeCycle|Resonance]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_eternal_youth"
+    },
+    "DisplayText": "[EternalYouth|Eternal Youth]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_acrobatics"
+    },
+    "DisplayText": "[KeystoneDruidicRage|Primal Hunger]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_withering_disintegration"
+    },
+    "DisplayText": "[WitheringDisintegration|Withering Disintegration]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_heartstopper"
+    },
+    "DisplayText": "[Heartstopper]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_oasis"
+    },
+    "DisplayText": "[Oasis]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_vaal_pact"
+    },
+    "DisplayText": "[VaalPact|Vaal Pact]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_iron_reflexes_"
+    },
+    "DisplayText": "[IronReflexes|Iron Reflexes]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_glancing_blows_"
+    },
+    "DisplayText": "[GlancingBlows|Glancing Blows]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_elemental_equilibrium"
+    },
+    "DisplayText": "[ElementalEquilibrium|Elemental Equilibrium]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_bulwark"
+    },
+    "DisplayText": "[Bulwark]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_two_companions"
+    },
+    "DisplayText": "[TrustedKinship|Trusted Kinship]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_crimson_dance_"
+    },
+    "DisplayText": "[CrimsonAssault|Crimson Assault]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_hollow_palm_technique"
+    },
+    "DisplayText": "[HollowPalmTechnique|Hollow Palm Technique]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_fire_spells_to_chaos"
+    },
+    "DisplayText": "[KeystoneFireSpellsBecomeChaosSpells|Blackflame Covenant]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_auto_invocation"
+    },
+    "DisplayText": "[KeystoneAutoInvocation|Ritual Cadence]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_alternate_es_recovery"
+    },
+    "DisplayText": "[ScarredFaith|Scarred Faith]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_lord_of_the_wilds"
+    },
+    "DisplayText": "[LordOfTheWilds|Lord of the Wilds]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_wildsurge_incantation"
+    },
+    "DisplayText": "[KeystoneWildsurgeIncantation|Wildsurge Incantation]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_zealots_oath"
+    },
+    "DisplayText": "[ZealotsOath|Zealot's Oath]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_indominatable_will"
+    },
+    "DisplayText": "[IndomitableWill|Indomitable Will]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_arcane_archery"
+    },
+    "DisplayText": "[ArcaneArchery|Arcane Archery]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_darkness"
+    },
+    "DisplayText": "[EmbraceTheNight|Embrace the Night]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_trarthan_rebellion_technique"
+    },
+    "DisplayText": "[TrarthanRebellionTechnique|Trarthan Rebellion Technique]"
+  },
+  {
+    "Passive": {
+      "TableName": "PassiveSkills",
+      "Id": "passive_keystone_emergency_aid"
+    },
+    "DisplayText": "[EmergencyAid|Emergency Aid]"
+  }
+]

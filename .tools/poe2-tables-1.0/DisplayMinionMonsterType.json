@@ -1,0 +1,9 @@
+[
+  {
+    "Id": 31,
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FallenKarui/PlayerSummoned/AncestralWarriorPlayerSummoned_"
+    }
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_lightning_to_fire"
+    },
+    "_1": 0,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_lightning_to_fire"
+    },
+    "_1": 1,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_lightning_to_fire"
+    },
+    "_1": 2,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "cold_attack_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "fire_attack_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_lightning_to_fire"
+    },
+    "_1": 3,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_with_attack_skills_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "fire_attack_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_lightning_to_fire"
+    },
+    "_1": 4,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%_while_5_blade_pillar_in_presence"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%_while_5_blade_pillar_in_presence"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 0,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 1,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 2,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%_while_ignited"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%_while_ignited"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 3,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%_per_rage"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%_per_rage"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 4,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_attack_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_attack_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 5,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_with_attack_skills_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_attack_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_fire_lightning_to_cold"
+    },
+    "_1": 6,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%_while_5_blade_pillar_in_presence"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%_while_5_blade_pillar_in_presence"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 0,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "cold_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 1,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 2,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%_while_ignited"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%_while_ignited"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 3,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_damage_+%_per_rage"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_+%_per_rage"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 4,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "fire_attack_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_with_attack_skills_+%"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_transform_damage_increases_from_cold_fire_to_lightning"
+    },
+    "_1": 5,
+    "BaseStat": {
+      "TableName": "Stats",
+      "Id": "cold_attack_damage_+%"
+    },
+    "TransformedStat": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_with_attack_skills_+%"
+    }
+  }
+]

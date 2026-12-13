@@ -1,0 +1,251 @@
+[
+  {
+    "Id": "Navali_RECLAIM",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 5029,
+    "AreaDescription": "[UNUSED] Navali",
+    "_11": 5029,
+    "HasAreaMissions": false,
+    "MasterAdditionalChanceStat": [],
+    "_15": []
+  },
+  {
+    "Id": "Einhar",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 598,
+    "AreaDescription": "Area will contain powerful beasts, which Einhar will help you hunt.",
+    "AwardDisplay": {
+      "TableName": "AwardDisplay",
+      "Id": "AtlasMissionEinhar"
+    },
+    "_11": 296,
+    "MasterChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_master_mission_einhar_chance_+%"
+    },
+    "HasAreaMissions": true,
+    "MasterAdditionalChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gain_additional_einhar_mission_%_chance_on_map_completion",
+        "map_gain_additional_einhar_mission_permyriad_chance_on_map_completion"
+      ]
+    },
+    "_15": [],
+    "MasterMissionOnCompletionStat": {
+      "TableName": "Stats",
+      "Id": "map_num_einhar_missions_on_map_completion"
+    }
+  },
+  {
+    "Id": "Alva",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 599,
+    "AreaDescription": "Area will contain Incursions to the Temple of Atzoatl, which Alva will open.",
+    "AwardDisplay": {
+      "TableName": "AwardDisplay",
+      "Id": "AtlasMissionAlva"
+    },
+    "_11": 296,
+    "MasterChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_master_mission_alva_chance_+%"
+    },
+    "HasAreaMissions": true,
+    "MasterAdditionalChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gain_additional_alva_mission_%_chance_on_map_completion",
+        "map_gain_additional_alva_mission_permyriad_chance_on_map_completion"
+      ]
+    },
+    "_15": [],
+    "MasterMissionOnCompletionStat": {
+      "TableName": "Stats",
+      "Id": "map_num_alva_missions_on_map_completion"
+    }
+  },
+  {
+    "Id": "Helena",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 5029,
+    "AreaDescription": "[UNUSED] Helena",
+    "_11": 5029,
+    "HasAreaMissions": false,
+    "MasterAdditionalChanceStat": [],
+    "_15": []
+  },
+  {
+    "Id": "Niko",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 600,
+    "AreaDescription": "Area will contain masses of Voltaxic Sulphite, which Niko will extract for you.",
+    "AwardDisplay": {
+      "TableName": "AwardDisplay",
+      "Id": "AtlasMissionNiko"
+    },
+    "_11": 296,
+    "MasterChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_master_mission_niko_chance_+%"
+    },
+    "HasAreaMissions": true,
+    "MasterAdditionalChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gain_additional_niko_mission_%_chance_on_map_completion",
+        "map_gain_additional_niko_mission_permyriad_chance_on_map_completion"
+      ]
+    },
+    "_15": [],
+    "MasterMissionOnCompletionStat": {
+      "TableName": "Stats",
+      "Id": "map_num_niko_missions_on_map_completion"
+    }
+  },
+  {
+    "Id": "Jun",
+    "_1": false,
+    "_2": false,
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0
+    ],
+    "_8": 601,
+    "AreaDescription": "Area will contain Immortal Syndicate activity, which Jun will help you combat.",
+    "AwardDisplay": {
+      "TableName": "AwardDisplay",
+      "Id": "AtlasMissionJun"
+    },
+    "_11": 296,
+    "MasterChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_master_mission_jun_chance_+%"
+    },
+    "HasAreaMissions": true,
+    "MasterAdditionalChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gain_additional_jun_mission_%_chance_on_map_completion",
+        "map_gain_additional_jun_mission_permyriad_chance_on_map_completion"
+      ]
+    },
+    "_15": [],
+    "MasterMissionOnCompletionStat": {
+      "TableName": "Stats",
+      "Id": "map_num_jun_missions_on_map_completion"
+    }
+  },
+  {
+    "Id": "Kirac",
+    "_1": false,
+    "_2": false,
+    "Signature_ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapQuantityAddedAsRarityVendorItem"
+    },
+    "_4": false,
+    "SpawnWeight_TagsKeys": {
+      "TableName": "Tags",
+      "Ids": [
+        "not_for_sale",
+        "map",
+        "default"
+      ]
+    },
+    "SpawnWeight_Values": [
+      0,
+      1000,
+      0
+    ],
+    "Currency": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyMapQuality"
+    },
+    "_8": 602,
+    "AreaDescription": "Kirac Mission",
+    "AwardDisplay": {
+      "TableName": "AwardDisplay",
+      "Id": "AtlasMissionKirac"
+    },
+    "_11": 296,
+    "MasterChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_master_mission_zana_chance_+%"
+    },
+    "HasAreaMissions": false,
+    "MasterAdditionalChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gain_additional_zana_mission_%_chance_on_map_completion",
+        "map_gain_additional_zana_mission_permyriad_chance_on_map_completion"
+      ]
+    },
+    "_15": [],
+    "MasterMissionOnCompletionStat": {
+      "TableName": "Stats",
+      "Id": "map_num_zana_missions_on_map_completion"
+    }
+  }
+]

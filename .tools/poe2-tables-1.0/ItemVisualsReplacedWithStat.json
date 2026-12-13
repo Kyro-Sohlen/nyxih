@@ -1,0 +1,488 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife1"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix1"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife1"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife2"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix2"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife2_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife3"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix3"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife3"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife4"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix4"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife4"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife5"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix5"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife5"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife6"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix6"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife6"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife7"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix7"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife7_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife8"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix8"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife8_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskLife9"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLifeManaMix9__"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskLife9"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana1"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix1"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana1"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana2"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix2"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana2"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana3"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix3"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana3"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana4"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix4"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana4"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana5"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix5"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana5_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana6"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix6"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana6"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana7"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix7"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana7_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana8"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix8_"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana8_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana9"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "life_mana_flasks_restore_mana_life"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaLifeMix9"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana9"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana1"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma1"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana1"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana2"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma2"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana2"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana3"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma3"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana3"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana4"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma4_"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana4"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana5"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma5"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana5_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana6"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma6"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana6"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana7"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma7_"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana7_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana8"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma8"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana8_"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana9"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_globe_is_lava"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskManaMagma9"
+    },
+    "_3": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourFlaskMana9"
+    }
+  }
+]

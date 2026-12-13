@@ -1,0 +1,662 @@
+[
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "berserk"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "berserk_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_base_rage_effect_+%_to_apply",
+        "skill_base_life_loss_%_per_minute_per_rage_while_not_losing_rage_to_apply",
+        "skill_base_life_leech_from_physical_attack_damage_permyriad_per_rage_to_apply",
+        "berserk_maximum_rage_granted_+"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "herald_of_plague"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "herald_of_agony_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "withering_presence"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "withering_presence_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_withering_presence_frequency_ms",
+        "skill_effect_duration"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "combat_frenzy"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "combat_frenzy_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "archmage"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "archmage_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "archmage_non_channelled_spell_mana_cost_+",
+        "archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells",
+        "archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells",
+        "archmage_non_channelled_spell_mana_cost_+"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "pyromantic_pact"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "pyromantic_pact_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "pyromantic_pact_non_channelled_spell_mana_cost_+",
+        "pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells"
+      ]
+    },
+    "_3": true,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_art_variation"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "convalescence"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "convalescence_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "savage_fury"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "wild_beast_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "wild_beast_storage"
+    },
+    "BuffDefinition2Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "wild_beast_energy_per_hit",
+        "wild_beast_maximum_energy"
+      ]
+    },
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "mirror_of_refraction"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "mirror_of_refraction_buff"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration",
+        "virtual_cooldown_modifiable_repeat_interval_ms",
+        "skill_art_variation",
+        "display_scaled_number_of_projectiles",
+        "mirror_of_refraction_limit",
+        "returning_projectiles_cannot_trigger_mirror_nova"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "barkskin"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "barkskin_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration",
+        "barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leylines"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "leylines_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_leylines_respawn_time_ms",
+        "skill_leylines_damage_+%_final",
+        "skill_leylines_ward_degeneration_per_minute",
+        "active_skill_base_area_of_effect_radius",
+        "skill_leylines_density_per_myriad",
+        "skill_leylines_reveal_radius",
+        "skill_leylines_minimum_distance_between_leyline_ground_units",
+        "skill_leylines_all_damage_%_to_gain_as_fire",
+        "skill_leylines_lifetime_ms",
+        "skill_behaviour_variation"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "oaksworn_flame"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "flame_oaksworn_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_leylines_respawn_time_ms",
+        "skill_leylines_damage_+%_final",
+        "skill_leylines_ward_degeneration_per_minute",
+        "active_skill_base_area_of_effect_radius",
+        "skill_leylines_density_per_myriad",
+        "skill_leylines_reveal_radius",
+        "skill_leylines_minimum_distance_between_leyline_ground_units",
+        "skill_leylines_all_damage_%_to_gain_as_fire",
+        "skill_leylines_lifetime_ms",
+        "skill_behaviour_variation"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "power_leylines"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "powertread_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_leylines_respawn_time_ms",
+        "skill_leylines_damage_+%_final",
+        "skill_leylines_ward_degeneration_per_minute",
+        "active_skill_base_area_of_effect_radius",
+        "skill_leylines_density_per_myriad",
+        "skill_leylines_reveal_radius",
+        "skill_leylines_minimum_distance_between_leyline_ground_units",
+        "skill_leylines_all_damage_%_to_gain_as_fire",
+        "skill_leylines_lifetime_ms",
+        "skill_behaviour_variation"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frostflame_reservation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "frostflame_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "sirens_scales"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "sirens_scales_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_mana_degeneration_per_minute",
+        "skill_physical_damage_taken_+",
+        "skill_cold_damage_taken_+"
+      ]
+    },
+    "_3": false,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "byrnabas_cold"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "byrnabas_cold_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "virtual_cooldown_modifiable_repeat_interval_ms"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "byrnabas_lightning"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "byrnabas_lightning_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "virtual_cooldown_modifiable_repeat_interval_ms"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "arcane_parry"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "arcane_parry_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_grants_maximum_active_block_distance_+"
+      ]
+    },
+    "_3": false,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "virtual_cooldown_modifiable_repeat_interval_ms",
+        "skill_art_variation",
+        "skill_hide_user_buff_effects"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "blood_harvest_reservation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "blood_harvest_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest",
+        "skill_effect_duration",
+        "skill_grants_gain_blood_tithe_instead_of_recovering_life_from_leech_if_no_blood_harvest"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flamewalker"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "flamewalker_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "chargedflame_reservation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "chargedflame_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bastion_of_light"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "bastion_of_light_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration",
+        "bastion_of_light_consecrated_ground_radius",
+        "base_skill_buff_movement_speed_+%_to_apply",
+        "base_skill_buff_life_regeneration_rate_per_minute_to_apply",
+        "virtual_total_bastion_of_light_buildup_permyriad_per_second"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "parts_scavenger"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "parts_scavenger_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_buff_grants_maximum_ordnance_+"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "grim_bargain"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "grim_bargain_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_buff_grants_gain_X_darkness_on_crit",
+        "skill_buff_grants_skills_count_as_consuming_darkness_amount_+%",
+        "skill_buff_grants_critical_strike_chance_+%_while_not_at_maximum_darkness",
+        "skill_buff_grants_base_darkness_regeneration_per_minute_if_have_crit_recently"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cloak_of_darkness"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "cloak_of_darkness_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_buff_grants_gain_X_guard_per_darkness_consumed",
+        "skill_buff_grants_guard_on_darkness_consumed_duration_ms"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "jagged_edge"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "jagged_edge_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_buff_grants_maximum_jagged_edges_+",
+        "skill_buff_grants_jagged_edge_base_buff_duration_ms",
+        "skill_buff_grants_jagged_edge_melee_attack_minimum_added_physical_damage",
+        "skill_buff_grants_jagged_edge_melee_attack_maximum_added_physical_damage"
+      ]
+    },
+    "_3": true,
+    "Stats2": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_art_variation"
+      ]
+    },
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "perfect_crime"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "perfect_crime_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cadigans_masterwork"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "cadigans_masterwork_reservation"
+    },
+    "BuffDefinition1Stats": [],
+    "_3": false,
+    "Stats2": [],
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "cadigans_masterwork_buff"
+    },
+    "BuffDefinition2Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_art_variation",
+        "active_skill_index",
+        "ascendancy_cadigans_masterwork_chance_%_for_1_mod",
+        "ascendancy_cadigans_masterwork_chance_%_for_2_mods",
+        "ascendancy_cadigans_masterwork_chance_%_for_3_mods"
+      ]
+    },
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "weaponmaster_blood_loss_reservation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "weaponmaster_blood_loss_reservation"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_grants_%_of_physical_hit_damage_you_deal_causes_additional_blood_loss",
+        "skill_grants_leech_life_equal_to_%_blood_loss_consumed",
+        "skill_grants_leech_%_blood_loss_of_target_on_kill"
+      ]
+    },
+    "_3": true,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "chaos_infuser"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "chaos_infuser"
+    },
+    "BuffDefinition1Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chaos_infuser_defilement_chaos_damage_per_minute",
+        "chaos_infuser_defilement_duration_ms",
+        "chaos_infuser_base_remnant_duration_ms"
+      ]
+    },
+    "_3": false,
+    "Stats2": [],
+    "BuffDefinition2Stats": [],
+    "_7": []
+  }
+]

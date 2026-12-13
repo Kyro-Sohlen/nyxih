@@ -1,0 +1,114 @@
+[
+  {
+    "Id": 0,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Megalomaniac"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveDeliriumJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 1,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heroic Tragedy"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveExpeditionJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 2,
+    "Name": {
+      "TableName": "Words",
+      "Id": "From Nothing"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveRitualJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 3,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Controlled Metamorphosis"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveBreachJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 4,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prism of Belief"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSacredFlameJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 5,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Against the Darkness"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSpecialSanctumJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 6,
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Adorned"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveTrialmasterJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 7,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Undying Hate"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveAbyssJewel",
+    "KeystoneArt": "Art/2DArt/UIImages/InGame/Abyss/AbyssActivePatternKeystone"
+  },
+  {
+    "Id": 8,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heart of the Well"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveApostatesHeartJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 9,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Flesh Crucible"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveVivisectionJewel",
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 10,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voices"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveDeliriumJewel",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "VoicesInsertMain"
+    },
+    "KeystoneArt": ""
+  },
+  {
+    "Id": 11,
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pale Sovereign's Demand"
+    },
+    "JewelArt": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveExpeditionJewelConquerersDemandJewel",
+    "KeystoneArt": ""
+  }
+]

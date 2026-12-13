@@ -1,0 +1,14 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "triggered_by_manaforged_arrows_support_%_chance"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "triggered_by_cross_slash"
+    }
+  }
+]

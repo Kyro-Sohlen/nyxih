@@ -1,0 +1,1122 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationEssence"
+    },
+    "_1": 111,
+    "Reward": "Essence Item",
+    "HASH32": 52571,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationCurrency"
+    },
+    "_1": 131,
+    "Reward": "Currency Item",
+    "HASH32": 52259,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniques"
+    },
+    "_1": 151,
+    "Reward": "Unique Item",
+    "HASH32": 18701,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMaps"
+    },
+    "_1": 121,
+    "Reward": "Map Item",
+    "HASH32": 22038,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniqueMaps"
+    },
+    "_1": 251,
+    "Reward": "Unique Map Item",
+    "HASH32": 6696,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationAbyss"
+    },
+    "_1": 301,
+    "Reward": "Rare Abyss Item",
+    "HASH32": 41772,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationFragments"
+    },
+    "_1": 301,
+    "Reward": "Fragment Item",
+    "HASH32": 60390,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationScarabs"
+    },
+    "_1": 301,
+    "Reward": "Scarab Item",
+    "HASH32": 32186,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationEssenceHigh"
+    },
+    "_1": 151,
+    "Reward": "Essence Item",
+    "HASH32": 23218,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationFossils"
+    },
+    "_1": 301,
+    "Reward": "Fossil Item",
+    "HASH32": 19642,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationPerandus"
+    },
+    "_1": 221,
+    "Reward": "Expedition Item",
+    "HASH32": 40101,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationDivination"
+    },
+    "_1": 151,
+    "Reward": "Stacked Decks",
+    "HASH32": 34745,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationTalismans"
+    },
+    "_1": 151,
+    "Reward": "Talisman Item",
+    "HASH32": 43064,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationLabyrinthHelm"
+    },
+    "_1": 161,
+    "Reward": "Enchanted Helmet",
+    "HASH32": 19352,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationArmour6Linked"
+    },
+    "_1": 1001,
+    "Reward": "6-Linked Armour Item",
+    "HASH32": 6078,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationCurrencyMid"
+    },
+    "_1": 141,
+    "Reward": "Currency Item",
+    "HASH32": 14134,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniqueLeague"
+    },
+    "_1": 1501,
+    "Reward": "League-specific Unique Item",
+    "HASH32": 4526,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationArmourShaperElder"
+    },
+    "_1": 501,
+    "Reward": "Shaper or Elder Armour Item",
+    "HASH32": 61377,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationWeaponShaperElder"
+    },
+    "_1": 501,
+    "Reward": "Shaper or Elder Weapon Item",
+    "HASH32": 53204,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationTrinketShaperElder"
+    },
+    "_1": 701,
+    "Reward": "Shaper or Elder Trinket Item",
+    "HASH32": 61894,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMapElder"
+    },
+    "_1": 501,
+    "Reward": "Elder Map Item",
+    "HASH32": 39336,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBreach"
+    },
+    "_1": 351,
+    "Reward": "Breach Item",
+    "HASH32": 43164,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationHarbingerShard"
+    },
+    "_1": 351,
+    "Reward": "valuable Currency Shards or Harbinger Item",
+    "HASH32": 50482,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGem"
+    },
+    "_1": 501,
+    "Reward": "high level Corrupted Gem or Valuable Gem",
+    "HASH32": 15068,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGeneric"
+    },
+    "_1": 301,
+    "Reward": "Item",
+    "HASH32": 31223,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGemLow"
+    },
+    "_1": 121,
+    "Reward": "Quality Gem",
+    "HASH32": 16288,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBestiary"
+    },
+    "_1": 151,
+    "Reward": "Bestiary Item",
+    "HASH32": 28161,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBlight"
+    },
+    "_1": 221,
+    "Reward": "Blight Item",
+    "HASH32": 19373,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMetamorph"
+    },
+    "_1": 221,
+    "Reward": "Metamorph Item",
+    "HASH32": 62324,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationDelirium"
+    },
+    "_1": 431,
+    "Reward": "Delirium Item",
+    "HASH32": 23535,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationEssenceStackable"
+    },
+    "_1": 111,
+    "Reward": "Essence Item",
+    "HASH32": 46750,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationCurrencyStackable"
+    },
+    "_1": 131,
+    "Reward": "Currency Item",
+    "HASH32": 54300,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniquesStackable"
+    },
+    "_1": 151,
+    "Reward": "Unique Item",
+    "HASH32": 59184,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMapsStackable"
+    },
+    "_1": 121,
+    "Reward": "Map Item",
+    "HASH32": 43361,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniqueMapsStackable"
+    },
+    "_1": 251,
+    "Reward": "Unique Map Item",
+    "HASH32": 37492,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationAbyssStackable"
+    },
+    "_1": 301,
+    "Reward": "Rare Abyss Item",
+    "HASH32": 2531,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationFragmentsStackable"
+    },
+    "_1": 301,
+    "Reward": "Fragment Item",
+    "HASH32": 4173,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationScarabsStackable"
+    },
+    "_1": 301,
+    "Reward": "Scarab Item",
+    "HASH32": 25303,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationEssenceHighStackable"
+    },
+    "_1": 151,
+    "Reward": "Essence Item",
+    "HASH32": 31454,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationFossilsStackable"
+    },
+    "_1": 301,
+    "Reward": "Fossil Item",
+    "HASH32": 51101,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationPerandusStackable"
+    },
+    "_1": 221,
+    "Reward": "Expedition Item",
+    "HASH32": 41074,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationDivinationStackable"
+    },
+    "_1": 151,
+    "Reward": "Stacked Decks",
+    "HASH32": 47490,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationTalismansStackable"
+    },
+    "_1": 151,
+    "Reward": "Talisman Item",
+    "HASH32": 23793,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationLabyrinthHelmStackable"
+    },
+    "_1": 161,
+    "Reward": "Enchanted Helmet",
+    "HASH32": 42868,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationArmour6LinkedStackable"
+    },
+    "_1": 1001,
+    "Reward": "6-Linked Armour Item",
+    "HASH32": 12755,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationCurrencyMidStackable"
+    },
+    "_1": 141,
+    "Reward": "Currency Item",
+    "HASH32": 30048,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationUniqueLeagueStackable"
+    },
+    "_1": 1501,
+    "Reward": "League-specific Unique Item",
+    "HASH32": 32094,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationArmourShaperElderStackable"
+    },
+    "_1": 501,
+    "Reward": "Shaper or Elder Armour Item",
+    "HASH32": 38195,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationWeaponShaperElderStackable"
+    },
+    "_1": 501,
+    "Reward": "Shaper or Elder Weapon Item",
+    "HASH32": 28068,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationTrinketShaperElderStackable"
+    },
+    "_1": 701,
+    "Reward": "Shaper or Elder Trinket Item",
+    "HASH32": 52048,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMapElderStackable"
+    },
+    "_1": 501,
+    "Reward": "Elder Map Item",
+    "HASH32": 56725,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBreachStackable"
+    },
+    "_1": 351,
+    "Reward": "Breach Item",
+    "HASH32": 39939,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationHarbingerShardStackable"
+    },
+    "_1": 351,
+    "Reward": "valuable Currency Shards or Harbinger Item",
+    "HASH32": 19733,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGemStackable"
+    },
+    "_1": 501,
+    "Reward": "high level Corrupted Gem or Valuable Gem",
+    "HASH32": 41974,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGenericStackable"
+    },
+    "_1": 301,
+    "Reward": "Item",
+    "HASH32": 55071,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationGemLowStackable"
+    },
+    "_1": 121,
+    "Reward": "Quality Gem",
+    "HASH32": 43471,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBestiaryStackable"
+    },
+    "_1": 151,
+    "Reward": "Bestiary Item",
+    "HASH32": 58563,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationBlightStackable"
+    },
+    "_1": 221,
+    "Reward": "Blight Item",
+    "HASH32": 24651,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationMetamorphStackable"
+    },
+    "_1": 221,
+    "Reward": "Metamorph Item",
+    "HASH32": 65346,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncubationDeliriumStackable"
+    },
+    "_1": 431,
+    "Reward": "Delirium Item",
+    "HASH32": 12740,
+    "AchievementItemsKeys": [],
+    "_5": 0,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "IncubationItemInformation"
+    },
+    "_7": [],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionVaalIncubator"
+    },
+    "_1": 100,
+    "Reward": "",
+    "HASH32": 59966,
+    "AchievementItemsKeys": [],
+    "_5": 1,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "BloodsoakedItemInformation"
+    },
+    "_7": [
+      210,
+      0,
+      0
+    ],
+    "_8": 0,
+    "_9": -10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySerpentsEggIncubator"
+    },
+    "_1": 100,
+    "Reward": "",
+    "HASH32": 41816,
+    "AchievementItemsKeys": [],
+    "_5": 2,
+    "RewardDescription": {
+      "TableName": "ClientStrings",
+      "Id": "SerpentsEggIncubatorItemInformation"
+    },
+    "_7": [],
+    "_8": 1000,
+    "_9": 0
+  }
+]

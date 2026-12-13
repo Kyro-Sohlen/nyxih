@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "Row1",
+    "AllocationsRequired": 0,
+    "Passives": {
+      "TableName": "HellscapePassives",
+      "Ids": [
+        "JewellerySpeed",
+        "ArmourSpeed",
+        "WeaponSpeed"
+      ]
+    }
+  },
+  {
+    "Id": "Row2",
+    "AllocationsRequired": 10,
+    "Passives": {
+      "TableName": "HellscapePassives",
+      "Ids": [
+        "MicrowaveSlotNonMap1",
+        "AddSocketNumber",
+        "AddSocketLink"
+      ]
+    }
+  },
+  {
+    "Id": "Row3",
+    "AllocationsRequired": 20,
+    "Passives": {
+      "TableName": "HellscapePassives",
+      "Ids": [
+        "AddExplicitModifier",
+        "IncreasedUpsideTier",
+        "ReducedDownsideTier"
+      ]
+    }
+  },
+  {
+    "Id": "Row4",
+    "AllocationsRequired": 30,
+    "Passives": {
+      "TableName": "HellscapePassives",
+      "Ids": [
+        "MicrowaveSlotNonMap2",
+        "HellscapingSpeedPerHellscapeTierOnMap",
+        "MapSpeed"
+      ]
+    }
+  },
+  {
+    "Id": "Row5",
+    "AllocationsRequired": 40,
+    "Passives": {
+      "TableName": "HellscapePassives",
+      "Ids": [
+        "MicrowaveSlotMap",
+        "AdditionalUpside",
+        "UpgradeExplicitModifier"
+      ]
+    }
+  }
+]

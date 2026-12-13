@@ -1,0 +1,52 @@
+[
+  {
+    "Id": 6,
+    "_1": 1,
+    "Message": "The Divination Card Stash is currently not supported in this game version."
+  },
+  {
+    "Id": 12,
+    "_1": 1,
+    "Message": "The Delve Stash is currently not supported in this game version."
+  },
+  {
+    "Id": 13,
+    "_1": 1,
+    "Message": "The Blight Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 14,
+    "_1": 1,
+    "Message": "The Ultimatum Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 19,
+    "_1": 2,
+    "Message": "The Socketable Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 20,
+    "_1": 2,
+    "Message": "The Expedition Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 21,
+    "_1": 2,
+    "Message": "The Ritual Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 22,
+    "_1": 0,
+    "Message": "The Breach Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 23,
+    "_1": 2,
+    "Message": "The Abyss Stash currently is not supported in this game version."
+  },
+  {
+    "Id": 24,
+    "_1": 2,
+    "Message": "The Relic Stash currently is not supported in this game version."
+  }
+]

@@ -1,0 +1,354 @@
+[
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 146
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_intro.tsi",
+    "_2": -3.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker0"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker1"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_1"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 147
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_2_intro.tsi",
+    "_2": 3.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_gates"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        148
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker2"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_2"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 149
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_3_intro.tsi",
+    "_2": 0.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_lockedgates"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker2"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_3a"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 150
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_Sandstorm.tsi",
+    "_2": 0.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4566
+    },
+    "_7": "globals.clearsandstorm.CallOnClient( ClearTheSand );",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_gates"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker2"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_3"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 151
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_4_intro.tsi",
+    "_2": -3.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_keth"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        152,
+        153
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker1"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_4_1"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 154
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_5_intro.tsi",
+    "_2": -6.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_badlands"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        155
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker1"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_5_1"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 156
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_6_intro.tsi",
+    "_2": -9.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_titans"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        157
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker2"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_6"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 158
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_8_intro.tsi",
+    "_2": -9.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_spires"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        160,
+        161
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker3"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_8"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 162
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_10_intro.tsi",
+    "_2": -9.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4567
+    },
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_quarry"
+    },
+    "_11": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        163
+      ]
+    },
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker1"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_10_1"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 165
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_12_intro.tsi",
+    "_2": 0.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_dreadnought"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker3"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_12"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 166
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_13_intro.tsi",
+    "_2": -6.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_ascendancy"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker2"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "G2_13"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 439
+    },
+    "_1": "Metadata/Terrain/Gallows/Act2/2_town/master_11_intro.tsi",
+    "_2": -3.0,
+    "_3": 1000,
+    "_4": 750,
+    "_5": 5000,
+    "_7": "",
+    "_8": "",
+    "_9": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker_expedition"
+    },
+    "_11": [],
+    "_12": {
+      "TableName": "MapPins",
+      "Id": "G2_town_marker1"
+    },
+    "_14": {
+      "TableName": "MapPins",
+      "Id": "ExpeditionSubArea_Kalguur_Act2"
+    }
+  }
+]

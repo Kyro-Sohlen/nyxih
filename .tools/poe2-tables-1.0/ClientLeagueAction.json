@@ -1,0 +1,215 @@
+[
+  {
+    "Id": "BestiaryOpenBookUI",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadBestiaryBook"
+  },
+  {
+    "Id": "IncursionOpenTempleMap",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadIncursionMap"
+  },
+  {
+    "Id": "DelveThrowDynamite",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    },
+    "_2": 0,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "DelveThrowFlare",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 12
+    },
+    "_2": 0,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "DelveOpenUpgradeUI",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadDelveUpgrade"
+  },
+  {
+    "Id": "DelveOpenMapUI",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 1
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadDelveMap"
+  },
+  {
+    "Id": "BetrayalOpenTraitorsUI",
+    "_2": 0,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "DeliriumSkipEncounter",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadEndDelirium"
+  },
+  {
+    "Id": "HeistActivateNearbyJob",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 10
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadHeistNPCJob"
+  },
+  {
+    "Id": "HeistOpenNPCsUI",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadHeistNPCInventory"
+  },
+  {
+    "Id": "UltimatumToggleWorldDescriptionVisibility",
+    "_2": 0,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "ExpeditionToggleExplosivePlacement",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 1
+    },
+    "_2": 90,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "ScourgeUseBloodCrucible",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 10
+    },
+    "_2": 100,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "BlightSkipDelay",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 3
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadSkipBlight"
+  },
+  {
+    "Id": "ArchnemesisOpenInventoryUI",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 12
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadArchnemesisInventory"
+  },
+  {
+    "Id": "SanctumOpenMap",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 11
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadSanctumBook"
+  },
+  {
+    "Id": "MicrotransactionGenericMapDeviceDisplayToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": ""
+  },
+  {
+    "Id": "MicrotransactionShowHideoutMusicPlayer",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Hideout/HideoutMusicButtonDefault"
+  },
+  {
+    "Id": "MicrotransactionTrialsOfChaosDeviceDisplayToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/MTX/TreeMapDevice/TreeMapDeviceIconDefault"
+  },
+  {
+    "Id": "MicrotransactionSacredArchivesMapDeviceDisplayToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/MTX/SacredArchivesMapDevice/HallowedLibraryTrackerIconDefault"
+  },
+  {
+    "Id": "MicrotransactionHideoutTreasurerDeviceDisplayToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/MTX/TreeMapDevice/TreeMapDeviceIconDefault"
+  },
+  {
+    "Id": "BrequelActivateEncounterSkill",
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/Console/LeagueActionIcons/GamepadIncursionMap"
+  },
+  {
+    "Id": "MicrotransactionMobBossTraderDecorationDisplayToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/MTX/TreeMapDevice/TreeMapDeviceIconDefault"
+  },
+  {
+    "Id": "MicrotransactionHideoutGoldSpentTreeToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": "Art/2DArt/UIImages/InGame/MTX/TreeMapDevice/TreeMapDeviceIconDefault"
+  },
+  {
+    "Id": "MicrotransactionHideoutLeagueStarterTrophyAltarToggle",
+    "GamepadButton": {
+      "TableName": "GamepadButton",
+      "RowIndex": 0
+    },
+    "_2": 0,
+    "GamepadIcon": ""
+  }
+]

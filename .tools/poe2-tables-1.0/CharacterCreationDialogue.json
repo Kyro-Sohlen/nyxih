@@ -1,0 +1,170 @@
+[
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Str/StrFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7528
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7514
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Int/IntFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7525
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7512
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Dex/DexFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7526
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7516
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrDex/StrDexFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7532
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7518
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/DexInt/DexIntFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7530
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7522
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrInt/StrIntFour"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7534
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7520
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Str/StrFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7529
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7515
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Int/IntFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7524
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7513
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Dex/DexFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7527
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7517
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrDex/StrDexFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7533
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7519
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/DexInt/DexIntFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7531
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7523
+    }
+  },
+  {
+    "Character": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrInt/StrIntFourb"
+    },
+    "IntroAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7535
+    },
+    "EscapeAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7521
+    }
+  }
+]

@@ -1,0 +1,3083 @@
+[
+  {
+    "Id": "PowerfulMapBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_powerful_map_boss"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains a [PowerfulMapBoss|Powerful Map Boss]",
+    "Name": "Powerful Map Boss",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 0
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 0
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Breach",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_breach"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains an [ContainsBreach|Otherworldly Breach]",
+    "Name": "Breach",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 4
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 10
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Expedition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_expedition_league"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains a [ContainsExpedition|Kalguuran Expedition]",
+    "Name": "Expedition",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 5
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 11
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Delirium",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_affliction_mirror"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains a [ContainsDelirium|Delirium Mirror]",
+    "Name": "Delirium",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 6
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 12
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Ritual",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_area_contains_rituals"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains [ContainsRitual|Ritual Altars]",
+    "Name": "Ritual",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 7
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 14
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Irradiated",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_is_irradiated"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area has +1 to Monster Level",
+    "Name": "Irradiated",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 2
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "AbyssOverrun",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_abyss_overrun_extra_pits",
+        "map_abyss_overrun_no_monsters",
+        "map_abyss_num_additional_rare_monsters",
+        "map_abyss_tower_augment_quantity_+%_final_from_overrun_node"
+      ]
+    },
+    "StatValues": [
+      8,
+      1,
+      3,
+      -75
+    ],
+    "Description": "Area contains many extra [ContainsAbyss|Abysses]",
+    "Name": "Overrun by the Abyssal",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 8
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 16
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Incursion",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_incursion_encounters"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains [ContainsIncursion|Vaal Beacons]",
+    "Name": "Vaal Beacons",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 16
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 18
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Abyss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_abysses",
+        "map_abyss_num_additional_pits"
+      ]
+    },
+    "StatValues": [
+      1,
+      2
+    ],
+    "Description": "Area contains [ContainsAbyss|Abysses]",
+    "Name": "Abyss",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 8
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 15
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "QuestArea",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_is_quest_area"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains an important objective",
+    "Name": "Notable Location",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 32
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "BreachCity",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_brequel_force_established_encounter"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[DNT] No visual identity = not shown",
+    "Name": "[DNT] Breach City - Not Shown to Players",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 18
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "HildaHuntBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_powerful_map_boss",
+        "map_is_hilda_quest_area"
+      ]
+    },
+    "StatValues": [
+      1,
+      1
+    ],
+    "Description": "Slay the [GreatBeast|Great Beast] to earn [HildasFavour|Hilda's Favour]",
+    "Name": "Great Beast",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 0
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 25
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "EssenceOverrun",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_all_rare_monsters_are_essence_monsters"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "All [Rarity|Rare] monsters are [Essence] monsters",
+    "Name": "Essence Trove",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 12
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 19
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "StrongboxMonsterousTreasure",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_strongboxes",
+        "map_monster_tre_+%"
+      ]
+    },
+    "StatValues": [
+      24,
+      -80
+    ],
+    "Description": "Contains many extra [Strongbox|Strongboxes] with monsters waiting in ambush",
+    "Name": "Monstrous Treasure",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 11
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 20
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriSpiritGuide",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_torment_1_spirit_at_start_of_map_instead",
+        "map_tormented_spirit_release_minimum_num_spirits",
+        "map_spawn_extra_torment_spirits"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      1
+    ],
+    "Description": "Contains an [AzmeriSpirit|Azmeri Spirit] that will be released when [SpiritPossessed|Possessed] Monsters are slain",
+    "Name": "Spirit Guide",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 14
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 21
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "MagicMonsters",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_all_monster_packs_magic_and_allow_rare_chance_%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "All Monsters are at least [Rarity|Magic]",
+    "Name": "Arcane Hordes",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 22
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "RogueExileHuntingGrounds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_beasts_packs_rare",
+        "map_spawn_extra_exiles",
+        "map_rogue_exiles_fight_monsters"
+      ]
+    },
+    "StatValues": [
+      5,
+      2,
+      1
+    ],
+    "Description": "Contains 2 additional [RogueExile|Rogue Exiles] and 5 additional Rare Beasts",
+    "Name": "Hunting Grounds",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 13
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 23
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrinesReleaseSpirits",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrine_%_chance_to_release_spirit_refresh_on_possess",
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      100,
+      2
+    ],
+    "Description": "Contains 2 additional [Shrine|Shrines]\n[Shrine|Shrines] release an [AzmeriSpirit|Azmeri Spirit] when activated",
+    "Name": "Nature Shrines",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 24
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "EssenceTwinned",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_num_mini_monoliths_to_upgrade",
+        "map_extra_monoliths"
+      ]
+    },
+    "StatValues": [
+      1,
+      3
+    ],
+    "Description": "Contains 3 additional [Essence] Packs\n[Essence] Packs have an additional [Rarity|Rare] Monster",
+    "Name": "Crystalised Twinning",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 12
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 26
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "EssenceTransfer",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_passes_to_random_unique_monster_when_slain_chance_%",
+        "map_extra_monoliths"
+      ]
+    },
+    "StatValues": [
+      100,
+      3
+    ],
+    "Description": "Contains 3 additional [Essence] Packs\n[Essence|Essences] transfer to a random Unique Monster on death",
+    "Name": "Indomitable Essence",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 12
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 27
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriSpiritHighPower",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_tormented_spirits_maximum_power_+%",
+        "map_spawn_extra_torment_spirits"
+      ]
+    },
+    "StatValues": [
+      1000,
+      2
+    ],
+    "Description": "Contains 2 additional [AzmeriSpirit|Azmeri Spirits]\n[AzmeriSpirit|Azmeri Spirits] have 1000% increased maximum Empowerment ",
+    "Name": "Azmeri Energisation",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 14
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 28
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriMovingMaps",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_torment_spirits",
+        "map_tormented_spirit_migrate_chance_%",
+        "map_tormented_spirit_migration_sacred_chance_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      100,
+      10
+    ],
+    "Description": "An [AzmeriSpirit|Azmeri Spirit] moves to a nearby map on completion, eventually ascending to a Sacred Spirit",
+    "Name": "Spirit Migration",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 14
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 29
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriMovingMapsUpgraded",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_at_least_sacred_X_spirits"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "The [AzmeriSpirit|Azmeri Spirit] has ascended to a Sacred Spirit",
+    "Name": "Sacred Spirit",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 14
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 30
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "StrongboxUnique",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_area_contains_unique_strongbox",
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "StatValues": [
+      1,
+      1
+    ],
+    "Description": "Contains a [Rarity|Unique] [Strongbox]",
+    "Name": "Ancient Trove",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 11
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 33
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "StrongboxOpenTwiceChance",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_close_after_opening_chance_%",
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "StatValues": [
+      100,
+      3
+    ],
+    "Description": "Contains 3 additional [Strongbox|Strongboxes]\n[Strongbox|Strongboxes] are openable twice",
+    "Name": "Twice-Locked Boxes",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 11
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 34
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrineEffect",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      3
+    ],
+    "Description": "Contains 3 additional [Shrine|Shrines]",
+    "Name": "Power of Faith",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 35
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrinePackSize",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_additional_packs_+",
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      2,
+      2
+    ],
+    "Description": "Contains 3 additional [Shrine|Shrines]\n[Shrine|Shrines] have 2 additional packs of [ShrineMonster|Worshippers]",
+    "Name": "Large Congregation",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 36
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrineElementalBonus",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_shrines",
+        "map_elemental_shrine_chance_+%_final",
+        "map_shrine_granted_player_buff_duration_+%"
+      ]
+    },
+    "StatValues": [
+      2,
+      -100,
+      1000
+    ],
+    "Description": "Contains 2 additional [Shrine|Shrines]\n[ElementalDamage|Elemental] [Shrine|Shrines] do not appear in area\n[Shrine] Duration increased by 1000%",
+    "Name": "Zealous Reverence",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 37
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrineExiry",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrine_buff_refresh_on_entering_boss_arena_chance_%",
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      100,
+      1
+    ],
+    "Description": "[Shrine] Buffs are reapplied when entering the [MapBoss|Map Boss] Arena",
+    "Name": "Persistent Devotion",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 38
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ShrineRogueExile",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_chance_to_be_worshipped_by_rogue_exiles_%",
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      100,
+      2
+    ],
+    "Description": "Contains 2 additional [Shrine|Shrines]\n[Shrine|Shrines] are [ShrineMonster|Worshipped] by a [RogueExile|Rogue Exile]",
+    "Name": "Rites of the Rogues",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 39
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "RogueExileTwin",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rogue_exiles_are_doubled_chance_%",
+        "map_spawn_extra_exiles"
+      ]
+    },
+    "StatValues": [
+      100,
+      2
+    ],
+    "Description": "Contains 2 additional [RogueExile|Rogue Exiles]\n[RogueExile|Rogue Exiles] appear in Pairs",
+    "Name": "Surprising Alliances",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 13
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 40
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "RogueExilePossesOnSpiritDeath",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_possess_rogue_exile_with_other_spirit",
+        "map_spawn_extra_exiles",
+        "map_spawn_extra_torment_spirits",
+        "map_torment_1_spirit_at_start_of_map_instead"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "Description": "Contains an additional [RogueExile|Rogue Exile] and 2 additional [AzmeriSpirit|Azmeri Spirits]\n[RogueExile|Rogue Exiles] are [SpiritPossessed|Possessed] with another random [AzmeriSpirit|Azmeri Spirit] when Possessed",
+    "Name": "Azmeri Bloodline",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 13
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 41
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "StoneCircleDoubleBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_stone_circle_double_boss_chance_%",
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "StatValues": [
+      100,
+      1
+    ],
+    "Description": "Contains an additional [StoneSummoningCircle|Summoning Circles]\n[StoneSummoningCircle|Summoning Circles] always summon an additional Boss",
+    "Name": "Twinned Terrors",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 15
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 42
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "StoneCircleExtras",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "StatValues": [
+      3
+    ],
+    "Description": "Contains 3 additional [StoneSummoningCircle|Summoning Circles] ",
+    "Name": "Scattered Stones",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 15
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 43
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "MapChanged",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "World Area has been manipulated and cannot be manipulated again",
+    "Name": "Map Area Modified",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 44
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "RogueExileUpgraded",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_exiles"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "",
+    "Name": "Fleeing Exile",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 13
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 45
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "BreachHive",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_brequel_force_established_encounter"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Contains a [ContainsBreach|Breach Hive]",
+    "Name": "Breach Hive",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 4
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 46
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Simulacrum",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Contains a manifestation of [ContainsDelirium|Delirium]",
+    "Name": "Simulacrum",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 31
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "OneOfAll",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_shrines",
+        "map_num_extra_stone_circles",
+        "map_spawn_extra_exiles",
+        "map_spawn_extra_torment_spirits",
+        "map_extra_monoliths",
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "Description": "Contains an extra of each type of content",
+    "Name": "Chaotic Cacophony",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 47
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ItemRarity",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_item_drop_rarity_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Description": "50% increased [Rarity] of items found in area",
+    "Name": "Affluent Armies",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 48
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "BossUniqueItem",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_boss_dropped_unique_items_+"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[MapBoss|Map Boss] drops a [Rarity|Unique] item",
+    "Name": "Behemoth's Bounty",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 49
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "BossUltimarumKey",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_boss_drop_additional_ultimatum_key"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[MapBoss|Map Boss] drops an [UltimatumKey|Inscribed Ultimatum]",
+    "Name": "Trialmaster's Trainee",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 50
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "BossSanctumKey",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_boss_drop_additional_sanctum_key"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[MapBoss|Map Boss] drops a [SanctumKey|Djinn Barya]",
+    "Name": "Sekhema's Student",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 51
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriSpiritBossPossessed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_boss_is_possessed"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[MapBoss|Map Boss] is [SpiritPossessed|Possessed]",
+    "Name": "Azmeri Champion",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 52
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "GiantMonsters",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_are_gigantic",
+        "map_pack_size_+%",
+        "map_item_drop_quantity_+%"
+      ]
+    },
+    "StatValues": [
+      1,
+      -50,
+      50
+    ],
+    "Description": "Monsters are [Gigantic], have 50% reduced pack size and drop 50% increased items",
+    "Name": "Gigantic Uprising",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 53
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "RareCurrencyOnly",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_dropped_currency_converted_to_rare_currency"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Currency found is replaced with rarer varieties",
+    "Name": "Glimmering Mutation",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 54
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "StoneCircleBossEmpoweredPerEnemySlain",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_stone_circle_bosses_gain_effectiveness_from_slain_power_+%",
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "StatValues": [
+      15,
+      1
+    ],
+    "Description": "Contains an additional [StoneSummoningCircle|Summoning Circle]\n[StoneSummoningCircle|Summoning Circle] Bosses have increased difficulty and reward per power of enemy slain",
+    "Name": "Stolen Power",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 15
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 55
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "Headhunter",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_players_gain_1_rare_monster_mods_on_kill_for_20_seconds_%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "When Players Kill a Rare Monster they will gain 1 of its Modifiers for 20 seconds",
+    "Name": "Headhunters",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 56
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AzmeriSpiritSwarm",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_torment_spirits"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Description": "Contains 5 additional [AzmeriSpirit|Azmeri Spirits]",
+    "Name": "Swarming Spirits",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 57
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "MapBossesInArea",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_X_rare_monster_replaced_by_random_map_boss"
+      ]
+    },
+    "StatValues": [
+      3
+    ],
+    "Description": "Contains 3 additional [MapBoss|Map Bosses] throughout the area",
+    "Name": "Power Struggle",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 58
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "CorruptionRandomArea",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_number_of_additional_mods"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Area has 2 additional random Waystone Modifiers",
+    "Name": "Corrupted Mirage",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 59
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "TabletDoubleEffect",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "double_tablet_effect_chance_%_when_opening_a_map"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "Doubles Effect of [Tablet|Tablets] used on Area",
+    "Name": "Energized Ley Lines",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 60
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ExceptionalItemChance",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_items_drop_exceptional_chance_+%",
+        "map_boots_can_be_exceptional",
+        "map_gloves_can_be_exceptional",
+        "map_helmets_can_be_exceptional",
+        "map_weapons_shields_can_be_exceptional",
+        "map_body_armours_can_be_exceptional"
+      ]
+    },
+    "StatValues": [
+      1000,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "Description": "1000% increased [ExceptionalItem|Exceptional Items] found in Area\nMonster may drop any [ExceptionalItem|Exceptional Items]",
+    "Name": "Exceptional Find",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 61
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "WaterBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_water_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Water] Area",
+    "Name": "Water Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 62
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "MountainBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_mountain_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Mountain] Area",
+    "Name": "Mountain Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 63
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "GrassBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_grass_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Grass] Area",
+    "Name": "Grass Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 64
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ForestBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_forest_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Forest] Area",
+    "Name": "Forest Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 65
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "SwampBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_swamp_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Swamp] Area",
+    "Name": "Swamp Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 66
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "DesertBiome",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_desert_biome"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Also counts as a [Biome|Desert] Area",
+    "Name": "Desert Influence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 67
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ImmuredFuryQuest",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_cleansed_boss",
+        "map_is_quest_area",
+        "map_monster_additional_sanctified_packs"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      20
+    ],
+    "Description": "Doryani has spotted [ImmuredFury|The Immured Fury] in this Area",
+    "Name": "Immured Fury",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 4
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "AllDropsNotEquipment",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_drop_no_equipment"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "[Equipment] dropped by monsters is replaced with other items",
+    "Name": "Mirage of Riches",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 68
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ExperienceGain",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_experience_gain_+%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "Monsters grant 100% increased Experience",
+    "Name": "Wisdom's Teachings",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 69
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "AllDropsNotGold",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_gold_drop_chance_+%"
+      ]
+    },
+    "StatValues": [
+      -100
+    ],
+    "Description": "Gold dropped by monsters is replaced with other items",
+    "Name": "Tight Pockets",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 70
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "LivesAndEffectiveness",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_portals_do_not_expire",
+        "map_monster_potency_+%"
+      ]
+    },
+    "StatValues": [
+      1,
+      100
+    ],
+    "Description": "Players have unlimited [LimitedRespawn|Revivals] in area\nMonsters have 100% increased [MonsterEffectiveness|Effectiveness]",
+    "Name": "Fragment of Immortality",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 71
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "ItemRarityGreater",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_item_drop_rarity_+%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "100% increased [Rarity] of items found in area",
+    "Name": "Prosperous Populous",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 72
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "DuplicatedRares",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_duplicate_x_rare_monsters"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Description": "5 [Rarity|Rare] Monsters are Duplicated",
+    "Name": "Echoes of Power",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 73
+    },
+    "_8": false,
+    "_9": 1
+  },
+  {
+    "Id": "GrandExpedition",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area contains a [GrandExpedition|Grand Expedition]",
+    "Name": "Grand Expedition",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 74
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "AbyssDepths",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_abysses",
+        "map_abyss_num_additional_pits",
+        "map_contains_abyss_depths"
+      ]
+    },
+    "StatValues": [
+      1,
+      2,
+      1
+    ],
+    "Description": "Area contains an [AbyssalDepths|Abyssal Depths]",
+    "Name": "Abyssal Depths",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 9
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 17
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "AbyssFissure",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_is_abyss_fissure",
+        "map_spawn_abysses",
+        "map_abyss_num_additional_pits"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      2
+    ],
+    "Description": "Area contains [ContainsAbyss|Abysses]. Maps further along the Fissure contain stronger Abyssal Monsters and additional pits.",
+    "Name": "Abyssal Fissure",
+    "_5": 58,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 8
+    },
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 15
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "Wildwood",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_wildwood"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Area contains a Viridian Wildwood",
+    "Name": "Viridian Wildwood",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 75
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "PlayerSubmittedHideout",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "",
+    "Name": "Player Hideout",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 76
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "PlayerSubmittedHideoutMod",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Complete all Player Hideout Modified Maps to receive a Reward",
+    "Name": "Player Hideout Modifier",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 77
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "Merchant",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area contains a [ContainsWanderingTrader|Wandering Trader]",
+    "Name": "Merchant",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 8
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "UniqueMap",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area is a [ContainsUniqueMap|Unique Map]",
+    "Name": "Unique Map",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 9
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "ClaimableHideout",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area can be claimed as a [ContainsHideout|Hideout] when cleared",
+    "Name": "Hideout",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 7
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksKarui",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_karui_packs"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Defended by 15 additional packs of Karui",
+    "Name": "Karui Militia",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 88
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksEzomyte",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_ezomyte_packs"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Defended by 15 additional packs of Ezomyte",
+    "Name": "Ezomyte Militia",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 89
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMaraketh",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_maraketh_packs"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Defended by 15 additional packs of Maraketh",
+    "Name": "Maraketh Militia",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 90
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksKaruiInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_karui_packs_invaders"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Invaded by 15 additional packs of Karui",
+    "Name": "Karui Scouts",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 88
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksEzomyteInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_ezomyte_packs_invaders"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Invaded by 15 additional packs of Ezomyte",
+    "Name": "Ezomyte Scouts",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 89
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMarakethInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_maraketh_packs_invaders"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Invaded by 15 additional packs of Maraketh",
+    "Name": "Maraketh Scouts",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 90
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksKaruiBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_karui_packs",
+        "map_monster_additional_conqueror_karui_leader_%_chance"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Defended by 20 additional packs of Karui and their leader",
+    "Name": "Karui Uprising",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 88
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksEzomyteBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_ezomyte_packs",
+        "map_monster_additional_conqueror_ezomyte_leader_%_chance"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Defended by 20 additional packs of Ezomyte and their leader",
+    "Name": "Ezomyte Uprising",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 89
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMarakethBoss",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_maraketh_packs",
+        "map_monster_additional_conqueror_maraketh_leader_%_chance"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Defended by 20 additional packs of Maraketh and their leader",
+    "Name": "Maraketh Uprising",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 90
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksKaruiBossInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_karui_packs_invaders",
+        "map_monster_additional_conqueror_karui_leader_%_chance_invaders"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Invaded by 20 additional packs of Karui and their leader",
+    "Name": "Karui Invasion",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 88
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksEzomyteBossInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_ezomyte_packs_invaders",
+        "map_monster_additional_conqueror_ezomyte_leader_%_chance_invaders"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Invaded by 20 additional packs of Ezomyte and their leader",
+    "Name": "Ezomyte Invasion",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 89
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMarakethBossInvaders",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_maraketh_packs_invaders",
+        "map_monster_additional_conqueror_maraketh_leader_%_chance_invaders"
+      ]
+    },
+    "StatValues": [
+      20,
+      100
+    ],
+    "Description": "Invaded by 20 additional packs of Maraketh and their leader",
+    "Name": "Maraketh Invasion",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 90
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksVampire",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_vampire_packs"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Description": "Invaded by 15 additional packs of Bloodbound",
+    "Name": "Bloodbound Scouts",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 91
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksVampireMore",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_conqueror_vampire_packs"
+      ]
+    },
+    "StatValues": [
+      25
+    ],
+    "Description": "Invaded by 25 additional packs of Bloodbound",
+    "Name": "Bloodbound Invasion",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 91
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericItemRarity",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_item_drop_rarity_+%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "100% increased [Rarity] of items found in area",
+    "Name": "Well Provisioned Army",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 92
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericExperienceGain",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_experience_gain_+%"
+      ]
+    },
+    "StatValues": [
+      200
+    ],
+    "Description": "Monsters grant 200% increased Experience",
+    "Name": "Envigorating Combat",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 93
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericMapLevel",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_level_+"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Monsters have +1 Level",
+    "Name": "Advanced Tutelage",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 96
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericMonsterPotency",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_potency_+%"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Description": "Monsters have 30% increased [MonsterEffectiveness|Effectiveness]",
+    "Name": "Expert Armies",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 97
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericMagicMonsters",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_all_monster_packs_magic_and_allow_rare_chance_%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Description": "All Monsters are at least [Rarity|Magic]",
+    "Name": "Energized Military",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 95
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericDuplicatedRares",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_duplicate_all_rare_monsters"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "All [Rarity|Rare] Monsters are Duplicated",
+    "Name": "Battle Buddies",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 94
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericAdditionalRareModifier",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rare_monster_num_additional_modifiers"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Description": "Rare Monsters have 1 additional random [MonsterModifiers|Modifier]",
+    "Name": "Extra Technique",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 98
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsGenericAdditionalMapModifiers",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_number_of_additional_mods"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Area has 2 additional random Waystone Modifiers",
+    "Name": "Fortified Field",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 99
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireBeyond",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_beyond_rules",
+        "map_beyond_faction_override"
+      ]
+    },
+    "StatValues": [
+      1,
+      4
+    ],
+    "Description": "Blood from slain Enemies merges to summon the Sanguar",
+    "Name": "Risen Sanguar",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 100
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireRogueExiles",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rogue_exile_spawn_x_vampiric_exiles"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional Bloodbound [RogueExile|Rogue Exiles]",
+    "Name": "Bloodbound Rogues",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 101
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireShrines",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_vampire_shrines"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [Shrine|Shrines] to Romira",
+    "Name": "Romira's Devoted",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 102
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireAzmeriSpirit",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_spawn_x_vampiric_spirits",
+        "map_torment_1_spirit_at_start_of_map_instead"
+      ]
+    },
+    "StatValues": [
+      1,
+      1
+    ],
+    "Description": "Contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "Name": "Bloodbound Feeder",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 103
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireEssence",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_monsters_are_vampiric_chance_%",
+        "map_extra_monoliths"
+      ]
+    },
+    "StatValues": [
+      100,
+      2
+    ],
+    "Description": "Contains 2 additional [Essence] Packs\n[Essence] Monsters are Bloodbound",
+    "Name": "Lattices of Blood",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 104
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireStoneCircle",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_stone_circle_are_vampiric_chance_%",
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "StatValues": [
+      100,
+      1
+    ],
+    "Description": "Contains an additional [StoneSummoningCircle|Summoning Circle]\n[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "Name": "Blood Soaked Stones",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 105
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireStrongbox",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_are_vampiric_chance_%",
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "StatValues": [
+      100,
+      1
+    ],
+    "Description": "Contains an additional [Strongbox|Strongboxes]\n[Strongbox|Strongboxes] summon Bloodbound [Rarity|Rare] monsters",
+    "Name": "Sanguine Stashes",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 106
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireAllChance",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_vampiric_spirits_enabled",
+        "map_strongbox_are_vampiric_chance_%",
+        "map_stone_circle_are_vampiric_chance_%",
+        "map_essence_monsters_are_vampiric_chance_%",
+        "map_shrines_can_be_vampire",
+        "map_rogue_exile_vampiric_chance_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      33,
+      33,
+      33,
+      1,
+      33
+    ],
+    "Description": "All [ExtraContent|Extra Content] has a chance to be infuenced by the Sanguar",
+    "Name": "Sovereignty of the Bloodbound",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 107
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsSpecialVampireWildwood",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_wildwood",
+        "map_azmeri_resource_type_spawned_override"
+      ]
+    },
+    "StatValues": [
+      1,
+      5
+    ],
+    "Description": "Contains The Crimson Wildwood",
+    "Name": "Crimson Wildwood",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 108
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsEzomyteCastle",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "A powerful Ezomyte Stronghold guarded by a Castle Lord",
+    "Name": "Ezomyte Castle",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 81
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsMarakethCastle",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "A powerful Maraketh Stronghold guarded by a Castle Lord",
+    "Name": "Maraketh Castle",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 82
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsKaruiCastle",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "A powerful Karui Stronghold guarded by a Castle Lord",
+    "Name": "Karui Castle",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 83
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "FortressTower",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Grants additional Atlas Passive Points on Completion",
+    "Name": "Precursor Tower",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 85
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "IncreasedSupplies",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_conquerors_supply_encounters_+",
+        "map_conquerors_supply_gain_+"
+      ]
+    },
+    "StatValues": [
+      2,
+      500
+    ],
+    "Description": "Abundant with War Supplies",
+    "Name": "War Supplies",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 86
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsEzomyteCastleAttack",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Defeat all Guards to enable an attack on the Castle",
+    "Name": "Ezomyte Castle Guards",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 78
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsMarakethCastleAttack",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Defeat all Guards to enable an attack on the Castle",
+    "Name": "Maraketh Castle Guards",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 79
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsKaruiCastleAttack",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Defeat all Guards to enable an attack on the Castle",
+    "Name": "Karui Castle Guards",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 80
+    },
+    "_8": true,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksCrowbell",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-crowbell",
+        "map_monster_additional_packs_for_boss-crowbell"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains The Black Crow and many packs bramble beasts",
+    "Name": "Domain of Brambles",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 109
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMudburrowerhead",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-mudburrowerhead",
+        "map_monster_additional_packs_for_boss-mudburrowerhead"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Gorian, the Moving Earth and many packs of their brood of vermin ",
+    "Name": "Domain of Vermin",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 110
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksChimerawetlands",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-chimerawetlands",
+        "map_monster_additional_packs_for_boss-chimerawetlands"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "Name": "Domain of the Chimera",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 111
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksRathbreaker",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-rathbreaker",
+        "map_monster_additional_packs_for_boss-rathbreaker"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "Name": "Domain of Hyenas",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 112
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksQuadrilla",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-quadrilla",
+        "map_monster_additional_packs_for_boss-quadrilla"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "Name": "Domain of Great Apes",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 113
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMutantbird2",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-mutantbird2",
+        "map_monster_additional_packs_for_boss-mutantbird2"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "Name": "Domain of Plague",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 114
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksShakari",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-shakari",
+        "map_monster_additional_packs_for_boss-shakari"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains Karash, The Dune Dweller and many packs of arachnoids",
+    "Name": "Domain of Arachnoids",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 115
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksGreatWhiteOne",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_additional_standalone_boss-greatwhiteone",
+        "map_monster_additional_packs_for_boss-greatwhiteone"
+      ]
+    },
+    "StatValues": [
+      1,
+      15
+    ],
+    "Description": "Contains The Sandstrider and many packs aquatic mutations",
+    "Name": "Domain of Brine",
+    "_5": 57,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 116
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentBreach",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Breach modifier",
+    "Name": "Precursor Fragment: Breach",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 10
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentDelirium",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Delirium modifier",
+    "Name": "Precursor Fragment: Delirium",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 12
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentRitual",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Ritual modifier",
+    "Name": "Precursor Fragment: Ritual",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 14
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentExpedition",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Expedition modifier",
+    "Name": "Precursor Fragment: Expedition",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 11
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentFateOfTheVaal",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Temple modifier",
+    "Name": "Precursor Fragment: Temple",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 18
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentPowerfulBosses",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Powerful Boss modifier",
+    "Name": "Precursor Fragment: Powerful Map Boss",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 0
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentAbyss",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Abyss modifier",
+    "Name": "Precursor Fragment: Abyss",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 15
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentGeneric",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Generic Bonus modifier",
+    "Name": "Precursor Fragment: Generic Bonus",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 95
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentStrongbox",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Strongbox modifier",
+    "Name": "Precursor Fragment: Strongbox",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 117
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentAzmeriWisp",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Azmeri Spirit modifier",
+    "Name": "Precursor Fragment: Azmeri Spirit",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 118
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentEssence",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Essence modifier",
+    "Name": "Precursor Fragment: Essence",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 119
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentShrines",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Shrines modifier",
+    "Name": "Precursor Fragment: Shrines",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 120
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentSummoningCircles",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Summoning Circles modifier",
+    "Name": "Precursor Fragment: Summoning Circles",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 121
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyPrecursorFragmentExiles",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "Area has an additional Rogue Exiles modifier",
+    "Name": "Precursor Fragment: Rogue Exiles",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 122
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "DisplayOnlyCitadelIsUpgraded",
+    "Stats": [],
+    "StatValues": [],
+    "Description": "[Citadel] Boss has reached their [CitadelBossImproved|Pinnacle of Power]",
+    "Name": "Citadel Improved",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 123
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalStrongbox",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "StatValues": [
+      3
+    ],
+    "Description": "Contains 3 additional [Strongbox|Strongboxes]",
+    "Name": "Found Strongboxes",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 117
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalAzmeriWisp",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_torment_spirits"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [AzmeriSpirit|Azmeri Spirits]",
+    "Name": "Wild Azmeri Spirits",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 118
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalEssence",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_extra_monoliths"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [Essence] Packs",
+    "Name": "Scattered Essences",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 119
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalShrines",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_shrines"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [Shrine|Shrines]",
+    "Name": "Nature's Shrines",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 120
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalSummoningCircles",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [StoneSummoningCircle|Summoning Circles] ",
+    "Name": "Scattering Stones",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 121
+    },
+    "_8": false,
+    "_9": 0
+  },
+  {
+    "Id": "ConquerorsAdditionalExiles",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_exiles"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Description": "Contains 2 additional [RogueExile|Rogue Exiles]",
+    "Name": "Poaching Rogues",
+    "_5": 58,
+    "VisualIdentity": {
+      "TableName": "EndgameMapContentVisualIdentity",
+      "RowIndex": 122
+    },
+    "_8": false,
+    "_9": 0
+  }
+]

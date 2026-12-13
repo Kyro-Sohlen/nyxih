@@ -1,0 +1,968 @@
+[
+  {
+    "Id": "StraightLine1",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 1,
+    "_3": 20,
+    "_4": 0,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine1_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 1,
+    "_3": 24,
+    "_4": 50,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "StraightLine1_3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 33,
+    "_5": 200,
+    "_6": 3,
+    "_7": 40,
+    "_8": 100
+  },
+  {
+    "Id": "StraightLine1_4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 25,
+    "_5": 300,
+    "_6": 4,
+    "_7": 60,
+    "_8": 150
+  },
+  {
+    "Id": "StraightLine1_5",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 20,
+    "_5": 400,
+    "_6": 5,
+    "_7": 80,
+    "_8": 200
+  },
+  {
+    "Id": "StraightLine1_6",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 18,
+    "_5": 500,
+    "_6": 6,
+    "_7": 100,
+    "_8": 250
+  },
+  {
+    "Id": "StraightLine1_7",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 80,
+    "_3": 100,
+    "_4": 16,
+    "_5": 600,
+    "_6": 7,
+    "_7": 120,
+    "_8": 300
+  },
+  {
+    "Id": "StraightLine1_8",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 12,
+    "_5": 700,
+    "_6": 8,
+    "_7": 140,
+    "_8": 350
+  },
+  {
+    "Id": "StraightLine2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd2"
+    },
+    "_2": 1,
+    "_3": 24,
+    "_4": 1000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine2_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd2"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 50,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "StraightLine2_3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd2"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 33,
+    "_5": 200,
+    "_6": 3,
+    "_7": 40,
+    "_8": 100
+  },
+  {
+    "Id": "StraightLine2_4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd2"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 25,
+    "_5": 300,
+    "_6": 4,
+    "_7": 60,
+    "_8": 150
+  },
+  {
+    "Id": "StraightLine3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd3"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine3_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd3"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 50,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "StraightLine4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd4"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine4_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd4"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 50,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "StraightLine5",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd5"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 50,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine6",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd6"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 50,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine7",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd7"
+    },
+    "_2": 80,
+    "_3": 100,
+    "_4": 50,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "StraightLine8",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "StraightEnd8"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 50,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain2"
+    },
+    "_2": 3,
+    "_3": 19,
+    "_4": 1000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain2_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain2"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 500,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "DaisyChain2_3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain2"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 250,
+    "_5": 200,
+    "_6": 3,
+    "_7": 40,
+    "_8": 100
+  },
+  {
+    "Id": "DaisyChain2_4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain2"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 125,
+    "_5": 300,
+    "_6": 4,
+    "_7": 60,
+    "_8": 150
+  },
+  {
+    "Id": "DaisyChain3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain3"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain3_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain3"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 375,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "DaisyChain4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain4"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain4_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain4"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "DaisyChain5",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain5"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 4500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain6",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain6"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 6000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain7",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain7"
+    },
+    "_2": 80,
+    "_3": 100,
+    "_4": 7500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "DaisyChain8",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "DaisyChain8"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 7500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Bilinear1",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Bilinear1"
+    },
+    "_2": 3,
+    "_3": 19,
+    "_4": 1000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Bilinear1_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Bilinear1_2"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 500,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Bilinear1_3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Bilinear1_3"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 250,
+    "_5": 200,
+    "_6": 3,
+    "_7": 40,
+    "_8": 100
+  },
+  {
+    "Id": "Bilinear1_4",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Bilinear1_4"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 125,
+    "_5": 300,
+    "_6": 4,
+    "_7": 60,
+    "_8": 150
+  },
+  {
+    "Id": "BilinearAsymmetric2_1",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearAsymmetric2_1"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BilinearAsymmetric2_1Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearAsymmetric2_1"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 375,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "BilinearSymmetric2_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearSymmetric2_2"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BilinearSymmetric2_2Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearSymmetric2_2"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "BilinearAsymmetric3_1",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearAsymmetric3_1"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BilinearAsymmetric3_1Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearAsymmetric3_1"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "BilinearAsymmetric3_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearAsymmetric3_2"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 4500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BilinearSymmetric3_3",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BilinearSymmetric3_3"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 6000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Trilinear1_2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Trilinear1_2"
+    },
+    "_2": 68,
+    "_3": 100,
+    "_4": 250,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Trilinear1_2_DelayWaves",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Trilinear1_2_DelayWaves"
+    },
+    "_2": 45,
+    "_3": 100,
+    "_4": 250,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Anatomy1_1Leg",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape1_1Leg"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Anatomy1_1Leg_Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape1_1Leg"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 375,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Anatomy1_1Arm",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape1_1Arm"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Anatomy1_1Arm_Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape1_1Arm"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 375,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Anatomy_Full",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape_Full"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Anatomy_Full_Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "AnatomyShape_Full"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "BasicTree1Into2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree1Into2"
+    },
+    "_2": 1,
+    "_3": 8,
+    "_4": 1000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree1Into2Into2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree1Into2Into2"
+    },
+    "_2": 4,
+    "_3": 71,
+    "_4": 1500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree1Into2Into2Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree1Into2Into2"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 375,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "ChristmasTree6Nodes",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "ChristmasTree6Nodes"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 6000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "ChristmasTree8Nodes",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "ChristmasTree8Nodes"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 7500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "Quadlinear",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Quadlinear"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "QuadlinearDouble",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Quadlinear"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "Pentilinear",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "Pentilinear"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 4500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree3With1Into2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree3With1Into2"
+    },
+    "_2": 13,
+    "_3": 79,
+    "_4": 3000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree3With1Into2Double",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree3With1Into2"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 325,
+    "_5": 100,
+    "_6": 2,
+    "_7": 20,
+    "_8": 50
+  },
+  {
+    "Id": "BasicTree3With2Into2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree3With2Into2"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 4500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree4Into2",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree4Into2"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 7500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BlightedMapTree1",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BlightedMapTree1"
+    },
+    "_2": 101,
+    "_3": 102,
+    "_4": 100,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree2Into2With2LeavesSymmetrical",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree2Into2With2LeavesSymmetricalSegment1"
+    },
+    "_2": 82,
+    "_3": 100,
+    "_4": 7500,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree2Into2With2By1LeavesAsymmetrical",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree2Into2With2By1LeavesAsymmetrical"
+    },
+    "_2": 80,
+    "_3": 100,
+    "_4": 15000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree2Into2With1LeafSymmetrical",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree2Into2With1LeafSymmetrical"
+    },
+    "_2": 77,
+    "_3": 100,
+    "_4": 12000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  },
+  {
+    "Id": "BasicTree2Into2With1LeafAsymmetrical",
+    "BlightTopologyNodesKey": {
+      "TableName": "BlightTopologyNodes",
+      "Id": "BasicTree2Into2With1LeafAsymmetrical"
+    },
+    "_2": 72,
+    "_3": 100,
+    "_4": 9000,
+    "_5": 0,
+    "_6": 1,
+    "_7": 0,
+    "_8": 0
+  }
+]

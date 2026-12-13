@@ -1,0 +1,132 @@
+[
+  {
+    "Id": "QuickButtonX",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "QuickButtonY",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "QuickButtonB",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "QuickButtonA",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 10
+    }
+  },
+  {
+    "Id": "QuickButtonLeftShoulder",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "QuickButtonRightShoulder",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 9
+    }
+  },
+  {
+    "Id": "LeftTrigger_X",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 14
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "LeftTrigger_Y",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 14
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "LeftTrigger_B",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 14
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "LeftTrigger_A",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 14
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 10
+    }
+  },
+  {
+    "Id": "RightTrigger_X",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 15
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "RightTrigger_Y",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 15
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "RightTrigger_B",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 15
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "RightTrigger_A",
+    "Input": {
+      "TableName": "GamepadButton",
+      "RowIndex": 15
+    },
+    "Output": {
+      "TableName": "GamepadButton",
+      "RowIndex": 10
+    }
+  }
+]

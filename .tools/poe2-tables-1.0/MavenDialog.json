@@ -1,0 +1,234 @@
+[
+  {
+    "Id": "EnvoyGreeting",
+    "TextAudioT1": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 3975
+    },
+    "TextAudioT2": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 3983
+    },
+    "TextAudioT3": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 3990
+    },
+    "TextAudioT4": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 4000
+    },
+    "TextAudioT5": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 4005
+    },
+    "_6": true
+  },
+  {
+    "Id": "MavenBossFightEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenBossVictory",
+    "_6": false
+  },
+  {
+    "Id": "MavenInvitationToFight",
+    "_6": false
+  },
+  {
+    "Id": "MavenPassivesWon",
+    "_6": false
+  },
+  {
+    "Id": "MavenPostfightPrompt",
+    "_6": false
+  },
+  {
+    "Id": "MavenFirstOffAtlassBossEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenOffAtlasBossEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenFirstOffAtlasBossVictory",
+    "_6": false
+  },
+  {
+    "Id": "MavenOffAtlasBossVictory",
+    "_6": false
+  },
+  {
+    "Id": "MavenOffAtlasInvitation",
+    "_6": false
+  },
+  {
+    "Id": "MavenKitavaComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenElderComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenShaperComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenSirusComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenGroupBossFightComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenTrioFightComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenMerveilFightComment",
+    "_6": false
+  },
+  {
+    "Id": "MavenWitnessPhaseTransition",
+    "_6": false
+  },
+  {
+    "Id": "MavenObservingCombatGasp",
+    "_6": false
+  },
+  {
+    "Id": "MavenIntroMultiBossArena",
+    "_6": false
+  },
+  {
+    "Id": "MavenOutroMultiBossArena",
+    "_6": false
+  },
+  {
+    "Id": "MavenReleaseBossIntoArena",
+    "_6": false
+  },
+  {
+    "Id": "MavenHealSkill",
+    "_6": false
+  },
+  {
+    "Id": "MavenGuardSkill",
+    "_6": false
+  },
+  {
+    "Id": "MavenSpaceVines",
+    "_6": false
+  },
+  {
+    "Id": "MavenSpaceInfuseWeapons",
+    "_6": false
+  },
+  {
+    "Id": "MavenDamageReductionOrbs",
+    "_6": false
+  },
+  {
+    "Id": "MavenSpaceFlameWall",
+    "_6": false
+  },
+  {
+    "Id": "MavenChasingOrb",
+    "_6": false
+  },
+  {
+    "Id": "MavenSpeedZones",
+    "_6": false
+  },
+  {
+    "Id": "MavenBossClone",
+    "_6": false
+  },
+  {
+    "Id": "MavenSpaceCharges",
+    "_6": false
+  },
+  {
+    "Id": "MavenVoidZones",
+    "_6": false
+  },
+  {
+    "Id": "MavenAoE",
+    "_6": false
+  },
+  {
+    "Id": "MavenProjectiles",
+    "_6": false
+  },
+  {
+    "Id": "MavenTangleInfluenceIntro",
+    "_6": false
+  },
+  {
+    "Id": "MavenTangleLure",
+    "_6": false
+  },
+  {
+    "Id": "MavenCleansingFireInfluenceIntro",
+    "_6": false
+  },
+  {
+    "Id": "MavenCleansingFireLure",
+    "_6": false
+  },
+  {
+    "Id": "MavenInfiniteHungerEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenInfiniteHungerDefeated",
+    "_6": false
+  },
+  {
+    "Id": "MavenBlackStarEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenBlackStarDefeated",
+    "_6": false
+  },
+  {
+    "Id": "MavenEaterOfWorldsEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenEaterOfWorldsDefeated",
+    "_6": false
+  },
+  {
+    "Id": "MavenSearingExarchEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenSearingExarchDefeated",
+    "_6": false
+  },
+  {
+    "Id": "MavenEldritchLanguageEncounter",
+    "_6": false
+  },
+  {
+    "Id": "MavenInteractionWithSearingExarch",
+    "_6": false
+  },
+  {
+    "Id": "MavenInteractionWithEaterOfWorlds",
+    "_6": false
+  },
+  {
+    "Id": "MavenAllPlayersDead",
+    "_6": false
+  },
+  {
+    "Id": "MavenAllBossesDead",
+    "_6": false
+  }
+]

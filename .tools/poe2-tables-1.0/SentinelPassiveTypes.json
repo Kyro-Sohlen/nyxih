@@ -1,0 +1,104 @@
+[
+  {
+    "Id": "Empty",
+    "DefaultIcon": "",
+    "ActiveIcon": "",
+    "_4": 0
+  },
+  {
+    "Id": "Root",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallRootNode",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallRootNode",
+    "_4": 10
+  },
+  {
+    "Id": "DroneSlot1",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotEmpty",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotFilled",
+    "_4": 40
+  },
+  {
+    "Id": "DroneSlot2",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotEmpty",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotFilled",
+    "_4": 40
+  },
+  {
+    "Id": "DroneSlot3",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotEmpty",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSlotFilled",
+    "_4": 40
+  },
+  {
+    "Id": "Basic1",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent1Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent1Active",
+    "_4": 10
+  },
+  {
+    "Id": "Basic2",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent2Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent2Active",
+    "_4": 10
+  },
+  {
+    "Id": "Basic3",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent3Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent3Active",
+    "_4": 10
+  },
+  {
+    "Id": "Basic4",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent4Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneSmallComponent4Active",
+    "_4": 10
+  },
+  {
+    "Id": "Notable1",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent1Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent1Active",
+    "_4": 20
+  },
+  {
+    "Id": "Notable2",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent2Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent2Active",
+    "_4": 20
+  },
+  {
+    "Id": "Notable3",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent3Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent3Active",
+    "_4": 20
+  },
+  {
+    "Id": "Notable4",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent4Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneNotableComponent4Active",
+    "_4": 20
+  },
+  {
+    "Id": "Keystone1",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent4Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent4Active",
+    "_4": 25
+  },
+  {
+    "Id": "Keystone2",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent2Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent2Active",
+    "_4": 25
+  },
+  {
+    "Id": "Keystone3",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent3Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent3Active",
+    "_4": 25
+  },
+  {
+    "Id": "Keystone4",
+    "DefaultIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent1Default",
+    "ActiveIcon": "Art/2DArt/UIImages/InGame/Sentinel/DronePassiveTree/DroneKeystoneComponent1Active",
+    "_4": 25
+  }
+]

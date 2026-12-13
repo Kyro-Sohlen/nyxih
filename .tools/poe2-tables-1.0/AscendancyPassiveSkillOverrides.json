@@ -1,0 +1,184 @@
+[
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Notable2"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch1Notable1"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Notable3"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch1Notable2"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Notable4"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch1Notable3"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Notable7"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch1Notable4"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small1"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small1"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small2"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small2"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small3"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small3"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small4"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small4"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small5"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small5"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small6_"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small6"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small7"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small7_"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small8"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small8"
+    }
+  },
+  {
+    "AscendancyToOverrideFor": {
+      "TableName": "Ascendancy",
+      "Id": "Witch3b"
+    },
+    "SkillToOverride": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Small9"
+    },
+    "Override": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyAltWitch3Small9"
+    }
+  }
+]

@@ -1,0 +1,171 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_ooze_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "OozeCharacterEffectHit"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_mist_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MistCharacterEffectHit"
+      ]
+    },
+    "_2": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_clockwork_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "ClockworkCharacterEffectHit"
+      ]
+    },
+    "_2": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_topaz_flask_shield_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MTXTopazFlaskShieldHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_ruby_flask_shield_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MTXRubyFlaskShieldHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_sapphire_flask_shield_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MTXSapphireFlaskShieldHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_amethyst_flask_shield_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MTXAmethystFlaskShieldHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_battle_pass_four_shavronnes_wrappings_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "MtxBattlePassFourShavronnesWrappingsHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_ghost_dance_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "GhostDanceWhenHitEffect"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_runic_tempering_backlash_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "RunicTemperingBacklashPlayer"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_runic_fortress_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "RunicFortressHit"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_stone_of_lazhwar_on_block"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "StoneOfLazhwarBlock"
+      ]
+    },
+    "_2": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_hit_effect_sirens_scales_when_hit"
+    },
+    "HitEffect": {
+      "TableName": "DamageHitEffects",
+      "Id": [
+        "NightscaleBarrierPulse"
+      ]
+    },
+    "_2": true
+  }
+]

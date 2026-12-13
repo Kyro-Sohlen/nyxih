@@ -1,0 +1,646 @@
+[
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/BitterGuyHuman"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "BitterGuyTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "BitterGuyTeleport"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 0,
+    "_7": 20,
+    "_8": 120,
+    "_9": false,
+    "_10": false,
+    "_11": [],
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2979
+      ]
+    },
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/MarakethMatriarchGate"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/MarakethMatriarchBeachhead"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 25,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 90,
+    "_17": "",
+    "_19": 23
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/DoryaniBeachhead"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 15,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 145,
+    "_17": "",
+    "_19": 13
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/KaruiCaptainBeachhead"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 25,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 270,
+    "_17": "",
+    "_19": 23
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Cedrus/Cedrus"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_18": {
+      "RowIndex": 1661
+    },
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Cedrus/CedrusTerraces"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_18": {
+      "RowIndex": 1661
+    },
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Cedrus/CedrusSquare"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "CedrusTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_18": {
+      "RowIndex": 1661
+    },
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Elwynian/Elwynian"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalNinjaCopTeleport"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/MarakethMatriarchDreadnought_"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 90,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/AlvaSunkenCityPast"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Torment/TormentNPC"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 2,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "nearest_player_to_spirit",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Digsite/KaruiChieftainDigsite_"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 135,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/NPC/Digsite/BoatCaptainDigsite__"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 215,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/NPC/League/Incursion/DoryaniIncursionAccessSummon"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 2,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 30,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueExpeditionNew/Sentinels/KalguurDrone"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "ExpeditionDroneTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "ExpeditionDroneTeleport"
+    },
+    "_3": true,
+    "_4": false,
+    "_5": 66,
+    "_6": 1,
+    "_7": 10,
+    "_8": 75,
+    "_9": false,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": false,
+    "_15": true,
+    "_16": 135,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueExpeditionNew/Sentinels/SentinelPlayerSummoned"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "ExpeditionDroneTeleport"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "ExpeditionDroneTeleport"
+    },
+    "_3": true,
+    "_4": false,
+    "_5": 66,
+    "_6": 0,
+    "_7": 10,
+    "_8": 75,
+    "_9": false,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": false,
+    "_15": true,
+    "_16": 135,
+    "_17": "",
+    "_19": 18
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Breach/NPC/ChayulaFarmerWildFollow"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Breach/NPC/ChayulaFarmerWildFirstEncounter"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Breach/NPC/ChayulaFarmerWildFollowFirstHive"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 15
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Breach/NPC/ChayulaFarmerWildFirstBossEncounter"
+    },
+    "MiscAnimatedKey0": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "MiscAnimatedKey1": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistNPCTeleportEffect"
+    },
+    "_3": true,
+    "_4": true,
+    "_5": 60,
+    "_6": 1,
+    "_7": 20,
+    "_8": 120,
+    "_9": true,
+    "_10": true,
+    "_11": [],
+    "QuestFlag": [],
+    "_13": 0,
+    "_14": true,
+    "_15": false,
+    "_16": 0,
+    "_17": "",
+    "_19": 15
+  }
+]

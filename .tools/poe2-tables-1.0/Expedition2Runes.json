@@ -1,0 +1,756 @@
+[
+  {
+    "Id": "Fire",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 223
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 224
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneFire",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneFire",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneFire"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneFire",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneFire",
+    "_9": {
+      "RowIndex": 16436
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Cold",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 226
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 227
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCold",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneCold",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneCold"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneCold",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCold",
+    "_9": {
+      "RowIndex": 16440
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Lightning",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 229
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 230
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneLightning",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneLightning",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneLightning"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneLightning",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneLightning",
+    "_9": {
+      "RowIndex": 16444
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Tempest",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 232
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 233
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneTempest",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneTempest",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneTempest"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneTempest",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneTempest",
+    "_9": {
+      "RowIndex": 16448
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Momentum",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 235
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 236
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneMomentum",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneMomentum",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneMomentum"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneMomentum",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneMomentum",
+    "_9": {
+      "RowIndex": 16452
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Bloodletting",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 238
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 239
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneBloodletting",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneBloodletting",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneBloodletting"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneBloodletting",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneBloodletting",
+    "_9": {
+      "RowIndex": 16456
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Stone",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 241
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 242
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneStone",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneStone",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneStone"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneStone",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneStone",
+    "_9": {
+      "RowIndex": 16460
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Adaptive",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 244
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 245
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneAdaptive",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneAdaptive",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneAdaptive"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneAdaptive",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneAdaptive",
+    "_9": {
+      "RowIndex": 16464
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Arcane",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 247
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 248
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneArcane",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneArcane",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneArcane"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneArcane",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneArcane",
+    "_9": {
+      "RowIndex": 16468
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Toxic",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 250
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 251
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneToxic",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneToxic",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneToxic"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneToxic",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneToxic",
+    "_9": {
+      "RowIndex": 16472
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Electrocuting",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 253
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 254
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneElectrocuting",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneElectrocuting",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneElectrocuting"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneElectrocuting",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneElectrocuting",
+    "_9": {
+      "RowIndex": 16477
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Protective",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 256
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 257
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneProtective",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneProtective",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneProtective"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneProtective",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneProtective",
+    "_9": {
+      "RowIndex": 16481
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Cyclonic",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 258
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 259
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCyclonic",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneCyclonic",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneCyclonic"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneCyclonic",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCyclonic",
+    "_9": {
+      "RowIndex": 16485
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Vision",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 261
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 262
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneVision",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneVision",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneVision"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneVision",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneVision",
+    "_9": {
+      "RowIndex": 16489
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Tidal",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 264
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 265
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneTidal",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneTidal",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneTidal"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneTidal",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneTidal",
+    "_10": 0
+  },
+  {
+    "Id": "Rebirth",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 266
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 267
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneRebirth",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneRebirth",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneRebirth"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneRebirth",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneRebirth",
+    "_10": 0
+  },
+  {
+    "Id": "Prismatic",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 268
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 269
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRunePrismatic",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRunePrismatic",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRunePrismatic"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRunePrismatic",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRunePrismatic",
+    "_9": {
+      "RowIndex": 16499
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Gasp",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 271
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 272
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneGasp",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneGasp",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneGasp"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneGasp",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneGasp",
+    "_9": {
+      "RowIndex": 16504
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Moon",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 274
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 275
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneMoon",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneMoon",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneMoon"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneMoon",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneMoon",
+    "_10": 0
+  },
+  {
+    "Id": "Celestial",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 276
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 277
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCelestial",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneCelestial",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneCelestial"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneCelestial",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneCelestial",
+    "_10": 0
+  },
+  {
+    "Id": "Opulent",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 278
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 279
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneOpulent",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneOpulent",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneOpulent"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneOpulent",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneOpulent",
+    "_9": {
+      "RowIndex": 16515
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Rage",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 281
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 282
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneEnrage",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneEnrage",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneRage"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneEnrage",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneEnrage",
+    "_9": {
+      "RowIndex": 5412
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Wisdom",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 283
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 284
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneWisdom",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRuneWisdom",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneWisdom"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRuneWisdom",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRuneWisdom",
+    "_9": {
+      "RowIndex": 16522
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Sky",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 286
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 287
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneSky",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneSky",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneSky"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneSky",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneSky",
+    "_10": 0
+  },
+  {
+    "Id": "Earth",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 288
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 289
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneEarth",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneEarth",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneEarth"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneEarth",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneEarth",
+    "_10": 0
+  },
+  {
+    "Id": "Life",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 290
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 291
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneLife",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneLife",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneLife"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneLife",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneLife",
+    "_9": {
+      "RowIndex": 16532
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Bond",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 293
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 294
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneBond",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneBond",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneBond"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneBond",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneBond",
+    "_9": {
+      "RowIndex": 16536
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Ward",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 296
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 297
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneWard",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneWard",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneWard"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneWard",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneWard",
+    "_9": {
+      "RowIndex": 16540
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Soul",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 299
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 300
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneSoul",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneSoul",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneSoul"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneSoul",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneSoul",
+    "_9": {
+      "RowIndex": 16544
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Death",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 301
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 302
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneDeath",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneDeath",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneDeath"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneDeath",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneDeath",
+    "_9": {
+      "RowIndex": 16548
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Oath",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 303
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 304
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneOath",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneOath",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneOath"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneOath",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneOath",
+    "_10": 0
+  },
+  {
+    "Id": "Time",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 305
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 306
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneTime",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRuneTime",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRuneTime"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRuneTime",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRuneTime",
+    "_9": {
+      "RowIndex": 16555
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Power",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 308
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 308
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRunePower",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRunePower",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionSentinelModRunePower"
+    },
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRunePower",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRunePower",
+    "_9": {
+      "RowIndex": 16559
+    },
+    "_10": 0
+  },
+  {
+    "Id": "Bait",
+    "ArchnemesisMod": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 308
+    },
+    "ArchnemesisModPower": {
+      "TableName": "ArchnemesisMods",
+      "RowIndex": 308
+    },
+    "TomeArt": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRunePower",
+    "RemnantArt": "Art/2DArt/UIImages/InGame/Expedition/Remnant/RemnantRareRunePower",
+    "EnemyArt": "Art/2DArt/UIImages/InGame/EnemyHealthBars/Runes/EnemyRareRunePower",
+    "TomeArt2": "Art/2DArt/UIImages/InGame/Expedition/Tome/TomeRareRunePower",
+    "_10": 0
+  }
+]

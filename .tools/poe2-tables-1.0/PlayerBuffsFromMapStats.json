@@ -1,0 +1,14 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_uber_map_player_damage_cycle"
+    },
+    "BuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Ids": [
+        "PlayerDebuffDealNoDamageFor3SecondEvery10Seconds"
+      ]
+    }
+  }
+]

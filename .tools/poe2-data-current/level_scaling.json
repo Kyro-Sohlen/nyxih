@@ -1,0 +1,1532 @@
+{
+  "player_level": {
+    "1": {
+      "monster_level": 1
+    },
+    "2": {
+      "monster_level": 2
+    },
+    "3": {
+      "monster_level": 3
+    },
+    "4": {
+      "monster_level": 4
+    },
+    "5": {
+      "monster_level": 5
+    },
+    "6": {
+      "monster_level": 6
+    },
+    "7": {
+      "monster_level": 7
+    },
+    "8": {
+      "monster_level": 8
+    },
+    "9": {
+      "monster_level": 9
+    },
+    "10": {
+      "monster_level": 10
+    },
+    "11": {
+      "monster_level": 11
+    },
+    "12": {
+      "monster_level": 12
+    },
+    "13": {
+      "monster_level": 13
+    },
+    "14": {
+      "monster_level": 14
+    },
+    "15": {
+      "monster_level": 15
+    },
+    "16": {
+      "monster_level": 16
+    },
+    "17": {
+      "monster_level": 17
+    },
+    "18": {
+      "monster_level": 18
+    },
+    "19": {
+      "monster_level": 19
+    },
+    "20": {
+      "monster_level": 20
+    },
+    "21": {
+      "monster_level": 21
+    },
+    "22": {
+      "monster_level": 22
+    },
+    "23": {
+      "monster_level": 23
+    },
+    "24": {
+      "monster_level": 24
+    },
+    "25": {
+      "monster_level": 25
+    },
+    "26": {
+      "monster_level": 26
+    },
+    "27": {
+      "monster_level": 27
+    },
+    "28": {
+      "monster_level": 28
+    },
+    "29": {
+      "monster_level": 29
+    },
+    "30": {
+      "monster_level": 30
+    },
+    "31": {
+      "monster_level": 31
+    },
+    "32": {
+      "monster_level": 32
+    },
+    "33": {
+      "monster_level": 33
+    },
+    "34": {
+      "monster_level": 34
+    },
+    "35": {
+      "monster_level": 35
+    },
+    "36": {
+      "monster_level": 36
+    },
+    "37": {
+      "monster_level": 37
+    },
+    "38": {
+      "monster_level": 38
+    },
+    "39": {
+      "monster_level": 39
+    },
+    "40": {
+      "monster_level": 40
+    },
+    "41": {
+      "monster_level": 41
+    },
+    "42": {
+      "monster_level": 42
+    },
+    "43": {
+      "monster_level": 43
+    },
+    "44": {
+      "monster_level": 44
+    },
+    "45": {
+      "monster_level": 45
+    },
+    "46": {
+      "monster_level": 46
+    },
+    "47": {
+      "monster_level": 47
+    },
+    "48": {
+      "monster_level": 48
+    },
+    "49": {
+      "monster_level": 49
+    },
+    "50": {
+      "monster_level": 50
+    },
+    "51": {
+      "monster_level": 51
+    },
+    "52": {
+      "monster_level": 52
+    },
+    "53": {
+      "monster_level": 53
+    },
+    "54": {
+      "monster_level": 54
+    },
+    "55": {
+      "monster_level": 55
+    },
+    "56": {
+      "monster_level": 56
+    },
+    "57": {
+      "monster_level": 57
+    },
+    "58": {
+      "monster_level": 58
+    },
+    "59": {
+      "monster_level": 59
+    },
+    "60": {
+      "monster_level": 60
+    },
+    "61": {
+      "monster_level": 61
+    },
+    "62": {
+      "monster_level": 62
+    },
+    "63": {
+      "monster_level": 63
+    },
+    "64": {
+      "monster_level": 64
+    },
+    "65": {
+      "monster_level": 65
+    },
+    "66": {
+      "monster_level": 66
+    },
+    "67": {
+      "monster_level": 67
+    },
+    "68": {
+      "monster_level": 68
+    },
+    "69": {
+      "monster_level": 69
+    },
+    "70": {
+      "monster_level": 70
+    },
+    "71": {
+      "monster_level": 70
+    },
+    "72": {
+      "monster_level": 71
+    },
+    "73": {
+      "monster_level": 71
+    },
+    "74": {
+      "monster_level": 72
+    },
+    "75": {
+      "monster_level": 72
+    },
+    "76": {
+      "monster_level": 73
+    },
+    "77": {
+      "monster_level": 73
+    },
+    "78": {
+      "monster_level": 74
+    },
+    "79": {
+      "monster_level": 74
+    },
+    "80": {
+      "monster_level": 75
+    },
+    "81": {
+      "monster_level": 75
+    },
+    "82": {
+      "monster_level": 76
+    },
+    "83": {
+      "monster_level": 76
+    },
+    "84": {
+      "monster_level": 77
+    },
+    "85": {
+      "monster_level": 77
+    },
+    "86": {
+      "monster_level": 78
+    },
+    "87": {
+      "monster_level": 78
+    },
+    "88": {
+      "monster_level": 79
+    },
+    "89": {
+      "monster_level": 79
+    },
+    "90": {
+      "monster_level": 80
+    },
+    "91": {
+      "monster_level": 80
+    },
+    "92": {
+      "monster_level": 81
+    },
+    "93": {
+      "monster_level": 81
+    },
+    "94": {
+      "monster_level": 82
+    },
+    "95": {
+      "monster_level": 82
+    },
+    "96": {
+      "monster_level": 83
+    },
+    "97": {
+      "monster_level": 83
+    },
+    "98": {
+      "monster_level": 83
+    },
+    "99": {
+      "monster_level": 83
+    },
+    "100": {
+      "monster_level": 83
+    }
+  },
+  "area_level": {
+    "1": {
+      "resistance_penalty": 0
+    },
+    "2": {
+      "resistance_penalty": 0
+    },
+    "3": {
+      "resistance_penalty": 0
+    },
+    "4": {
+      "resistance_penalty": 0
+    },
+    "5": {
+      "resistance_penalty": 0
+    },
+    "6": {
+      "resistance_penalty": 0
+    },
+    "7": {
+      "resistance_penalty": 0
+    },
+    "8": {
+      "resistance_penalty": 0
+    },
+    "9": {
+      "resistance_penalty": 0
+    },
+    "10": {
+      "resistance_penalty": 0
+    },
+    "11": {
+      "resistance_penalty": 0
+    },
+    "12": {
+      "resistance_penalty": 0
+    },
+    "13": {
+      "resistance_penalty": 0
+    },
+    "14": {
+      "resistance_penalty": 0
+    },
+    "15": {
+      "resistance_penalty": 0
+    },
+    "16": {
+      "resistance_penalty": -10
+    },
+    "17": {
+      "resistance_penalty": -10
+    },
+    "18": {
+      "resistance_penalty": -10
+    },
+    "19": {
+      "resistance_penalty": -10
+    },
+    "20": {
+      "resistance_penalty": -10
+    },
+    "21": {
+      "resistance_penalty": -10
+    },
+    "22": {
+      "resistance_penalty": -10
+    },
+    "23": {
+      "resistance_penalty": -10
+    },
+    "24": {
+      "resistance_penalty": -10
+    },
+    "25": {
+      "resistance_penalty": -10
+    },
+    "26": {
+      "resistance_penalty": -10
+    },
+    "27": {
+      "resistance_penalty": -10
+    },
+    "28": {
+      "resistance_penalty": -10
+    },
+    "29": {
+      "resistance_penalty": -10
+    },
+    "30": {
+      "resistance_penalty": -10
+    },
+    "31": {
+      "resistance_penalty": -10
+    },
+    "32": {
+      "resistance_penalty": -10
+    },
+    "33": {
+      "resistance_penalty": -20
+    },
+    "34": {
+      "resistance_penalty": -20
+    },
+    "35": {
+      "resistance_penalty": -20
+    },
+    "36": {
+      "resistance_penalty": -20
+    },
+    "37": {
+      "resistance_penalty": -20
+    },
+    "38": {
+      "resistance_penalty": -20
+    },
+    "39": {
+      "resistance_penalty": -20
+    },
+    "40": {
+      "resistance_penalty": -20
+    },
+    "41": {
+      "resistance_penalty": -20
+    },
+    "42": {
+      "resistance_penalty": -20
+    },
+    "43": {
+      "resistance_penalty": -20
+    },
+    "44": {
+      "resistance_penalty": -20
+    },
+    "45": {
+      "resistance_penalty": -30
+    },
+    "46": {
+      "resistance_penalty": -30
+    },
+    "47": {
+      "resistance_penalty": -30
+    },
+    "48": {
+      "resistance_penalty": -30
+    },
+    "49": {
+      "resistance_penalty": -30
+    },
+    "50": {
+      "resistance_penalty": -30
+    },
+    "51": {
+      "resistance_penalty": -30
+    },
+    "52": {
+      "resistance_penalty": -30
+    },
+    "53": {
+      "resistance_penalty": -30
+    },
+    "54": {
+      "resistance_penalty": -40
+    },
+    "55": {
+      "resistance_penalty": -40
+    },
+    "56": {
+      "resistance_penalty": -40
+    },
+    "57": {
+      "resistance_penalty": -40
+    },
+    "58": {
+      "resistance_penalty": -40
+    },
+    "59": {
+      "resistance_penalty": -40
+    },
+    "60": {
+      "resistance_penalty": -50
+    },
+    "61": {
+      "resistance_penalty": -50
+    },
+    "62": {
+      "resistance_penalty": -50
+    },
+    "63": {
+      "resistance_penalty": -50
+    },
+    "64": {
+      "resistance_penalty": -50
+    },
+    "65": {
+      "resistance_penalty": -60
+    },
+    "66": {
+      "resistance_penalty": -60
+    },
+    "67": {
+      "resistance_penalty": -60
+    },
+    "68": {
+      "resistance_penalty": -60
+    },
+    "69": {
+      "resistance_penalty": -60
+    },
+    "70": {
+      "resistance_penalty": -60
+    },
+    "71": {
+      "resistance_penalty": -60
+    },
+    "72": {
+      "resistance_penalty": -60
+    },
+    "73": {
+      "resistance_penalty": -60
+    },
+    "74": {
+      "resistance_penalty": -60
+    },
+    "75": {
+      "resistance_penalty": -60
+    },
+    "76": {
+      "resistance_penalty": -60
+    },
+    "77": {
+      "resistance_penalty": -60
+    },
+    "78": {
+      "resistance_penalty": -60
+    },
+    "79": {
+      "resistance_penalty": -60
+    },
+    "80": {
+      "resistance_penalty": -60
+    },
+    "81": {
+      "resistance_penalty": -60
+    },
+    "82": {
+      "resistance_penalty": -60
+    },
+    "83": {
+      "resistance_penalty": -60
+    },
+    "84": {
+      "resistance_penalty": -60
+    },
+    "85": {
+      "resistance_penalty": -60
+    },
+    "86": {
+      "resistance_penalty": -60
+    },
+    "87": {
+      "resistance_penalty": -60
+    },
+    "88": {
+      "resistance_penalty": -60
+    },
+    "89": {
+      "resistance_penalty": -60
+    },
+    "90": {
+      "resistance_penalty": -60
+    },
+    "91": {
+      "resistance_penalty": -60
+    },
+    "92": {
+      "resistance_penalty": -60
+    },
+    "93": {
+      "resistance_penalty": -60
+    },
+    "94": {
+      "resistance_penalty": -60
+    },
+    "95": {
+      "resistance_penalty": -60
+    },
+    "96": {
+      "resistance_penalty": -60
+    },
+    "97": {
+      "resistance_penalty": -60
+    },
+    "98": {
+      "resistance_penalty": -60
+    },
+    "99": {
+      "resistance_penalty": -60
+    },
+    "100": {
+      "resistance_penalty": -60
+    }
+  },
+  "map_level": {
+    "1": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "2": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "3": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "4": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "5": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "6": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "7": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "8": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "9": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "10": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "11": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "12": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "13": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "14": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "15": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "16": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "17": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "18": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "19": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "20": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "21": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "22": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "23": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "24": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "25": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "26": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "27": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "28": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "29": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "30": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "31": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "32": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "33": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "34": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "35": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "36": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "37": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "38": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "39": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "40": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "41": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "42": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "43": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "44": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "45": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "46": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "47": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "48": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "49": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "50": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "51": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "52": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "53": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "54": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "55": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "56": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "57": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "58": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "59": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "60": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "61": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "62": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "63": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "64": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "65": {
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "66": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "67": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "68": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "69": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "70": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "71": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "72": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "73": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "74": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "75": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "76": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "77": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "78": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "79": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "80": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "81": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "82": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "83": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "84": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "85": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "86": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "87": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "88": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "89": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    },
+    "90": {
+      "life_percent_increase": 0,
+      "damage_percent_increase": 0,
+      "boss_life_percent_increase": 0,
+      "boss_damage_percent_increase": 0,
+      "boss_ailment_percent_decrease": 0
+    }
+  },
+  "minion_gem_level": {
+    "1": {
+      "minion_level": 2
+    },
+    "2": {
+      "minion_level": 4
+    },
+    "3": {
+      "minion_level": 6
+    },
+    "4": {
+      "minion_level": 8
+    },
+    "5": {
+      "minion_level": 10
+    },
+    "6": {
+      "minion_level": 12
+    },
+    "7": {
+      "minion_level": 14
+    },
+    "8": {
+      "minion_level": 16
+    },
+    "9": {
+      "minion_level": 18
+    },
+    "10": {
+      "minion_level": 20
+    },
+    "11": {
+      "minion_level": 22
+    },
+    "12": {
+      "minion_level": 24
+    },
+    "13": {
+      "minion_level": 26
+    },
+    "14": {
+      "minion_level": 28
+    },
+    "15": {
+      "minion_level": 30
+    },
+    "16": {
+      "minion_level": 32
+    },
+    "17": {
+      "minion_level": 34
+    },
+    "18": {
+      "minion_level": 36
+    },
+    "19": {
+      "minion_level": 38
+    },
+    "20": {
+      "minion_level": 40
+    },
+    "21": {
+      "minion_level": 42
+    },
+    "22": {
+      "minion_level": 44
+    },
+    "23": {
+      "minion_level": 46
+    },
+    "24": {
+      "minion_level": 48
+    },
+    "25": {
+      "minion_level": 50
+    },
+    "26": {
+      "minion_level": 52
+    },
+    "27": {
+      "minion_level": 54
+    },
+    "28": {
+      "minion_level": 56
+    },
+    "29": {
+      "minion_level": 58
+    },
+    "30": {
+      "minion_level": 60
+    },
+    "31": {
+      "minion_level": 62
+    },
+    "32": {
+      "minion_level": 64
+    },
+    "33": {
+      "minion_level": 66
+    },
+    "34": {
+      "minion_level": 68
+    },
+    "35": {
+      "minion_level": 70
+    },
+    "36": {
+      "minion_level": 72
+    },
+    "37": {
+      "minion_level": 74
+    },
+    "38": {
+      "minion_level": 76
+    },
+    "39": {
+      "minion_level": 78
+    },
+    "40": {
+      "minion_level": 80
+    }
+  },
+  "gold_respec_prices": {
+    "1": {
+      "cost": 15
+    },
+    "2": {
+      "cost": 19
+    },
+    "3": {
+      "cost": 25
+    },
+    "4": {
+      "cost": 31
+    },
+    "5": {
+      "cost": 39
+    },
+    "6": {
+      "cost": 46
+    },
+    "7": {
+      "cost": 60
+    },
+    "8": {
+      "cost": 73
+    },
+    "9": {
+      "cost": 85
+    },
+    "10": {
+      "cost": 98
+    },
+    "11": {
+      "cost": 113
+    },
+    "12": {
+      "cost": 128
+    },
+    "13": {
+      "cost": 145
+    },
+    "14": {
+      "cost": 163
+    },
+    "15": {
+      "cost": 182
+    },
+    "16": {
+      "cost": 211
+    },
+    "17": {
+      "cost": 225
+    },
+    "18": {
+      "cost": 241
+    },
+    "19": {
+      "cost": 257
+    },
+    "20": {
+      "cost": 273
+    },
+    "21": {
+      "cost": 290
+    },
+    "22": {
+      "cost": 308
+    },
+    "23": {
+      "cost": 326
+    },
+    "24": {
+      "cost": 344
+    },
+    "25": {
+      "cost": 364
+    },
+    "26": {
+      "cost": 384
+    },
+    "27": {
+      "cost": 404
+    },
+    "28": {
+      "cost": 425
+    },
+    "29": {
+      "cost": 447
+    },
+    "30": {
+      "cost": 470
+    },
+    "31": {
+      "cost": 493
+    },
+    "32": {
+      "cost": 517
+    },
+    "33": {
+      "cost": 542
+    },
+    "34": {
+      "cost": 567
+    },
+    "35": {
+      "cost": 593
+    },
+    "36": {
+      "cost": 620
+    },
+    "37": {
+      "cost": 648
+    },
+    "38": {
+      "cost": 676
+    },
+    "39": {
+      "cost": 706
+    },
+    "40": {
+      "cost": 736
+    },
+    "41": {
+      "cost": 767
+    },
+    "42": {
+      "cost": 799
+    },
+    "43": {
+      "cost": 832
+    },
+    "44": {
+      "cost": 866
+    },
+    "45": {
+      "cost": 900
+    },
+    "46": {
+      "cost": 936
+    },
+    "47": {
+      "cost": 973
+    },
+    "48": {
+      "cost": 1010
+    },
+    "49": {
+      "cost": 1049
+    },
+    "50": {
+      "cost": 1089
+    },
+    "51": {
+      "cost": 1130
+    },
+    "52": {
+      "cost": 1172
+    },
+    "53": {
+      "cost": 1215
+    },
+    "54": {
+      "cost": 1259
+    },
+    "55": {
+      "cost": 1304
+    },
+    "56": {
+      "cost": 1351
+    },
+    "57": {
+      "cost": 1399
+    },
+    "58": {
+      "cost": 1448
+    },
+    "59": {
+      "cost": 1498
+    },
+    "60": {
+      "cost": 1550
+    },
+    "61": {
+      "cost": 1603
+    },
+    "62": {
+      "cost": 1657
+    },
+    "63": {
+      "cost": 1713
+    },
+    "64": {
+      "cost": 1770
+    },
+    "65": {
+      "cost": 1829
+    },
+    "66": {
+      "cost": 1889
+    },
+    "67": {
+      "cost": 1950
+    },
+    "68": {
+      "cost": 2014
+    },
+    "69": {
+      "cost": 2078
+    },
+    "70": {
+      "cost": 2145
+    },
+    "71": {
+      "cost": 2213
+    },
+    "72": {
+      "cost": 2282
+    },
+    "73": {
+      "cost": 2354
+    },
+    "74": {
+      "cost": 2427
+    },
+    "75": {
+      "cost": 2502
+    },
+    "76": {
+      "cost": 2578
+    },
+    "77": {
+      "cost": 2657
+    },
+    "78": {
+      "cost": 2737
+    },
+    "79": {
+      "cost": 2820
+    },
+    "80": {
+      "cost": 2904
+    },
+    "81": {
+      "cost": 3089
+    },
+    "82": {
+      "cost": 3281
+    },
+    "83": {
+      "cost": 3480
+    },
+    "84": {
+      "cost": 3686
+    },
+    "85": {
+      "cost": 3899
+    },
+    "86": {
+      "cost": 4120
+    },
+    "87": {
+      "cost": 4349
+    },
+    "88": {
+      "cost": 4585
+    },
+    "89": {
+      "cost": 4829
+    },
+    "90": {
+      "cost": 5081
+    },
+    "91": {
+      "cost": 5509
+    },
+    "92": {
+      "cost": 5952
+    },
+    "93": {
+      "cost": 6412
+    },
+    "94": {
+      "cost": 6889
+    },
+    "95": {
+      "cost": 7383
+    },
+    "96": {
+      "cost": 7895
+    },
+    "97": {
+      "cost": 8425
+    },
+    "98": {
+      "cost": 8974
+    },
+    "99": {
+      "cost": 9542
+    },
+    "100": {
+      "cost": 10129
+    }
+  }
+}

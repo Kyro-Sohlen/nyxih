@@ -1,0 +1,2236 @@
+[
+  {
+    "Id": "SpiritTortoise",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/KaruiSpiritTurtle/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KaruiTuatara",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/KaruiTuatara/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Kiloava_Bird",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_2/Kiloava_Monsters/Kiloava_Bird/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKaruiMace",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/FallenKarui/FallenMace/Vocals/FallenMace_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenMace/KaruiFallenMace_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenMace/KaruiFallenMace_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenMace/KaruiFallenMace_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenMace/KaruiFallenMace_Dialogue_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKarui2HAxe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/FallenKarui/FallenAxe/Vocals/FallenAxe_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallen2HAxe/KaruiFallenAxe_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallen2HAxe/KaruiFallenAxe_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallen2HAxe/KaruiFallenAxe_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallen2HAxe/KaruiFallenAxe_Dialogue_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKaruiArcher",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/FallenKarui/FallenArcher/Vocals/FallenArcher_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenArcher/KaruiFallenArcher_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenArcher/KaruiFallenArcher_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenArcher/KaruiFallenArcher_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenArcher/KaruiFallenArcher_Dialogue_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BloodFeverKarui_2HAxe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_11_2/KaruiBloodFever2H/Vocals/Aggro_SG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKarui2HAxe/BloodFeverKarui2HAxe_Aggro_12.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BloodFeverKarui_Hook",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_11_2/KaruiBloodFeverHook/Vocals/Aggro_SG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_18.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_19.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_20.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_21.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_22.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverKaruiHook/BloodFeverHookDialogue_23.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BloodFeverKarui_Poi",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_11_2/KaruiBloodFeverPoi/Vocals/Aggro_SG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverPoi/BloodFeverKaruiPoi_AggroDialogue_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverPoi/BloodFeverKaruiPoi_AggroDialogue_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverPoi/BloodFeverKaruiPoi_AggroDialogue_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/BloodFeverPoi/BloodFeverKaruiPoi_AggroDialogue_04.dialogue.ogg"
+    ],
+    "_3": 0.1,
+    "_4": 0.33,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Soldier",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Soldier/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Stigmata_Mace",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderStigmata/Vocals/Mace/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataMace/TwilightOrderStigmata_Mace_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataMace/TwilightOrderStigmata_Mace_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataMace/TwilightOrderStigmata_Mace_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataMace/TwilightOrderStigmata_Mace_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataMace/TwilightOrderStigmata_Mace_Dialogue_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Stigmata_Archer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderStigmata/Vocals/Archer/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataArcher/TwilightOrderStigmata_Archer_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataArcher/TwilightOrderStigmata_Archer_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataArcher/TwilightOrderStigmata_Archer_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataArcher/TwilightOrderStigmata_Archer_Dialogue_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Stigmata_Axe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderStigmata/Vocals/Axe/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/StigmataAxe/TwilightOrderStigmata_Axe_Dialogue_Aggro_08.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Officer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Officer/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_10.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Cleric",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Cleric/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_Vocals_Aggro_18.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Sorcerer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Sorcerer/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Karui_Ngamahu_2HAxe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_2/Ngamahu_Monsters/NgamahuAxe/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiNgamahu2HAxe/KaruiNgamahu_DialogueAggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiNgamahu2HAxe/KaruiNgamahu_DialogueAggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiNgamahu2HAxe/KaruiNgamahu_DialogueAggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiNgamahu2HAxe/KaruiNgamahu_DialogueAggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiNgamahu2HAxe/KaruiNgamahu_DialogueAggro_05.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Karui_Tasalio_FishingTaiaha",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_2/Tasalio_Monsters/Tasalio_FishingTaiaha/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioFishingTaiaha/KaruiTasalioFishingTaiaha_DialogueAggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioFishingTaiaha/KaruiTasalioFishingTaiaha_DialogueAggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioFishingTaiaha/KaruiTasalioFishingTaiaha_DialogueAggro_03.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKaruiSoulCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/KaruiSoulCaster/Vocals/SoulCaster_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiSoulCaster/KaruiSoulCaster_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiSoulCaster/KaruiSoulCaster_Dialogue_Aggro_02.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.25,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Karui_Tasalio_SpearThrower",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_2/Tasalio_Monsters/Tasalio_SpearThrower/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiTasalioSpearThrower/KaruiTasalioSpearThrower_DialogueAggro_06.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKaruiShield",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/FallenKarui/FallenShield/Vocals/FallenShield_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenShield/FallenKaruiShield_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenShield/FallenKaruiShield_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenShield/FallenKaruiShield_Dialogue_Aggro_03.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.25,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenKaruiHorn",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/FallenKarui/FallenHorn/Vocals/FallenHorn_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenHorn/FallenKaruiHorn_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenHorn/FallenKaruiHorn_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/KaruiFallenHorn/FallenKaruiHorn_Dialogue_Aggro_03.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.25,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Karui_Tasalio_WhipMace",
+    "Audio": "event:/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_2/Tasalio_Monsters/Tasalio_WhipMace/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Excavator_Orb",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderExcavator/Vocals/Orb/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorOrb/Excavator_Orb_Dialogue_Aggro01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorOrb/Excavator_Orb_Dialogue_Aggro02.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Excavator_Scepter",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderExcavator/Vocals/Scepter/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorScepter/Excavator_Scepter_Vocals_Aggro01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorScepter/Excavator_Scepter_Vocals_Aggro02.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Excavator_Maul",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderExcavator/Vocals/Maul/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorMaul/Excavator_Maul_Dialogue_Aggro01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorMaul/Excavator_Maul_Dialogue_Aggro02.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.25,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Excavator_Cleaver",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderExcavator/Vocals/Cleaver/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorCleaver/Excavator_Cleaver_Dialogue_Aggro01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorCleaver/Excavator_Cleaver_Dialogue_Aggro02.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.25,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Excavator_Raptor",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrderExcavator/Vocals/Raptor/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorRaptor/Excavator_Raptor_Dialogue_Aggro01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorRaptor/Excavator_Raptor_Dialogue_Aggro02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorRaptor/Excavator_Raptor_Dialogue_Aggro03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/ExcavatorRaptor/Excavator_Raptor_Dialogue_Aggro04.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_FallenGodLunaris",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/BreachFallenGodLunaris/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_FingersBat",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/FingersBat/Vocals/EmergeSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_PaleFodder2",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/BreachHellscapePaleFodder2/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_CorruptedRanger",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/CorruptedRanged/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_CorruptedIceMage",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/Breach_CorruptedIceMage/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_ElitePale1",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/BreachHellscapePaleElite1/VO/VO_AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Breach_SpikeThrower",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/DemonicSpikeThrowerBreach/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "VaalZealotDaggers",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/VaalZealots/Vocals/Dagger/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotDagger/VaalDagger_Aggro_17.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "VaalZealotKnifestick",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/VaalZealots/Vocals/Knifestick/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotKnifestick/VaalKnifestick_Aggro_15.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "VaalZealotSpear",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/VaalZealots/Vocals/Spear/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/VaalZealotSpear/VaalSpear_Aggro_12.dialogue.ogg"
+    ],
+    "_3": 0.25,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ViperLegionnaireBow",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/ViperLegionnaires/Bow/Vocals/Efforts/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_15.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ViperLegionnaireClaw",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/ViperLegionnaires/Claw/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_18.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_20.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ViperLegionnaireShield",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/ViperLegionnaires/Shield/Vocals/AssembleSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_21.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_22.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_23.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_25.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_26.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_27.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_28.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_29.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_30.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_31.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_32.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_33.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_34.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_35.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_36.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_37.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_38.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_39.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnareClaw/Aggro/ViperLegionnareClaw_Dialogue_Aggro_40.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ViperLegionnaireSword",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_14/ViperLegionnaires/Bow/Vocals/Efforts/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act3/ViperLegionnaireBow/ViperLegionnaireBow_Aggro_15.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "IncursionNew_DoctorIncursionTier1",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Incursion/Monster/IncursionDoctor/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "IncursionNew_DoctorIncursionTier2",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Incursion/Monster/IncursionDoctor/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "IncursionNew_DoctorIncursionTier3",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Incursion/Monster/IncursionDoctor/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Procession",
+    "Audio": "",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "EtchedBeetleSmall",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_4_1/EtchedBeetle/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BreachBloater",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/CorruptedEliteBloater/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "EtchedBeetleMedium",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_4_1/EtchedScarab/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BreachFingerDemon",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/FingerDemon/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BreachHandSpider",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Breach/HandSpider/Vocals/VO_AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "EtchedBeetleLarge",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_4_2/EtchedGoliath/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "EtchedBeetleBoss",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_4_2/BroodguardReplicator/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.75,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CrawGull",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_7/CrawGull/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionArbalest",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/Arbalest/Vox/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionZealot",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/BoneCultistZealot/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionFungusZombie",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/FungusZombieFat/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpdetionDeathKnight",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/DeathKnight/Vocal/Regular/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionGolemancer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/Golemancer/Vox_EmergeSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionMercurialArmour",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/MercurialArmour/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionRatMonster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/RatMonster/Vocals/EmergeSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionScytheHand",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/ScytheHand/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionSkeleton",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/Skeletons/Vocal/EmergeSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionSwordSkeleton",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/SwordSkeleton/VO/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionUrchin",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/Urchin/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionVaalArmour",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/VaalArmour/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionZombies",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/Zombies/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinDrummer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinDrummer/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinMiner",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinMiner/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinShaman",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinShaman/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinSpearman",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinSpearman/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinStiltsFighter",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinStiltsFighter/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinTusker",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinTusker/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinBeast",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinVaalBeast/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GoblinStabber",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_1_1/GoblinStabber/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GunpowderPiratesBarrel",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_2/GunpowderPirates/Vocal/Barrel/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GunpowderPiratesCannon",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_2/GunpowderPirates/Vocal/Cannoneer/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GunpowderPiratesGranade",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_2/GunpowderPirates/Vocal/Barrel/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GunpowderPiratesBootyBlaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_2/GunpowderPirates/Vocal/Cannoneer/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GullMen",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_7/GullMen/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "RavenHarpy",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_1/SeagullHarpy/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GullCarrion",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_7/GullCarrion/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ManOWar",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_2_2/ManOWar/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionMercurialArmourAxe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Expedition/MercurialArmour/Vocals/MercurialAxe/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionJetpackMiniBoss",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/MiniBosses/JetpackMiniBoss/Vocals/Grounded_AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 1.0,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionIceCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/HumanoidFaction/ExpeditionIceCaster/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionParasiteHost",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/ParasiteFaction/ExpeditionParasiteHost/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionMantaRayParasite",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/ParasiteFaction/ExpeditionMantaRayParasite/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionOctopusParasite",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/ParasiteFaction/ExpeditionOctopusParasite/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExpeditionGoldenOnes",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/League/Rune/HumanoidFaction/ExpeditionGoldenOnes/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.2,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorPitbull",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorPitbull/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorGoatmanAxe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorGoatmen/Vocals/AxeGoat/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TongueCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_4/TongueCaster/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Dominatrix",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_4/Dominatrix/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/Dominatrix/Dominatrix_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "SlaveRiderFemale",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_4/FleshRider/Female/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "IncenseCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_4/CasterIncense/Vocal/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/CasterIncense/CasterIncense_Dialogue_Aggro_13.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingScientist1Ranged",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/GemlingScientist1Ranged/Vocals/GemlingScientist1_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingAlchemist/GemlingScientist1_Dialogue_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingLieutenantMage",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/GemlingLieutenantMage/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingLieutenantMage/GemlingLieutenantMage_Dialogue_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "MushroomFungusYellow",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_9/MushroomFungusYellow/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorSpear",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorSpear/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorBolo",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorBolo/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "PrimordialHound",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_8_2/PrimordialHound/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourStatue1_Triclaw",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue1_Triclaw/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourStatue2_Tentacle",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue2_Tentacle/Vocals/Aggro_SG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourStatue3_Scythe",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue3_Scythe/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourStatue4_Snake",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue4_Snake/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BellBearer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_15/TwilightOrderBellBearer/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BellBearer/Bellbearer_Dialogue_Aggro_08.dialogue.ogg"
+    ],
+    "_3": 0.4,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingSoulHost",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_11/SoulGemlingHost/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MyShame_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MyShame_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MyShame_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MySoul_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MySoul_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSoulHost/Gemling_Host_Vocals_Aggro_DIA_MySoul_03.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingSpearman",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/Scientists/Vocals/Scientist3/GuardAggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSpearman/Gemling_Spearman_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSpearman/Gemling_Spearman_Vocals_DIA_Aggro_02.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingSniper",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/Scientists/Vocals/Scientist4/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingShieldBearer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/GemlingSniper/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingShieldBearer/GemlingShieldBearer_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Execratus_BlackPrince",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_14/TwilightOrderExecratus/BlackPrince/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Spells_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Spells_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusBlackPrince/TwilightOrder_Execratus_Prince_Vocals_DIA_Spells_03.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingSword",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_14/TwilightOrderExecratus/BlackPrince/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GemlingSword/GemlingSword_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GemlingLieutenantBrute",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/LieutenantBrute/Vocal/Attack1ASG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/LieutenantBrute/LieutenantBrute_Dialogue_Aggro_13.dialogue.ogg"
+    ],
+    "_3": 1.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrderJudgeMale",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_13/TwilightOrderJudgeMale/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderJudgeMale/TwilightOrderJudgeMale_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExecratusSpearwoman",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_15/ExecratusSpearwoman/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusSpearwoman/ExecratusSpearwoman_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.6,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KitavaCultistZombie01",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/KitavaCultistStarface/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie01/KitavaCultists_Zombie01_Vocals_DIA_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KitavaCultistZombie02",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/KitavaCultistChestTentacle/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie02/KitavaCultists_Zombie02_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie02/KitavaCultists_Zombie02_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie02/KitavaCultists_Zombie02_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie02/KitavaCultists_Zombie02_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistZombie02/KitavaCultists_Zombie02_Vocals_DIA_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KitavaCultistZombie03",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_10/KitavaCultistHelmethead/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KitavaCultistHelmethead/KitavaCultistHelmethead_Aggro_10.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "DoryaniGuardian",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/DoryaniGuardian/Vocal/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisGuardian/DoryaniGuardian_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.6,
+    "_4": 0.35,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrderSoldierAssassin",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_10_1/TwilightOrder/Assassin/Vocal/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act2/TwilightOrderAssassin/TwilightOrderSoldierAssassin_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrderRunetracer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_15/TwilightOrderRuneTracer/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderRunetracer/Runetracer_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "MarakethWarriorClaw",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_16/Allies/Maraketh/MarakethWarrior_Claw/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/MarakethWarriorClaw/MarakethWarriorClaw_Dialogue_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourSpiderBig",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue_SpiderBig/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Cocoon02",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_8_1/Cocoon02/Vocal/OnAggro_SG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Cocoon03",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_8_2/Cocoon03/Vocal/OnAggro_SG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrderMessengerCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_15/TwilightOrder_Caster/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderCaster/TwilightOrderCaster_Aggro_18.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExecratusAlchemist",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_15/ExecratusAlchemist/Vocals/ExecratusAlchemist_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Skill_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Skill_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Skill_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Skill_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/ExecratusAlchemist/ExecratusAlchemist_Dialogue_Skill_05.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Oriath_BrinerotShifters_Sword",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_1/OriathNavyZombies/BrineRotShifters/Swordsman/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Sword/Decrepit_Sailors_Sword_Vocals_DIA_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Oriath_BrinerotShifters_Spear",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_1/OriathNavyZombies/BrineRotShifters/Spearman/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Spear/Decrepit_Sailors_Spearman_Vocals_DIA_Aggro_08.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Oriath_BrinerotShifters_Crossbow",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_1/OriathNavyZombies/BrineRotShifters/Crossbow/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Crossbow/Decrepit_Sailors_Crossbow_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Crossbow/Decrepit_Sailors_Crossbow_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Crossbow/Decrepit_Sailors_Crossbow_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Crossbow/Decrepit_Sailors_Crossbow_Vocals_DIA_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Oriath_BrinerotShifters_Behemoth",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_1/OriathNavyZombies/BrineRotShifters/Behemoth/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/BrinerotShifters/Behemoth/Decrepit_Sailors_Behemoth_Vocals_DIA_Aggro_08.dialogue.ogg"
+    ],
+    "_3": 0.8,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KaruiLiving_Mace",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_16/Allies/Karui/KaruiLiving_Mace/Vocals/FallenMace_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiMace/KaruiMace_Dialogue_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.8,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "KaruiLiving_Shield",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_16/Allies/Karui/KaruiLiving_Shield/Vocals/FallenShield_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/KaruiShield/KaruiShield_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.8,
+    "_4": 0.6,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Cleric_PreachingAggro",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Cleric/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_18.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderCleric/TwilightOrder_Cleric_PreachingAggro_19.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "RootSerpent",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_9/RootSerpent/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GinsengWhipPapa",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_9/GinsengWhipPapa/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GinsengBabyMed",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_9/GinsengBabies/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GinsengBabySmall",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_9/GinsengBabies/SMALL/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "ExecratusExecutioner",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_14/TwilightOrderExecratus/Executioner/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderExecratus_Executioner/TwilightOrderExecratusExecutioner_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderExecratus_Executioner/TwilightOrderExecratusExecutioner_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderExecratus_Executioner/TwilightOrderExecratusExecutioner_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderExecratus_Executioner/TwilightOrderExecratusExecutioner_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/TwilightOrderExecratus_Executioner/TwilightOrderExecratusExecutioner_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorHorn",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorHorn/Vocals/OnAggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorMinotaur",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorMinotaur/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GladiatorMinotaurRare",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_6/GladiatorMinotaurRare/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CaveDweller",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act2/G2_2/CaveDweller/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FallenGodsLunaris",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_7/FallenGods_Lunaris/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "RootedGuy02",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_8_1/RootedGuy02/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Officer_AggroHarbour",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Officer/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_10.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_11.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_12.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_13.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_14.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_15.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_16.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_17.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_18.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_19.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderOfficer/TwilightOrder_Officer_Aggro_OriathHarbour_20.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TwilightOrder_Soldier_AggroHarbour",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_8/TwilightOrder/Vocals/Soldier/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act4/TwilightOrderSoldier/TwilightOrder_Soldier_AggroHarbour_09.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "SewerCockroach",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_3_1/SewerCockroach/Vocal/AggroScreechSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "TumourMonstrosity",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue7_Monstrosity/Vocals/Aggro_SG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BabyTumourSpider",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_5/TumourStatue_BabySpider/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "Flesheater",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_2/Flesheater/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastFlyingMageCreature",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/FlyingMageCreature/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "LargeScorpionDemon",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_2/LargeScorpionDemon/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastMoleRat",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/BeastMoleRat/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CorruptedGuardBloater_Beast",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/CorruptedGuardBloater_Beast/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "HellscapeDemonBossBeast",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/HellscapeDemonBossBeast/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "GimpDogMan",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_4/GimpDogMan/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act5/GimpDogMan/GimpDogMan_Vocals_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.1,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CorruptedEliteSpearBeast",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/CorruptedGuardSpearBeast/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "SpectacularDemonBoss",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/SpectacularDemonBoss/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FleshOvermind",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_2/FleshOvermind/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "DoryaniHeadBomb",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/DoryaniHeadBomb/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "JadeWomanCasterWarrior",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_4/JadeWomanCaster/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeWomanCaster/JadeWomanCaster_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeWomanCaster/JadeWomanCaster_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeWomanCaster/JadeWomanCaster_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeWomanCaster/JadeWomanCaster_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeWomanCaster/JadeWomanCaster_Vocals_DIA_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "JadeSpiritSpearWoman",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_4/JadeSpiritSpearWoman/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearWoman/JadeSpiritSpearWoman_Vocals_DIA_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.75,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "AsalasDevotedElite",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/AsalasDevotedElite/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasDevotedElite/Asalas_DevotedElite_Vocals_DIA_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "MarakethWarriorBow",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/MarakethWarrior_Bow/Vocal/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Bow/Asalas_Maraketh_Bow_Vocals_DIA_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "MarakethWarriorSword",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/MarakethWarrior_Sword/Vocal/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_09.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaMarakethWarrior_Sword/MArakethWarriors_Sword_Aggro_10.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "AsalasEliteGuard",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/AsalasGuardElite/Vocal/OnAggro_SG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasEliteGuard/Asalas_GuardElite_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasEliteGuard/Asalas_GuardElite_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasEliteGuard/Asalas_GuardElite_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasEliteGuard/Asalas_GuardElite_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalasEliteGuard/Asalas_GuardElite_Vocals_DIA_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "AsalasSpiderServant",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/AsalasSpiderServant/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "JadeSpiritSpearMan",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_4/JadeSpiritSpearMan/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_07.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_08.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSpearMan/JadeSpiritSpearMan_Vocals_DIA_Aggro_09.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CyclopsSpiderBeast",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/CyclopsSpiderBeast/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeefyGorillaDemon",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_2/BeefyGorillaDemon/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "DoryanisSocketedHead",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/DoryanisSocketedHead/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BigCreepingMouth",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_2/BigCreepingMouth/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "DoryanisWingedVessel",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/DoryanisWingedVessel/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/DoryanisWingedVessel/Doryanis_WingedVessel_DIA_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "AsalaCentaur",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_2/AsalaCentaur/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/AsalaCentuar/AsalaCentaur_Dialogue_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.3,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FragileAngel",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_5/FragileAngel/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/FragileAngel/FragileAngel_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "AntRoach",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act3/G3_2_1/AntRoach/Vocals/OnAggroVocalSG",
+    "OGGFiles": [],
+    "_3": 0.1,
+    "_4": 0.8,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "MournerBanshee",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_5/MournerBanshee/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/MournerBanshee/MournerBanshee_Vocals_DIA_Aggro_06.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "SeraphOfBlind",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_5/SeraphOfBlind/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SeraphOfBlind/SeraphOfBlind_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "VirginMother",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_5/VirginMother/Vocals/AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_05.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_06.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/VirginMother/VirginMother_Aggro_07.dialogue.ogg"
+    ],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CorruptedGuardMageBeastTwilight",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/CorruptedGuardMageBeast/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.5,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "SummonerVessel",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/SummonerVessel/Vocals/Grounded_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SummonerVessel/SummonerVessel_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SummonerVessel/SummonerVessel_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SummonerVessel/SummonerVessel_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/SummonerVessel/SummonerVessel_Dialogue_Aggro_04.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "JadeSoulCaster",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act4/G4_4_1/KaruiSoulCaster/Vocals/SoulCaster_AggroSG",
+    "OGGFiles": [
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSoulCaster/JadeSoulCaster_Dialogue_Aggro_01.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSoulCaster/JadeSoulCaster_Dialogue_Aggro_02.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSoulCaster/JadeSoulCaster_Dialogue_Aggro_03.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSoulCaster/JadeSoulCaster_Dialogue_Aggro_04.dialogue.ogg",
+      "Audio/Dialogue/4.0/Monsters/Part1/Act6/JadeSpiritSoulCaster/JadeSoulCaster_Dialogue_Aggro_05.dialogue.ogg"
+    ],
+    "_3": 0.7,
+    "_4": 0.5,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastSkinSkitterer",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/BeastSkinSkitterer/BeetleVocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastSkinCrawler",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/BeastSkinCrawler/ScarabVocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "FloatingSeedpod",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_3/DoryanisSeedPod/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.2,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "CorruptedNeedleBack",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/CorruptedNeedleBack/Vocals/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.45,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastBabyOwl",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_1/BeastBabyOwl/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.3,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "BeastCorruptedTadPole",
+    "Audio": "Aggro/Sound Effects/MonsterSounds/4.0/Part1/Act6/G6_6_1/BeastCorruptedTadPole/Vocal/AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.2,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  },
+  {
+    "Id": "RootedGuy01",
+    "Audio": "Audio/Sound Effects/MonsterSounds/4.0/Part1/Act5/G5_8_1/RootedGuy01/Vocals/VocalsRework/BlightStalker_AggroSG",
+    "OGGFiles": [],
+    "_3": 0.0,
+    "_4": 0.4,
+    "InheritFrom": "Audio/Dialogue/4.0/Monsters/AreaMonsterDialogue"
+  }
+]

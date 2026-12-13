@@ -1,0 +1,542 @@
+[
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FishingRod1"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 0
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "UniqueFishingRod1"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 42
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver1"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 17
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver2__"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 18
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver3"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 19
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver4"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 20
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver5"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 21
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver6"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 22
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver7"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 23
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver8"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 24
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver9"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 25
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver10"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 26
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourQuiver11_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 27
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver1"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 28
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver2_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 29
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver3"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 30
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver4"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 31
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver5__"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 32
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver6_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 33
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver7"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 34
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver8_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 35
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver9_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 36
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver10"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 37
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver11"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 38
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver14"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 39
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueQuiver15"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 40
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueBreach3"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 41
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear1_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 42
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear2"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 43
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear3"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 44
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear4__"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 45
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear5"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 46
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear6_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 47
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear7"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 48
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear8"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 49
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear9"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 50
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear10"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 51
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear11"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 52
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear12"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 53
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourSpear13"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 54
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear1"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 55
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear2"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 56
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear3"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 57
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear4_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 58
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear5"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 59
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear6"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 60
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear7"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 61
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear8"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 62
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear9"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 63
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear10"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 64
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear11_"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 65
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear12"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 66
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpear13"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 67
+    }
+  },
+  {
+    "ItemVisual": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "AddedEffectTyrannysEndSpearSkin"
+    },
+    "Override": {
+      "TableName": "ProjectileOverrides",
+      "RowIndex": 68
+    }
+  }
+]

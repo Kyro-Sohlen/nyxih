@@ -1,0 +1,47 @@
+[
+  {
+    "Rarity": "Common",
+    "ItemFrame": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 0
+    },
+    "_2": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameSmallCommon",
+    "_3": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameLargeCommon"
+  },
+  {
+    "Rarity": "Magic",
+    "ItemFrame": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 1
+    },
+    "_2": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameSmallMagic",
+    "_3": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameLargeMagic"
+  },
+  {
+    "Rarity": "Rare",
+    "ItemFrame": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 2
+    },
+    "_2": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameSmallRare",
+    "_3": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameLargeRare"
+  },
+  {
+    "Rarity": "Unique",
+    "ItemFrame": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "_2": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameSmallUnique",
+    "_3": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameLargeUnique"
+  },
+  {
+    "Rarity": "Foil",
+    "ItemFrame": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 9
+    },
+    "_2": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameSmallFoil",
+    "_3": "Art/2DArt/UIImages/InGame/Shop/MTXContextMenuFrameLargeFoil"
+  }
+]

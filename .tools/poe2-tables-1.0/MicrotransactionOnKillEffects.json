@@ -1,0 +1,1226 @@
+[
+  {
+    "Id": "MicrotransactionBreachHandOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBreachHandOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3212740081,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSkySwordOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSkySwordOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2662727316,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBirdsOnRareKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBirdsOnRareKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3880813492,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionMoltenLiquifyOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionMoltenLiquifyOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2484157167,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBloodAndGoreOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBloodAndGoreOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4105273131,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "RaijuScourgeLightningOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "RaijuScourgeLightningOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRareUnique"
+    },
+    "HASH32": 3288854024,
+    "_6": 0,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBloodGolemBeamOnKill",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 111394361,
+    "OnKillBeam": {
+      "TableName": "MicrotransactionOnKillBeams",
+      "Id": "MicrotransactionBloodGolemBeam"
+    },
+    "_6": 0,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionCordycepBowOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionCordycepBowOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 2441565426,
+    "_6": 0,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MtxIonCannonOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MtxIonCannonOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 1609154388,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MtxExplodingHeart",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MtxExplodingHeart"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1675240250,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionHokoRareFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionHokoRareFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 561894318,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MtxEldritchHungerArmourHelmetKillstreak",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 3850780029,
+    "_6": 0,
+    "Counter": {
+      "TableName": "MicrotransactionCounters",
+      "Ids": [
+        "MtxEldritchHungerArmourHelmetKillstreak"
+      ]
+    },
+    "_9": [
+      1
+    ]
+  },
+  {
+    "Id": "MtxEldritchHungerArmourGlovesKillstreak",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 3921749130,
+    "_6": 0,
+    "Counter": {
+      "TableName": "MicrotransactionCounters",
+      "Ids": [
+        "MtxEldritchHungerArmourHelmetKillstreak"
+      ]
+    },
+    "_9": [
+      1
+    ]
+  },
+  {
+    "Id": "MtxEldritchHungerArmourBootsKillstreak",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 2381240998,
+    "_6": 0,
+    "Counter": {
+      "TableName": "MicrotransactionCounters",
+      "Ids": [
+        "MtxEldritchHungerArmourHelmetKillstreak"
+      ]
+    },
+    "_9": [
+      1
+    ]
+  },
+  {
+    "Id": "MtxEldritchHungerArmourBodyKillstreak",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 1774225589,
+    "_6": 0,
+    "Counter": {
+      "TableName": "MicrotransactionCounters",
+      "Ids": [
+        "MtxEldritchHungerArmourHelmetKillstreak"
+      ]
+    },
+    "_9": [
+      1
+    ]
+  },
+  {
+    "Id": "MTXCrabArmourCrabsOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MTXCrabArmourCrabsOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRareUnique"
+    },
+    "HASH32": 793311404,
+    "_6": 0,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionChaosOrbFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionChaosOrbFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 260879709,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionExaltedOrbFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionExaltedOrbFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3707455574,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionVaalOrbFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionVaalOrbFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2630444493,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionMirrorFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionMirrorFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2266451354,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "DivineArtilleryStrikeRareOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "DivineArtilleryStrikeRareOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2958795120,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "LocustOnKillEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "LocustOnKillEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4278153467,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDragonFireOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDragonFireOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3401346647,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionGuillotineExecutioner",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionGuillotineExecutioner"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 2468906654,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBreachClap",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBreachClap"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1193827007,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionMantraOfDestructionBreachlordEmpoweredKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionEmpoweredBreachlordMantraofDestruction"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "TriggeredFromCode"
+    },
+    "HASH32": 2355072080,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionHusbandWife",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionHusbandWife"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2750565115,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionQueenofFilth",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionQueenofFilth"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 274914374,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBrambleGhastTentacle",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBrambleGhastTentacle"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 538725189,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionKetzuli",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionKetzuli"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 780828281,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionCrueltyFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionCrueltyFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 1337405944,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionIceShatterFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionIceShatterFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1581560275,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionPillarOfFlameOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionPillarOfFlameOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2287398398,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDeathSoulstealerFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDeathSoulstealerFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 411120179,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBlackHoleOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBlackHoleOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 203057589,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionAnchorDropOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionAnchorOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 817073343,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSharkAttackOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSharkAttackOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 995650503,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionTentacleConsumeOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionTentacleConsumeOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 689328310,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionBlackstarMeteorOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionBlackstarMeteorOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2206415883,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSulphiteShatterOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSulphiteShatterOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2355431971,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionNecroticFlamesOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionNecroticFlamesOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 223926138,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionAesirZeusLightningOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionAesirZeusLightningOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1920265919,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionCelestialEmperorOnKill",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionCelestialEmperorOnKill"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4098419053,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSandwraithMastodon",
+    "ObjectEffect1": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSandwraithPlayerGEAL"
+    },
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSandwraithMastodon"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "SandwraithMastodon"
+    },
+    "HASH32": 2691284437,
+    "_6": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_sandwraith_assassin_on_kill_effect_enabled"
+    },
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSandwraithBeam",
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRarities"
+    },
+    "HASH32": 1674253101,
+    "OnKillBeam": {
+      "TableName": "MicrotransactionOnKillBeams",
+      "Id": "MicrotransactionSandwraithBeam"
+    },
+    "_6": 0,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionSoulCoaster",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionSoulCoaster"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 2816548978,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionGhostlyCannons",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionGhostlyCannons"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3882057121,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDoryaniCrashLanding",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDoryaniCrashLanding"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 1746176438,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDoryaniClamp",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDoryaniClampFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2498319868,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDoryaniDevice",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDoryaniDeviceFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2849291359,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDoryaniFlamethrower",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDoryaniFlamethrowerFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 61212275,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionDoryaniLaser",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionDoryaniLaserFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2592791279,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionPhrecianMagistrate",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionPhrecianMagistrate"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionAllRaritiesPhrecian"
+    },
+    "HASH32": 2240330349,
+    "_6": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_phrecian_magistrate_on_kill"
+    },
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionJusticeUniqueFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionJusticeUniqueFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 2756628981,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MicrotransactionZodiacDragon",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MicrotransactionZodiacDragon"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1364996451,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "MonarchOfTrathusLionFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "MonarchOfTrathusLionFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3693625126,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "HandOfXeshtFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "HandOfXeshtFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1270481599,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "PhoenixFireFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "PhoenixFireFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3631486352,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "PlummetingChandelierFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "PlummetingChandelierFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 583725424,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "GiantCentipedeFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "GiantCentipedeFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2036594178,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "BackttheScrollFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "BackttheScrollFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3941248189,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "StygianFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "StygianFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2576390025,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "BlackholeFreezeFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "BlackholeFreezeFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 1745896754,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "NightLotusFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "NightLotusFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 346052449,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "TheEndFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "TheEndFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2381882797,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "PustuleExplodeFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "PustuleExplodeFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4188986801,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "KaruiDeepwaterFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "KaruiDeepwaterFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 951484613,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "TimeRewindFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "TimeRewindFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 401243326,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "SwordSlashFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "SwordSlashFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 1380663539,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "SharkAttackFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "SharkAttackFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4173502889,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "AbyssalCrystalFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "AbyssalCrystalFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 4099086640,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "ViridyFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "ViridyFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 2452598061,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "BugSwarmFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "BugSwarmFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 357382749,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "EdictOfAshFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "EdictOfAshFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3352578260,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "EdictOfTheSpearFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "EdictOfTheSpearFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3064264513,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "CollossalTentacleFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "CollossalTentacleFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionUnique"
+    },
+    "HASH32": 3636865994,
+    "_6": 2,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "WitchCorpseSlamFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "WitchCorpseSlamFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 3857274161,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "SpiderFinisherEffect",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "SpiderFinisherEffect"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 317530246,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "FrostlichWyvernFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "FrostlichWyvernFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 592876739,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  },
+  {
+    "Id": "BlightedWyvernFinisher",
+    "ObjectEffect2": {
+      "TableName": "MicrotransactionObjectEffects",
+      "Id": "BlightedWyvernFinisher"
+    },
+    "KillCondition": {
+      "TableName": "MicrotransactionOnKillConditions",
+      "Id": "MicrotransactionRare"
+    },
+    "HASH32": 760232654,
+    "_6": 1,
+    "Counter": [],
+    "_9": []
+  }
+]

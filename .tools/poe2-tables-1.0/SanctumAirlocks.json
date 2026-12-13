@@ -1,0 +1,230 @@
+[
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_1": 1,
+    "_2": [
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 168
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 168
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_1": 2,
+    "_2": [
+      1,
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 169
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 169
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_1": 3,
+    "_2": [
+      2,
+      0,
+      1
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 170
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 170
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_1": 1,
+    "_2": [
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 172
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 172
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_1": 2,
+    "_2": [
+      0,
+      1
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 173
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 173
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_1": 3,
+    "_2": [
+      0,
+      1,
+      2
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 174
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 174
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_1": 1,
+    "_2": [
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 176
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 176
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_1": 2,
+    "_2": [
+      1,
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 177
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 177
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_1": 3,
+    "_2": [
+      2,
+      1,
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 178
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 178
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_1": 1,
+    "_2": [
+      0
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 180
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 180
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_1": 2,
+    "_2": [
+      0,
+      1
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 181
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 181
+    }
+  },
+  {
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_1": 3,
+    "_2": [
+      0,
+      1,
+      2
+    ],
+    "Area1": {
+      "TableName": "WorldAreas",
+      "RowIndex": 182
+    },
+    "Area2": {
+      "TableName": "WorldAreas",
+      "RowIndex": 182
+    }
+  }
+]

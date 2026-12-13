@@ -1,0 +1,1750 @@
+[
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheOwlPrimal"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOwlTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_primal_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOwlPossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_owl_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "mountain_biome",
+        "forest_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOwlPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanOwl",
+        "Metadata/Items/SoulCores/IdolHawk",
+        "Metadata/Items/SoulCores/TalismanSpecial4"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      2,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOwl"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheSerpentPrimal"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheSnakeTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_primal_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheSnakePossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_serpent_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "swamp_biome",
+        "grass_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheSnakePossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanSnake",
+        "Metadata/Items/SoulCores/TalismanSpecial2",
+        "Metadata/Items/SoulCores/IdolSpecial5"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      8,
+      1,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestSerpent"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritofthePrimatePrimal"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheMonkeyTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_primal_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheMonkeyPossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_primate_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "forest_biome",
+        "swamp_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheMonkeyPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanMonkey",
+        "Metadata/Items/SoulCores/TalismanSpecial7",
+        "Metadata/Items/SoulCores/IdolSpecial1"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      8,
+      1,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestPrimate"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheBearWild"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBearTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_wild_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBearPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_bear_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "forest_biome",
+        "mountain_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBearPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanBear",
+        "Metadata/Items/SoulCores/IdolPanther",
+        "Metadata/Items/SoulCores/TalismanSpecial3"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      2,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBear"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 2
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheBoarWild"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBoarTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_wild_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBoarPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_boar_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "grass_biome",
+        "swamp_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBoarPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanBoar",
+        "Metadata/Items/SoulCores/IdolSpecial7"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBoar"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 2
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheOxWild"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOxTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_wild_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOxPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_ox_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "map_tower",
+        "grass_biome",
+        "water_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      0,
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOxPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanOx",
+        "Metadata/Items/SoulCores/IdolSpecial4"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOx"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 2
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheWolfVivid"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheWolfTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_vivid_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheWolfPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_wolf_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "mountain_biome",
+        "forest_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheWolfPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanWolf",
+        "Metadata/Items/SoulCores/IdolStoat",
+        "Metadata/Items/SoulCores/TalismanSpecial1"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      2,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestWolf"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 1
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheStagVivid"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_vivid_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_stag_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "forest_biome",
+        "water_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanStag",
+        "Metadata/Items/SoulCores/TalismanSpecial6"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      7,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestStag"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 1
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheCatVivid"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheCatTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 4,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 100,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_vivid_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheCatPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "StatsKeys2": {
+      "TableName": "Stats",
+      "Id": "charm_possesed_by_cat_spirit_for_x_seconds_when_used"
+    },
+    "SpawnTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "desert_biome",
+        "grass_biome",
+        "default"
+      ]
+    },
+    "SpawnWeights": [
+      1500,
+      1500,
+      1000
+    ],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheCatPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanCat",
+        "Metadata/Items/SoulCores/TalismanSpecial5",
+        "Metadata/Items/SoulCores/IdolSpecial6"
+      ]
+    },
+    "_22": 0,
+    "_23": 15,
+    "_24": [
+      8,
+      1,
+      1
+    ],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestCat"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 1
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheOwlPrimalViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOwlTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOwlPossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOwlPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOwl"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheSerpentPrimalViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheSnakeTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheSnakePossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheSnakePossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestSerpent"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritofthePrimatePrimalViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheMonkeyTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedInt",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 0,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheMonkeyPossessedPlayer",
+        "SpiritPossessedIntPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheMonkeyPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestPrimate"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamPrimal"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessPrimal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheBearWildViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBearTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBearPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBearPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBear"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheBoarWildViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBoarTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBoarPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBoarPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBoar"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheOxWildViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOxTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedStr",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 1,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOxPossessedPlayer",
+        "SpiritPossessedStrPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOxPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOx"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamWild"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessWild"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheWolfVividViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheWolfTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheWolfPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheWolfPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestWolf"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheStagVividViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestStag"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheCatVividViper"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheCatTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheCatPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheCatPossessedViper"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestCat"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheRabbitSacred_"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheRabbitTouched",
+        "SpiritTouchedSacred"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedSacred",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 33,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 35,
+    "_8": 172,
+    "ModsKeys0": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheRabbitRarePossessed"
+      ]
+    },
+    "ModsKeys1": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheRabbitUniquePossessed"
+      ]
+    },
+    "_12": 1,
+    "Type": 3,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheRabbitPossessedPlayer",
+        "SpiritPossessedSacred"
+      ]
+    },
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5123
+      ]
+    },
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheRabbitDummyMod"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanRabbit",
+        "Metadata/Items/SoulCores/IdolSpecial2"
+      ]
+    },
+    "_22": 0,
+    "_23": 100,
+    "_24": [
+      1,
+      1
+    ],
+    "MapChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_sacred_spirit_rabbit_chance_+%_final"
+    },
+    "MapEnabledStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sacred_spirits_enabled"
+      ]
+    },
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestRabbit"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamSacred"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessSacred"
+    },
+    "_30": 3
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheFoxSacred"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheFoxTouched",
+        "SpiritTouchedSacred"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedSacred",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 66,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 35,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 0,
+    "Type": 3,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheFoxPossessedPlayer",
+        "SpiritPossessedSacred"
+      ]
+    },
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5122
+      ]
+    },
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheFoxPossessed"
+    },
+    "DropsBaseItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanFox",
+        "Metadata/Items/SoulCores/IdolSpecial3"
+      ]
+    },
+    "_22": 0,
+    "_23": 100,
+    "_24": [
+      1,
+      1
+    ],
+    "MapEnabledStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sacred_spirit_fox_enabled",
+        "map_sacred_spirits_enabled"
+      ]
+    },
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestFox"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamSacred"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessSacred"
+    },
+    "_30": 3
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheStagVividIntro"
+    },
+    "Spirit_ModsKeys": [],
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedDex",
+        "SpiritPossessedAdditionalDropsTutorial"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "StatsKeys1": {
+      "TableName": "Stats",
+      "Id": "map_vivid_spirit_chance_+%"
+    },
+    "_12": 2,
+    "Type": 2,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheStagPossessedPlayer",
+        "SpiritPossessedDexPlayer"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagIntroPossessed"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestStag"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamVivid"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessVivid"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/TormentedSpiritoftheAbyss"
+    },
+    "Spirit_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritCannotEffectAbyssals"
+      ]
+    },
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheAbyssTouched",
+        "SpiritTouchedSacred"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedAbyss",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 0,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 4,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheAbyssPossessedPlayer",
+        "SpiritPossessedAbyss"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheAbyssPossessed"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapEnabledStat": [],
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestAbyss"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "SpiritPossessBeamSacred"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessAbyssal"
+    },
+    "_30": 0
+  },
+  {
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TormentedSpirits/Vampire/TormentedSpiritoftheVampire"
+    },
+    "Spirit_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritCannotPossess",
+        "SpiritCanTouchRares",
+        "SpiritCanTouchUniques",
+        "SpiritCanTouchTouchedMonsters"
+      ]
+    },
+    "Touched_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheVampireTouched",
+        "SpiritTouchedVampire"
+      ]
+    },
+    "Possessed_ModsKeys": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritPossessedAbyss",
+        "SpiritPossessedAdditionalDrops"
+      ]
+    },
+    "MinZoneLevel": 0,
+    "MaxZoneLevel": 100,
+    "SpawnWeight": 35,
+    "_8": 172,
+    "ModsKeys0": [],
+    "ModsKeys1": [],
+    "_12": 2,
+    "Type": 4,
+    "ModsKeys3": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheAbyssPossessedPlayer",
+        "SpiritPossessedAbyss"
+      ]
+    },
+    "QuestFlags": [],
+    "SpawnTags": [],
+    "SpawnWeights": [],
+    "ModsKeys4": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheVampirePosessed"
+    },
+    "DropsBaseItems": [],
+    "_22": 0,
+    "_23": 0,
+    "_24": [],
+    "MapChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_sacred_spirit_rabbit_chance_+%_final"
+    },
+    "MapEnabledStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_vampiric_spirits_enabled"
+      ]
+    },
+    "ChestMod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestAbyss"
+    },
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "IncursionCorruptionChamberBeam"
+    },
+    "StrongboxEffect": {
+      "TableName": "MiscEffectPacks",
+      "Id": "StrongboxPossessAbyssal"
+    },
+    "_30": 0
+  }
+]

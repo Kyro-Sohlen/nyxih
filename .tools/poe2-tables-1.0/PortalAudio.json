@@ -1,0 +1,242 @@
+[
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "EnteringTownOrHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6147
+    },
+    "_3": 20
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "LeavingTownOrHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6127
+    },
+    "_3": 20
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "PlayerDied"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6098
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "PlayerLoggedIn"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6111
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "DefeatedBoss"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6071
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "GeneralCheers"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 6085
+    },
+    "_3": 5
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "EnteringTownOrHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7395
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "LeavingTownOrHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7375
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "PlayerDied"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7401
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "DefeatedBoss"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7368
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "GeneralCheers"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7388
+    },
+    "_3": 5
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "TradeInHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7423
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "VendonInHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7429
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "StashInHideout"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7417
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "FleeFromBoss"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7381
+    },
+    "_3": 100
+  },
+  {
+    "Event": {
+      "TableName": "PortalAudioEvents",
+      "Id": "Opened"
+    },
+    "PortalVariation": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 7408
+    },
+    "_3": 100
+  }
+]

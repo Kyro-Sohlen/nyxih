@@ -1,0 +1,153 @@
+[
+  {
+    "Id": "Metadata/Effects/Spells/warcry_new/audio/warcry_audio.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "AncestralCry",
+        "EnduringCry",
+        "AbyssalCry",
+        "IntimidatingCry",
+        "InfernalCry",
+        "SeismicCry",
+        "RallyingCryNew",
+        "DoubleCry",
+        "DivineCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/ancestral_cry/ancestral_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "AncestralCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/divine_cry/divine_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "DivineCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/abyssal_cry/abyssal_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "AbyssalCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/enduring_cry/enduring_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "EnduringCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/enduring_cry/healing_buff.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "EnduringCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/infernal_cry/infernal_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "InfernalCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/intimidating_cry/intimidating_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "IntimidatingCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/rallying_cry/rallying_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "RallyingCryNew"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/seismic_cry/seismic_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "SeismicCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/spiritual_cry/spiritual_cry.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "DoubleCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/ancestors/ancestor.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "DoubleCry"
+      ]
+    },
+    "_3": 0.2
+  },
+  {
+    "Id": "Metadata/Effects/Spells/warcries/ancestors/ancestor_f.ao",
+    "_1": 0.5,
+    "Actions": {
+      "TableName": "ActionTypes",
+      "Ids": [
+        "DoubleCry"
+      ]
+    },
+    "_3": 0.2
+  }
+]

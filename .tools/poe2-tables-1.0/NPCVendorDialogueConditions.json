@@ -1,0 +1,398 @@
+[
+  {
+    "Id": "DefaultBuy",
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "DefaultSell",
+    "_3": 8,
+    "_5": 1
+  },
+  {
+    "Id": "ShopOpen",
+    "_3": 8,
+    "_5": 2
+  },
+  {
+    "Id": "ShopClose",
+    "_3": 8,
+    "_5": 3
+  },
+  {
+    "Id": "ShopCloseNoPurchase",
+    "_3": 8,
+    "_5": 4
+  },
+  {
+    "Id": "BuyRareWeapon",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "_3": 0,
+    "_5": 0
+  },
+  {
+    "Id": "SellHeadhunter",
+    "_3": 8,
+    "_5": 1,
+    "Words": {
+      "TableName": "Words",
+      "Id": "Headhunter"
+    }
+  },
+  {
+    "Id": "WeaponBuy",
+    "_3": 0,
+    "_5": 0
+  },
+  {
+    "Id": "ArmourBuy",
+    "_3": 5,
+    "_5": 0
+  },
+  {
+    "Id": "BuyNormalGeneric",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 0
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyMagicGeneric",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyRareGeneric",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyUniqueGeneric",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyMeleeWeapon",
+    "_3": 2,
+    "_5": 0
+  },
+  {
+    "Id": "BuyFlaskLife",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "LifeFlask"
+    },
+    "_3": 4,
+    "_5": 0
+  },
+  {
+    "Id": "BuyFlaskMana",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "ManaFlask"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyCharm",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "UtilityFlask"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "ExpeditionTakeDagger",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Dagger"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeCrossbow",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Crossbow"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeBow",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeQuarterstaff",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Warstaff"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeStaff",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Staff"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeWand",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Wand"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeMaceOneHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Mace"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeMaceTwoHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Mace"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeSceptre",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Sceptre"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeSwordOneHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeSwordTwoHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Sword"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeAxeOneHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Axe"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "ExpeditionTakeAxeTwoHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Axe"
+    },
+    "_3": 8,
+    "_5": 5
+  },
+  {
+    "Id": "BuybackGeneric",
+    "_3": 8,
+    "_5": 7
+  },
+  {
+    "Id": "BuyWand",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Wand"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyStaff",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Staff"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyBelt",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Belt"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyRing",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Ring"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyAmulet",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Amulet"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuyWaystone",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "SellWaystone",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    },
+    "_3": 8,
+    "_5": 1
+  },
+  {
+    "Id": "AsyncListForSale",
+    "_3": 8,
+    "_5": 8
+  },
+  {
+    "Id": "AsyncAdjustPriceLower",
+    "_3": 8,
+    "_5": 11
+  },
+  {
+    "Id": "AsyncAdjustPriceHigher",
+    "_3": 8,
+    "_5": 12
+  },
+  {
+    "Id": "AsyncSellItemInZone",
+    "_3": 8,
+    "_5": 10
+  },
+  {
+    "Id": "AsyncOpenAwayShop",
+    "_3": 8,
+    "_5": 2
+  },
+  {
+    "Id": "AsyncSellItemOutOfZone",
+    "_3": 8,
+    "_5": 15
+  },
+  {
+    "Id": "AsyncBuyItem",
+    "_3": 8,
+    "_5": 9
+  },
+  {
+    "Id": "CEPlaceOrder",
+    "_3": 8,
+    "_5": 13
+  },
+  {
+    "Id": "CERecieveOrder",
+    "_3": 8,
+    "_5": 14
+  },
+  {
+    "Id": "BuySwordOneHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "BuySwordTwoHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Sword"
+    },
+    "_3": 8,
+    "_5": 0
+  },
+  {
+    "Id": "SellSwordOneHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "_3": 8,
+    "_5": 1
+  },
+  {
+    "Id": "SellSwordTwoHanded",
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Sword"
+    },
+    "_3": 8,
+    "_5": 1
+  },
+  {
+    "Id": "SellSwordTwoHandedSecret",
+    "_3": 8,
+    "_5": 1,
+    "Words": {
+      "TableName": "Words",
+      "Id": "Echo of Kalandra"
+    }
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "base_breach_hand_mine_limit":1,
+  "breach_hand_mine_arming_delay_ms":2,
+  "breach_hand_mine_trigger_radius":3,
+  "parent":"skill_stat_descriptions",
+  "virtual_breach_hand_mine_limit":4,
+  "1":{
+    "stats":["base_breach_hand_mine_limit"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Maximum {0} Breach Hands \nModifiers to number of Additional Curses also apply to maximum number of Breach Hands"
+      }]
+  },
+  "2":{
+    "stats":["breach_hand_mine_arming_delay_ms"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Hands arm after {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_1dp",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["breach_hand_mine_trigger_radius"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Hands activate when enemies move within {0} metres",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "4":{
+    "stats":["virtual_breach_hand_mine_limit"],
+    "1":[]
+  }
+}

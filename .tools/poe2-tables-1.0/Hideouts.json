@@ -1,0 +1,1696 @@
+[
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 9
+    },
+    "HASH16": 65044,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/PillarsOfArun/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ToweringHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutPillarsOfArun"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 10
+    },
+    "HASH16": 34352,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaAtziri/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CorruptedHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutAtziriArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 11
+    },
+    "HASH16": 45610,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaInnocence/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/InnocentHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutInnocenceArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 12
+    },
+    "HASH16": 41490,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaShaper/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShaperHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutShaperArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 13
+    },
+    "HASH16": 26625,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaKaom/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FuriousHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutKaomArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 14
+    },
+    "HASH16": 49908,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaDaresso/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ChampionsHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDaressoArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 15
+    },
+    "HASH16": 52081,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaDominus/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/IndomitableHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDominusArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 16
+    },
+    "HASH16": 41981,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaPiety/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/MorbidHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutPietyArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 17
+    },
+    "HASH16": 37028,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaSolarisLunaris/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/EclipsedHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [
+      0,
+      1
+    ],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutLunarisSolarisArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 18
+    },
+    "HASH16": 36378,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaKitavaAct10/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/RavenousHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutKitavaArenaAct10"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 19
+    },
+    "HASH16": 54370,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Doomguard/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/DoomguardHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDoomguard"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 20
+    },
+    "HASH16": 37893,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Sunspire/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/SunspireHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSunspire"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 21
+    },
+    "HASH16": 1739,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Darkwood/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/DarkwoodHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDarkwood"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 7
+    },
+    "HASH16": 35022,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Space/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CelestialNebulaHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSpace"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 8
+    },
+    "HASH16": 30781,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaGraveyardTrio/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/EntombedHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaGraveyardTrio"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 22
+    },
+    "HASH16": 26046,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaElder/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VoidHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaElder"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 23
+    },
+    "HASH16": 63882,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Chiyou/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ChiyouHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutChiyouSpring"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 24
+    },
+    "HASH16": 32865,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankAbyss/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankAbyss",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankAbyss"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 25
+    },
+    "HASH16": 26652,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankCity/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankCity",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankCity"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 26
+    },
+    "HASH16": 61767,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankClouds/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankClouds",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankClouds"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 27
+    },
+    "HASH16": 29167,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankDesert/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankDesert",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankDesert"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 28
+    },
+    "HASH16": 34522,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankDirt/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankDirt",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankDirt"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 29
+    },
+    "HASH16": 5889,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankGrass/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankGrass",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankGrass"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 30
+    },
+    "HASH16": 58314,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankSea/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankSea",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankSea"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 31
+    },
+    "HASH16": 3594,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/BlankSnow/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankSnow",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankSnow"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 32
+    },
+    "HASH16": 5469,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Thaumaturgy/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ThaumaturgicalHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutThaumaturgy"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 33
+    },
+    "HASH16": 53842,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Yaochi/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/YaochiHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutYaochi"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 34
+    },
+    "HASH16": 65094,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/HumanoidPet/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/HumanoidPetHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutHumanoidPet"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 35
+    },
+    "HASH16": 22310,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/RitualLeague/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/RitualHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutRitualLeague"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 36
+    },
+    "HASH16": 12991,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaMaven/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CrucibleHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaMaven"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 37
+    },
+    "HASH16": 28095,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Hasina/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TavernHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutHasina"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 38
+    },
+    "HASH16": 24939,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/AzuriteCave/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AzuriteCavernHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutAzuriteCave"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 39
+    },
+    "HASH16": 6681,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/SynthesisHub/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/SynthesisHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSynthesisHub"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 40
+    },
+    "HASH16": 51550,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaVeritania/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/RedeemersHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutVeritaniaArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 42
+    },
+    "HASH16": 15139,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/TencentApocalypse/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CataclysmicHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 41
+    },
+    "HASH16": 14166,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Space/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CelestialNebulaHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 43
+    },
+    "HASH16": 20743,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaOlroth/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AncestralHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutOlrothArena"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 44
+    },
+    "HASH16": 64865,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Light/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/LightThemedHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [
+      12,
+      13
+    ],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutLight"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 45
+    },
+    "HASH16": 11848,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Dark/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/DarkThemedHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [
+      10,
+      11
+    ],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDark"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 46
+    },
+    "HASH16": 2056,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaBlackStar/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlackStarHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [
+      14
+    ],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaBlackStar_"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 47
+    },
+    "HASH16": 51467,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaInfiniteHunger/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/InfiniteHungerHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaInfiniteHunger"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 48
+    },
+    "HASH16": 8758,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/AtlasHideout/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AtlasHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [
+      15,
+      16
+    ],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutCosmicAtlas"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 49
+    },
+    "HASH16": 61877,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaEaterOfWorlds/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/EaterOfWorldsHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaEaterOfWorlds"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 50
+    },
+    "HASH16": 95,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/ArenaSearingExarch/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CleansingFireHideout",
+    "IsEnabled": false,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaSearingExarch"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 52
+    },
+    "HASH16": 15656,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BeaconOfSalvation/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BeaconOfSalvationHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBeaconOfSalvation"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 53
+    },
+    "HASH16": 21626,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Canopy/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CanopyHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutCanopy"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 54
+    },
+    "HASH16": 30315,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Dreadnought/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/DreadnoughtHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDreadnought"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 55
+    },
+    "HASH16": 13526,
+    "HideoutFile": "Metadata/Terrain/Hideouts/FelledGrove/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 104
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FelledHideout",
+    "IsEnabled": true,
+    "_6": false,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 56
+    },
+    "HASH16": 26805,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Shrine/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 106
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShrineHideout",
+    "IsEnabled": true,
+    "_6": false,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 57
+    },
+    "HASH16": 12394,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Limestone/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 105
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/LimestoneHideout",
+    "IsEnabled": true,
+    "_6": false,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 58
+    },
+    "HASH16": 60415,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Canal/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 107
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/CanalHideout",
+    "IsEnabled": true,
+    "_6": false,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 59
+    },
+    "HASH16": 39686,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Monolith/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/MonolithHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutMonolith"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 60
+    },
+    "HASH16": 15287,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Twisted/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TwistedHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutTwisted"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 61
+    },
+    "HASH16": 36100,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Transcendent/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TranscendentHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutTranscendent"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 62
+    },
+    "HASH16": 12797,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Hourglass/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/HourglassHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutHourglass"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 63
+    },
+    "HASH16": 4360,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Chaos/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ChaosHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutChaos"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 64
+    },
+    "HASH16": 59052,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Summit/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/JusticeSummitHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSummit"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 65
+    },
+    "HASH16": 382,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Racetrack/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VastiriRacetrackHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutRacetrack"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 66
+    },
+    "HASH16": 8363,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Shipwreck/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShipwreckHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutShipwreck"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 67
+    },
+    "HASH16": 36320,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Farmlands/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 101
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FarmlandsHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 68
+    },
+    "HASH16": 39817,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Prison/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 102
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PrisonHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 69
+    },
+    "HASH16": 4638,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Shoreline/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 103
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShorelineHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 51
+    },
+    "HASH16": 48660,
+    "HideoutFile": "Metadata/Terrain/Missions/Hideouts/Exilecon23/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/Exilecon23Hideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutExilecon23"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 70
+    },
+    "HASH16": 9070,
+    "HideoutFile": "Metadata/Terrain/Hideouts/ArenaKulemak/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/KulemakBossArenaHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/items/Account/UnlockHideoutArenaKulemak"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 71
+    },
+    "HASH16": 62512,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Grinding/decoration.hideout",
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 72
+    },
+    "HASH16": 23536,
+    "HideoutFile": "Metadata/Terrain/Hideouts/ArcaneIsle/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ArcaneIsleHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArcaneIsle"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 73
+    },
+    "HASH16": 61152,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Sacrifice/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/SacrificeHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSacrifice"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 74
+    },
+    "HASH16": 31541,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Verdant/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VerdantHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutVerdant"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 75
+    },
+    "HASH16": 1248,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankUrban/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutUrban",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutUrban"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 76
+    },
+    "HASH16": 60854,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankMountain/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutIce",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankMountain"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 77
+    },
+    "HASH16": 2292,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankDesert2/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutDesert",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankDesert2"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 78
+    },
+    "HASH16": 1368,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankCrypt/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutCrypt",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankCrypt"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 79
+    },
+    "HASH16": 42641,
+    "HideoutFile": "Metadata/Terrain/Hideouts/ArenaIncursion/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AtzirisArenaHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutArenaIncursion"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 80
+    },
+    "HASH16": 64598,
+    "HideoutFile": "Metadata/Terrain/Hideouts/SunkenPalace/decoration.hideout",
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSunkenPalace"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 81
+    },
+    "HASH16": 6697,
+    "HideoutFile": "Metadata/Terrain/Hideouts/ColossalTitan/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TitanApexHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutColossalTitan"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 82
+    },
+    "HASH16": 53580,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankJungle/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankJungleHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankJungle"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 83
+    },
+    "HASH16": 42390,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankVolcanicCave/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankVolcanicCaveHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankVolcanicCave"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 84
+    },
+    "HASH16": 3422,
+    "HideoutFile": "Metadata/Terrain/Hideouts/VampireManor/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VampireInterludeHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutVampireManor"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 85
+    },
+    "HASH16": 56571,
+    "HideoutFile": "Metadata/Terrain/Hideouts/RemidusMonastery/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/RemidusHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutRemidusMonastery"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 86
+    },
+    "HASH16": 49015,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankIce/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FrozenLakeHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankIce"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 87
+    },
+    "HASH16": 5496,
+    "HideoutFile": "Metadata/Terrain/Hideouts/BlankFire/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FireHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBlankFire"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 88
+    },
+    "HASH16": 47588,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Ship/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShipHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutShip"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 89
+    },
+    "HASH16": 590,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Maze/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AshLabyrinthHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutMaze"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 90
+    },
+    "HASH16": 29073,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Estate/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 108
+    },
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/EstateHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 91
+    },
+    "HASH16": 62863,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Gardens/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 109
+    },
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 92
+    },
+    "HASH16": 28661,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Rooftop/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 110
+    },
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 93
+    },
+    "HASH16": 50229,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Jungle/decoration.hideout",
+    "ClaimSideArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 111
+    },
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": true,
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 94
+    },
+    "HASH16": 5338,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Divine/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TempleOfChaosHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutDivine"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 95
+    },
+    "HASH16": 53526,
+    "HideoutFile": "Metadata/Terrain/Hideouts/OrianasDream/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/OrianasDreamHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutOrianasDream"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 96
+    },
+    "HASH16": 31985,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Beast/decoration.hideout",
+    "HideoutImage": "",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBeast"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 97
+    },
+    "HASH16": 10438,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Exilecon26/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/Exilecon2026Hideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutExilecon2026"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 98
+    },
+    "HASH16": 45452,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Membrane/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/MembraneHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutMembrane"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 99
+    },
+    "HASH16": 54196,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Snake/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/GiantSnakeHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutSnake"
+    },
+    "ErrorMessage": ""
+  },
+  {
+    "HideoutArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 100
+    },
+    "HASH16": 56451,
+    "HideoutFile": "Metadata/Terrain/Hideouts/Bird/decoration.hideout",
+    "HideoutImage": "Art/2DArt/UIImages/InGame/Hideout/HideoutImages/GiantBirdHideout",
+    "IsEnabled": true,
+    "_6": true,
+    "_7": [],
+    "_8": false,
+    "MtxType": {
+      "TableName": "MtxTypes",
+      "Id": "Metadata/Items/Account/UnlockHideoutBird"
+    },
+    "ErrorMessage": ""
+  }
+]

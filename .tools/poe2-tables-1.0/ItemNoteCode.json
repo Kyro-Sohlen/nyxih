@@ -1,0 +1,170 @@
+[
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare"
+    },
+    "Code": "exalted"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare2"
+    },
+    "Code": "greater-exalted-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare3"
+    },
+    "Code": "perfect-exalted-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyModValues"
+    },
+    "Code": "divine"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare"
+    },
+    "Code": "chaos"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare2"
+    },
+    "Code": "greater-chaos-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare3"
+    },
+    "Code": "perfect-chaos-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+    },
+    "Code": "alch"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyRemoveMod"
+    },
+    "Code": "annul"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+    },
+    "Code": "regal"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2"
+    },
+    "Code": "greater-regal-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare3"
+    },
+    "Code": "perfect-regal-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic"
+    },
+    "Code": "transmute"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic2"
+    },
+    "Code": "greater-orb-of-transmutation"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic3"
+    },
+    "Code": "perfect-orb-of-transmutation"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic"
+    },
+    "Code": "aug"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic2"
+    },
+    "Code": "greater-orb-of-augmentation"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic3"
+    },
+    "Code": "perfect-orb-of-augmentation"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeRandomly"
+    },
+    "Code": "chance"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyCorrupt"
+    },
+    "Code": "vaal"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddEquipmentSocket"
+    },
+    "Code": "artificers"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyFractureRare"
+    },
+    "Code": "fracturing-orb"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyDuplicate"
+    },
+    "Code": "mirror"
+  },
+  {
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIdentification"
+    },
+    "Code": "wisdom"
+  }
+]

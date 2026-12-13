@@ -1,0 +1,519 @@
+[
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingFire",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingFire"
+    },
+    "XOffset": 530,
+    "YOffset": 75,
+    "FirstSlotIndex": 0,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCold",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCold"
+    },
+    "XOffset": 334,
+    "YOffset": 75,
+    "FirstSlotIndex": 1,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLightning",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLightning"
+    },
+    "XOffset": 629,
+    "YOffset": 75,
+    "FirstSlotIndex": 2,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingPhysical",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingPhysical"
+    },
+    "XOffset": 137,
+    "YOffset": 75,
+    "FirstSlotIndex": 3,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingChaos",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingChaos"
+    },
+    "XOffset": 432,
+    "YOffset": 75,
+    "FirstSlotIndex": 4,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLife",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLife"
+    },
+    "XOffset": 727,
+    "YOffset": 75,
+    "FirstSlotIndex": 5,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingDefences",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingDefences"
+    },
+    "XOffset": 235,
+    "YOffset": 75,
+    "FirstSlotIndex": 6,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingBleedPoison",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingBleedPoison"
+    },
+    "XOffset": 138,
+    "YOffset": 173,
+    "FirstSlotIndex": 7,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingElemental",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingElemental"
+    },
+    "XOffset": 334,
+    "YOffset": 173,
+    "FirstSlotIndex": 8,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCasterMods",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCasterMods"
+    },
+    "XOffset": 530,
+    "YOffset": 173,
+    "FirstSlotIndex": 9,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAttackMods",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAttackMods"
+    },
+    "XOffset": 727,
+    "YOffset": 173,
+    "FirstSlotIndex": 10,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMana",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMana"
+    },
+    "XOffset": 629,
+    "YOffset": 173,
+    "FirstSlotIndex": 11,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSpeed",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSpeed"
+    },
+    "XOffset": 825,
+    "YOffset": 173,
+    "FirstSlotIndex": 12,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMinionsAuras",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMinionsAuras"
+    },
+    "XOffset": 39,
+    "YOffset": 173,
+    "FirstSlotIndex": 13,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingQuality",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingQuality"
+    },
+    "XOffset": 236,
+    "YOffset": 173,
+    "FirstSlotIndex": 14,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingEnchant",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingEnchant"
+    },
+    "XOffset": 432,
+    "YOffset": 173,
+    "FirstSlotIndex": 15,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSockets",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSockets"
+    },
+    "XOffset": 432,
+    "YOffset": 271,
+    "FirstSlotIndex": 16,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingGemLevel",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingGemLevel"
+    },
+    "XOffset": 727,
+    "YOffset": 369,
+    "FirstSlotIndex": 17,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingVaal",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingVaal"
+    },
+    "XOffset": 185,
+    "YOffset": 271,
+    "FirstSlotIndex": 18,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAbyss",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAbyss"
+    },
+    "XOffset": 678,
+    "YOffset": 271,
+    "FirstSlotIndex": 19,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMirror",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMirror"
+    },
+    "XOffset": 776,
+    "YOffset": 271,
+    "FirstSlotIndex": 20,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCorruptEssence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCorruptEssence"
+    },
+    "XOffset": 137,
+    "YOffset": 369,
+    "FirstSlotIndex": 21,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingRandom",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingRandom"
+    },
+    "XOffset": 87,
+    "YOffset": 271,
+    "FirstSlotIndex": 22,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLuckyModRolls",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLuckyModRolls"
+    },
+    "XOffset": 530,
+    "YOffset": 271,
+    "FirstSlotIndex": 23,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSellPrice",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSellPrice"
+    },
+    "XOffset": 333,
+    "YOffset": 271,
+    "FirstSlotIndex": 24,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade1"
+    },
+    "XOffset": 0,
+    "YOffset": 462,
+    "FirstSlotIndex": 25,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": true,
+    "Image": "Art/2DArt/UIImages/InGame/MTX/DelveStash/AlchemicalResonator1x1"
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade2"
+    },
+    "XOffset": 0,
+    "YOffset": 576,
+    "FirstSlotIndex": 26,
+    "Width": 1,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": true,
+    "Image": "Art/2DArt/UIImages/InGame/MTX/DelveStash/AlchemicalResonator2x1"
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade3"
+    },
+    "XOffset": 108,
+    "YOffset": 500,
+    "FirstSlotIndex": 27,
+    "Width": 2,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": true,
+    "Image": "Art/2DArt/UIImages/InGame/MTX/DelveStash/AlchemicalResonatorPowerful2x2"
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade4"
+    },
+    "XOffset": 640,
+    "YOffset": 500,
+    "FirstSlotIndex": 29,
+    "Width": 2,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": true,
+    "Image": "Art/2DArt/UIImages/InGame/MTX/DelveStash/AlchemicalResonatorPrime2x2"
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll1"
+    },
+    "XOffset": 223,
+    "YOffset": 746,
+    "FirstSlotIndex": 31,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 72,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll2"
+    },
+    "XOffset": 323,
+    "YOffset": 721,
+    "FirstSlotIndex": 32,
+    "Width": 1,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll3"
+    },
+    "XOffset": 422,
+    "YOffset": 721,
+    "FirstSlotIndex": 33,
+    "Width": 2,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll4"
+    },
+    "XOffset": 578,
+    "YOffset": 721,
+    "FirstSlotIndex": 35,
+    "Width": 2,
+    "Height": 2,
+    "SlotSize": 64,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "GenericSlot1",
+    "XOffset": 322,
+    "YOffset": 399,
+    "FirstSlotIndex": 37,
+    "Width": 2,
+    "Height": 4,
+    "SlotSize": 64,
+    "HideIfEmpty": false,
+    "Image": ""
+  },
+  {
+    "Id": "GenericSlot2",
+    "XOffset": 486,
+    "YOffset": 399,
+    "FirstSlotIndex": 39,
+    "Width": 2,
+    "Height": 4,
+    "SlotSize": 64,
+    "HideIfEmpty": false,
+    "Image": ""
+  }
+]

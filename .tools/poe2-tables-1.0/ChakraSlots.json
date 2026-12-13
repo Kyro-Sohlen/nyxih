@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Helmet"
+    }
+  },
+  {
+    "Id": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Body Armour"
+    }
+  },
+  {
+    "Id": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Body Armour"
+    }
+  },
+  {
+    "Id": 3,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Gloves"
+    }
+  },
+  {
+    "Id": 4,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Boots"
+    }
+  }
+]

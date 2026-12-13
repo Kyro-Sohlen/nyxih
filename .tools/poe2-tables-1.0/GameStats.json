@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "ActivateLegionMonolith",
+    "Id2": "LegionMonolith"
+  },
+  {
+    "Id": "KillActBoss",
+    "Id2": "ActBoss"
+  },
+  {
+    "Id": "CompleteYellowOrRedMap",
+    "Id2": "YellowMap"
+  },
+  {
+    "Id": "KillElder",
+    "Id2": "ElderKill"
+  }
+]

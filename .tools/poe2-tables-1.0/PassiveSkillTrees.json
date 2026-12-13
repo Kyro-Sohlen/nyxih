@@ -1,0 +1,224 @@
+[
+  {
+    "Id": "Default",
+    "PassiveSkillGraph": "Metadata/PassiveSkillGraph",
+    "_2": 1,
+    "_3": 0.16,
+    "_4": 0.8,
+    "_5": 0.42,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": false,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "PassiveTreePanelTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "Character"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 2
+    },
+    "_21": 0.16,
+    "_22": 0.8,
+    "_23": 0.42,
+    "_24": false
+  },
+  {
+    "Id": "Royale",
+    "PassiveSkillGraph": "Metadata/AlternateSkillGraphs/RoyalePassiveSkillGraph",
+    "_2": 2,
+    "_3": 0.19,
+    "_4": 0.66,
+    "_5": 0.19,
+    "_6": false,
+    "_7": false,
+    "_8": true,
+    "_9": false,
+    "_10": true,
+    "_11": true,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": true,
+    "_16": false,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "PassiveTreePanelTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "Character"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 2
+    },
+    "_21": 0.19,
+    "_22": 0.66,
+    "_23": 0.19,
+    "_24": false
+  },
+  {
+    "Id": "Atlas",
+    "PassiveSkillGraph": "Metadata/AtlasSkillGraphs/AtlasSkillGraph",
+    "_2": 0,
+    "_3": 0.45,
+    "_4": 0.45,
+    "_5": 0.45,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "AtlasSkillTreeTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "Atlas"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 4
+    },
+    "_21": 0.45,
+    "_22": 0.45,
+    "_23": 0.45,
+    "_24": false
+  },
+  {
+    "Id": "EndgameMap",
+    "PassiveSkillGraph": "Metadata/AtlasSkillGraphs/EndgameMapLayoutGraph",
+    "_2": 0,
+    "_3": 0.19,
+    "_4": 0.7,
+    "_5": 0.19,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "AtlasSkillTreeTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "Atlas"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 4
+    },
+    "_21": 0.2,
+    "_22": 0.7,
+    "_23": 0.31,
+    "_24": false
+  },
+  {
+    "Id": "BrequelTree",
+    "PassiveSkillGraph": "Metadata/LeagueSkillGraphs/ChayulaTreePassiveSkillGraph",
+    "_2": 1,
+    "_3": 0.16,
+    "_4": 0.9,
+    "_5": 0.32,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "BrequelSkillTreeTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "BrequelSkillTree"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 8
+    },
+    "_21": 0.16,
+    "_22": 0.9,
+    "_23": 0.31,
+    "_24": true
+  },
+  {
+    "Id": "EndgameMapStandard",
+    "PassiveSkillGraph": "Metadata/AtlasSkillGraphs/EndgameMapLayoutGraphStandard",
+    "_2": 0,
+    "_3": 0.19,
+    "_4": 0.7,
+    "_5": 0.19,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "AtlasSkillTreeTitle"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "Atlas"
+    },
+    "_19": {
+      "RowIndex": 1
+    },
+    "_20": {
+      "RowIndex": 4
+    },
+    "_21": 0.2,
+    "_22": 0.7,
+    "_23": 0.31,
+    "_24": false
+  }
+]

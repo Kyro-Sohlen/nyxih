@@ -1,0 +1,175 @@
+{
+  "version": "3.27.0",
+  "game": "PoE 1",
+  "modules_run": [
+    "active_skill_types",
+    "characters",
+    "cost_types",
+    "default_monster_stats",
+    "flavour",
+    "gem_tags",
+    "item_classes",
+    "keywords",
+    "tags",
+    "game_constants",
+    "character_constants",
+    "stats",
+    "monsters",
+    "level_scaling",
+    "stat_translations",
+    "base_items",
+    "uniques",
+    "unique_details",
+    "mods",
+    "mods_by_base",
+    "skills",
+    "skill_gems",
+    "ascendancies",
+    "buffs",
+    "buff_visuals",
+    "audio",
+    "passives",
+    "timeless_jewels",
+    "jewel_slots",
+    "world_areas",
+    "essences",
+    "cluster_jewels",
+    "crafting_bench_options",
+    "enchantments",
+    "tattoos",
+    "pantheons",
+    "weapon_passive_skills"
+  ],
+  "modules_skipped": {
+    "damage_calculation_types": "DamageCalculationTypes is a PoE 2 table",
+    "minion_stats": "PoE 1 has no MinionStats table",
+    "attack_damage_scaling": "AttackSkillDamageScalingType and its value tables are PoE 2 tables",
+    "augments": "soul cores and runes are PoE 2 items (SoulCores)",
+    "endgame_maps": "EndgameMaps is the PoE 2 Atlas",
+    "liquid_emotions": "LiquidEmotionOutcomes is a PoE 2 table; PoE 1 anoints through BlightCraftingRecipes"
+  },
+  "modules_failed": {},
+  "tables": [
+    {
+      "table": "PlayerMinionIntrinsicStats",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "character_constants"
+      ]
+    },
+    {
+      "table": "ResistancePenaltyPerAreaLevel",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "level_scaling"
+      ]
+    },
+    {
+      "table": "MinionGemLevelScaling",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "level_scaling"
+      ]
+    },
+    {
+      "table": "GoldRespecPrices",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "level_scaling"
+      ]
+    },
+    {
+      "table": "UltimatumWagerTypes",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "stat_translations"
+      ]
+    },
+    {
+      "table": "SkillGemsForUniqueStat",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "stat_translations"
+      ]
+    },
+    {
+      "table": "PassiveKeystoneList",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "stat_translations"
+      ]
+    },
+    {
+      "table": "UniqueMagesLegacy",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "stat_translations",
+        "unique_details"
+      ]
+    },
+    {
+      "table": "ItemSpirit",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "base_items"
+      ]
+    },
+    {
+      "table": "ItemInherentSkills",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "base_items"
+      ]
+    },
+    {
+      "table": "UniqueGoldPrices",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "unique_details"
+      ]
+    },
+    {
+      "table": "UniqueOrigins",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "unique_details"
+      ]
+    },
+    {
+      "table": "ModGrantedSkills",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "mods"
+      ]
+    },
+    {
+      "table": "SupportGems",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "skill_gems"
+      ]
+    },
+    {
+      "table": "AscendancyPassiveSkillOverrides",
+      "status": "other game",
+      "detail": "a PoE 2 table",
+      "modules": [
+        "ascendancies"
+      ]
+    }
+  ]
+}

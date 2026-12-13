@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "Buttons",
+    "Menu": "Art/2DArt/UIImages/InGame/Mobile/Menus/TabMainSkillIcon",
+    "Name": "Main Skills"
+  },
+  {
+    "Id": "Targeted",
+    "Menu": "Art/2DArt/UIImages/InGame/Mobile/Menus/TabTargetedSkillIcon",
+    "Name": "Targetted Skills"
+  },
+  {
+    "Id": "Unbound",
+    "Menu": "Art/2DArt/UIImages/InGame/Mobile/Menus/TabMainUnboundSkillgem",
+    "Name": "Unbound Skills"
+  }
+]

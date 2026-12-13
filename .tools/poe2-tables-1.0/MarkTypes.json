@@ -1,0 +1,79 @@
+[
+  {
+    "Id": "SnipersMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "snipers_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "SnipersMark"
+    }
+  },
+  {
+    "Id": "FreezingMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "freezing_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "FreezingMark"
+    }
+  },
+  {
+    "Id": "VoltaicMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "voltaic_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "ThaumaturgistMark"
+    }
+  },
+  {
+    "Id": "WitchHunterMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "witch_hunter_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "WitchHunterMark"
+    }
+  },
+  {
+    "Id": "BloodhoundMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "hunters_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "HuntersMark"
+    }
+  },
+  {
+    "Id": "WolfMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "cross_slash_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "WolfCrossSlashMark"
+    }
+  },
+  {
+    "Id": "AssassinsMark",
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "assassins_mark"
+    },
+    "ActionType": {
+      "TableName": "ActionTypes",
+      "Id": "AssassinsMark"
+    }
+  }
+]

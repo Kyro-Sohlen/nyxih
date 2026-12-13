@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "Crusader",
+    "_1": 2,
+    "InfluencedItemIncrStat": {
+      "TableName": "Stats",
+      "Id": "monster_additional_crusader_item_drop_chance_%"
+    },
+    "MapIcon": "Art/2DItems/Maps/AtlasMapCrusader.dds",
+    "MapIcon2": "Art/2DItems/Maps/Atlas2Maps/New/Base13Crusader.dds"
+  },
+  {
+    "Id": "Eyrie",
+    "_1": 3,
+    "InfluencedItemIncrStat": {
+      "TableName": "Stats",
+      "Id": "monster_additional_eyrie_item_drop_chance_%"
+    },
+    "MapIcon": "Art/2DItems/Maps/AtlasMapRedeemer.dds",
+    "MapIcon2": "Art/2DItems/Maps/Atlas2Maps/New/Base13Redeemer.dds"
+  },
+  {
+    "Id": "Basilisk",
+    "_1": 4,
+    "InfluencedItemIncrStat": {
+      "TableName": "Stats",
+      "Id": "monster_additional_basilisk_item_drop_chance_%"
+    },
+    "MapIcon": "Art/2DItems/Maps/AtlasMapHunter.dds",
+    "MapIcon2": "Art/2DItems/Maps/Atlas2Maps/New/Base13Hunter.dds"
+  },
+  {
+    "Id": "Adjudicator",
+    "_1": 5,
+    "InfluencedItemIncrStat": {
+      "TableName": "Stats",
+      "Id": "monster_additional_adjudicator_item_drop_chance_%"
+    },
+    "MapIcon": "Art/2DItems/Maps/AtlasMapWarlord.dds",
+    "MapIcon2": "Art/2DItems/Maps/Atlas2Maps/New/Base13Warlord.dds"
+  }
+]

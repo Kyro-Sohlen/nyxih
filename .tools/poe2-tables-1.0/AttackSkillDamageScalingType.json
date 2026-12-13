@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "None"
+  },
+  {
+    "Id": "VeryLow"
+  },
+  {
+    "Id": "Low"
+  },
+  {
+    "Id": "MediumLow"
+  },
+  {
+    "Id": "Standard"
+  },
+  {
+    "Id": "High"
+  },
+  {
+    "Id": "VeryHigh"
+  },
+  {
+    "Id": "MediumHigh"
+  }
+]

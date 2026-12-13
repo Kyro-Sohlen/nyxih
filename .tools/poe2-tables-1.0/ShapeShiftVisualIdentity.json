@@ -1,0 +1,98 @@
+[
+  {
+    "Id": "Any",
+    "AOFile": "Metadata/Monsters/WereBear/WereBear.ao"
+  },
+  {
+    "Id": "WereBear",
+    "AOFile": "Metadata/Monsters/WereBear/WereBear.ao"
+  },
+  {
+    "Id": "WereWolf",
+    "AOFile": "Metadata/Monsters/WereWolf/WereWolf.ao"
+  },
+  {
+    "Id": "DemonForm",
+    "AOFile": "Metadata/Characters/Int/Forms/DemonForm/DemonForm.ao"
+  },
+  {
+    "Id": "WereWyvern",
+    "AOFile": "Metadata/Monsters/WereWyvern/WereWyvern.ao"
+  },
+  {
+    "Id": "WereTree",
+    "AOFile": "Metadata/Monsters/WereTree/WereTree.ao"
+  },
+  {
+    "Id": "MtxCrocWereBear",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereBearCrocodile/WereBearCrocodile.ao"
+  },
+  {
+    "Id": "MtxWerePandaBear",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereBearPanda/ShiftingWerePanda.ao"
+  },
+  {
+    "Id": "UniqueVesselOfWrath",
+    "AOFile": "Metadata/Monsters/WereBear/VesselOfWrathBalrog.ao"
+  },
+  {
+    "Id": "MtxWarbringerBear",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereBearWarbringer/Warbringer.ao"
+  },
+  {
+    "Id": "MtxSnappingTurtleWereWyvern",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWyvernSnappingTurtle/WereWyvernSnappingTurtle.ao"
+  },
+  {
+    "Id": "MtxSnakeWereWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWolfSnake/Snake_WereWolf.ao"
+  },
+  {
+    "Id": "MtxBatWereWyvern",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWyvernBat/WereWyvernBat.ao"
+  },
+  {
+    "Id": "MtxWereBoarBear",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereBearBoar/WereBoar.ao"
+  },
+  {
+    "Id": "MtxWerePolarBear",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WerePolarBear/WerePolarBear.ao"
+  },
+  {
+    "Id": "UniqueVaalExperimentWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWolfVaalExperiment/VaalWereWolfExpermient.ao"
+  },
+  {
+    "Id": "Centaur",
+    "AOFile": "Metadata/Pet/EdictRebirthCentaur/EdictRebirthCentaur.ao"
+  },
+  {
+    "Id": "CentaurFemale",
+    "AOFile": "Metadata/Pet/EdictRebirthCentaur/EdictRebirthCentaurFemale.ao"
+  },
+  {
+    "Id": "AvatarOfCorruption",
+    "AOFile": "Metadata/Characters/Int/Forms/DemonForm/DemonForm.ao"
+  },
+  {
+    "Id": "MtxSnowLeopardWereWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereLeopard/WereLeopard.ao"
+  },
+  {
+    "Id": "MtxEdictOfAshWyvern",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWyvernEdictofAsh/WereWyvernEdictofAsh.ao"
+  },
+  {
+    "Id": "MtxVaalChaosGodWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWolfVaalChaosGods/WereWolfVaalChaosGods.ao"
+  },
+  {
+    "Id": "MtxBlackCorvidWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWolfWarCorvid/WereWolfWarCorvidBlack.ao"
+  },
+  {
+    "Id": "MtxWhiteCorvidWolf",
+    "AOFile": "Metadata/Effects/Microtransactions/ShapeshiftSkin/WereWolfWarCorvid/WereWolfWarCorvidWhite.ao"
+  }
+]

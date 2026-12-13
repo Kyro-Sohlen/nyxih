@@ -1,0 +1,322 @@
+[
+  {
+    "Id": "BetterSellPrice",
+    "Description": "Item is overvalued by vendors"
+  },
+  {
+    "Id": "LuckyMods",
+    "Description": "Numeric modifier values are lucky\r\nHigh Level modifiers are more common"
+  },
+  {
+    "Id": "RandomModifier",
+    "Description": "Random effects revealed when resonator is fully socketed"
+  },
+  {
+    "Id": "CorruptEssence",
+    "Description": "Has a Corrupt Essence modifier"
+  },
+  {
+    "Id": "Duplicate",
+    "Description": "Creates a split copy"
+  },
+  {
+    "Id": "AbyssSocket",
+    "Description": "Has an Abyssal socket"
+  },
+  {
+    "Id": "VaalMod",
+    "Description": "Has a Vaal modifier"
+  },
+  {
+    "Id": "Sockets",
+    "Description": "More sockets\r\nCan have white sockets"
+  },
+  {
+    "Id": "LabryinthEnchant",
+    "Description": "Has a Labyrinth Enchantment"
+  },
+  {
+    "Id": "Quality",
+    "Description": "Improved Quality"
+  },
+  {
+    "Id": "MorePhysical",
+    "Description": "More Physical modifiers"
+  },
+  {
+    "Id": "MoreFire",
+    "Description": "More Fire modifiers"
+  },
+  {
+    "Id": "MoreCold",
+    "Description": "More Cold modifiers"
+  },
+  {
+    "Id": "MoreLightning",
+    "Description": "More Lightning modifiers"
+  },
+  {
+    "Id": "MoreChaos",
+    "Description": "More Chaos modifiers"
+  },
+  {
+    "Id": "MoreElemental",
+    "Description": "More Elemental modifiers"
+  },
+  {
+    "Id": "MoreBleedPoison",
+    "Description": "More Physical Ailment or Chaos Ailment modifiers"
+  },
+  {
+    "Id": "MoreLife",
+    "Description": "More Life modifiers"
+  },
+  {
+    "Id": "MoreDefences",
+    "Description": "More Defence modifiers"
+  },
+  {
+    "Id": "MoreCaster",
+    "Description": "More Caster modifiers"
+  },
+  {
+    "Id": "MoreAttack",
+    "Description": "More Attack modifiers"
+  },
+  {
+    "Id": "MoreMana",
+    "Description": "More Mana modifiers"
+  },
+  {
+    "Id": "MoreSpeed",
+    "Description": "More Speed modifiers"
+  },
+  {
+    "Id": "MoreMinionAura",
+    "Description": "More Minion, Aura or Curse modifiers"
+  },
+  {
+    "Id": "MoreGemLevel",
+    "Description": "More Gem modifiers"
+  },
+  {
+    "Id": "LessCaster",
+    "Description": "Fewer Caster modifiers"
+  },
+  {
+    "Id": "LessAttack",
+    "Description": "Fewer Attack modifiers"
+  },
+  {
+    "Id": "NoPhysical",
+    "Description": "No Physical modifiers"
+  },
+  {
+    "Id": "NoFire",
+    "Description": "No Fire modifiers"
+  },
+  {
+    "Id": "NoCold",
+    "Description": "No Cold modifiers"
+  },
+  {
+    "Id": "NoLightning",
+    "Description": "No Lightning modifiers"
+  },
+  {
+    "Id": "NoChaos",
+    "Description": "No Chaos modifiers"
+  },
+  {
+    "Id": "NoLife",
+    "Description": "No Life modifiers"
+  },
+  {
+    "Id": "NoDefences",
+    "Description": "No Defence modifiers"
+  },
+  {
+    "Id": "NoElemental",
+    "Description": "No Elemental modifiers"
+  },
+  {
+    "Id": "NoBleedPoison",
+    "Description": "No Physical Ailment or Chaos Ailment Modifiers"
+  },
+  {
+    "Id": "NoMana",
+    "Description": "No Mana modifiers"
+  },
+  {
+    "Id": "NoSpeed",
+    "Description": "No Speed modifiers"
+  },
+  {
+    "Id": "CorruptedImplicit",
+    "Description": "Corrupted\r\nHas a Corrupted implicit modifier"
+  },
+  {
+    "Id": "MoreCritical",
+    "Description": "More Critical modifiers"
+  },
+  {
+    "Id": "NoCritical",
+    "Description": "No Critical modifiers"
+  },
+  {
+    "Id": "MoreAttribute",
+    "Description": "More Attribute modifiers"
+  },
+  {
+    "Id": "NoAttribute",
+    "Description": "No Attribute modifiers"
+  },
+  {
+    "Id": "GreatlyMoreSpeed",
+    "Description": "Greatly more Speed modifiers"
+  },
+  {
+    "Id": "GreatlyMoreResistance",
+    "Description": "Greatly more Resistance modifiers"
+  },
+  {
+    "Id": "GreatlyMorePhysical",
+    "Description": "Greatly more Physical modifiers"
+  },
+  {
+    "Id": "GreatlyMoreMinion",
+    "Description": "Greatly more Minion modifiers"
+  },
+  {
+    "Id": "GreatlyMoreMana",
+    "Description": "Greatly more Mana modifiers"
+  },
+  {
+    "Id": "GreatlyMoreLightning",
+    "Description": "Greatly more Lightning modifiers"
+  },
+  {
+    "Id": "GreatlyMoreLife",
+    "Description": "Greatly more Life modifiers"
+  },
+  {
+    "Id": "GreatlyMoreGem",
+    "Description": "Greatly more Gem modifiers"
+  },
+  {
+    "Id": "GreatlyMoreFire",
+    "Description": "Greatly more Fire modifiers"
+  },
+  {
+    "Id": "GreatlyMoreElemental",
+    "Description": "Greatly more Elemental modifiers"
+  },
+  {
+    "Id": "GreatlyMoreDefences",
+    "Description": "Greatly more Defences modifiers"
+  },
+  {
+    "Id": "GreatlyMoreDamage",
+    "Description": "Greatly more Damage modifiers"
+  },
+  {
+    "Id": "GreatlyMoreCurse",
+    "Description": "Greatly more Curse modifiers"
+  },
+  {
+    "Id": "GreatlyMoreCritical",
+    "Description": "Greatly more Critical modifiers"
+  },
+  {
+    "Id": "GreatlyMoreCold",
+    "Description": "Greatly more Cold modifiers"
+  },
+  {
+    "Id": "GreatlyMoreChaos",
+    "Description": "Greatly more Chaos modifiers"
+  },
+  {
+    "Id": "GreatlyMoreCaster",
+    "Description": "Greatly more Caster modifiers"
+  },
+  {
+    "Id": "GreatlyMoreAura",
+    "Description": "Greatly more Aura modifiers"
+  },
+  {
+    "Id": "GreatlyMoreAttribute",
+    "Description": "Greatly more Attribute modifiers"
+  },
+  {
+    "Id": "GreatlyMoreAttack",
+    "Description": "Greatly more Attack modifiers"
+  },
+  {
+    "Id": "GreatlyMoreAilment",
+    "Description": "Greatly more Ailment modifiers"
+  },
+  {
+    "Id": "NoResistance",
+    "Description": "No Resistance modifiers"
+  },
+  {
+    "Id": "NoMinion",
+    "Description": "No Minion modifiers"
+  },
+  {
+    "Id": "NoGem",
+    "Description": "No Gem modifiers"
+  },
+  {
+    "Id": "NoDamage",
+    "Description": "No Damage modifiers"
+  },
+  {
+    "Id": "NoCurse",
+    "Description": "No Curse modifiers"
+  },
+  {
+    "Id": "NoCaster",
+    "Description": "No Caster modifiers"
+  },
+  {
+    "Id": "NoAura",
+    "Description": "No Aura modifiers"
+  },
+  {
+    "Id": "NoAttack",
+    "Description": "No Attack modifiers"
+  },
+  {
+    "Id": "NoAilment",
+    "Description": "No Ailment modifiers"
+  },
+  {
+    "Id": "MoreResistance",
+    "Description": "More Resistance modifiers"
+  },
+  {
+    "Id": "MoreMinion",
+    "Description": "More Minion modifiers"
+  },
+  {
+    "Id": "MoreGem",
+    "Description": "More Gem modifiers"
+  },
+  {
+    "Id": "MoreDamage",
+    "Description": "More Damage modifiers"
+  },
+  {
+    "Id": "MoreCurse",
+    "Description": "More Curse modifiers"
+  },
+  {
+    "Id": "MoreAura",
+    "Description": "More Aura modifiers"
+  },
+  {
+    "Id": "MoreAilment",
+    "Description": "More Ailment modifiers"
+  }
+]

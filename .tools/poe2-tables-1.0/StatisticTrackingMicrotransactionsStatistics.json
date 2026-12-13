@@ -1,0 +1,5601 @@
+[
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPedometerRing"
+    },
+    "_1": 0,
+    "_2": 0,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingRing/TrackingRingFootstepsIcon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 0,
+    "_2": 1,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 1,
+    "_2": 2,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 2,
+    "_2": 6,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 3,
+    "_2": 4,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeMagicToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 4,
+    "_2": 7,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 5,
+    "_2": 16,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyCorrupt"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 6,
+    "_2": 8,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 7,
+    "_2": 9,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyModValues"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 8,
+    "_2": 36,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRemoveMod"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 9,
+    "_2": 5,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeRandomly"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 11,
+    "_2": 37,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers3"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 12,
+    "_2": 38,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers4"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 13,
+    "_2": 39,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers5"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 14,
+    "_2": 40,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGemQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 15,
+    "_2": 41,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFlaskQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 17,
+    "_2": 138,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFractureRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 16,
+    "_2": 141,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyHinekorasLock"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesPilferingRing"
+    },
+    "_1": 10,
+    "_2": 19,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyDuplicate"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 0,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 1,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 2,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 4,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 5,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    },
+    "_1": 6,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 0,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 1,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 2,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 4,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 5,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    },
+    "_1": 6,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 0,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 1,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 2,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 4,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 5,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    },
+    "_1": 6,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 0,
+    "_2": 22,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 1,
+    "_2": 23,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 2,
+    "_2": 24,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 3,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 4,
+    "_2": 22,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 5,
+    "_2": 23,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 6,
+    "_2": 24,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    },
+    "_1": 7,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialmasterHideoutDecoration"
+    },
+    "_1": 0,
+    "_2": 26,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialmasterHideoutDecoration"
+    },
+    "_1": 1,
+    "_2": 27,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialmasterHideoutDecoration"
+    },
+    "_1": 2,
+    "_2": 26,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialmasterHideoutDecoration"
+    },
+    "_1": 3,
+    "_2": 27,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRotShamanHelmet"
+    },
+    "_1": 0,
+    "_2": 31,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/RotShamanKillCounter/RotShamanKillTrackerIcon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRotShamanHelmet"
+    },
+    "_1": 1,
+    "_2": 31,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/RotShamanKillCounter/RotShamanKillTrackerIcon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHunting"
+    },
+    "_1": 0,
+    "_2": 28,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollNormalMonsters",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHunting"
+    },
+    "_1": 1,
+    "_2": 29,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollMagicMonsters",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHunting"
+    },
+    "_1": 2,
+    "_2": 30,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollRareMonsters",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHunting"
+    },
+    "_1": 3,
+    "_2": 31,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollUniqueMonsters",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 0,
+    "_2": 32,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollArbiterofAsh",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumArbiterOfAshPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 20,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 1,
+    "_2": 33,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollXesh",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumXeshPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 21,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 2,
+    "_2": 34,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollOlroth",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumOlrothPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 22,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 3,
+    "_2": 35,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollKingintheMists",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumKingInTheMistsPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 23,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 4,
+    "_2": 134,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollArbiterofDivinity",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumArbiterOfDivinityPinnacleBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 24,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 5,
+    "_2": 135,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollEshTul",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumTulAndEshPinnacleBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 25,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 6,
+    "_2": 136,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollTangmazu",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumTangmazuPinnacleBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 26,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofHeadhunting"
+    },
+    "_1": 7,
+    "_2": 137,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollWendigo",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticLabelNumWendigoPinnacleBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 27,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofBounty"
+    },
+    "_1": 0,
+    "_2": 45,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollGold",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofTreasures"
+    },
+    "_1": 0,
+    "_2": 46,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollUniqueItems",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 0,
+    "_2": 47,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumTrialMasterBossKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 1,
+    "_2": 48,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncountersFailed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 2,
+    "_2": 49,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncountersSucceeded"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 3,
+    "_2": 50,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncounterWavesCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 4,
+    "_2": 47,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumTrialMasterBossKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 5,
+    "_2": 48,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncountersFailed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 6,
+    "_2": 49,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncountersSucceeded"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTrialofChaosHideoutDecoration"
+    },
+    "_1": 7,
+    "_2": 50,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUltimatumEncounterWavesCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 0,
+    "_2": 51,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleBreach"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 1,
+    "_2": 52,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleAbyss"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 2,
+    "_2": 53,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleExpedition"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 3,
+    "_2": 54,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleHarvest"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 4,
+    "_2": 55,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleLegion"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 5,
+    "_2": 56,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleSettlers"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 6,
+    "_2": 57,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleDelirium"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 7,
+    "_2": 50,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleUltimatum"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 8,
+    "_2": 58,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleBlight"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 9,
+    "_2": 59,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleRitual"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 10,
+    "_2": 51,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleBreach"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 11,
+    "_2": 52,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleAbyss"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 12,
+    "_2": 53,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleExpedition"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 13,
+    "_2": 54,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleHarvest"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 14,
+    "_2": 55,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleLegion"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 15,
+    "_2": 56,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleSettlers"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 16,
+    "_2": 57,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleDelirium"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 17,
+    "_2": 50,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleUltimatum"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 18,
+    "_2": 58,
+    "_4": false,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleBlight"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    },
+    "_1": 19,
+    "_2": 59,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionHallowedCryptMapDeviceTrackedStatisticTitleRitual"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCatarinaHelmet"
+    },
+    "_1": 0,
+    "_2": 60,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCatarinaHelmet"
+    },
+    "_1": 1,
+    "_2": 60,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCatarinaHelmet"
+    },
+    "_1": 2,
+    "_2": 61,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumDeaths"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCatarinaHelmet"
+    },
+    "_1": 3,
+    "_2": 61,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumDeaths"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 0,
+    "_2": 62,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssMonsters",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssalMonstersKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 1,
+    "_2": 63,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssPits",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssPitsClosed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 2,
+    "_2": 64,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollCommanders",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssBossComandersKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 3,
+    "_2": 65,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssVessels",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumTheVesselPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 4,
+    "_2": 66,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssUberVessels",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumTheVesselUberPinnacleBossKilled"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 5,
+    "_2": 67,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssWellItems",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumItemsThrownIntoAbyssalWell"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofAbysses"
+    },
+    "_1": 6,
+    "_2": 68,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollAbyssDepths",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssalDepthsEntered"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianSkullHelmet"
+    },
+    "_1": 0,
+    "_2": 52,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssPitsClosed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianSkullHelmet"
+    },
+    "_1": 1,
+    "_2": 52,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumAbyssPitsClosed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 0,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 1,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 2,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 3,
+    "_2": 42,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 4,
+    "_2": 43,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    },
+    "_1": 5,
+    "_2": 44,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 0,
+    "_2": 45,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumLootedGold"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 1,
+    "_2": 69,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentGambling"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 2,
+    "_2": 70,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentRespec"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 3,
+    "_2": 71,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentPlayerToPlayerTrade"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 4,
+    "_2": 45,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumLootedGold"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 5,
+    "_2": 69,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentGambling"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 6,
+    "_2": 70,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentRespec"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutTreasurer"
+    },
+    "_1": 7,
+    "_2": 71,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentPlayerToPlayerTrade"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    },
+    "_1": 0,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    },
+    "_1": 1,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 0,
+    "_2": 72,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionRoomsPlaced",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionRoomsPlaced"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 1,
+    "_2": 73,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionTemplesOpened",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionTemplesOpened"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 2,
+    "_2": 74,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionLargestTemple",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleIncursionLargestTemple"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 2,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 3,
+    "_2": 75,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionMedallions",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionBloodSoakedMedallionsUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 4,
+    "_2": 76,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionRewardRooms",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionRewardRoomsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 5,
+    "_2": 77,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionArchitect",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionArchitectKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofIncursion"
+    },
+    "_1": 6,
+    "_2": 78,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIncursionAtziri",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumIncursionAtziriKills"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 0,
+    "_2": 79,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 1,
+    "_2": 80,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 2,
+    "_2": 81,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 3,
+    "_2": 82,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeMagicToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 4,
+    "_2": 83,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 5,
+    "_2": 84,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyCorrupt"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 6,
+    "_2": 85,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 7,
+    "_2": 86,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyModValues"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 8,
+    "_2": 87,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRemoveMod"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 9,
+    "_2": 88,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeRandomly"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 11,
+    "_2": 90,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers3"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 12,
+    "_2": 91,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers4"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 13,
+    "_2": 92,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers5"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 14,
+    "_2": 93,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGemQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 15,
+    "_2": 94,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFlaskQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 17,
+    "_2": 139,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFractureRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 16,
+    "_2": 142,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyHinekorasLock"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCrafting"
+    },
+    "_1": 10,
+    "_2": 89,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyDuplicate"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutWhiteFrogHideoutDecoration"
+    },
+    "_1": 0,
+    "_2": 84,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumVaalOrbUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutWhiteFrogHideoutDecoration"
+    },
+    "_1": 1,
+    "_2": 84,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumVaalOrbUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutBlackFrogHideoutDecoration"
+    },
+    "_1": 0,
+    "_2": 83,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumChaosOrbUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutBlackFrogHideoutDecoration"
+    },
+    "_1": 1,
+    "_2": 83,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumChaosOrbUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutGoldFrogHideoutDecoration"
+    },
+    "_1": 0,
+    "_2": 81,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumOrbOfAlchemyUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutGoldFrogHideoutDecoration"
+    },
+    "_1": 1,
+    "_2": 81,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumOrbOfAlchemyUsed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 0,
+    "_2": 95,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumMagicItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 1,
+    "_2": 96,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumRareItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 2,
+    "_2": 97,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUniqueItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 3,
+    "_2": 95,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumMagicItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 4,
+    "_2": 96,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumRareItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "_1": 5,
+    "_2": 97,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumUniqueItemsIdentified"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 0,
+    "_2": 98,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 1,
+    "_2": 99,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToMagic"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 2,
+    "_2": 100,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 3,
+    "_2": 101,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeMagicToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 4,
+    "_2": 102,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 5,
+    "_2": 103,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyCorrupt"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 6,
+    "_2": 104,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyAddModToRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 7,
+    "_2": 105,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyModValues"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 8,
+    "_2": 106,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRemoveMod"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 9,
+    "_2": 107,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyUpgradeRandomly"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 11,
+    "_2": 109,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers3"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 12,
+    "_2": 110,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers4"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 13,
+    "_2": 111,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyRerollSocketNumbers5"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 14,
+    "_2": 112,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGemQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 15,
+    "_2": 113,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFlaskQuality"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 17,
+    "_2": 140,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyFractureRare"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 16,
+    "_2": 143,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyHinekorasLock"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofPeddling"
+    },
+    "_1": 10,
+    "_2": 108,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyDuplicate"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 10,
+    "_2": 115,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount2",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 11,
+    "_2": 116,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount3",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 12,
+    "_2": 117,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount4",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 13,
+    "_2": 118,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount5",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 14,
+    "_2": 119,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount6",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 15,
+    "_2": 120,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount7",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": true
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 16,
+    "_2": 121,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount8",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 17,
+    "_2": 122,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount9",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 18,
+    "_2": 123,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/RunesAmount10",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 0,
+    "_2": 114,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollRune",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionRemnantsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": true
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 1,
+    "_2": 125,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollExpeditionCompleted",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": true,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 2,
+    "_2": 126,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollLogbook",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionLogbooksCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 3,
+    "_2": 127,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollIslands",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionIslandsDiscovered"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 4,
+    "_2": 133,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollStarfallKnightBoss",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionStarfallKnightBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 28,
+    "_11": true,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 5,
+    "_2": 130,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollMedved",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionMedvedBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 29,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 6,
+    "_2": 129,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollVorana",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionVoranaBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 30,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 7,
+    "_2": 131,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollUhtred",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionUhtredBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 31,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 8,
+    "_2": 34,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollOlroth",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionOlrothBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 22,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExpeditions"
+    },
+    "_1": 9,
+    "_2": 132,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollCyclopsSpider",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumExpeditionAbberationBossesDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 32,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 0,
+    "_2": 144,
+    "_4": false,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryEldritch",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 1,
+    "_2": 145,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryDemon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 2,
+    "_2": 146,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryConstruct",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 3,
+    "_2": 147,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryUndead",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 4,
+    "_2": 148,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryBeasts",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 5,
+    "_2": 149,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryHumanoid",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 6,
+    "_2": 144,
+    "_4": false,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryEldritch",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 7,
+    "_2": 145,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryDemon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 8,
+    "_2": 146,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryConstruct",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 9,
+    "_2": 147,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryUndead",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 10,
+    "_2": 148,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryBeasts",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "_1": 11,
+    "_2": 149,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/MonsterCategoryHumanoid",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 0,
+    "_2": 22,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 1,
+    "_2": 23,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 2,
+    "_2": 24,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 3,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 4,
+    "_2": 22,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 5,
+    "_2": 23,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 6,
+    "_2": 24,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    },
+    "_1": 7,
+    "_2": 25,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 0,
+    "_2": 150,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "VaultKeyWorld_"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 1,
+    "_2": 151,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/EssenceTabIcon",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 2,
+    "_2": 152,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "TowerAugmentGeneric_"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 3,
+    "_2": 153,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "RuneEnhance"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 4,
+    "_2": 154,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "SoulCoreSpecial11"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 5,
+    "_2": 155,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "IdolPanther"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 6,
+    "_2": 156,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "AbyssEndgameTicketCurrency"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": true
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 7,
+    "_2": 157,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingScrollLineageGem",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 8,
+    "_2": 158,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "UncutSkillGem"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 9,
+    "_2": 159,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "UncutSupportGem"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofExoticItems"
+    },
+    "_1": 10,
+    "_2": 160,
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyOmenOnAnnulRemoveSuffixes"
+    },
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 0,
+    "_2": 45,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumLootedGold"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 1,
+    "_2": 69,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentGambling"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 2,
+    "_2": 70,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentRespec"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 3,
+    "_2": 71,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentPlayerToPlayerTrade"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 4,
+    "_2": 45,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumLootedGold"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 5,
+    "_2": 69,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentGambling"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 6,
+    "_2": 70,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentRespec"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/Hideout/HideoutMobBossTrader"
+    },
+    "_1": 7,
+    "_2": 71,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MicrotransactionTrackedStatisticTitleNumGoldSpentPlayerToPlayerTrade"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "CurrentLeagueCategoryOnly"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 0,
+    "_2": 161,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 1,
+    "_2": 162,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingUniqueMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumUniqueMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 2,
+    "_2": 163,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingPlayerHideouts",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumPlayerHideoutsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 3,
+    "_2": 164,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingTowers",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumTowersCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 4,
+    "_2": 165,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingCorruptedBiomes",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumCorruptedBiomesCleansed"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 5,
+    "_2": 182,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingGrassMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumGrassMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 6,
+    "_2": 166,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingWaterMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumWaterMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": true,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 7,
+    "_2": 167,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingDesertMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumDesertMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 8,
+    "_2": 168,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingSwampMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumSwampMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 9,
+    "_2": 169,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingMountainMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumMountainMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 10,
+    "_2": 170,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingForestMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumForestMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofCartography"
+    },
+    "_1": 11,
+    "_2": 171,
+    "_4": true,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/TrackingScrolls/TrackingCityMaps",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumCityMapsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 0,
+    "_2": 172,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorSuppliesAttained"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 1,
+    "_2": 173,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorTroopsRecruited"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 2,
+    "_2": 174,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorTroopsPerished"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 3,
+    "_2": 175,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorMissionsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 4,
+    "_2": 176,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorCastleLordsDefeated"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 5,
+    "_2": 177,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorHuntingGroundsCompleted"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 6,
+    "_2": 178,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorCastlesTaken"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 7,
+    "_2": 179,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorMaxCastlesHeldAtOnce"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 8,
+    "_2": 180,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorSuppliesSpent"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  },
+  {
+    "StatisticTrackingMtx": {
+      "TableName": "StatisticTrackingMicrotransactions",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTrackingScrollofConquest"
+    },
+    "_1": 9,
+    "_2": 181,
+    "_4": true,
+    "Icon": "",
+    "_6": false,
+    "Description": {
+      "TableName": "ClientStrings2",
+      "Id": "MtxStatisticsNumConquerorGoldSpentOnWarEffort"
+    },
+    "CounterType": {
+      "TableName": "StatisticTrackingMicrotransactionCounterType",
+      "Id": "Normal"
+    },
+    "_9": 0,
+    "_10": 43,
+    "_11": false,
+    "_12": false
+  }
+]

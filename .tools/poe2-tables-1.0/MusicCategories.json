@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "Boss",
+    "Name": "Boss Fights",
+    "Order": 6,
+    "_3": false
+  },
+  {
+    "Id": "Town",
+    "Name": "Encampments",
+    "Order": 7,
+    "_3": true
+  },
+  {
+    "Id": "Act1",
+    "Name": "Act I",
+    "Order": 0,
+    "_3": false
+  },
+  {
+    "Id": "Act2",
+    "Name": "Act II",
+    "Order": 1,
+    "_3": false
+  },
+  {
+    "Id": "Act3",
+    "Name": "Act III",
+    "Order": 2,
+    "_3": false
+  },
+  {
+    "Id": "Act4",
+    "Name": "Act IV",
+    "Order": 3,
+    "_3": false
+  },
+  {
+    "Id": "Map",
+    "Name": "Unique Maps",
+    "Order": 8,
+    "_3": false
+  },
+  {
+    "Id": "Expansions",
+    "Name": "Expansions",
+    "Order": 9,
+    "_3": false
+  },
+  {
+    "Id": "Other",
+    "Name": "Other",
+    "Order": 10,
+    "_3": false
+  },
+  {
+    "Id": "Hideouts",
+    "Name": "Hideouts",
+    "Order": 11,
+    "_3": false
+  },
+  {
+    "Id": "Ascendancy",
+    "Name": "Ascendancy",
+    "Order": 12,
+    "_3": false
+  }
+]

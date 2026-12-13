@@ -1,0 +1,9380 @@
+[
+  {
+    "Id": 0,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarMolten"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarMoltenSmall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenProjectileImpactSmall"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 2,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarDoedreBlood"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MortarBloodImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 10,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 3,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FireElementalMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FireElementalMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 4,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MalachaiMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MalachaiMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 5,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarMoltenSmall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenProjectileImpactSmall"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 6,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RunicMonsterMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "RunicMonsterMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 7,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarLightning"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 8,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 9,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BoneMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 10,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ArakaaliMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ArakaaliMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 11,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarDoedreBloodTriggerBubbles"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MortarBloodImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 12,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ClockworkGolemLightningMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ClockworkGolemLightningMortarExplode"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 13,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrioMortarRed"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 14,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrioMortarPurple"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 15,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ObsidianMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 16,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ObsidianMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 17,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssBoneHuskMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 18,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssGrubBasicMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssGrubMortarExplode"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": true,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 19,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ElderGuardianGoldWeaponThrow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ElderGuardianHolyWeaponImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 20,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ObsidianMortar2"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 21,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ObsidianMortar3"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 22,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssTotemMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssTotemMortar"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 23,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/UndyingMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 24,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/UndyingMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 25,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PhysicalReflectMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "PhysicalReflectMortarAoe"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 26,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ElementalReflectMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ElementalReflectMortarAoe"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 27,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ElderGuardianChaosStrafeCombo"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ElderGuardianChaosComboArrowImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 28,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssBoneHuskMortarLich"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 29,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssTotemMortar2"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssTotemMortar"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 30,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiarySpiderBossSpitMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BestiarySpiderBossSpitMortar"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 31,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryKiwethCorpseMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 32,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryDesecrateMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MortarBloodImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 33,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FlameBileMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FlameBileMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 34,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionPhysicalMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IncursionVaalMortarPhysicalImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 35,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionNovasoulFireMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileLightning"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IncursionNovasoulFireMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 36,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionSwordMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalIncursionSwordImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 37,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionGrenadeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 38,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionGrenadeMortarSecondary"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 50,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 39,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Trap"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 40,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionNovasoulLightningMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileLightning"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IncursionNovasoulLightningMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 41,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncursionNovasoulFireMortarDelayed"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileCold"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IncursionNovasoulFireMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 42,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveFlareMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 43,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveDynamiteMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 44,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonkeyBomb"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 45,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMinionMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 46,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveFlareMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "Throw"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 47,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssTotemMortarDelve"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssTotemMortar"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 48,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveAbyssCrystalMineMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 50,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 49,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveMonkeyMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 50,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MachinariumBossSprayIce"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MachinariumBarrageCold"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 51,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MachinariumBossSprayLightning"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MachinariumBarrageLightning"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 52,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MachinariumBossSprayFire"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MachinariumBarrageFire"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 53,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarBloodGuard"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactBloodGuard"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 54,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarFaithGuard"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactFaithGuard"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 55,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ScavengerFireMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "Throw"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ScavengerFireMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 56,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EinharGrenadeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 57,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EinharGrenadeMortarSecondary"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 50,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 58,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarCelestial"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactCelestial"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 59,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalNetMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 60,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalScientistGrenadeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 61,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalGraviciusMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalGraviciusProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 62,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalAislinBombs"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 63,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalThaneMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalThaneMortarImpact"
+    },
+    "_4": 20,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 2,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 64,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalSkeletonCannonMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalSkeletonCannonMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 65,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRikerClusterBombSecondary"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalRikerBombArrowSecondaryExplosion"
+    },
+    "_4": 50,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 66,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRikerClusterBomb"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 67,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalKeemaMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalKeemaMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 68,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CatarinaCarpetMortarProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CatarinaCarpetMortarImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 69,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRikerArcBomb"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileLightning"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 70,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisGuardianMortar1"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisGuardian3MortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 71,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisFinalBossMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisGuardian3MortarImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 72,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisDroneMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisDroneCrashEffect"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 73,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisPhysicalMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 74,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisRibbonMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisRibbonLargeMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 75,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisRibbonMassMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisRibbonLargeMortarImpactSmall"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 76,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisWalkerMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisWalkerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 11,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 77,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SynthesisWyvernMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisWyvernMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 78,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarDemonic"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactDemonic"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 79,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionTemplarBossNetMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 80,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionKaruiHyrriMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LegionKaruiHyrriMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 11,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 81,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalAislinBombs"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisWalkerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 82,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionKaruiCleaveMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LegionKaruiSergeantMortarImpact"
+    },
+    "_4": 25,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 83,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionKaruiHyrriTeleportMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LegionKaruiHyrriSubmergeEmergeMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 18,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 84,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionVaalSergeantWeaponThrow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LegionVaalSergeantThrowImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 85,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionVaalViperSnakeProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 86,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionMarakethSergeantMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 87,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionMarakethSergeantMortarArrow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 88,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionMarakethGeneralMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "LegionMarakethGeneralMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 89,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarEmpyrean"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactEmpyrean"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 90,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PhysicalReflectMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "PhysicalReflectMortarAoe"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 91,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightModFireOnDeath"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BlightModFireOnDeathImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 92,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightModColdOnDeath"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 93,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightZombieBossDaemonMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalSkeletonCannonMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 94,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightPyromancerFireElementalMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FireElementalMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 95,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightSnakePoisonMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ElderGuardianCausticMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 96,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlightModFireOnDeath"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BlightModFireOnDeathImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 97,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarPolarisWhite"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactPolarisWhite"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 98,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BirdmanBloodBall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 99,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileOrionCarpetMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalSkeletonCannonMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 100,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AxisGeneralMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BetrayalKeemaMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 101,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileCrusaderSisterMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CrusaderInfluenceMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 9,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 102,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MerveilSeaWitchMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileLightning"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MerveilMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 103,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MatriachMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MatriachMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 105,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileBasiliskShoulderSnakeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BasiliskShoulderSnakeMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 106,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskSnakeTasterMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BasiliskTasterPrimaryMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 107,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskSnakeTasterMortarSecondary"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BasiliskTasterSecondaryMortarImpact"
+    },
+    "_4": 20,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 109,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasEyrieArcherMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "EyrieSeraphArcherMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 110,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasEyrieKiwethMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "EyrieKiwethMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 112,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasWarlordGladiatorWeaponThrow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AtlasAdjudicatorGladiatorMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 113,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionDemonPhysWeaponToss"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionDemonPhysWeaponTossImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 4,
+    "_10": 20,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 114,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 115,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionBossPhysSprayMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionBossPhysProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": -50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 116,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionBossLightningGigaBallGT"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 400,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 117,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionMinionVomitChunk"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 10,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 118,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionLightningFlailProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionLightningDemonFlailBallImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": -50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 119,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionCorpseMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 120,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionMinionDeathSpike"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": true,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 121,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarDragonHunter"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactDragonHunter"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 122,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarStygian"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactStygian"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 123,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarGlimmerwood"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactGlimmerwood"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 124,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestRegurgitatorMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestRegurgitatorDeathMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 125,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestGrubProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestGrubProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 126,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestSpiderWebProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 127,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestBlackStriderMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestBlackStriderMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 128,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestBlackStriderMassMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestBlackStriderMassMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 129,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestMinerLanternMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestLanternMinerMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 130,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestMonkeyBombMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 131,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestSpikerSpikeProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestSpikerSpikeImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 100,
+    "_12": true,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 132,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RiverBossWaterMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardCold"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 133,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestChieftainVolatileProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestChieftainVolatileMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 3,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 134,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestSandspitterMortarProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 135,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestShieldCrabWaterMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 136,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestInsectSpawnerSporeBarrageMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestInsectSpawnerSporeBarrageImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 137,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestChieftainMoltenStrikeChunk"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HarvestChieftainMoltenProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 138,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IceFissureGeyserMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 139,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ThaumaturgyVatProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ThaumaturgyVatMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 140,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IcedSaplingPermafrostMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AfflictionSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 141,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistCultistCanisterRed"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 142,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistCultistCanisterYellow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 143,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistCultistCanisterGreen"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 144,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarDarkwood"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactDarkwood"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 145,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistBridgeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 1,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 146,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTorchBombMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 147,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTorchOilVase"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 20,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 148,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTrapperVolatileMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 149,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTorchBombMortarLightning"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 150,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistDriverThrowDemoCharge"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistDriverDemoChargeImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 151,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTrapperLightningGridMine"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 152,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistIslaMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistIslaMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 300,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 153,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugTrapperEnsnaringTotemMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 1,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 154,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretDamageMortarMilitary"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistTurretMilitaryImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 155,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretNetMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 156,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistRobotClockworkGolemMortarProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistRobotClockworkGolemMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 157,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretDamageMortarRobot"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistTurretRobotImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 158,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretDamageMortarCultist"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistTurretScienceImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 159,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretDamageMortarThug"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistTurretThugImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 160,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretNetMortarRobot"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 161,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretTarMortarThug"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 162,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTurretTarMortarCultist"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 163,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistAdmiralDashMortars"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistAdmiralMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 164,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistFreidrichGroundMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistFreidrichGroundMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 165,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistFreidrichGroundMortar2"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistFreidrichGroundMortarImpact2"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 11,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 166,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistFreidrichGroundMortar3"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistFreidrichGroundMortarImpact3"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 167,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerBullFireball"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SpikerBullMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 26,
+    "_11": 67,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 168,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IceSaplingOrbMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IceSaplingOrbMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 169,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SwampBehemothMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SwampBehemothMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 170,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IceSaplingOrbMortarBlood"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "IceSaplingOrbMortarImpactBlood"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 171,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarMoltenGroundLava"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenProjectileImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 172,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RitualMiniMeteor"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualMiniMeteorImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 173,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionMortarDespair"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HeraldOfAgonyMortarImpactDespair"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 174,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneMortarStandalonePhysBreachBoss"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BoneMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 175,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/UltimatumSerpentMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 176,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/UltimatumSerpentMortarRuin"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 177,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrialmasterFireMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "TrialmasterFireMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 13,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 178,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrialmasterColdMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "TrialmasterColdMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 13,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 179,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrialmasterLightningMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "TrialmasterLightningMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 13,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 180,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrialmasterSpikeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "TrialmasterSpikeMortarExplode"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 181,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/WaterElementalMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "WaterElementalMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 182,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/WaterElementalMetaMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 183,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SandspitterMortarProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 184,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SandspitterMortarProjectileFire"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 185,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SandspitterMortarProjectileCold"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 186,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SandspitterMortarProjectileLightning"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 187,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SandspitterMortarProjectileChaos"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 188,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionTujenGrenadeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 189,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapeFleshPustule"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 0,
+    "_12": true,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 190,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapeDemonBossSiphonProj"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HellscapeDemonBossMortarImpactSmall"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 193,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapeDemonEliteTripleMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HellscapeDemonEliteTripleMortarImpact"
+    },
+    "_4": 30,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 197,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CleansingFodder1Mortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MagmaHarpyMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 11,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MagmaHarpyMortarBounce"
+    },
+    "_17": 7,
+    "_18": 0.7,
+    "_19": 0.7,
+    "_20": 1.1,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 198,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CleansingBossBugBomb"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CleansingBossBugBombImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 199,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DoomBossVomitChunk"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "DoomBossVomitImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 200,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ArchnemesisBombardierMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ArchnemesisBombardierImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "_23": ""
+  },
+  {
+    "Id": 201,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DoomBossVomitChunklet"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "DoomBossVomitChunkletImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 202,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MortarDoedreBloodVariableRange"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MortarBloodImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 10,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 203,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CleansingFodder1SanctumMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SanctumHarpyMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": -50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AtlasInvadersCleansingFodder1MortarBounce"
+    },
+    "_17": 7,
+    "_18": 0.7,
+    "_19": 1.4,
+    "_20": 1.4,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 204,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SanctumCandleProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SanctumCandleMortarImpact"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 14,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 205,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SanctumThugTorchBombMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 206,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SanctumThugTrapperVolatileMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1000,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HuhuGrubLarvaeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "HuhuGrubLarvaeBasicMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": true,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1001,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FungalArtilleryMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpward"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FungalArtilleryMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1002,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerAcidMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerAcidMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 20,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1003,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 17,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1004,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerAcidMortarSmall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerAcidMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1005,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EinharPheremones"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpwardChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "EinharCrowbellMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1006,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerGoopMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerGoopMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1007,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 17,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1008,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DemonVineMortarTotemMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerGoopMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": true,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1009,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdVomitMortarSmall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 17,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1010,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdVomitMortarMedium"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 17,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1011,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdVomitMortarLarge"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MudBurrowerMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 17,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1012,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BaronBloodWallMortarSmall"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BaronBloodWallMortarImpactSmall"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1013,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BaronBloodWallMortarMedium"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BaronBloodWallMortarImpactMedium"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 9,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1014,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BaronBloodWallMortarLarge"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BaronBloodWallMortarImpactLarge"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1015,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VultureRegurgitatorMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VultureRegurgitateImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1016,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MundaneMagiMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MagiMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "MagiMortarImpact"
+    },
+    "_23": "aux_projectile"
+  },
+  {
+    "Id": 1017,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeartseekerBloodMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpward"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 20,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1018,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlackStriderWebProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1019,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlackStriderWebProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1020,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ShellMonsterDeathMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ShellMonsterDeathMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 4,
+    "_11": 100,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1021,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AcolyteMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MarAcolyteMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1022,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PitifulSkullMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "PitifulSkullMortar"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1024,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RamGiantMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileUpward"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": -25,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1025,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpike"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": -20,
+    "_12": true,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1026,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpikeChrome"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": -20,
+    "_12": true,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1027,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeball"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1028,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeballSpikes"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 15,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1029,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RamGiantWheel"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1032,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BaneSaplingMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1033,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalSavageThrownSpear"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 100,
+    "_12": true,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1034,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CannibalShamanSwampMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CannibalShamanSwampMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1035,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuadrillaRock"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1036,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChimeraPoisonMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ChimeraBossPoisonImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 100,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1037,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalConstructSkitterbotGrenade"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 20,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.9,
+    "_20": 1.2,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1038,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneRabbleLightningMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BoneRabbleLightningImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 600,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BoneRabbleLightningBounce"
+    },
+    "_17": 6,
+    "_18": 0.9,
+    "_19": 0.9,
+    "_20": 0.9,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1039,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/UndeadVaalGuardGrenade"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "UndeadVaalGuardGrenadeExplosion"
+    },
+    "_4": 5,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.75,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1040,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpittingSnakeSpit"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SpittingSnakeVomitMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "ConstrictorCorpseMortarCollisionImpact"
+    },
+    "_23": "aux_mortar_01"
+  },
+  {
+    "Id": 1041,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ConstrictorCorpseMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "ConstrictorCorpseMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "ConstrictorCorpseMortarCollisionImpact"
+    },
+    "_23": "aux_mortar_01"
+  },
+  {
+    "Id": 1042,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CrazySnakeLadyFlask"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CrazySnakeLadyFlaskImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1043,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CrazySnakeLadySnakeSpit"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CrazySnakeLadySnakeSpitImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1044,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CrazySnakeLadySnakeSpitCharged"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CrazySnakeLadySnakeSpitChargedImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1045,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpittingSnakeVomitMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SpittingSnakeVomitMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1046,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGuardGrenade"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalGuardGrenadeExplosion"
+    },
+    "_4": 5,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.75,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1047,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGuardOilMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalGuardOilMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1048,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FishParasiteColdMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FishParasiteColdMortarImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 60,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "ParasiteFishMortarImpactAir"
+    },
+    "_23": "root"
+  },
+  {
+    "Id": 1049,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EelBossMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FishParasiteColdMortarImpact"
+    },
+    "_4": 15,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": "root"
+  },
+  {
+    "Id": 1053,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IceSaplingOrbMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "UltimatumCrystalTotemIceNovaRuin"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 5,
+    "_10": 20,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1054,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalStormcallerLightningMortarBarrage"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalStormcallerLightningMortarBarrageImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 600,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalStormcallerLightningMortarBarrageBounce"
+    },
+    "_17": 6,
+    "_18": 0.9,
+    "_19": 0.9,
+    "_20": 0.9,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1055,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalWeaponAxeThrow"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalWeaponAxeThrow"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalWeaponAxeThrowImpact"
+    },
+    "_23": "sceptremesh"
+  },
+  {
+    "Id": 1056,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGoliathCrystalHolder"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1057,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGoliathCrystal"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 30,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.5,
+    "_19": 0.6,
+    "_20": 1.5,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1058,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalStormcallerLightningMortarBarrageFirst"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalStormcallerLightningMortarBarrageImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 600,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalStormcallerLightningMortarBarrageBounce"
+    },
+    "_17": 6,
+    "_18": 0.9,
+    "_19": 0.9,
+    "_20": 0.9,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1059,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CenobiteMortarPoison"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CenobiteLeashPoisonMushroomImpact"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1060,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CenobiteMortarExplode"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1061,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CenobiteMortarHeal"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1062,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CauldronCroneVomitChunk"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "DoomBossVomitImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1063,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CauldronCroneVomitChunklet"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "DoomBossVomitChunkletImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1064,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BootyBlasterSouls"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 15,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1065,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateGrenade"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.6,
+    "_20": 1.2,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1066,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateBarrelBarrel"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1067,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalHumanoidSkitterbotGrenade"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 20,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.9,
+    "_20": 1.2,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1068,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalHumanoidCannonNapalmBlobs"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 1,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "_23": ""
+  },
+  {
+    "Id": 1069,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CaptainRothSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CaptainRothSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1070,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ShellMonsterDeathMortarPoison"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "BrimstoneCrabPoisonImpact"
+    },
+    "_4": 20,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 4,
+    "_11": 80,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "_23": ""
+  },
+  {
+    "Id": 1071,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightKaruiVolcanicPopcorn"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VolcanicSlamMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "_17": 0,
+    "_18": 0.75,
+    "_19": 0.6,
+    "_20": 1.2,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1072,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootedHeadProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileChaos"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "RootedHeadMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1073,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GargoyoleCandleProjectilePoEM"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "GargoyleCandleMortarImpactPoEM"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 14,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1074,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBossSkullBarrage"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FountainStatueBossSkullMortarImpact"
+    },
+    "_4": 25,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1075,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CreepyHagDebuffProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CreepyHagDebuffProjImpact"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1076,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/WifeMonsterSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "WifeMonsterMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1077,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlackStriderWebProjectileSanctum"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 8,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1078,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeballSanctum"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 5,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1079,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FungusBehemothMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FungusBehemothMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1080,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaseMonsterSummonScarabProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaseMonsterMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "_23": ""
+  },
+  {
+    "Id": 1081,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MundaneMagiMortarSanctum"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectileFire"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "MagiMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "MagiMortarImpact"
+    },
+    "_23": "aux_projectile"
+  },
+  {
+    "Id": 1082,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeballSpikesSanctum"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 15,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1083,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/WifeMonsterSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "WifeMonsterMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1084,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VampireQueenSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VampireQueenMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1085,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CaptainSandStormMortarProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CaptainSandStormMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1086,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssCocoon3ChargedSphereMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Cocoon3ChargedSphereMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Cocoon3ChargedSphereMortarImpact"
+    },
+    "_17": 10,
+    "_18": 0.7,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "Cocoon3ChargedSphereMortarImpact"
+    },
+    "_23": "aux_projectile"
+  },
+  {
+    "Id": 1087,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssSoulMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1088,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CyclopsSpiderMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "CyclopsSpiderMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1089,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssSoulMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssSoulcanoMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1090,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalSunPriestBossSoulerCoaster"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1091,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpittingSnakeSpitIncursion"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SpittingSnakeVomitMortarImpactIncursion"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "ImpactAnimation2": {
+      "TableName": "MiscAnimated",
+      "Id": "ConstrictorCorpseMortarCollisionImpact"
+    },
+    "_23": "aux_mortar_01"
+  },
+  {
+    "Id": 1092,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPSAoDP2_SoulReleaseProj"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "GSAoDP2_SoulReleaseProjImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 12,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": true,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1093,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CorruptionProcessorChaosBeamProj"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1094,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaseMonsterUndercroftSummonPlagueProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "VaseMonsterUndercroftMortarImpact"
+    },
+    "_4": 0,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 15,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": false,
+    "_23": ""
+  },
+  {
+    "Id": 1095,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PrimordialBlightBossMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "PrimordialBlightBossMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1096,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FungusBehemothRAREMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "FungusBehemothRAREMortarImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 10,
+    "_11": 30,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1097,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TheBeastSoulerCoaster"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "TheBeastSoulerCoaster"
+    },
+    "_4": 33,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 7,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1098,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SoulCasterJadeMortar"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 10,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 3,
+    "_11": 0,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1099,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PrisonerConquerorsBossBarrageProjectile"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": 4,
+    "_11": 50,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": false,
+    "_17": 0,
+    "_18": 1.0,
+    "_19": 1.0,
+    "_20": 1.0,
+    "_21": true,
+    "_23": ""
+  },
+  {
+    "Id": 1100,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SocketedHeadDoryaniBouncingLightning"
+    },
+    "Animation": {
+      "TableName": "Animation",
+      "Id": "SpellProjectile"
+    },
+    "ImpactAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SocketedHeadDoryaniBouncingLightningImpact"
+    },
+    "_4": 0,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": 6,
+    "_11": 100,
+    "_12": false,
+    "_13": 4,
+    "_14": false,
+    "_15": true,
+    "BounceAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "SocketedHeadDoryaniBouncingLightningBounce"
+    },
+    "_17": 6,
+    "_18": 0.9,
+    "_19": 0.9,
+    "_20": 0.9,
+    "_21": true,
+    "_23": ""
+  }
+]

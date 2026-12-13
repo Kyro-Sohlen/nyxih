@@ -1,0 +1,338 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeRecoverCharges"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeFullyHeal"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosPrefix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosSuffix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalPrefix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalSuffix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddTwoMods"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenShrineAdditionalEffect"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenStrongboxOpenableAgain"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenTormentedMonsterReleased"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenRogueExileSummonsPartyMember"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddExistingModType"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalAddExistingModType"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenGambleNoGoldCost"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenSellVendorRandomise"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapPackSize"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceNotDestroy"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceAncientOrb"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineSanctify"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltConsumeQuality"
+    },
+    "_1": "",
+    "_2": true
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAbyssRerollOptions"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookSpecial"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookMedved"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookVorana"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookUhtred"
+    },
+    "_1": "",
+    "_2": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookOlroth"
+    },
+    "_1": "",
+    "_2": false
+  }
+]

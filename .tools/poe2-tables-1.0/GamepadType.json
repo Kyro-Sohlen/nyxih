@@ -1,0 +1,27 @@
+[
+  {
+    "Id": "XboxController",
+    "Console": "Xbox Controller",
+    "ImageFile": "Art/2DArt/UIImages/Common/Gamepad/XboxOne"
+  },
+  {
+    "Id": "PS4Controller",
+    "Console": "DUALSHOCK4",
+    "ImageFile": "Art/2DArt/UIImages/Common/Gamepad/DUALSHOCK4"
+  },
+  {
+    "Id": "SteamDeck",
+    "Console": "Steam",
+    "ImageFile": "Art/2DArt/UIImages/Common/Gamepad/SteamDeck"
+  },
+  {
+    "Id": "Generic",
+    "Console": "Generic",
+    "ImageFile": "Art/2DArt/UIImages/Common/Gamepad/XboxOne"
+  },
+  {
+    "Id": "PS5Controller",
+    "Console": "DualSense",
+    "ImageFile": "Art/2DArt/UIImages/Common/Gamepad/DualSense"
+  }
+]

@@ -1,0 +1,325 @@
+[
+  {
+    "Id": "Stash",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/HideoutInteractables/Stash",
+        "Metadata/Items/Hideout/HideoutFairgravesStash",
+        "Metadata/Items/Hideout/HideoutTwilightStash",
+        "Metadata/Items/Hideout/HideoutWarlordStash",
+        "Metadata/Items/Hideout/HideoutApollyonStash",
+        "Metadata/Items/Hideout/HideoutMidnightPactStash",
+        "Metadata/Items/Hideout/HideoutAtlantisStash",
+        "Metadata/Items/Hideout/HideoutHarmonyStash",
+        "Metadata/Items/Hideout/HideoutSentinelStash",
+        "Metadata/Items/Hideout/HideoutHoardersStash",
+        "Metadata/Items/Hideout/HideoutLakeofKalandraStash",
+        "Metadata/Items/Hideout/HideoutDragonHoardStash",
+        "Metadata/Items/Hideout/HideoutSanctumStash",
+        "Metadata/Items/Hideout/HideoutCrucibleStash",
+        "Metadata/Items/Hideout/HideoutDawnoftheHuntStash",
+        "Metadata/Items/Hideout/HideoutClamStash",
+        "Metadata/Items/Hideout/HideoutCursedKalguuranStash",
+        "Metadata/Items/Hideout/HideoutAtzirisRoyalCacheStash",
+        "Metadata/Items/Hideout/HideoutTheLastoftheDruidsStash",
+        "Metadata/Items/Hideout/HideoutWendigoStash",
+        "Metadata/Items/Hideout/HideoutDeepwaterStash",
+        "Metadata/Items/Hideout/HideoutConquerorsofWraeclastStash",
+        "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGiantSnakeStash"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/Stash"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "GuildStash",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/HideoutInteractables/GuildStash",
+        "Metadata/Items/Hideout/HideoutFairgravesGuildStash",
+        "Metadata/Items/Hideout/HideoutTwilightGuildStash",
+        "Metadata/Items/Hideout/HideoutWarlordGuildStash",
+        "Metadata/Items/Hideout/HideoutApollyonGuildStash",
+        "Metadata/Items/Hideout/HideoutMidnightPactGuildStash",
+        "Metadata/Items/Hideout/HideoutAtlantisGuildStash",
+        "Metadata/Items/Hideout/HideoutHarmonyGuildStash",
+        "Metadata/Items/Hideout/HideoutSentinelGuildStash",
+        "Metadata/Items/Hideout/HideoutHoardersGuildStash",
+        "Metadata/Items/Hideout/HideoutLakeofKalandraGuildStash",
+        "Metadata/Items/Hideout/HideoutDragonHoardGuildStash",
+        "Metadata/Items/Hideout/HideoutSanctumGuildStash",
+        "Metadata/Items/Hideout/HideoutCrucibleGuildStash",
+        "Metadata/Items/Hideout/HideoutDawnoftheHuntGuildStash",
+        "Metadata/Items/Hideout/HideoutClamGuildStash",
+        "Metadata/Items/Hideout/HideoutCursedKalguuranGuildStash",
+        "Metadata/Items/Hideout/HideoutAtzirisRoyalCacheGuildStash",
+        "Metadata/Items/Hideout/HideoutTheLastoftheDruidsGuildStash",
+        "Metadata/Items/Hideout/HideoutWendigoGuildStash",
+        "Metadata/Items/Hideout/HideoutDeepwaterGuildStash",
+        "Metadata/Items/Hideout/HideoutConquerorsofWraeclastGuildStash",
+        "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGiantSnakeGuildStash"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/GuildStash"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "Waypoint",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/HideoutInteractables/Waypoint",
+        "Metadata/Items/Hideout/HideoutSynthesisWaypoint",
+        "Metadata/Items/Hideout/HideoutDemonicWaypoint",
+        "Metadata/Items/Hideout/HideoutScientistTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutDivineTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutThaumaturgyTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutStormcallerTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutDarkshardTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutVerdantTinkersWaypoint",
+        "Metadata/Items/Hideout/HideoutStygianWaypoint",
+        "Metadata/Items/Hideout/HideoutArbiterofAshWaypoint",
+        "Metadata/Items/Hideout/HideoutFireWaypoint",
+        "Metadata/Items/Hideout/HideoutIceWaypoint"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/Waypoint"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "MapDevice",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/ZigguratMapDevice",
+        "Metadata/Items/Hideout/HideoutMiracleMapDevice",
+        "Metadata/Items/Hideout/HideoutMiracleMapDevice1",
+        "Metadata/Items/Hideout/HideoutMiracleMapDevice2",
+        "Metadata/Items/Hideout/HideoutMiracleMapDevice3",
+        "Metadata/Items/Hideout/HideoutAstrolabeMapDevice",
+        "Metadata/Items/Hideout/HideoutSyntheticMapDevice",
+        "Metadata/Items/Hideout/HideoutDemonicMapDevice",
+        "Metadata/Items/Hideout/HideoutMagebloomMapDevice",
+        "Metadata/Items/Hideout/HideoutSolarMapDevice",
+        "Metadata/Items/Hideout/HideoutSacrificialMapDevice",
+        "Metadata/Items/Hideout/HideoutCauldronMapDevice",
+        "Metadata/Items/Hideout/HideoutThroneoftheRulerMapDevice",
+        "Metadata/Items/Hideout/HideoutZodiacDragonMapDevice",
+        "Metadata/Items/Hideout/HideoutBronzeTimekeepersMapDevice",
+        "Metadata/Items/Hideout/HideoutSilverTimekeepersMapDevice",
+        "Metadata/Items/Hideout/HideoutGoldTimekeepersMapDevice",
+        "Metadata/Items/Hideout/HideoutAtzoatlMapDevice",
+        "Metadata/Items/Hideout/HideoutTreeMapDevice",
+        "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood",
+        "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus",
+        "Metadata/Items/Hideout/HideoutTorGulMapDevice",
+        "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice",
+        "Metadata/Items/Hideout/HideoutAsalasAgonyMapDevice",
+        "Metadata/Items/Hideout/HideoutAukunasAgonyMapDevice",
+        "Metadata/Items/Hideout/HideoutDeshretsDespairMapDevice",
+        "Metadata/Items/Hideout/HideoutPulveriserMapDevice",
+        "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice",
+        "Metadata/Items/Hideout/HideoutMektulMapDevice",
+        "Metadata/Items/Hideout/HideoutFountainHallwayMapDevice",
+        "Metadata/Items/Hideout/HideoutPrisonHallwayMapDevice",
+        "Metadata/Items/Hideout/HideoutChampionsPodiumMapDevice",
+        "Metadata/Items/Hideout/HideoutPrecursorMapDevice",
+        "Metadata/Items/Hideout/HideoutSanctumHourglassMapDevice",
+        "Metadata/Items/Hideout/HideoutPinkSanctumHourglassMapDevice",
+        "Metadata/Items/Hideout/HideoutBlackSanctumHourglassMapDevice",
+        "Metadata/Items/Hideout/HideoutEternalIncarcerationMapDevice",
+        "Metadata/Items/Hideout/HideoutRitualMapDevice",
+        "Metadata/Items/Hideout/HideoutExpeditionMapDevice",
+        "Metadata/Items/Hideout/HideoutDeliriumMapDevice",
+        "Metadata/Items/Hideout/HideoutDivineGenesisMapDevice",
+        "Metadata/Items/Hideout/HideoutDiseaseVectorMapDevice",
+        "Metadata/Items/Hideout/HideoutSchemersMapDevice",
+        "Metadata/Items/Hideout/HideoutTreeofEternityMapDevice",
+        "Metadata/Items/Hideout/DivineHideout/BuiltInMapDevice",
+        "Metadata/Items/Hideout/HideoutFrostlichWyvernMapDevice",
+        "Metadata/Items/Hideout/HideoutBlightedWyvernMapDevice"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/ZigguratMapDevice"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "RelicLocker",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutSanctumLocker"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSanctumLocker"
+    },
+    "_3": 1011,
+    "_4": 17,
+    "_5": false,
+    "UnlockQuest": {
+      "TableName": "Quest",
+      "Id": "AscentToPower"
+    },
+    "_8": true
+  },
+  {
+    "Id": "ReforgingBench",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutReforgingBench"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutReforgingBench"
+    },
+    "_3": 4079,
+    "_4": 18,
+    "_5": false,
+    "UnlockQuest": {
+      "TableName": "Quest",
+      "Id": "RaidTheTreasureVault"
+    },
+    "_8": true
+  },
+  {
+    "Id": "SalvageBench",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutTransmutationBench",
+        "Metadata/Items/Hideout/HideoutArcaneCraftingBench",
+        "Metadata/Items/Hideout/HideoutAncestralCanoeCraftingBench",
+        "Metadata/Items/Hideout/HideoutMektulSalvageBench",
+        "Metadata/Items/Hideout/HideoutDeepwaterSalvageBench",
+        "Metadata/Items/Hideout/HideoutVaalSalvageBench",
+        "Metadata/Items/Hideout/HideoutVaalSalvageBench2",
+        "Metadata/Items/Hideout/HideoutGiantBirdSalvageBench"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTransmutationBench"
+    },
+    "_3": 4026,
+    "_4": 19,
+    "_5": false,
+    "UnlockQuest": {
+      "TableName": "Quest",
+      "Id": "RenlysTools"
+    },
+    "_8": true
+  },
+  {
+    "Id": "Well",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutWell",
+        "Metadata/Items/Hideout/HideoutWellCanopy",
+        "Metadata/Items/Hideout/HideoutKaruiWellDecoration",
+        "Metadata/Items/Hideout/HideoutDeliriumWellDecoration",
+        "Metadata/Items/Hideout/HideoutWellKulemak",
+        "Metadata/Items/Hideout/HideoutTheRedQueensFont",
+        "Metadata/Items/Hideout/HideoutReservoirofBenedictionWell",
+        "Metadata/Items/Hideout/HideoutGiantBirdEggWell"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutWell"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "Wardrobe",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutWardrobeDecoration"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutWardrobeDecoration"
+    },
+    "_3": 5029,
+    "_4": 43,
+    "_5": false,
+    "_8": true
+  },
+  {
+    "Id": "VerisiumAnvil",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutVerisiumCraftingBench"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutVerisiumCraftingBench"
+    },
+    "_3": 4419,
+    "_4": 33,
+    "_5": false,
+    "UnlockQuest": {
+      "TableName": "Quest",
+      "Id": "Expedition2Act1"
+    },
+    "_8": true
+  },
+  {
+    "Id": "ConquerorsBench",
+    "HideoutDoodadsKeys": {
+      "TableName": "HideoutDoodads",
+      "Ids": [
+        "Metadata/Items/Hideout/HideoutConquerorsCraftingBench"
+      ]
+    },
+    "BaseTypeHideoutDoodadsKey": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutConquerorsCraftingBench"
+    },
+    "_3": 240,
+    "_4": 43,
+    "_5": false,
+    "UnlockQuest": {
+      "TableName": "Quest",
+      "Id": "ConquerorsAct1a"
+    },
+    "_8": false
+  }
+]

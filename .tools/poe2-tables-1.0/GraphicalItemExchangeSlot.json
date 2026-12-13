@@ -1,0 +1,482 @@
+[
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 0
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 117
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 56,
+    "_8": 76,
+    "_9": 74,
+    "_10": true,
+    "_11": true,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        11
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/TamingUI/BereksTamingRingSlotGlow",
+    "_14": 0,
+    "_15": "ring_1_placed",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 0
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 117
+    },
+    "_3": 1,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 156,
+    "_8": 76,
+    "_9": 74,
+    "_10": true,
+    "_11": true,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        12
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/TamingUI/BereksTamingRingSlotGlow",
+    "_14": 0,
+    "_15": "ring_2_placed",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 0
+    },
+    "_1": 2,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 117
+    },
+    "_3": 2,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 106,
+    "_8": 153,
+    "_9": 73,
+    "_10": true,
+    "_11": true,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        13
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/TamingUI/BereksTamingRingSlotGlow",
+    "_14": 0,
+    "_15": "ring_3_placed",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 0
+    },
+    "_1": 3,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 118
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 104,
+    "_8": 264,
+    "_9": 74,
+    "_10": true,
+    "_11": true,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "",
+    "_16": true
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 1
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 121
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 201,
+    "_8": 80,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        14
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/2/Glow",
+    "_14": 0,
+    "_15": "item_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 1
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 122
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 201,
+    "_8": 260,
+    "_9": 78,
+    "_10": true,
+    "_11": true,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "",
+    "_16": true
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 2
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 123
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 201,
+    "_8": 65,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        15
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/3/Glow",
+    "_14": 0,
+    "_15": "item_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 2
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 124
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 1,
+    "_6": 1,
+    "_7": 201,
+    "_8": 235,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "",
+    "_16": true
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 3
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 125
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 2,
+    "_6": 4,
+    "_7": 181,
+    "_8": 359,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        16
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/4/Glow",
+    "_14": 0,
+    "_15": "item_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 3
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 126
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 2,
+    "_6": 4,
+    "_7": 181,
+    "_8": 359,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "",
+    "_16": true
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 4
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 129
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 2,
+    "_6": 3,
+    "_7": 190,
+    "_8": 176,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        17
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/5/Glow",
+    "_14": 0,
+    "_15": "item_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 4
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 130
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 2,
+    "_6": 4,
+    "_7": 190,
+    "_8": 137,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "",
+    "_16": true
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 5
+    },
+    "_1": 0,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 129
+    },
+    "_3": 2,
+    "_4": 0,
+    "_5": 2,
+    "_6": 3,
+    "_7": 32,
+    "_8": 240,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        21
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/6/2x3Glow",
+    "_14": 0,
+    "_15": "item_1_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 5
+    },
+    "_1": 1,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 129
+    },
+    "_3": 4,
+    "_4": 0,
+    "_5": 2,
+    "_6": 3,
+    "_7": 228,
+    "_8": 173,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        22
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/6/2x3Glow",
+    "_14": 0,
+    "_15": "item_2_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 5
+    },
+    "_1": 2,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 129
+    },
+    "_3": 6,
+    "_4": 0,
+    "_5": 2,
+    "_6": 3,
+    "_7": 427,
+    "_8": 240,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        23
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/6/2x3Glow",
+    "_14": 0,
+    "_15": "item_3_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 5
+    },
+    "_1": 3,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 129
+    },
+    "_3": 0,
+    "_4": 3,
+    "_5": 2,
+    "_6": 1,
+    "_7": 228,
+    "_8": 451,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": {
+      "TableName": "ItemConditions",
+      "RowIndices": [
+        24
+      ]
+    },
+    "GlowArt": "Art/2DArt/UIImages/InGame/UniqueExchange/6/2x1Glow",
+    "_14": 0,
+    "_15": "item_4_inserted",
+    "_16": false
+  },
+  {
+    "Item": {
+      "TableName": "GraphicalItemExchange",
+      "RowIndex": 5
+    },
+    "_1": 4,
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 130
+    },
+    "_3": 0,
+    "_4": 0,
+    "_5": 2,
+    "_6": 2,
+    "_7": 228,
+    "_8": 587,
+    "_9": 78,
+    "_10": true,
+    "_11": false,
+    "ItemCondition": [],
+    "GlowArt": "",
+    "_14": 1,
+    "_15": "output_inserted",
+    "_16": true
+  }
+]

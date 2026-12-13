@@ -1,0 +1,86 @@
+[
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "None"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Vaal"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Vaal"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Karui"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Karui"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Maraketh"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Maraketh"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Templar"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Templar"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Eternal"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Eternal"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Kalguuran"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Kalguuran"
+    }
+  },
+  {
+    "TreeVersion": {
+      "TableName": "AlternateTreeVersions",
+      "Id": "Abyss"
+    },
+    "UIArt": {
+      "TableName": "PassiveSkillTreeUIArt",
+      "Id": "AbyssAlternateTree"
+    },
+    "KeystoneFrameArt": {
+      "TableName": "PassiveSkillTreeMasteryArt",
+      "Id": "AlternateTreeAbyss"
+    },
+    "JewelRadiiArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    }
+  }
+]

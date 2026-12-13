@@ -1,0 +1,37 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "stun_base_duration_override_ms"
+    },
+    "Value": 500
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "global_always_hit"
+    },
+    "Value": 1
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "base_critical_hit_damage_bonus"
+    },
+    "Value": 70
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "attack_damage_final_permyriad_per_rage"
+    },
+    "Value": 100
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "minion_does_not_amble"
+    },
+    "Value": 1
+  }
+]

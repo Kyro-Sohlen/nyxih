@@ -1,0 +1,52 @@
+[
+  {
+    "Id": "DistanceModel",
+    "Value": 0,
+    "_2": false
+  },
+  {
+    "Id": "MaxDistance",
+    "Value": 0,
+    "_2": false
+  },
+  {
+    "Id": "NumSoundChannelsLow",
+    "Value": 32,
+    "_2": false
+  },
+  {
+    "Id": "NumSoundChannelsNormal",
+    "Value": 64,
+    "_2": false
+  },
+  {
+    "Id": "NumSoundChannelsHigh",
+    "Value": 128,
+    "_2": false
+  },
+  {
+    "Id": "ListenerHeight",
+    "Value": 4500,
+    "_2": true
+  },
+  {
+    "Id": "GlobalSourceGain",
+    "Value": 500,
+    "_2": true
+  },
+  {
+    "Id": "StoryGlyphGain",
+    "Value": 2100,
+    "_2": true
+  },
+  {
+    "Id": "HapticsVolumeAdjustDualSense",
+    "Value": 1000,
+    "_2": true
+  },
+  {
+    "Id": "HapticsVolumeAdjustXbox",
+    "Value": 1000,
+    "_2": true
+  }
+]

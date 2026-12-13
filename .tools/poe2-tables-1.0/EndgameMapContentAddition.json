@@ -1,0 +1,1225 @@
+[
+  {
+    "Id": "StoneCircleMegalithReveal",
+    "Mods": [],
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        396
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 48,
+    "_7": [],
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 23
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddSpecificRogueExileToNearbyMap",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "ForcedRogueExileType"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "RogueExileUpgraded"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHildaMission",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasHildaRevealAndTier"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [],
+    "_4": false,
+    "_5": 10,
+    "_6": 20,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "HildaHuntBoss"
+      ]
+    },
+    "_9": {
+      "RowIndices": [
+        72
+      ]
+    },
+    "_10": true,
+    "_11": true,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AbyssOverrunSpread",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "AbyssOverrun"
+      ]
+    },
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 8
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "OverrideConnectedMaps",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasOverrideMapType"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "MapChanged"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": true,
+    "_13": true,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "BreachHive",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "BreachHive"
+      ]
+    },
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 18
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "PowerfulMapBoss",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "PowerfulMapBoss"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AzmeriMovingMaps",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "AzmeriMovingMaps"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AzmeriMovingMapsUpgraded",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "AzmeriMovingMapsUpgraded"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "GuaranteeCleansedBoss",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 14,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "ImmuredFuryQuest"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "RevealHiddenMap",
+    "Mods": [],
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        299,
+        416,
+        340,
+        368
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 48,
+    "_7": [],
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 20
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "RevealCitadelMap",
+    "Mods": [],
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        413,
+        415,
+        414,
+        482,
+        483
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 48,
+    "_7": [],
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 21
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "RandomAncientModifier",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 2,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "EssenceOverrun",
+        "StrongboxMonsterousTreasure",
+        "AzmeriSpiritGuide",
+        "MagicMonsters",
+        "RogueExileHuntingGrounds",
+        "ShrinesReleaseSpirits",
+        "EssenceTwinned",
+        "EssenceTransfer",
+        "AzmeriSpiritHighPower",
+        "AzmeriMovingMaps",
+        "StrongboxUnique",
+        "StrongboxOpenTwiceChance",
+        "ShrineEffect",
+        "ShrinePackSize",
+        "ShrineElementalBonus",
+        "ShrineExiry",
+        "ShrineRogueExile",
+        "RogueExileTwin",
+        "RogueExilePossesOnSpiritDeath",
+        "StoneCircleDoubleBoss",
+        "StoneCircleExtras",
+        "OneOfAll",
+        "ItemRarity",
+        "BossUniqueItem",
+        "BossUltimarumKey",
+        "BossSanctumKey",
+        "AzmeriSpiritBossPossessed",
+        "GiantMonsters",
+        "RareCurrencyOnly",
+        "StoneCircleBossEmpoweredPerEnemySlain",
+        "Headhunter",
+        "AzmeriSpiritSwarm",
+        "MapBossesInArea",
+        "CorruptionRandomArea",
+        "TabletDoubleEffect",
+        "ExceptionalItemChance"
+      ]
+    },
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 22
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": true,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "RandomAncientModifierSilent",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 2,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "EssenceOverrun",
+        "StrongboxMonsterousTreasure",
+        "AzmeriSpiritGuide",
+        "MagicMonsters",
+        "RogueExileHuntingGrounds",
+        "ShrinesReleaseSpirits",
+        "EssenceTwinned",
+        "EssenceTransfer",
+        "AzmeriSpiritHighPower",
+        "AzmeriMovingMaps",
+        "StrongboxUnique",
+        "StrongboxOpenTwiceChance",
+        "ShrineEffect",
+        "ShrinePackSize",
+        "ShrineElementalBonus",
+        "ShrineExiry",
+        "ShrineRogueExile",
+        "RogueExileTwin",
+        "RogueExilePossesOnSpiritDeath",
+        "StoneCircleDoubleBoss",
+        "StoneCircleExtras",
+        "OneOfAll",
+        "ItemRarity",
+        "BossUniqueItem",
+        "BossUltimarumKey",
+        "BossSanctumKey",
+        "AzmeriSpiritBossPossessed",
+        "GiantMonsters",
+        "RareCurrencyOnly",
+        "StoneCircleBossEmpoweredPerEnemySlain",
+        "Headhunter",
+        "AzmeriSpiritSwarm",
+        "MapBossesInArea",
+        "CorruptionRandomArea",
+        "TabletDoubleEffect",
+        "ExceptionalItemChance"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": true,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "RandomAncientModifierConnected",
+    "Mods": [],
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": true,
+    "_5": 0,
+    "_6": 0,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "EssenceOverrun",
+        "StrongboxMonsterousTreasure",
+        "AzmeriSpiritGuide",
+        "MagicMonsters",
+        "RogueExileHuntingGrounds",
+        "ShrinesReleaseSpirits",
+        "EssenceTwinned",
+        "EssenceTransfer",
+        "AzmeriSpiritHighPower",
+        "AzmeriMovingMaps",
+        "StrongboxUnique",
+        "StrongboxOpenTwiceChance",
+        "ShrineEffect",
+        "ShrinePackSize",
+        "ShrineElementalBonus",
+        "ShrineExiry",
+        "ShrineRogueExile",
+        "RogueExileTwin",
+        "RogueExilePossesOnSpiritDeath",
+        "StoneCircleDoubleBoss",
+        "StoneCircleExtras",
+        "OneOfAll",
+        "ItemRarity",
+        "BossUniqueItem",
+        "BossUltimarumKey",
+        "BossSanctumKey",
+        "AzmeriSpiritBossPossessed",
+        "GiantMonsters",
+        "RareCurrencyOnly",
+        "StoneCircleBossEmpoweredPerEnemySlain",
+        "Headhunter",
+        "AzmeriSpiritSwarm",
+        "MapBossesInArea",
+        "CorruptionRandomArea",
+        "TabletDoubleEffect",
+        "ExceptionalItemChance"
+      ]
+    },
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 22
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": true,
+    "_15": [],
+    "_16": [],
+    "_17": true,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "ImproveCitadel",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasCitadelImprovementStage"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        413,
+        415,
+        414
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 10,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyCitadelIsUpgraded"
+      ]
+    },
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 30
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": [
+      1
+    ],
+    "_16": [
+      5
+    ],
+    "_17": false,
+    "_18": 97,
+    "_19": true
+  },
+  {
+    "Id": "SpreadsLeagueModCitadel",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasCitadelSpreadLeagueBonusModifiers"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        413,
+        415,
+        414
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 0,
+    "_6": 10,
+    "_7": [],
+    "CompletionNotification": {
+      "TableName": "CompletionNotifications",
+      "RowIndex": 32
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": [
+      1
+    ],
+    "_16": [
+      20
+    ],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModBreach",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentBreach"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModDelirium",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentDelirium"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModRitual",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentRitual"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModExpedition",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentExpedition"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModFateOfTheVaal",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentFateOfTheVaal"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModPowerfulBosses",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentPowerfulBosses"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModAbyss",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentAbyss"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModGeneric",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentGeneric"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModStrongbox",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentStrongbox"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModAzmeriWisp",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentAzmeriWisp"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModEssence",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentEssence"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModShrines",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentShrines"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModSummoningCircles",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentSummoningCircles"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  },
+  {
+    "Id": "AddHideoutModExiles",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MapAtlasAddedLeagueFromCity"
+      ]
+    },
+    "WorldAreas": [],
+    "_3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "_4": false,
+    "_5": 0,
+    "_6": 18,
+    "_7": {
+      "TableName": "EndgameMapContent",
+      "Ids": [
+        "DisplayOnlyPrecursorFragmentExiles"
+      ]
+    },
+    "_9": [],
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": [],
+    "_16": [],
+    "_17": false,
+    "_18": 97,
+    "_19": false
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "gain_x_tailwind_stacks_on_skill_use":3,
+  "parent":"skill_stat_descriptions",
+  "temporal_rift_maximum_snapshots":1,
+  "temporal_rift_snapshot_interval":2,
+  "1":{
+    "stats":["temporal_rift_maximum_snapshots"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Maximum {0} afterimages"
+      }]
+  },
+  "2":{
+    "stats":["temporal_rift_snapshot_interval"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Creates an afterimage every {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["gain_x_tailwind_stacks_on_skill_use"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Gain {0} Tailwind on Skill use"
+      }]
+  }
+}

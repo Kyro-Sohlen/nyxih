@@ -1,0 +1,86 @@
+[
+  {
+    "Id": "Default",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchButton",
+    "_4": 60,
+    "_5": 596,
+    "_6": 120,
+    "_7": 168,
+    "_8": false,
+    "_9": false
+  },
+  {
+    "Id": "Forgemaster",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/ForgemasterSalvageBench/ForgemasterSalvageBenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/MTX/ForgemasterSalvageBench/ForgemasterSalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/MTX/ForgemasterSalvageBench/ForgemasterSalvageBenchButton",
+    "_4": 37,
+    "_5": 522,
+    "_6": 108,
+    "_7": 170,
+    "_8": false,
+    "_9": false
+  },
+  {
+    "Id": "Deepwater",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/DeepwaterSalvageBench/DeepwaterSalvageBenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/MTX/DeepwaterSalvageBench/DeepwaterSalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/MTX/DeepwaterSalvageBench/DeepwaterSalvageBenchButton",
+    "_4": 80,
+    "_5": 522,
+    "_6": 120,
+    "_7": 168,
+    "_8": false,
+    "_9": false
+  },
+  {
+    "Id": "VaalLavaBench",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/VaalSalvageBenches/VaalLavaBenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/MTX/VaalSalvageBenches/VaalLavaBenchButton",
+    "_4": 17,
+    "_5": 522,
+    "_6": 120,
+    "_7": 168,
+    "_8": false,
+    "_9": false
+  },
+  {
+    "Id": "VaalLaserBench",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/VaalSalvageBenches/VaalLaserBenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/MTX/VaalSalvageBenches/VaalLaserBenchButton",
+    "_4": 8,
+    "_5": 522,
+    "_6": 120,
+    "_7": 168,
+    "_8": false,
+    "_9": false
+  },
+  {
+    "Id": "EdictSpearUtilityPet",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/ArchonSalvageBench/BenchBg",
+    "HammerArt": "Art/2DArt/UIImages/InGame/MTX/ArchonSalvageBench/BenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/MTX/ArchonSalvageBench/Button",
+    "_4": 50,
+    "_5": 522,
+    "_6": 120,
+    "_7": 168,
+    "_8": true,
+    "_9": true
+  },
+  {
+    "Id": "GiantBirdBench",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchButtonBase",
+    "HammerArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchHammer",
+    "ButtonArt": "Art/2DArt/UIImages/InGame/SalvageBench/SalvageBenchButton",
+    "_4": 50,
+    "_5": 522,
+    "_6": 120,
+    "_7": 168,
+    "_8": true,
+    "_9": true
+  }
+]

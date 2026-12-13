@@ -1,0 +1,853 @@
+[
+  {
+    "Id": "Gold",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/GoldCoin"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Wisdom",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyIdentification"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "Transmutation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "GreaterTransmutation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "PerfectTransmutation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic3"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Augmentation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToMagic"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "GreaterAugmentation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToMagic2"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "PerfectAugmentation",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToMagic3"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Regal",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "GreaterRegal",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "PerfectRegal",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRare3"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Alchemy",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToRare"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Exalted",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToRare"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "GreaterExalted",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToRare2"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Chaos",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "GreaterChaos",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare2"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Vaal",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyCorrupt"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Annulment",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRemoveMod"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Chance",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeRandomly"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Jeweller",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddSkillGemSocket3"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "GreaterJeweller",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddSkillGemSocket4"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  },
+  {
+    "Id": "Artificer",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddEquipmentSocket"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "Arcanist",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyMagicQuality"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "ArmourQuality",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "WeaponQuality",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyWeaponQuality"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "FlaskQuality",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyFlaskQuality"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "GemQuality",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyGemQuality"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "Runes",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/SoulCores/RuneFireLesser",
+        "Metadata/Items/SoulCores/RuneFire",
+        "Metadata/Items/SoulCores/RuneFireGreater",
+        "Metadata/Items/SoulCores/RuneColdLesser",
+        "Metadata/Items/SoulCores/RuneCold",
+        "Metadata/Items/SoulCores/RuneColdGreater",
+        "Metadata/Items/SoulCores/RuneLightningLesser",
+        "Metadata/Items/SoulCores/RuneLightning",
+        "Metadata/Items/SoulCores/RuneLightningGreater",
+        "Metadata/Items/SoulCores/RuneEnhanceLesser",
+        "Metadata/Items/SoulCores/RuneEnhance",
+        "Metadata/Items/SoulCores/RuneEnhanceGreater",
+        "Metadata/Items/SoulCores/RuneLifeLesser",
+        "Metadata/Items/SoulCores/RuneLife",
+        "Metadata/Items/SoulCores/RuneLifeGreater",
+        "Metadata/Items/SoulCores/RuneManaLesser",
+        "Metadata/Items/SoulCores/RuneMana",
+        "Metadata/Items/SoulCores/RuneManaGreater",
+        "Metadata/Items/SoulCores/RuneAccuracyLesser",
+        "Metadata/Items/SoulCores/RuneAccuracy",
+        "Metadata/Items/SoulCores/RuneAccuracyGreater",
+        "Metadata/Items/SoulCores/RuneLifeRecoveryLesser",
+        "Metadata/Items/SoulCores/RuneLifeRecovery",
+        "Metadata/Items/SoulCores/RuneLifeRecoveryGreater",
+        "Metadata/Items/SoulCores/RuneManaRecoveryLesser",
+        "Metadata/Items/SoulCores/RuneManaRecovery",
+        "Metadata/Items/SoulCores/RuneManaRecoveryGreater",
+        "Metadata/Items/SoulCores/RuneStunLesser",
+        "Metadata/Items/SoulCores/RuneStun",
+        "Metadata/Items/SoulCores/RuneStunGreater",
+        "Metadata/Items/SoulCores/RuneStrengthLesser",
+        "Metadata/Items/SoulCores/RuneStrength",
+        "Metadata/Items/SoulCores/RuneStrengthGreater",
+        "Metadata/Items/SoulCores/RuneDexterityLesser",
+        "Metadata/Items/SoulCores/RuneDexterity",
+        "Metadata/Items/SoulCores/RuneDexterityGreater",
+        "Metadata/Items/SoulCores/RuneIntelligenceLesser",
+        "Metadata/Items/SoulCores/RuneIntelligence",
+        "Metadata/Items/SoulCores/RuneIntelligenceGreater",
+        "Metadata/Items/SoulCores/RuneUpgrade",
+        "Metadata/Items/SoulCores/RuneWard1Lesser",
+        "Metadata/Items/SoulCores/RuneWard1Normal",
+        "Metadata/Items/SoulCores/RuneWard1Greater",
+        "Metadata/Items/SoulCores/RuneWard2Lesser",
+        "Metadata/Items/SoulCores/RuneWard2Normal",
+        "Metadata/Items/SoulCores/RuneWard2Greater"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "GreaterRunes",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/SoulCores/RuneSpecial1",
+        "Metadata/Items/SoulCores/RuneSpecial2",
+        "Metadata/Items/SoulCores/RuneSpecial3",
+        "Metadata/Items/SoulCores/RuneSpecial4",
+        "Metadata/Items/SoulCores/RuneSpecial13",
+        "Metadata/Items/SoulCores/RuneSpecial21",
+        "Metadata/Items/SoulCores/RuneSpecial22",
+        "Metadata/Items/SoulCores/RuneSpecial23",
+        "Metadata/Items/SoulCores/RuneSpecial7",
+        "Metadata/Items/SoulCores/RuneSpecial19",
+        "Metadata/Items/SoulCores/RuneSpecial5",
+        "Metadata/Items/SoulCores/RuneSpecial6",
+        "Metadata/Items/SoulCores/RuneSpecial25",
+        "Metadata/Items/SoulCores/RuneSpecial14",
+        "Metadata/Items/SoulCores/RuneSpecial10",
+        "Metadata/Items/SoulCores/RuneSpecial18",
+        "Metadata/Items/SoulCores/RuneSpecial12",
+        "Metadata/Items/SoulCores/RuneSpecial11",
+        "Metadata/Items/SoulCores/RuneSpecial24",
+        "Metadata/Items/SoulCores/RuneSpecial15",
+        "Metadata/Items/SoulCores/RuneSpecial16",
+        "Metadata/Items/SoulCores/RuneSpecial17",
+        "Metadata/Items/SoulCores/RuneSpecial20",
+        "Metadata/Items/SoulCores/RuneSpecial8",
+        "Metadata/Items/SoulCores/RuneSpecial9",
+        "Metadata/Items/SoulCores/RuneOfTheAncients1",
+        "Metadata/Items/SoulCores/RuneOfTheAncients2",
+        "Metadata/Items/SoulCores/RuneOfTheAncients3",
+        "Metadata/Items/SoulCores/RuneOfTheAncients4",
+        "Metadata/Items/SoulCores/RuneOfTheAncients5",
+        "Metadata/Items/SoulCores/RuneOfTheAncients6",
+        "Metadata/Items/SoulCores/RuneOfTheAncients7",
+        "Metadata/Items/SoulCores/RuneOfTheAncients8",
+        "Metadata/Items/SoulCores/RuneOfTheAncients9",
+        "Metadata/Items/SoulCores/RuneOfTheAncients10",
+        "Metadata/Items/SoulCores/RuneOfTheAncients11",
+        "Metadata/Items/SoulCores/RuneOfTheAncients12",
+        "Metadata/Items/SoulCores/RuneOfTheAncients13",
+        "Metadata/Items/SoulCores/RuneOfTheAncients14",
+        "Metadata/Items/SoulCores/RuneOfTheAncients15",
+        "Metadata/Items/SoulCores/RuneOfTheAncients16",
+        "Metadata/Items/SoulCores/RuneOfTheAncients17",
+        "Metadata/Items/SoulCores/RuneOfTheAncients18",
+        "Metadata/Items/SoulCores/RuneOfTheAncients19",
+        "Metadata/Items/SoulCores/RuneOfTheAncients20",
+        "Metadata/Items/SoulCores/RuneOfTheAncients21",
+        "Metadata/Items/SoulCores/RuneOfTheAncients22",
+        "Metadata/Items/SoulCores/RuneOfTheAncients23",
+        "Metadata/Items/SoulCores/RuneOfTheAncients24",
+        "Metadata/Items/SoulCores/RuneOfTheAncients25",
+        "Metadata/Items/SoulCores/RuneOfTheAncients26",
+        "Metadata/Items/SoulCores/RuneOfTheAncients27",
+        "Metadata/Items/SoulCores/RuneOfTheAncients28",
+        "Metadata/Items/SoulCores/RuneOfTheAncients29",
+        "Metadata/Items/SoulCores/RuneWardSpecial1",
+        "Metadata/Items/SoulCores/RuneWardSpecial2",
+        "Metadata/Items/SoulCores/RuneWardSpecial3",
+        "Metadata/Items/SoulCores/RuneWardSpecial4",
+        "Metadata/Items/SoulCores/RuneWardSpecial8",
+        "Metadata/Items/SoulCores/RuneWardSpecial9",
+        "Metadata/Items/SoulCores/RuneWardSpecial10",
+        "Metadata/Items/SoulCores/RuneWardSpecial13",
+        "Metadata/Items/SoulCores/RuneWardSpecial14",
+        "Metadata/Items/SoulCores/RuneWardSpecial15",
+        "Metadata/Items/SoulCores/RuneWardSpecial16",
+        "Metadata/Items/SoulCores/RuneWardSpecial18",
+        "Metadata/Items/SoulCores/RuneWardSpecial19",
+        "Metadata/Items/SoulCores/RuneWardSpecial20",
+        "Metadata/Items/SoulCores/RuneWardSpecial21",
+        "Metadata/Items/SoulCores/RuneWardSpecial23",
+        "Metadata/Items/SoulCores/RuneWardSpecial24",
+        "Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix",
+        "Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket",
+        "Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod",
+        "Metadata/Items/SoulCores/RuneWarpingTimeInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingBerserkerInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingSoulInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingDecayInfluence",
+        "Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy",
+        "Metadata/Items/SoulCores/RuneConvertFire",
+        "Metadata/Items/SoulCores/RuneConvertCold",
+        "Metadata/Items/SoulCores/RuneConvertLightning",
+        "Metadata/Items/SoulCores/RuneConvertChaos"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "PerfectRunes",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/SoulCores/RuneFirePerfect",
+        "Metadata/Items/SoulCores/RuneColdPerfect",
+        "Metadata/Items/SoulCores/RuneLightningPerfect",
+        "Metadata/Items/SoulCores/RuneEnhancePerfect",
+        "Metadata/Items/SoulCores/RuneLifePerfect",
+        "Metadata/Items/SoulCores/RuneManaPerfect",
+        "Metadata/Items/SoulCores/RuneLifeRecoveryPerfect",
+        "Metadata/Items/SoulCores/RuneManaRecoveryPerfect",
+        "Metadata/Items/SoulCores/RuneStunPerfect",
+        "Metadata/Items/SoulCores/RuneAccuracyPerfect",
+        "Metadata/Items/SoulCores/RuneStrengthPerfect",
+        "Metadata/Items/SoulCores/RuneDexterityPerfect",
+        "Metadata/Items/SoulCores/RuneIntelligencePerfect",
+        "Metadata/Items/SoulCores/RuneWard1Perfect",
+        "Metadata/Items/SoulCores/RuneWard2Perfect"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "EssencesLesser",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyLesserEssenceLife",
+        "Metadata/Items/Currency/CurrencyLesserEssenceMana",
+        "Metadata/Items/Currency/CurrencyLesserEssenceDefences",
+        "Metadata/Items/Currency/CurrencyLesserEssencePhysical",
+        "Metadata/Items/Currency/CurrencyLesserEssenceFire",
+        "Metadata/Items/Currency/CurrencyLesserEssenceFireResist",
+        "Metadata/Items/Currency/CurrencyLesserEssenceCold",
+        "Metadata/Items/Currency/CurrencyLesserEssenceColdResist",
+        "Metadata/Items/Currency/CurrencyLesserEssenceLightning",
+        "Metadata/Items/Currency/CurrencyLesserEssenceLightningResist",
+        "Metadata/Items/Currency/CurrencyLesserEssenceChaos",
+        "Metadata/Items/Currency/CurrencyLesserEssenceAlly",
+        "Metadata/Items/Currency/CurrencyLesserEssenceAttack",
+        "Metadata/Items/Currency/CurrencyLesserEssenceCaster",
+        "Metadata/Items/Currency/CurrencyLesserEssenceSpeed",
+        "Metadata/Items/Currency/CurrencyLesserEssenceSpeedCaster",
+        "Metadata/Items/Currency/CurrencyLesserEssenceAttribute",
+        "Metadata/Items/Currency/CurrencyLesserEssenceCritical",
+        "Metadata/Items/Currency/CurrencyLesserEssenceRarity"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "Essences",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyEssenceLife",
+        "Metadata/Items/Currency/CurrencyEssenceMana",
+        "Metadata/Items/Currency/CurrencyEssenceDefences",
+        "Metadata/Items/Currency/CurrencyEssencePhysical",
+        "Metadata/Items/Currency/CurrencyEssenceFire",
+        "Metadata/Items/Currency/CurrencyEssenceFireResist",
+        "Metadata/Items/Currency/CurrencyEssenceCold",
+        "Metadata/Items/Currency/CurrencyEssenceColdResist",
+        "Metadata/Items/Currency/CurrencyEssenceLightning",
+        "Metadata/Items/Currency/CurrencyEssenceLightningResist",
+        "Metadata/Items/Currency/CurrencyEssenceChaos",
+        "Metadata/Items/Currency/CurrencyEssenceAlly",
+        "Metadata/Items/Currency/CurrencyEssenceAttack",
+        "Metadata/Items/Currency/CurrencyEssenceCaster",
+        "Metadata/Items/Currency/CurrencyEssenceSpeed",
+        "Metadata/Items/Currency/CurrencyEssenceSpeedCaster",
+        "Metadata/Items/Currency/CurrencyEssenceAttribute",
+        "Metadata/Items/Currency/CurrencyEssenceCritical",
+        "Metadata/Items/Currency/CurrencyEssenceRarity"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "EssencesGreater",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyGreaterEssenceLife",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceMana",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceDefences",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceFire",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceFireResist",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceCold",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceColdResist",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceLightning",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceLightningResist",
+        "Metadata/Items/Currency/CurrencyGreaterEssencePhysical",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceAttack",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceCaster",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceChaos",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceAlly",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceSpeedCaster",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceCritical",
+        "Metadata/Items/Currency/CurrencyGreaterEssenceRarity"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "EssencesPerfect",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyPerfectEssenceLife",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceMana",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceDefences",
+        "Metadata/Items/Currency/CurrencyPerfectEssencePhysical",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceFire",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceFireResist",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceCold",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceLightning",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceLightningResist",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceChaos",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceAlly",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceAttack",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceCaster",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceSpeedCaster",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceCritical",
+        "Metadata/Items/Currency/CurrencyPerfectEssenceRarity"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "EssencesCorrupted",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceHysteria",
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceDelirium",
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceHorror",
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceInsanity",
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceAbyss",
+        "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "Idols",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/SoulCores/TalismanBear",
+        "Metadata/Items/SoulCores/TalismanMonkey",
+        "Metadata/Items/SoulCores/TalismanStag",
+        "Metadata/Items/SoulCores/TalismanBoar",
+        "Metadata/Items/SoulCores/TalismanSnake",
+        "Metadata/Items/SoulCores/TalismanWolf",
+        "Metadata/Items/SoulCores/TalismanCat",
+        "Metadata/Items/SoulCores/TalismanOwl",
+        "Metadata/Items/SoulCores/TalismanOx",
+        "Metadata/Items/SoulCores/TalismanFox",
+        "Metadata/Items/SoulCores/TalismanRabbit",
+        "Metadata/Items/SoulCores/TalismanSpecial2",
+        "Metadata/Items/SoulCores/TalismanSpecial6",
+        "Metadata/Items/SoulCores/TalismanSpecial4",
+        "Metadata/Items/SoulCores/TalismanSpecial5",
+        "Metadata/Items/SoulCores/TalismanSpecial7",
+        "Metadata/Items/SoulCores/TalismanSpecial1",
+        "Metadata/Items/SoulCores/TalismanSpecial3",
+        "Metadata/Items/SoulCores/IdolSpecial1",
+        "Metadata/Items/SoulCores/IdolSpecial2",
+        "Metadata/Items/SoulCores/IdolSpecial3",
+        "Metadata/Items/SoulCores/IdolSpecial4",
+        "Metadata/Items/SoulCores/IdolSpecial5",
+        "Metadata/Items/SoulCores/IdolSpecial6",
+        "Metadata/Items/SoulCores/IdolSpecial7",
+        "Metadata/Items/SoulCores/IdolPanther",
+        "Metadata/Items/SoulCores/IdolHawk",
+        "Metadata/Items/SoulCores/IdolStoat"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "IdolsRitual",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/SoulCores/IdolCorrupted1",
+        "Metadata/Items/SoulCores/IdolCorrupted2",
+        "Metadata/Items/SoulCores/IdolCorrupted3"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "Distilled",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/DistilledEmotion1",
+        "Metadata/Items/Currency/DistilledEmotion2",
+        "Metadata/Items/Currency/DistilledEmotion3",
+        "Metadata/Items/Currency/DistilledEmotion4",
+        "Metadata/Items/Currency/DistilledEmotion5",
+        "Metadata/Items/Currency/DistilledEmotion6",
+        "Metadata/Items/Currency/DistilledEmotion7",
+        "Metadata/Items/Currency/DistilledEmotion8",
+        "Metadata/Items/Currency/DistilledEmotion9",
+        "Metadata/Items/Currency/DistilledEmotion10",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost1",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost2",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost3",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost4",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost5",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost6",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost7",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost8",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost9",
+        "Metadata/Items/Currency/DistilledEmotionTimeLost10",
+        "Metadata/Items/Currency/EndgameDistilledEmotion1",
+        "Metadata/Items/Currency/EndgameDistilledEmotion2",
+        "Metadata/Items/Currency/EndgameDistilledEmotion3",
+        "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1",
+        "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2",
+        "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "Catalyst",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyJewelleryQualityLife",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityMana",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityDefences",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityFire",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityCold",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityLightning",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityAttack",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityCaster",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityChaos",
+        "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed",
+        "Metadata/Items/Currency/CurrencyJewelleryQualityMinion",
+        "Metadata/Items/Currency/CurrencyJewelQualityLife",
+        "Metadata/Items/Currency/CurrencyJewelQualityMana",
+        "Metadata/Items/Currency/CurrencyJewelQualityDefences",
+        "Metadata/Items/Currency/CurrencyJewelQualityPhysical",
+        "Metadata/Items/Currency/CurrencyJewelQualityFire",
+        "Metadata/Items/Currency/CurrencyJewelQualityCold",
+        "Metadata/Items/Currency/CurrencyJewelQualityLightning",
+        "Metadata/Items/Currency/CurrencyJewelQualityChaos",
+        "Metadata/Items/Currency/CurrencyJewelQualityAttack",
+        "Metadata/Items/Currency/CurrencyJewelQualityCaster",
+        "Metadata/Items/Currency/CurrencyJewelQualitySpeed",
+        "Metadata/Items/Currency/CurrencyJewelQualityAttribute",
+        "Metadata/Items/Currency/CurrencyJewelQualityMinion"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "BreachShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyBreachShard"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "AfflictionShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAfflictionShard"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "AbyssalBones",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/AbyssalBenchTicketWeaponLow",
+        "Metadata/Items/Currency/AbyssalBenchTicketWeapon",
+        "Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh",
+        "Metadata/Items/Currency/AbyssalBenchTicketArmourLow",
+        "Metadata/Items/Currency/AbyssalBenchTicketArmour",
+        "Metadata/Items/Currency/AbyssalBenchTicketArmourHigh",
+        "Metadata/Items/Currency/AbyssalBenchTicketJewelleryLow",
+        "Metadata/Items/Currency/AbyssalBenchTicketJewellery",
+        "Metadata/Items/Currency/AbyssalBenchTicketJewelleryHigh",
+        "Metadata/Items/Currency/AbyssalBenchTicketJewel",
+        "Metadata/Items/Currency/AbyssalBenchTicketWaystone",
+        "Metadata/Items/Currency/AbyssalBenchTicketBreach"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "AbyssalOmens",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/OmenOnAbyssRerollOptions",
+        "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod1",
+        "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod2",
+        "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod3",
+        "Metadata/Items/Currency/OmenOnAbyssVeilAllAndCorrupt",
+        "Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod",
+        "Metadata/Items/Currency/OmenOnAbyssAddPrefixes",
+        "Metadata/Items/Currency/OmenOnAbyssAddSuffixes"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "Verisium",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyVerisiumMetal1",
+        "Metadata/Items/Currency/CurrencyVerisiumMetal2",
+        "Metadata/Items/Currency/CurrencyVerisiumMetalUnique1",
+        "Metadata/Items/Currency/CurrencyVerisiumMetalUnique2",
+        "Metadata/Items/Currency/CurrencyVerisiumMetalUnique3",
+        "Metadata/Items/Currency/CurrencyVerisiumMetalUnique4",
+        "Metadata/Items/Currency/CurrencyRerollRemnant"
+      ]
+    },
+    "_2": 2,
+    "_3": []
+  },
+  {
+    "Id": "TransmutationShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToMagicShard"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "RegalShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRareShard"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "ArtificerShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddEquipmentSocketShard"
+      ]
+    },
+    "_2": 0,
+    "_3": []
+  },
+  {
+    "Id": "ChanceShard",
+    "CurrencyItems": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeRandomlyShard"
+      ]
+    },
+    "_2": 1,
+    "_3": []
+  }
+]

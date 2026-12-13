@@ -1,0 +1,374 @@
+[
+  {
+    "Id": "OneHandMelee",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Dagger",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Claw",
+        "Sceptre"
+      ]
+    },
+    "_2": "1HandedMelee",
+    "Text": "One Hand Melee"
+  },
+  {
+    "Id": "TwoHandMelee",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword",
+        "Staff",
+        "Warstaff",
+        "Spear",
+        "Flail",
+        "FishingRod",
+        "Talisman"
+      ]
+    },
+    "_2": "2HandedMelee",
+    "Text": "Two Hand Melee"
+  },
+  {
+    "Id": "OneHandRanged",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand"
+      ]
+    },
+    "_2": "1HandedRange",
+    "Text": "One Hand Ranged"
+  },
+  {
+    "Id": "TwoHandRanged",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Bow",
+        "Crossbow"
+      ]
+    },
+    "_2": "2HandedRange",
+    "Text": "Two Hand Ranged"
+  },
+  {
+    "Id": "Shield",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TowerShield",
+        "Focus",
+        "Buckler",
+        "Targe",
+        "CrestShield"
+      ]
+    },
+    "_2": "Shield",
+    "Text": "[DNT-UNUSED] Shield-likes"
+  },
+  {
+    "Id": "Helmet",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "_2": "Helmet",
+    "Text": "Helmet"
+  },
+  {
+    "Id": "BodyArmour",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Body Armour"
+      ]
+    },
+    "_2": "Armour",
+    "Text": "Body Armour"
+  },
+  {
+    "Id": "Gloves",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_2": "Gloves",
+    "Text": "Gloves"
+  },
+  {
+    "Id": "Boots",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_2": "Boots",
+    "Text": "Boots"
+  },
+  {
+    "Id": "Ring",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_2": "Ring",
+    "Text": "Ring"
+  },
+  {
+    "Id": "Amulet",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_2": "Amulet",
+    "Text": "Amulet"
+  },
+  {
+    "Id": "Belt",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Belt"
+      ]
+    },
+    "_2": "Belt",
+    "Text": "Belt"
+  },
+  {
+    "Id": "Flask",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "LifeFlask",
+        "ManaFlask",
+        "UtilityFlask"
+      ]
+    },
+    "_2": "Flask",
+    "Text": "Flask"
+  },
+  {
+    "Id": "Quiver",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Quiver"
+      ]
+    },
+    "_2": "Quiver",
+    "Text": "Quiver"
+  },
+  {
+    "Id": "Map",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Map"
+      ]
+    },
+    "_2": "",
+    "Text": "Map"
+  },
+  {
+    "Id": "MapFragment",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "MapFragment"
+      ]
+    },
+    "_2": "",
+    "Text": "Map Fragment"
+  },
+  {
+    "Id": "Jewel",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel",
+        "AbyssJewel"
+      ]
+    },
+    "_2": "",
+    "Text": "Jewel"
+  },
+  {
+    "Id": "Breachstone",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Breachstone"
+      ]
+    },
+    "_2": "",
+    "Text": "Breachstone"
+  },
+  {
+    "Id": "Weapon",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Dagger",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Claw",
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword",
+        "Warstaff",
+        "Spear",
+        "Flail",
+        "FishingRod",
+        "Talisman",
+        "Bow",
+        "Crossbow",
+        "Staff",
+        "Wand",
+        "Sceptre"
+      ]
+    },
+    "_2": "",
+    "Text": ""
+  },
+  {
+    "Id": "MartialWeapon",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Dagger",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Claw",
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword",
+        "Warstaff",
+        "Spear",
+        "Flail",
+        "FishingRod",
+        "Talisman",
+        "Bow",
+        "Crossbow"
+      ]
+    },
+    "_2": "",
+    "Text": "Martial Weapon"
+  },
+  {
+    "Id": "CasterWeapon",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Staff",
+        "Wand"
+      ]
+    },
+    "_2": "",
+    "Text": "Caster Weapon"
+  },
+  {
+    "Id": "Staff",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Staff"
+      ]
+    },
+    "_2": "",
+    "Text": "Staff"
+  },
+  {
+    "Id": "Wand",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Wand"
+      ]
+    },
+    "_2": "",
+    "Text": "Wand"
+  },
+  {
+    "Id": "Sceptre",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Sceptre"
+      ]
+    },
+    "_2": "",
+    "Text": "Sceptre"
+  },
+  {
+    "Id": "Focus",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Focus"
+      ]
+    },
+    "_2": "",
+    "Text": "Focus"
+  },
+  {
+    "Id": "Buckler",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Buckler"
+      ]
+    },
+    "_2": "",
+    "Text": "Buckler"
+  },
+  {
+    "Id": "ActiveSkillGem",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Active Skill Gem"
+      ]
+    },
+    "_2": "",
+    "Text": "[DNT-UNUSED] Active Skill Gem"
+  },
+  {
+    "Id": "UncutSkillGem",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "UncutSkillGemStackable"
+      ]
+    },
+    "_2": "",
+    "Text": "[DNT-UNUSED] Uncut Skill Gem"
+  },
+  {
+    "Id": "UncutReservationGem",
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "UncutReservationGemStackable"
+      ]
+    },
+    "_2": "",
+    "Text": "[DNT-UNUSED] Uncut Reservation Gem"
+  }
+]

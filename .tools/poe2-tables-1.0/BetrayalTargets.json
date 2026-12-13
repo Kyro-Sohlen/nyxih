@@ -1,0 +1,416 @@
+[
+  {
+    "Id": "Catarina",
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Catarina",
+    "_5": false,
+    "FullName": "Catarina, Master of Undeath",
+    "Safehouse_ARMFile": "",
+    "ShortName": "Catarina",
+    "_10": 0,
+    "_13": 536,
+    "_14": 536,
+    "_15": 536,
+    "ScriptArgument": ""
+  },
+  {
+    "Id": "Haku",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 0
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 0
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Haku",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Axe"
+    },
+    "FullName": "Haku, Warmaster",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_haku.arm",
+    "ShortName": "Haku",
+    "_10": 0,
+    "_13": 537,
+    "_14": 554,
+    "_15": 571,
+    "ScriptArgument": "VeiledRareHaku"
+  },
+  {
+    "Id": "Elreon",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 2
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 4
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Elreon",
+    "_5": true,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Mace"
+    },
+    "FullName": "Elreon, Light's Judge",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_elreon.arm",
+    "ShortName": "Elreon",
+    "_10": 0,
+    "_13": 538,
+    "_14": 555,
+    "_15": 572,
+    "ScriptArgument": "VeiledRareElreon"
+  },
+  {
+    "Id": "Tora",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 2
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 1
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Tora",
+    "_5": true,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "FullName": "Tora, the Culler",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_tora.arm",
+    "ShortName": "Tora",
+    "_10": 0,
+    "_13": 539,
+    "_14": 556,
+    "_15": 573,
+    "ScriptArgument": "VeiledRareTora"
+  },
+  {
+    "Id": "Vagan",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 2
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 2
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Vagan",
+    "_5": true,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "FullName": "Vagan, Victory's Herald",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_vagan.arm",
+    "ShortName": "Vagan",
+    "_10": 0,
+    "_13": 540,
+    "_14": 557,
+    "_15": 574,
+    "ScriptArgument": "VeiledRareVagan"
+  },
+  {
+    "Id": "Vorici",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 2
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 3
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Vorici",
+    "_5": true,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Dagger"
+    },
+    "FullName": "Vorici, Silent Brother",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_vorici.arm",
+    "ShortName": "Vorici",
+    "_10": 0,
+    "_13": 541,
+    "_14": 558,
+    "_15": 575,
+    "ScriptArgument": "VeiledRareVorici"
+  },
+  {
+    "Id": "Hillock",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 0
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 0
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Hillock",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Mace"
+    },
+    "FullName": "Hillock, the Blacksmith",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_hillock.arm",
+    "ShortName": "Hillock",
+    "_10": 0,
+    "_13": 542,
+    "_14": 559,
+    "_15": 576,
+    "ScriptArgument": "VeiledRareHillock"
+  },
+  {
+    "Id": "Leo",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 1
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Leo",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "FullName": "Leo, Wolf of the Pits",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_leo.arm",
+    "ShortName": "Leo",
+    "_10": 0,
+    "_13": 543,
+    "_14": 560,
+    "_15": 577,
+    "ScriptArgument": "VeiledRareLeo"
+  },
+  {
+    "Id": "Guff",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 1
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Grenn",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "FullName": "Guff \"Tiny\" Grenn",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_guff.arm",
+    "ShortName": "Guff",
+    "_10": 0,
+    "_13": 544,
+    "_14": 561,
+    "_15": 578,
+    "ScriptArgument": "VeiledRareBrinerot"
+  },
+  {
+    "Id": "Janus",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 4
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Janus",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Unarmed"
+    },
+    "FullName": "Janus Perandus",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_janus.arm",
+    "ShortName": "Janus",
+    "_10": 0,
+    "_13": 545,
+    "_14": 562,
+    "_15": 579,
+    "ScriptArgument": "VeiledRareJanus"
+  },
+  {
+    "Id": "ItThatFled",
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Breach",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Unarmed"
+    },
+    "FullName": "It That Fled",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_it_that_fled.arm",
+    "ShortName": "It That Fled",
+    "_10": 0,
+    "_13": 546,
+    "_14": 563,
+    "_15": 580,
+    "ScriptArgument": "VeiledRareFled"
+  },
+  {
+    "Id": "Gravicius",
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Gravicius",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Sceptre"
+    },
+    "FullName": "Gravicius Reborn",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_gravicius.arm",
+    "ShortName": "Gravicius",
+    "_10": 30,
+    "_13": 547,
+    "_14": 564,
+    "_15": 581,
+    "ScriptArgument": "VeiledRareGravicius"
+  },
+  {
+    "Id": "Jorgin",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 2
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Thane",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Unarmed"
+    },
+    "FullName": "Thane Jorgin the Banished ",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_jorgin.arm",
+    "ShortName": "Jorgin",
+    "_10": 0,
+    "_13": 548,
+    "_14": 565,
+    "_15": 582,
+    "ScriptArgument": "VeiledRareJorgin"
+  },
+  {
+    "Id": "Korell",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 2
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Keema",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "FullName": "Korell Goya, Son of Stone",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_keema.arm",
+    "ShortName": "Korell",
+    "_10": 0,
+    "_13": 549,
+    "_14": 566,
+    "_15": 583,
+    "ScriptArgument": "VeiledRareKeema"
+  },
+  {
+    "Id": "Rin",
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Rin",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "FullName": "Rin Yuushu",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_rin.arm",
+    "ShortName": "Rin",
+    "_10": 68,
+    "_13": 550,
+    "_14": 567,
+    "_15": 584,
+    "ScriptArgument": "VeiledRareRin"
+  },
+  {
+    "Id": "Cameria",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 0
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 0
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Cameria",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Mace"
+    },
+    "FullName": "Cameria the Coldblooded",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_cameria.arm",
+    "ShortName": "Cameria",
+    "_10": 0,
+    "_13": 551,
+    "_14": 568,
+    "_15": 585,
+    "ScriptArgument": "VeiledRareCameria"
+  },
+  {
+    "Id": "Aisling",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 1
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 3
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Aislin",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Dagger"
+    },
+    "FullName": "Aisling Laffrey, The Silent Butcher",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_aisling.arm",
+    "ShortName": "Aisling",
+    "_10": 0,
+    "_13": 552,
+    "_14": 569,
+    "_15": 586,
+    "ScriptArgument": "VeiledRareAisling"
+  },
+  {
+    "Id": "Riker",
+    "BetrayalRanksKey": {
+      "TableName": "BetrayalRanks",
+      "RowIndex": 0
+    },
+    "BetrayalJobsKey": {
+      "TableName": "BetrayalJobs",
+      "RowIndex": 0
+    },
+    "Art": "Art/2DArt/UIImages/InGame/Betrayal/BossImages/Riker",
+    "_5": false,
+    "ItemClasses": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "FullName": "Riker Maloney, Midnight Tinkerer",
+    "Safehouse_ARMFile": "Metadata/Terrain/Leagues/Betrayal/SafeHouses/Arena/Rooms/room_riker.arm",
+    "ShortName": "Riker",
+    "_10": 0,
+    "_13": 553,
+    "_14": 570,
+    "_15": 587,
+    "ScriptArgument": "VeiledRareRiker"
+  }
+]

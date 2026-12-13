@@ -1,0 +1,509 @@
+[
+  {
+    "Id": "JewelleryQualityLife",
+    "Description": "Quality (Life Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityLife"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 0
+    },
+    "HASH16": 15508,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityMana",
+    "Description": "Quality (Mana Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityMana"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 4
+    },
+    "HASH16": 11127,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityDefence",
+    "Description": "Quality (Defence Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityDefences"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 3
+    },
+    "HASH16": 38530,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityPhysical",
+    "Description": "Quality (Physical Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 7
+    },
+    "HASH16": 32230,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityFire",
+    "Description": "Quality (Fire Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityFire"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 5
+    },
+    "HASH16": 17813,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityCold",
+    "Description": "Quality (Cold Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityCold"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 10
+    },
+    "HASH16": 48186,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityLightning",
+    "Description": "Quality (Lightning Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityLightning"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 11
+    },
+    "HASH16": 4061,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityChaos",
+    "Description": "Quality (Chaos Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityChaos"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 9
+    },
+    "HASH16": 38464,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityAttack",
+    "Description": "Quality (Attack Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttack"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 2
+    },
+    "HASH16": 10076,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityCaster",
+    "Description": "Quality (Caster Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityCaster"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 1
+    },
+    "HASH16": 34063,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualitySpeed",
+    "Description": "Quality (Speed Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 8
+    },
+    "HASH16": 30409,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityAttribute",
+    "Description": "Quality (Attribute Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 6
+    },
+    "HASH16": 37510,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "JewelleryQualityMinion",
+    "Description": "Quality (Minion Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityMinion"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 12
+    },
+    "HASH16": 23283,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring",
+        "Amulet"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityLife",
+    "Description": "Quality (Life Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityLife"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 0
+    },
+    "HASH16": 31240,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityMana",
+    "Description": "Quality (Mana Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityMana"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 4
+    },
+    "HASH16": 808,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityDefences",
+    "Description": "Quality (Defence Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityDefences"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 3
+    },
+    "HASH16": 26863,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityPhysical",
+    "Description": "Quality (Physical Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityPhysical"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 7
+    },
+    "HASH16": 59668,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityFire",
+    "Description": "Quality (Fire Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityFire"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 5
+    },
+    "HASH16": 12577,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityCold",
+    "Description": "Quality (Cold Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityCold"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 10
+    },
+    "HASH16": 4545,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityLightning",
+    "Description": "Quality (Lightning Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityLightning"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 11
+    },
+    "HASH16": 23594,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityChaos",
+    "Description": "Quality (Chaos Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityChaos"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 9
+    },
+    "HASH16": 49663,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityAttack",
+    "Description": "Quality (Attack Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityAttack"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 2
+    },
+    "HASH16": 5690,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityCaster",
+    "Description": "Quality (Caster Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityCaster"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 1
+    },
+    "HASH16": 38381,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualitySpeed",
+    "Description": "Quality (Speed Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualitySpeed"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 8
+    },
+    "HASH16": 11201,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityAttribute",
+    "Description": "Quality (Attribute Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityAttribute"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 6
+    },
+    "HASH16": 38015,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  },
+  {
+    "Id": "CurrencyJewelQualityMinion",
+    "Description": "Quality (Minion Modifiers)",
+    "Item": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelQualityMinion"
+    },
+    "ModEffectStat": {
+      "TableName": "ModEffectStats",
+      "RowIndex": 12
+    },
+    "HASH16": 44726,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel"
+      ]
+    }
+  }
+]

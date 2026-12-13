@@ -1,0 +1,132 @@
+[
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Map"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Maps"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "DivinationCard"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "DivinationCards"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Active Skill Gem"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Gems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Support Skill Gem"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Gems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "MetaSkillGem"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Gems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "UncutSkillGem"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Gems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Flask"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Flasks"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Charm"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Flasks"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "SoulCore"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Socketables"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "TowerAugment"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Fragments"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "ExpeditionLogbook"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "ExpeditionItems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "BrequelFruit"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "BreachItems"
+    }
+  },
+  {
+    "ItemClassCategory": {
+      "TableName": "ItemClassCategories",
+      "Id": "Relic"
+    },
+    "StashTabAffinityId": {
+      "TableName": "StashTabAffinityId",
+      "Id": "Relics"
+    }
+  }
+]

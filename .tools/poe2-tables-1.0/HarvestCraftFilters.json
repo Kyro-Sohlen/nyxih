@@ -1,0 +1,34 @@
+[
+  {
+    "Id": "RedSeeds",
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedRed"
+    },
+    "Name": "Wild Crystallised Lifeforce"
+  },
+  {
+    "Id": "YellowSeeds",
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedGreen"
+    },
+    "Name": "Vivid Crystallised Lifeforce"
+  },
+  {
+    "Id": "BlueSeeds",
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedBlue"
+    },
+    "Name": "Primal Crystallised Lifeforce"
+  },
+  {
+    "Id": "BossSeeds",
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedBoss"
+    },
+    "Name": "Sacred Crystallised Lifeforce"
+  }
+]

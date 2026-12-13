@@ -1,0 +1,17 @@
+[
+  {
+    "Doodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    },
+    "_1": "MTX/PrecursorMapDeviceTracker/PrecursorMapDeviceTracker",
+    "IconDefault": "MTX/PrecursorMapDeviceTracker/PrecursorMapDeviceIconDefault",
+    "IconHover": "MTX/PrecursorMapDeviceTracker/PrecursorMapDeviceIconHover",
+    "IconGlow": "MTX/PrecursorMapDeviceTracker/PrecursorMapDeviceIconGlow",
+    "_5": 95,
+    "_6": 40,
+    "_7": 300,
+    "_8": 38,
+    "_9": 2
+  }
+]

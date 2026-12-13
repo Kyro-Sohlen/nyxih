@@ -1,0 +1,192 @@
+[
+  {
+    "Name": "Amethyst",
+    "DisplayText": "[LegacyOfAmethyst|Amethyst]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chaos_damage_resistance_%"
+      ]
+    },
+    "StatValues": [
+      45
+    ]
+  },
+  {
+    "Name": "Basalt",
+    "DisplayText": "[LegacyOfBasalt|Basalt]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_reduction_rating_+%"
+      ]
+    },
+    "StatValues": [
+      150
+    ]
+  },
+  {
+    "Name": "Bismuth",
+    "DisplayText": "[LegacyOfBismuth|Bismuth]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatValues": [
+      45
+    ]
+  },
+  {
+    "Name": "Diamond",
+    "DisplayText": "[LegacyOfDiamond|Diamond]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%"
+      ]
+    },
+    "StatValues": [
+      75
+    ]
+  },
+  {
+    "Name": "Gold",
+    "DisplayText": "[LegacyOfGold|Gold]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_item_found_rarity_+%"
+      ]
+    },
+    "StatValues": [
+      45
+    ]
+  },
+  {
+    "Name": "Granite",
+    "DisplayText": "[LegacyOfGranite|Granite]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_physical_damage_reduction_rating"
+      ]
+    },
+    "StatValues": [
+      2000
+    ]
+  },
+  {
+    "Name": "Jade",
+    "DisplayText": "[LegacyOfJade|Jade]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_evasion_rating"
+      ]
+    },
+    "StatValues": [
+      2000
+    ]
+  },
+  {
+    "Name": "Quicksilver",
+    "DisplayText": "[LegacyOfQuicksilver|Quicksilver]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatValues": [
+      30
+    ]
+  },
+  {
+    "Name": "Ruby",
+    "DisplayText": "[LegacyOfRuby|Ruby]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_resistance_%",
+        "base_maximum_fire_damage_resistance_%"
+      ]
+    },
+    "StatValues": [
+      60,
+      5
+    ]
+  },
+  {
+    "Name": "Sapphire",
+    "DisplayText": "[LegacyOfSapphire|Sapphire]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%",
+        "base_maximum_cold_damage_resistance_%"
+      ]
+    },
+    "StatValues": [
+      60,
+      5
+    ]
+  },
+  {
+    "Name": "Silver",
+    "DisplayText": "[LegacyOfSilver|Silver]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatValues": [
+      30
+    ]
+  },
+  {
+    "Name": "Stibnite",
+    "DisplayText": "[LegacyOfStibnite|Stibnite]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%"
+      ]
+    },
+    "StatValues": [
+      150
+    ]
+  },
+  {
+    "Name": "Sulphur",
+    "DisplayText": "[LegacyOfSulphur|Sulphur]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "consecrated_ground_while_stationary_radius",
+        "damage_+%"
+      ]
+    },
+    "StatValues": [
+      25,
+      60
+    ]
+  },
+  {
+    "Name": "Topaz",
+    "DisplayText": "[LegacyOfTopaz|Topaz]",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_resistance_%",
+        "base_maximum_lightning_damage_resistance_%"
+      ]
+    },
+    "StatValues": [
+      60,
+      5
+    ]
+  }
+]

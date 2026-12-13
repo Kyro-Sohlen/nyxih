@@ -1,0 +1,86 @@
+[
+  {
+    "Id": "LinearBidirectional",
+    "OTFiles": [
+      "env_line_start",
+      "env_line_end"
+    ],
+    "_2": 2,
+    "Environment": {
+      "TableName": "Environments",
+      "Ids": [
+        "AtlasExiles3_Completed",
+        "AtlasExiles4_1"
+      ]
+    },
+    "_4": [],
+    "_5": 0.0
+  },
+  {
+    "Id": "LinearMonotonic",
+    "OTFiles": [
+      "env_line_start",
+      "env_line_end"
+    ],
+    "_2": 3,
+    "Environment": {
+      "TableName": "Environments",
+      "Ids": [
+        "AtlasExiles3_Completed",
+        "AtlasExiles4_1"
+      ]
+    },
+    "_4": [],
+    "_5": 0.0
+  },
+  {
+    "Id": "Radial",
+    "OTFiles": [
+      "env_radial_point"
+    ],
+    "_2": 4,
+    "Environment": {
+      "TableName": "Environments",
+      "Ids": [
+        "AtlasExiles4_BossFight"
+      ]
+    },
+    "_4": [],
+    "_5": 0.0
+  },
+  {
+    "Id": "RadialMonotonic",
+    "OTFiles": [
+      "env_radial_point"
+    ],
+    "_2": 5,
+    "Environment": {
+      "TableName": "Environments",
+      "Ids": [
+        "AtlasExiles4_BossFight"
+      ]
+    },
+    "_4": [],
+    "_5": 0.0
+  },
+  {
+    "Id": "Abyss",
+    "OTFiles": [
+      "env_abyss_node"
+    ],
+    "_2": 6,
+    "Environment": [],
+    "_4": [],
+    "_5": 2.0
+  },
+  {
+    "Id": "Lava",
+    "OTFiles": [],
+    "_2": 6,
+    "Environment": [],
+    "_4": [
+      "CoralAbyss"
+    ],
+    "_5": 0.0
+  }
+]

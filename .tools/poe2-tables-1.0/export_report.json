@@ -1,0 +1,486 @@
+{
+  "version": null,
+  "game": "PoE 2",
+  "formats": [
+    "json"
+  ],
+  "tables_written": 1010,
+  "tables_failed": [],
+  "tables_left_out": [
+    {
+      "table": "conquerorsrecruits",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "creditscontent",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsmissions",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "filtersearchoptions",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "characterskilldisplaymods",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsbalancepermaptier",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorscastleevents",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsnotifications",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstroopresistances",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "extraterrainfeatureareaoverrides",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "additionallifescalingperlevel",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "atlaspoem",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "eventcoins",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "missiontilemap",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "mobileatlaseldermemories",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "mobileatlasinventorylayout",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "mobilequestaudio",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "specialareabonusmapstats",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "tencentcharacterpanelstatslistener",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "grantedeffectstatsetsbooleantemplates",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsfactions",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "creditsproperties",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "genericitemcontainerlayout",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "endgamequickactionbuttonsrequiredquestflags",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "indexablemonstermods",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "itemboxpaperdollinventorylayout",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "skillgemcombinationsupports",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsbalanceperlevel",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsendgamecastlebalance",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstownresources",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "creditsmusic",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "filtersearchmenutype",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "mercenarycompanionvarieties",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstroopveterancy",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "duplicantskilltyperules",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "endgamequickactionbuttons",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "genericitemcontainerslotid",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "affinitytypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "duplicantstats",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "duplicanttype",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "misctimelines",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsbastiondialogueonopen",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsvampireshrineequivalencies",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "poisetypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "incursion2limbvisuals",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "microtransactionmerchantstashvariations",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "misctimelinesartvariations",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "affinitystats",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "charmempowerments",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorscommanders",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorshumanpacksperarea",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "genericitemcontainerslot",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "searchwordvariants",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "worldmapontraveldialogue",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "affinitytiers",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "buffcustomconsumptions",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorscastlerecruits",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsunitlocation",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "creditsentryformats",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "duplicantvarietiesartvariations",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "insultingcryaudioevents",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "skillmorphrebind",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "specialrarepacksperarea",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsendgamecontentdifficulty",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsrangedeffects",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstrooptags",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "deferreditemstats",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "npcpromptobjects",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsterrainfeatures",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorspvpmissions",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "duplicantvarieties",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "mappinlogictypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstroopadvantages",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "filtersearchcategory",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "endgamequickactioncurrencyitems",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "meleetrailsadditive",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "skillmiscanimatedaudioparameters",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "veiledmodart",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "visualquestflags",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorscurrencytypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsunittypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "placementlocationdialogue",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "affinities",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstownupgradeslayout",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "uniquesoulentrapment",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorscastleupgrades",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsatlasrecruits",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "passiveskillqueststaticrewards",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstrooptypes",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "insultingcryaudioeventsoverride",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "assassincoinquests",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsmissionenemytroops",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorstroopproperties",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "conquerorsendgamemoddifficulty",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    },
+    {
+      "table": "genericitemcontainer",
+      "status": "no schema",
+      "detail": "dat-schema does not describe it"
+    }
+  ]
+}

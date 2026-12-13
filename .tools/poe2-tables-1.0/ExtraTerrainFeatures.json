@@ -1,0 +1,878 @@
+[
+  {
+    "Id": "MissionFish",
+    "ArmFiles": [
+      "Metadata/Terrain/Missions/Fish/mission_room.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Islands/Tiles/Island/Volcano/Pools_02.tdt"
+    ],
+    "_3": [],
+    "_4": [
+      0
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "Shrine",
+    "ArmFiles": [
+      "Metadata/Terrain/generic_shrine.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      8
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionEncounter",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/encounter.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionBossSideArea_Olroth",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Kalguur_Boss_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/KalguurBossEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 442
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionBossSideArea_Uhtred",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Kalguur_Boss_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/KalguurBossEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 443
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaKalguur",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Kalguur_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/KalguurEntrance_01.tdt",
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/KalguurBossEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 437
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaCavern",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Cavern_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/CavernEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 436
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaPrecursor",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Precursor_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/PrecursorEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 447
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaLair",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Lair_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/LairEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 448
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaVolcano",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Volcano_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/VolcanoEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 450
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaSiren",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Siren_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/SirenEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 449
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaVein",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Vein_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/VeinEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 451
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaLaboratory",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Laboratory_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/LaboratoryEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 452
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaSanctuary",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Sanctuary_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/SanctuaryEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 453
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaFissure",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Fissure_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/FissureEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 454
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaCatacomb",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Catacomb_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/CatacombEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 455
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ExpeditionSideAreaPond",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Expedition/ExpeditionTerrainFeatures/Cavern_Entrance_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Leagues/Expedition/Tiles/TerrainFeatures/CavernEntrance_01.tdt"
+    ],
+    "_3": [
+      "link"
+    ],
+    "_4": [
+      8
+    ],
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 456
+    },
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "StoneCircle",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/StoneCircle/Tiles/StoneCircle_01.arm"
+    ],
+    "TdtFiles": [
+      "Metadata/Terrain/Gallows/Leagues/StoneCircle/Tiles/StoneCircle_01.tdt",
+      "Metadata/Terrain/Gallows/Leagues/StoneCircle/Tiles/StoneCircle_02.tdt",
+      "Metadata/Terrain/Gallows/Leagues/StoneCircle/Tiles/StoneCircle_03.tdt"
+    ],
+    "_3": [],
+    "_4": [
+      8
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "IncursionEncounter",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Incursion/ExtraTerrainFeatures/IncursionWaygate_Generic.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      8
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "BrequelExpandingEncounter",
+    "ArmFiles": [
+      "Metadata/Terrain/Leagues/Breach/brequelportal.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "BrequelHiveEncounter",
+    "ArmFiles": [
+      "Metadata/Terrain/Leagues/Breach/brequel_established.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesNoMonsters",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Supplies_NoMonsters_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesEzomyte",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_GenericSupplies/Act1_Supplies_01.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_GenericSupplies/Act1_Supplies_02.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_GenericSupplies/Act1_Supplies_03.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesCanopy",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Canopy/Canopy_Supplies_01.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Canopy/Canopy_Supplies_02.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Canopy/Canopy_Supplies_03.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesManor",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Manor/Manor_Supplies_01.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Manor/Manor_Supplies_02.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Manor/Manor_Supplies_03.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesCemetery",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Cemetery/Cemetery_Supplies_01.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Cemetery/Cemetery_Supplies_02.arm",
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_1/Act_1_Cemetery/Cemetery_Supplies_03.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesMaraketh",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_Maraketh_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesFaridun",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_Faridun_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesLostMen",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_LostMen_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesTitan",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_TitanGrotto_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesPathOfMourning",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_Maraketh_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesSpiresOfDeshar",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_Maraketh_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesDreadnought",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_2/Act_2_GenericSupplies/Act2_Supplies_Faridun_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesAct3",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesVaalPresent",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_VaalPresent_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesCarver",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_Carver_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesVaalPast",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_VaalPast_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesGoblin",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Goblin_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesKarui",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Karui_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesPrecursor",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Precursor_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesKedgeBay",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_KedgeBay_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesOriathan",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_Oriathan_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesRuinedOriathan",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_RuinedOriathan_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesDominus",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_Dominus_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesGardens",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_Gardens_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesGemling",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_Gemling_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesTwilight",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_Twilight_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesCisterns",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_RuinedOriathan_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesBeast",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_6/Act_6_GenericSupplies/Act6_Supplies_Beast_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesPrison",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Prison_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesConfinement",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Prison_02.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesBlight",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_5/Act_5_GenericSupplies/Act5_Supplies_BlightOriath_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesTwilightIsland",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_4/Act_4_GenericSupplies/Act4_Supplies_Twilight_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesApexOfFilth",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_ApexOfFilth_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  },
+  {
+    "Id": "ConquerorsSuppliesSunkenCity",
+    "ArmFiles": [
+      "Metadata/Terrain/Gallows/Leagues/Conquerors/Encounters/Act_3/Act_3_GenericSupplies/Act3_Supplies_VaalSunkenCity_01.arm"
+    ],
+    "TdtFiles": [],
+    "_3": [],
+    "_4": [
+      0,
+      4
+    ],
+    "_7": false,
+    "_8": 43
+  }
+]

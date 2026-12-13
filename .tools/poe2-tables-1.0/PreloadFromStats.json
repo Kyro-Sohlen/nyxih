@@ -1,0 +1,1233 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "smite_static_strike_killing_blow_consumes_corpse_restore_%_life"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "killing_blow_corpse_remove"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "necromancer_damage_+%_final_for_you_and_allies_with_nearby_corpse"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "necromancer_plaguebringer_buff"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "necromancer_damage_+%_for_nearby_enemies_with_nearby_corpse"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "necromancer_damage_debuff"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "totem_aura_enemy_damage_+%_final"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "chieftain_totem_aura"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_cannot_be_stunned_aura_for_4_seconds_on_block_radius"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "guardian_stun_aura"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_convergence_on_hitting_unique_enemy"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "elementalist_convergence"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "tailwind_if_have_crit_recently"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "tailwind"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "FeastOfFleshCorpseEffect"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_clockwork_pickup_task"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXClockworkPickupHologram",
+        "MTXClockworkBuildComplete"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "explode_burning_enemies_for_10%_life_as_fire_on_kill_chance_%"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "RainExplosionFire"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_thrillsteel_alt_onslaught"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "thrillsteel_alt_onslaught"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_freezing_enemy_chills_enemies_in_radius"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SpreadingFrostChillWave"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "smoke_cloud_while_stationary_radius"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": {
+      "TableName": "GroundEffects",
+      "RowIndices": [
+        241
+      ]
+    },
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_berserking"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "rage_berserk_override"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "use_unique_blackflame_ignite_effect"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "ignite_unique_blackflame"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "charm_ignite_ground_as_though_dealing_fire_damage_equal_to_x%_of_your_maximum_life_when_used"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "UniqueCharmIgnitePlayer",
+        "UniqueCharmIgniteMonster"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "player_flying_enabled"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HideoutFlyingBiscuit"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "visual_use_power_charges_elemental_epk"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "ElementalPowerCharge"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "enable_lioneyes_glow_task"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "LioneyeGlareMuzzle"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "LioneyeGlareQuiver",
+        "LioneyeGlareArrow"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "enable_grand_design_clip_handling"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "GrandDesignBeam"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "GrandDesignFlash"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_shrine_buff_every_10_seconds"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HammerOfFaithShrineGain"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "WarbringerCorpseExplosion"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DetonateDeadTelegraphEffect"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "tactician_grants_aura_to_deployed_totems"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "TacticianTotemAura"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_%"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "ChaosCorpseExplode"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "ChaosCorpseExplode"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "explode_cursed_enemies_for_25%_life_as_physical_on_kill_chance_%"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AbyssalCorpseExplode"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "AbyssalCorpseExplode"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "enemies_dying_while_afflicted_by_abyssal_wasting_have_x%_chance_to_explode_on_death_for_10%_of_maximum_life"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AbyssalCorpseExplode"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "AbyssalCorpseExplode"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ghostflame_on_hit_duration_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "GhostflameBlast"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "Ghostflame"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "max_adaptations"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "ColdAdaptation",
+        "FireAdaptation",
+        "LightningAdaptation"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_wyvern_skill"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "WyvernShapeshiftBurp",
+        "WyvernShapeshiftGroundDust",
+        "WyvernShapeshiftScreamoEmitter"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "apply_ancients_challenge_in_front_facing_radius_on_raise_shield"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AncientsChallengeActiveBlockShout"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "AncientsChallengeActiveBlockShield"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "using_mana_flask_grants_%_recovery_amount_as_guard_for_4s"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "glowswarm_guard"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_stack_of_disorderly_conduct_every_x_grenade_skills_used"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "DisorderlyConductMuzzleflashOverride",
+        "BedlamMuzzleflashOverride"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "support_warcries_empower_x_additional_per_5_total_ice_crystals_or_fragments_destroyed"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VruunsWarhornWarcyEffect"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "grant_elemental_archon_to_minions_for_x_ms_when_they_revive"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "archon_elemental_minion"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "redbeak_sword_glows_red"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "RedbeakLowlifeSurge"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "bluetongue_sword_glows_blue"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "BluetongueLowManaSurge"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "always_coated_in_blood"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "CoatedInBloodCharge"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "always_coated_in_sand"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "CoatedInSandCharge"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_magic_barrier_when_you_inflict_parried"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MageGuardStackSpent"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MagicBarrierShieldEPK"
+      ]
+    },
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_weapon_purifies_corpse_on_killing_blow_chance_%"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "PurifiedCorpseDestroy",
+        "PurifiedCorpseExplode"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_weapon_purifies_corpse_on_killing_blow_chance_%"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "PurifiedCorpseDestroy",
+        "PurifiedCorpseExplode"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "support_vampiric_strikes_empower_after_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "your_strikes_are_vampirically_boosted"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ascendancy_master_at_arms_strikes_are_vampirically_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricallyBoostedSurge",
+        "VampiricallyBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ambushing_strikes_are_lunaris_boosted"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "LunarisBoostedSurge",
+        "LunarisBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "LunarisBoostedSurge",
+        "LunarisBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "HolyflameBoostedSurge",
+        "HolyflameBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "HolyflameBoostedSurge",
+        "HolyflameBoostedTrail"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "unique_shield_redblade_banner_ferocity_duration_ms"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": {
+      "TableName": "SkillWeaponEffects",
+      "RowIndices": [
+        52
+      ]
+    },
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_alternating_damage_taken_+%_final"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Ids": [
+        "keeper_of_the_arc_buff_hit_damage",
+        "keeper_of_the_arc_buff_dot_damage"
+      ]
+    },
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "spotlight_marked_targets_and_self_while_not_in_stealth"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "FidelioMonsterSpotlight",
+        "FidelioPlayerSpotlight",
+        "FidelioSmokeBomb"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_ascendancy_assassin_contracts"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AssassinCoinMonsterMarker",
+        "AssassinCoinDrop"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_player_gain_rampage_stacks"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "AssassinKillstreakThresholdReached"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "sand_disks_are_vampiric"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VampiricSandDisc"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "unique_vaal_werewolf_effects_visuals"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "VaalWerewolfAmbientFxEPK"
+      ]
+    },
+    "_5": 1,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_%"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": {
+      "RowIndices": [
+        0
+      ]
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_slams_destroy_corpses_for_blood_ground_dealing_%_life_per_minute"
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "WarbringerCorpseExplosion"
+      ]
+    },
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": {
+      "TableName": "GroundEffects",
+      "RowIndices": [
+        283
+      ]
+    },
+    "_7": [],
+    "_8": []
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "hand_of_chayula_additional_echoing_strikes_per_curse_on_self"
+    },
+    "Animation": [],
+    "Object": [],
+    "BuffVisual": [],
+    "EffectPack": [],
+    "_5": 3,
+    "GroundEffect": [],
+    "_7": [],
+    "_8": {
+      "RowIndices": [
+        0
+      ]
+    }
+  }
+]

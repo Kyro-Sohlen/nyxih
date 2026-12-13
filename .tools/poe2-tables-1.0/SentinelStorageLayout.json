@@ -1,0 +1,98 @@
+[
+  {
+    "Id": "SentinelCurrencyBasic",
+    "_3": false,
+    "TabIcon": "",
+    "XOffset": 303,
+    "YOffset": 100,
+    "_7": 36,
+    "_8": 0,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 75
+  },
+  {
+    "Id": "SentinelCurrencyMutate",
+    "_3": false,
+    "TabIcon": "",
+    "XOffset": 415,
+    "YOffset": 100,
+    "_7": 36,
+    "_8": 1,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 75
+  },
+  {
+    "Id": "SentinelCurrencyUpgradeMod",
+    "_3": false,
+    "TabIcon": "",
+    "XOffset": 535,
+    "YOffset": 100,
+    "_7": 36,
+    "_8": 2,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 75
+  },
+  {
+    "Id": "SentinelCurrencyAddMod",
+    "_3": false,
+    "TabIcon": "",
+    "XOffset": 645,
+    "YOffset": 100,
+    "_7": 36,
+    "_8": 3,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 75
+  },
+  {
+    "Id": "SentinelDroneTypeA",
+    "_3": true,
+    "TabIcon": "Art/2DArt/UIImages/InGame/Sentinel/SentinelLocker/SentinelLockerTabRed",
+    "XOffset": 108,
+    "YOffset": 307,
+    "_7": 0,
+    "_8": 0,
+    "Width": 12,
+    "Height": 10,
+    "SlotSize": 65,
+    "_12": {
+      "TableName": "ItemClasses",
+      "Id": "SentinelDrone"
+    }
+  },
+  {
+    "Id": "SentinelDroneTypeB",
+    "_3": true,
+    "TabIcon": "Art/2DArt/UIImages/InGame/Sentinel/SentinelLocker/SentinelLockerTabBlue",
+    "XOffset": 108,
+    "YOffset": 307,
+    "_7": 12,
+    "_8": 0,
+    "Width": 12,
+    "Height": 10,
+    "SlotSize": 65,
+    "_12": {
+      "TableName": "ItemClasses",
+      "Id": "SentinelDrone"
+    }
+  },
+  {
+    "Id": "SentinelDroneTypeC",
+    "_3": true,
+    "TabIcon": "Art/2DArt/UIImages/InGame/Sentinel/SentinelLocker/SentinelLockerTabYellow",
+    "XOffset": 108,
+    "YOffset": 307,
+    "_7": 24,
+    "_8": 0,
+    "Width": 12,
+    "Height": 10,
+    "SlotSize": 65,
+    "_12": {
+      "TableName": "ItemClasses",
+      "Id": "SentinelDrone"
+    }
+  }
+]

@@ -1,0 +1,656 @@
+[
+  {
+    "Id": "IgnitedGround",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_fire_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ignited_ground"
+    }
+  },
+  {
+    "Id": "ChilledGround",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_ice_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "chilled_ground"
+    }
+  },
+  {
+    "Id": "CausticCloud",
+    "_1": 8,
+    "_2": 5.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_caustic_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "caustic_cloud"
+    }
+  },
+  {
+    "Id": "Tar",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_tar_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_tar_slow"
+    }
+  },
+  {
+    "Id": "Smoke",
+    "_1": 8,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_smoke_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "generic_buff_aura"
+    }
+  },
+  {
+    "Id": "Desecration",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "desecrated_ground_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_desecration"
+    }
+  },
+  {
+    "Id": "Consecration",
+    "_1": 10,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_consecration_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_consecration"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_consecration_enemy"
+    }
+  },
+  {
+    "Id": "ShockedGround",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_lightning_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "shocked_ground"
+    }
+  },
+  {
+    "Id": "Vortex",
+    "_1": 4,
+    "_2": 4.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_maelstrom_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "vortex"
+    }
+  },
+  {
+    "Id": "Haste",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_haste"
+    }
+  },
+  {
+    "Id": "Sandstorm",
+    "_1": 0,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_sandstorm"
+    }
+  },
+  {
+    "Id": "Blizzard",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "blizzard_ally"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "chilled_ground"
+    }
+  },
+  {
+    "Id": "Spores",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_spores_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_spores"
+    }
+  },
+  {
+    "Id": "DevouringDarkness",
+    "_1": 4,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_devouring_darkness"
+    }
+  },
+  {
+    "Id": "Quicksand",
+    "_1": 0,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_quicksand_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "quicksand_aura"
+    }
+  },
+  {
+    "Id": "Blood",
+    "_1": 2,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_blood_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "architect_ground_blood"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "blood_fever"
+    }
+  },
+  {
+    "Id": "TemporalAnomaly",
+    "_1": 10,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_temporal_anomaly_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "temporal_anomaly"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "temporal_anomaly_allies"
+    }
+  },
+  {
+    "Id": "OrionMeteor",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_meteor_ground"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "shocked_ground"
+    }
+  },
+  {
+    "Id": "CrownOfThorns",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_fire_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "crown_of_thorns_ground"
+    }
+  },
+  {
+    "Id": "VaalCloud",
+    "_1": 4,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "vaal_cloud"
+    }
+  },
+  {
+    "Id": "Profane",
+    "_1": 10,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_profane_enemy"
+    }
+  },
+  {
+    "Id": "ChaosOfferingOfJudgement",
+    "_1": 6,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "offering_of_judgement_chaos"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "offering_of_judgement_ground"
+    }
+  },
+  {
+    "Id": "FireOfferingOfJudgement",
+    "_1": 6,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "offering_of_judgement_fire"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "offering_of_judgement_ground"
+    }
+  },
+  {
+    "Id": "DespairBearGeyser",
+    "_1": 0,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_caustic_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_despair_geyser"
+    }
+  },
+  {
+    "Id": "Fungal",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "fungal_ground"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "fungal_ground_allies"
+    }
+  },
+  {
+    "Id": "BestiarySpiderWeb",
+    "_1": 0,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_web_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "bestiary_spider_web"
+    }
+  },
+  {
+    "Id": "Unused",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "chilled_ground"
+    }
+  },
+  {
+    "Id": "Oil",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_oil_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_oil"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "ignited_ground"
+    }
+  },
+  {
+    "Id": "ScorchedGround",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "scorched_ground"
+    }
+  },
+  {
+    "Id": "GravityWell",
+    "_1": 0,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "maven_void_ground"
+    }
+  },
+  {
+    "Id": "LightningVortex",
+    "_1": 4,
+    "_2": 4.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_vortex_lightning_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "lightning_vortex"
+    }
+  },
+  {
+    "Id": "BrittleGround",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "brittle_ground"
+    }
+  },
+  {
+    "Id": "SappedGround",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "sapped_ground"
+    }
+  },
+  {
+    "Id": "Sludge",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_sludge_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_sludge"
+    }
+  },
+  {
+    "Id": "Sanctum",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_sanctum_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_sanctum"
+    }
+  },
+  {
+    "Id": "SanctumFire",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_fire_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_fire_burn_sanctum"
+    }
+  },
+  {
+    "Id": "SanctumChaos",
+    "_1": 8,
+    "_2": 5.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_caustic_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "caustic_cloud_sanctum"
+    }
+  },
+  {
+    "Id": "LivingBlood",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_caustic_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_living_blood"
+    },
+    "BuffDefinition2": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_living_blood_damage"
+    }
+  },
+  {
+    "Id": "FungalArtillery",
+    "_1": 4,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_fungal_artillery"
+    }
+  },
+  {
+    "Id": "ChimeraCorrupted",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_chimera_corrupted_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "chimera_corrupted_ground"
+    }
+  },
+  {
+    "Id": "Jagged",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "jagged_ground"
+    }
+  },
+  {
+    "Id": "Sulphite",
+    "_1": 0,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_sulphite_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_sulphite"
+    }
+  },
+  {
+    "Id": "PhysFireLifeRecover",
+    "_1": 4,
+    "_2": 24.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_phys_fire_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_fire_phys_life_recovery"
+    }
+  },
+  {
+    "Id": "PoisonCloud",
+    "_1": 0,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_caustic_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "poison_cloud"
+    }
+  },
+  {
+    "Id": "SpiderWeb",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ground_web_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "spider_web_ground"
+    }
+  },
+  {
+    "Id": "ManaSiphoningGround",
+    "_1": 0,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_siphoning_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_mana_siphoner"
+    }
+  },
+  {
+    "Id": "GenericGroundEffect",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "generic_ground_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "demon_claw_boss_blackflame_ground"
+    }
+  },
+  {
+    "Id": "Oasis",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "oasis_ground_buff"
+    }
+  },
+  {
+    "Id": "ElementalShredGround",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "ground_elemental_shred"
+    }
+  },
+  {
+    "Id": "WitheredGround",
+    "_1": 4,
+    "_2": 24.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "withered_ground"
+    }
+  },
+  {
+    "Id": "Briarpatch",
+    "_1": 4,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_briarpatch_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "briarpatch_ground"
+    }
+  },
+  {
+    "Id": "FeatheredGround",
+    "_1": 4,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "feathered_ground"
+    }
+  },
+  {
+    "Id": "Leyline",
+    "_1": 0,
+    "_2": 0.0,
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "leylines_buff"
+    }
+  },
+  {
+    "Id": "TriElementalGround",
+    "_1": 0,
+    "_2": 0.0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "generic_ground_art_variation"
+    },
+    "BuffDefinition1": {
+      "TableName": "BuffDefinitions",
+      "Id": "tri_elemental_ground_buff"
+    }
+  }
+]

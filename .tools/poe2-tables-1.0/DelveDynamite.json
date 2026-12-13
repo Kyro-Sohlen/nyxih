@@ -1,0 +1,78 @@
+[
+  {
+    "_0": 0,
+    "ProjectilesKey": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveDynamiteMortar"
+    },
+    "_4": 100,
+    "_5": 30,
+    "_6": 15,
+    "_7": 3,
+    "_8": 100,
+    "_9": 500,
+    "_10": 25,
+    "MiscAnimatedKey": {
+      "TableName": "MiscAnimated",
+      "Id": "DynamiteExplosionEffect"
+    },
+    "_12": 20
+  },
+  {
+    "_0": 1,
+    "ProjectilesKey": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveDynamiteMortar"
+    },
+    "_4": 100,
+    "_5": 30,
+    "_6": 15,
+    "_7": 3,
+    "_8": 100,
+    "_9": 500,
+    "_10": 25,
+    "MiscAnimatedKey": {
+      "TableName": "MiscAnimated",
+      "Id": "DynamiteExplosionEffect2"
+    },
+    "_12": 20
+  },
+  {
+    "_0": 2,
+    "ProjectilesKey": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveDynamiteMortar"
+    },
+    "_4": 100,
+    "_5": 30,
+    "_6": 15,
+    "_7": 3,
+    "_8": 100,
+    "_9": 500,
+    "_10": 25,
+    "MiscAnimatedKey": {
+      "TableName": "MiscAnimated",
+      "Id": "DynamiteExplosionEffect3"
+    },
+    "_12": 20
+  },
+  {
+    "_0": 3,
+    "ProjectilesKey": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveDynamiteMortar"
+    },
+    "_4": 100,
+    "_5": 30,
+    "_6": 15,
+    "_7": 3,
+    "_8": 100,
+    "_9": 500,
+    "_10": 25,
+    "MiscAnimatedKey": {
+      "TableName": "MiscAnimated",
+      "Id": "DynamiteExplosionEffect4"
+    },
+    "_12": 20
+  }
+]

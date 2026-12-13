@@ -1,0 +1,563 @@
+[
+  {
+    "Id": "Nothing",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "Path",
+    "IsPathway": true,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "PoweredPath",
+    "IsPathway": true,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "Garrison",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Commander",
+        "Armoury"
+      ]
+    },
+    "ConvertedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "SynthfleshLab",
+        "ViperSpymaster"
+      ]
+    },
+    "ConvertedTo": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "TranscendentBarracks",
+        "ViperLegionBarracks"
+      ]
+    },
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Garrison",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverGarrison"
+  },
+  {
+    "Id": "Commander",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Garrison",
+        "Garrison",
+        "Garrison",
+        "TranscendentBarracks",
+        "TranscendentBarracks",
+        "TranscendentBarracks"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Commander",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverCommander"
+  },
+  {
+    "Id": "Armoury",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Smithy",
+        "AlchemyLab"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Armoury",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverArmoury"
+  },
+  {
+    "Id": "Smithy",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "GolemWorks"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 1,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Smithy",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverSmithy"
+  },
+  {
+    "Id": "Generator",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Thaumaturge",
+        "SacrificialChamber"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Generator",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverGenerator"
+  },
+  {
+    "Id": "ViperSpymaster",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Spymaster",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverViperSpymaster"
+  },
+  {
+    "Id": "ViperLegionBarracks",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Armoury",
+        "ViperSpymaster"
+      ]
+    },
+    "ConvertedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "SynthfleshLab"
+      ]
+    },
+    "ConvertedTo": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "TranscendentBarracks"
+      ]
+    },
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Legion Barracks",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverViperLegionBarracks"
+  },
+  {
+    "Id": "SynthfleshLab",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "FleshSurgeon"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 1,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Synthflesh Lab",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverSynthflesh"
+  },
+  {
+    "Id": "FleshSurgeon",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "SynthfleshLab"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Flesh Surgeon",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverFleshSurgeon"
+  },
+  {
+    "Id": "TranscendentBarracks",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "SynthfleshLab"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 1,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Transcendent Barracks",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverTranscendentBarracks"
+  },
+  {
+    "Id": "AlchemyLab",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Thaumaturge",
+        "Thaumaturge"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Alchemy Lab",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverAlchemyLab"
+  },
+  {
+    "Id": "Thaumaturge",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "SacrificialChamber"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Thaumaturge",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverThaumaturge"
+  },
+  {
+    "Id": "GolemWorks",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 2,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Golem Works",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverGolemWorks"
+  },
+  {
+    "Id": "Corruption",
+    "IsPathway": false,
+    "UpgradedBy": {
+      "TableName": "Incursion2Rooms",
+      "Ids": [
+        "Thaumaturge",
+        "SacrificialChamber"
+      ]
+    },
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Corruption Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverCorruption"
+  },
+  {
+    "Id": "Vault",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Treasure Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverVault"
+  },
+  {
+    "Id": "SacrificialChamber",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Sacrificial Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverSacrificialChamber"
+  },
+  {
+    "Id": "SacrificeRoom",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Sacrifice a Room to Upgrade Sacrificial Chamber",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "Architect",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "Architect's Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverArchitect"
+  },
+  {
+    "Id": "Entrance",
+    "IsPathway": true,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": false,
+    "Name": "",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "CurrencyReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": true,
+    "Name": "Currency Vault",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "LineageSupportReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Lineage Gems Vault",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "SocketableReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": true,
+    "Name": "Augments Vault",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "TabletReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Tablets Vault",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "UniqueReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": true,
+    "IsBossReward": true,
+    "Name": "Uniques Vault",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "AccessChamber",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Royal Access Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverAccessChamber"
+  },
+  {
+    "Id": "Atziri",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Atziri's Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverAtziri"
+  },
+  {
+    "Id": "UnsocketingReward",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Extraction Chamber",
+    "Icon_DDSFile": ""
+  },
+  {
+    "Id": "DeadSpymaster",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": false,
+    "Name": "Spymaster",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomHover/RoomHoverViperSpymaster"
+  },
+  {
+    "Id": "BiomeWater",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  },
+  {
+    "Id": "BiomeMountain",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  },
+  {
+    "Id": "BiomeGrass",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  },
+  {
+    "Id": "BiomeForest",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  },
+  {
+    "Id": "BiomeSwamp",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  },
+  {
+    "Id": "BiomeDesert",
+    "IsPathway": false,
+    "UpgradedBy": [],
+    "ConvertedBy": [],
+    "ConvertedTo": [],
+    "UpgradedByPower": 0,
+    "IsPresentDay": false,
+    "IsBossReward": true,
+    "Name": "Terraforming Research",
+    "Icon_DDSFile": "",
+    "RewardUnlockStat": {
+      "TableName": "Stats",
+      "Id": "map_incursion_biome_reward_rooms_unlocked"
+    }
+  }
+]

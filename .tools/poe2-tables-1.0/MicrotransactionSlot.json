@@ -1,0 +1,1219 @@
+[
+  {
+    "Id": 1,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 2
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 0,
+    "_8": true,
+    "SlotName": "Weapon Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 2,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 2
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 0,
+    "_8": true,
+    "SlotName": "Weapon Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 3,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 2
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Weapon Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 4,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 3
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 1,
+    "_8": true,
+    "SlotName": "Offhand Weapon Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 5,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 3
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 1,
+    "_8": true,
+    "SlotName": "Offhand Weapon Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 6,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 3
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Offhand Weapon Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 7,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 951
+    },
+    "Name": "Helmet Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 4
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 8,
+    "_8": false,
+    "SlotName": "Helmet Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameHelmet",
+    "_11": 4,
+    "_12": ""
+  },
+  {
+    "Id": 8,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 825
+    },
+    "Name": "Helmet Attachment",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 4
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 20,
+    "_8": false,
+    "SlotName": "Helmet Attachment",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameHelmetAttachment",
+    "_11": 5,
+    "_12": ""
+  },
+  {
+    "Id": 9,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 952
+    },
+    "Name": "Body Armour Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 1
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 6,
+    "_8": false,
+    "SlotName": "Body Armour Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameBody",
+    "_11": 6,
+    "_12": ""
+  },
+  {
+    "Id": 10,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 824
+    },
+    "Name": "Back Attachment",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 1
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 7,
+    "_8": false,
+    "SlotName": "Back Attachment",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameBackAttachment",
+    "_11": 7,
+    "_12": ""
+  },
+  {
+    "Id": 11,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 953
+    },
+    "Name": "Gloves Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 8
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 9,
+    "_8": false,
+    "SlotName": "Gloves Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameGloves",
+    "_11": 8,
+    "_12": ""
+  },
+  {
+    "Id": 12,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 954
+    },
+    "Name": "Boots Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 9
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 10,
+    "_8": false,
+    "SlotName": "Boots Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameBoots",
+    "_11": 9,
+    "_12": ""
+  },
+  {
+    "Id": 13,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 857
+    },
+    "Name": "Footprints",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 9
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 19,
+    "_8": false,
+    "SlotName": "Footprints",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFootprints",
+    "_11": 10,
+    "_12": ""
+  },
+  {
+    "Id": 14,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 80
+    },
+    "Name": "Apparition",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 5
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Apparition",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameApparition",
+    "_11": 11,
+    "_12": ""
+  },
+  {
+    "Id": 15,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 854
+    },
+    "Name": "Character Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 10
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 18,
+    "_8": false,
+    "SlotName": "Character Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharacterEffect",
+    "_11": 12,
+    "_12": ""
+  },
+  {
+    "Id": 16,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 84
+    },
+    "Name": "Portrait",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Portrait",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FramePortrait",
+    "_11": 13,
+    "_12": ""
+  },
+  {
+    "Id": 17,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 83
+    },
+    "Name": "Social Frame",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Social Frame",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameSocialFrame",
+    "_11": 14,
+    "_12": ""
+  },
+  {
+    "Id": 18,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 35
+    },
+    "Name": "Pet",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Pet",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FramePet",
+    "_11": 15,
+    "_12": ""
+  },
+  {
+    "Id": 19,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 35
+    },
+    "Name": "Pet",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Pet",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FramePet",
+    "_11": 15,
+    "_12": ""
+  },
+  {
+    "Id": 20,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 40
+    },
+    "Name": "Portal",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Portal",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FramePortal",
+    "_11": 16,
+    "_12": ""
+  },
+  {
+    "Id": 21,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 821
+    },
+    "Name": "Helmet Attachment",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 4
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 21,
+    "_8": false,
+    "SlotName": "Helmet Attachment",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameHelmetAttachment",
+    "_11": 5,
+    "_12": ""
+  },
+  {
+    "Id": 22,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 61
+    },
+    "Name": "HUD",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "HUD",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame1x1",
+    "_11": 17,
+    "_12": ""
+  },
+  {
+    "Id": 23,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 867
+    },
+    "Name": "Cursor",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Cursor",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCursor",
+    "_11": 18,
+    "_12": ""
+  },
+  {
+    "Id": 24,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 826
+    },
+    "Name": "Belt Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 10
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 16,
+    "_8": false,
+    "SlotName": "Belt Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameBelt",
+    "_11": 19,
+    "_12": ""
+  },
+  {
+    "Id": 25,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 862
+    },
+    "Name": "Amulet Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 5
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 17,
+    "_8": false,
+    "SlotName": "Amulet Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameAmulet",
+    "_11": 20,
+    "_12": ""
+  },
+  {
+    "Id": 26,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 863
+    },
+    "Name": "Flask Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Flask Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFlask",
+    "_11": 21,
+    "_12": ""
+  },
+  {
+    "Id": 27,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 863
+    },
+    "Name": "Flask Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 1,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Flask Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFlask",
+    "_11": 21,
+    "_12": ""
+  },
+  {
+    "Id": 28,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 863
+    },
+    "Name": "Flask Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 100000,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Flask Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFlask",
+    "_11": 21,
+    "_12": ""
+  },
+  {
+    "Id": 29,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 863
+    },
+    "Name": "Flask Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 100000,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Flask Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFlask",
+    "_11": 21,
+    "_12": ""
+  },
+  {
+    "Id": 30,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 863
+    },
+    "Name": "Flask Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 100000,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Flask Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFlask",
+    "_11": 21,
+    "_12": ""
+  },
+  {
+    "Id": 31,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 861
+    },
+    "Name": "Ring Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 6
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 14,
+    "_8": false,
+    "SlotName": "Ring Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameRing",
+    "_11": 22,
+    "_12": ""
+  },
+  {
+    "Id": 32,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 861
+    },
+    "Name": "Ring Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 7
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 15,
+    "_8": false,
+    "SlotName": "Ring Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameRing",
+    "_11": 22,
+    "_12": ""
+  },
+  {
+    "Id": 33,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 858
+    },
+    "Name": "Hip Attachment",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 10
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 22,
+    "_8": false,
+    "SlotName": "Hip Attachment",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameHipAttachment",
+    "_11": 23,
+    "_12": ""
+  },
+  {
+    "Id": 34,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 856
+    },
+    "Name": "Alternate Charge Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Alternate Charge Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameChargeSkin",
+    "_11": 24,
+    "_12": ""
+  },
+  {
+    "Id": 35,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 859
+    },
+    "Name": "Extra Effect",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Extra Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 25,
+    "_12": ""
+  },
+  {
+    "Id": 36,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 14
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 2,
+    "_8": true,
+    "SlotName": "Weapon 2 Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 37,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 14
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 2,
+    "_8": true,
+    "SlotName": "Weapon 2 Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 38,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 14
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Weapon 2 Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 39,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 15
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 3,
+    "_8": true,
+    "SlotName": "Offhand Weapon 2 Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 40,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 15
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 3,
+    "_8": true,
+    "SlotName": "Offhand Weapon 2 Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 41,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 15
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Offhand Weapon 2 Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 42,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 79
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 4,
+    "_8": true,
+    "SlotName": "Weapon 3 Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 43,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 79
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 4,
+    "_8": true,
+    "SlotName": "Weapon 3 Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 44,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 79
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Weapon 3 Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 45,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 844
+    },
+    "Name": "Weapon Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 80
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 5,
+    "_8": true,
+    "SlotName": "Offhand Weapon 3 Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeapon",
+    "_11": 1,
+    "_12": ""
+  },
+  {
+    "Id": 46,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 845
+    },
+    "Name": "Weapon Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 80
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 5,
+    "_8": true,
+    "SlotName": "Offhand Weapon 3 Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameWeaponEffect",
+    "_11": 2,
+    "_12": ""
+  },
+  {
+    "Id": 47,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 852
+    },
+    "Name": "Weapon Added Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 80
+    },
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Offhand Weapon 3 Added Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameFinisher",
+    "_11": 3,
+    "_12": ""
+  },
+  {
+    "Id": 48,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 2,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 49,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 3,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 50,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 4,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 51,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 2,
+    "_5": false,
+    "_6": 1,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 52,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 3,
+    "_5": false,
+    "_6": 1,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 53,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 868
+    },
+    "Name": "Charm Effect",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 11
+    },
+    "FlaskSlot": 4,
+    "_5": false,
+    "_6": 1,
+    "_7": 31,
+    "_8": true,
+    "SlotName": "Charm Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharm",
+    "_11": 26,
+    "_12": ""
+  },
+  {
+    "Id": 54,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 62
+    },
+    "Name": "Passive Jewel Skin",
+    "InventorySlot": {
+      "TableName": "Inventories",
+      "RowIndex": 23
+    },
+    "FlaskSlot": 0,
+    "_5": true,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Passive Jewel Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame1x1",
+    "_11": 27,
+    "_12": ""
+  },
+  {
+    "Id": 55,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 10
+    },
+    "Name": "Skill Gem Effect",
+    "FlaskSlot": 0,
+    "_5": true,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Skill Gem Effect",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame1x1",
+    "_11": 28,
+    "_12": ""
+  },
+  {
+    "Id": 56,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 851
+    },
+    "Name": "Character Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 26,
+    "_8": false,
+    "SlotName": "Character Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/FrameCharacterSkin",
+    "_11": 29,
+    "_12": ""
+  },
+  {
+    "Id": 57,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 850
+    },
+    "Name": "Bear Shapeshift Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Bear Shapeshift Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 30,
+    "_12": ""
+  },
+  {
+    "Id": 58,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 850
+    },
+    "Name": "Wolf Shapeshift Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Wolf Shapeshift Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 31,
+    "_12": ""
+  },
+  {
+    "Id": 59,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 850
+    },
+    "Name": "Demon Shapeshift Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Demon Shapeshift Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 32,
+    "_12": ""
+  },
+  {
+    "Id": 60,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 850
+    },
+    "Name": "Wyvern Shapeshift Skin",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Wyvern Shapeshift Skin",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 33,
+    "_12": ""
+  },
+  {
+    "Id": 61,
+    "ShopTag": {
+      "TableName": "ShopTag",
+      "RowIndex": 955
+    },
+    "Name": "Merchant Page Tab",
+    "FlaskSlot": 0,
+    "_5": false,
+    "_6": 0,
+    "_7": 31,
+    "_8": false,
+    "SlotName": "Merchant Page Tab",
+    "FrameArt": "Art/2DArt/UIImages/InGame/Cosmetics/Frame2x2",
+    "_11": 34,
+    "_12": ""
+  }
+]

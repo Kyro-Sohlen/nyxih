@@ -1,0 +1,725 @@
+[
+  {
+    "Id": "Shrines",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_shrines_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_shrine_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_additional_shrine_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_shrine_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_shrines",
+        "map_num_extra_gloom_shrines",
+        "map_num_extra_resonating_shrines",
+        "map_num_extra_vampire_shrines"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_shrines"
+    },
+    "_11": 10,
+    "_12": false,
+    "_14": true,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrine_chance_+%"
+      ]
+    },
+    "_17": true,
+    "_18": 380,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 10
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "Strongboxes",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_strongboxes_from_chance"
+    },
+    "_4": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_no_strongboxes"
+      ]
+    },
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_strongbox_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_strongbox_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_num_extra_strongboxes"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_strongboxes"
+    },
+    "_11": 2,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_chance_+%"
+      ]
+    },
+    "_17": true,
+    "_18": 363,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 11
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "Breach",
+    "_1": false,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_breach_from_chance"
+    },
+    "_4": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_disable_breach_abyss"
+      ]
+    },
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_contain_breach"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_breach_encounter_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_additional_breaches",
+        "map_leaguestone_additional_breaches",
+        "map_contains_breach"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_breaches"
+    },
+    "_11": 3,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_breach_encounter_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 100,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 4
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Breach"
+    },
+    "_22": 4290,
+    "AtlasStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_atlas_node_has_breach"
+      ]
+    },
+    "_24": {
+      "TableName": "Stats",
+      "Id": "breach_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Delirium",
+    "_1": false,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_delirium_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_affliction_encounter_additional_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_affliction_encounter_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_affliction_mirror"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_affliction_encounter_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 100,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 6
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Delirium"
+    },
+    "_22": 4126,
+    "AtlasStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_atlas_node_has_delirium",
+        "jank_custom_bits_are_map_endgame_fog_depth_and_fog_bank_id"
+      ]
+    },
+    "_24": {
+      "TableName": "Stats",
+      "Id": "delirium_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Ritual",
+    "_1": false,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_ritual_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_area_ritual_additional_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_ritual_encounter_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_area_contains_rituals"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_ritual_encounter_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 100,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 7
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Ritual"
+    },
+    "_22": 4349,
+    "AtlasStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_atlas_node_has_ritual"
+      ]
+    },
+    "_24": {
+      "TableName": "Stats",
+      "Id": "ritual_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Expedition",
+    "_1": false,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_expedition_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_expedition_encounter_additional_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_additional_expedition_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_expedition_encounter_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_expedition_league",
+        "map_num_extra_expeditions"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": false,
+    "_15": true,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_expedition_encounter_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 100,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 5
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Expedition"
+    },
+    "_22": 5029,
+    "AtlasStats": [],
+    "_24": {
+      "TableName": "Stats",
+      "Id": "expedition_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Essences",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_essence_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_monolith_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_extra_monolith_%_chance"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_monolith_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_extra_monoliths",
+        "map_leaguestone_additional_monoliths"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_monoliths"
+    },
+    "_11": 10,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monolith_chance_+%"
+      ]
+    },
+    "_17": true,
+    "_18": 143,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 12
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "RogueExiles",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_rogue_exiles_from_chance"
+    },
+    "_4": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_no_exiles"
+      ]
+    },
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_rogue_exile_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_additional_rogue_exile_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_rogue_exile_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_extra_exiles",
+        "map_hidden_spawn_extra_exiles",
+        "map_rogue_exile_spawn_x_vampiric_exiles"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_rogue_exiles"
+    },
+    "_11": 10,
+    "_12": false,
+    "_13": {
+      "TableName": "Stats",
+      "Id": "map_spawn_exile_per_area_%"
+    },
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rogue_exile_chance_+%"
+      ]
+    },
+    "_17": true,
+    "_18": 80,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 13
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "Spirits",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_torment_from_chance"
+    },
+    "_4": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_disable_torment_spirits"
+      ]
+    },
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_tormented_spirit_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_additional_tormented_spirit_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_tormented_spirit_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_tormented_spirits",
+        "map_spawn_extra_torment_spirits",
+        "map_spawn_at_least_sacred_X_spirits",
+        "map_azmeri_spirit_spawn_x_vampiric_spirits"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_leaguestone_override_base_num_tormented_spirits"
+    },
+    "_11": 10,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_tormented_spirit_chance_+%"
+      ]
+    },
+    "_17": true,
+    "_18": 363,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 14
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "StoneCircles",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_stonecircles_from_chance"
+    },
+    "_4": [],
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_stone_circle_chance_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_stone_circle_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_force_stone_circle",
+        "map_num_extra_stone_circles"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": true,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_stone_circle_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 80,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 15
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "Abyss",
+    "_1": true,
+    "_2": true,
+    "_3": {
+      "TableName": "Stats",
+      "Id": "map_disable_abyss_from_chance"
+    },
+    "_4": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_disable_breach_abyss"
+      ]
+    },
+    "_5": {
+      "TableName": "Stats",
+      "Id": "map_abyss_chance_%"
+    },
+    "_6": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_additional_abyss_%"
+    },
+    "_7": {
+      "TableName": "Stats",
+      "Id": "map_abyss_encounter_chance_+%"
+    },
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_abysses",
+        "map_num_extra_abysses",
+        "map_abyss_overrun_extra_pits"
+      ]
+    },
+    "_11": 10,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_abyss_encounter_chance_+%"
+      ]
+    },
+    "_17": false,
+    "_18": 100,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 8
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Abyss"
+    },
+    "_22": 4512,
+    "AtlasStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_atlas_node_has_abyss"
+      ]
+    },
+    "_24": {
+      "TableName": "Stats",
+      "Id": "abyss_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Incursion",
+    "_1": true,
+    "_2": true,
+    "_4": [],
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_incursion_encounters",
+        "map_incursion_num_beacons"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": true,
+    "_15": false,
+    "_16": [],
+    "_17": false,
+    "_18": 0,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 16
+    },
+    "_20": 100,
+    "MapContent": {
+      "TableName": "EndgameMapContent",
+      "Id": "Incursion"
+    },
+    "_22": 5029,
+    "AtlasStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_atlas_node_has_incursion"
+      ]
+    },
+    "_24": {
+      "TableName": "Stats",
+      "Id": "incursion_additional_core_league_level"
+    }
+  },
+  {
+    "Id": "Expedition2",
+    "_1": true,
+    "_2": true,
+    "_4": [],
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_expedition2_encounter",
+        "map_num_expedition2_remnants_+"
+      ]
+    },
+    "_9": {
+      "TableName": "Stats",
+      "Id": "map_num_expedition2_remnants_override"
+    },
+    "_11": 10,
+    "_12": false,
+    "_14": false,
+    "_15": false,
+    "_16": [],
+    "_17": false,
+    "_18": 0,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 17
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  },
+  {
+    "Id": "Conquerors",
+    "_1": true,
+    "_2": true,
+    "_4": [],
+    "_8": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_conquerors_supply_encounters_+"
+      ]
+    },
+    "_11": 1,
+    "_12": false,
+    "_14": true,
+    "_15": false,
+    "_16": [],
+    "_17": false,
+    "_18": 0,
+    "MapObjective": {
+      "TableName": "EndgameMapObjectives",
+      "RowIndex": 19
+    },
+    "_20": 0,
+    "_22": 5029,
+    "AtlasStats": []
+  }
+]

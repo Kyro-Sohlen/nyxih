@@ -62,7 +62,9 @@ resizeStyle.textContent =
   '.sarn-resize[data-edge="bl"]{width:16px;height:16px;left:0;bottom:0;cursor:nesw-resize;}' +
   '.sarn-resize[data-edge="tr"]{width:16px;height:16px;right:0;top:0;cursor:nesw-resize;}' +
   '.sarn-resize[data-edge="tl"]{width:16px;height:16px;left:0;top:0;cursor:nwse-resize;}' +
-  '.sarn-resize[data-edge="br"]:hover,.sarn-resize[data-edge="bl"]:hover,.sarn-resize[data-edge="tr"]:hover,.sarn-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}';
+  '.sarn-resize[data-edge="br"]:hover,.sarn-resize[data-edge="bl"]:hover,.sarn-resize[data-edge="tr"]:hover,.sarn-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}' +
+  // The lens and its i toggle are game controls; keep them above every panel.
+  '.sarn-surface#sarn-icon{z-index:10000!important}.sarn-surface#sarn-guide-toggle{z-index:10001!important}';
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {

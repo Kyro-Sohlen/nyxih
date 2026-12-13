@@ -1,0 +1,762 @@
+[
+  {
+    "Id": "Metadata/Items/MapFragments/CurrencyRitualBossFragment",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyRitualBossFragment"
+    },
+    "XOffset": 280,
+    "YOffset": 40,
+    "FirstSlotIndex": 0,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnRegalPrefix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalPrefix"
+    },
+    "XOffset": 10,
+    "YOffset": 90,
+    "FirstSlotIndex": 1,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnRegalSuffix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalSuffix"
+    },
+    "XOffset": 10,
+    "YOffset": 170,
+    "FirstSlotIndex": 2,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome"
+    },
+    "XOffset": 10,
+    "YOffset": 410,
+    "FirstSlotIndex": 3,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes"
+    },
+    "XOffset": 10,
+    "YOffset": 250,
+    "FirstSlotIndex": 4,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes"
+    },
+    "XOffset": 10,
+    "YOffset": 330,
+    "FirstSlotIndex": 5,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes"
+    },
+    "XOffset": 139,
+    "YOffset": 320,
+    "FirstSlotIndex": 6,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconExalted"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes"
+    },
+    "XOffset": 229,
+    "YOffset": 320,
+    "FirstSlotIndex": 7,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnExaltAddTwoMods",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddTwoMods"
+    },
+    "XOffset": 319,
+    "YOffset": 320,
+    "FirstSlotIndex": 8,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes"
+    },
+    "XOffset": 164,
+    "YOffset": 540,
+    "FirstSlotIndex": 9,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconAnnulment"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes"
+    },
+    "XOffset": 254,
+    "YOffset": 540,
+    "FirstSlotIndex": 10,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods"
+    },
+    "XOffset": 10,
+    "YOffset": 490,
+    "FirstSlotIndex": 11,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosPrefix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosPrefix"
+    },
+    "XOffset": 449,
+    "YOffset": 320,
+    "FirstSlotIndex": 12,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconChaos"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosSuffix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosSuffix"
+    },
+    "XOffset": 539,
+    "YOffset": 320,
+    "FirstSlotIndex": 13,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod"
+    },
+    "XOffset": 629,
+    "YOffset": 320,
+    "FirstSlotIndex": 14,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnLowLifeFullyHeal",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeFullyHeal"
+    },
+    "XOffset": 139,
+    "YOffset": 820,
+    "FirstSlotIndex": 15,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss"
+    },
+    "XOffset": 229,
+    "YOffset": 820,
+    "FirstSlotIndex": 16,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnLowLifeRecoverCharges",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnLowLifeRecoverCharges"
+    },
+    "XOffset": 319,
+    "YOffset": 820,
+    "FirstSlotIndex": 17,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenTormentedMonsterReleased",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenTormentedMonsterReleased"
+    },
+    "XOffset": 449,
+    "YOffset": 820,
+    "FirstSlotIndex": 18,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenShrineAdditionalEffect",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenShrineAdditionalEffect"
+    },
+    "XOffset": 539,
+    "YOffset": 820,
+    "FirstSlotIndex": 19,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenStrongboxOpenableAgain",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenStrongboxOpenableAgain"
+    },
+    "XOffset": 629,
+    "YOffset": 820,
+    "FirstSlotIndex": 20,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenRogueExileSummonsPartyMember",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenRogueExileSummonsPartyMember"
+    },
+    "XOffset": 719,
+    "YOffset": 820,
+    "FirstSlotIndex": 21,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/CurrencyRitualShard",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRitualShard"
+    },
+    "XOffset": 140,
+    "YOffset": 40,
+    "FirstSlotIndex": 22,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnExaltAddExistingModType",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddExistingModType"
+    },
+    "XOffset": 184,
+    "YOffset": 410,
+    "FirstSlotIndex": 23,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnRegalAddExistingModType",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnRegalAddExistingModType"
+    },
+    "XOffset": 279,
+    "YOffset": 190,
+    "FirstSlotIndex": 24,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconRegal"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenGambleNoGoldCost",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenGambleNoGoldCost"
+    },
+    "XOffset": 495,
+    "YOffset": 190,
+    "FirstSlotIndex": 25,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconGold"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenSellVendorRandomise",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenSellVendorRandomise"
+    },
+    "XOffset": 585,
+    "YOffset": 190,
+    "FirstSlotIndex": 26,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits"
+    },
+    "XOffset": 604,
+    "YOffset": 540,
+    "FirstSlotIndex": 28,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconDivine"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnDivineSanctify",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineSanctify"
+    },
+    "XOffset": 694,
+    "YOffset": 540,
+    "FirstSlotIndex": 29,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChanceNotDestroy",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceNotDestroy"
+    },
+    "XOffset": 384,
+    "YOffset": 540,
+    "FirstSlotIndex": 30,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconChance"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChanceAncientOrb",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceAncientOrb"
+    },
+    "XOffset": 474,
+    "YOffset": 540,
+    "FirstSlotIndex": 31,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity"
+    },
+    "XOffset": 449,
+    "YOffset": 410,
+    "FirstSlotIndex": 32,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosMapPackSize",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapPackSize"
+    },
+    "XOffset": 539,
+    "YOffset": 410,
+    "FirstSlotIndex": 33,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity"
+    },
+    "XOffset": 629,
+    "YOffset": 410,
+    "FirstSlotIndex": 34,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix"
+    },
+    "XOffset": 164,
+    "YOffset": 670,
+    "FirstSlotIndex": 35,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": "Art/2DArt/UIImages/InGame/MTX/RitualStash/RitualStashIconEssence"
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix"
+    },
+    "XOffset": 254,
+    "YOffset": 670,
+    "FirstSlotIndex": 36,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnExaltConsumeQuality",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltConsumeQuality"
+    },
+    "XOffset": 274,
+    "YOffset": 410,
+    "FirstSlotIndex": 37,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/Ritual/RitualPinnacleKey",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/Ritual/RitualPinnacleKey"
+    },
+    "XOffset": 390,
+    "YOffset": 40,
+    "FirstSlotIndex": 38,
+    "Width": 2,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece"
+    },
+    "XOffset": 578,
+    "YOffset": 40,
+    "FirstSlotIndex": 40,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "MiniIcon": ""
+  },
+  {
+    "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness"
+    },
+    "XOffset": 719,
+    "YOffset": 410,
+    "FirstSlotIndex": 41,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "MiniIcon": ""
+  }
+]

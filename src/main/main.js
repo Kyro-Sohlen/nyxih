@@ -383,6 +383,7 @@ function setGuidePassthrough(value) {
 
 function guideClickThroughAt(cursor, hit = null) {
   if (!mini.state().tasksClickThrough) return false;
+  if (pointInWindow(iconWindow, cursor) || pointInWindow(guideToggleWindow, cursor)) return false;
   const surface = hit || overlay.surfaceAtPoint(cursor.x, cursor.y, true);
   if (surface) return surface.name === 'tasks';
   // Shaped hit-testing can briefly miss while the pointer is still inside the
@@ -402,8 +403,11 @@ function guideClickThroughAt(cursor, hit = null) {
 function surfaceDragTargetAt(cursor) {
   if (!overlay.isAttached()) return null;
   const surface = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
-  if (!surface || surface.name === 'icon') return null;
+  if (!surface) return null;
   const bounds = surface.getBounds();
+  // The lens is draggable as a whole; the same surfaceDrag path also gives it
+  // the 40ms cursor-poll fallback when the low-level mouse hook misses moves.
+  if (surface.name === 'icon') return { surface, bounds, mode: 'move', edge: '' };
   const edge = 8;
   const nearLeft = cursor.x <= bounds.x + edge;
   const nearRight = cursor.x >= bounds.x + bounds.width - edge;
@@ -417,23 +421,9 @@ function surfaceDragTargetAt(cursor) {
     if (nearRight) direction += 'r';
     return { surface, bounds, mode: 'resize', edge: direction || 'r' };
   }
-  // The guide drags from its header/grip; exclude only the minimize button.
-  if (
-    surface.name === 'tasks' &&
-    cursor.y <= bounds.y + 36 &&
-    cursor.x <= bounds.x + bounds.width - 38
-  ) {
-    return { surface, bounds, mode: 'move', edge: '' };
-  }
-  // Drag only from the empty middle of the header, never from the title or the
-  // controls. Clicking the title must not start moving the panel.
-  const leftGuard = Math.min(150, Math.round(bounds.width * 0.45));
-  const rightGuard = Math.min(90, Math.round(bounds.width * 0.25));
-  if (
-    cursor.y <= bounds.y + 36 &&
-    cursor.x >= bounds.x + leftGuard &&
-    cursor.x <= bounds.x + bounds.width - rightGuard
-  ) {
+  // The whole top strip is the drag handle. Buttons still receive their click
+  // because a drag only starts after the pointer moves more than 4 pixels.
+  if (cursor.y <= bounds.y + 36) {
     return { surface, bounds, mode: 'move', edge: '' };
   }
   return null;
@@ -448,12 +438,16 @@ function updateSurfaceDrag(cursor) {
   const bounds = surfaceDrag.bounds;
   if (surfaceDrag.mode === 'move') {
     try {
-      overlay.setSurfaceScreenBounds(surfaceDrag.name, {
-        x: bounds.x + dx,
-        y: bounds.y + dy,
-        width: bounds.width,
-        height: bounds.height
-      });
+      if (surfaceDrag.name === 'icon') {
+        moveIcon({ x: bounds.x + dx, y: bounds.y + dy });
+      } else {
+        overlay.setSurfaceScreenBounds(surfaceDrag.name, {
+          x: bounds.x + dx,
+          y: bounds.y + dy,
+          width: bounds.width,
+          height: bounds.height
+        });
+      }
     } catch (error) {
       writeOverlayDebug({ event: 'surface-drag-error', message: error.message });
     }
@@ -2231,10 +2225,6 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = screen.getCursorScreenPoint();
-    if (guideClickThroughAt(cursor)) {
-      setGuidePassthrough(true);
-      return;
-    }
     if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
       guideTogglePress = true;
       return;
@@ -2248,6 +2238,22 @@ async function start() {
         winY,
         moved: false
       };
+      const iconTarget = surfaceDragTargetAt(cursor);
+      if (iconTarget) {
+        surfaceDrag = {
+          name: iconTarget.surface.name,
+          mode: 'move',
+          edge: '',
+          bounds: iconTarget.bounds,
+          startX: cursor.x,
+          startY: cursor.y,
+          moved: false
+        };
+      }
+      return;
+    }
+    if (guideClickThroughAt(cursor)) {
+      setGuidePassthrough(true);
       return;
     }
     if (event.button === 0 || event.button === 1) {
@@ -2418,7 +2424,10 @@ async function start() {
     if (surfaceDrag) {
       const wasMoved = surfaceDrag.moved;
       surfaceDrag = null;
-      if (wasMoved) return;
+      if (wasMoved) {
+        lensDrag = null;
+        return;
+      }
     }
     // The renderer normally sends this too, but a drag can end over the game
     // after the shaped host moved; restore the surface-only shape regardless.

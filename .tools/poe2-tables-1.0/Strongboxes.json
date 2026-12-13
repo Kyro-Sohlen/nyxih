@@ -1,0 +1,786 @@
+[
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MartialStrongbox"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MartialStrongboxLow"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MartialStrongboxHigh"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MartialStrongboxExpedition"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/CasterStrongbox"
+    },
+    "SpawnWeight": 50,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 50,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/CasterStrongboxLow"
+    },
+    "SpawnWeight": 50,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 50,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/CasterStrongboxHigh"
+    },
+    "SpawnWeight": 50,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 50,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/CasterStrongboxExpedition"
+    },
+    "SpawnWeight": 50,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 50,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ArmourerStrongbox"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ArmourerStrongboxLow"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ArmourerStrongboxHigh"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ArmourerStrongboxExpedition"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/JewellerStrongbox"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/JewellerStrongboxLow"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/JewellerStrongboxHigh"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/JewellerStrongboxExpedition"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ResearchStrongbox"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_researchers"
+    },
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ResearchStrongboxLow"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_researchers"
+    },
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ResearchStrongboxHigh"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_researchers"
+    },
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/ResearchStrongboxExpedition"
+    },
+    "SpawnWeight": 200,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_researchers"
+    },
+    "SpawnWeightHardmode": 200,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MapStrongbox"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": true,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_cartographers"
+    },
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/MapStrongboxExpedition"
+    },
+    "SpawnWeight": 10,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_cartographers"
+    },
+    "SpawnWeightHardmode": 10,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LargeStrongbox"
+    },
+    "SpawnWeight": 100,
+    "_2": 12,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LargeStrongboxLow"
+    },
+    "SpawnWeight": 100,
+    "_2": 12,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LargeStrongboxHigh"
+    },
+    "SpawnWeight": 100,
+    "_2": 12,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LargeStrongboxExpedition"
+    },
+    "SpawnWeight": 100,
+    "_2": 12,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/BasicStrongbox"
+    },
+    "SpawnWeight": 300,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 300,
+    "BasicSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_basic_final"
+    },
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/BasicStrongboxLow"
+    },
+    "SpawnWeight": 300,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 300,
+    "BasicSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_basic_final"
+    },
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/BasicStrongboxHigh"
+    },
+    "SpawnWeight": 300,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 300,
+    "BasicSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_basic_final"
+    },
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/BasicStrongboxExpedition"
+    },
+    "SpawnWeight": 300,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 300,
+    "BasicSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_basic_final"
+    },
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/BasicStrongboxStaticSpawns"
+    },
+    "SpawnWeight": 0,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/OrnateStrongbox"
+    },
+    "SpawnWeight": 100,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_ornate"
+    },
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/OrnateStrongboxLow"
+    },
+    "SpawnWeight": 100,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_ornate"
+    },
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/OrnateStrongboxHigh"
+    },
+    "SpawnWeight": 100,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_ornate"
+    },
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/OrnateStrongboxExpedition"
+    },
+    "SpawnWeight": 100,
+    "_2": 7,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightIncrease": {
+      "TableName": "Stats",
+      "Id": "map_strongboxes_+%_chance_to_be_ornate"
+    },
+    "SpawnWeightHardmode": 100,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": true
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/GemStrongbox"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": true,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P1_4LandmarkStrongbox1"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P1_4LandmarkStrongbox2"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/4_5_1LandmarkStrongbox"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/4_5_2LandmarkStrongbox"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P2_6LandmarkStrongbox1"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P2_6LandmarkStrongbox2"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P2_6LandmarkStrongbox3"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P2_6LandmarkStrongbox4"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/P2_6LandmarkStrongbox5"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Abyss/AbyssStrongboxCurrency"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Abyss/AbyssStrongboxWeapons"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Abyss/AbyssStrongboxArmour"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Abyss/AbyssStrongboxJewellery"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/Abyss/AbyssStrongboxGeneric"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/6_6_2LandmarkStrongbox1"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  },
+  {
+    "ChestsKey": {
+      "TableName": "Chests",
+      "Id": "Metadata/Chests/StrongBoxes/LandmarkStrongbox/6_6_2LandmarkStrongbox2"
+    },
+    "SpawnWeight": 0,
+    "_2": 5,
+    "_3": false,
+    "_4": true,
+    "SpawnWeightHardmode": 0,
+    "RequiredSpawnStat": [],
+    "BlockingSpawnStat": [],
+    "_10": false
+  }
+]

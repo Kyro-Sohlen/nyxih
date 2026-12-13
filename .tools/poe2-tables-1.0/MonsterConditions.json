@@ -1,0 +1,1863 @@
+[
+  {
+    "Id": "IsNormalMonster",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 0
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsMagicMonster",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRareMonster",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsUniqueMonster",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsMapBoss",
+    "NotStat": [],
+    "MapBoss": true,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotUnique",
+    "NotRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBeyondMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_beyond_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsInvasionBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_invasion_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsTormentedSpirit",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_tormented_spirit"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRogueExile",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_rogue_exile"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRogueExileStrength",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_rogue_exile_strength"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRogueExileDexterity",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_rogue_exile_dexterity"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRogueExileIntelligence",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_rogue_exile_intelligence"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsIzaro",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "max_izaro_charges"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotIzaro",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "max_izaro_charges"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSynthesisedMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "synthesised_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotConvertingPhysicalDamage",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_physical_damage_%_to_convert_to_fire",
+        "non_skill_physical_damage_%_to_convert_to_cold",
+        "non_skill_physical_damage_%_to_convert_to_lightning",
+        "non_skill_physical_damage_%_to_convert_to_chaos"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsHarbinger",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_harbinger"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsFirst3Possessed",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_possessed"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 3,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsCorruptedVaal",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "corrupted_vaal"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotMapBoss",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": true,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "ShouldNotDropSplinters",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "cannot_drop_splinters"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsWarband",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_warband_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsElderPortal",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_elder_portal_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsMapBossUnderling",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_map_boss_underling_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsAfflictionWildBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_affliction_wild_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsWarbandLeader",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_warband_leader"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotWarbandLeader",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_warband_leader"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBetrayalTarget",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_betrayal_target"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotBetrayalTarget",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_betrayal_target"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBestiaryRedBeast",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_bestiary_red_beast"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotBestiaryRedBeast",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_bestiary_red_beast"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "HeistGuard",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "heist_guard"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotRitualMonster",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_ritual_respawned_monster"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsShaperMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "shaper_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsElderMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "elder_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsCrusaderMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "crusader_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsEyrieMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "eyrie_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBasiliskMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "basilisk_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsAdjudicatorMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "adjudicator_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_breach_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRitualRespawnedMapBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "use_boss_incremental_stats"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotRitualRespawnedMapBoss",
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "use_boss_incremental_stats"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsAbyssMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "abyssal"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsEssenceMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_essence_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsEssenceMinion",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_essence_monster_minion"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsInfluenceMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "influence_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBlightBoss",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "blight_boss"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level4Plus",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 4,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachCommander",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_commander"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsDelveBoss",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 11950100
+  },
+  {
+    "Id": "IsHellscapeMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 2774769741
+  },
+  {
+    "Id": "IsTangleInfluencedMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 155062019
+  },
+  {
+    "Id": "IsCleansingFireInfluencedMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 3131781874
+  },
+  {
+    "Id": "Level1to45Monster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 45,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level46to67Monster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 46,
+    "MaximumLevel": 67,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level68to72Monster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 68,
+    "MaximumLevel": 72,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level73to77Monster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 73,
+    "MaximumLevel": 77,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level78to84Monster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 78,
+    "MaximumLevel": 84,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level81plusMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 81,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level85plusMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 85,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBestiaryYellowBeast",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_bestiary_yellow_beast"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsMavenWitnessed",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "maven_map_boss_buffed"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsLastMapBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_drops_map_boss_rewards"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSanctumFloorBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_sanctum_floor_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSanctumGuard",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_sanctum_guard"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSanctumBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_sanctum_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonsterCold",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_monster_cold"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonsterFire",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_monster_fire"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonsterLightning",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_monster_lightning"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonsterPhysical",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_monster_physical"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachMonsterChaos",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "breach_monster_chaos"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBlightMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_blight_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsAfflictionMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_affliction_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSanctumFinalBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_sanctum_final_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "Level80OrBelowMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 80,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsArbiterBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_arbiter_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsAfflictionDaemon",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "affliction_daemon"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsHumanoidMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "humanoid"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBeastMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "beast"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsConstructMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "construct"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsVaalMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "vaal"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsKaruiMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "karui"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsEzomyteMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "ezomyte"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsFaridunMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "faridun"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsMarakethMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "maraketh"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsUndeadMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "undead"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsEssenceMonsterCorrupted",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_essence_monster_from_corrupted_monolith"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRareMonsterMinion",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "rare_monster_pack"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsSanctifiedMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "sanctified_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsPossessed",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_possessed"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsTouched",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_touched_by_ghost"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsNotDaemon",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": {
+      "TableName": "Tags",
+      "Ids": [
+        "is_daemon"
+      ]
+    },
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "OneRareMonster",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 1,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsIncursionMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_incursion_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsRitualMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_ritual_respawned_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsExpeditionMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_expedition_monster"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsExpeditionNonRemnantMonster",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_expedition_monster"
+    },
+    "NotStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_expedition2_remnant_monster"
+      ]
+    },
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsStoneCircleBoss",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_stone_circle_boss"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsStoneCircleBossWithRareMod",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_is_stone_circe_boss_with_rare_mod"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "InDeliriumFog",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "monster_affliction_depth"
+    },
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "HasShrineMonsterBuff",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "is_shrine_monster"
+    }
+  },
+  {
+    "Id": "IsStrongboxMonster",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "strongbox_monster"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "ShrineBossFire",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_fire_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossLightning",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_lightning_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossCold",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_cold_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossGloom",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_gloom_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossAcceleration",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_acceleration_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossDivine",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_godmode_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossMagicFind",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_magicfind_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossMassive",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_massive_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossRegeneration",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_regeneration_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossExperience",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_experience_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossResistance",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_resistance_2_boss"
+    }
+  },
+  {
+    "Id": "ShrineBossDiamond",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": [],
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0,
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "shrine_critical_2_boss"
+    }
+  },
+  {
+    "Id": "IsRitualDaemon",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "ritual_daemon"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  },
+  {
+    "Id": "IsBreachSkillDaemon",
+    "NotStat": [],
+    "MapBoss": false,
+    "NotMapBoss": false,
+    "Tags": {
+      "TableName": "Tags",
+      "Ids": [
+        "brequel_encounter_skill_daemon"
+      ]
+    },
+    "NotTags": [],
+    "_9": 0,
+    "MinimumLevel": 1,
+    "MaximumLevel": 100,
+    "HASH32": 0
+  }
+]

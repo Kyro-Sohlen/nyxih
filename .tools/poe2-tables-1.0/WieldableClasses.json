@@ -1,0 +1,1600 @@
+[
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Unarmed"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "unarmed_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "critical_strike_chance_+%_with_unarmed_attacks"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_while_unarmed"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_while_unarmed"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "unarmed_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_while_unarmed"
+    },
+    "_27": 15,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Dagger"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "dagger_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "dagger_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_daggers"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_daggers"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_daggers"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_daggers"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_daggers"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_daggers"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_daggers"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_daggers"
+    },
+    "MinChaos": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_chaos_damage_with_daggers"
+    },
+    "MaxChaos": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_chaos_damage_with_daggers"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "critical_strike_multiplier_with_dagger_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_dagger_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_dagger_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_dagger_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "dagger_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "dagger_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "dagger_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_dagger"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_dagger"
+    },
+    "_27": 9,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Wand"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "wand_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "wand_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_wands"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_wands"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_wand"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_wand"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_wand"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_wand"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_wand"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_wand"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "wand_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_wand_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_wand_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_wand_damage_+%"
+    },
+    "Knockback": {
+      "TableName": "Stats",
+      "Id": "knockback_with_wand"
+    },
+    "CritKnockback": {
+      "TableName": "Stats",
+      "Id": "knockback_on_crit_with_wand"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "wand_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "wand_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "wand_attack_speed_+%"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "wand_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_wand"
+    },
+    "_27": 9,
+    "_28": 4
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "sword_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "sword_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_swords"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_swords"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_swords"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_swords"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_swords"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_swords"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_swords"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_swords"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "sword_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_sword_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_sword_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_sword_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "sword_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "sword_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "sword_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_sword"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_one_hand_sword"
+    },
+    "_27": 10,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Axe"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "axe_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_axes"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_axes"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_axes"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_axes"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_axes"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_axes"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_axes"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_axes"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_axe_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_axe_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_axe_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "axe_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_axe"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_one_hand_axe"
+    },
+    "_27": 9,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Mace"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "mace_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "mace_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_maces"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_maces"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_maces"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_maces"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_maces"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_maces"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_maces"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_maces"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "mace_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_mace_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_mace_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_mace_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "mace_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "mace_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "mace_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_mace"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "mace_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_one_hand_mace"
+    },
+    "_27": 9,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "virtual_bow_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "bow_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_bow"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_bow"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_bow"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_bow"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_bows"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_bows"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_bows"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_bows"
+    },
+    "MinChaos": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_chaos_damage_with_bows"
+    },
+    "MaxChaos": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_chaos_damage_with_bows"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "bow_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_bow_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_bow_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_bow_damage_+%"
+    },
+    "Knockback": {
+      "TableName": "Stats",
+      "Id": "knockback_with_bow"
+    },
+    "CritKnockback": {
+      "TableName": "Stats",
+      "Id": "knockback_on_crit_with_bow"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "bow_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "bow_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "bow_attack_speed_+%"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "bow_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_bow"
+    },
+    "_27": 5,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Staff"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_staff"
+    },
+    "_27": 6,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Sword"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "sword_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "sword_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_swords"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_swords"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_swords"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_swords"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_swords"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_swords"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_swords"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_swords"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "sword_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_sword_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_sword_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_sword_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "sword_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "sword_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "sword_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_sword"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_two_hand_sword"
+    },
+    "_27": 3,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Axe"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "axe_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_axes"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_axes"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_axes"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_axes"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_axes"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_axes"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_axes"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_axes"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_axe_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_axe_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_axe_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "axe_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_axe"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_two_hand_axe"
+    },
+    "_27": 1,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Mace"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "mace_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "mace_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_maces"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_maces"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_maces"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_maces"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_maces"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_maces"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_maces"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_maces"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "mace_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_mace_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_mace_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_mace_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "mace_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "mace_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "mace_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_mace"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "mace_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_two_hand_mace"
+    },
+    "_27": 1,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Quiver"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 12,
+    "_28": 4
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "TowerShield"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_shield"
+    },
+    "_27": 2,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Sceptre"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_sceptre"
+    },
+    "_27": 9,
+    "_28": 4
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Claw"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "claw_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "claw_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_claws"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_claws"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_claws"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_claws"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_claws"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_claws"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_claws"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_claws"
+    },
+    "MinChaos": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_chaos_damage_with_claws"
+    },
+    "MaxChaos": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_chaos_damage_with_claws"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "claw_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_claw_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_claw_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_claw_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "claw_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "claw_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "claw_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_claw"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_claw"
+    },
+    "_27": 7,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "FishingRod"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "_27": 15,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Warstaff"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "quarterstaff_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "quarterstaff_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_staves"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_staves"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_staves"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_staves"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_staves"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_staves"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_staves"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_staves"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "quarterstaff_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_staff_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_staff_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_staff_damage_+%"
+    },
+    "Knockback": {
+      "TableName": "Stats",
+      "Id": "knockback_with_staff"
+    },
+    "CritKnockback": {
+      "TableName": "Stats",
+      "Id": "knockback_on_crit_with_quarterstaff"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "staff_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "quarterstaff_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "quarterstaff_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_staff"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "staff_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_staff"
+    },
+    "_27": 6,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Spear"
+    },
+    "TwoWeaponSlots": false,
+    "_2": true,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "spear_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "spear_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_spears"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_spears"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_spears"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_spears"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_spears"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_spears"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_spears"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_spears"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "spear_critical_strike_multiplier_+"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "spear_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "spear_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "spear_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_spear"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_spear"
+    },
+    "_27": 3,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Crossbow"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "crossbow_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "crossbow_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_crossbows"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_crossbows"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_crossbows"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_crossbows"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_crossbows"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_crossbows"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_crossbows"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_crossbows"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "crossbow_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "crossbow_physical_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "crossbow_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "crossbow_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "crossbow_attack_speed_+%"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "crossbow_elemental_damage_+%"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_crossbow"
+    },
+    "_27": 4,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Focus"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 2,
+    "_28": 4
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Flail"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "flail_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "flail_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_flails"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_flails"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_flails"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_flails"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_flails"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_flails"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_flails"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_flails"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "flail_critical_strike_multiplier_+"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "flail_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "flail_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "flail_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_flail"
+    },
+    "ElementalDamage": {
+      "TableName": "Stats",
+      "Id": "flail_elemental_damage_+%"
+    },
+    "_27": 8,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Buckler"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 2,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "TrapTool"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "_27": 14,
+    "_28": 3
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Nothing"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 15,
+    "_28": 4
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Thrown One Hand Axe"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "axe_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_axes"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_axes"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_axes"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_axes"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_axes"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_axes"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_axes"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_axes"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_axe_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_axe_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_axe_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "axe_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_axe"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_one_hand_axe"
+    },
+    "_27": 9,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Thrown Two Hand Axe"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "Damage": {
+      "TableName": "Stats",
+      "Id": "axe_damage_+%"
+    },
+    "CritChance": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_chance_+%"
+    },
+    "MinPhys": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_physical_damage_with_axes"
+    },
+    "MaxPhys": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_physical_damage_with_axes"
+    },
+    "MinFire": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_fire_damage_with_axes"
+    },
+    "MaxFire": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_fire_damage_with_axes"
+    },
+    "MinCold": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_cold_damage_with_axes"
+    },
+    "MaxCold": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_cold_damage_with_axes"
+    },
+    "MinLightning": {
+      "TableName": "Stats",
+      "Id": "attack_minimum_added_lightning_damage_with_axes"
+    },
+    "MaxLightning": {
+      "TableName": "Stats",
+      "Id": "attack_maximum_added_lightning_damage_with_axes"
+    },
+    "CritMulti": {
+      "TableName": "Stats",
+      "Id": "axe_critical_strike_multiplier_+"
+    },
+    "PhysDamage": {
+      "TableName": "Stats",
+      "Id": "physical_axe_damage_+%"
+    },
+    "FireDamage": {
+      "TableName": "Stats",
+      "Id": "fire_axe_damage_+%"
+    },
+    "ColdDamage": {
+      "TableName": "Stats",
+      "Id": "cold_axe_damage_+%"
+    },
+    "Accuracy": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating"
+    },
+    "AccuracyInc": {
+      "TableName": "Stats",
+      "Id": "axe_accuracy_rating_+%"
+    },
+    "AttackSpeed": {
+      "TableName": "Stats",
+      "Id": "axe_attack_speed_+%"
+    },
+    "MeleeRange": {
+      "TableName": "Stats",
+      "Id": "melee_range_+_with_axe"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_two_hand_axe"
+    },
+    "_27": 1,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Talisman"
+    },
+    "TwoWeaponSlots": true,
+    "_2": false,
+    "_27": 13,
+    "_28": 2
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Thrown Shield"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 15,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Targe"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_shield"
+    },
+    "_27": 2,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "CrestShield"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "has_shield"
+    },
+    "_27": 2,
+    "_28": 1
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Any"
+    },
+    "TwoWeaponSlots": false,
+    "_2": false,
+    "_27": 15,
+    "_28": 4
+  }
+]

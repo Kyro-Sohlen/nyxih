@@ -1,0 +1,897 @@
+{
+  "Metadata/Items/Flasks/FourCharm1": {
+    "domain": "flask",
+    "drop_level": 12,
+    "implicits": [
+      "CharmImplicitUseOnFreeze1"
+    ],
+    "implicit_text": [
+      "Used when you become Frozen"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Thawing Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 40,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/ThawingCharm.dds",
+      "id": "FourCharm1"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_freeze_immunity",
+      "stats": {
+        "base_immune_to_freeze": 1
+      },
+      "stat_text": [
+        "Immune to Freeze"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm2": {
+    "domain": "flask",
+    "drop_level": 18,
+    "implicits": [
+      "CharmImplicitUseOnBleed1"
+    ],
+    "implicit_text": [
+      "Used when you start Bleeding"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Staunching Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 30,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/StaunchingCharm.dds",
+      "id": "FourCharm2__"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_bleeding_immunity",
+      "stats": {
+        "immune_to_bleeding": 1
+      },
+      "stat_text": [
+        "You are Immune to Bleeding"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm3": {
+    "domain": "flask",
+    "drop_level": 24,
+    "implicits": [
+      "CharmImplicitUseOnPoison1"
+    ],
+    "implicit_text": [
+      "Used when you become Poisoned"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Antidote Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/AntidoteCharm.dds",
+      "id": "FourCharm3_"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_poison_immunity",
+      "stats": {
+        "immune_to_poison": 1
+      },
+      "stat_text": [
+        "Immune to Poison"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm4": {
+    "domain": "flask",
+    "drop_level": 32,
+    "implicits": [
+      "CharmImplicitUseOnIgnite1"
+    ],
+    "implicit_text": [
+      "Used when you become Ignited"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Dousing Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 30,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/DousingCharm.dds",
+      "id": "FourCharm4_"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_ignite_immunity",
+      "stats": {
+        "base_immune_to_ignite": 1
+      },
+      "stat_text": [
+        "Immune to Ignite"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm5": {
+    "domain": "flask",
+    "drop_level": 32,
+    "implicits": [
+      "CharmImplicitUseOnShock1"
+    ],
+    "implicit_text": [
+      "Used when you become Shocked"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Grounding Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 30,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/GroundingCharm.dds",
+      "id": "FourCharm5"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_shock_immunity",
+      "stats": {
+        "base_immune_to_shock": 1
+      },
+      "stat_text": [
+        "Immune to Shock"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm6": {
+    "domain": "flask",
+    "drop_level": 8,
+    "implicits": [
+      "CharmImplicitUseOnStun1"
+    ],
+    "implicit_text": [
+      "Used when you become Stunned"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Stone Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/StoneCharm.dds",
+      "id": "FourCharm6"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_stun_immunity",
+      "stats": {
+        "base_cannot_be_stunned": 1
+      },
+      "stat_text": [
+        "Cannot be Stunned"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm7": {
+    "domain": "flask",
+    "drop_level": 10,
+    "implicits": [
+      "CharmImplicitUseOnSlow1"
+    ],
+    "implicit_text": [
+      "Used when you are affected by a Slow"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Silver Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/SilverCharm.dds",
+      "id": "FourCharm7"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_slow_immunity",
+      "stats": {
+        "slows_have_no_potency_on_you": 1
+      },
+      "stat_text": [
+        "Your speed is unaffected by Slows"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm8": {
+    "domain": "flask",
+    "drop_level": 5,
+    "implicits": [
+      "CharmImplicitUseOnFireDamage1"
+    ],
+    "implicit_text": [
+      "Used when you take Fire damage from a Hit"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Ruby Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 40,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/RubyCharm.dds",
+      "id": "FourCharm8"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_fire_resistance",
+      "stats": {
+        "base_fire_damage_resistance_%": 25
+      },
+      "stat_text": [
+        "+25% to Fire Resistance"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm9": {
+    "domain": "flask",
+    "drop_level": 5,
+    "implicits": [
+      "CharmImplicitUseOnColdDamage1"
+    ],
+    "implicit_text": [
+      "Used when you take Cold damage from a Hit"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Sapphire Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 40,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/SapphireCharm.dds",
+      "id": "FourCharm9"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_cold_resistance",
+      "stats": {
+        "base_cold_damage_resistance_%": 25
+      },
+      "stat_text": [
+        "+25% to Cold Resistance"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm10": {
+    "domain": "flask",
+    "drop_level": 5,
+    "implicits": [
+      "CharmImplicitUseOnLightningDamage1"
+    ],
+    "implicit_text": [
+      "Used when you take Lightning damage from a Hit"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Topaz Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 40,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/TopazCharm.dds",
+      "id": "FourCharm10"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_lightning_resistance",
+      "stats": {
+        "base_lightning_damage_resistance_%": 25
+      },
+      "stat_text": [
+        "+25% to Lightning Resistance"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm11": {
+    "domain": "flask",
+    "drop_level": 40,
+    "implicits": [
+      "CharmImplicitUseOnChaosDamage1"
+    ],
+    "implicit_text": [
+      "Used when you take Chaos damage from a Hit"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Amethyst Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 30,
+      "duration": 40,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/AmethystCharm.dds",
+      "id": "FourCharm11__"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_chaos_resistance",
+      "stats": {
+        "base_chaos_damage_resistance_%": 18
+      },
+      "stat_text": [
+        "+18% to Chaos Resistance"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm12": {
+    "domain": "flask",
+    "drop_level": 50,
+    "implicits": [
+      "CharmImplicitUseOnRareUniqueKill1"
+    ],
+    "implicit_text": [
+      "Used when you kill a Rare or Unique enemy"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Golden Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 80,
+      "charges_per_use": 80,
+      "duration": 10,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/GoldenCharm.dds",
+      "id": "FourCharm12"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_item_rarity",
+      "stats": {
+        "base_item_found_rarity_+%": 15
+      },
+      "stat_text": [
+        "15% increased Rarity of Items found"
+      ]
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  },
+  "Metadata/Items/Flasks/FourCharm13": {
+    "domain": "flask",
+    "drop_level": 40,
+    "implicits": [
+      "CharmImplicitUseOnCurse1"
+    ],
+    "implicit_text": [
+      "Used when you become Cursed"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Flasks/AbstractUtilityFlask",
+    "item_class": "UtilityFlask",
+    "name": "Cleansing Charm",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": 40,
+      "charges_per_use": 20,
+      "duration": 30,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null,
+      "reload_time": null,
+      "spirit": null,
+      "max_quality": 20,
+      "socket_limit": null
+    },
+    "release_state": "released",
+    "tags": [
+      "utility_flask",
+      "flask",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Charms/Basetypes/AmethystCharm.dds",
+      "id": "FourCharm13"
+    },
+    "requirements": null,
+    "grants_buff": {
+      "id": "utility_charm_curse_immunity",
+      "stats": {
+        "immune_to_curses": 1
+      },
+      "stat_text": []
+    },
+    "skills_granted": null,
+    "skills_granted_no_reservation": null
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "AfflictionRewardTypes": {
+      "TableName": "AfflictionRewardTypes",
+      "RowIndex": 0
+    },
+    "Id": "DeliriumRewardGeneric",
+    "Name": "Delirium"
+  }
+]

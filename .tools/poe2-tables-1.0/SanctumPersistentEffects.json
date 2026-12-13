@@ -1,0 +1,3975 @@
+[
+  {
+    "Id": "AfflictionMonsterMoreDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_damage_+%_final_from_deadly_atlas"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Name": "Honed Claws",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHonedClawsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHonedClaws",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters deal 30% more Damage",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 62326
+  },
+  {
+    "Id": "BoonMonsterLessDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_damage_+%_final_from_vital_atlas"
+      ]
+    },
+    "StatValues": [
+      -20
+    ],
+    "Name": "Fright Mask",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFrightMaskIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFrightMask",
+    "BoonDesc": "Monsters deal 20% less Damage",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 15442
+  },
+  {
+    "Id": "AfflictionTrapDamageMajor",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_traps_always_deal_triple_damage"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Deadly Snare",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHeightenedSecurityIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHeightenedSecurity",
+    "BoonDesc": "",
+    "CurseDesc": "Traps deal Triple Damage",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 41921
+  },
+  {
+    "Id": "AfflictionTrapDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_traps_damage_+%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Name": "Dark Pit",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDarkPitIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDarkPit",
+    "BoonDesc": "",
+    "CurseDesc": "Traps deal 100% increased Damage",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 62584
+  },
+  {
+    "Id": "AfflictionLessSacredWater",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_currency_found_+%_final_from_sanctum_curse"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Low Rivers",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionLowRiversIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionLowRivers",
+    "BoonDesc": "",
+    "CurseDesc": "50% less [SacredWater|Sacred Water] found",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 21680
+  },
+  {
+    "Id": "AfflictionLessDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_damage_+%_final_from_sanctum_curse"
+      ]
+    },
+    "StatValues": [
+      -40
+    ],
+    "Name": "Blunt Sword",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseBluntSwordIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseBluntSword",
+    "BoonDesc": "",
+    "CurseDesc": "You and your Minions deal 40% less Damage",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 40008
+  },
+  {
+    "Id": "AfflictionTrapSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hazards_are_faster"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Rapid Quicksand",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRapidQuicksandIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRapidQuicksand",
+    "BoonDesc": "",
+    "CurseDesc": "Traps are faster",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 56047
+  },
+  {
+    "Id": "AfflictionTrapVolatiles",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_has_volatiles"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseAnomalyAttractorIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseAnomalyAttractor",
+    "BoonDesc": "",
+    "CurseDesc": "Rooms spawn [Volatiles|Volatile] Anomalies",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "BoonMovementSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_players_movement_speed_+%"
+      ]
+    },
+    "StatValues": [
+      40
+    ],
+    "Name": "Hare Foot",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHareFootIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHareFoot",
+    "BoonDesc": "40% increased Movement Speed",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 13820
+  },
+  {
+    "Id": "BoonMoreSacredWater",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_currency_found_+%_final_from_sanctum_boon"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Flooding Rivers",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentRiverIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentRiver",
+    "BoonDesc": "50% more [SacredWater|Sacred Water] found",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 44476
+  },
+  {
+    "Id": "BoonGainSacredWaterWhenDamaged",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_x_sanctum_gold_when_taking_sanctum_hit_damage"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Name": "Reparations",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentGiftIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentGift",
+    "BoonDesc": "Gain 2 [SacredWater|Sacred Water] when you take Damage from an Enemy [Hit]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 46242
+  },
+  {
+    "Id": "AfflictionLoseSacredWaterWhenDamaged",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "lose_x_sanctum_gold_when_taking_sanctum_hit_damage"
+      ]
+    },
+    "StatValues": [
+      20
+    ],
+    "Name": "Leaking Waterskin",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionLeakingWaterskinIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionLeakingWaterskin",
+    "BoonDesc": "",
+    "CurseDesc": "Lose 20 [SacredWater|Sacred Water] when you take Damage from an Enemy [Hit]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 61003
+  },
+  {
+    "Id": "AfflictionLoseSacredWaterOnRoomComplete",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "lose_x_sanctum_gold_on_room_completion"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Name": "Gate Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionGateTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionGateToll",
+    "BoonDesc": "",
+    "CurseDesc": "Lose 30 [SacredWater|Sacred Water] on room completion",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 35767
+  },
+  {
+    "Id": "AfflictionNoSacredWaterFromMonsters",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_no_gold_from_monsters"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters no longer drop [SacredWater|Sacred Water]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms8",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      8
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 15
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms7",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      7
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 16
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms6",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      6
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 17
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms5",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      5
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 18
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms4",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      4
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 19
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms3",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      3
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 20
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms2",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "display_sanctum_take_damage",
+        "display_sanctum_take_damage_after_x_rooms"
+      ]
+    },
+    "StatValues": [
+      250,
+      2
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 21
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing {1} Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionLoseLifeAndEnergyShieldInXRooms1",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_take_damage_on_room_completion"
+      ]
+    },
+    "StatValues": [
+      250
+    ],
+    "Name": "Death Toll",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathTollIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseDeathToll",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage after completing the next Room",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 14
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": true,
+    "_21": false,
+    "HASH16": 59642
+  },
+  {
+    "Id": "AfflictionNoSacredWaterFromChests",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_no_gold_from_fountains"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Exhausted Wells",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionExhaustedWellsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionExhaustedWells",
+    "BoonDesc": "",
+    "CurseDesc": "Chests no longer grant [SacredWater|Sacred Water]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 35912
+  },
+  {
+    "Id": "AfflictionMonsterLife",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_life_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Spiked Shell",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSpikedShellIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSpikedShell",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters have 50% increased Maximum Life",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 13875
+  },
+  {
+    "Id": "AfflictionMonsterPercentageDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_remove_%_life_mana_es_on_hit"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Name": "Hungry Fangs",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHungryFangsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseHungryFangs",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters remove 5% of your Life, Mana and [EnergyShield|Energy Shield] on [Hit]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 359
+  },
+  {
+    "Id": "AfflictionCannotRestoreHonour",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_cannot_restore_honour"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Branded Balbalakh",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionBrandedBalbalakhIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionBrandedBalbalakh",
+    "BoonDesc": "",
+    "CurseDesc": "Cannot restore [Honour]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 19039
+  },
+  {
+    "Id": "AfflictionReducedHonourRestored",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_honour_restored_+%"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Suspected Sympathiser",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionSuspectedSympathiserIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionSuspectedSympathiser",
+    "BoonDesc": "",
+    "CurseDesc": "50% reduced [Honour] restored",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 9350
+  },
+  {
+    "Id": "BoonSanctumHonourRestored",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_honour_restored_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Honoured Challenger",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentHeroineIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentHeroine",
+    "BoonDesc": "50% increased [Honour] restored",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 4682
+  },
+  {
+    "Id": "AfflictionViewRoomsAhead",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_map_view_additional_rooms_ahead"
+      ]
+    },
+    "StatValues": [
+      -1
+    ],
+    "Name": "Black Smoke",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseBlackSmokeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseBlackSmoke",
+    "BoonDesc": "",
+    "CurseDesc": "You can see one fewer room ahead on the Trial Map",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 34448
+  },
+  {
+    "Id": "BoonViewRoomsAhead",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_map_view_additional_rooms_ahead"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Scrying Crystal",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonScryingCrystalIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonScryingCrystal",
+    "BoonDesc": "You can see an additional room ahead on the Trial Map",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 44243
+  },
+  {
+    "Id": "AfflictionMerchantCost",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_gold_cost_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Trade Tariff",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionTradeTarifffIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionTradeTarifff",
+    "BoonDesc": "",
+    "CurseDesc": "50% increased Merchant prices",
+    "_12": 3,
+    "_13": 0,
+    "_14": true,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 34561
+  },
+  {
+    "Id": "BoonMerchantCost",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_gold_cost_+%"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Silver Tongue",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSilverTongueIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSilverTongue",
+    "BoonDesc": "50% reduced Merchant prices",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": true,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 24536
+  },
+  {
+    "Id": "BoonDisableTraps",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_traps_are_disabled"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Imperial Seal",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonImperialSealIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonImperialSeal",
+    "BoonDesc": "Traps are Disabled",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 44836
+  },
+  {
+    "Id": "BoonIgnoreXHitsEachRoom",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_no_damage_from_first_x_hits"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Garukhan's Favour",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGarukhanStatueIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGarukhanStatue",
+    "BoonDesc": "Ignore the first Damage taken from an Enemy [Hit] in each room",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 38171
+  },
+  {
+    "Id": "AfflictionLoseAllSacredWaterOnFloorComplete",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_lose_all_gold_on_floor_completion"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Winter Drought",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionWinterDroughtIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionWinterDrought",
+    "BoonDesc": "",
+    "CurseDesc": "Lose all [SacredWater|Sacred Water] on floor completion",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 20573
+  },
+  {
+    "Id": "BoonRestoreHonourOnRoomComplete",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_restore_scaled_honour_on_room_completion"
+      ]
+    },
+    "StatValues": [
+      7
+    ],
+    "Name": "Earned Honour",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonWarriorStatueIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonWarriorStatue",
+    "BoonDesc": "Restore {0} of your [Honour] on room completion",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 24603
+  },
+  {
+    "Id": "BoonDamageCooldown",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_players_cannot_be_damaged_for_1_second_after_enemy_hit"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Ahkeli's Guard",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSmallClayGolemIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSmallClayGolem",
+    "BoonDesc": "You cannot be Damaged for 1 second after taking Damage from an Enemy [Hit]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 47837
+  },
+  {
+    "Id": "BoonRestoreHonourOnPercentHealth",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_heal_on_%_health_threshold",
+        "sanctum_heal_on_%_health_%_to_heal"
+      ]
+    },
+    "StatValues": [
+      20,
+      50
+    ],
+    "Name": "Glowing Orb",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGlowOrbIcon",
+    "_5": 0,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGlowOrb",
+    "BoonDesc": "The next time you go below 20% of Maximum Life, restore all Life, [EnergyShield|Energy Shield] and 50% of [Honour]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 3157
+  },
+  {
+    "Id": "AfflictionHideRoomAll",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hide_room_all"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Veiled Sight",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseVeiledSightIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseVeiledSight",
+    "BoonDesc": "",
+    "CurseDesc": "Rooms are unknown on the Trial Map",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 43384
+  },
+  {
+    "Id": "AfflictionHideRoomEncounter",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hide_room_encounter"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Red Smoke",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRedSmokeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRedSmoke",
+    "BoonDesc": "",
+    "CurseDesc": "Room types are unknown on the Trial Map",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 17084
+  },
+  {
+    "Id": "AfflictionHideRoomReward",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hide_room_reward"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Golden Smoke",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGoldenSmokeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGoldenSmoke",
+    "BoonDesc": "",
+    "CurseDesc": "Rewards are unknown on the Trial Map",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 1198
+  },
+  {
+    "Id": "AfflictionHideRoomAffliction",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hide_room_curse"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Purple Smoke",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CursePurpleSmokeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CursePurpleSmoke",
+    "BoonDesc": "",
+    "CurseDesc": "[Afflictions] are unknown on the Trial Map",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 28906
+  },
+  {
+    "Id": "AfflictionHonurLossIsFatal3",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_losing_honour_is_fatal"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Ghastly Scythe",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGhastlyScytheIcon",
+    "_5": 5,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 43
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGhastlyScythe",
+    "BoonDesc": "",
+    "CurseDesc": "Losing [Honour] ends the Trial\r\n(removed after 3 rooms)",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 32300
+  },
+  {
+    "Id": "AfflictionHonourLossIsFatal2",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_losing_honour_is_fatal"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Ghastly Scythe",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGhastlyScytheIcon",
+    "_5": 5,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "NextEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 44
+    },
+    "_9": "",
+    "BoonDesc": "",
+    "CurseDesc": "Losing [Honour] ends the Trial\r\n(removed after 2 rooms)",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 42
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 32300
+  },
+  {
+    "Id": "AfflictionHonourLossIsFatal1",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_losing_honour_is_fatal"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Ghastly Scythe",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGhastlyScytheIcon",
+    "_5": 5,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "",
+    "BoonDesc": "",
+    "CurseDesc": "Losing [Honour] ends the Trial\r\n(removed after 1 room)",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 42
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": true,
+    "_21": false,
+    "HASH16": 32300
+  },
+  {
+    "Id": "BoonDefyDeathWithLessLife",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_revive_once_with_50percent_life_and_es"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Orbala's Leathers",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMarakethLeatherArmourIcon",
+    "_5": 12,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMarakethLeatherArmour",
+    "BoonDesc": "Upon reaching 0 [Honour], revive once with 50% less [Honour]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 44077
+  },
+  {
+    "Id": "PenaltyDefiedDeathWithLessHonour",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_max_honour_+%_final_from_death_defy_boon"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Orbala's Leathers",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMarakethLeatherArmourIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMarakethLeatherArmour",
+    "BoonDesc": "50% less Maximum [Honour]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 45
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 44077
+  },
+  {
+    "Id": "BoonDefyDeath",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_revive_once"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Sekhema's Cloak",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHolyDescryIcon",
+    "_5": 2,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHolyDescry",
+    "BoonDesc": "Upon reaching 0 [Honour], revive once with full [Honour]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 34499
+  },
+  {
+    "Id": "BoonPreventMinorAfflictions",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_prevent_minor_afflictions"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Dekhara's Necklace",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonDekharasResolveIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonDekharasResolve",
+    "BoonDesc": "You cannot receive any more Minor [Afflictions]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 13598
+  },
+  {
+    "Id": "AfflictionPreventBoons",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_prevent_boons"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Unassuming Brick",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseUnassumingBrickIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseUnassumingBrick",
+    "BoonDesc": "",
+    "CurseDesc": "You cannot gain any more [Boons]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 50613
+  },
+  {
+    "Id": "BoonImmuneForNextRoom",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_base_cannot_be_damaged"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Moment's Peace",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonClothFragmentTreeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonClothFragmentTree",
+    "BoonDesc": "You cannot be Damaged until you complete the next room",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": true,
+    "_21": false,
+    "HASH16": 30866
+  },
+  {
+    "Id": "AfflictionLose%LifeAndEnergyShieldOnRoomCompletion",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_take_damage_on_room_completion"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Name": "Spiked Exit",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSpikedEntranceIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSpikedEntrance",
+    "BoonDesc": "",
+    "CurseDesc": "Take {0} [Physical] Damage on Room Completion",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 53929
+  },
+  {
+    "Id": "AfflictionNoMinimap",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hide_minimap",
+        "map_player_light_radius_+%"
+      ]
+    },
+    "StatValues": [
+      1,
+      -90
+    ],
+    "Name": "Tattered Blindfold",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseTatteredBlindfoldIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseTatteredBlindfold",
+    "BoonDesc": "",
+    "CurseDesc": "90% reduced Light Radius\r\nMinimap is hidden",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 48875
+  },
+  {
+    "Id": "AfflictionCannotGainSacredWater",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_cannot_gain_gold"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Unquenched Thirst",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionUnquenchedThirstIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionUnquenchedThirst",
+    "BoonDesc": "",
+    "CurseDesc": "You cannot gain [SacredWater|Sacred Water]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 38381
+  },
+  {
+    "Id": "AfflictionDamageTakenOnLowLife",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_damage_taken_+%_on_low_life"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "Name": "Dishonoured Tattoo",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionDishonouredTattooIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionDishonouredTattoo",
+    "BoonDesc": "",
+    "CurseDesc": "100% increased Damage Taken while on [LowLife|Low Life]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 5501
+  },
+  {
+    "Id": "BoonDoubleSacredWaterThisFloor",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_double_gold_this_floor"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Diverted River",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentRiverBentRiverIcon",
+    "_5": 4,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldFragmentRiverBentRiver",
+    "BoonDesc": "[SacredWater|Sacred Water] found on this floor is doubled",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 45401
+  },
+  {
+    "Id": "BoonDoubleSacredWater",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_double_gold"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Raincaller",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonRaincallingStaffIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonRaincallingStaff",
+    "BoonDesc": "[SacredWater|Sacred Water] found is doubled",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 31580
+  },
+  {
+    "Id": "AfflictionWrongRoom",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_wrong_room_%_chance"
+      ]
+    },
+    "StatValues": [
+      33
+    ],
+    "Name": "Deceptive Mirror",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseMirrorIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseMirror",
+    "BoonDesc": "",
+    "CurseDesc": "You are not always taken to the room you select",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 14131
+  },
+  {
+    "Id": "AfflictionNoHonourRecoveredThisFloor",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_cannot_restore_honour"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Haemorrhage",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionHaemorrhageIcon",
+    "_5": 3,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionHaemorrhage",
+    "BoonDesc": "",
+    "CurseDesc": "You cannot restore [Honour] (removed after killing the next Boss)",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 34171
+  },
+  {
+    "Id": "BoonRevealWholeFloor",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_reveal_full_floor"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "All-Seeing Eye",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAllSeeingEyeIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAllSeeingEye",
+    "BoonDesc": "The Trial Map is fully revealed",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 9121
+  },
+  {
+    "Id": "BoonTrapSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_hazards_are_slower"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Lustrous Pearl",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonLustrousPearlIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonLustrousPearl",
+    "BoonDesc": "Traps are slower",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 51140
+  },
+  {
+    "Id": "BoonMonsterReducedActionSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_action_speed_-%"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Name": "Viscous Ichor",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonViciousIchorIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonViciousIchor",
+    "BoonDesc": "Monsters have 15% reduced Action Speed",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 57507
+  },
+  {
+    "Id": "BoonMonsterReducedSanctumDamage",
+    "Stats": [],
+    "StatValues": [],
+    "Name": "Wooden Effigy",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonWoodenEffigyIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonWoodenEffigy",
+    "BoonDesc": "[UNUSED]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 46977
+  },
+  {
+    "Id": "BoonMonsterReducedMaximumLife",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_life_+%"
+      ]
+    },
+    "StatValues": [
+      -30
+    ],
+    "Name": "Sanguine Vial",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSanguineVialIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSanguineVial",
+    "BoonDesc": "Monsters have 30% less Maximum Life",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 41741
+  },
+  {
+    "Id": "BoonPlayerMoreDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_damage_+%_final_from_sanctum_boon"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Ornate Dagger",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFancyDaggerIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFancyDagger",
+    "BoonDesc": "You and your minions deal 50% more Damage",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 29924
+  },
+  {
+    "Id": "BoonInstaKillGuards10",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      10
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBlade",
+    "BoonDesc": "The next 10 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards9",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      9
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 9 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards8",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      8
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 8 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards7",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      7
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 7 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards6",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      6
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 6 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards5",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 5 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards4",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      4
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 4 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards3",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      3
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 3 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards2",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next 2 non-Boss Monsters you [Hit] are killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonInstaKillGuards1",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_kill_sanctum_guards_on_hit"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Assassin's Blade",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAssassinsBladeIcon",
+    "_5": 9,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "",
+    "BoonDesc": "The next non-Boss Monster you [Hit] is killed Instantly",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "FirstEffect": {
+      "TableName": "SanctumPersistentEffects",
+      "RowIndex": 65
+    },
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6090
+  },
+  {
+    "Id": "BoonIncreasedRelicEffect",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_non_unique_relic_effect_+%"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Name": "Enchanted Urn",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonEnchantedUrnIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonEnchantedUrn",
+    "BoonDesc": "30% increased Effect of your Non-[ItemRarity|Unique] [Relic|Relics]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": true,
+    "HASH16": 38167
+  },
+  {
+    "Id": "BoonHonourRestoredOnEnterBossRoom",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_restore_scaled_honour_on_entering_boss_room"
+      ]
+    },
+    "StatValues": [
+      60
+    ],
+    "Name": "Adrenaline Vial",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAdrenalineVialIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonAdrenalineVial",
+    "BoonDesc": "Restore {0} of your [Honour] on entering a Boss Room",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 59406
+  },
+  {
+    "Id": "BoonDuplicateARandomDeferredReward",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_keys_are_duplicated_on_pickup"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Mirror of Fortune",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMirrorOfFortuneIcon",
+    "_5": 11,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonMirrorOfFortune",
+    "BoonDesc": "The next [SekhemaKeys|Key] you pick up is duplicated",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 45428
+  },
+  {
+    "Id": "BoonMaximumHonour",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_max_honour_+%_final_from_boon"
+      ]
+    },
+    "StatValues": [
+      25
+    ],
+    "Name": "Orbala Statuette",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonOrbalaStatueIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonOrbalaStatue",
+    "BoonDesc": "You have 25% more Maximum [Honour]",
+    "CurseDesc": "",
+    "_12": 1,
+    "_13": 125,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 2,
+    "_19": 125,
+    "_20": false,
+    "_21": false,
+    "HASH16": 54204
+  },
+  {
+    "Id": "BoonRandomMinorBoonOnFountainUse",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_gain_random_minor_boon_on_fountain_use"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Holy Water",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHolyWaterIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonHolyWater",
+    "BoonDesc": "Gain a random Minor [Boons|Boon] when you venerate a Maraketh Shrine",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 28826
+  },
+  {
+    "Id": "BoonRestoreHonourOnFountainUse",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_restore_scaled_honour_on_fountain_use"
+      ]
+    },
+    "StatValues": [
+      30
+    ],
+    "Name": "Fountain of Youth",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFountainOfYouthIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonFountainOfYouth",
+    "BoonDesc": "Restore {0} of your [Honour] when you venerate a Maraketh Shrine",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 40142
+  },
+  {
+    "Id": "BoonNextMinorBoonConvertedToMajor",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_next_minor_boon_converted_to_major_boon"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Silver Chalice",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSliverChaliceIcon",
+    "_5": 8,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSliverChalice",
+    "BoonDesc": "The next Minor [Boons|Boon] you gain is converted into a random Major [Boons|Boon]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 51458
+  },
+  {
+    "Id": "BoonTrapsReducedDamage",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_traps_damage_+%"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Black Pearl",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonBlackPearlIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonBlackPearl",
+    "BoonDesc": "Traps deal 50% reduced Damage",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 41498
+  },
+  {
+    "Id": "BoonNextMerchantItemFree",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_next_merchant_purchase_is_free"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Balbala's Gift",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonBalbalasMaskIcon",
+    "_5": 10,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonBalbalasMask",
+    "BoonDesc": "Your next purchase from the Merchant has no cost",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": true,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 52622
+  },
+  {
+    "Id": "BoonCanRerollMerchantShop",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_enable_reroll"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Chipped Dice",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonChippedDiceIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonChippedDice",
+    "BoonDesc": "The Merchant's Shop can be Rerolled",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 60796
+  },
+  {
+    "Id": "BoonGoldPerRoomRemovedAtMerchant",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_gold_%_interest_on_room_completion"
+      ]
+    },
+    "StatValues": [
+      10
+    ],
+    "Name": "Upward Path",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldTrophyIcon",
+    "_5": 10,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonGoldTrophy",
+    "BoonDesc": "Your [SacredWater|Sacred Water] found is increased by 10% on room completion\r\n(removed when you purchase something from the Merchant)",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 3716
+  },
+  {
+    "Id": "BoonDuplicateAllKeyFound",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_keys_are_duplicated_on_pickup"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Sacred Mirror",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSacredMirrorIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonSacredMirror",
+    "BoonDesc": "[SekhemaKeys|Keys] you pick up are duplicated",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 27130
+  },
+  {
+    "Id": "BoonNextAfflictionConvertedToMinorBoon",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_next_affliction_converted_to_minor_boon"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Crystal Shard",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonCrystalShardIcon",
+    "_5": 7,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 4
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonCrystalShard",
+    "BoonDesc": "The next [Afflictions|Affliction] you gain is converted into a random Minor [Boons|Boon]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 30042
+  },
+  {
+    "Id": "BoonMoreDefences",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_global_armour_evasion_energy_shield_+%_final_from_sanctum_boon"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Lustrous Lacquer",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonLustrousLacquerIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 2
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/BoonLustrousLacquer",
+    "BoonDesc": "You have 50% more [Armour], [Evasion] and [EnergyShield|Energy Shield]",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 379
+  },
+  {
+    "Id": "AfflictionReducedEffectOfRelics",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_non_unique_relic_effect_+%"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Forgotten Traditions",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionForgottenTraditionsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionForgottenTraditions",
+    "BoonDesc": "",
+    "CurseDesc": "50% reduced Effect of your Non-[ItemRarity|Unique] [Relic|Relics]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": true,
+    "HASH16": 18125
+  },
+  {
+    "Id": "AfflictionMaximumNumberOfBoons",
+    "Stats": [],
+    "StatValues": [],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseTightCollarIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseTightCollar",
+    "BoonDesc": "",
+    "CurseDesc": "You can have a maximum of 5 [Boons]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "AfflictionMerchantFewerChoices",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_options_+%"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Season of Famine",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseUnhallowedAmuletIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseUnhallowedAmulet",
+    "BoonDesc": "",
+    "CurseDesc": "The Merchant offers 50% fewer choices",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 35605
+  },
+  {
+    "Id": "AfflictionAfflictionOnGainAffliction",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_gain_random_minor_affliction_on_gaining_affliction"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Myriad Aspersions",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionMyriadAspersionsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionMyriadAspersions",
+    "BoonDesc": "",
+    "CurseDesc": "When you gain an [Afflictions|Affliction], gain an additional random Minor [Afflictions|Affliction]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 56996
+  },
+  {
+    "Id": "AfflictionAfflictionOnUseFountain",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_gain_random_minor_affliction_on_fountain_use"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Costly Aid",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionCostlyAidIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionCostlyAid",
+    "BoonDesc": "",
+    "CurseDesc": "Gain a random Minor [Afflictions|Affliction] when you venerate a Maraketh Shrine",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 32085
+  },
+  {
+    "Id": "AfflictionMonstersBindingChainsOnHit",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_binding_chains_for_X_seconds_on_hit"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Name": "Chains of Binding",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseChainOfBindingIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseChainOfBinding",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters inflict [BindingChains|Binding Chains] on [Hit]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 25062
+  },
+  {
+    "Id": "AfflictionMonstersVolatileOnDeath",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_guards_volatile_on_death"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseConcealedAnomalyIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseConcealedAnomaly",
+    "BoonDesc": "",
+    "CurseDesc": "Guards release a [Volatiles|Volatile] Anomaly on Death",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "AfflictionMonstersEnfeebled",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_has_level_X_enfeeble"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Untouchable",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionUntouchableIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionUntouchable",
+    "BoonDesc": "",
+    "CurseDesc": "You are [Curse|Cursed] with [Enfeeble]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 9853
+  },
+  {
+    "Id": "AfflictionMonstersKnockback",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_knockback"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Rusted Mallet",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRustedMalletIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseRustedMallet",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters always [Knockback]\r\nMonsters have increased [Knockback] Distance",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 30450
+  },
+  {
+    "Id": "AfflictionLessMaxHonour",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_max_honour_+%_final_from_curse"
+      ]
+    },
+    "StatValues": [
+      -25
+    ],
+    "Name": "Weakened Flesh",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionWeakenedFleshIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionWeakenedFlesh",
+    "BoonDesc": "",
+    "CurseDesc": "25% less Maximum [Honour]",
+    "_12": 1,
+    "_13": 75,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 2,
+    "_19": 75,
+    "_20": false,
+    "_21": false,
+    "HASH16": 24131
+  },
+  {
+    "Id": "AfflictionMonsterSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_attack_cast_and_movement_speed_+%",
+        "map_monsters_movement_speed_cannot_be_reduced_below_base"
+      ]
+    },
+    "StatValues": [
+      25,
+      1
+    ],
+    "Name": "Fiendish Wings",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseFiendishWingsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseFiendishWings",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters' Action Speed cannot be slowed below base\r\nMonsters have 25% increased Attack, Cast and Movement Speed",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 28313
+  },
+  {
+    "Id": "AfflictionGuardsHavePet",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_guards_have_pets"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGargoyleTotemIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGargoyleTotem",
+    "BoonDesc": "",
+    "CurseDesc": "Guards are accompanied by a Gargoyle",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "AfflictionEveryRoomIsAfflicted",
+    "Stats": [],
+    "StatValues": [],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseNameIllusionIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseNameIllusion",
+    "BoonDesc": "",
+    "CurseDesc": "Every room grants a random Minor [Afflictions|Affliction]\r\n([Afflictions|Afflictions] granted this way are removed on room completion)",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "AfflictionChestsExplodeWhenOpened",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_sanctum_chests_explode"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "[UNUSED]",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseCorruptedLockpickIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseCorruptedLockpick",
+    "BoonDesc": "",
+    "CurseDesc": "Chests in rooms explode when opened",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16773
+  },
+  {
+    "Id": "AfflictionReducedMovementSpeed",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_movement_speed_+%_final_if_damaged_by_a_hit_recently_from_sanctum_curse"
+      ]
+    },
+    "StatValues": [
+      -30
+    ],
+    "Name": "Worn Sandals",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseWornSandalsIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseWornSandals",
+    "BoonDesc": "",
+    "CurseDesc": "30% reduced Movement Speed if you've been [Hit] by an Enemy [Recently]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 30473
+  },
+  {
+    "Id": "AfflictionRelicsHaveNoEffect",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_relics_disabled"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Orb of Negation",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseOrbOfNegationIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseOrbOfNegation",
+    "BoonDesc": "",
+    "CurseDesc": "Non-[ItemRarity|Unique] [Relic|Relics] have no Effect",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": true,
+    "HASH16": 43834
+  },
+  {
+    "Id": "AfflictionMerchantOneItem",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_only_one_option"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Tradition's Demand",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionTraditionsDemandIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/AfflictionTraditionsDemand",
+    "BoonDesc": "",
+    "CurseDesc": "The Merchant only offers one choice",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 55120
+  },
+  {
+    "Id": "AfflictionMonsterPetrifyOnHit",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monsters_petrification_for_X_seconds_on_hit"
+      ]
+    },
+    "StatValues": [
+      4
+    ],
+    "Name": "Chiselled Stone",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseChiselledStoneIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseChiselledStone",
+    "BoonDesc": "",
+    "CurseDesc": "Monsters [Petrify] on Hit",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 6958
+  },
+  {
+    "Id": "AfflictionBoonConveretedToMinorAffliction",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_next_boon_converted_to_minor_affliction"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Glass Shard",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGlassShardIcon",
+    "_5": 6,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseGlassShard",
+    "BoonDesc": "",
+    "CurseDesc": "The next [Boons|Boon] you gain is converted into a random Minor [Afflictions|Affliction]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 45600
+  },
+  {
+    "Id": "AfflictionNoEvasion",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_no_evasion_rating"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Iron Manacles",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseIronManaclesIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseIronManacles",
+    "BoonDesc": "",
+    "CurseDesc": "You have no [Evasion]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 35578
+  },
+  {
+    "Id": "AfflictionNoArmour",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_no_physical_damage_reduction_rating"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Sharpened Arrowhead",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSharpenedArrowheadIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseSharpenedArrowhead",
+    "BoonDesc": "",
+    "CurseDesc": "You have no [Armour]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 48487
+  },
+  {
+    "Id": "AfflictionNoEnergyShield",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_energy_shield_+%_final_from_sanctum_curse"
+      ]
+    },
+    "StatValues": [
+      -50
+    ],
+    "Name": "Shattered Shield",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseShatteredShieldIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 1
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseShatteredShield",
+    "BoonDesc": "",
+    "CurseDesc": "You have 50% less [EnergyShield|Energy Shield]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 16335
+  },
+  {
+    "Id": "AfflictionNoDefences",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_player_armour_evasion_energy_shield_are_zero"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Corrosive Concoction",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseCorrosiveConcoctionIcon",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 3
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/CurseCorrosiveConcoction",
+    "BoonDesc": "",
+    "CurseDesc": "You have no [Armour], [Evasion] and [EnergyShield|Energy Shield]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 55502
+  },
+  {
+    "Id": "PactOpenChestsWithNoKey",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_open_chests_without_key_each_reward_room",
+        "sanctum_take_damage_on_opening_chest_without_key"
+      ]
+    },
+    "StatValues": [
+      1,
+      100
+    ],
+    "Name": "Pledge to the Guileful",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/PersistentCanOpenChestWithoutKey",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 5
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/DevilsDealIcons/CanOpenChestWithoutKey",
+    "BoonDesc": "Can Open 1 Reward Chest in each Room without using a Key",
+    "CurseDesc": "Take {0} Physical Damage on opening a Key Chest without using a Key",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 62382
+  },
+  {
+    "Id": "PactEasierBosses",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_damage_taken_+%_final_in_non_boss_encounters",
+        "sanctum_damage_taken_+%_final_in_boss_encounters"
+      ]
+    },
+    "StatValues": [
+      100,
+      -50
+    ],
+    "Name": "Pledge to the Powerful",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/PersistentBossDealLessDamage",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 5
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/DevilsDealIcons/BossDealLessDamage",
+    "BoonDesc": "50% less [Honour] lost in Boss Rooms",
+    "CurseDesc": "100% more [Honour] lost in non-Boss Rooms",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 27532
+  },
+  {
+    "Id": "PactNoGoldGainReducedPrices",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_merchant_gold_cost_+%_final",
+        "sanctum_no_gold_from_monsters"
+      ]
+    },
+    "StatValues": [
+      -50,
+      1
+    ],
+    "Name": "Pledge to the Deserted",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/PersistentMerchantCheaperNoSacredWaterDrop",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 5
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/DevilsDealIcons/MerchantCheaperNoSacredWaterDrop",
+    "BoonDesc": "50% less Merchant prices",
+    "CurseDesc": "Monsters do not drop [SacredWater|Sacred Water]",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 60079
+  },
+  {
+    "Id": "PactKeyOnAffliction",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sanctum_gain_random_key_on_gaining_affliction",
+        "sanctum_honour_restored_+%"
+      ]
+    },
+    "StatValues": [
+      1,
+      -10
+    ],
+    "Name": "Pledge to the Afflicted",
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/PersistentGainKeyWhenAfflicted",
+    "_5": 13,
+    "_6": true,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 5
+    },
+    "_9": "Art/2DArt/UIImages/InGame/Sanctum/DevilsDealIcons/GainKeyWhenAfflicted",
+    "BoonDesc": "Gain a Key when you are Afflicted",
+    "CurseDesc": "10% reduced [Honour] Restored",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 48548
+  },
+  {
+    "Id": "HiddenFlagIsQuestSanctum",
+    "Stats": [],
+    "StatValues": [],
+    "Name": "",
+    "Icon": "",
+    "_5": 13,
+    "_6": false,
+    "EffectCategory": {
+      "TableName": "SanctumPersistentEffectCategories",
+      "RowIndex": 0
+    },
+    "_9": "",
+    "BoonDesc": "",
+    "CurseDesc": "",
+    "_12": 3,
+    "_13": 0,
+    "_14": false,
+    "ConditionalAchievement": [],
+    "Achievements": [],
+    "_18": 3,
+    "_19": 0,
+    "_20": false,
+    "_21": false,
+    "HASH16": 0
+  }
+]

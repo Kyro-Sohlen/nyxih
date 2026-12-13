@@ -1,0 +1,27 @@
+[
+  {
+    "Id": "MicrotransactionBloodGolemBeam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Id": "BloodGolemMaceBeam"
+    },
+    "_2": "",
+    "_3": "",
+    "_4": "blade",
+    "_5": true,
+    "_6": {
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "MicrotransactionSandwraithBeam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Id": "MtxSandwraithBeam"
+    },
+    "_2": "",
+    "_3": "",
+    "_4": "",
+    "_5": true
+  }
+]

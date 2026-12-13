@@ -1,0 +1,926 @@
+[
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 0
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 20,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 1
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 30,
+    "_10": 30,
+    "_11": 20,
+    "_12": 20,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 2
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 40,
+    "_10": 40,
+    "_11": 25,
+    "_12": 25,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 3
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 20,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 4
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 30,
+    "_10": 30,
+    "_11": 20,
+    "_12": 20,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 5
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 40,
+    "_10": 40,
+    "_11": 25,
+    "_12": 25,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 6
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 20,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 7
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 30,
+    "_10": 30,
+    "_11": 20,
+    "_12": 20,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 8
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 40,
+    "_10": 40,
+    "_11": 25,
+    "_12": 25,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 9
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 20,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 10
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 30,
+    "_10": 30,
+    "_11": 20,
+    "_12": 20,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 11
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_conqueror_influence_pack_size_+%"
+    },
+    "_9": 40,
+    "_10": 40,
+    "_11": 25,
+    "_12": 25,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 12
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 15,
+    "_10": 15,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 13
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 15,
+    "_10": 15,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 14
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 15,
+    "_10": 15,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 15
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 15,
+    "_10": 15,
+    "_11": 15,
+    "_12": 15,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 16
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_crusader_influence_spawn_monster_from_crusader_group_on_death_non_unique_%"
+      ]
+    },
+    "BuffStatValues": [],
+    "SpawnChanceValue": [
+      15
+    ],
+    "_6": 0,
+    "_7": 0,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 17
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 6,
+    "_10": 6,
+    "_11": 6,
+    "_12": 6,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 18
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 4,
+    "_10": 4,
+    "_11": 4,
+    "_12": 4,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 19
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 6,
+    "_10": 6,
+    "_11": 6,
+    "_12": 6,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 20
+    },
+    "MonsterPacks": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "crusader_empowered_boss_buff"
+    },
+    "SpawnChanceStat": [],
+    "BuffStatValues": [
+      1,
+      25,
+      30,
+      8,
+      30
+    ],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 21
+    },
+    "MonsterPacks": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "eyrie_empowered_boss_buff"
+    },
+    "SpawnChanceStat": [],
+    "BuffStatValues": [
+      1,
+      1,
+      15,
+      20,
+      30,
+      1,
+      1
+    ],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 22
+    },
+    "MonsterPacks": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "basilisk_empowered_boss_buff"
+    },
+    "SpawnChanceStat": [],
+    "BuffStatValues": [
+      1,
+      30,
+      10,
+      30
+    ],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 23
+    },
+    "MonsterPacks": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "adjudicator_empowered_boss_buff"
+    },
+    "SpawnChanceStat": [],
+    "BuffStatValues": [
+      15,
+      30,
+      30,
+      15,
+      40
+    ],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "_9": 0,
+    "_10": 0,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 25
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 70,
+    "_7": 100,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 3,
+    "_10": 3,
+    "_11": 3,
+    "_12": 3,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 26
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 70,
+    "_7": 100,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 3,
+    "_10": 3,
+    "_11": 3,
+    "_12": 3,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 27
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 8,
+    "_10": 18,
+    "_11": 8,
+    "_12": 18,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 28
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 10,
+    "_10": 23,
+    "_11": 10,
+    "_12": 20,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 29
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 12,
+    "_10": 28,
+    "_11": 12,
+    "_12": 22,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 30
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 14,
+    "_10": 32,
+    "_11": 14,
+    "_12": 24,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 31
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 16,
+    "_10": 36,
+    "_11": 16,
+    "_12": 26,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 32
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 18,
+    "_10": 48,
+    "_11": 18,
+    "_12": 28,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 33
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 60,
+    "_11": 20,
+    "_12": 30,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 34
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_tangle_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 60,
+    "_11": 20,
+    "_12": 30,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 35
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 70,
+    "_7": 100,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 3,
+    "_10": 3,
+    "_11": 3,
+    "_12": 3,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 36
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 70,
+    "_7": 100,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 3,
+    "_10": 3,
+    "_11": 3,
+    "_12": 3,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 37
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 8,
+    "_10": 18,
+    "_11": 8,
+    "_12": 18,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 38
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 10,
+    "_10": 23,
+    "_11": 10,
+    "_12": 20,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 39
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 12,
+    "_10": 28,
+    "_11": 12,
+    "_12": 22,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 40
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 14,
+    "_10": 32,
+    "_11": 14,
+    "_12": 24,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 41
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 16,
+    "_10": 36,
+    "_11": 16,
+    "_12": 26,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 42
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 18,
+    "_10": 48,
+    "_11": 18,
+    "_12": 28,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 43
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 60,
+    "_11": 20,
+    "_12": 30,
+    "_13": 1
+  },
+  {
+    "InfluencePack": {
+      "TableName": "AtlasInfluenceOutcomes",
+      "RowIndex": 44
+    },
+    "MonsterPacks": [],
+    "SpawnChanceStat": [],
+    "BuffStatValues": [],
+    "SpawnChanceValue": [],
+    "_6": 0,
+    "_7": 0,
+    "InfluencePackSizeStat": {
+      "TableName": "Stats",
+      "Id": "map_cleansing_fire_influence_pack_size_+%"
+    },
+    "_9": 20,
+    "_10": 60,
+    "_11": 20,
+    "_12": 30,
+    "_13": 1
+  }
+]

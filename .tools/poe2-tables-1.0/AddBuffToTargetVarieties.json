@@ -1,0 +1,2103 @@
+[
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "abberath_minion_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_damage_taken_+%",
+        "non_skill_base_physical_damage_%_to_gain_as_fire"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 0,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "arcane_surge"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_action_speed_aura"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 25,
+    "_4": 2,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2,
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_channel_buff"
+    },
+    "_1": [
+      1,
+      1
+    ],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_damage_taken_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 3,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_projectile_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_projectiles",
+        "number_of_chains",
+        "projectile_base_number_of_targets_to_pierce",
+        "projectiles_fork"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 4,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_damage_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%",
+        "base_damage_taken_+%",
+        "attack_speed_+%",
+        "base_movement_velocity_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 5,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "bestiary_legendary_enrage"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%",
+        "attack_speed_+%",
+        "base_cast_speed_+%",
+        "base_movement_velocity_+%",
+        "base_damage_taken_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 6,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "kitava_heart_damage_taken"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "monster_damage_taken_lerp_+%_final_min",
+        "monster_damage_taken_lerp_+%_final_max",
+        "monster_damage_taken_lerp_+%_final_time"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 7,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "delve_antilight"
+    },
+    "_1": [
+      1
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 8,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "synthesis_turret_charge_projectile_target"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 9,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "necromancer_skeleton_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%",
+        "attack_speed_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 10,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "blight_npc_tower_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 11,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "blight_ice_monster_absorb_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_actor_scale_+%",
+        "damage_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 12,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_immunity"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cannot_be_damaged"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 17,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_eyrie_hurricane"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 18,
+    "_5": 100,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_eyrie_hurricane"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 19,
+    "_5": 85,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_eyrie_hurricane"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 20,
+    "_5": 70,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_eyrie_hurricane"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 21,
+    "_5": 55,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_eyrie_hurricane"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 22,
+    "_5": 35,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_death_zone"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_skill_dot_area_damage_to_deal_per_minute",
+        "fire_skill_dot_area_damage_to_deal_per_minute",
+        "lightning_skill_dot_area_damage_to_deal_per_minute",
+        "chaos_skill_dot_area_damage_to_deal_per_minute",
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 74,
+    "_4": 23,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      11
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_death_zone_core"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_skill_dot_area_damage_to_deal_per_minute",
+        "fire_skill_dot_area_damage_to_deal_per_minute",
+        "lightning_skill_dot_area_damage_to_deal_per_minute",
+        "chaos_skill_dot_area_damage_to_deal_per_minute",
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 55,
+    "_4": 24,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      11
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_death_zone_minion"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_skill_dot_area_damage_to_deal_per_minute",
+        "fire_skill_dot_area_damage_to_deal_per_minute",
+        "lightning_skill_dot_area_damage_to_deal_per_minute",
+        "chaos_skill_dot_area_damage_to_deal_per_minute",
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 74,
+    "_4": 25,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      18
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_death_zone_core_minion"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_skill_dot_area_damage_to_deal_per_minute",
+        "fire_skill_dot_area_damage_to_deal_per_minute",
+        "lightning_skill_dot_area_damage_to_deal_per_minute",
+        "chaos_skill_dot_area_damage_to_deal_per_minute",
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 55,
+    "_4": 26,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      18
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_damage_buff_uber"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%",
+        "base_damage_taken_+%",
+        "attack_speed_+%",
+        "base_movement_velocity_+%",
+        "bleeding_enemies_explode_for_%_life_as_physical_damage"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 28,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_channel_buff_uber"
+    },
+    "_1": [
+      1,
+      1,
+      1
+    ],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_damage_taken_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 29,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_projectile_buff_uber"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_projectiles",
+        "number_of_chains",
+        "projectile_base_number_of_targets_to_pierce",
+        "projectiles_fork",
+        "number_of_additional_forks_base"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 30,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_action_speed_aura_uber"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 35,
+    "_4": 31,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "harbinger_lightning_buff_uber"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_reduce_enemy_lightning_resistance_%",
+        "base_chance_to_shock_%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 32,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "pirate_boss_ghostfire_degen"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 23,
+    "_4": 33,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      5,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "pirate_boss_ghostfire_degen"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 11,
+    "_4": 34,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      5,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ritual_golden_coin_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_damage_taken_+%",
+        "base_item_found_quantity_+%",
+        "base_item_found_rarity_+%"
+      ]
+    },
+    "Stat1Values": 16,
+    "_4": 35,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      11
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "maven_boss_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 36,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ritual_toxic_grasping_vines_aura"
+    },
+    "_1": [
+      -8
+    ],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "chaos_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 120,
+    "_4": 37,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      11
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ritual_totem_defences"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_damage_taken_+%"
+      ]
+    },
+    "Stat1Values": 28,
+    "_4": 38,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      2,
+      10,
+      14
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ritual_generic_speed_buff"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 120,
+    "_4": 39,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ritual_es_recharge"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_delay_-%",
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 40,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "pirate_boss_ghostfire_degen"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 23,
+    "_4": 41,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      4,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "pirate_boss_ghostfire_degen"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 11,
+    "_4": 42,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      4,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ultimatum_pale_ape_degen_aura"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_physical_damage_%_of_maximum_life_taken_per_minute"
+      ]
+    },
+    "Stat1Values": 14,
+    "_4": 43,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ultimatum_pale_ape_degen_aura_ruin"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_physical_damage_%_of_maximum_life_taken_per_minute"
+      ]
+    },
+    "Stat1Values": 14,
+    "_4": 44,
+    "_5": 0,
+    "Stat2Values": [
+      400
+    ],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "projectile_bull_thorns"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 45,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "expedition_vorana_storm"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 150,
+    "_4": 46,
+    "_5": 55,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_mana_siphoner"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "mana_degeneration_per_minute_%",
+        "lightning_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 38,
+    "_4": 47,
+    "_5": 28,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "archnemesis_echoist"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%",
+        "base_cast_speed_+%",
+        "skill_repeat_count",
+        "interrupt_for_X_ms_after_skill_use"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 48,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "atlas_orion_death_zone_core"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_skill_dot_area_damage_to_deal_per_minute",
+        "fire_skill_dot_area_damage_to_deal_per_minute",
+        "lightning_skill_dot_area_damage_to_deal_per_minute",
+        "chaos_skill_dot_area_damage_to_deal_per_minute",
+        "action_speed_-%"
+      ]
+    },
+    "Stat1Values": 48,
+    "_4": 49,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10,
+      11
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "sanctum_vortex_degen"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "chaos_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 15,
+    "_4": 50,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "divine_storm"
+    },
+    "_1": [
+      1
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 51,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_mana_siphoner"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "izaro_charge_damage_+%_final"
+      ]
+    },
+    "Stat1Values": 32,
+    "_4": 52,
+    "_5": 22,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_mana_siphoner_outer"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "skill_speed_+%_final_per_recent_skill_use_from_soul_siphoner"
+      ]
+    },
+    "Stat1Values": 62,
+    "_4": 53,
+    "_5": 50,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "spider_web_tether"
+    },
+    "_1": [
+      10
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1000,
+    "_5": 0,
+    "Stat2Values": [
+      1,
+      50
+    ],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "pitiful_fabrication_buff"
+    },
+    "_1": [
+      20,
+      10
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1001,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2,
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "corrupt_venarius_poem_buff"
+    },
+    "_1": [
+      -20,
+      30
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1003,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "skeleton_cleric_heal"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "skeletal_cleric_grants_base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 1004,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "reaver_enrage_buff"
+    },
+    "_1": [
+      0
+    ],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "reaver_enrage_decay_rate_increase_+%_final",
+        "gain_x_rage_on_attack_hit"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 1005,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "reaver_enrage_base_life_%_degen_per_minute"
+      ]
+    },
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "procession_banner_blood_drain_inactive"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 1007,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      24,
+      14
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "procession_banner_blood_drain_regen"
+    },
+    "_1": [
+      6000
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 1008,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      14,
+      8
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "procession_banner_blood_drain_active"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_physical_damage_taken_per_minute"
+      ]
+    },
+    "Stat1Values": 30,
+    "_4": 1009,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "procession_banner_blood_drain_regen"
+    },
+    "_1": [
+      180
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 1010,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      14,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_executioner"
+    },
+    "_1": [
+      50
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 42,
+    "_4": 1011,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_physical_damage"
+    },
+    "_1": [
+      40
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1012,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_speed"
+    },
+    "_1": [
+      25,
+      25
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1013,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_energy_shield"
+    },
+    "_1": [
+      30
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 25,
+    "_4": 1014,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_resists"
+    },
+    "_1": [
+      35
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1015,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "archnemesis_time_bubble"
+    },
+    "_1": [
+      25,
+      40,
+      -60
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 32,
+    "_4": 1016,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "generic_buff_aura"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 1017,
+    "_5": 0,
+    "Stat2Values": [
+      6,
+      -30
+    ],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_flask_drain_aura"
+    },
+    "_1": [
+      -3
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 36,
+    "_4": 1018,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      5
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_executioner"
+    },
+    "_1": [
+      50
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 42,
+    "_4": 1019,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_physical_damage"
+    },
+    "_1": [
+      40
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1020,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_speed"
+    },
+    "_1": [
+      25,
+      25
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1021,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_energy_shield"
+    },
+    "_1": [
+      30
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 25,
+    "_4": 1022,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_resists"
+    },
+    "_1": [
+      35
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1023,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "archnemesis_time_bubble"
+    },
+    "_1": [
+      25,
+      40,
+      -60
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 32,
+    "_4": 1024,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "generic_buff_aura"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 30,
+    "_4": 1025,
+    "_5": 0,
+    "Stat2Values": [
+      6,
+      -30
+    ],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_flask_drain_aura"
+    },
+    "_1": [
+      -3
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 36,
+    "_4": 1026,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      5
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_mana_siphoner"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "mana_degeneration_per_minute_%",
+        "lightning_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 38,
+    "_4": 1027,
+    "_5": 28,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_speed"
+    },
+    "_1": [
+      12,
+      12
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1028,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_energy_shield"
+    },
+    "_1": [
+      10
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1029,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "archnemesis_time_bubble"
+    },
+    "_1": [
+      10,
+      40,
+      -20
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 32,
+    "_4": 1030,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "EzomyteReaper_storm"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_taken_per_minute"
+      ]
+    },
+    "Stat1Values": 150,
+    "_4": 1031,
+    "_5": 55,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "twilight_order_holy_fire"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 18,
+    "_4": 1032,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_mana_siphoner"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "izaro_charge_damage_+%_final"
+      ]
+    },
+    "Stat1Values": 32,
+    "_4": 1033,
+    "_5": 22,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_mana_siphoner_outer"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "skill_speed_+%_final_per_recent_skill_use_from_soul_siphoner"
+      ]
+    },
+    "Stat1Values": 62,
+    "_4": 1034,
+    "_5": 50,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "karui_captain_kitava_blood_siphon"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1035,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_immune_aura"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1036,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_mod_abyss_immune_aura"
+    },
+    "_1": [
+      1
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 50,
+    "_4": 1037,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      1,
+      2,
+      4
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "corrupted_blood"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_corrupted_blood_amount_to_apply",
+        "support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill",
+        "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 1039,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "expedition_vorana_storm"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_to_deal_per_minute",
+        "cold_damage_to_deal_per_minute"
+      ]
+    },
+    "Stat1Values": 200,
+    "_4": 1040,
+    "_5": 80,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      3,
+      10
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_bone_armour"
+    },
+    "_1": [],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1041,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "empowered_medallion"
+    },
+    "_1": [],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "empowered_medallion_amulet_effect_of_bonuses_+%"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 1042,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": true
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "eclipse"
+    },
+    "_1": [
+      0
+    ],
+    "Stats1Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "darkness_gained_+%_final_from_eclipse_to_grant"
+      ]
+    },
+    "Stat1Values": 0,
+    "_4": 1043,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": {
+      "TableName": "Stats",
+      "Ids": [
+        "eclipse_duration_until_darkness_drain_starts_ms",
+        "eclipse_base_darkness_drain_per_minute",
+        "eclipse_darkness_drain_+%",
+        "eclipse_darkness_drain_update_delay_ms"
+      ]
+    },
+    "_8": [],
+    "_9": false,
+    "_10": true
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "ascendancy_tortoise_paua"
+    },
+    "_1": [
+      40,
+      6000,
+      80
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1044,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [
+      10,
+      2
+    ],
+    "_9": false,
+    "_10": false
+  },
+  {
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Id": "chaos_infuser"
+    },
+    "_1": [
+      48000,
+      2000,
+      25000
+    ],
+    "Stats1Keys": [],
+    "Stat1Values": 0,
+    "_4": 1055,
+    "_5": 0,
+    "Stat2Values": [],
+    "Stats2Keys": [],
+    "_8": [],
+    "_9": false,
+    "_10": false
+  }
+]

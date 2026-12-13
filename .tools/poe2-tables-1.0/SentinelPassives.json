@@ -1,0 +1,1518 @@
+[
+  {
+    "Id": "0",
+    "HASH16": 65378,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 0,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": 0,
+    "_10": 0
+  },
+  {
+    "Id": "1",
+    "HASH16": 46058,
+    "_2": "[DNT-UNUSED] Inventory Slot 3",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        22
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 1,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 4
+    },
+    "_8": -46,
+    "_9": -62,
+    "_10": 3
+  },
+  {
+    "Id": "2",
+    "HASH16": 11395,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 2,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": -129,
+    "_10": 0
+  },
+  {
+    "Id": "3",
+    "HASH16": 42461,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 3,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 1
+    },
+    "_8": -79,
+    "_9": -129,
+    "_10": 0
+  },
+  {
+    "Id": "4",
+    "HASH16": 34511,
+    "_2": "[DNT-UNUSED] Inventory Slot 1",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        20
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 4,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 2
+    },
+    "_8": 0,
+    "_9": -129,
+    "_10": 3
+  },
+  {
+    "Id": "5",
+    "HASH16": 2193,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 5,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 30,
+    "_9": -129,
+    "_10": 0
+  },
+  {
+    "Id": "6",
+    "HASH16": 1470,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 6,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 32,
+    "_9": -129,
+    "_10": 0
+  },
+  {
+    "Id": "7",
+    "HASH16": 60996,
+    "_2": "[DNT-UNUSED] Inventory Slot 2",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        21
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 7,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 3
+    },
+    "_8": 46,
+    "_9": -62,
+    "_10": 3
+  },
+  {
+    "Id": "8",
+    "HASH16": 53012,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 8,
+    "_6": 0,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": -129,
+    "_10": 0
+  },
+  {
+    "Id": "9",
+    "HASH16": 59511,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      5
+    ],
+    "_5": 0,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 10
+    },
+    "_8": -80,
+    "_9": -15,
+    "_10": 1
+  },
+  {
+    "Id": "10",
+    "HASH16": 47544,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        28
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 1,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -46,
+    "_9": -15,
+    "_10": 1
+  },
+  {
+    "Id": "11",
+    "HASH16": 25954,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        26
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 2,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": -15,
+    "_10": 1
+  },
+  {
+    "Id": "12",
+    "HASH16": 14086,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        26
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 3,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": -80,
+    "_10": 1
+  },
+  {
+    "Id": "13",
+    "HASH16": 26026,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        6
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 4,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": -80,
+    "_10": 1
+  },
+  {
+    "Id": "14",
+    "HASH16": 56374,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 5,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 30,
+    "_9": -80,
+    "_10": 0
+  },
+  {
+    "Id": "15",
+    "HASH16": 36170,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        6
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 6,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 32,
+    "_9": -80,
+    "_10": 1
+  },
+  {
+    "Id": "16",
+    "HASH16": 18172,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        27
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 7,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 46,
+    "_9": -15,
+    "_10": 1
+  },
+  {
+    "Id": "17",
+    "HASH16": 20310,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        35
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 8,
+    "_6": 1,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 11
+    },
+    "_8": 75,
+    "_9": -15,
+    "_10": 1
+  },
+  {
+    "Id": "18",
+    "HASH16": 42793,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        25
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 0,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -80,
+    "_9": -10,
+    "_10": 1
+  },
+  {
+    "Id": "19",
+    "HASH16": 7852,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 1,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -46,
+    "_9": -10,
+    "_10": 1
+  },
+  {
+    "Id": "20",
+    "HASH16": 8411,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        4
+      ]
+    },
+    "_4": [
+      30
+    ],
+    "_5": 2,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 0,
+    "_9": -10,
+    "_10": 1
+  },
+  {
+    "Id": "21",
+    "HASH16": 40800,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        26
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 3,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": -10,
+    "_10": 1
+  },
+  {
+    "Id": "22",
+    "HASH16": 38586,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 4,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 5
+    },
+    "_8": 0,
+    "_9": -32,
+    "_10": 1
+  },
+  {
+    "Id": "23",
+    "HASH16": 54872,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        13
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 5,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 9
+    },
+    "_8": 30,
+    "_9": -32,
+    "_10": 1
+  },
+  {
+    "Id": "24",
+    "HASH16": 8260,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        23
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 6,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 32,
+    "_9": -32,
+    "_10": 1
+  },
+  {
+    "Id": "25",
+    "HASH16": 290,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 7,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 46,
+    "_9": -10,
+    "_10": 0
+  },
+  {
+    "Id": "26",
+    "HASH16": 39152,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        16,
+        14
+      ]
+    },
+    "_4": [
+      1,
+      2
+    ],
+    "_5": 8,
+    "_6": 2,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 11
+    },
+    "_8": 75,
+    "_9": -10,
+    "_10": 1
+  },
+  {
+    "Id": "27",
+    "HASH16": 2531,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        33
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 0,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 10
+    },
+    "_8": -80,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "28",
+    "HASH16": 65357,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      1
+    ],
+    "_5": 1,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 10
+    },
+    "_8": -5,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "29",
+    "HASH16": 12133,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 2,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": 0,
+    "_10": 0
+  },
+  {
+    "Id": "30",
+    "HASH16": 9188,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      10
+    ],
+    "_5": 3,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 9
+    },
+    "_8": 0,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "31",
+    "HASH16": 15848,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        15
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 4,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 9
+    },
+    "_8": 0,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "32",
+    "HASH16": 31093,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 5,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 5
+    },
+    "_8": 30,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "33",
+    "HASH16": 57928,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        6
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 6,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 32,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "34",
+    "HASH16": 45667,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        9
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 7,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 46,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "35",
+    "HASH16": 47785,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        12
+      ]
+    },
+    "_4": [
+      20
+    ],
+    "_5": 8,
+    "_6": 3,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 75,
+    "_9": 0,
+    "_10": 1
+  },
+  {
+    "Id": "36",
+    "HASH16": 61953,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        25
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 0,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -13,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "37",
+    "HASH16": 30497,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_4": [
+      25
+    ],
+    "_5": 1,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -5,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "38",
+    "HASH16": 43495,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        6
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 2,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "39",
+    "HASH16": 38700,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        30
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 3,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 5
+    },
+    "_8": 0,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "40",
+    "HASH16": 48765,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        24
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 4,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 5
+    },
+    "_8": 0,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "41",
+    "HASH16": 64378,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      15
+    ],
+    "_5": 5,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 9
+    },
+    "_8": 30,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "42",
+    "HASH16": 63160,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        26
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 6,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 32,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "43",
+    "HASH16": 9140,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      10
+    ],
+    "_5": 7,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 46,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "44",
+    "HASH16": 27143,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      15
+    ],
+    "_5": 8,
+    "_6": 4,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 11
+    },
+    "_8": 75,
+    "_9": 18,
+    "_10": 1
+  },
+  {
+    "Id": "45",
+    "HASH16": 13879,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        19,
+        32
+      ]
+    },
+    "_4": [
+      1,
+      30
+    ],
+    "_5": 0,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 15
+    },
+    "_8": -57,
+    "_9": 42,
+    "_10": 2
+  },
+  {
+    "Id": "46",
+    "HASH16": 59963,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      10
+    ],
+    "_5": 1,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -5,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "47",
+    "HASH16": 51626,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        18
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 2,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 13
+    },
+    "_8": -10,
+    "_9": 42,
+    "_10": 2
+  },
+  {
+    "Id": "48",
+    "HASH16": 59228,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        30
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 3,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 5
+    },
+    "_8": 0,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "49",
+    "HASH16": 61644,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        29
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 4,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "50",
+    "HASH16": 314,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        38
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 5,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 0,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "51",
+    "HASH16": 25138,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        39
+      ]
+    },
+    "_4": [
+      8
+    ],
+    "_5": 6,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 32,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "52",
+    "HASH16": 53532,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        37
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 7,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 46,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "53",
+    "HASH16": 4497,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        36
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 8,
+    "_6": 5,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 11
+    },
+    "_8": 75,
+    "_9": 42,
+    "_10": 1
+  },
+  {
+    "Id": "54",
+    "HASH16": 25095,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 0,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": -57,
+    "_9": 60,
+    "_10": 0
+  },
+  {
+    "Id": "55",
+    "HASH16": 14818,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      10
+    ],
+    "_5": 1,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -5,
+    "_9": 60,
+    "_10": 1
+  },
+  {
+    "Id": "56",
+    "HASH16": 51593,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      10
+    ],
+    "_5": 2,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": 60,
+    "_10": 1
+  },
+  {
+    "Id": "57",
+    "HASH16": 39766,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 3,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": 60,
+    "_10": 0
+  },
+  {
+    "Id": "58",
+    "HASH16": 61047,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        29
+      ]
+    },
+    "_4": [
+      20
+    ],
+    "_5": 4,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 0,
+    "_9": 60,
+    "_10": 1
+  },
+  {
+    "Id": "59",
+    "HASH16": 52160,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        39
+      ]
+    },
+    "_4": [
+      8
+    ],
+    "_5": 5,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": 60,
+    "_10": 1
+  },
+  {
+    "Id": "60",
+    "HASH16": 47539,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        34
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 6,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 14
+    },
+    "_8": 32,
+    "_9": 60,
+    "_10": 2
+  },
+  {
+    "Id": "61",
+    "HASH16": 8325,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        37
+      ]
+    },
+    "_4": [
+      10
+    ],
+    "_5": 7,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 7
+    },
+    "_8": 46,
+    "_9": 60,
+    "_10": 1
+  },
+  {
+    "Id": "62",
+    "HASH16": 3155,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 8,
+    "_6": 6,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 75,
+    "_9": 60,
+    "_10": 0
+  },
+  {
+    "Id": "63",
+    "HASH16": 35292,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        0,
+        17
+      ]
+    },
+    "_4": [
+      1,
+      20
+    ],
+    "_5": 0,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 10
+    },
+    "_8": -13,
+    "_9": 72,
+    "_10": 1
+  },
+  {
+    "Id": "64",
+    "HASH16": 57177,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        1,
+        17
+      ]
+    },
+    "_4": [
+      10,
+      10
+    ],
+    "_5": 1,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 6
+    },
+    "_8": -5,
+    "_9": 72,
+    "_10": 1
+  },
+  {
+    "Id": "65",
+    "HASH16": 56939,
+    "_2": "",
+    "Stats": [],
+    "_4": [
+      20
+    ],
+    "_5": 2,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 0,
+    "_9": 72,
+    "_10": 1
+  },
+  {
+    "Id": "66",
+    "HASH16": 58102,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 3,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 0,
+    "_9": 72,
+    "_10": 0
+  },
+  {
+    "Id": "67",
+    "HASH16": 32187,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_4": [
+      1
+    ],
+    "_5": 4,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 16
+    },
+    "_8": 0,
+    "_9": 156,
+    "_10": 2
+  },
+  {
+    "Id": "68",
+    "HASH16": 56049,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        31
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 5,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 0,
+    "_9": 72,
+    "_10": 1
+  },
+  {
+    "Id": "69",
+    "HASH16": 2764,
+    "_2": "",
+    "Stats": [],
+    "_4": [],
+    "_5": 6,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 0
+    },
+    "_8": 32,
+    "_9": 72,
+    "_10": 0
+  },
+  {
+    "Id": "70",
+    "HASH16": 14012,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        31
+      ]
+    },
+    "_4": [
+      30
+    ],
+    "_5": 7,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 12
+    },
+    "_8": 46,
+    "_9": 72,
+    "_10": 1
+  },
+  {
+    "Id": "71",
+    "HASH16": 25705,
+    "_2": "",
+    "Stats": {
+      "TableName": "SentinelPassiveStats",
+      "RowIndices": [
+        31
+      ]
+    },
+    "_4": [
+      15
+    ],
+    "_5": 8,
+    "_6": 7,
+    "PassiveType": {
+      "TableName": "SentinelPassiveTypes",
+      "RowIndex": 8
+    },
+    "_8": 75,
+    "_9": -6,
+    "_10": 1
+  }
+]

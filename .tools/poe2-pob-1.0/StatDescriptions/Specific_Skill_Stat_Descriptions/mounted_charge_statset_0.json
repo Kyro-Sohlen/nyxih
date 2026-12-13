@@ -1,0 +1,45 @@
+{
+  "base_skill_effect_duration":1,
+  "display_charge_speed_is_move_speed":2,
+  "mounted_charge_buff_cultural_banner_cooldown_speed_+%":4,
+  "mounted_charge_movement_speed_+%":3,
+  "parent":"skill_stat_descriptions",
+  "1":{
+    "stats":["base_skill_effect_duration"]
+  },
+  "2":{
+    "stats":["display_charge_speed_is_move_speed"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Charge speed is affected by movement speed modifiers instead of Attack speed modifiers"
+      }]
+  },
+  "3":{
+    "stats":["mounted_charge_movement_speed_+%"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"{0}% increased Movement Speed while Charging"
+      },{
+        "limit":[["#",-1]],
+        "text":"{0}% reduced Movement Speed while Charging",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  },
+  "4":{
+    "stats":["mounted_charge_buff_cultural_banner_cooldown_speed_+%"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"Standards are Triggered while Charging with {0}% increased Cooldown Recovery Rate"
+      },{
+        "limit":[["#",-1]],
+        "text":"Standards are Triggered while Charging with {0}% reduced Cooldown Recovery Rate",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  }
+}

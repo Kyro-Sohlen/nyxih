@@ -1,0 +1,502 @@
+[
+  {
+    "Id": "001",
+    "Level": 1,
+    "Experience": 0
+  },
+  {
+    "Id": "002",
+    "Level": 2,
+    "Experience": 525
+  },
+  {
+    "Id": "003",
+    "Level": 3,
+    "Experience": 1760
+  },
+  {
+    "Id": "004",
+    "Level": 4,
+    "Experience": 3781
+  },
+  {
+    "Id": "005",
+    "Level": 5,
+    "Experience": 7184
+  },
+  {
+    "Id": "006",
+    "Level": 6,
+    "Experience": 12186
+  },
+  {
+    "Id": "007",
+    "Level": 7,
+    "Experience": 19324
+  },
+  {
+    "Id": "008",
+    "Level": 8,
+    "Experience": 29377
+  },
+  {
+    "Id": "009",
+    "Level": 9,
+    "Experience": 43181
+  },
+  {
+    "Id": "010",
+    "Level": 10,
+    "Experience": 61693
+  },
+  {
+    "Id": "011",
+    "Level": 11,
+    "Experience": 85990
+  },
+  {
+    "Id": "012",
+    "Level": 12,
+    "Experience": 117506
+  },
+  {
+    "Id": "013",
+    "Level": 13,
+    "Experience": 157384
+  },
+  {
+    "Id": "014",
+    "Level": 14,
+    "Experience": 207736
+  },
+  {
+    "Id": "015",
+    "Level": 15,
+    "Experience": 269997
+  },
+  {
+    "Id": "016",
+    "Level": 16,
+    "Experience": 346462
+  },
+  {
+    "Id": "017",
+    "Level": 17,
+    "Experience": 439268
+  },
+  {
+    "Id": "018",
+    "Level": 18,
+    "Experience": 551295
+  },
+  {
+    "Id": "019",
+    "Level": 19,
+    "Experience": 685171
+  },
+  {
+    "Id": "020",
+    "Level": 20,
+    "Experience": 843709
+  },
+  {
+    "Id": "021",
+    "Level": 21,
+    "Experience": 1030734
+  },
+  {
+    "Id": "022",
+    "Level": 22,
+    "Experience": 1249629
+  },
+  {
+    "Id": "023",
+    "Level": 23,
+    "Experience": 1504995
+  },
+  {
+    "Id": "024",
+    "Level": 24,
+    "Experience": 1800847
+  },
+  {
+    "Id": "025",
+    "Level": 25,
+    "Experience": 2142652
+  },
+  {
+    "Id": "026",
+    "Level": 26,
+    "Experience": 2535122
+  },
+  {
+    "Id": "027",
+    "Level": 27,
+    "Experience": 2984677
+  },
+  {
+    "Id": "028",
+    "Level": 28,
+    "Experience": 3496798
+  },
+  {
+    "Id": "029",
+    "Level": 29,
+    "Experience": 4080655
+  },
+  {
+    "Id": "030",
+    "Level": 30,
+    "Experience": 4742836
+  },
+  {
+    "Id": "031",
+    "Level": 31,
+    "Experience": 5490247
+  },
+  {
+    "Id": "032",
+    "Level": 32,
+    "Experience": 6334393
+  },
+  {
+    "Id": "033",
+    "Level": 33,
+    "Experience": 7283446
+  },
+  {
+    "Id": "034",
+    "Level": 34,
+    "Experience": 8348398
+  },
+  {
+    "Id": "035",
+    "Level": 35,
+    "Experience": 9541110
+  },
+  {
+    "Id": "036",
+    "Level": 36,
+    "Experience": 10874351
+  },
+  {
+    "Id": "037",
+    "Level": 37,
+    "Experience": 12361842
+  },
+  {
+    "Id": "038",
+    "Level": 38,
+    "Experience": 14018289
+  },
+  {
+    "Id": "039",
+    "Level": 39,
+    "Experience": 15859432
+  },
+  {
+    "Id": "040",
+    "Level": 40,
+    "Experience": 17905634
+  },
+  {
+    "Id": "041",
+    "Level": 41,
+    "Experience": 20171471
+  },
+  {
+    "Id": "042",
+    "Level": 42,
+    "Experience": 22679999
+  },
+  {
+    "Id": "043",
+    "Level": 43,
+    "Experience": 25456123
+  },
+  {
+    "Id": "044",
+    "Level": 44,
+    "Experience": 28517857
+  },
+  {
+    "Id": "045",
+    "Level": 45,
+    "Experience": 31897771
+  },
+  {
+    "Id": "046",
+    "Level": 46,
+    "Experience": 35621447
+  },
+  {
+    "Id": "047",
+    "Level": 47,
+    "Experience": 39721017
+  },
+  {
+    "Id": "048",
+    "Level": 48,
+    "Experience": 44225461
+  },
+  {
+    "Id": "049",
+    "Level": 49,
+    "Experience": 49176560
+  },
+  {
+    "Id": "050",
+    "Level": 50,
+    "Experience": 54607467
+  },
+  {
+    "Id": "051",
+    "Level": 51,
+    "Experience": 60565335
+  },
+  {
+    "Id": "052",
+    "Level": 52,
+    "Experience": 67094245
+  },
+  {
+    "Id": "053",
+    "Level": 53,
+    "Experience": 74247659
+  },
+  {
+    "Id": "054",
+    "Level": 54,
+    "Experience": 82075627
+  },
+  {
+    "Id": "055",
+    "Level": 55,
+    "Experience": 90631041
+  },
+  {
+    "Id": "056",
+    "Level": 56,
+    "Experience": 99984974
+  },
+  {
+    "Id": "057",
+    "Level": 57,
+    "Experience": 110197515
+  },
+  {
+    "Id": "058",
+    "Level": 58,
+    "Experience": 121340161
+  },
+  {
+    "Id": "059",
+    "Level": 59,
+    "Experience": 133497202
+  },
+  {
+    "Id": "060",
+    "Level": 60,
+    "Experience": 146749362
+  },
+  {
+    "Id": "061",
+    "Level": 61,
+    "Experience": 161191120
+  },
+  {
+    "Id": "062",
+    "Level": 62,
+    "Experience": 176922628
+  },
+  {
+    "Id": "063",
+    "Level": 63,
+    "Experience": 194049893
+  },
+  {
+    "Id": "064",
+    "Level": 64,
+    "Experience": 212684946
+  },
+  {
+    "Id": "065",
+    "Level": 65,
+    "Experience": 232956711
+  },
+  {
+    "Id": "066",
+    "Level": 66,
+    "Experience": 255001620
+  },
+  {
+    "Id": "067",
+    "Level": 67,
+    "Experience": 278952403
+  },
+  {
+    "Id": "068",
+    "Level": 68,
+    "Experience": 304972236
+  },
+  {
+    "Id": "069",
+    "Level": 69,
+    "Experience": 333233648
+  },
+  {
+    "Id": "070",
+    "Level": 70,
+    "Experience": 363906163
+  },
+  {
+    "Id": "071",
+    "Level": 71,
+    "Experience": 397194041
+  },
+  {
+    "Id": "072",
+    "Level": 72,
+    "Experience": 433312945
+  },
+  {
+    "Id": "073",
+    "Level": 73,
+    "Experience": 472476370
+  },
+  {
+    "Id": "074",
+    "Level": 74,
+    "Experience": 514937180
+  },
+  {
+    "Id": "075",
+    "Level": 75,
+    "Experience": 560961898
+  },
+  {
+    "Id": "076",
+    "Level": 76,
+    "Experience": 610815862
+  },
+  {
+    "Id": "077",
+    "Level": 77,
+    "Experience": 664824416
+  },
+  {
+    "Id": "078",
+    "Level": 78,
+    "Experience": 723298169
+  },
+  {
+    "Id": "079",
+    "Level": 79,
+    "Experience": 786612664
+  },
+  {
+    "Id": "080",
+    "Level": 80,
+    "Experience": 855129128
+  },
+  {
+    "Id": "081",
+    "Level": 81,
+    "Experience": 929261318
+  },
+  {
+    "Id": "082",
+    "Level": 82,
+    "Experience": 1009443795
+  },
+  {
+    "Id": "083",
+    "Level": 83,
+    "Experience": 1096169525
+  },
+  {
+    "Id": "084",
+    "Level": 84,
+    "Experience": 1189918242
+  },
+  {
+    "Id": "085",
+    "Level": 85,
+    "Experience": 1291270350
+  },
+  {
+    "Id": "086",
+    "Level": 86,
+    "Experience": 1400795257
+  },
+  {
+    "Id": "087",
+    "Level": 87,
+    "Experience": 1519130326
+  },
+  {
+    "Id": "088",
+    "Level": 88,
+    "Experience": 1646943474
+  },
+  {
+    "Id": "089",
+    "Level": 89,
+    "Experience": 1784977296
+  },
+  {
+    "Id": "090",
+    "Level": 90,
+    "Experience": 1934009687
+  },
+  {
+    "Id": "091",
+    "Level": 91,
+    "Experience": 2094900291
+  },
+  {
+    "Id": "092",
+    "Level": 92,
+    "Experience": 2268549086
+  },
+  {
+    "Id": "093",
+    "Level": 93,
+    "Experience": 2455921256
+  },
+  {
+    "Id": "094",
+    "Level": 94,
+    "Experience": 2658074992
+  },
+  {
+    "Id": "095",
+    "Level": 95,
+    "Experience": 2876116901
+  },
+  {
+    "Id": "096",
+    "Level": 96,
+    "Experience": 3111280300
+  },
+  {
+    "Id": "097",
+    "Level": 97,
+    "Experience": 3364828162
+  },
+  {
+    "Id": "098",
+    "Level": 98,
+    "Experience": 3638186694
+  },
+  {
+    "Id": "099",
+    "Level": 99,
+    "Experience": 3932818530
+  },
+  {
+    "Id": "100",
+    "Level": 100,
+    "Experience": 4250334444
+  }
+]

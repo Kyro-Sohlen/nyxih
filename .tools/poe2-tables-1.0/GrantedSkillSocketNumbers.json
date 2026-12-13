@@ -1,0 +1,18 @@
+[
+  {
+    "Level": 1,
+    "Sockets": 2
+  },
+  {
+    "Level": 10,
+    "Sockets": 3
+  },
+  {
+    "Level": 15,
+    "Sockets": 4
+  },
+  {
+    "Level": 20,
+    "Sockets": 5
+  }
+]

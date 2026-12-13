@@ -1,0 +1,539 @@
+[
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_shock"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_shock_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_shock_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_shock_gain_X_centienergy_per_monster_power_on_shock"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_freeze"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_freeze_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_freeze_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_freeze_gain_X_centienergy_per_monster_power_on_freeze"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_ignite"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_ignite_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_ignite_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_ignite_gain_X_centienergy_per_monster_power_on_ignite"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_elemental_ailment"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_ailments_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_ailments_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_ignite_gain_X_centienergy_per_monster_power_on_ignite",
+        "cast_on_shock_gain_X_centienergy_per_monster_power_on_shock",
+        "cast_on_freeze_gain_X_centienergy_per_monster_power_on_freeze"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_melee_kill"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_melee_kill_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_melee_kill_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_melee_kill_gain_X_centienergy_per_monster_power_on_melee_kill"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_death"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_death_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_death_kill_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_death_gain_X_centienergy_on_death"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_when_stunned"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_when_stunned_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_when_stunned_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_when_stunned_gain_X_centienergy_when_stunned"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_when_damage_taken"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_damage_taken_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_damage_taken_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_damage_taken_gain_X_centienergy_when_hit"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_critical_strike"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_crit_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_crit_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_crit_gain_X_centienergy_per_monster_power_on_crit"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "barrier_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "barrier_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "barrier_invocation_count"
+    },
+    "_3": true,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "barrier_invocation_gain_1_energy_per_X_energy_shield_damage_taken_when_hit"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_dodge"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_dodge_roll_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_dodge_roll_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_dodge_roll_gain_X_centienergy_per_unit_travelled_while_dodge_rolling"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_while_channelling"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_while_channelling_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_while_channelling_count"
+    },
+    "_3": false,
+    "Stats": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_melee_stun"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_melee_stun_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_melee_stun_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_melee_stun_gain_X_centienergy_per_monster_power_on_stun",
+        "cast_on_melee_stun_gain_X_centienergy_per_monster_power_on_heavy_stun"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_minion_death"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_minion_death_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_minion_death_count"
+    },
+    "_3": true,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_minion_death_gain_1_energy_per_X_minion_relative_defensiveness_%"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "elemental_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "elemental_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "elemental_invocation_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "elemental_invocation_gain_X_centienergy_per_monster_power_on_shock",
+        "elemental_invocation_gain_X_centienergy_per_monster_power_on_ignite",
+        "elemental_invocation_gain_X_centienergy_per_monster_power_on_freeze"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "reapers_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "melee_kill_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "melee_kill_invocation_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "melee_kill_invocation_gain_X_centienergy_per_monster_power_on_melee_kill"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_block"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_block_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_block_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_block_gain_X_centienergy_on_block"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_on_charm_use"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_using_charm_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_on_using_charm_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_using_charm_gain_X_centienergy_per_charm_charge_used_on_using_charm"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "trail_of_caltrops"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "caltrops_on_dodge_reserve"
+    },
+    "_3": false,
+    "Stats": []
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_lightning_spell_on_hit"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_lightning_spell_on_hit_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_lightning_spell_on_hit_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_fire_spell_on_hit"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_fire_spell_on_hit_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_fire_spell_on_hit_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_fire_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cast_curse_on_block"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_curse_on_block_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "cast_curse_on_block_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_on_block_gain_X_centienergy_on_block"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "spellslinger_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "spellslinger_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "spellslinger_invocation_count"
+    },
+    "_3": false,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spellslinger_invocation_gain_X_centienergy_per_10ms_base_cast_time"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "feral_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "feral_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "feral_invocation_count"
+    },
+    "_3": true,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "feral_invocation_gain_1_energy_per_X_mana_spent"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "manaforged_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "manaforged_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "manaforged_invocation_count"
+    },
+    "_3": true,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "manaforged_invocation_gain_1_energy_per_X_upfront_mana_cost_of_attack"
+      ]
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dark_invocation"
+    },
+    "BuffReserve": {
+      "TableName": "BuffDefinitions",
+      "Id": "dark_invocation_reserve"
+    },
+    "BuffCount": {
+      "TableName": "BuffDefinitions",
+      "Id": "dark_invocation_count"
+    },
+    "_3": true,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dark_invocation_gain_1_energy_per_X_darkness_gained"
+      ]
+    }
+  }
+]

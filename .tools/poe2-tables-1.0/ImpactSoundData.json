@@ -1,0 +1,186 @@
+[
+  {
+    "Id": "CritFlesh",
+    "Sound": "WeaponImpacts/Critical/Critical_Flesh_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "CritGhost",
+    "Sound": "WeaponImpacts/Critical/Critical_Ghost_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "CritRock",
+    "Sound": "WeaponImpacts/Critical/Critical_Rock_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "CritSkele",
+    "Sound": "WeaponImpacts/Critical/Critical_Skele_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "CritWater",
+    "Sound": "WeaponImpacts/Critical/Critical_Water_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "CritMetal",
+    "Sound": "WeaponImpacts/Critical/Critical_Metal_$(#).oggSG",
+    "_2": 130,
+    "_3": 10,
+    "_4": 80,
+    "_5": 120
+  },
+  {
+    "Id": "GoreHit",
+    "Sound": "WeaponImpacts/ExtraGoreMicro/Hit_$(#).oggSG",
+    "_2": 100,
+    "_3": 0,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "GoreCritFlesh",
+    "Sound": "WeaponImpacts/Critical/Critical_Flesh_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "GoreCritGhost",
+    "Sound": "WeaponImpacts/Critical/Critical_Ghost_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "GoreCritRock",
+    "Sound": "WeaponImpacts/Critical/Critical_Rock_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "GoreCritSkele",
+    "Sound": "WeaponImpacts/Critical/Critical_Skele_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "GoreCritWater",
+    "Sound": "WeaponImpacts/Critical/Critical_Water_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Fire",
+    "Sound": "Elemental/Fire$(#).oggSG",
+    "_2": 92,
+    "_3": 5,
+    "_4": 95,
+    "_5": 105
+  },
+  {
+    "Id": "Ice",
+    "Sound": "Elemental/Cold$(#).oggSG",
+    "_2": 92,
+    "_3": 5,
+    "_4": 95,
+    "_5": 105
+  },
+  {
+    "Id": "Lightning",
+    "Sound": "Elemental/Lightning$(#).oggSG",
+    "_2": 92,
+    "_3": 5,
+    "_4": 95,
+    "_5": 105
+  },
+  {
+    "Id": "Chaos",
+    "Sound": "Elemental/Chaos_Damage_0$(#).oggSG",
+    "_2": 92,
+    "_3": 5,
+    "_4": 95,
+    "_5": 105
+  },
+  {
+    "Id": "EnergyShieldHit",
+    "Sound": "WeaponImpacts/ES/ES_Impact_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "EnergyShieldCrit",
+    "Sound": "WeaponImpacts/ES/ES_Impact_$(#).oggSG",
+    "_2": 115,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "PlayerCritLayer",
+    "Sound": "WeaponImpacts/Critical_Layer/Critical_Stereo_$(#).oggSG",
+    "_2": 100,
+    "_3": 0,
+    "_4": 100,
+    "_5": 100
+  },
+  {
+    "Id": "FireOnlyImpact",
+    "Sound": "WeaponImpacts/Elemental_Only/Fire_$(#).oggSG",
+    "_2": 170,
+    "_3": 10,
+    "_4": 80,
+    "_5": 110
+  },
+  {
+    "Id": "ColdOnlyImpact",
+    "Sound": "WeaponImpacts/Elemental_Only/Ice_$(#).oggSG",
+    "_2": 170,
+    "_3": 10,
+    "_4": 80,
+    "_5": 110
+  },
+  {
+    "Id": "LightningOnlyImpact",
+    "Sound": "WeaponImpacts/Elemental_Only/Light_$(#).oggSG",
+    "_2": 170,
+    "_3": 10,
+    "_4": 80,
+    "_5": 110
+  },
+  {
+    "Id": "ChaosOnlyImpact",
+    "Sound": "WeaponImpacts/Elemental_Only/Chaos_$(#).oggSG",
+    "_2": 170,
+    "_3": 10,
+    "_4": 80,
+    "_5": 110
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "Id": "Default",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Vaal",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenVaalJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenVaalJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenVaalJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Karui",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKaruiJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKaruiJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKaruiJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Maraketh",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenMarakethJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenMarakethJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenMarakethJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Templar",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenTemplarJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenTemplarJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenTemplarJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Eternal",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenEternalEmpireJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenEternalEmpireJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenEternalEmpireJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Kalguuran",
+    "Circle1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKalguuranJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKalguuranJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKalguuranJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "Abyss",
+    "Circle1": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenJewelCircle1",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "MTXTimelessJewel",
+    "Circle1": "Art/2DArt/UIImages/InGame/MTX/Jewels/PassiveSkillScreenTimelessJewelsCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/MTX/Jewels/PassiveSkillScreenTimelessJewelsCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/MTX/Jewels/PassiveSkillScreenTimelessJewelsEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 96,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  },
+  {
+    "Id": "MTXGoldenThreadOfHope",
+    "Circle1": "",
+    "Circle2": "Art/2DArt/UIImages/InGame/MTX/Jewels/ThreadOfHope/TOHRingLarge",
+    "Glow": "Art/2DArt/UIImages/InGame/MTX/Jewels/ThreadOfHope/EffectedNodesGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 6,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/MTX/Jewels/ThreadOfHope/TOHSmokeRing",
+    "_8": 150,
+    "_9": 82,
+    "Inverse2": "Art/2DArt/UIImages/InGame/MTX/Jewels/ThreadOfHope/TOHRingLarge",
+    "_11": -6,
+    "_12": 0,
+    "_13": true
+  },
+  {
+    "Id": "DruidOracleAscendancy",
+    "Circle1": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenJewelCircle1",
+    "Circle2": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenJewelCircle2",
+    "Glow": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelEffectGlow",
+    "_4": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Default"
+    },
+    "_5": 0,
+    "_6": 0,
+    "Inverse1": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_8": 0,
+    "_9": 0,
+    "Inverse2": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelCircle1inverse",
+    "_11": 0,
+    "_12": 0,
+    "_13": false
+  }
+]

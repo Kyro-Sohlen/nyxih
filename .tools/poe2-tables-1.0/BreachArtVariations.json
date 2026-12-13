@@ -1,0 +1,80 @@
+[
+  {
+    "Id": "Default",
+    "Chest": {
+      "TableName": "MiscAnimated",
+      "Id": "BreachChestDefault"
+    },
+    "LargeChest": {
+      "TableName": "MiscAnimated",
+      "Id": "BreachChestLargeDefault"
+    },
+    "Effect": {
+      "TableName": "MiscAnimated",
+      "Id": "BreachEffect"
+    },
+    "BuffVisualSmall": {
+      "TableName": "BuffVisuals",
+      "Id": "breach_monster_small"
+    },
+    "BuffVisualBig": {
+      "TableName": "BuffVisuals",
+      "Id": "breach_monster_big"
+    },
+    "SoulerCoaster": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "BreachSoulercoaster1",
+        "BreachSoulercoaster2",
+        "BreachSoulercoaster3"
+      ]
+    },
+    "CloseEffect": {
+      "TableName": "MiscAnimated",
+      "Id": "BreachCloseEffect"
+    }
+  },
+  {
+    "Id": "Ritual",
+    "Portal": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachPortal"
+    },
+    "Chest": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachChest"
+    },
+    "LargeChest": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachChestLarge"
+    },
+    "Effect": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachEffect"
+    },
+    "BuffVisualSmall": {
+      "TableName": "BuffVisuals",
+      "Id": "breach_ritual_monster_small"
+    },
+    "BuffVisualBig": {
+      "TableName": "BuffVisuals",
+      "Id": "breach_ritual_monster_big"
+    },
+    "LargeChestMarker": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachLargeChestMarker"
+    },
+    "SoulerCoaster": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "RitualBreachSoulercoaster1",
+        "RitualBreachSoulercoaster2",
+        "RitualBreachSoulercoaster3"
+      ]
+    },
+    "CloseEffect": {
+      "TableName": "MiscAnimated",
+      "Id": "RitualBreachCloseEffect"
+    }
+  }
+]

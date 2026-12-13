@@ -1,0 +1,87 @@
+{
+  "active_skill_area_of_effect_radius":3,
+  "active_skill_base_area_of_effect_radius":4,
+  "cannot_poison":1,
+  "parent":"skill_stat_descriptions",
+  "pestilent_volley_explosion_radius_+_if_target_poisoned":4,
+  "1":{
+    "stats":["cannot_poison"]
+  },
+  "2":{
+    "stats":["active_skill_base_area_of_effect_radius"]
+  },
+  "3":{
+    "stats":["active_skill_area_of_effect_radius"],
+    "1":[]
+  },
+  "4":{
+    "stats":["active_skill_base_area_of_effect_radius","pestilent_volley_explosion_radius_+_if_target_poisoned"],
+    "1":[{
+        "gem_quality":true,
+        "limit":[["#","#"],["!",0]],
+        "text":"{1:+d} metres to explosion radius when lodged in a Poisoned target",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":2
+        }
+      },{
+        "limit":[[10,10],[0,0]],
+        "text":"Explosion radius is {0} metre",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"],[0,0]],
+        "text":"Explosion radius is {0} metres",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[[10,10],[10,10]],
+        "text":"Explosion radius is {0} metre, {1:+d} metre if\nlodged in a Poisoned target",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        },
+        "2":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":2
+        }
+      },{
+        "limit":[["#","#"],[10,10]],
+        "text":"Explosion radius is {0} metres, {1:+d} metre if\nlodged in a Poisoned target",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        },
+        "2":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":2
+        }
+      },{
+        "limit":[[10,10],["#","#"]],
+        "text":"Explosion radius is {0} metre, {1:+d} metres if\nlodged in a Poisoned target",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        },
+        "2":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":2
+        }
+      },{
+        "limit":[["#","#"],["#","#"]],
+        "text":"Explosion radius is {0} metres, {1:+d} metres if\nlodged in a Poisoned target",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        },
+        "2":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":2
+        }
+      }]
+  }
+}

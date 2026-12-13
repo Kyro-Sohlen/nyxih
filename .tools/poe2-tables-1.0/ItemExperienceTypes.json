@@ -1,0 +1,146 @@
+[
+  {
+    "Id": "PoE2GemProgressionRegular"
+  },
+  {
+    "Id": "PoE2GemProgressionTruncated"
+  },
+  {
+    "Id": "PoE2GemProgressionExceptional"
+  },
+  {
+    "Id": "PoE2GemProgressionPlus"
+  },
+  {
+    "Id": "PoE2GemProgressionExceptionalPlus"
+  },
+  {
+    "Id": "GemProgression1"
+  },
+  {
+    "Id": "GemProgression4"
+  },
+  {
+    "Id": "GemProgression8"
+  },
+  {
+    "Id": "GemProgression10"
+  },
+  {
+    "Id": "GemProgression12"
+  },
+  {
+    "Id": "GemProgression16"
+  },
+  {
+    "Id": "GemProgression18"
+  },
+  {
+    "Id": "GemProgression24"
+  },
+  {
+    "Id": "GemProgression28"
+  },
+  {
+    "Id": "GemProgression31"
+  },
+  {
+    "Id": "GemProgression34"
+  },
+  {
+    "Id": "GemProgression38"
+  },
+  {
+    "Id": "GemProgressionSingleLevel"
+  },
+  {
+    "Id": "GemProgressionExceptional"
+  },
+  {
+    "Id": "GemProgressionBrandRecall"
+  },
+  {
+    "Id": "GemProgressionBloodAndSand"
+  },
+  {
+    "Id": "GemProgressionPlus1"
+  },
+  {
+    "Id": "GemProgressionPlus2"
+  },
+  {
+    "Id": "GemProgressionPlus3"
+  },
+  {
+    "Id": "GemProgressionPlus4"
+  },
+  {
+    "Id": "GemProgressionPlus5"
+  },
+  {
+    "Id": "GemProgressionPlus6"
+  },
+  {
+    "Id": "GemProgressionPlus7"
+  },
+  {
+    "Id": "GemProgressionExceptionalPlus"
+  },
+  {
+    "Id": "GemProgressionRoyale1"
+  },
+  {
+    "Id": "GemProgressionRoyale4"
+  },
+  {
+    "Id": "FixedLevel1"
+  },
+  {
+    "Id": "FixedLevel2"
+  },
+  {
+    "Id": "FixedLevel3"
+  },
+  {
+    "Id": "FixedLevel4"
+  },
+  {
+    "Id": "FixedLevel5"
+  },
+  {
+    "Id": "FixedLevel6"
+  },
+  {
+    "Id": "FixedLevel7"
+  },
+  {
+    "Id": "FixedLevel8"
+  },
+  {
+    "Id": "FixedLevel9"
+  },
+  {
+    "Id": "FixedLevel10"
+  },
+  {
+    "Id": "FixedLevel11"
+  },
+  {
+    "Id": "FixedLevel12"
+  },
+  {
+    "Id": "FixedLevel13"
+  },
+  {
+    "Id": "FixedLevel14"
+  },
+  {
+    "Id": "FixedLevel15"
+  },
+  {
+    "Id": "FixedLevel20"
+  },
+  {
+    "Id": "GemProgresssionPlaytest"
+  }
+]

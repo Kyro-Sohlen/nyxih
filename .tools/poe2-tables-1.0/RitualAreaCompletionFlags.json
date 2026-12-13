@@ -1,0 +1,272 @@
+[
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 133
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6136
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 139
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6195
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 141
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6137
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 143
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6138
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 144
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6139
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 151
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6140
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 152
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6141
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 154
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6142
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 156
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6143
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 158
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6144
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 161
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6145
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 162
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6146
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 185
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6147
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 186
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6148
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 188
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6149
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 193
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6150
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 194
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6151
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 199
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6152
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 201
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6153
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 202
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6154
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 207
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6155
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 211
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6156
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 214
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6157
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 219
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6158
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 221
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6159
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 223
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6160
+    }
+  },
+  {
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 224
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6161
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "off_hand_maximum_added_physical_damage_per_5_shield_evasion_rating":1,
+  "off_hand_minimum_added_physical_damage_per_5_shield_evasion_rating":1,
+  "parent":"skill_stat_descriptions",
+  "parry_buff_attack_damage_taken_+%_final_magnitude_to_apply":2,
+  "parry_buff_spell_damage_taken_+%_final_magnitude_to_apply":3,
+  "virtual_parry_duration_ms":4,
+  "1":{
+    "stats":["off_hand_minimum_added_physical_damage_per_5_shield_evasion_rating","off_hand_maximum_added_physical_damage_per_5_shield_evasion_rating"],
+    "1":[{
+        "limit":[["#","#"],["#","#"]],
+        "text":"{0} to {1} Added Physical Damage per 5 Evasion Rating on Shield"
+      }]
+  },
+  "2":{
+    "stats":["parry_buff_attack_damage_taken_+%_final_magnitude_to_apply"],
+    "1":[]
+  },
+  "3":{
+    "stats":["parry_buff_spell_damage_taken_+%_final_magnitude_to_apply"],
+    "1":[]
+  },
+  "4":{
+    "stats":["virtual_parry_duration_ms"],
+    "1":[]
+  }
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "Forest",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  },
+  {
+    "Id": "Desert",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  },
+  {
+    "Id": "Jungle",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  },
+  {
+    "Id": "Island",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  },
+  {
+    "Id": "City",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  },
+  {
+    "Id": "Cataclysm",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 117
+    },
+    "Environment": {
+      "TableName": "Environments",
+      "Id": "G1_0_login"
+    }
+  }
+]

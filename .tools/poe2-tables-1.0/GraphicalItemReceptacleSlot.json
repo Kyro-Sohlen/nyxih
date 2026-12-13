@@ -1,0 +1,417 @@
+[
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "TrialMasterDoor"
+    },
+    "Key": 0,
+    "_3": 4076,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster2Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Ultimatum/TrialmasterKey1"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "TrialmasterDoorInsertFirst"
+    },
+    "_8": "key_1_used"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "TrialMasterDoor"
+    },
+    "Key": 1,
+    "_3": 4077,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster1Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Ultimatum/TrialmasterKey2"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "TrialmasterDoorInsertSecond"
+    },
+    "_8": "key_2_used"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "TrialMasterDoor"
+    },
+    "Key": 2,
+    "_3": 4078,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster3Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTrialmaster3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Ultimatum/TrialmasterKey3"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "TrialmasterDoorInsertThird"
+    },
+    "_8": "key_3_used"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "SacredFlameDoor"
+    },
+    "Key": 0,
+    "_3": 4093,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith1Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/BurningMonolithKey1",
+        "Metadata/Items/Quest/BurningMonolithKey1Quest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertFirst"
+    },
+    "_8": "left_key"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "SacredFlameDoor"
+    },
+    "Key": 1,
+    "_3": 4094,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith3Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/BurningMonolithKey2",
+        "Metadata/Items/Quest/BurningMonolithKey2Quest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertSecond"
+    },
+    "_8": "right_key"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "SacredFlameDoor"
+    },
+    "Key": 2,
+    "_3": 4095,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith2Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsMonolith2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/BurningMonolithKey3",
+        "Metadata/Items/Quest/BurningMonolithKey3Quest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertThird"
+    },
+    "_8": "top_key"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "RitualPinnacleEffigy"
+    },
+    "Key": 0,
+    "_3": 161,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual1Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+        "Metadata/Items/QuestItems/RitualPinnacleEffigyPieceQuest1"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "RitualPinnacleDoorInsertFirst"
+    },
+    "_8": "bones_1"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "RitualPinnacleEffigy"
+    },
+    "Key": 1,
+    "_3": 162,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual2Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+        "Metadata/Items/QuestItems/RitualPinnacleEffigyPieceQuest2"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "RitualPinnacleDoorInsertSecond"
+    },
+    "_8": "bones_2"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "RitualPinnacleEffigy"
+    },
+    "Key": 2,
+    "_3": 163,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual3Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+        "Metadata/Items/QuestItems/RitualPinnacleEffigyPieceQuest3"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "RitualPinnacleDoorInsertThird"
+    },
+    "_8": "bones_3"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "RitualPinnacleEffigy"
+    },
+    "Key": 3,
+    "_3": 164,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual4Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual4",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+        "Metadata/Items/QuestItems/RitualPinnacleEffigyPieceQuest4"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "RitualPinnacleDoorInsertFourth"
+    },
+    "_8": "bones_4"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "RitualPinnacleEffigy"
+    },
+    "Key": 4,
+    "_3": 165,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual5Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsRitual5",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece",
+        "Metadata/Items/QuestItems/RitualPinnacleEffigyPieceQuest5"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "RitualPinnacleDoorInsertFifth"
+    },
+    "_8": "bones_5"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ChayulaTree"
+    },
+    "Key": 0,
+    "_3": 141,
+    "_4": "Art/2DArt/UIImages/InGame/Breach/DoorSocketsBreachlordSacGlow",
+    "_5": "Art/2DArt/UIImages/InGame/Breach/DoorSocketsBreachlordSac",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Breach/BreachPinnacleKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/BreachPinnacleKey"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "ChayulaTreeInsert"
+    },
+    "_8": "filled"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "DeliriumPinnacleMirror"
+    },
+    "Key": 0,
+    "_3": 4431,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTangmazuGlow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsTangmazu",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Delirium/DeliriumPinnacleKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/DeliriumPinnacleKeyQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "DeliriumPinnacleKeySocketed"
+    },
+    "_8": "filled"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ExpeditionDoor"
+    },
+    "Key": 0,
+    "_3": 4757,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsExpeditionGlow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsExpedition",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Expedition/ExpeditionPinnacleKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/ExpeditionPinnacleKeyQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "ExpeditionPinnacleKeySocketed"
+    },
+    "_8": "bones_1"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ArbiterOfDivinityMicrowave"
+    },
+    "Key": 0,
+    "_3": 4457,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsPrecursor1Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsPrecursor1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/MothersoulEgg",
+        "Metadata/Items/QuestItems/Gallows/Endgame/MothersoulEggQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "ArbiterOfDivinityMicrowaveEggInserted"
+    },
+    "_8": "egg"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ArbiterOfDivinityMicrowave"
+    },
+    "Key": 1,
+    "_3": 4458,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsPrecursor2Glow",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsPrecursor2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Pinnacle/MothersoulEmbryo",
+        "Metadata/Items/QuestItems/Gallows/Endgame/MothersoulEmbryoQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "ArbiterOfDivinityMicrowaveSeedInserted"
+    },
+    "_8": "seed"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ConquerorsVampireDoor"
+    },
+    "Key": 0,
+    "_3": 4841,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerorsGlow1",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerors1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Conquerors/EzomyteKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/ConquerorsEzomyteKeyQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertFirst"
+    },
+    "_8": "left_key"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ConquerorsVampireDoor"
+    },
+    "Key": 1,
+    "_3": 4842,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerorsGlow2",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerors2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Conquerors/MarakethKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/ConquerorsMarakethKeyQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertSecond"
+    },
+    "_8": "right_key"
+  },
+  {
+    "GraphicalItemReceptacle": {
+      "TableName": "GraphicalItemReceptacle",
+      "Id": "ConquerorsVampireDoor"
+    },
+    "Key": 2,
+    "_3": 4843,
+    "_4": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerorsGlow3",
+    "_5": "Art/2DArt/UIImages/InGame/DoorSockets/DoorSocketsConquerors3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/Conquerors/KaruiKey",
+        "Metadata/Items/QuestItems/Gallows/Endgame/ConquerorsKaruiKeyQuest"
+      ]
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "PrecursorFlameDoorInsertThird"
+    },
+    "_8": "top_key"
+  }
+]

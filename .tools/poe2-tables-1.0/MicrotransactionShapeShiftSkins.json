@@ -1,0 +1,16 @@
+[
+  {
+    "Mtx": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionCrocodileDruidBearShapeshiftEffect"
+    },
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "VisualIdentity": {
+      "TableName": "ShapeShiftVisualIdentity",
+      "Id": "MtxCrocWereBear"
+    }
+  }
+]

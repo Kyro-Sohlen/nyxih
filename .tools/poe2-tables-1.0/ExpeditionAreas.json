@@ -1,0 +1,338 @@
+[
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 0
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 426
+    },
+    "PosX": 981,
+    "PosY": 797,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13468
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 1,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 425
+    },
+    "PosX": 1078,
+    "PosY": 700,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13478
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 0,
+    "_9": 3,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 427
+    },
+    "PosX": 1273,
+    "PosY": 421,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13449
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 0,
+    "_9": 3,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 428
+    },
+    "PosX": 1181,
+    "PosY": 611,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13440
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 0,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 429
+    },
+    "PosX": 868,
+    "PosY": 922,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13458
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": false,
+    "_8": 1,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 430
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5276
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 1,
+    "_9": 1,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 431
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 1,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 432
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 0,
+    "_9": 0,
+    "_10": false,
+    "_11": false
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 433
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 0,
+    "_9": 3,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 434
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 1,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 435
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5283
+    },
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": true,
+    "_8": 1,
+    "_9": 2,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 226
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "CompletionAchievements": [],
+    "_6": false,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 445
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5286
+    },
+    "CompletionAchievements": [],
+    "_6": true,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 444
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5285
+    },
+    "CompletionAchievements": [],
+    "_6": true,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 443
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5287
+    },
+    "CompletionAchievements": [],
+    "_6": true,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 442
+    },
+    "PosX": 0,
+    "PosY": 0,
+    "_3": false,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 5284
+    },
+    "CompletionAchievements": [],
+    "_6": true,
+    "_7": false,
+    "_8": 0,
+    "_9": 0,
+    "_10": true,
+    "_11": true
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAncestral/AncestralTurtleTotemSpirit"
+    },
+    "_1": 50
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAncestral/AncestralJadeHulkTotemSpirit"
+    },
+    "_1": 100
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAncestral/AncestralSpiritCasterTotemSpirit"
+    },
+    "_1": 100
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAncestral/AncestralKaruiHornTotemSpirit"
+    },
+    "_1": 100
+  }
+]

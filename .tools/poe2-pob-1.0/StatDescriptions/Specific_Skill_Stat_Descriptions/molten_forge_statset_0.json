@@ -1,0 +1,72 @@
+{
+  "anvil_grants_X_forged_in_flame_on_strike_hit":5,
+  "anvil_hit_limit":3,
+  "base_number_of_anvils_allowed":2,
+  "base_secondary_skill_effect_duration":1,
+  "base_skill_effect_duration":4,
+  "number_of_anvils_allowed":6,
+  "parent":"skill_stat_descriptions",
+  "skill_effect_duration":7,
+  "virtual_anvil_hit_limit":8,
+  "1":{
+    "stats":["base_secondary_skill_effect_duration"]
+  },
+  "2":{
+    "stats":["base_number_of_anvils_allowed"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Limit {0} Anvil"
+      },{
+        "limit":[[2,"#"]],
+        "text":"Limit {0} Anvils"
+      }]
+  },
+  "3":{
+    "stats":["anvil_hit_limit"],
+    "1":[{
+        "gem_quality":true,
+        "limit":[[1,"#"]],
+        "text":"Anvil is destroyed after {0:+d} Hits"
+      },{
+        "limit":[[1,"#"]],
+        "text":"Anvil is destroyed after {0} Hits"
+      }]
+  },
+  "4":{
+    "stats":["base_skill_effect_duration"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Anvil duration is {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Anvil duration is {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "5":{
+    "stats":["anvil_grants_X_forged_in_flame_on_strike_hit"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"Gain {0} Forged in Flame when you Hit the Anvil with a Strike"
+      }]
+  },
+  "6":{
+    "stats":["number_of_anvils_allowed"],
+    "1":[]
+  },
+  "7":{
+    "stats":["skill_effect_duration"],
+    "1":[]
+  },
+  "8":{
+    "stats":["virtual_anvil_hit_limit"],
+    "1":[]
+  }
+}

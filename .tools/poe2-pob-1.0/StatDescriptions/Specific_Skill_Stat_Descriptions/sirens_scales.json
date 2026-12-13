@@ -1,0 +1,31 @@
+{
+  "parent":"skill_stat_descriptions",
+  "skill_cold_damage_taken_+":2,
+  "skill_mana_degeneration_per_minute":1,
+  "skill_physical_damage_taken_+":3,
+  "1":{
+    "stats":["skill_mana_degeneration_per_minute"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"{0} Mana drained per second",
+        "1":{
+          "k":"per_minute_to_per_second",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["skill_cold_damage_taken_+"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"{0:+d} Cold Damage taken from Hits"
+      }]
+  },
+  "3":{
+    "stats":["skill_physical_damage_taken_+"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"{0:+d} Physical Damage taken from Hits"
+      }]
+  }
+}

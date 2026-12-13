@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "None",
+    "Text": "",
+    "Level": 0,
+    "RankImage": ""
+  },
+  {
+    "Id": "Rank1",
+    "Text": "Sergeant",
+    "Level": 3,
+    "RankImage": "Art/2DArt/UIImages/InGame/Betrayal/RankIcon1Stars"
+  },
+  {
+    "Id": "Rank2",
+    "Text": "Lieutenant",
+    "Level": 2,
+    "RankImage": "Art/2DArt/UIImages/InGame/Betrayal/RankIcon2Stars"
+  },
+  {
+    "Id": "Rank3",
+    "Text": "Captain",
+    "Level": 1,
+    "RankImage": "Art/2DArt/UIImages/InGame/Betrayal/RankIcon3Stars"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "Id": "NormalMagicSpecial",
+    "_1": false
+  },
+  {
+    "Id": "NormalMagicDebuffOnHit",
+    "_1": false
+  },
+  {
+    "Id": "NormalMagicOnDeath",
+    "_1": false
+  },
+  {
+    "Id": "NormalMagicSkillDaemon",
+    "_1": false
+  },
+  {
+    "Id": "ColdDemonSplitRuckus",
+    "_1": true
+  },
+  {
+    "Id": "FireDemonSplitRuckus",
+    "_1": true
+  },
+  {
+    "Id": "LightningDemonSplitRuckus",
+    "_1": true
+  },
+  {
+    "Id": "PhysicalDemonSplitRuckus",
+    "_1": true
+  },
+  {
+    "Id": "TangmazuDemonSplitRuckus",
+    "_1": true
+  }
+]

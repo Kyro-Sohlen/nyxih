@@ -1,0 +1,4996 @@
+[
+  {
+    "Id": "Metadata/Items/SoulCores/RuneFireLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneFireLesser"
+    },
+    "XOffset": 29,
+    "YOffset": 111,
+    "FirstSlotIndex": 0,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneFire",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneFire"
+    },
+    "XOffset": 119,
+    "YOffset": 111,
+    "FirstSlotIndex": 1,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneFireGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneFireGreater"
+    },
+    "XOffset": 209,
+    "YOffset": 111,
+    "FirstSlotIndex": 2,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneColdLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneColdLesser"
+    },
+    "XOffset": 339,
+    "YOffset": 111,
+    "FirstSlotIndex": 3,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneCold",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneCold"
+    },
+    "XOffset": 429,
+    "YOffset": 111,
+    "FirstSlotIndex": 4,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneColdGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneColdGreater"
+    },
+    "XOffset": 519,
+    "YOffset": 111,
+    "FirstSlotIndex": 5,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLightningLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLightningLesser"
+    },
+    "XOffset": 649,
+    "YOffset": 111,
+    "FirstSlotIndex": 6,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLightning",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLightning"
+    },
+    "XOffset": 739,
+    "YOffset": 111,
+    "FirstSlotIndex": 7,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLightningGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLightningGreater"
+    },
+    "XOffset": 829,
+    "YOffset": 111,
+    "FirstSlotIndex": 8,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneEnhanceLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneEnhanceLesser"
+    },
+    "XOffset": 29,
+    "YOffset": 211,
+    "FirstSlotIndex": 9,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneEnhance",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneEnhance"
+    },
+    "XOffset": 119,
+    "YOffset": 211,
+    "FirstSlotIndex": 10,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneEnhanceGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneEnhanceGreater"
+    },
+    "XOffset": 209,
+    "YOffset": 211,
+    "FirstSlotIndex": 11,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLifeLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLifeLesser"
+    },
+    "XOffset": 339,
+    "YOffset": 211,
+    "FirstSlotIndex": 12,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLife",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLife"
+    },
+    "XOffset": 429,
+    "YOffset": 211,
+    "FirstSlotIndex": 13,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLifeGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLifeGreater"
+    },
+    "XOffset": 519,
+    "YOffset": 211,
+    "FirstSlotIndex": 14,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneManaLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneManaLesser"
+    },
+    "XOffset": 649,
+    "YOffset": 211,
+    "FirstSlotIndex": 15,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneMana",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneMana"
+    },
+    "XOffset": 739,
+    "YOffset": 211,
+    "FirstSlotIndex": 16,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneManaGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneManaGreater"
+    },
+    "XOffset": 829,
+    "YOffset": 211,
+    "FirstSlotIndex": 17,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneAccuracyLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneAccuracyLesser"
+    },
+    "XOffset": 29,
+    "YOffset": 940,
+    "FirstSlotIndex": 18,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneAccuracy",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneAccuracy"
+    },
+    "XOffset": 99,
+    "YOffset": 940,
+    "FirstSlotIndex": 19,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneAccuracyGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneAccuracyGreater"
+    },
+    "XOffset": 169,
+    "YOffset": 940,
+    "FirstSlotIndex": 20,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": false,
+    "SlotSize": 60,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser"
+    },
+    "XOffset": 29,
+    "YOffset": 311,
+    "FirstSlotIndex": 21,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLifeRecovery",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLifeRecovery"
+    },
+    "XOffset": 119,
+    "YOffset": 311,
+    "FirstSlotIndex": 22,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneLifeRecoveryGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneLifeRecoveryGreater"
+    },
+    "XOffset": 209,
+    "YOffset": 311,
+    "FirstSlotIndex": 23,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneManaRecoveryLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneManaRecoveryLesser"
+    },
+    "XOffset": 339,
+    "YOffset": 311,
+    "FirstSlotIndex": 24,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneManaRecovery",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneManaRecovery"
+    },
+    "XOffset": 429,
+    "YOffset": 311,
+    "FirstSlotIndex": 25,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneManaRecoveryGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneManaRecoveryGreater"
+    },
+    "XOffset": 519,
+    "YOffset": 311,
+    "FirstSlotIndex": 26,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStunLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStunLesser"
+    },
+    "XOffset": 649,
+    "YOffset": 311,
+    "FirstSlotIndex": 27,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStun",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStun"
+    },
+    "XOffset": 739,
+    "YOffset": 311,
+    "FirstSlotIndex": 28,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStunGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStunGreater"
+    },
+    "XOffset": 829,
+    "YOffset": 311,
+    "FirstSlotIndex": 29,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStrengthLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStrengthLesser"
+    },
+    "XOffset": 29,
+    "YOffset": 411,
+    "FirstSlotIndex": 30,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStrength",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStrength"
+    },
+    "XOffset": 119,
+    "YOffset": 411,
+    "FirstSlotIndex": 31,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneStrengthGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneStrengthGreater"
+    },
+    "XOffset": 209,
+    "YOffset": 411,
+    "FirstSlotIndex": 32,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneDexterityLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneDexterityLesser"
+    },
+    "XOffset": 339,
+    "YOffset": 411,
+    "FirstSlotIndex": 33,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneDexterity",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneDexterity"
+    },
+    "XOffset": 429,
+    "YOffset": 411,
+    "FirstSlotIndex": 34,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneDexterityGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneDexterityGreater"
+    },
+    "XOffset": 519,
+    "YOffset": 411,
+    "FirstSlotIndex": 35,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneIntelligenceLesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneIntelligenceLesser"
+    },
+    "XOffset": 649,
+    "YOffset": 411,
+    "FirstSlotIndex": 36,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneIntelligence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneIntelligence"
+    },
+    "XOffset": 739,
+    "YOffset": 411,
+    "FirstSlotIndex": 37,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneIntelligenceGreater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneIntelligenceGreater"
+    },
+    "XOffset": 829,
+    "YOffset": 411,
+    "FirstSlotIndex": 38,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial1"
+    },
+    "XOffset": 29,
+    "YOffset": 631,
+    "FirstSlotIndex": 54,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial2"
+    },
+    "XOffset": 129,
+    "YOffset": 631,
+    "FirstSlotIndex": 55,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial3"
+    },
+    "XOffset": 229,
+    "YOffset": 631,
+    "FirstSlotIndex": 56,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial4"
+    },
+    "XOffset": 329,
+    "YOffset": 631,
+    "FirstSlotIndex": 57,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial5"
+    },
+    "XOffset": 329,
+    "YOffset": 731,
+    "FirstSlotIndex": 69,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial6"
+    },
+    "XOffset": 429,
+    "YOffset": 731,
+    "FirstSlotIndex": 70,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial25",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial25"
+    },
+    "XOffset": 529,
+    "YOffset": 731,
+    "FirstSlotIndex": 71,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial8"
+    },
+    "XOffset": 729,
+    "YOffset": 831,
+    "FirstSlotIndex": 72,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial9"
+    },
+    "XOffset": 829,
+    "YOffset": 831,
+    "FirstSlotIndex": 73,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial10"
+    },
+    "XOffset": 729,
+    "YOffset": 731,
+    "FirstSlotIndex": 74,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial11",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial11"
+    },
+    "XOffset": 129,
+    "YOffset": 831,
+    "FirstSlotIndex": 75,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial24",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial24"
+    },
+    "XOffset": 229,
+    "YOffset": 831,
+    "FirstSlotIndex": 76,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial13",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial13"
+    },
+    "XOffset": 629,
+    "YOffset": 631,
+    "FirstSlotIndex": 77,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial18",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial18"
+    },
+    "XOffset": 829,
+    "YOffset": 731,
+    "FirstSlotIndex": 78,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial15",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial15"
+    },
+    "XOffset": 329,
+    "YOffset": 831,
+    "FirstSlotIndex": 79,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial16",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial16"
+    },
+    "XOffset": 429,
+    "YOffset": 831,
+    "FirstSlotIndex": 80,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial17",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial17"
+    },
+    "XOffset": 529,
+    "YOffset": 831,
+    "FirstSlotIndex": 81,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial19",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial19"
+    },
+    "XOffset": 229,
+    "YOffset": 731,
+    "FirstSlotIndex": 82,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial14",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial14"
+    },
+    "XOffset": 629,
+    "YOffset": 731,
+    "FirstSlotIndex": 83,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial20",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial20"
+    },
+    "XOffset": 629,
+    "YOffset": 831,
+    "FirstSlotIndex": 84,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial21",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial21"
+    },
+    "XOffset": 729,
+    "YOffset": 631,
+    "FirstSlotIndex": 85,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial22",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial22"
+    },
+    "XOffset": 829,
+    "YOffset": 631,
+    "FirstSlotIndex": 86,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial23",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial23"
+    },
+    "XOffset": 29,
+    "YOffset": 731,
+    "FirstSlotIndex": 87,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial7"
+    },
+    "XOffset": 129,
+    "YOffset": 731,
+    "FirstSlotIndex": 88,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneSpecial12",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneSpecial12"
+    },
+    "XOffset": 29,
+    "YOffset": 831,
+    "FirstSlotIndex": 89,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreElemental",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreElemental"
+    },
+    "XOffset": 79,
+    "YOffset": 126,
+    "FirstSlotIndex": 39,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreChaos",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreChaos"
+    },
+    "XOffset": 179,
+    "YOffset": 126,
+    "FirstSlotIndex": 40,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreBleed",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreBleed"
+    },
+    "XOffset": 279,
+    "YOffset": 126,
+    "FirstSlotIndex": 41,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreMaxLife",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreMaxLife"
+    },
+    "XOffset": 379,
+    "YOffset": 126,
+    "FirstSlotIndex": 42,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreMaxMana",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreMaxMana"
+    },
+    "XOffset": 479,
+    "YOffset": 126,
+    "FirstSlotIndex": 43,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreEnlighten",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreEnlighten"
+    },
+    "XOffset": 579,
+    "YOffset": 126,
+    "FirstSlotIndex": 44,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreIgnite",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreIgnite"
+    },
+    "XOffset": 679,
+    "YOffset": 126,
+    "FirstSlotIndex": 45,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreFreeze",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreFreeze"
+    },
+    "XOffset": 779,
+    "YOffset": 126,
+    "FirstSlotIndex": 46,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreShock",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreShock"
+    },
+    "XOffset": 79,
+    "YOffset": 226,
+    "FirstSlotIndex": 47,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpeed",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpeed"
+    },
+    "XOffset": 179,
+    "YOffset": 226,
+    "FirstSlotIndex": 48,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreCrit",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreCrit"
+    },
+    "XOffset": 279,
+    "YOffset": 226,
+    "FirstSlotIndex": 49,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreStrength",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreStrength"
+    },
+    "XOffset": 379,
+    "YOffset": 226,
+    "FirstSlotIndex": 50,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreDexterity",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreDexterity"
+    },
+    "XOffset": 479,
+    "YOffset": 226,
+    "FirstSlotIndex": 51,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreIntelligence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreIntelligence"
+    },
+    "XOffset": 579,
+    "YOffset": 226,
+    "FirstSlotIndex": 52,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreLight",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreLight"
+    },
+    "XOffset": 679,
+    "YOffset": 226,
+    "FirstSlotIndex": 53,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial4"
+    },
+    "XOffset": 79,
+    "YOffset": 356,
+    "FirstSlotIndex": 90,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial1"
+    },
+    "XOffset": 179,
+    "YOffset": 356,
+    "FirstSlotIndex": 91,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial2"
+    },
+    "XOffset": 279,
+    "YOffset": 356,
+    "FirstSlotIndex": 92,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial3"
+    },
+    "XOffset": 379,
+    "YOffset": 356,
+    "FirstSlotIndex": 93,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial13",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial13"
+    },
+    "XOffset": 479,
+    "YOffset": 356,
+    "FirstSlotIndex": 94,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial5"
+    },
+    "XOffset": 579,
+    "YOffset": 356,
+    "FirstSlotIndex": 95,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial6"
+    },
+    "XOffset": 679,
+    "YOffset": 356,
+    "FirstSlotIndex": 96,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial7"
+    },
+    "XOffset": 779,
+    "YOffset": 356,
+    "FirstSlotIndex": 97,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial8"
+    },
+    "XOffset": 129,
+    "YOffset": 456,
+    "FirstSlotIndex": 98,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial9"
+    },
+    "XOffset": 229,
+    "YOffset": 456,
+    "FirstSlotIndex": 99,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial10"
+    },
+    "XOffset": 329,
+    "YOffset": 456,
+    "FirstSlotIndex": 100,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial11",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial11"
+    },
+    "XOffset": 429,
+    "YOffset": 456,
+    "FirstSlotIndex": 101,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial12",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial12"
+    },
+    "XOffset": 529,
+    "YOffset": 456,
+    "FirstSlotIndex": 102,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial15",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial15"
+    },
+    "XOffset": 629,
+    "YOffset": 456,
+    "FirstSlotIndex": 103,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial14",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial14"
+    },
+    "XOffset": 729,
+    "YOffset": 456,
+    "FirstSlotIndex": 104,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSnake",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSnake"
+    },
+    "XOffset": 79,
+    "YOffset": 146,
+    "FirstSlotIndex": 58,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanMonkey",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanMonkey"
+    },
+    "XOffset": 179,
+    "YOffset": 146,
+    "FirstSlotIndex": 59,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanOwl",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanOwl"
+    },
+    "XOffset": 279,
+    "YOffset": 146,
+    "FirstSlotIndex": 60,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanCat",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanCat"
+    },
+    "XOffset": 379,
+    "YOffset": 146,
+    "FirstSlotIndex": 61,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanWolf",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanWolf"
+    },
+    "XOffset": 479,
+    "YOffset": 146,
+    "FirstSlotIndex": 62,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanStag",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanStag"
+    },
+    "XOffset": 179,
+    "YOffset": 266,
+    "FirstSlotIndex": 63,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanBoar",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanBoar"
+    },
+    "XOffset": 579,
+    "YOffset": 146,
+    "FirstSlotIndex": 64,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanBear",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanBear"
+    },
+    "XOffset": 679,
+    "YOffset": 146,
+    "FirstSlotIndex": 65,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanOx",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanOx"
+    },
+    "XOffset": 779,
+    "YOffset": 146,
+    "FirstSlotIndex": 66,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanRabbit",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanRabbit"
+    },
+    "XOffset": 279,
+    "YOffset": 266,
+    "FirstSlotIndex": 67,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanFox",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanFox"
+    },
+    "XOffset": 379,
+    "YOffset": 266,
+    "FirstSlotIndex": 68,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial1"
+    },
+    "XOffset": 129,
+    "YOffset": 436,
+    "FirstSlotIndex": 105,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial2"
+    },
+    "XOffset": 229,
+    "YOffset": 436,
+    "FirstSlotIndex": 106,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial3"
+    },
+    "XOffset": 329,
+    "YOffset": 436,
+    "FirstSlotIndex": 107,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial4"
+    },
+    "XOffset": 429,
+    "YOffset": 436,
+    "FirstSlotIndex": 108,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial5"
+    },
+    "XOffset": 529,
+    "YOffset": 436,
+    "FirstSlotIndex": 109,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial6"
+    },
+    "XOffset": 629,
+    "YOffset": 436,
+    "FirstSlotIndex": 110,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TalismanSpecial7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TalismanSpecial7"
+    },
+    "XOffset": 729,
+    "YOffset": 436,
+    "FirstSlotIndex": 111,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolCorrupted1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted1"
+    },
+    "XOffset": 329,
+    "YOffset": 776,
+    "FirstSlotIndex": 112,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolCorrupted2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted2"
+    },
+    "XOffset": 429,
+    "YOffset": 776,
+    "FirstSlotIndex": 113,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolCorrupted3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted3"
+    },
+    "XOffset": 529,
+    "YOffset": 776,
+    "FirstSlotIndex": 114,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial1"
+    },
+    "XOffset": 129,
+    "YOffset": 606,
+    "FirstSlotIndex": 115,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial2"
+    },
+    "XOffset": 229,
+    "YOffset": 606,
+    "FirstSlotIndex": 116,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial3"
+    },
+    "XOffset": 329,
+    "YOffset": 606,
+    "FirstSlotIndex": 117,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial4"
+    },
+    "XOffset": 429,
+    "YOffset": 606,
+    "FirstSlotIndex": 118,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial5"
+    },
+    "XOffset": 529,
+    "YOffset": 606,
+    "FirstSlotIndex": 119,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial6"
+    },
+    "XOffset": 629,
+    "YOffset": 606,
+    "FirstSlotIndex": 120,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolSpecial7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolSpecial7"
+    },
+    "XOffset": 729,
+    "YOffset": 606,
+    "FirstSlotIndex": 121,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/AmanamusGaze",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/AmanamusGaze"
+    },
+    "XOffset": 279,
+    "YOffset": 131,
+    "FirstSlotIndex": 122,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/TecrodsGaze",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/TecrodsGaze"
+    },
+    "XOffset": 379,
+    "YOffset": 131,
+    "FirstSlotIndex": 123,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/KurgalsGaze",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/KurgalsGaze"
+    },
+    "XOffset": 479,
+    "YOffset": 131,
+    "FirstSlotIndex": 124,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/UlamansGaze",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/UlamansGaze"
+    },
+    "XOffset": 579,
+    "YOffset": 131,
+    "FirstSlotIndex": 125,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/ThesisOfBlood",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/ThesisOfBlood"
+    },
+    "XOffset": 279,
+    "YOffset": 301,
+    "FirstSlotIndex": 126,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/ThesisOfSacrifice",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/ThesisOfSacrifice"
+    },
+    "XOffset": 379,
+    "YOffset": 301,
+    "FirstSlotIndex": 127,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/ThesisOfSouls",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/ThesisOfSouls"
+    },
+    "XOffset": 479,
+    "YOffset": 301,
+    "FirstSlotIndex": 128,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/ThesisOfExperiments",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/ThesisOfExperiments"
+    },
+    "XOffset": 579,
+    "YOffset": 301,
+    "FirstSlotIndex": 129,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/EmergentVigor",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/EmergentVigour"
+    },
+    "XOffset": 279,
+    "YOffset": 641,
+    "FirstSlotIndex": 130,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/EmergentPossibility",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/EmergentPossibility"
+    },
+    "XOffset": 379,
+    "YOffset": 641,
+    "FirstSlotIndex": 131,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/EmergentProtection",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/EmergentProtection"
+    },
+    "XOffset": 479,
+    "YOffset": 641,
+    "FirstSlotIndex": 132,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/EmergentInstinct",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/EmergentInstinct"
+    },
+    "XOffset": 579,
+    "YOffset": 641,
+    "FirstSlotIndex": 133,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/CarvedCunning",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/CarvedCunning"
+    },
+    "XOffset": 279,
+    "YOffset": 811,
+    "FirstSlotIndex": 134,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/CarvedMajesty",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/CarvedMajesty"
+    },
+    "XOffset": 379,
+    "YOffset": 811,
+    "FirstSlotIndex": 135,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/CarvedMischief",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/CarvedMischief"
+    },
+    "XOffset": 479,
+    "YOffset": 811,
+    "FirstSlotIndex": 136,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/CarvedTenacity",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/CarvedTenacity"
+    },
+    "XOffset": 579,
+    "YOffset": 811,
+    "FirstSlotIndex": 137,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard1Lesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard1Lesser"
+    },
+    "XOffset": 184,
+    "YOffset": 511,
+    "FirstSlotIndex": 138,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard1Normal",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard1Normal"
+    },
+    "XOffset": 274,
+    "YOffset": 511,
+    "FirstSlotIndex": 139,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard1Greater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard1Greater"
+    },
+    "XOffset": 364,
+    "YOffset": 511,
+    "FirstSlotIndex": 140,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard2Lesser",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard2Lesser"
+    },
+    "XOffset": 494,
+    "YOffset": 511,
+    "FirstSlotIndex": 141,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard2Normal",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard2Normal"
+    },
+    "XOffset": 584,
+    "YOffset": 511,
+    "FirstSlotIndex": 142,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWard2Greater",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWard2Greater"
+    },
+    "XOffset": 674,
+    "YOffset": 511,
+    "FirstSlotIndex": 143,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients1"
+    },
+    "XOffset": 29,
+    "YOffset": 321,
+    "FirstSlotIndex": 144,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients2"
+    },
+    "XOffset": 129,
+    "YOffset": 321,
+    "FirstSlotIndex": 145,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients3"
+    },
+    "XOffset": 229,
+    "YOffset": 321,
+    "FirstSlotIndex": 146,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients4"
+    },
+    "XOffset": 329,
+    "YOffset": 321,
+    "FirstSlotIndex": 147,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients5"
+    },
+    "XOffset": 429,
+    "YOffset": 321,
+    "FirstSlotIndex": 148,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients6"
+    },
+    "XOffset": 529,
+    "YOffset": 321,
+    "FirstSlotIndex": 149,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients7"
+    },
+    "XOffset": 629,
+    "YOffset": 321,
+    "FirstSlotIndex": 150,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients8"
+    },
+    "XOffset": 729,
+    "YOffset": 321,
+    "FirstSlotIndex": 151,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients9"
+    },
+    "XOffset": 829,
+    "YOffset": 321,
+    "FirstSlotIndex": 152,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients10"
+    },
+    "XOffset": 29,
+    "YOffset": 421,
+    "FirstSlotIndex": 153,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients11",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients11"
+    },
+    "XOffset": 129,
+    "YOffset": 421,
+    "FirstSlotIndex": 154,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients12",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients12"
+    },
+    "XOffset": 229,
+    "YOffset": 421,
+    "FirstSlotIndex": 155,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients13",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients13"
+    },
+    "XOffset": 329,
+    "YOffset": 421,
+    "FirstSlotIndex": 156,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients14",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients14"
+    },
+    "XOffset": 29,
+    "YOffset": 521,
+    "FirstSlotIndex": 157,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients15",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients15"
+    },
+    "XOffset": 129,
+    "YOffset": 521,
+    "FirstSlotIndex": 158,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients16",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients16"
+    },
+    "XOffset": 229,
+    "YOffset": 521,
+    "FirstSlotIndex": 159,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients17",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients17"
+    },
+    "XOffset": 329,
+    "YOffset": 521,
+    "FirstSlotIndex": 160,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients18",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients18"
+    },
+    "XOffset": 429,
+    "YOffset": 521,
+    "FirstSlotIndex": 161,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients19",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients19"
+    },
+    "XOffset": 529,
+    "YOffset": 521,
+    "FirstSlotIndex": 162,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients20",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients20"
+    },
+    "XOffset": 629,
+    "YOffset": 521,
+    "FirstSlotIndex": 163,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients21",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients21"
+    },
+    "XOffset": 729,
+    "YOffset": 521,
+    "FirstSlotIndex": 164,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients22",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients22"
+    },
+    "XOffset": 829,
+    "YOffset": 521,
+    "FirstSlotIndex": 165,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients23",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients23"
+    },
+    "XOffset": 29,
+    "YOffset": 621,
+    "FirstSlotIndex": 166,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients24",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients24"
+    },
+    "XOffset": 129,
+    "YOffset": 621,
+    "FirstSlotIndex": 167,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients25",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients25"
+    },
+    "XOffset": 229,
+    "YOffset": 621,
+    "FirstSlotIndex": 168,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients26",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients26"
+    },
+    "XOffset": 329,
+    "YOffset": 621,
+    "FirstSlotIndex": 169,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial1"
+    },
+    "XOffset": 29,
+    "YOffset": 111,
+    "FirstSlotIndex": 170,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial2"
+    },
+    "XOffset": 129,
+    "YOffset": 111,
+    "FirstSlotIndex": 171,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial3"
+    },
+    "XOffset": 229,
+    "YOffset": 111,
+    "FirstSlotIndex": 172,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial4"
+    },
+    "XOffset": 29,
+    "YOffset": 211,
+    "FirstSlotIndex": 173,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial8"
+    },
+    "XOffset": 329,
+    "YOffset": 111,
+    "FirstSlotIndex": 177,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial9"
+    },
+    "XOffset": 129,
+    "YOffset": 211,
+    "FirstSlotIndex": 178,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial10"
+    },
+    "XOffset": 429,
+    "YOffset": 111,
+    "FirstSlotIndex": 179,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial13",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial13"
+    },
+    "XOffset": 529,
+    "YOffset": 111,
+    "FirstSlotIndex": 182,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial14",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial14"
+    },
+    "XOffset": 329,
+    "YOffset": 211,
+    "FirstSlotIndex": 183,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial15",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial15"
+    },
+    "XOffset": 229,
+    "YOffset": 211,
+    "FirstSlotIndex": 184,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial16",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial16"
+    },
+    "XOffset": 429,
+    "YOffset": 211,
+    "FirstSlotIndex": 185,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial18",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial18"
+    },
+    "XOffset": 629,
+    "YOffset": 111,
+    "FirstSlotIndex": 187,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial19",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial19"
+    },
+    "XOffset": 729,
+    "YOffset": 111,
+    "FirstSlotIndex": 188,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial20",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial20"
+    },
+    "XOffset": 829,
+    "YOffset": 111,
+    "FirstSlotIndex": 189,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial21",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial21"
+    },
+    "XOffset": 529,
+    "YOffset": 211,
+    "FirstSlotIndex": 190,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial23",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial23"
+    },
+    "XOffset": 679,
+    "YOffset": 211,
+    "FirstSlotIndex": 192,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWardSpecial24",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWardSpecial24"
+    },
+    "XOffset": 779,
+    "YOffset": 211,
+    "FirstSlotIndex": 193,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneConvertFire",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneConvertFire"
+    },
+    "XOffset": 129,
+    "YOffset": 731,
+    "FirstSlotIndex": 194,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneConvertCold",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneConvertCold"
+    },
+    "XOffset": 229,
+    "YOffset": 731,
+    "FirstSlotIndex": 195,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneConvertLightning",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneConvertLightning"
+    },
+    "XOffset": 329,
+    "YOffset": 731,
+    "FirstSlotIndex": 196,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneConvertChaos",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneConvertChaos"
+    },
+    "XOffset": 429,
+    "YOffset": 731,
+    "FirstSlotIndex": 197,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix"
+    },
+    "XOffset": 529,
+    "YOffset": 731,
+    "FirstSlotIndex": 199,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket"
+    },
+    "XOffset": 629,
+    "YOffset": 731,
+    "FirstSlotIndex": 200,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod"
+    },
+    "XOffset": 729,
+    "YOffset": 731,
+    "FirstSlotIndex": 201,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingTimeInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingTimeInfluence"
+    },
+    "XOffset": 29,
+    "YOffset": 831,
+    "FirstSlotIndex": 202,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence"
+    },
+    "XOffset": 129,
+    "YOffset": 831,
+    "FirstSlotIndex": 203,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingBerserkerInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingBerserkerInfluence"
+    },
+    "XOffset": 229,
+    "YOffset": 831,
+    "FirstSlotIndex": 204,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence"
+    },
+    "XOffset": 329,
+    "YOffset": 831,
+    "FirstSlotIndex": 205,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingSoulInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingSoulInfluence"
+    },
+    "XOffset": 429,
+    "YOffset": 831,
+    "FirstSlotIndex": 206,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingDecayInfluence",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingDecayInfluence"
+    },
+    "XOffset": 529,
+    "YOffset": 831,
+    "FirstSlotIndex": 207,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy"
+    },
+    "XOffset": 829,
+    "YOffset": 831,
+    "FirstSlotIndex": 208,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneUpgrade",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneUpgrade"
+    },
+    "XOffset": 629,
+    "YOffset": 831,
+    "FirstSlotIndex": 209,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/AugmentAnoint",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/AugmentAnoint"
+    },
+    "XOffset": 429,
+    "YOffset": 471,
+    "FirstSlotIndex": 210,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolPanther",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolPanther"
+    },
+    "XOffset": 479,
+    "YOffset": 266,
+    "FirstSlotIndex": 211,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolStoat",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolStoat"
+    },
+    "XOffset": 579,
+    "YOffset": 266,
+    "FirstSlotIndex": 212,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/IdolHawk",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolHawk"
+    },
+    "XOffset": 679,
+    "YOffset": 266,
+    "FirstSlotIndex": 213,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial16",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial16"
+    },
+    "XOffset": 129,
+    "YOffset": 586,
+    "FirstSlotIndex": 215,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial17",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial17"
+    },
+    "XOffset": 229,
+    "YOffset": 586,
+    "FirstSlotIndex": 216,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial18",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial18"
+    },
+    "XOffset": 329,
+    "YOffset": 586,
+    "FirstSlotIndex": 217,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial19",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial19"
+    },
+    "XOffset": 429,
+    "YOffset": 586,
+    "FirstSlotIndex": 218,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial20",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial20"
+    },
+    "XOffset": 529,
+    "YOffset": 586,
+    "FirstSlotIndex": 219,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial21",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial21"
+    },
+    "XOffset": 629,
+    "YOffset": 586,
+    "FirstSlotIndex": 220,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial22",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial22"
+    },
+    "XOffset": 729,
+    "YOffset": 586,
+    "FirstSlotIndex": 221,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial23",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial23"
+    },
+    "XOffset": 179,
+    "YOffset": 686,
+    "FirstSlotIndex": 222,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial24",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial24"
+    },
+    "XOffset": 279,
+    "YOffset": 686,
+    "FirstSlotIndex": 223,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial25",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial25"
+    },
+    "XOffset": 379,
+    "YOffset": 686,
+    "FirstSlotIndex": 224,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial26",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial26"
+    },
+    "XOffset": 479,
+    "YOffset": 686,
+    "FirstSlotIndex": 225,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial27",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial27"
+    },
+    "XOffset": 579,
+    "YOffset": 686,
+    "FirstSlotIndex": 226,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial28",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial28"
+    },
+    "XOffset": 679,
+    "YOffset": 686,
+    "FirstSlotIndex": 227,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial29",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial29"
+    },
+    "XOffset": 279,
+    "YOffset": 816,
+    "FirstSlotIndex": 228,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial30",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial30"
+    },
+    "XOffset": 379,
+    "YOffset": 816,
+    "FirstSlotIndex": 229,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial31",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial31"
+    },
+    "XOffset": 479,
+    "YOffset": 816,
+    "FirstSlotIndex": 230,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreSpecial32",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreSpecial32"
+    },
+    "XOffset": 579,
+    "YOffset": 816,
+    "FirstSlotIndex": 231,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients27",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients27"
+    },
+    "XOffset": 429,
+    "YOffset": 421,
+    "FirstSlotIndex": 232,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients28",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients28"
+    },
+    "XOffset": 529,
+    "YOffset": 421,
+    "FirstSlotIndex": 233,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/RuneOfTheAncients29",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/RuneOfTheAncients29"
+    },
+    "XOffset": 629,
+    "YOffset": 421,
+    "FirstSlotIndex": 234,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Metadata/Items/SoulCores/SoulCoreVision",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/SoulCoreVision"
+    },
+    "XOffset": 779,
+    "YOffset": 226,
+    "FirstSlotIndex": 235,
+    "Width": 1,
+    "Height": 1,
+    "ShowIfEmpty": true,
+    "SlotSize": 78,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "SubGroup": {
+      "TableName": "SocketableStashTabSubGroup",
+      "RowIndex": 2
+    }
+  }
+]

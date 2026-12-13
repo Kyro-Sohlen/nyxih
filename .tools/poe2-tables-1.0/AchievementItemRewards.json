@@ -1,0 +1,80 @@
+[
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "030MillerReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesHood"
+    },
+    "MessagePC": "Rewarded an Exile's Hood Microtransaction!\r\nPress K to Equip",
+    "Id": "ExilesHood",
+    "MessageConsole": "Rewarded an Exile's Hood Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  },
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "030GrimTangleReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesStaff"
+    },
+    "MessagePC": "Rewarded an Exile's Staff Microtransaction!\r\nPress K to Equip",
+    "Id": "ExilesStaff",
+    "MessageConsole": "Rewarded an Exile's Staff Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  },
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "030IronCountReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesCloak"
+    },
+    "MessagePC": "Rewarded an Exile's Cloak Microtransaction!\r\nPress K to Equip",
+    "Id": "ExilesCloak",
+    "MessageConsole": "Rewarded an Exile's Cloak Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  },
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "040MillerReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSmokingPipeHelmetAttachment"
+    },
+    "MessagePC": "Rewarded a Smoking Pipe Helmet Attachment Microtransaction!\r\nPress K to Equip",
+    "Id": "SmokingPipeHelmetAttachment",
+    "MessageConsole": "Rewarded a Smoking Pipe Helmet Attachment Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  },
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "040GrimTangleReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApprenticeWizardBookHipAttachment"
+    },
+    "MessagePC": "Rewarded a Magus Tome Hip Attachment Microtransaction!\r\nPress K to Equip",
+    "Id": "MagusTomeHipAttachment",
+    "MessageConsole": "Rewarded a Magus Tome Hip Attachment Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  },
+  {
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "040IronCountReward"
+    },
+    "Rewards": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionBloodhowlLevelupExtraEffect"
+    },
+    "MessagePC": "Rewarded a Blood Moon Level-Up Effect Microtransaction!\r\nPress K to Equip",
+    "Id": "BloodMoonLevelupExtraEffect",
+    "MessageConsole": "Rewarded a Blood Moon Level-Up Effect Microtransaction!\r\nOpen the Cosmetics Window to Equip"
+  }
+]

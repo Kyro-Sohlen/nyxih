@@ -1,0 +1,682 @@
+[
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1956"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1957"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1958"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1959"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1960"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1961"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1963"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1964"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1966"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1967"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1968"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1969"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1970"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1971"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1972"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1974"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1975"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1976"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1977"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1978"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1979"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1980"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1981"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1982"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "AscendancyWitch3Notable1"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "voices_jewel_slot1"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "voices_jewel_slot2"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "voices_jewel_slot3__"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "voices_jewel_slot4"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "voices_jewel_slot5"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "DeliriumAnoint_ZarokhsGift_"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 7,
+    "SinisterJewelSocket": true
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1983"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1984"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1985"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1986"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1987"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1988"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1989"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1990"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1991"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1992"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1993_"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1994"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1995"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1996"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1997"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1998"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot1999"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2000"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2001"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2002_"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2003"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2004"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2005"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2006"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2007"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2008"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2009"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2010_"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2011"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2012"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2013"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2014"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2015"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2016"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2017"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2018"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  },
+  {
+    "Slot": {
+      "TableName": "PassiveSkills",
+      "Id": "jewel_slot2019"
+    },
+    "ClusterIndex": 0,
+    "StartIndices": [],
+    "_6": 16,
+    "SinisterJewelSocket": false
+  }
+]

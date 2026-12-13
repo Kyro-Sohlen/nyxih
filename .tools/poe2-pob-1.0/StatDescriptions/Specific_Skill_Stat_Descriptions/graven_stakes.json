@@ -1,0 +1,64 @@
+{
+  "base_modifiers_to_number_of_projectiles_instead_apply_to_number_of_impales_inflicted":4,
+  "base_skill_detonation_time":1,
+  "graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target":2,
+  "inflict_X_impales_on_hit_per_monster_power":3,
+  "parent":"skill_stat_descriptions",
+  "projectiles_pierce_all_normal_and_magic_enemies":5,
+  "1":{
+    "stats":["base_skill_detonation_time"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Stake Detonates after {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Stake Detonates after {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["graven_stakes_explosion_hit_damage_+%_final_per_impale_on_attached_target"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"Explosion deals {0}% more damage per Impale on the target the stake is embedded in"
+      },{
+        "limit":[["#",-1]],
+        "text":"Explosion deals {0}% less damage per Impale on the target the stake is embedded in",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["inflict_X_impales_on_hit_per_monster_power"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Inflicts 1 Impale on Hit per Power of target"
+      },{
+        "limit":[["#","#"]],
+        "text":"Inflicts {0} Impales on Hit per Power of target"
+      }]
+  },
+  "4":{
+    "stats":["base_modifiers_to_number_of_projectiles_instead_apply_to_number_of_impales_inflicted"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Modifiers to number of Projectiles instead apply to the number of Impales inflicted"
+      }]
+  },
+  "5":{
+    "stats":["projectiles_pierce_all_normal_and_magic_enemies"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Pierces all Normal and Magic enemies"
+      }]
+  }
+}

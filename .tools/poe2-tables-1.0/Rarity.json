@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "Normal",
+    "MinMods": 0,
+    "MaxMods": 0,
+    "_3": 0,
+    "MaxPrefix": 0,
+    "_5": 0,
+    "MaxSuffix": 0,
+    "Color": "0xffffffff"
+  },
+  {
+    "Id": "Magic",
+    "MinMods": 1,
+    "MaxMods": 2,
+    "_3": 0,
+    "MaxPrefix": 1,
+    "_5": 0,
+    "MaxSuffix": 1,
+    "Color": "0xff4040ff"
+  },
+  {
+    "Id": "Rare",
+    "MinMods": 4,
+    "MaxMods": 6,
+    "_3": 1,
+    "MaxPrefix": 3,
+    "_5": 1,
+    "MaxSuffix": 3,
+    "Color": "0xffffff30"
+  },
+  {
+    "Id": "Unique",
+    "MinMods": 0,
+    "MaxMods": 0,
+    "_3": 0,
+    "MaxPrefix": 0,
+    "_5": 0,
+    "MaxSuffix": 0,
+    "Color": "0xffd09040"
+  }
+]

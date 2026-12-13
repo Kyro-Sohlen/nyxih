@@ -1,0 +1,394 @@
+[
+  {
+    "Id": "CharacterSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "CharacterNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/KeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "CharacterJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/JewelSocketFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AscendancyStart",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyMiddle",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyMiddle",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyMiddle",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AscendancySmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AscendancyNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterPlanningSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameNormalBlue",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameCanAllocateBlue",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameActiveBlue",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "CharacterPlanningNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameNormalBlue",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameCanAllocateBlue",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameActiveBlue",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterPlanningKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameNormalBlue",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameCanAllocateBlue",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameActiveBlue",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/KeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "CharacterPlanningJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketNormalBlue",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketCanAllocateBlue",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveBlue",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/JewelSocketFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AscendancyPlanningSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameBlueSmallNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallBlueCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallBlueAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AscendancyPlanningNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameBlueLargeNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeBlueCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeBlueAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterHighlightedByJewelSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenPassiveFrameActiveAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "CharacterHighlightedByJewelNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameActiveAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterHighlightedByJewelKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenKeystoneFrameActiveAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/KeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "CharacterHighlightedByJewelJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketActiveAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/JewelSocketFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AscendancyHighlightedByJewelSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameSmallAllocatedAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AscendancyHighlightedByJewelNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeNormalAlt",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeCanAllocateAlt",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameLargeAllocatedAlt",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "BlightedNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenNotableFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterExpansionJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/SanctumPassiveSkillScreenJewelSocketActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/ExpansionJewelSocketFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AtlasStart",
+    "Normal": "Art/2DArt/UIImages/InGame/AtlasScreen/StartingPointGeneral",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AtlasScreen/StartingPointGeneral",
+    "Active": "Art/2DArt/UIImages/InGame/AtlasScreen/StartingPointGeneral",
+    "Mask": "",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AtlasSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/AtlasScreen/PassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AtlasScreen/PassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AtlasScreen/PassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AtlasNodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AtlasNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenNotableFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenNotableFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenNotableFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AtlasNotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "AtlasKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenKeystoneFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenKeystoneFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasPassiveSkillScreenKeystoneFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AtlasKeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "AtlasWormhole",
+    "Normal": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasWormholeFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasWormholeFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasWormholeFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AtlasKeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasWormholeHeader"
+  },
+  {
+    "Id": "LichAscendancyJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/LichPassiveSkillScreenJewelSocketNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/LichPassiveSkillScreenJewelSocketCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/LichPassiveSkillScreenJewelSocketActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/LichPassiveSkillScreenJewelSocketMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AbyssLichAscendancySmall",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameSmallNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameSmallCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameSmallAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AbyssLichAscendancyFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AbyssLichAscendancyNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameLargeNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameLargeCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenAscendancyFrameLargeAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AbyssLichAscendancyFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "AbyssLichAscendancyJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenJewelSocketNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenJewelSocketCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssLichPassiveSkillScreenJewelSocketActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/LichPassiveSkillScreenJewelSocketMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AbyssAlternateTreeSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AbyssNodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "AbyssAlternateTreeNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenNotableFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenNotableFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenNotableFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AbyssNotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "AbyssAlternateTreeKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenKeystoneFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenKeystoneFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/Abyss/AbyssPassiveSkillScreenKeystoneFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AbyssKeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "DruidOracleAscendancySmall",
+    "Normal": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/OracleNormalPassiveHeader"
+  },
+  {
+    "Id": "DruidOracleAscendancyNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenNotableFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenNotableFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenNotableFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NotableFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/OracleNotablePassiveHeader"
+  },
+  {
+    "Id": "DruidOracleAscendancyKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenKeystoneFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenKeystoneFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/OraclePassiveSkillScreenKeystoneFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/KeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/OracleKeystonePassiveHeader"
+  },
+  {
+    "Id": "BrequelSkillTreeSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreePassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreePassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreePassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/BreachTreeNodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeNormalPassiveHeader"
+  },
+  {
+    "Id": "BrequelSkillTreeMultichoice",
+    "Normal": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeFancyPassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeFancyPassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeFancyPassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/BreachTreeFancyNodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeNormalPassiveHeader"
+  },
+  {
+    "Id": "BrequelSkillTreeNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/BreachLeague/BreachBasicPassiveSkillScreenPassiveFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/BreachLeague/BreachBasicPassiveSkillScreenPassiveFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/BreachLeague/BreachBasicPassiveSkillScreenPassiveFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/BreachBasicNodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeNormalPassiveHeader"
+  },
+  {
+    "Id": "BrequelSkillTreeKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeInventorySlot1x1",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeInventorySlot1x1",
+    "Active": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeInventorySlot1x1Active",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/BreachTreeInventorySlot1x1Mask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/BreachLeague/BreachTreeNormalPassiveHeader"
+  },
+  {
+    "Id": "CharacterDeliriumAnointSmall",
+    "Normal": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameSmallNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameSmallCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameSmallAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AnointPassiveSkillScreenFrameSmallMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "CharacterDeliriumAnointNotable",
+    "Normal": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameLargeNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameLargeCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenFrameLargeAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AnointPassiveSkillScreenFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "CharacterDeliriumAnointKeystone",
+    "Normal": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenKeystoneFrameNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenKeystoneFrameCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/AnointPassiveSkillScreenKeystoneFrameActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AnointPassiveSkillScreenKeystoneFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/KeystonePassiveHeader"
+  },
+  {
+    "Id": "SinisterJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/Delirium/VoicesJewel/VoicesJewelFrame",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/Delirium/VoicesJewel/VoicesJewelFrame",
+    "Active": "Art/2DArt/UIImages/InGame/Delirium/VoicesJewel/VoicesJewelFrame",
+    "Mask": "",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "CharacterDeliriumAnointJewel",
+    "Normal": "Art/2DArt/UIImages/InGame/DeliriumPassiveSkillScreenJewelSocketNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/DeliriumPassiveSkillScreenJewelSocketCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/DeliriumPassiveSkillScreenJewelSocketActive",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AnointPassiveSkillScreenFrameLargeMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/JewelPassiveHeader"
+  },
+  {
+    "Id": "AscendancyMultichoice",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameMultichoiceNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameMultichoiceCanAllocate",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveSkillScreenAscendancyFrameMultichoiceAllocated",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/AscendancyFrameMultichoiceMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NotablePassiveHeader"
+  },
+  {
+    "Id": "Bonus",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBg",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgButtonNormal",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgButtonHover",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "BonusLocked",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgLocked",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgLocked",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgLocked",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  },
+  {
+    "Id": "BonusMultiChoice",
+    "Normal": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgButtonNormal",
+    "CanAllocate": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgButtonNormal",
+    "Active": "Art/2DArt/UIImages/InGame/PassiveTree/BonusBgButtonHover",
+    "Mask": "Art/2DArt/UIEffects/PassiveSkillScreen/NodeFrameMask.dds",
+    "Header": "Art/2DArt/UIImages/InGame/NormalPassiveHeader"
+  }
+]

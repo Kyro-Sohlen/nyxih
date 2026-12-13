@@ -1,0 +1,5684 @@
+[
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortal1"
+    },
+    "Id": 1,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_01/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_01/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSupporterPortal1"
+    },
+    "Id": 2,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_02/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_02/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSupporterPortal2"
+    },
+    "Id": 3,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_03/supporter_portal_03.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_03/supporter_portal_03_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSupporterPortal3"
+    },
+    "Id": 4,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_04/supporter_04.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_04/supporter_04_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSupporterPortal4"
+    },
+    "Id": 5,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_05/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_05/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalBlackHole"
+    },
+    "Id": 6,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/black_hole/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/black_hole/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrimsonPortal"
+    },
+    "Id": 7,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_red_01/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_red_01/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalSteam1"
+    },
+    "Id": 8,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_01/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_01/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalSteam2"
+    },
+    "Id": 9,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_04/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_04/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalSteam3"
+    },
+    "Id": 10,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_02/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_02/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticPortal"
+    },
+    "Id": 11,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/arctic_portal/arctic_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/arctic_portal/arctic_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSovereignPortal"
+    },
+    "Id": 12,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/sovereign_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/sovereign_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAscendantPortal"
+    },
+    "Id": 13,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ascendant_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ascendant_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAspirantPortal"
+    },
+    "Id": 14,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/aspirant_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/aspirant_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChallengerPortal"
+    },
+    "Id": 15,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/challenger_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/challenger_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMalachaiPortal"
+    },
+    "Id": 16,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/malachai_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/malachai_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPerandusPortal"
+    },
+    "Id": 17,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Perandus_portal/player.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Perandus_portal/player_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionProphecyPortal"
+    },
+    "Id": 18,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/prophecy_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/prophecy_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDemonKingPortal"
+    },
+    "Id": 19,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DemonkingPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DemonkingPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEssencePortal"
+    },
+    "Id": 20,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/essence_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/essence_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShaperPortal"
+    },
+    "Id": 21,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ShaperPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ShaperPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGorePortal"
+    },
+    "Id": 22,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GorePortal/GorePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GorePortal/GorePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBreachlordPortal"
+    },
+    "Id": 23,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachSupporterPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachSupporterPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBreachPortal"
+    },
+    "Id": 24,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Breach_portal/Breach_portal_player.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Breach_portal/Breach_portal_player_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalAtziri"
+    },
+    "Id": 25,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/VaalPortal/portal_vaal_inmap.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/VaalPortal/portal_vaal_inmap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/VaalPortal/portal_vaal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKaomPortal"
+    },
+    "Id": 26,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KaomPortal/KaomPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KaomPortal/KaomPortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDaressoPortal"
+    },
+    "Id": 27,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DaressoPortal/DaressoPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DaressoPortal/DaressoPortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicPortal"
+    },
+    "Id": 28,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/classic/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/classic/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicPurplePortal"
+    },
+    "Id": 29,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_purple/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/supporter_purple/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTwitchPortal"
+    },
+    "Id": 30,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/twitch_portal/twitch_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/twitch_portal/twitch_portal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosPortalEffect"
+    },
+    "Id": 31,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dark_Light/Dark/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dark_Light/Dark/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightPortalEffect"
+    },
+    "Id": 32,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dark_Light/Light/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dark_Light/Light/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedeemerPortalEffect"
+    },
+    "Id": 33,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/RedeemerPortal/RedeemerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/RedeemerPortal/RedeemerPortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSubjugatorPortalEffect"
+    },
+    "Id": 34,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SubjugatorPortal/SubjugatorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SubjugatorPortal/SubjugatorPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDominatorPortalEffect"
+    },
+    "Id": 35,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dominator_portal/dominator_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Dominator_portal/dominator_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueVoidgatePortalEffect"
+    },
+    "Id": 36,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/voidgate_blue/voidgateblue.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/voidgate_blue/voidgateblue_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFirePortalEffect"
+    },
+    "Id": 37,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/fire/FirePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/fire/FirePortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIcePortalEffect"
+    },
+    "Id": 38,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/ice/IcePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/ice/IcePortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIcePortalEffect"
+    },
+    "Id": 39,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/fireice/FireIce_Portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Fire_Ice/fireice/FireIce_Portal_Map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAbyssPortalEffect"
+    },
+    "Id": 40,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AbyssPortal/abyss_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AbyssPortal/abyss_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAbyssImpPortalEffect"
+    },
+    "Id": 41,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/abyss_imp/abyss_imp_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/abyss_imp/abyss_imp_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcanePortal"
+    },
+    "Id": 42,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScholarPortal/ScholarPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScholarPortal/ScholarPortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinPortalEffect"
+    },
+    "Id": 43,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sin_portal/Sin_portal01/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sin_portal/Sin_portal01/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocencePortalEffect"
+    },
+    "Id": 44,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/innocence_portal/innocence_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/innocence_portal/innocence_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocencePortalEffect"
+    },
+    "Id": 45,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sinnocence_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sinnocence_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBestiaryPortalEffect"
+    },
+    "Id": 46,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BestiaryPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BestiaryPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritPortalEffect"
+    },
+    "Id": 47,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/spirit_realm_portal/bestiary_spirit_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/spirit_realm_portal/bestiary_spirit_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKrakenPortalEffect"
+    },
+    "Id": 48,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KrakenPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KrakenPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCouncilPortalEffect"
+    },
+    "Id": 49,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Council_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Council_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionConquestPortalEffect"
+    },
+    "Id": 50,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Conquest_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Conquest_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIncursionPortalEffect"
+    },
+    "Id": 51,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Inca_Portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Inca_Portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandPortalEffect"
+    },
+    "Id": 52,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/blendedPortal/skeletonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/blendedPortal/skeletonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonPortalEffect"
+    },
+    "Id": 53,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MachinePortal/plasmaPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MachinePortal/plasmaPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypsePortalEffect"
+    },
+    "Id": 54,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/blendedPortal/chromePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/blendedPortal/chromePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianPortalEffect"
+    },
+    "Id": 55,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal/stygian_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal/stygian_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardPortalEffect"
+    },
+    "Id": 56,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OriathBlackPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OriathBlackPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardPortalEffect"
+    },
+    "Id": 57,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OriathWhitePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OriathWhitePortal/rig.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathPortalEffect"
+    },
+    "Id": 58,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoldWhitePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoldWhitePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldenAngelPortalEffect"
+    },
+    "Id": 59,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoldenAngelPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoldenAngelPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDelvePortalEffect"
+    },
+    "Id": 60,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DelvePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DelvePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphPortalEffect"
+    },
+    "Id": 61,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Seraph/Seraph_Portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Seraph/Seraph_Portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionNecroticPortalEffect"
+    },
+    "Id": 62,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/NecroticPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/NecroticPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDragonPortalEffect"
+    },
+    "Id": 63,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonPortal/rig_map.ao",
+    "_4": 1.25,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSoulstealerPortalEffect"
+    },
+    "Id": 64,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Soulstealer/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Soulstealer/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDragonHunterPortalEffect"
+    },
+    "Id": 65,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonHunterPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonHunterPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCruciblePortalEffect"
+    },
+    "Id": 66,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/CruciblePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/CruciblePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectrePortalEffect"
+    },
+    "Id": 67,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_spectre/SpectrePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_spectre/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairPortal"
+    },
+    "Id": 68,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_corsair/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_corsair/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticPortal"
+    },
+    "Id": 69,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_mystic/mystic_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/corsair_mystic/mystic_portalmap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEmpyreanPortalEffect"
+    },
+    "Id": 70,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EmpyreanPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EmpyreanPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSulphitePortalEffect"
+    },
+    "Id": 71,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sulphite_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Sulphite_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMarakethPortalEffect"
+    },
+    "Id": 72,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Maraketh_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Maraketh_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRavenPortalEffect"
+    },
+    "Id": 73,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/raven_portal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/raven_portal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSentinelPortalEffect"
+    },
+    "Id": 74,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/innocence2/Innocence2.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/innocence2/Innocence2_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSunstonePortalEffect"
+    },
+    "Id": 75,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunSpire/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunSpire/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapPortalEffect"
+    },
+    "Id": 76,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MadcapPortal/MadcapPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MadcapPortal/MadcapPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanPortalEffect"
+    },
+    "Id": 77,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Huntsman/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Huntsman/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendencePortalEffect"
+    },
+    "Id": 78,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/darkwood_transcendence/TranscendencePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/darkwood_transcendence/TranscendencePortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSynthesisPortalEffect"
+    },
+    "Id": 79,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SynthesisPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SynthesisPortal/rig.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZanaPortalEffect"
+    },
+    "Id": 80,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZanaPortal/ZanaPortalNoOffset.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZanaPortal/ZanaPortalNoOffset.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAscentPortalEffect"
+    },
+    "Id": 81,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AscentPortal/Teleport_fx.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AscentPortal/Teleport_fx_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueDragonPortalEffect"
+    },
+    "Id": 82,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonPortal_Blue/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DragonPortal_Blue/rig_map.ao",
+    "_4": 1.25,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWildPortalEffect"
+    },
+    "Id": 83,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WildPortal/WildPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WildPortal/WildPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWildGoldPortalEffect"
+    },
+    "Id": 84,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WildPortal/WildGoldPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WildPortal/WildGoldPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWranglerPortalEffect"
+    },
+    "Id": 85,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WranglerPortal/WranglerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WranglerPortal/WranglerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSilverWranglerPortalEffect"
+    },
+    "Id": 86,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WranglerPortal/SilverWranglerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WranglerPortal/SilverWranglerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLegionPortalEffect"
+    },
+    "Id": 87,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/LegionPortal/LegionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/LegionPortal/LegionPortalMap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionViperPortalEffect"
+    },
+    "Id": 88,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ViperPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ViperPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIllusionistPortalEffect"
+    },
+    "Id": 89,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/IllusionistPortal/illusionist_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/IllusionistPortal/illusionist_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVampiricPortalEffect"
+    },
+    "Id": 90,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/VampiricPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/VampiricPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRingmasterPortalEffect"
+    },
+    "Id": 91,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/RingmasterPortal/RingMasterPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/RingmasterPortal/RingMasterPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionJovialRingmasterPortalEffect"
+    },
+    "Id": 92,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/RingmasterPortal/RingMasterPortal_alt.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/RingmasterPortal/RingMasterPortal_alt_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHarlequinPortalEffect"
+    },
+    "Id": 93,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Ringmaster/HarlequinPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Ringmaster/HarlequinPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDismalHarlequinPortalEffect"
+    },
+    "Id": 94,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Ringmaster/HarlequinPortal_purple.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Ringmaster/HarlequinPortal_purple _map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlightPortalEffect"
+    },
+    "Id": 95,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlightPortal/BlightPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlightPortal/BlightPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineArcanePortalEffect"
+    },
+    "Id": 96,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScholarPortal_Divine/ScholarPortal_Divine.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScholarPortal_Divine/ScholarPortalMap_Divine.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorruptedEmperorPortalEffect"
+    },
+    "Id": 97,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/CorruptedEmperor/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/CorruptedEmperor/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMiraclePortalEffect"
+    },
+    "Id": 98,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MiraclePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MiraclePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChiyouPortalEffect"
+    },
+    "Id": 99,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChiyouPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChiyouPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSteamPoweredCelestialPortalEffect"
+    },
+    "Id": 100,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_celestial/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/steam_portals/steam_portal_celestial/rigmap.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHavenwoodPortalEffect"
+    },
+    "Id": 101,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HavenwoodPortal/HavenwoodPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HavenwoodPortal/HavenwoodPortal_Map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDevourerPortalEffect"
+    },
+    "Id": 102,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerPortal/DevourerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerPortal/DevourerPortal_map.ao",
+    "_4": 0.9,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrusaderPortalEffect"
+    },
+    "Id": 103,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/CrusaderPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/CrusaderPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrionPortalEffect"
+    },
+    "Id": 104,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OrionPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OrionPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMetamorphPortalEffect"
+    },
+    "Id": 105,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MetamorphPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MetamorphPortal/rig.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlackPortalEffect"
+    },
+    "Id": 106,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlackPolarisPortal/BlackPolarisPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlackPolarisPortal/BlackPolarisPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWhitePortalEffect"
+    },
+    "Id": 107,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WhitePolarisPortal/WhitePolarisPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WhitePolarisPortal/WhitePolarisPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlackandWhitePortalEffect"
+    },
+    "Id": 108,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlackWhitePolarisPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlackWhitePolarisPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionElderPortal"
+    },
+    "Id": 109,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ElderPortal/Elder_portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ElderPortal/Elder_portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDarkprismPortalEffect"
+    },
+    "Id": 110,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkprismPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkprismPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrionPortalEffectForBoss"
+    },
+    "Id": 111,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OrionPortal/OrionBossPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OrionPortal/OrionBossPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDarkseerPortalEffect"
+    },
+    "Id": 112,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkSeerPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkSeerPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionScientistPortalEffect"
+    },
+    "Id": 113,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScientistPortal/ScientistPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScientistPortal/ScientistPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionProjectPortalEffect"
+    },
+    "Id": 114,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ProjectPortal/ProjectPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ProjectPortal/ProjectPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThaumaturgyPortalEffect"
+    },
+    "Id": 115,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThaumaturgyPortal/ThaumaturgyMergedPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThaumaturgyPortal/ThaumaturgyMergedPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBalefirePortalEffect"
+    },
+    "Id": 116,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BalefirePortal/BalefirePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BalefirePortal/BalefirePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHeartseekerPortalEffect"
+    },
+    "Id": 117,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HeartseekerPortal/HeartseekerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HeartseekerPortal/HeartseekerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGorgonPortalEffect"
+    },
+    "Id": 118,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GorgonPortal/GorgonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GorgonPortal/GorgonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineDemonKingPortal"
+    },
+    "Id": 119,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_DivinePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_DivinePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneDemonKingPortal"
+    },
+    "Id": 120,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_ArcanePortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_ArcanePortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionNecroticDemonKingPortal"
+    },
+    "Id": 121,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_NecroticPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_NecroticPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFieryDemonKingPortalEffect"
+    },
+    "Id": 122,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_FieryPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Demonking_FieryPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDeliriumPortalEffect"
+    },
+    "Id": 123,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeliriumPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeliriumPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBrickPortalEffect"
+    },
+    "Id": 124,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BrickPortal/Brickportal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BrickPortal/Brickportal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDemonicStygianPortalEffect"
+    },
+    "Id": 125,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_demonic/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_demonic/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineStygianPortalEffect"
+    },
+    "Id": 126,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_divine/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_divine/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalStygianPortalEffect"
+    },
+    "Id": 127,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_fiery/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_fiery/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianStormcallerPortalEffect"
+    },
+    "Id": 128,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_lightning/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_lightning/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianGhostflamePortalEffect"
+    },
+    "Id": 129,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_ghostflame/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/stygian_portal_ghostflame/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDreadspirePortalEffect"
+    },
+    "Id": 130,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DreadSpirePortal/DreadSpirePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DreadSpirePortal/DreadSpirePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAngelicPortalEffect"
+    },
+    "Id": 131,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumPortal/PandemoniumPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumPortal/PandemoniumPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDemonicPortalEffect"
+    },
+    "Id": 132,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumDemonicPortal/DemonicPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumDemonicPortal/DemonicPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPandemoniumPortalEffect"
+    },
+    "Id": 133,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumMergedPortal/PandemoniumMergedPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PandemoniumMergedPortal/PandemoniumMergedPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVoidPortalEffect"
+    },
+    "Id": 134,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/VoidPortal/VoidPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/VoidPortal/VoidPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEternalSyndicatePortalEffect"
+    },
+    "Id": 135,
+    "AOFile": "",
+    "MapAOFile": "",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHarvestPortalEffect"
+    },
+    "Id": 136,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarvestPortal/HarvestPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarvestPortal/HarvestPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWinterDragonPortalEffect"
+    },
+    "Id": 137,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WinterDragonPortal/WinterDragonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WinterDragonPortal/WinterDragonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoddessPortalEffect"
+    },
+    "Id": 138,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoddessPortal/GoddessPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GoddessPortal/GoddessPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSunrisePortalEffect"
+    },
+    "Id": 139,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightSunrisePortal/TwilightSunrisePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightSunrisePortal/TwilightSunrisePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionNightfallPortalEffect"
+    },
+    "Id": 140,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightNightfallPortal/TwilightNightfallPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightNightfallPortal/TwilightNightfallPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTwilightPortalEffect"
+    },
+    "Id": 141,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightPortal/TwilightPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightPortal/TwilightPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTemplePortalEffect"
+    },
+    "Id": 142,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TemplePortal/TemplePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TemplePortal/TemplePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDarkwoodPortalEffect"
+    },
+    "Id": 143,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkwoodPortal/DarkwoodPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkwoodPortal/DarkwoodPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGuillotinePortalEffect"
+    },
+    "Id": 144,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GuillotinePortal/GuillotinePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GuillotinePortal/GuillotinePortal _map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHeistPortalEffect"
+    },
+    "Id": 145,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AdiyahPortal/rig.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AdiyahPortal/rig_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEliteFaithswornPortalEffect"
+    },
+    "Id": 146,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/FaithswornPortal/FaithswornPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/FaithswornPortal/FaithswornPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFrostVikingPortalEffect"
+    },
+    "Id": 147,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WinterVikingPortal/WinterVikingPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WinterVikingPortal/WinterVikingPortal_map.ao",
+    "_4": 1.2,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionReaperPortalEffect"
+    },
+    "Id": 148,
+    "AOFile": "",
+    "MapAOFile": "",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAncestralPortalEffect"
+    },
+    "Id": 149,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChieftainPortal/ChieftainPortal_original.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChieftainPortal/ChieftainPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionChieftainPortal"
+    },
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/ChieftainPortal/ChieftainPortalApparition.ao",
+    "_7": 1.0,
+    "_8": "Metadata/MiscellaneousObjects/AncestralMapDeviceApparition",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/ChieftainPortal/ChieftainPortal_original.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "AddBuff(mtx_portal_encased_in_magma, infinity);",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMiseryPortalEffect"
+    },
+    "Id": 150,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordMiseryPortal/WarlordMiseryPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordMiseryPortal/WarlordMiseryPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSufferingPortalEffect"
+    },
+    "Id": 151,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordSufferingPortal/WarlordSufferingPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordSufferingPortal/WarlordSufferingPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDespairPortalEffect"
+    },
+    "Id": 152,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordDespairPortal/WarlordDespairPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WarlordDespairPortal/WarlordDespairPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCoreDelvePortalEffect"
+    },
+    "Id": 153,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DelveApparitionPortal/DelveApparitionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DelveApparitionPortal/DelveApparitionPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/DelveApparitionPortal/DelveApparition.ao",
+    "_7": 0.75,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/DelveApparitionPortal/DelveApparitionPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCoreBreachPortalEffect"
+    },
+    "Id": 154,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachApparitionPortal/attachments/BreachApparitionHandsHeld.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachApparitionPortal/attachments/BreachApparitionHandsHeld_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/BreachApparitionPortal/BreachApparitionPortal.ao",
+    "_7": 1.15,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/BreachApparitionPortal/attachments/BreachApparitionHandsHeld_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCoreAbyssPortalEffect"
+    },
+    "Id": 155,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AbyssApparitionPortal/AbyssApparitionPortal_normal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AbyssApparitionPortal/AbyssApparitionPortal_fx_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/AbyssApparitionPortal/AbyssApparitionPortal.ao",
+    "_7": 1.2,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/AbyssApparitionPortal/AbyssApparitionPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCoreHarvestPortalEffect"
+    },
+    "Id": 156,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarvestApparitionPortal/HarvestApparitionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarvestApparitionPortal/HarvestApparitionPortal _map.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/HarvestApparitionPortal/HarvestApparitionPortalOshabi.ao",
+    "_7": 1.4,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/HarvestApparitionPortal/HarvestApparitionPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCoreAtlasPortalEffect"
+    },
+    "Id": 157,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EchoesApparitionPortal/EchoesApparitionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EchoesApparitionPortal/EchoesApparitionPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/EchoesApparitionPortal/EchoesApparition.ao",
+    "_7": 0.85,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/EchoesApparitionPortal/EchoesApparitionPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMavenPortalEffect"
+    },
+    "Id": 158,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MavenPortal/MavenPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MavenPortal/MavenPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRapturePortalEffect"
+    },
+    "Id": 159,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/RapturePortal/RapturePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/RapturePortal/RapturePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimatumPortalEffect"
+    },
+    "Id": 160,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/VaalPyramidPortal/VaalPyramidPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/VaalPyramidPortal/VaalPyramidPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLightbringerPortalEffect"
+    },
+    "Id": 161,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/LightbringerPortal/LightbringerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/LightbringerPortal/LightbringerPortal_map.ao",
+    "_4": 1.1,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDarkshardPortalEffect"
+    },
+    "Id": 162,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkShardPortal/DarkShardPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkShardPortal/DarkShardPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalSteamPoweredPortalEffect"
+    },
+    "Id": 163,
+    "AOFile": "",
+    "MapAOFile": "",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApollyonPortalEffect"
+    },
+    "Id": 164,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ApollyonPortal/ApollyonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ApollyonPortal/ApollyonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOblivionPortalEffect"
+    },
+    "Id": 165,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OblivionPortal/OblivionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OblivionPortal/OblivionPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrescentPortalEffect"
+    },
+    "Id": 166,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SilverCrescentPortal/SilverCrescentPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SilverCrescentPortal/SilverCrescentPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSoulkeeperDemigodApparitionPortalEffect"
+    },
+    "Id": 167,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SoulkeeperApparitionPortal/SoulkeeperApparition_map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SoulkeeperApparitionPortal/SoulkeeperApparitionPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/SoulkeeperApparitionPortal/SoulkeeperApparition.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/SoulkeeperApparitionPortal/SoulkeeperApparitionPortal_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAesirDemigodApparitionPortalEffect"
+    },
+    "Id": 168,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AesirApparitionPortal/AesirApparition_Large_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AesirApparitionPortal/fx_rig_SmallDevice.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/AesirApparitionPortal/AesirApparitionSmallDevice.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/AesirApparitionPortal/AesirApparition_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExpeditionPortalEffect"
+    },
+    "Id": 169,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ExpeditionPortal/ExpeditionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ExpeditionPortal/ExpeditionPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionScavengerPortalEffect"
+    },
+    "Id": 170,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactScavengerPortal/MidnightPactScavengerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactScavengerPortal/MidnightPactScavengerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOverseerPortalEffect"
+    },
+    "Id": 171,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactOverseerPortal/MidnightPactOverseerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactOverseerPortal/MidnightPactOverseerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMidnightPactPortalEffect"
+    },
+    "Id": 172,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactPortal/MidnightPactPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MidnightPactPortal/MidnightPactPortal_map.ao",
+    "_4": 0.85,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMyrmidonPortalEffect"
+    },
+    "Id": 173,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MyrmidonPortal/MyrmidonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MyrmidonPortal/MyrmidonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDragonSwordPortalEffect"
+    },
+    "Id": 174,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal_map_small.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZenithPortalEffect"
+    },
+    "Id": 175,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZenithPortal/ZenithPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZenithPortal/ZenithPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticCrystalPortalEffect"
+    },
+    "Id": 176,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArcticCrystalPortal/ArcticCrystalPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArcticCrystalPortal/ArcticCrystalPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionJingweiPortalEffect"
+    },
+    "Id": 177,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JingweiPortal/JingweiPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JingweiPortal/JingweiPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSirenPortalEffect"
+    },
+    "Id": 178,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlantisSirenPortal/AtlantisSirenPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlantisSirenPortal/AtlantisSirenPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/AtlantisSirenPortal/AtlantisSirenPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDeepwaterPortalEffect"
+    },
+    "Id": 179,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeepwaterPortal/AtlantisDeepwaterPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeepwaterPortal/AtlantisDeepwaterPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAtlantisPortalEffect"
+    },
+    "Id": 180,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlantisPortal/AtlantisPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlantisPortal/AtlantisPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTriumphantLiegeApparitionPortalEffect"
+    },
+    "Id": 181,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/IntrepidLiegePortal/IntrepidLiegePortal_map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/IntrepidLiegePortal/IntrepidLiegePortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/IntrepidLiegePortal/IntrepidLiegeApparition_small.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/IntrepidLiegePortal/IntrepidLiegePortal_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPrimordialDreadApparitionPortalEffect"
+    },
+    "Id": 182,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrimordialDreadPortal/PrimordialDreadPortal_map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrimordialDreadPortal/PrimordialDreadPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/PrimordialDreadPortal/PrimordialDreadApparition.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/PrimordialDreadPortal/PrimordialDreadPortal_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAstralPortalEffect"
+    },
+    "Id": 183,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MirrorPortal/Xenozak_Portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MirrorPortal/Xenozak_Portal_Map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionImperatorApparitionPortalEffect"
+    },
+    "Id": 184,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BladeVortexApparitionPortal/BladeVortexPortal_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BladeVortexApparitionPortal/BladeVortexPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/BladeVortexApparitionPortal/BladeVortexApparition.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/BladeVortexApparitionPortal/BladeVortexPortal_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRavagerApparitionPortalEffect"
+    },
+    "Id": 185,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerApparitionPortal_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerApparition.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerApparitionPortal_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAnnihilatorApparitionPortalEffect"
+    },
+    "Id": 186,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarApparitionPortal_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarSmallMapDeviceApparition.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarApparitionPortal_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionNullifierApparitionPortalEffect"
+    },
+    "Id": 187,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderApparitionPortal_Large_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderApparitionSmall.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderApparitionPortal_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIncineratorApparitionPortalEffect"
+    },
+    "Id": 188,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorApparitionPortal_Large_Map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorSmallMapDevice.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorApparitionPortal_Large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThunderSwirlPortalEffect"
+    },
+    "Id": 189,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThunderSwirl/ThunderSwirlPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThunderSwirl/ThunderSwirlPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivergencePortalEffect"
+    },
+    "Id": 190,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyDivergencePortal/HarmonyDivergencePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyDivergencePortal/HarmonyDivergencePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHeritagePortalEffect"
+    },
+    "Id": 191,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyHeritagePortal/HarmonyHeritagePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyHeritagePortal/HarmonyHeritagePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVulcanPortalEffect"
+    },
+    "Id": 192,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/VulcanPortal/VulcanPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/VulcanPortal/VulcanPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/VulcanPortal/VulcanPortal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSmokePortalEffect"
+    },
+    "Id": 193,
+    "AOFile": "",
+    "MapAOFile": "",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHarmonyPortalEffect"
+    },
+    "Id": 194,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyPortal/HarmonyPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HarmonyPortal/HarmonyPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGodofThunderPortalEffect"
+    },
+    "Id": 195,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThunderPortal/ThunderPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ThunderPortal/ThunderPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBossPortalTheBlackStar"
+    },
+    "Id": 196,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarBossPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarBossPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/DarkstarApparitionPortal/DarkstarBossPortal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBossPortalTheSearingExarch"
+    },
+    "Id": 197,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/IncineratorApparitionPortal/IncineratorPortal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBossPortalTheInfiniteHunger"
+    },
+    "Id": 198,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/EnderPortal/EnderPortal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBossPortalTheEaterofWorlds"
+    },
+    "Id": 199,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerBossPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerBossPortal.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/DevourerApparitionPortal/DevourerBossPortal.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWarlordsLieutenantPortalEffect"
+    },
+    "Id": 200,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KnightmasterPortal/KnightmasterPortal_map.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KnightmasterPortal/KnightmasterPortalMapDevice.ao",
+    "_4": 1.0,
+    "PortalEffect": "Metadata/Effects/Microtransactions/Town_Portals/KnightmasterPortal/KnightmasterApparitionDevice.ao",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/KnightmasterPortal/KnightmasterPortal_map_large.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPhantomPortalEffect"
+    },
+    "Id": 201,
+    "AOFile": "",
+    "MapAOFile": "",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrowstormPortalEffect"
+    },
+    "Id": 202,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AristocratPortal/AristocratPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AristocratPortal/AristocratPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionAristocratPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzureShardboundPortalEffect"
+    },
+    "Id": 203,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/MasqueradePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/MasqueradePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMasqueradePortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUnderworldPortalEffect"
+    },
+    "Id": 204,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlasVoidstonePortal/AtlasVoidstonePortal_Controller.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtlasVoidstonePortal/AtlasVoidstonePortal_Controller_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTentacleApparitionPortalEffect"
+    },
+    "Id": 205,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TentacleApparition/TentacleApparitionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TentacleApparition/TentacleApparitionPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLakePortalEffect"
+    },
+    "Id": 206,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/LakePortal/LakePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/LakePortal/LakePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMistPortalEffect"
+    },
+    "Id": 207,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MistPortal/MistPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MistPortal/MistPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPoltergeistPortalEffect"
+    },
+    "Id": 208,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SoulWellPortal/SoulWellPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SoulWellPortal/SoulWellPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPoltergeistPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/SoulWellPortal/SoulWellPortal_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineShardboundPortalEffect"
+    },
+    "Id": 209,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Orange_MasqueradePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Orange_MasqueradePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMasqueradePortalOrange"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDemonicShardboundPortalEffect"
+    },
+    "Id": 210,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Red_MasqueradePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Red_MasqueradePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMasqueradePortalRed"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRegalShardboundPortalEffect"
+    },
+    "Id": 211,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Purple_MasqueradePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MasqueradePortal/Purple_MasqueradePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMasqueradePortalPurple"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChronomancerPortalEffect"
+    },
+    "Id": 212,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChronomancerPortal/ao/chronomancerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChronomancerPortal/ao/chronomancerPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionChronomancerPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDragonfirePortalEffect"
+    },
+    "Id": 213,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal_map_small.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/MoltenDragonPortal/MoltenDragonPortal_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLunarPortalEffect"
+    },
+    "Id": 214,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TencentLunarPortal/TencentLunarPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TencentLunarPortal/TencentLunarPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/TencentLunarPortal/TencentLunarPortal_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSolarPaladinPortalEffect"
+    },
+    "Id": 215,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "SunApparitionPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "globals.sun_portals.Call(sync_animations, this);",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrucibleForgePortalEffect"
+    },
+    "Id": 216,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/CrucibleFountain_Portal/CrucibleFountainPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/CrucibleFountain_Portal/CrucibleFountainPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "CrucibleForgePortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLunarPaladinPortalEffect"
+    },
+    "Id": 217,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Lunar.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Lunar_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "LunarApparitionPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Lunar_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "globals.sun_portals.Call(sync_animations, this);",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrimsonPaladinPortalEffect"
+    },
+    "Id": 218,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Demonic.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Demonic_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DemonicApparitionPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "Metadata/Effects/Microtransactions/Town_Portals/SunApparitionPortal/SunApparitionPortal_Demonic_map.ao",
+    "_10": 0,
+    "_11": 0,
+    "Script": "globals.sun_portals.Call(sync_animations, this);",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArachnamagusPortalEffect"
+    },
+    "Id": 219,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WitchdoctorPortal/WitchdoctorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WitchdoctorPortal/WitchdoctorPortal _map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldenChiyouPortalEffect"
+    },
+    "Id": 221,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChiyouPortal/Gold_ChiYouPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ChiyouPortal/Gold_ChiYouPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallsoftheDeadPortalEffect"
+    },
+    "Id": 229,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AncestorPortal/AncestorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AncestorPortal/AncestorPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionHallOfTheDeadPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCaneToadKingPortal"
+    },
+    "Id": 231,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/GiantToadPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/GiantToadPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "GiantToadPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAlbinoToadKingPortal"
+    },
+    "Id": 232,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/Albino_GiantToadPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/Albino_GiantToadPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "AlbinoGiantToadPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRiverToadKingPortal"
+    },
+    "Id": 233,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/Green_GiantToadPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/GiantToadPortal/Green_GiantToadPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "GreenGiantToadPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAfflictionPortalEffect"
+    },
+    "Id": 234,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AzmeriPortal/AzmeriPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AzmeriPortal/AzmeriPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "AzmiriPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGargoylePortalEffect"
+    },
+    "Id": 238,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/PerchedGargoylePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/PerchedGargoylePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PerchedGargoylePortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldGargoylePortalEffect"
+    },
+    "Id": 239,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Gold_PerchedGargoylePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Gold_PerchedGargoylePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PerchedGargoylePortalGold"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMarbleGargoylePortalEffect"
+    },
+    "Id": 240,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Marble_PerchedGargoylePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Marble_PerchedGargoylePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PerchedGargoylePortalMarble"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOvergrownGargoylePortalEffect"
+    },
+    "Id": 241,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Overgrown_PerchedGargoylePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerchedGargoylePortal/Overgrown_PerchedGargoylePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PerchedGargoylePortalOvergrown"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOpalJellyfishPortalEffect"
+    },
+    "Id": 242,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTurquoiseJellyfishPortalEffect"
+    },
+    "Id": 245,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal_B.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal_map_B.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAmberJellyfishPortalEffect"
+    },
+    "Id": 246,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal_C.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JellyfishPortal/JellyfishPortal_map_C.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZealotsMadnessPortalEffect"
+    },
+    "Id": 243,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/FatesMadness/FatesMadness.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/FatesMadness/FatesMadness_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionFatesMadnessPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTemporalLordsPortalEffect"
+    },
+    "Id": 248,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Temporal_Lord/TL_Portal_01.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Temporal_Lord/TL_Portal_01_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionTemporalLordPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheRustKingPortalEffect"
+    },
+    "Id": 249,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/RustKingPortal/RustKingPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/RustKingPortal/RustKingPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionRustKingPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWindowtoTwilightPortalEffect"
+    },
+    "Id": 250,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightWindowPortal/TwilightWindowPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightWindowPortal/TwilightWindowPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionWindowtoTwilightPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZodiacDragonPortalEffect"
+    },
+    "Id": 251,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZodiacDragonPortal/ZodiacDragonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZodiacDragonPortal/ZodiacDragonPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCursebringerPortalEffect"
+    },
+    "Id": 252,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AzmeriVoodooPortal/AzmeriVoodooPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AzmeriVoodooPortal/AzmeriVoodooPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKingsmarchPortalEffect"
+    },
+    "Id": 244,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KingsmarchPortal/KingsmarchPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KingsmarchPortal/KingsmarchPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWuzhiqiPortalEffect"
+    },
+    "Id": 247,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/WuzhiqiWaterDragonPortal/WuzhiqiWaterDragonPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/WuzhiqiWaterDragonPortal/WuzhiqiWaterDragonPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionWuzhiqiPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExpeditionPortalEffect2"
+    },
+    "Id": 253,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KingsmarchPortal/KingsmarchPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KingsmarchPortal/KingsmarchPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPerennialKingPortalEffect"
+    },
+    "Id": 254,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerennialKingPortal/PerennialKingPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PerennialKingPortal/PerennialKingPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPerennialKingPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 26,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAssassinDjinnsPortal"
+    },
+    "Id": 256,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionSekhemaPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneDjinnsPortal"
+    },
+    "Id": 257,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Pearly.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Pearly_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionSekhemaPortalPearly"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWaterDjinnsPortal"
+    },
+    "Id": 258,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Djinn.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Djinn_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionSekhemaPortalDjinn"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBreachHedronPortalEffect"
+    },
+    "Id": 259,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachHedronPortal/BreachHedronPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BreachHedronPortal/BreachHedronPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBreachHedronPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTimeDjinnsPortal"
+    },
+    "Id": 260,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Time.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SekhemaPortal/SekhemaPortal_Time_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionSekhemaPortalDjinnTime"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArbiterofAshPortalEffect"
+    },
+    "Id": 261,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterAshPortal/ArbiterAshPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterAshPortal/ArbiterAshPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZana2PortalEffect"
+    },
+    "Id": 262,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZanaPortal2/ZanaPortal02.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ZanaPortal2/ZanaPortal02_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCryptkeeperPortalEffect"
+    },
+    "Id": 263,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/HallowedCryptPortal/HallowedCryptPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/HallowedCryptPortal/HallowedCryptPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheDefilerPortal"
+    },
+    "Id": 265,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TorGulSkullPortal/TorGulSkullPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TorGulSkullPortal/TorGulSkullPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionTorGulPortalEffect"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBannerOfJusticePortalEffect"
+    },
+    "Id": 266,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JusticePortal/JusticePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JusticePortal/JusticePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKiloavaPortalEffect"
+    },
+    "Id": 267,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/KiloavaTotemPortal/KiloavaTotemPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/KiloavaTotemPortal/KiloavaTotemPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionKiloavaPortalEffect"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArbiterofAsh2PortalEffect"
+    },
+    "Id": 268,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AshThemedPortal_02/AshThemedPortal_02.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AshThemedPortal_02/AshThemedPortal_02_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMetkulPortalEffect"
+    },
+    "Id": 269,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MektulPortal/MektulPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MektulPortal/MektulPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMetkulPortalEffect"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPaintingPortalEffect"
+    },
+    "Id": 270,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PaintingPortal/PaintingPortalBase.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PaintingPortal/PaintingPortalBase_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArbiterofAsh3PortalEffect"
+    },
+    "Id": 271,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AshThemedPortal_01/AshThemedPortal_01.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AshThemedPortal_01/AshThemedPortal_01_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPrisonDoorPortalEffect"
+    },
+    "Id": 272,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrisonHallwayPortal/PrisonHallwayDoorBlank.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrisonHallwayPortal/PrisonHallwayDoorBlank_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrisonHallwayPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIncarnationofDreadPortalEffect"
+    },
+    "Id": 273,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncarnationOfDreadPortal/IncarnationOfDreadPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/IncarnationOfDreadPortal/IncarnationOfDreadPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionIncarnationOfDreadPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChampionofTheopolisPortalEffect"
+    },
+    "Id": 275,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MonarchofTrarthusPortal/MonarchofTrarthusPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MonarchofTrarthusPortal/MonarchofTrarthusPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneGolemPortalEffect"
+    },
+    "Id": 276,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/MagicNaturePortal/MagicNaturePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/MagicNaturePortal/MagicNaturePortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionMagicNaturePortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPrecursor1PortalEffect"
+    },
+    "Id": 277,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrecursorPortal/PrecursorPortal01.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrecursorPortal/PrecursorPortal01_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursor1Portal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPrecursor2PortalEffect"
+    },
+    "Id": 278,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrecursorPortal/PrecursorPortal02.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrecursorPortal/PrecursorPortal02_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursor2Portal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHourglassPortalEffect"
+    },
+    "Id": 279,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/portal_fx.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/portal_fx_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionHourglassPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedHourglassPortalEffect"
+    },
+    "Id": 280,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/red_portal_fx.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/red_portal_fx_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionRedHourglassPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDruidsOfTheMajiPortalEffect"
+    },
+    "Id": 281,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BasicVerdantPortal/VerdantPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BasicVerdantPortal/VerdantPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPersonSplitPortalEffect"
+    },
+    "Id": 282,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PersonSplitPortal/PersonSplitPortalBase.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PersonSplitPortal/PersonSplitPortalBase_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheRedQueensPortalEffect"
+    },
+    "Id": 283,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtziriMirrorPortal/AtziriMirrorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AtziriMirrorPortal/AtziriMirrorPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionAtziriMirrorPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMarblePersonSplitPortalEffect"
+    },
+    "Id": 284,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PersonSplitPortal/PersonSplitPortalMarbleBase.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PersonSplitPortal/PersonSplitPortalMarbleBase_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlackHourglassPortalEffect"
+    },
+    "Id": 285,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/black_portal_fx.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SandHourglass/black_portal_fx_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBlackHourglassPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAbyssalPortalEffect"
+    },
+    "Id": 286,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Abyss/AbyssPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Abyss/AbyssPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRunicPortalEffect"
+    },
+    "Id": 287,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Arcane/ArcanePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Arcane/ArcanePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Id": 288,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Azmeri/AzmeriPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Azmeri/AzmeriPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MtxAzmeriPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVampiricThemedPortalEffect"
+    },
+    "Id": 289,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Vampiric/VampiricPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Vampiric/VampiricPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionVampiricPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWisdomScrollPortalEffect"
+    },
+    "Id": 290,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScrollPortal/WisdomScrollPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScrollPortal/WisdomScrollPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionIdentificationScrollPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalScrollPortalEffect"
+    },
+    "Id": 291,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScrollPortal/ScrollPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ScrollPortal/ScrollPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPortalScrollPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeerOfTheMajiPortalEffect"
+    },
+    "Id": 292,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SeidrOraclePortal/SeidrOraclePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SeidrOraclePortal/SeidrOraclePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheIronMaidenPortalEffect"
+    },
+    "Id": 293,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrisonerPenitentPortal/PrisonerPenitentPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/PrisonerPenitentPortal/PrisonerPenitentPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrisonerPentinentPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVerisiumPortalEffect"
+    },
+    "Id": 294,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Verisium/VerisiumPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Verisium/VerisiumPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormOfDivinityPortalEffect"
+    },
+    "Id": 295,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterOfDivinity/ArbiterOfDivinity_Portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterOfDivinity/ArbiterOfDivinity_Portal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionArbiterOfDivinityPortalEffect"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenPortalEffect"
+    },
+    "Id": 296,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/SpiritWalker/SpiritWalkerPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/SpiritWalker/SpiritWalkerPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLightningSpearPortalEffect"
+    },
+    "Id": 297,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterOfDivinity_LightningSpear/ArbiterOfDivinityLightningSpearPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterOfDivinity_LightningSpear/ArbiterOfDivinityLightningSpearPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCandlemassPortalEffect"
+    },
+    "Id": 298,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/OghamCandlesPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/OghamCandlesPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionZarokhsTemporalPortalEffect"
+    },
+    "Id": 299,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Chronomancy/ChronomancyPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Chronomancy/ChronomancyPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionChronomancyPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPutrefyingPortalEffect"
+    },
+    "Id": 300,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DiseaseVectorPortal/DiseaseVectorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DiseaseVectorPortal/DiseaseVectorPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFateweaversPortalEffect"
+    },
+    "Id": 301,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/SchemersPortal/SchemersPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/SchemersPortal/SchemersPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionFateweaversPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDeepwaterWaterPortalEffect"
+    },
+    "Id": 302,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Water/WaterPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/Water/WaterPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTukohamasJadePortalEffect"
+    },
+    "Id": 303,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/KaruiAncestor/KaruiAncestorPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/KaruiAncestor/KaruiAncestorPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDeepwaterChallengePortalEffect"
+    },
+    "Id": 304,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeepWaterChallengeReward/DeepWaterRewardPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/DeepWaterChallengeReward/DeepWaterRewardPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionDeepwaterWaterPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionJudgementGladiusPortalEffect"
+    },
+    "Id": 305,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/JudgementsGladiusPortal/JudgementGladiusPortalController.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/JudgementsGladiusPortal/JudgementGladiusPortalController_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionJudgementGladiusPortalEffect"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 580
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGhostflameCandlesPortalEffect1"
+    },
+    "Id": 306,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/GhostFlameCandlesPortal_01.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/GhostFlameCandlesPortal_01_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGhostflameCandlesPortalEffect2"
+    },
+    "Id": 307,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/GhostFlameCandlesPortal_02.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OghamCandlesPortal/GhostFlameCandlesPortal_02_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGildedArbiterofAshPortalEffect"
+    },
+    "Id": 309,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterAshPortal/ArbiterAshPortalGold.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArbiterAshPortal/ArbiterAshPortalGold_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 850
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThousandBladesPortalEffect"
+    },
+    "Id": 310,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/ThousandBlades/ThousandBladesPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/OvalPortals/ThousandBlades/ThousandBladesPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPortalofEternity"
+    },
+    "Id": 311,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/Edict_RebirthPortal/Edict_RebirthPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/Edict_RebirthPortal/Edict_RebirthPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGatewayofDivinityPortalEffect"
+    },
+    "Id": 312,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EdictOfDivinityPortal/EdictOfDivinityPortal01.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EdictOfDivinityPortal/EdictOfDivinityPortal01_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUmbralPortalEffect"
+    },
+    "Id": 313,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/AuguryCrowPortal/AuguryCrowPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/AuguryCrowPortal/AuguryCrowPortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/DivineHideout/BuiltInMapPortal"
+    },
+    "Id": 314,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/EdictOfDivinityPortal/EdictOfDivinityPortal01_hideout.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/EdictOfDivinityPortal/EdictOfDivinityPortal01_hideout.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DivineHideoutBuildInPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofCorruptionPortalEffect"
+    },
+    "Id": 315,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArchonOfCorruption/ArchonOfCorruption_Portal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/ArchonOfCorruption/ArchonOfCorruption_Portal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 1500
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBellShrinePortalEffect"
+    },
+    "Id": 317,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BellShrinePortal/BellShrinePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BellShrinePortal/BellShrinePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFrostlichPortalEffect"
+    },
+    "Id": 318,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/FrostlichPortal/FrostlichPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/FrostlichPortal/FrostlichPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "FrostLichPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlightedPortalEffect"
+    },
+    "Id": 319,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlightTreePortal/BlightTreePortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/BlightTreePortal/BlightTreePortal_map.ao",
+    "_4": 1.0,
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStainedGlassPortalEffect"
+    },
+    "Id": 320,
+    "AOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightOrderPortal/TwilightOrderPortal.ao",
+    "MapAOFile": "Metadata/Effects/Microtransactions/Town_Portals/TwilightOrderPortal/TwilightOrderPortal_map.ao",
+    "_4": 1.0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionTwilightOrderPortal"
+    },
+    "PortalEffect": "",
+    "_7": 1.0,
+    "_8": "",
+    "PortalEffectLarge": "",
+    "_10": 0,
+    "_11": 0,
+    "Script": "",
+    "_13": 0
+  }
+]

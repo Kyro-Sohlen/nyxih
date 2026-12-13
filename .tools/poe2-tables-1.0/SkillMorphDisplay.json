@@ -1,0 +1,495 @@
+[
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "forge_hammer"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "forge_hammer_deployed"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/WarriorForgeHammerRecall.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "parry"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistShieldThrowChargeMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistShieldThrowChargeMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistShieldThrowChargeMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistShieldThrowChargeMorphed.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "perforate"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistPerforateMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistPerforateMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistPerforateMorphed.dds",
+      "Art/2DArt/SkillIcons/DuelistPerforateMorphed.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "haemorrhage"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistBloodlossSlashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistBloodlossSlashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistBloodlossSlashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistBloodlossSlashReadied.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "rending_dash"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistDashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistDashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistDashReadied.dds",
+      "Art/2DArt/SkillIcons/DuelistDashReadied.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "worldcutter"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistBigSwordWorldCutterBlood.dds",
+      "Art/2DArt/SkillIcons/DuelistBigSwordWorldCutterSand.dds",
+      "Art/2DArt/SkillIcons/DuelistBigSwordWorldCutterSand.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_1hsword"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_sword_shield"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_sword_sword"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_2hsword"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "readied_stance",
+        "blood_stance",
+        "sand_stance",
+        "blood_and_sand_stance"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds",
+      "Art/2DArt/SkillIcons/DuelistReadiedAttackWave.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_dagger"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowStealthAttack.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_dagger_dagger"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowStealthAttackDualWield.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "viper_strike"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowVirulentStrikeStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "ethereal_knives"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowEtherealKnivesStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_assault"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowAssaultStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_blades"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowWhirlingBladesStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "blade_of_night"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowBladeofNightStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "whispers_of_the_damned"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "stealth"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/ShadowDarkWhispersStealth.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "forge_of_the_redblade"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "redblade_forge_active"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/WarriorForgeHammerRecall.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "tempest_of_the_mutewind"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "tempest_of_the_mutewind"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/WarriorForgeHammerRecall.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Skill": {
+      "TableName": "ActiveSkills",
+      "Id": "conduit_of_the_brinerot"
+    },
+    "BuffDefinitions": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "brinerot_conduit_active"
+      ]
+    },
+    "DDSFiles": [
+      "Art/2DArt/SkillIcons/WarriorForgeHammerRecall.dds"
+    ],
+    "_3": 0,
+    "Overlay": [],
+    "_5": 0,
+    "_6": [],
+    "_7": false,
+    "_8": false
+  }
+]

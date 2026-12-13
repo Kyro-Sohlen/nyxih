@@ -1,0 +1,92 @@
+[
+  {
+    "Id": "BereksTaming",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/TamingUI/BereksTamingBG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 46,
+    "_5": 361,
+    "_6": 192,
+    "_7": 57,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 58
+  },
+  {
+    "Id": "UniqueExchange2",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/UniqueExchange/2/BG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 144,
+    "_5": 414,
+    "_6": 192,
+    "_7": 58,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 58
+  },
+  {
+    "Id": "UniqueExchange3",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/UniqueExchange/3/BG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 144,
+    "_5": 394,
+    "_6": 192,
+    "_7": 58,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 0
+  },
+  {
+    "Id": "UniqueExchange4",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/UniqueExchange/4/BG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 162,
+    "_5": 700,
+    "_6": 194,
+    "_7": 58,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 58
+  },
+  {
+    "Id": "UniqueExchange5",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/UniqueExchange/5/BG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 171,
+    "_5": 485,
+    "_6": 196,
+    "_7": 58,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 58
+  },
+  {
+    "Id": "UniqueExchange6",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/UniqueExchange/6/BG",
+    "Red": 251,
+    "Green": 34,
+    "Blue": 210,
+    "_5": 773,
+    "_6": 196,
+    "_7": 58,
+    "ButtonLabel": {
+      "TableName": "ClientStrings2",
+      "Id": "ItemExchangeInterfaceExchangeButtonLabel"
+    },
+    "_10": 58
+  }
+]

@@ -1,0 +1,388 @@
+[
+  {
+    "Id": "LEGACY",
+    "HeaderBaseFile": "",
+    "ButtomFile": "",
+    "BannerFiles": [],
+    "HeaderFiles": [],
+    "_5": 0,
+    "_6": 0,
+    "_7": 0,
+    "_8": 0,
+    "_9": 0,
+    "_10": [],
+    "_11": [],
+    "_12": [],
+    "_13": [],
+    "_14": 0,
+    "_15": 0,
+    "_16": "",
+    "_17": "",
+    "_18": 0,
+    "_19": 0,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "Default",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/DialogueTop",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/DialogueBottom",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueBannerTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueBannerMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueBannerBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueHeaderNameLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueHeaderNameMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/DialogueHeaderNameRight"
+    ],
+    "_5": 5,
+    "_6": 5,
+    "_7": 20,
+    "_8": 9,
+    "_9": 160,
+    "_10": [
+      227,
+      215,
+      166
+    ],
+    "_11": [],
+    "_12": [
+      60,
+      227,
+      215,
+      166
+    ],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 36,
+    "_15": 0,
+    "_16": "Art/2DArt/UIImages/InGame/VendorHeaderGeneric",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/VendorDialogueSmallBoxGeneric",
+    "_18": 37,
+    "_19": 4,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "Heist",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueHeaderBase",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueBottom",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueBannerTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueBannerMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueBannerBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueHeaderNameLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueHeaderNameMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Heist/DialogueHeaderNameRight"
+    ],
+    "_5": 10,
+    "_6": 5,
+    "_7": 27,
+    "_8": 4,
+    "_9": 100,
+    "_10": [
+      227,
+      215,
+      166
+    ],
+    "_11": [],
+    "_12": [
+      60,
+      227,
+      215,
+      166
+    ],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 20,
+    "_15": 0,
+    "_16": "Art/2DArt/UIImages/InGame/VendorHeaderHeist",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/Heist/VendorDialogueSmallBoxHeist",
+    "_18": 37,
+    "_19": 10,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "Expedition",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueTop",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueBottom",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueBannerTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueBannerMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueBannerBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueHeaderNameLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueHeaderNameRight"
+    ],
+    "_5": 18,
+    "_6": 16,
+    "_7": 20,
+    "_8": -14,
+    "_9": 40,
+    "_10": [
+      227,
+      215,
+      166
+    ],
+    "_11": [],
+    "_12": [
+      60,
+      227,
+      215,
+      166
+    ],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 12,
+    "_15": 20,
+    "_16": "Art/2DArt/UIImages/InGame/VendorHeaderExpedition",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/Expedition/VendorDialogueSmallBoxExpedition",
+    "_18": 37,
+    "_19": 4,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "Scourge",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueTop",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueBottom",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueBannerTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueBannerMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueBannerBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueHeaderNameLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/ScourgeDialogueHeaderNameRight"
+    ],
+    "_5": 18,
+    "_6": 16,
+    "_7": 20,
+    "_8": -14,
+    "_9": 40,
+    "_10": [
+      227,
+      215,
+      166
+    ],
+    "_11": [],
+    "_12": [
+      60,
+      227,
+      215,
+      166
+    ],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 12,
+    "_15": 20,
+    "_16": "Art/2DArt/UIImages/InGame/VendorHeaderScourge",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/Scourge/DialogueSmallBoxScourge",
+    "_18": 37,
+    "_19": 4,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "Sanctum",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueTop",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueBottom",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueBannerTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueBannerMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueBannerBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueHeaderNameLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueHeaderNameRight"
+    ],
+    "_5": 28,
+    "_6": 16,
+    "_7": 5,
+    "_8": -14,
+    "_9": 64,
+    "_10": [
+      227,
+      215,
+      166
+    ],
+    "_11": [],
+    "_12": [
+      60,
+      227,
+      215,
+      166
+    ],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 12,
+    "_15": 20,
+    "_16": "Art/2DArt/UIImages/InGame/VendorHeaderGeneric",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/Sanctum/SanctumVendorDialogueSmallBox",
+    "_18": 33,
+    "_19": 4,
+    "_20": 0,
+    "_21": false,
+    "_22": []
+  },
+  {
+    "Id": "FourGeneric",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/TopBar",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/BottomBar",
+    "BannerFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/MiddleTop",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/MiddleExtension",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/MiddleBottom"
+    ],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/NameplateLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/NameplateMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/NameplateRight"
+    ],
+    "_5": 4,
+    "_6": 25,
+    "_7": 43,
+    "_8": 15,
+    "_9": 80,
+    "_10": [
+      139,
+      138,
+      133
+    ],
+    "_11": [
+      0,
+      0,
+      0
+    ],
+    "_12": [],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 25,
+    "_15": 28,
+    "_16": "Art/2DArt/UIImages/Common/WindowTitlebarCenterpiece",
+    "_17": "Art/2DArt/UIImages/InGame/NPCWindow/VendorDialogueSmallBoxGeneric",
+    "_18": 80,
+    "_19": 38,
+    "_20": 0,
+    "_21": false,
+    "_22": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "Id": "FourRedStone",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/RedStone_TopBar",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/RedStone_BottomBar",
+    "BannerFiles": [],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/RedStone_NameplateLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/RedStone_NameplateMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/RedStone_NameplateRight"
+    ],
+    "_5": 1,
+    "_6": 1,
+    "_7": 0,
+    "_8": 18,
+    "_9": 130,
+    "_10": [
+      164,
+      139,
+      92
+    ],
+    "_11": [],
+    "_12": [],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 30,
+    "_15": 0,
+    "_16": "",
+    "_17": "",
+    "_18": 0,
+    "_19": 0,
+    "_20": 0,
+    "_21": true,
+    "_22": []
+  },
+  {
+    "Id": "FourDustyRedStone",
+    "HeaderBaseFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/DustyRedStone_TopBar",
+    "ButtomFile": "Art/2DArt/UIImages/InGame/NPCWindow/POE2/DustyRedStone_BottomBar",
+    "BannerFiles": [],
+    "HeaderFiles": [
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/DustyRedStone_NameplateLeft",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/DustyRedStone_NameplateMiddle",
+      "Art/2DArt/UIImages/InGame/NPCWindow/POE2/DustyRedStone_NameplateRight"
+    ],
+    "_5": 1,
+    "_6": 1,
+    "_7": 0,
+    "_8": 18,
+    "_9": 130,
+    "_10": [
+      164,
+      139,
+      92
+    ],
+    "_11": [],
+    "_12": [],
+    "_13": [
+      244,
+      25,
+      25,
+      25
+    ],
+    "_14": 30,
+    "_15": 0,
+    "_16": "",
+    "_17": "",
+    "_18": 0,
+    "_19": 0,
+    "_20": 0,
+    "_21": true,
+    "_22": []
+  }
+]

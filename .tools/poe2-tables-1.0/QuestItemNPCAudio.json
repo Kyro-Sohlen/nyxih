@@ -1,0 +1,22 @@
+[
+  {
+    "QuestItem": {
+      "TableName": "QuestItems",
+      "Id": "Metadata/Items/QuestItems/Sanctum/SanctumKeyQuest"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 8079
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        8080
+      ]
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2165
+    }
+  }
+]

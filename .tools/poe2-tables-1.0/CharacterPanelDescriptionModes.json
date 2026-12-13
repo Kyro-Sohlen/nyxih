@@ -1,0 +1,92 @@
+[
+  {
+    "Id": "FlatValue",
+    "_1": "x",
+    "FormatString_Positive": "{0}",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "PercentageValue",
+    "_1": "x%",
+    "FormatString_Positive": "{0}%",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "Range",
+    "_1": "x - y",
+    "FormatString_Positive": "{0} - {1}",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "CurrentOfMax",
+    "_1": "x / y",
+    "FormatString_Positive": "{0} / {1}",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "Yes",
+    "_1": "Yes",
+    "FormatString_Positive": "No",
+    "FormatString_Negative": "Yes"
+  },
+  {
+    "Id": "Resistance",
+    "_1": "x% (y%)",
+    "FormatString_Positive": "{0}% ({1}%)",
+    "FormatString_Negative": "<colour:red>{{{0}%}} ({1}%)"
+  },
+  {
+    "Id": "RangeOrMin",
+    "_1": "x - y OR x",
+    "FormatString_Positive": "{0}",
+    "FormatString_Negative": "{0} - {1}"
+  },
+  {
+    "Id": "PercentModifier",
+    "_1": "+/-x%",
+    "FormatString_Positive": "{0:+d}%",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "PercentModifierFinal",
+    "_1": "x% more/less",
+    "FormatString_Positive": "{0}% more",
+    "FormatString_Negative": "{0}% less"
+  },
+  {
+    "Id": "Seconds",
+    "_1": "xs",
+    "FormatString_Positive": "{0}s",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "FlatValueFromPercentValue",
+    "_1": "x (y%)",
+    "FormatString_Positive": "{0} ({1}%)",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "ResistanceSingle",
+    "_1": "x%",
+    "FormatString_Positive": "{0}%",
+    "FormatString_Negative": "<colour:red>{{{0}%}}"
+  },
+  {
+    "Id": "PercentageValueWithMax",
+    "_1": "x% (max: y%)",
+    "FormatString_Positive": "{0}% (max {1}%)",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "PercentageRange",
+    "_1": "x% - y%",
+    "FormatString_Positive": "{0}% - {1}%",
+    "FormatString_Negative": ""
+  },
+  {
+    "Id": "FindActualDescription",
+    "_1": "",
+    "FormatString_Positive": "",
+    "FormatString_Negative": ""
+  }
+]

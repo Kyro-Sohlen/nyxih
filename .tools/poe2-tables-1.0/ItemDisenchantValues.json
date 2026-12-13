@@ -1,0 +1,35 @@
+[
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagicShard"
+    },
+    "BaseValue": 1
+  },
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRareShard"
+    },
+    "BaseValue": 1
+  },
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    },
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeRandomlyShard"
+    },
+    "BaseValue": 1
+  }
+]

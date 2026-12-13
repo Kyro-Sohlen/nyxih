@@ -1,0 +1,230 @@
+[
+  {
+    "Id": "ProphecySignature",
+    "Mods": [],
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 0,
+    "Area": [],
+    "_7": 0,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "BLAMTEasyBrutus",
+    "Mods": [],
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 0,
+    "Area": [],
+    "_7": 0,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "PathOfEndurance",
+    "Mods": [],
+    "_2": "Path of Endurance",
+    "_3": "http://poe.qq.com/redirect/g25.htm",
+    "_4": 60,
+    "_5": 0,
+    "Area": [],
+    "_7": 0,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "EverythingEverywhere",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingEverywhereExiles",
+        "EverythingEverywhereInvaders",
+        "EverythingEverywhereBreaches",
+        "EverythingEverywhereStrongboxes",
+        "EverythingEverywhereTormentedSpirits",
+        "EverythingEverywhereHarbingers",
+        "EverythingEverywhereDelirium",
+        "EverythingEverywhereScourge",
+        "MayhemEventDifficultyDecreasedMonsterDamageTaken",
+        "MayhemEventDifficultyIncreasedMonsterDamage",
+        "MayhemEventDifficultyIncreasedMovementAndCastSpeed",
+        "MayhemEventDifficultyAdditionalMonsterProjectiles",
+        "MayhemEventDifficultyIncreasedMonsterAreaOfEffect",
+        "MayhemEventDifficultyMonsterPhysicalAsAddedFire",
+        "MayhemEventDifficultyMonsterPhysicalAsAddedCold",
+        "MayhemEventDifficultyMonsterPhysicalAsAddedLightning",
+        "MayhemEventDifficultyMonsterPhysicalAsAddedChaos",
+        "MayhemEventDifficultyIncreasedMonsterCritical",
+        "MayhemEventDifficultyMonsterHinderOnHit",
+        "MayhemEventDifficultyMonsterMaimOnHit"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 60,
+    "Area": [],
+    "_7": 0,
+    "_8": [
+      1,
+      2
+    ],
+    "ModFamily": {
+      "TableName": "ModFamily",
+      "Ids": [
+        "EverythingEverywhere",
+        "MayhemEventDifficulty"
+      ]
+    }
+  },
+  {
+    "Id": "EverythingSomewhere",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewhereExiles",
+        "EverythingSomewhereInvaders_",
+        "EverythingSomewhereBreaches",
+        "EverythingSomewhereStrongboxes",
+        "EverythingSomewhereTormentedSpirits",
+        "EverythingSomewherePerandus",
+        "EverythingSomewhereBeyond_",
+        "EverythingSomewhereNemesis",
+        "EverythingSomewhereBloodlines"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 60,
+    "Area": [],
+    "_7": 1,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "EverythingSomewhereSingle",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewhereExilesSingle",
+        "EverythingSomewhereInvadersSingle",
+        "EverythingSomewhereBreachesSingle",
+        "EverythingSomewhereStrongboxesSingle",
+        "EverythingSomewhereTormentedSpiritsSingle",
+        "EverythingSomewherePerandusSingle",
+        "EverythingSomewhereBeyondSingle",
+        "EverythingSomewhereNemesisSingle",
+        "EverythingSomewhereBloodlinesSingle",
+        "EverythingSomewhereAbyssesSingle",
+        "EverythingSomewhereHarbingersSingle_",
+        "EverythingSomewhereLegionSingle",
+        "EverythingSomewhereBlightSingle___",
+        "EverythingSomewhereMetamorphSingle__",
+        "EverythingSomewhereDeliriumSingle__"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 60,
+    "Area": [],
+    "_7": 3,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "EverythingSomewhereSingleTencent",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewhereExilesSingle",
+        "EverythingSomewhereBreachesSingle",
+        "EverythingSomewhereStrongboxesSingle",
+        "EverythingSomewhereTormentedSpiritsSingle",
+        "EverythingSomewhereBeyondSingle",
+        "EverythingSomewhereAbyssesSingle",
+        "EverythingSomewhereHarbingersSingle_",
+        "EverythingSomewhereLegionSingle",
+        "EverythingSomewhereBlightSingle___",
+        "EverythingSomewhereMetamorphSingle__",
+        "EverythingSomewhereDeliriumSingle__"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 60,
+    "Area": [],
+    "_7": 3,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "PerandusSingleTencent",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewherePerandusSingle"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 0,
+    "Area": [],
+    "_7": 0,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "EverythingSomewhereSingleNoDelirium",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewhereExilesSingle",
+        "EverythingSomewhereInvadersSingle",
+        "EverythingSomewhereBreachesSingle",
+        "EverythingSomewhereStrongboxesSingle",
+        "EverythingSomewhereTormentedSpiritsSingle",
+        "EverythingSomewherePerandusSingle",
+        "EverythingSomewhereBeyondSingle",
+        "EverythingSomewhereNemesisSingle",
+        "EverythingSomewhereBloodlinesSingle",
+        "EverythingSomewhereAbyssesSingle",
+        "EverythingSomewhereHarbingersSingle_",
+        "EverythingSomewhereLegionSingle",
+        "EverythingSomewhereBlightSingle___",
+        "EverythingSomewhereMetamorphSingle__"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 60,
+    "Area": [],
+    "_7": 3,
+    "_8": [],
+    "ModFamily": []
+  },
+  {
+    "Id": "DeliriumSingleTencent",
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "EverythingSomewhereDeliriumSingle__"
+      ]
+    },
+    "_2": "",
+    "_3": "",
+    "_4": 0,
+    "_5": 0,
+    "Area": [],
+    "_7": 0,
+    "_8": [],
+    "ModFamily": []
+  }
+]

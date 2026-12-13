@@ -1,0 +1,235 @@
+{
+  "Double Belt":{
+    "charmLimit":0,
+    "implicit":"(20-30)% increased Charm Charges gained",
+    "implicitModTypes":[["charm"]],
+    "req":{
+      "level":44
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Fine Belt":{
+    "charmLimit":0,
+    "implicit":"Flasks gain (0.25-0.33) charges per Second",
+    "implicitModTypes":[[]],
+    "req":{
+      "level":62
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Forking Belt":{
+    "charmLimit":0,
+    "implicit":"Adds 1 to (20-30) Lightning damage to Attacks\nHas 1 Charm Slot",
+    "implicitModTypes":[["elemental_damage","damage","elemental","lightning","attack"],["charm"]],
+    "req":{
+      "level":32
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Golden Obi":{
+    "charmLimit":0,
+    "implicit":"(20-30)% increased Rarity of Items found",
+    "implicitModTypes":[["drop"]],
+    "req":[],
+    "tags":{
+      "belt":true,
+      "default":true,
+      "demigods":true,
+      "not_for_sale":true
+    },
+    "type":"Belt"
+  },
+  "Heavy Belt":{
+    "charmLimit":0,
+    "implicit":"(20-30)% increased Stun Threshold",
+    "implicitModTypes":[[]],
+    "req":{
+      "level":50
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Invoking Belt":{
+    "charmLimit":0,
+    "implicit":"(8-12)% increased Cast Speed\nHas 1 Charm Slot",
+    "implicitModTypes":[["caster_speed","caster","speed"],["charm"]],
+    "req":{
+      "level":32
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Linen Belt":{
+    "charmLimit":0,
+    "implicit":"(30-40)% increased Mana Recovery from Flasks",
+    "implicitModTypes":[["flask","resource","mana"]],
+    "req":[],
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Loaded Belt":{
+    "charmLimit":0,
+    "hidden":true,
+    "implicit":"Grenade Skills have +1 Cooldown Use\nAmmunition Skills load (100-150)% increased number of Bolts",
+    "implicitModTypes":[[],["attack"]],
+    "req":{
+      "level":65
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Long Belt":{
+    "charmLimit":0,
+    "implicit":"(15-20)% increased Charm Effect Duration",
+    "implicitModTypes":[["charm"]],
+    "req":{
+      "level":20
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Mail Belt":{
+    "charmLimit":0,
+    "implicit":"(10-15)% reduced Flask Charges used",
+    "implicitModTypes":[["flask"]],
+    "req":{
+      "level":40
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Ornate Belt":{
+    "charmLimit":0,
+    "implicit":"(10-15)% reduced Charm Charges used",
+    "implicitModTypes":[["charm"]],
+    "req":{
+      "level":31
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Plate Belt":{
+    "charmLimit":0,
+    "implicit":"+(140-180) to Armour",
+    "implicitModTypes":[["defences","armour"]],
+    "req":{
+      "level":24
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Rawhide Belt":{
+    "charmLimit":0,
+    "implicit":"(30-40)% increased Life Recovery from Flasks",
+    "implicitModTypes":[["flask","resource","life"]],
+    "req":[],
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Runemastered Heavy Belt":{
+    "charmLimit":0,
+    "hidden":true,
+    "implicit":"(20-30)% increased Stun Threshold\nFlasks gain (0.5-1) charges per Second",
+    "implicitModTypes":[[],[]],
+    "req":{
+      "level":50
+    },
+    "tags":{
+      "belt":true,
+      "default":true,
+      "runeforged":true
+    },
+    "type":"Belt"
+  },
+  "Sinew Belt":{
+    "charmLimit":0,
+    "implicit":"+(15-20) to Strength\nHas 1 Charm Slot",
+    "implicitModTypes":[["attribute"],["charm"]],
+    "req":{
+      "level":32
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Stalking Belt":{
+    "charmLimit":0,
+    "implicit":"Has 1 Charm Slot\nThis item gains bonuses from Socketed Items as though it was Boots",
+    "implicitModTypes":[["charm"],[]],
+    "req":{
+      "level":40
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Utility Belt":{
+    "charmLimit":0,
+    "implicit":"20% of Flask Recovery applied Instantly",
+    "implicitModTypes":[[]],
+    "req":{
+      "level":55
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  },
+  "Wide Belt":{
+    "charmLimit":0,
+    "implicit":"(20-30)% increased Flask Charges gained",
+    "implicitModTypes":[["flask"]],
+    "req":{
+      "level":14
+    },
+    "tags":{
+      "belt":true,
+      "default":true
+    },
+    "type":"Belt"
+  }
+}

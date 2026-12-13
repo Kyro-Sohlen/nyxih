@@ -1,0 +1,442 @@
+[
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_tagged_onslaught"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_tagged_onslaught"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_tagged_resist_all_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_tagged_resist_all_%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_item_quantity_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_item_quantity_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_item_rarity_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_item_rarity_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_sentinel_experience_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tagged_sentinel_experience_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_rewards_more_likely_less_common_types"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_rewards_more_likely_less_common_types"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_cast_speed_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "base_cast_speed_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_aggro_range_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "monster_aggro_radius_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_cast_speed_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "base_cast_speed_+%"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_cast_speed_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "base_cast_speed_+%"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_cast_speed_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "base_cast_speed_+%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_chaining_range_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "chaining_range_+%"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_chaining_range_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "chaining_range_+%"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_number_of_chains"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "number_of_chains"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_number_of_chains"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "number_of_chains"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_number_of_beams"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tag_beam_number_of_beams"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_number_of_beams"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tag_beam_number_of_beams"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_tag_duplicate_reward_chance_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_tag_duplicate_reward_chance_%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_cannot_tag_normal"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_cannot_tag_normal"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_cannot_tag_rare"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_cannot_tag_rare"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_1_unlocked"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_1_unlocked"
+    },
+    "_2": 4
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_2_unlocked"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_2_unlocked"
+    },
+    "_2": 4
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_3_unlocked"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_3_unlocked"
+    },
+    "_2": 4
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_chance_to_not_consume_charge_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_chance_to_not_consume_charge_%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_chance_to_not_consume_charge_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_chance_to_not_consume_charge_%"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_chance_to_not_consume_charge_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_chance_to_not_consume_charge_%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_duration_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_duration_+%"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_duration_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_duration_+%"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_duration_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_duration_+%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_power_core_duplicate_chance_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_power_core_duplicate_chance_%"
+    },
+    "_2": 4
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_a_chance_for_reward_+%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_chance_for_reward_+%"
+    },
+    "_2": 1
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_reward_sentinel_type_chance_+%_final"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_reward_sentinel_type_chance_+%_final"
+    },
+    "_2": 0
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_reward_count_+%_final"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_reward_count_+%"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_can_be_redeployed_after_dismissal"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_c_can_be_redeployed_after_dismissal"
+    },
+    "_2": 3
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_can_be_deployed_x_additional_times"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_can_be_deployed_x_additional_times"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_restore_flask_charges_and_souls_on_deploy"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_restore_flask_charges_and_souls_on_deploy"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_spawn_packs_on_deploy"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_spawn_packs_on_deploy"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "sentinel_b_dont_consume_charge_chance_%"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "sentinel_drone_chance_to_not_consume_charge_%"
+    },
+    "_2": 2
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "normal_sentinels_drop_as_magic"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "normal_sentinels_drop_as_magic"
+    },
+    "_2": 4
+  },
+  {
+    "_0": {
+      "TableName": "Stats",
+      "Id": "%_chance_to_duplicate_dropped_sentinels"
+    },
+    "_1": {
+      "TableName": "Stats",
+      "Id": "%_chance_to_duplicate_dropped_sentinels"
+    },
+    "_2": 4
+  }
+]

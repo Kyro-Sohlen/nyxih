@@ -1,0 +1,203 @@
+[
+  {
+    "Id": "ProxyKey254",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 146
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/ShellMonster/ShellMonster",
+        "Metadata/Monsters/ShellMonster/ShellMonsterEmerge"
+      ]
+    },
+    "_3": [
+      66
+    ]
+  },
+  {
+    "Id": "ProxyKey255",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 146
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/HyenaMonster/HyenaMonster",
+        "Metadata/Monsters/HyenaMonster/HyenaCentaurSpear",
+        "Metadata/Monsters/SandLeaper02/DesertLeaper1_"
+      ]
+    },
+    "_3": [
+      180,
+      0
+    ]
+  },
+  {
+    "Id": "ProxyKey256",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 148
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/RockSlider"
+      ]
+    },
+    "_3": [
+      298
+    ]
+  },
+  {
+    "Id": "ProxyKey257",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 146
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/MaggotHusks/MaggotHusk"
+      ]
+    },
+    "_3": [
+      66,
+      0,
+      180
+    ]
+  },
+  {
+    "Id": "ProxyKey258",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 151
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/SandGolemancer/SandGolemancer",
+        "Metadata/Monsters/MudGolem/SandGolem"
+      ]
+    },
+    "_3": [
+      460,
+      0
+    ]
+  },
+  {
+    "Id": "ProxyKey259",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 151
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/SerpentClanMonster/SerpentClanCaster",
+        "Metadata/Monsters/SerpentClanMonster/SerpentClan1"
+      ]
+    },
+    "_3": [
+      572,
+      0,
+      588,
+      0
+    ]
+  },
+  {
+    "Id": "ProxyKey260",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 154
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/DemonSpiders/SpiderSabre"
+      ]
+    },
+    "_3": [
+      706
+    ]
+  },
+  {
+    "Id": "260",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 184
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/TwigMonsters/DredgeFiend",
+        "Metadata/Monsters/BogBodies/BogCorpseUnarmed",
+        "Metadata/Monsters/BogBodies/BogCorpseOneHandAxe",
+        "Metadata/Monsters/BogBodies/BogCorpseTwoHandAxe"
+      ]
+    },
+    "_3": [
+      808,
+      0
+    ]
+  },
+  {
+    "Id": "261",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 184
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/VaalSavage/CannibalTribeSpearThrower",
+        "Metadata/Monsters/VaalSavage/CannibalTribeSpearMelee",
+        "Metadata/Monsters/VaalSavage/CannibalTribeDagger",
+        "Metadata/Monsters/VaalSavage/CannibalTribeShaman"
+      ]
+    },
+    "_3": [
+      966,
+      0,
+      998,
+      0
+    ]
+  },
+  {
+    "Id": "262",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 184
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/MudGolem/MarshBruiser"
+      ]
+    },
+    "_3": [
+      808,
+      0
+    ]
+  },
+  {
+    "Id": "263",
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 184
+    },
+    "MonsterVarietiesKeys": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/PlagueSwarm/BloodDrone",
+        "Metadata/Monsters/SwarmHost/SwarmHost"
+      ]
+    },
+    "_3": [
+      808,
+      0
+    ]
+  }
+]

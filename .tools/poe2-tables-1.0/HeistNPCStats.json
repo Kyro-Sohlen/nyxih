@@ -1,0 +1,1352 @@
+[
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "damage_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_minimum_added_physical_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_maximum_added_physical_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_minimum_added_fire_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_maximum_added_fire_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_minimum_added_cold_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_maximum_added_cold_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_minimum_added_lightning_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_global_maximum_added_lightning_damage"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_life_regeneration_rate_per_minute_%"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "charges_gained_+%"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "player_and_minion_mana_regeneration_rate_+%"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "melee_damage_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "projectile_attack_damage_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "spell_damage_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "critical_strike_chance_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_lockdown_timer_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_lockdown_timer_+%_halved"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_objective_completion_time_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_interruption_resistance_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_lockpicking_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_demolition_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_trap_disarmament_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_lockpicking_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_brute_force_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_perception_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_demolition_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_counter_thaumaturgy_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_trap_disarmament_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_agility_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_deception_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_agility_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_brute_force_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_counter_thaumaturgy_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_deception_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_engineering_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_perception_speed_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_hatred_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_anger_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_haste_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_wrath_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_determination_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_grace_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_discipline_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_fire_resist_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_cold_resist_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_lightning_resist_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_pride_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_zealotry_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_uses_level_x_malevolence_aura"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_from_chests_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_from_monsters_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_blueprint_avoid_alarm_chance_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "chance_for_double_items_from_heist_chests_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_magical_unlock_count"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_mechanical_unlock_count"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_avoid_alarm_chance_%_on_kill"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_detect_patrol_radius_when_no_alert"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "damage_+%_while_not_escaping_heist"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "critical_strike_chance_+%_while_not_escaping_heist"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "critical_strike_multiplier_+_while_not_escaping_heist"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "movement_speed_+%_while_not_escaping_heist"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "damage_+%_vs_enemies_on_full_life"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_primary_target_value_+%"
+    },
+    "_1": false,
+    "_2": true,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_lockdown_timer_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_lockdown_timer_+_halved"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_level_+"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_lockpicking_no_alert_multiplier"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_brute_force_no_alert_multiplier"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_demolition_no_alert_multiplier"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_counter_thaumaturgy_no_alert_multiplier"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_engineering_no_alert_multiplier"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_lockpicking_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_brute_force_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_perception_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_demolition_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_counter_thaumaturgy_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_trap_disarmament_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_agility_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_deception_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_job_engineering_avoid_alarm_chance_%_on_open_chest"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_lockpicking_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_brute_force_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_perception_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_demolition_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_counter_thaumaturgy_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_trap_disarmament_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_agility_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_deception_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_engineering_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_additional_whakano_intelligence_chance_on_completion_%"
+    },
+    "_1": false,
+    "_2": true,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_from_guards_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_from_patrols_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_lockpicking_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_brute_force_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_perception_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_demolition_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_counter_thaumaturgy_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_trap_disarmament_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_agility_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_deception_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_npc_engineering_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_contract_generates_niles_intelligence"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_contract_generates_gianna_intelligence"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_display_huck_combat"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_nenet_scouts_nearby_patrols_and_mini_bosses"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_generate_secondary_objectives_chance_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_blueprint_reveal_cost_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_contract_alert_level_+%_final"
+    },
+    "_1": false,
+    "_2": true,
+    "_3": false,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_karst_alert_level_from_chests_+%_final"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_nenet_alert_level_+%_final"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_vinderi_alert_level_+%_final"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_npc_tullina_alert_level_+%_final"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "display_heist_contract_lockdown_timer_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_item_rarity_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_item_quantity_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_currency_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_jewels_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_maps_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_sextants_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_map_fragments_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_divination_cards_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_delirium_orbs_and_splinters_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_blighted_maps_and_catalysts_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_essences_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_breach_splinters_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_scarabs_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_catalysts_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_legion_splinters_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_chests_double_oils_%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "heist_player_experience_gain_+%"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false,
+    "_4": true
+  }
+]

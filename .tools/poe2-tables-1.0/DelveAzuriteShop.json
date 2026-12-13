@@ -1,0 +1,374 @@
+[
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll1"
+    },
+    "SpawnWeight": 100,
+    "Cost": 300,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 1,
+    "_6": 600
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll2"
+    },
+    "SpawnWeight": 100,
+    "Cost": 750,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 1,
+    "_6": 1500
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyReroll3"
+    },
+    "SpawnWeight": 100,
+    "Cost": 3750,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 1,
+    "_6": 7500
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingFire"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCold"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLightning"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingPhysical"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingChaos"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLife"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingDefences"
+    },
+    "SpawnWeight": 100,
+    "Cost": 1000,
+    "MinDepth": 0,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingBleedPoison"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingElemental"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCasterMods"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAttackMods"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMana"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSpeed"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMinionsAuras"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingQuality"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingEnchant"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSockets"
+    },
+    "SpawnWeight": 40,
+    "Cost": 10000,
+    "MinDepth": 19,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 20000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingGemLevel"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingVaal"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingAbyss"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingMirror"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingCorruptEssence"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingRandom"
+    },
+    "SpawnWeight": 10,
+    "Cost": 1000000,
+    "MinDepth": 75,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 2000000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingLuckyModRolls"
+    },
+    "SpawnWeight": 10,
+    "Cost": 100000,
+    "MinDepth": 35,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 200000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyDelveCraftingSellPrice"
+    },
+    "SpawnWeight": 10,
+    "Cost": 100000,
+    "MinDepth": 35,
+    "IsResonator": false,
+    "_5": 0,
+    "_6": 200000
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade1"
+    },
+    "SpawnWeight": 100,
+    "Cost": 300,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 2,
+    "_6": 600
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade2"
+    },
+    "SpawnWeight": 100,
+    "Cost": 750,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 2,
+    "_6": 1500
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Delve/DelveStackableSocketableCurrencyUpgrade3"
+    },
+    "SpawnWeight": 100,
+    "Cost": 3750,
+    "MinDepth": 0,
+    "IsResonator": true,
+    "_5": 2,
+    "_6": 7500
+  }
+]

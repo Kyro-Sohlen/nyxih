@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "Maven",
+    "Name": "The Maven",
+    "QuestType": {
+      "TableName": "QuestType",
+      "Id": "Normal"
+    }
+  },
+  {
+    "Id": "AtlasExiles",
+    "Name": "The Elderslayers",
+    "QuestType": {
+      "TableName": "QuestType",
+      "Id": "Normal"
+    }
+  },
+  {
+    "Id": "RitualGroups",
+    "Name": "Forbidden Rites",
+    "QuestType": {
+      "TableName": "QuestType",
+      "Id": "Optional"
+    }
+  }
+]

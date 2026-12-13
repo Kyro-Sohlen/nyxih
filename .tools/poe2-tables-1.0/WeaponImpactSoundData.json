@@ -1,0 +1,90 @@
+[
+  {
+    "Id": "Cleaving",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 20
+    },
+    "_2": 141,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Slashing",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 19
+    },
+    "_2": 165,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Bludgeoning",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 10
+    },
+    "_2": 165,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Puncturing",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 27
+    },
+    "_2": 160,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "AnimalClaw",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 4
+    },
+    "_2": 122,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Unarmed",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 1
+    },
+    "_2": 148,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "BowArrow",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 6
+    },
+    "_2": 150,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  },
+  {
+    "Id": "Wand",
+    "WeaponSoundType": {
+      "TableName": "WeaponSoundTypes",
+      "RowIndex": 2
+    },
+    "_2": 148,
+    "_3": 5,
+    "_4": 90,
+    "_5": 110
+  }
+]

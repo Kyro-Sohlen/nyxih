@@ -1,0 +1,56 @@
+[
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "eldritch"
+    },
+    "Name": "Eldritch",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryEldritch",
+    "_3": 144
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "demon"
+    },
+    "Name": "Demon",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryDemon",
+    "_3": 145
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "construct"
+    },
+    "Name": "Construct",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryConstruct",
+    "_3": 146
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "undead"
+    },
+    "Name": "Undead",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryUndead",
+    "_3": 147
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "beast"
+    },
+    "Name": "Beast",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryBeasts",
+    "_3": 148
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "humanoid"
+    },
+    "Name": "Humanoid",
+    "Icon": "Art/2DArt/UIImages/InGame/HUD/EntityDisplay/CategoryHumanoid",
+    "_3": 149
+  }
+]

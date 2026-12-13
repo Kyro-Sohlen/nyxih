@@ -1,0 +1,462 @@
+[
+  {
+    "Id": "Double Corrupt",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionDoubleCorrupt"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchDoubleCorrupt",
+    "Name": "Corruption Instiller",
+    "Description": "Modifies a [Corrupted] [Equipment] or [Jewel] item unpredictably or destroys it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCorrupt"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Double Corrupt Gem",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionDoubleCorruptGem"
+    },
+    "_2": 1,
+    "_3": 1,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchDoubleCorruptGem",
+    "Name": "Gem Corrupter",
+    "Description": "Modifies a [Corrupted] Skill Gem unpredictably or destroys it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow1x1",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCorrupt"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Modify Soul Core",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionModifySoulCore"
+    },
+    "_2": 1,
+    "_3": 1,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchModifySoulcore",
+    "Name": "Soul Core Infuser",
+    "Description": "Modifies a [SoulCore|Soul Core] unpredictably, with a chance to destroy it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow1x1",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCoreTablet"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Corrupt Tablet",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionCorruptTablet"
+    },
+    "_2": 1,
+    "_3": 1,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchCorruptTablet",
+    "Name": "Corrupted Precursor Machine",
+    "Description": "Modifies a [Tablet|Tablet] unpredictably",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow1x1",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCoreTablet"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Mutate Unique",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionMutateUnique"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchMutateUnique",
+    "Name": "Morphology Mechanism",
+    "Description": "Replaces up to 2 modifiers on a [Corrupted] [UniqueCulture|Vaal Unique]\nReplaces other [ItemRarity|Uniques] with a Corrupted Unique of the same Item Class",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchUnique"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Weapon or Armour Quality Low",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionWeaponOrArmourQualityLow"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon1",
+    "Name": "Forging Workbench",
+    "Description": "Greatly improves the [Quality|quality] of a [MartialWeapon|Martial Weapon], [CasterWeapon|Caster Weapon] or [EquipArmour|Armour]",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Weapon or Armour Quality Mid",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddEquipmentSocket"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon2",
+    "Name": "Forging Mechanism",
+    "Description": "Adds an [Augment] Socket to a [MartialWeapon|Martial Weapon], wand, staff or Armour",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "ArmourQualityHigh",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionWeaponOrArmourQualityHigh"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon3",
+    "Name": "Masterwork Forge",
+    "Description": "Improves the [Quality|quality] of an [EquipArmour|Armour],\nexceeding maximum quality by up to 10% with a chance of [Corrupted|Corrupting] it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "WeaponQualityHigh",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionMartialWeaponQuality"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon3",
+    "Name": "Masterwork Forge",
+    "Description": "Improves the [Quality|quality] of a [MartialWeapon|Martial Weapon],\nexceeding maximum quality by up to 10% with a chance of [Corrupted|Corrupting] it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "CasterQualityHigh",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionCasterWeaponQuality"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon3",
+    "Name": "Masterwork Forge",
+    "Description": "Improves the [Quality|quality] of a wand, staff or sceptre,\nexceeding maximum quality by up to 10% with a chance of [Corrupted|Corrupting] it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "JewelleryQualityHigh",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionJewelleryQuality"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon3",
+    "Name": "Masterwork Forge",
+    "Description": "Improves the [Quality|quality] of a ring or amulet,\nexceeding maximum quality by up to 10% with a chance of [Corrupted|Corrupting] it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Weapon or Armour Quality High Multiple",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionWeaponOrArmourQualityHigh"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityWeapon4",
+    "Name": "Triumphant Forge",
+    "Description": "Improves the [Quality|quality] of a [MartialWeapon|Martial Weapon], [CasterWeapon|Caster Weapon] or [EquipArmour|Armour] above 20% with a chance of [Corrupted|Corrupting] it",
+    "_7": true,
+    "_8": 3,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Extract All Socketables",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionExtractAllSocketablesBench"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchExtract",
+    "Name": "Extraction Workbench",
+    "Description": "Destroys an [Equipment] item, returning any [Augment|Augments] socketed in it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchSocketIncubatorGem"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Gem Quality Low",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddSkillGemSocket3"
+    },
+    "_2": 1,
+    "_3": 1,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityGem1",
+    "Name": "Gemcutting Workbench",
+    "Description": "Sets a Skill Gem to have 3 Support Gem Sockets",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow1x1",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchSocketIncubatorGem"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Gem Quality Mid",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyIncursionBetterGemQuality"
+    },
+    "_2": 1,
+    "_3": 1,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchQualityGem2",
+    "Name": "Gemcutting Mechanism",
+    "Description": "Greatly improves the [Quality|quality] of a Skill Gem",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow1x1",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchSocketIncubatorGem"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "Act3Corruption",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyCorrupt"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchCampaignCorrupt",
+    "Name": "Corruption Altar",
+    "Description": "Modifies an item unpredictably and [Corrupted|Corrupts] it",
+    "_7": false,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCorrupt"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "NormalCorrupt",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyCorrupt"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchCorrupt",
+    "Name": "Corruption Altar",
+    "Description": "Modifies an item unpredictably and [Corrupted|Corrupts] it",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchCorrupt"
+    },
+    "CanTakeCurrency": true
+  },
+  {
+    "Id": "CampaignCraftExalt",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchExalted",
+    "Name": "Exalted Workbench",
+    "Description": "Augments a [ItemRarity|Rare] [Equipment] item with a new random modifier",
+    "_7": false,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  },
+  {
+    "Id": "CampaignCraftRegal",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchRegal",
+    "Name": "Regal Workbench",
+    "Description": "Upgrades a [ItemRarity|Magic] [Equipment] item to a [ItemRarity|Rare] item, adding 1 modifier",
+    "_7": false,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  },
+  {
+    "Id": "CampaignCraftAlchemy",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchAlchemy",
+    "Name": "Alchemy Workbench",
+    "Description": "Upgrades a [ItemRarity|Normal] or [ItemRarity|Magic] [Equipment] item to a [ItemRarity|Rare] item with 4 random modifiers",
+    "_7": false,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  },
+  {
+    "Id": "CampaignCraftExaltPast",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchExalted",
+    "Name": "Pristine Exalted Workbench",
+    "Description": "Augments a [ItemRarity|Rare] item with a new random modifier",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  },
+  {
+    "Id": "CampaignCraftRegalPast",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchRegal",
+    "Name": "Pristine Regal Workbench",
+    "Description": "Upgrades a [ItemRarity|Magic] item to a [ItemRarity|Rare] item, adding 1 modifier",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  },
+  {
+    "Id": "CampaignCraftAlchemyPast",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+    },
+    "_2": 2,
+    "_3": 4,
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchAlchemy",
+    "Name": "Pristine Alchemy Workbench",
+    "Description": "Upgrades a [ItemRarity|Normal] or [ItemRarity|Magic] item to a [ItemRarity|Rare] item with 4 random modifiers",
+    "_7": true,
+    "_8": 1,
+    "GlowIcon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/Benches/IncursionBenchGlow2x4",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionBenchWeaponArmour"
+    },
+    "CanTakeCurrency": false
+  }
+]

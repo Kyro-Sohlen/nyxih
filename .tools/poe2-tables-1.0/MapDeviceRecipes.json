@@ -1,0 +1,352 @@
+[
+  {
+    "Id": "ReliquaryWorldDrop",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyWorldDrop"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryBreach",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyBreach"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryUltimatum",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyUltimatum"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryRitual",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyRitual"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryDelirium",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyDelirium"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryExpedition",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyExpedition"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryPinnacle",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyPinnacle"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumBase",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumBase"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumRelic2",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumRelic2"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumRelic3",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumRelic3"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumRelic4",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumRelic4"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumRelic5",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumRelic5"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquarySanctumRelic6",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeySanctumRelic6"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  },
+  {
+    "Id": "ReliquaryAzmeriSpirits",
+    "RecipeItems": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/VaultKeyAzmeriSpirits"
+      ]
+    },
+    "WorldAreas": {
+      "TableName": "WorldAreas",
+      "RowIndices": [
+        257
+      ]
+    },
+    "AreaLevel": 0,
+    "_6": 0,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "OpenAchievemnts": [],
+    "_11": false,
+    "Stats": [],
+    "_13": false,
+    "_14": true
+  }
+]

@@ -1,0 +1,508 @@
+[
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHyenaRangerCharacterSkin"
+    },
+    "Tier": 1,
+    "Description": "Head Only",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHyenaRangerCharacterSkin"
+    },
+    "Tier": 2,
+    "Description": "Body Only",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHyenaRangerCharacterSkin"
+    },
+    "Tier": 3,
+    "Description": "Full Body",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Tier": 1,
+    "Description": "Primal",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Tier": 2,
+    "Description": "Vivid",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Tier": 3,
+    "Description": "Wild",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Tier": 4,
+    "Description": "Sacred",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "Tier": 5,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "Tier": 1,
+    "Description": "Primal",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "Tier": 2,
+    "Description": "Vivid",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "Tier": 3,
+    "Description": "Wild",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "Tier": 4,
+    "Description": "Sacred",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "Tier": 5,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "Tier": 1,
+    "Description": "Primal",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "Tier": 2,
+    "Description": "Vivid",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "Tier": 3,
+    "Description": "Wild",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "Tier": 4,
+    "Description": "Sacred",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "Tier": 5,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMoltenForgemasterCharacterSkin"
+    },
+    "Tier": 1,
+    "Description": "Forgemaster",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMoltenForgemasterCharacterSkin"
+    },
+    "Tier": 2,
+    "Description": "Default",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "Tier": 1,
+    "Description": "Primal",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "Tier": 2,
+    "Description": "Vivid",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "Tier": 3,
+    "Description": "Wild",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "Tier": 4,
+    "Description": "Sacred",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "Tier": 5,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRemidusKnightBackAttachment"
+    },
+    "Tier": 1,
+    "Description": "Ground Effects Disabled",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRemidusKnightBackAttachment"
+    },
+    "Tier": 2,
+    "Description": "Ground Effects Enabled",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPlaguebearerBackAttachment"
+    },
+    "Tier": 1,
+    "Description": "Ground Effects Disabled",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPlaguebearerBackAttachment"
+    },
+    "Tier": 2,
+    "Description": "Ground Effects Enabled",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriChargesEffect"
+    },
+    "Tier": 1,
+    "Description": "Azmeri",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriChargesEffect"
+    },
+    "Tier": 2,
+    "Description": "Default",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriChargesEffect"
+    },
+    "Tier": 3,
+    "Description": "Sacred",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriChargesEffect"
+    },
+    "Tier": 4,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDestructionBackAttachment"
+    },
+    "Tier": 1,
+    "Description": "Deactivated",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDestructionBackAttachment"
+    },
+    "Tier": 2,
+    "Description": "Activated",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDestructionBackAttachment"
+    },
+    "Tier": 3,
+    "Description": "Dynamic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 1,
+    "Description": "Basic",
+    "DDSFile": "",
+    "_4": 43,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 2,
+    "Description": "Defeated The Arbiter of Divinity",
+    "DDSFile": "",
+    "_4": 34,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 3,
+    "Description": "Defeated The Arbiter of Ash",
+    "DDSFile": "",
+    "_4": 37,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 4,
+    "Description": "Defeated The Aberration",
+    "DDSFile": "",
+    "_4": 35,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 5,
+    "Description": "Defeated Atziri, the Fell Serpent",
+    "DDSFile": "",
+    "_4": 36,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 6,
+    "Description": "Defeated Xesht, We That Are One",
+    "DDSFile": "",
+    "_4": 38,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 7,
+    "Description": "Defeated The Bodach",
+    "DDSFile": "",
+    "_4": 39,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 8,
+    "Description": "Defeated The Raven Trickster",
+    "DDSFile": "",
+    "_4": 40,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 9,
+    "Description": "Defeated Vessel of Kulemak",
+    "DDSFile": "",
+    "_4": 41,
+    "_5": ""
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "Tier": 10,
+    "Description": "Defeated Sevira, Sovereign of Silas",
+    "DDSFile": "",
+    "_4": 42,
+    "_5": ""
+  }
+]

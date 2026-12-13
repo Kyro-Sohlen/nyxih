@@ -1,0 +1,842 @@
+[
+  {
+    "Event": "Summoned",
+    "_1": -1,
+    "_2": 500,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 2000,
+    "_7": 0
+  },
+  {
+    "Event": "Dismissed",
+    "_1": -1,
+    "_2": 0,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 2000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerDied",
+    "_1": -1,
+    "_2": 1000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 0,
+    "_7": 0
+  },
+  {
+    "Event": "EnterHideout",
+    "_1": -1,
+    "_2": 1000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 0,
+    "_7": 0
+  },
+  {
+    "Event": "EnterHideoutLongCooldown",
+    "_1": -2,
+    "_2": 1000,
+    "_3": 20,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 180000,
+    "_7": 0
+  },
+  {
+    "Event": "Idle3MinuteCooldown",
+    "_1": 0,
+    "_2": 0,
+    "_3": 5,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 180000,
+    "_7": 0
+  },
+  {
+    "Event": "Idle1MinuteCooldown",
+    "_1": 0,
+    "_2": 0,
+    "_3": 5,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 60000,
+    "_7": 0
+  },
+  {
+    "Event": "Idle",
+    "_1": 0,
+    "_2": 0,
+    "_3": 5,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 60000,
+    "_7": 0
+  },
+  {
+    "Event": "KillRareMonster",
+    "_1": -2,
+    "_2": 500,
+    "_3": 5,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 180000,
+    "_7": 0
+  },
+  {
+    "Event": "KillUniqueMonster",
+    "_1": 1,
+    "_2": 500,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 90000,
+    "_7": 0
+  },
+  {
+    "Event": "DropUniqueItem",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropUniqueItemLongCooldown",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 60000,
+    "_7": 0
+  },
+  {
+    "Event": "DropMap",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Map"
+      ]
+    },
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropDivCard",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "DivinationCard"
+      ]
+    },
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropChromatic",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollSocketColours"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropGlassblowers",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyFlaskQuality"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropJewellers",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddSkillGemSocket3"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropChance",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeRandomly"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropFusing",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollSocketLinks"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropScouring",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyConvertToNormal"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropAlchemy",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeToRare"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropChisel",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyMapQuality"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropRegret",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyPassiveRefund"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropChaos",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropRegal",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropGemcutters",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyGemQuality"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropBlessed",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollImplicit"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropDivine",
+    "_1": 3,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyModValues"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropExalted",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToRare"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropEternal",
+    "_1": 3,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyImprintOrb"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropAnnulment",
+    "_1": 1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRemoveMod"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropMirror",
+    "_1": -1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyDuplicate"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropLegionMarakethEmblem",
+    "_1": 4,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/CurrencyLegionFragmentMaraketh"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "DropLegionTemplarEmblem",
+    "_1": 4,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/MapFragments/CurrencyLegionFragmentTemplar"
+      ]
+    },
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterTown",
+    "_1": -1,
+    "_2": 1000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 0,
+    "_7": 0
+  },
+  {
+    "Event": "LevelUp",
+    "_1": 2,
+    "_2": 600,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 2
+  },
+  {
+    "Event": "LoggedInWithPetEquipped",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterPinnacleBossFight",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterMap",
+    "_1": 1,
+    "_2": 200,
+    "_3": 50,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterUnvisitedMapForTheFirstTimeThisLeague",
+    "_1": -2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterHideoutFirstTimeThisLoginSession",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillPinnacleBoss",
+    "_1": 4,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerPerformedCraft",
+    "_1": -1,
+    "_2": 200,
+    "_3": 2,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 30000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerPerformed6LinkOrChanceUnique",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerRevived",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerRevivedGreaterOrEqual200Times",
+    "_1": 2,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PartyMemberDied",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerToPlayerTradeCompletedReceivedItem",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerToPlayerTradeCompletedPaidForItem",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerToPlayerTradeCompleted",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "AnotherPlayerEnteredOurHideout",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAnotherPlayersHideout",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillActBoss",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillAct5PlusActBoss",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillAct6PlusActBoss",
+    "_1": 0,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerOfferedMultipleQuestRewardChoices",
+    "_1": -1,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 20000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterLioneyesWatch",
+    "_1": 2,
+    "_2": 5000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct2",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct3",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct4",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct5",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct6",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct7",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct8",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct9",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct10",
+    "_1": 1,
+    "_2": 12000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillNonActPantheonBoss",
+    "_1": 2,
+    "_2": 200,
+    "_3": 40,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerReturnedToHideout",
+    "_1": 3,
+    "_2": 1000,
+    "_3": 50,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "PlayerReturnedToHideoutAfterDeath",
+    "_1": 3,
+    "_2": 1000,
+    "_3": 50,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "MapPortalsOpened",
+    "_1": 1,
+    "_2": 200,
+    "_3": 50,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "EnterAct1Coast",
+    "_1": 1,
+    "_2": 3000,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "Bored",
+    "_1": 3,
+    "_2": 200,
+    "_3": 100,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 1000,
+    "_7": 0
+  },
+  {
+    "Event": "KillNormalMonster",
+    "_1": 0,
+    "_2": 200,
+    "_3": 30,
+    "BaseItemTypeKey": [],
+    "ItemClass": [],
+    "RepeatCooldown": 180000,
+    "_7": 0
+  }
+]

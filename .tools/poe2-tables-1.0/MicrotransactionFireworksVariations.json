@@ -1,0 +1,90 @@
+[
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworks"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX.ao",
+    "_2": true
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksSingapore"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_SG.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksRedWhiteBlue"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_TW.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksGore"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/Gore/gorefireworksMTX.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionArcticAurora"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/arctic_aurora/arcticAurora.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksBrazil"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_BR.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksSoulercoaster"
+    },
+    "AOFile": "Metadata/Effects/misc/darksoulercoaster/rig.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireworksClassic"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_Classic.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHallowedFireworks"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_halloween.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFrigidFireworks"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_frigid.ao",
+    "_2": false
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionLovelyFireworks"
+    },
+    "AOFile": "Metadata/Effects/Microtransactions/Misc/fireworks/fireworksMTX_valentine.ao",
+    "_2": false
+  }
+]

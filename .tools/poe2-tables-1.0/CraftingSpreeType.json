@@ -1,0 +1,462 @@
+[
+  {
+    "Id": "AltSpam",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyPassiveRefund",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      200,
+      100,
+      1,
+      3,
+      20,
+      1
+    ],
+    "ItemClass": [],
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Item",
+    "_6": 1
+  },
+  {
+    "Id": "Essences",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic2",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      20,
+      4,
+      4,
+      4,
+      4,
+      4,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Map",
+        "Jewel",
+        "AbyssJewel",
+        "FishingRod"
+      ]
+    },
+    "_4": true,
+    "Text": "<whiteitem>{Normal} Essence craftable Item",
+    "_6": 1
+  },
+  {
+    "Id": "ChaosSpam",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare2",
+        "Metadata/Items/Currency/CurrencyRerollRare3",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyPassiveRefund",
+        "Metadata/Items/Currency/CurrencyUpgradeRandomly",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      200,
+      6,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": [],
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Item",
+    "_6": 1
+  },
+  {
+    "Id": "ExaltAnnul",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRare2",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyPassiveRefund",
+        "Metadata/Items/Currency/CurrencyUpgradeRandomly",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      100,
+      100,
+      5,
+      5,
+      1
+    ],
+    "ItemClass": [],
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Item",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeShieldCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "TowerShield"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Shield",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeBeltCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Belt"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Belt",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeGloveCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Gloves"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Gloves item",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeBodyArmourCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Body Armour"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Body Armour",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeHelmetCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Helmet"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Helmet",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeRingCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Ring"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Ring",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeBootsCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Boots"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Boots item",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeWeaponCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "One Hand Sword",
+        "Two Hand Sword",
+        "One Hand Axe",
+        "Two Hand Axe",
+        "One Hand Mace",
+        "Two Hand Mace",
+        "Bow",
+        "Wand",
+        "Staff",
+        "Sceptre",
+        "Dagger",
+        "Warstaff",
+        "Claw",
+        "FishingRod"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Weapon",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeAmuletCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyArmourQuality",
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      1,
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Amulet"
+      ]
+    },
+    "_4": false,
+    "Text": "<whiteitem>{Normal} Amulet",
+    "_6": 1
+  },
+  {
+    "Id": "HardModeJewelCraft",
+    "CurrencyItem": {
+      "TableName": "CurrencyItems",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyMagicQuality",
+        "Metadata/Items/Currency/CurrencyDuplicate",
+        "Metadata/Items/Currency/CurrencyHinekorasLock",
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAtlasPassiveRefund"
+      ]
+    },
+    "CurrencyCount": [
+      20,
+      20,
+      1,
+      20,
+      20,
+      1
+    ],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Jewel",
+        "AbyssJewel"
+      ]
+    },
+    "_4": false,
+    "Text": "<magicitem>{Magic} Jewel",
+    "_6": 2
+  }
+]

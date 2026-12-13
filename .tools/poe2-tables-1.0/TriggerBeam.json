@@ -1,0 +1,2988 @@
+[
+  {
+    "_0": 0,
+    "_1": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "IncursionNovasoulMassTriggerBeam"
+      ]
+    },
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "IncursionNovasoulTriggerBeam"
+      ]
+    },
+    "_3": [
+      7
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisBossTriggerBeam"
+      ]
+    },
+    "_3": [
+      71
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 2,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LegionKaruiSergeantSnipeBeam"
+      ]
+    },
+    "_3": [
+      66
+    ],
+    "_4": true,
+    "_5": 1,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 3,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AtlasExileBoss1SpammableBeam"
+      ]
+    },
+    "_3": [
+      50
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 10,
+    "_7": 4,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 4,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AtlasExileBoss1SpammableBeam"
+      ]
+    },
+    "_3": [
+      75
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 5,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionModBeam"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 6,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionModBeamFire"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 7,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionModBeamCold"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 8,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionModBeamLightning"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 9,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionNoodleBeam1",
+        "AfflictionNoodleBeam2",
+        "AfflictionNoodleBeam3",
+        "AfflictionNoodleBeam4",
+        "AfflictionNoodleBeam5",
+        "AfflictionNoodleBeam6"
+      ]
+    },
+    "_3": [
+      36,
+      66,
+      67,
+      57,
+      55,
+      68,
+      54,
+      51
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 15,
+    "_7": 14,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 6,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 10,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionBossLightningBeam1",
+        "AfflictionBossLightningBeam2",
+        "AfflictionBossLightningBeam3",
+        "AfflictionBossLightningBeam4",
+        "AfflictionBossLightningBeam5"
+      ]
+    },
+    "_3": [
+      49
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 30,
+    "_7": 25,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 11,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AfflictionBossLightningBeam6",
+        "AfflictionBossLightningBeam7",
+        "AfflictionBossLightningBeam8",
+        "AfflictionBossLightningBeam9",
+        "AfflictionBossLightningBeam10"
+      ]
+    },
+    "_3": [
+      53
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 30,
+    "_7": 25,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 12,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HarvestSquidNoodleBeam1",
+        "HarvestSquidNoodleBeam2",
+        "HarvestSquidNoodleBeam3",
+        "HarvestSquidNoodleBeam4"
+      ]
+    },
+    "_3": [
+      44,
+      45,
+      48,
+      49
+    ],
+    "_4": false,
+    "_5": 2,
+    "_6": 10,
+    "_7": 22,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 13,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BarghestTailLaserBeam"
+      ]
+    },
+    "_3": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 14,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistTemplarCasterBallLightningBeam"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": false,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 15,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistCultistSummonedPylonBeam"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 16,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistRobotBossMagneticTendrils"
+      ]
+    },
+    "_3": [
+      35
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 17,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistRobotBossMagneticTendrils"
+      ]
+    },
+    "_3": [
+      37
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 18,
+    "_1": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistRobotBossAimBeam"
+      ]
+    },
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistRobotBossBlastBeam"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 200,
+    "_9": true,
+    "_10": [
+      1
+    ],
+    "_11": true,
+    "_12": 5,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 19,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualDischargeBeamFire"
+      ]
+    },
+    "_3": [
+      16
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 20,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualDischargeBeamCold"
+      ]
+    },
+    "_3": [
+      17
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 21,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualDischargeBeamLightning"
+      ]
+    },
+    "_3": [
+      18
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 22,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MavenMapBeamOrb"
+      ]
+    },
+    "_3": [
+      1
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      1
+    ],
+    "_11": true,
+    "_12": 7,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 23,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HellscapePaleEliteCasterBeam"
+      ]
+    },
+    "_3": [
+      29
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 8,
+    "_7": 3,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 24,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HellscapePaleEliteCasterBeam"
+      ]
+    },
+    "_3": [
+      26
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 8,
+    "_7": 3,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 25,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CarrionWingScreechBeam"
+      ]
+    },
+    "_3": [
+      36
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 4,
+    "_7": 2,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 26,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumPaleEliteCasterBeam"
+      ]
+    },
+    "_3": [
+      29
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 8,
+    "_7": 3,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 27,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumPaleEliteCasterBeam"
+      ]
+    },
+    "_3": [
+      26
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 8,
+    "_7": 3,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 28,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumLyciaTrackingBeam"
+      ]
+    },
+    "_3": [
+      83
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 40,
+    "_7": 15,
+    "_8": 70,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 5,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1000,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AsalaLightningBeamGround"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_melee_trail_02"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1001,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AsalaLightningBeam"
+      ]
+    },
+    "_3": [
+      54
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      1
+    ],
+    "_11": true,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1002,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RibratteBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [
+      "stick_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1003,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AsalaLightningBeam"
+      ]
+    },
+    "_3": [
+      49
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      1
+    ],
+    "_11": true,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1004,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DesertBatBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 15,
+    "_7": 6,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "top_jaw"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1005,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PerennialKingBallBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 3,
+    "_6": 5,
+    "_7": 3,
+    "_8": 70,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "R_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1006,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BeetleBossFrontLaser"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 3,
+    "_13": false,
+    "_14": [
+      "eye_laser"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1007,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BeetleBossSideLaser"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "back_laser"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1008,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BeetleBossSideLaser"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "left_laser"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1009,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BeetleBossSideLaser"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "right_laser"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1010,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HellscapePaleEliteCasterBeam"
+      ]
+    },
+    "_3": [
+      36
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 4,
+    "_7": 2,
+    "_8": 120,
+    "_9": false,
+    "_10": [
+      1
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1011,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalConstructPyramidBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [],
+    "_11": true,
+    "_12": 3,
+    "_13": false,
+    "_14": [
+      "aux_window1",
+      "aux_window2",
+      "aux_window3",
+      "aux_window4"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1012,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalConstructPyramidBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 3,
+    "_13": false,
+    "_14": [
+      "aux_fx_pipe_dir"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1013,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ManOWarLightningTendrils"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 6,
+    "_13": true,
+    "_14": [
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1014,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ManOWarLightningTendrils"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 6,
+    "_13": true,
+    "_14": [
+      "R_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1015,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CaptainRothMinionBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "skull_1",
+      "skull_2",
+      "skull_3",
+      "skull_4",
+      "skull_5",
+      "skull_6",
+      "skull_7",
+      "skull_8"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1016,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "Cocoons3HornOrbBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "central_horn_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1017,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RootedGuy5Beam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [
+      "head_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1018,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CocoonLightningTendrils"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "R_Weapon",
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1019,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualDischargeBeamCold"
+      ]
+    },
+    "_3": [
+      10,
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [],
+    "_11": true,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1020,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalStatueBossInvisBeam"
+      ]
+    },
+    "_3": [
+      0
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      0
+    ],
+    "_11": true,
+    "_12": 4,
+    "_13": true,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1021,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PrisonerBossBloodTendrilBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 10,
+    "_7": 5,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": true,
+    "_14": [
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1022,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalPyramidBeamAttack"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 4,
+    "_13": false,
+    "_14": [
+      "aux_fx_pipe_dir"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1023,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RustKingBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "R_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1024,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FallenGodCrawlerLightning"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "focus_fire"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1025,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TwigMonsterPodBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 60,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 1,
+    "_13": false,
+    "_14": [
+      "R_Weapon",
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1026,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SilentSpiresApparitionLightningTendrils"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_R_bot_Weapon",
+      "aux_L_bot_Weapon",
+      "aux_R_top_Weapon",
+      "aux_L_top_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1027,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumHazardBeam"
+      ]
+    },
+    "_3": [
+      14
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1028,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumHazardBeam"
+      ]
+    },
+    "_3": [
+      13
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1029,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumHazardBeam"
+      ]
+    },
+    "_3": [
+      16
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1030,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanctumHazardBeam"
+      ]
+    },
+    "_3": [
+      15
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1031,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamPrimal"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1032,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamWild"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1033,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamWild"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1034,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamWild"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1035,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamVivid"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1036,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamPrimal"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1037,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamVivid"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1038,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamVivid"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1039,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamSacred"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1040,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "EzomyteReaperLightningBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 3,
+    "_13": true,
+    "_14": [
+      "chest_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1041,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ExcavatorSceptreErraticBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 6,
+    "_13": true,
+    "_14": [
+      "FX_Socket"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1042,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ThunderBirdLightningBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 6,
+    "_13": true,
+    "_14": [
+      "R_clavicle_jntBnd",
+      "L_clavicle_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1043,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CaptainSandStormMinionBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "skull_1",
+      "skull_2",
+      "skull_3",
+      "skull_4",
+      "skull_5",
+      "skull_6",
+      "skull_7",
+      "skull_8"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1044,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OverlordBarrageBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1045,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalStatueBossInvisBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 10,
+    "_13": false,
+    "_14": [
+      "aux_beam_01"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1046,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PhantasmalEyeBeamPlayerMinion"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 40,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "eye_ribbon_jntBnd_1"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1047,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AbyssCocoonLightning"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "R_Weapon",
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1048,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AbyssCocoonLightning"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 80,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "R_Weapon",
+      "L_Weapon"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1049,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AbyssCarrionWingBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 4,
+    "_7": 2,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 5,
+    "_13": false,
+    "_14": [
+      "jaw_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1050,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "Scientist1StormOrbBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [
+      0
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "sphere_01"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1051,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiteMinionLightningBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1052,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuStormcallBeam"
+      ]
+    },
+    "_3": [],
+    "_4": false,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_R_Weapon_attachment_jntBnd_02"
+    ],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1053,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BrequelChayulaSkillAilithBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      8
+    ],
+    "_11": true,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1054,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BrequelSiphonAuraBeamNoDelay"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      8
+    ],
+    "_11": true,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1055,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamPrimal"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1056,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaser"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": false,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_R_Weapon_attachment_jntBnd_02"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1057,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaserBounceCold"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1058,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaserBounceFire"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1059,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaserBounceLightning"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1060,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaserBouncePoison"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1061,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuRefractionLaserBounceChaos"
+      ]
+    },
+    "_3": [
+      2
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 170,
+    "_9": true,
+    "_10": [
+      2
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1062,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CorruptionProcessorChaosBeam"
+      ]
+    },
+    "_3": [
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1063,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CorruptionProcessorIceBeam"
+      ]
+    },
+    "_3": [
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "_4": false,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1064,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PrecursorCannisterArc"
+      ]
+    },
+    "_3": [
+      22
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 20,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1065,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PrecursorCentipedeArc"
+      ]
+    },
+    "_3": [
+      4
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": true
+  },
+  {
+    "_0": 1066,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PrecursorCentipedeArc"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [
+      8
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_line_01"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1067,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DeliriumEliteFuryComboBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_eye_offset"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1068,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamPrimal"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1069,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuMinionTentacleBeam"
+      ]
+    },
+    "_3": [
+      1
+    ],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1070,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MonsterModFireBeacon"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1071,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MonsterModColdBeacon"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1072,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MonsterModLightningBeacon"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 0,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1073,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LieutenantArcherLightningRodArc"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 1,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1074,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PhantasmalEyeBeamBeast"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 2,
+    "_6": 0,
+    "_7": 0,
+    "_8": 40,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": true,
+    "_14": [
+      "eye_jntBnd_10"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1075,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DwarvenBossSmokeSpawnBeam"
+      ]
+    },
+    "_3": [
+      51
+    ],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [
+      0
+    ],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1076,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpiritSpawnBeamWildUnique"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1077,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FleshOvermindEyeBlastBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 3,
+    "_13": true,
+    "_14": [
+      "eye_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1078,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpookyFireWraithBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 2,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "spine_2_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1079,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "JadeTotemVolatileSummonBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_head_attach"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1080,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "JadeTotemVolatileSummonBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": false,
+    "_14": [
+      "aux_head_attach"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1081,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SeedpodDoryaniBuffBeam"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": true,
+    "_10": [],
+    "_11": true,
+    "_12": 0,
+    "_13": false,
+    "_14": [
+      "spores_jntBnd"
+    ],
+    "_15": [],
+    "_16": false
+  },
+  {
+    "_0": 1082,
+    "_1": [],
+    "_2": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DoryaniColossusSplitBeamInvisible"
+      ]
+    },
+    "_3": [],
+    "_4": true,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 120,
+    "_9": false,
+    "_10": [],
+    "_11": false,
+    "_12": 2,
+    "_13": true,
+    "_14": [
+      "aux_laser_01"
+    ],
+    "_15": [],
+    "_16": false
+  }
+]

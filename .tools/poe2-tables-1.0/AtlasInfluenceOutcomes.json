@@ -1,0 +1,362 @@
+[
+  {
+    "Id": "CrusaderPacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CrusaderPacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CrusaderPacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "EyriePacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "EyriePacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "EyriePacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "BasiliskPacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "BasiliskPacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "BasiliskPacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "AdjudicatorPacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "AdjudicatorPacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "AdjudicatorPacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CrusaderDaemons1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "EyrieDaemons1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "BasiliskDaemons1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "AdjudicatorDaemons1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CrusaderSpawnMonsterOnKill",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "ON_KILL"
+    }
+  },
+  {
+    "Id": "EyrieAmbushFromSky",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "BasiliskSpawnVipers",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "AdjudicatorAmbushFromPortal",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CrusaderEmpoweredBoss",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "EMPOWERED_BOSS"
+    }
+  },
+  {
+    "Id": "EyrieEmpoweredBoss",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "EMPOWERED_BOSS"
+    }
+  },
+  {
+    "Id": "BasiliskEmpoweredBoss",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "EMPOWERED_BOSS"
+    }
+  },
+  {
+    "Id": "AdjudicatorEmpoweredBoss",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "EMPOWERED_BOSS"
+    }
+  },
+  {
+    "Id": "Orion1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "AWAKENER"
+    }
+  },
+  {
+    "Id": "TangleInitialPacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "INITIAL_PACKS"
+    }
+  },
+  {
+    "Id": "TangleInitialPacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "INITIAL_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks4",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks5",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks6",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks7",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "TanglePacks8",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFireInitialPacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "INITIAL_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFireInitialPacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "INITIAL_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks1",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks2",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks3",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks4",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks5",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks6",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks7",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  },
+  {
+    "Id": "CleansingFirePacks8",
+    "_1": 100,
+    "Type": {
+      "TableName": "AtlasInfluenceOutcomeTypes",
+      "Id": "MONSTER_PACKS"
+    }
+  }
+]

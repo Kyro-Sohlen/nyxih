@@ -1,0 +1,54 @@
+[
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "SHAPER"
+    }
+  },
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "ELDER"
+    }
+  },
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "CRUSADER"
+    },
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasExiles/AddModToRareCrusader"
+    }
+  },
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "EYRIE"
+    },
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasExiles/AddModToRareRedeemer"
+    }
+  },
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "BASILISK"
+    },
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasExiles/AddModToRareHunter"
+    }
+  },
+  {
+    "Influence": {
+      "TableName": "InfluenceTypes",
+      "Id": "ADJUDICATOR"
+    },
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/AtlasExiles/AddModToRareWarlord"
+    }
+  }
+]

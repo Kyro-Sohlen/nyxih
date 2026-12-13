@@ -1,0 +1,127 @@
+[
+  {
+    "Id": "Generic",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Currency",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Uniques",
+    "MinLevel": 6,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Gems",
+    "MinLevel": 5,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Maps",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Trinkets",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Armour",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Weapon",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Essences",
+    "MinLevel": 1,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Fragments",
+    "MinLevel": 36,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Scarabs",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Labyrinth",
+    "MinLevel": 33,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "DivinationCards",
+    "MinLevel": 40,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Abyss",
+    "MinLevel": 46,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Harbinger",
+    "MinLevel": 34,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Breach",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Fossils",
+    "MinLevel": 34,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Legion",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Blight",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Metamorphosis",
+    "MinLevel": 0,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Expedition",
+    "MinLevel": 46,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Heist",
+    "MinLevel": 46,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Ritual",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Delirium",
+    "MinLevel": 45,
+    "MaxLevel": 100
+  },
+  {
+    "Id": "Sentinel",
+    "MinLevel": 68,
+    "MaxLevel": 100
+  }
+]

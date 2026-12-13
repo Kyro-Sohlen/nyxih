@@ -1,0 +1,170 @@
+[
+  {
+    "Id": "MapBoss",
+    "ObjectiveText": "Defeat the [MapBoss|Map Boss]",
+    "CompletionText": "[MapBoss|Map Boss] Defeated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentMapBoss"
+  },
+  {
+    "Id": "CorruptedNexus",
+    "ObjectiveText": "Defeat the [CorruptedBoss|Corrupted Boss]",
+    "CompletionText": "[CorruptedNexus|Corrupted Nexus] Cleansed",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruptionNexus"
+  },
+  {
+    "Id": "Checkpoints",
+    "ObjectiveText": "Activate all [CheckpointMaps|Checkpoints]",
+    "CompletionText": "All [CheckpointMaps|Checkpoints] Activated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCheckpoint"
+  },
+  {
+    "Id": "RareMonsters",
+    "ObjectiveText": "Defeat all Rare Monsters",
+    "CompletionText": "All Rare Monsters Defeated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentRareMonster"
+  },
+  {
+    "Id": "Breach",
+    "ObjectiveText": "Open all [ContainsBreach|Unstable Breaches]",
+    "CompletionText": "All [ContainsBreach|Unstable Breaches] Opened",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentBreach",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 29
+    }
+  },
+  {
+    "Id": "Expedition",
+    "ObjectiveText": "Complete the [ContainsExpedition|Kalguuran Expedition]",
+    "CompletionText": "[ContainsExpedition|Expedition] Complete",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentExpedition",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 576
+    }
+  },
+  {
+    "Id": "Delirium",
+    "ObjectiveText": "Activate the [ContainsDelirium|Delirium Mirror]",
+    "CompletionText": "[ContainsDelirium|Delirium] Mirror Activated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentDelirium",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 211
+    }
+  },
+  {
+    "Id": "Ritual",
+    "ObjectiveText": "Complete all [ContainsRitual|Ritual Altars]",
+    "CompletionText": "All [ContainsRitual|Rituals] Complete",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentRitual",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 568
+    }
+  },
+  {
+    "Id": "Abyss",
+    "ObjectiveText": "Complete all [ContainsAbyss|Abysses]",
+    "CompletionText": "All [ContainsAbyss|Abysses] Complete",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyss",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 889
+    }
+  },
+  {
+    "Id": "AbyssDepths",
+    "ObjectiveText": "Complete the Abyssal Depths",
+    "CompletionText": "Abyssal Depths Complete",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyssalDepths"
+  },
+  {
+    "Id": "Shrines",
+    "ObjectiveText": "Activate all [Shrine|Shrines]",
+    "CompletionText": "All [Shrine|Shrines] Activated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentShrine",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "Strongboxes",
+    "ObjectiveText": "Open all [Strongbox|Strongboxes]",
+    "CompletionText": "All [Strongbox|Strongboxes] Opened",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentStrongBox",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 813
+    }
+  },
+  {
+    "Id": "Essences",
+    "ObjectiveText": "Free all [Essence|Essence] Monsters",
+    "CompletionText": "All [Essence|Essence] Monsters Freed",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentEssence",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 27
+    }
+  },
+  {
+    "Id": "RogueExiles",
+    "ObjectiveText": "Defeat all [RogueExile|Rogue Exiles]",
+    "CompletionText": "All [RogueExile|Rogue Exiles] Defeated",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentRogueExile",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 854
+    }
+  },
+  {
+    "Id": "AzmeriSpirits",
+    "ObjectiveText": "Complete all [AzmeriSpirit|Azmeri Spirits]",
+    "CompletionText": "All [AzmeriSpirit|Azmeri Spirits] Completed",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAzmeriSpirit",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 836
+    }
+  },
+  {
+    "Id": "StoneCircles",
+    "ObjectiveText": "Complete all [StoneSummoningCircle|Summoning Circles]",
+    "CompletionText": "All [StoneSummoningCircle|Summoning Circles] Completed",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentStoneCircle",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 814
+    }
+  },
+  {
+    "Id": "Incursion",
+    "ObjectiveText": "Energise the [ContainsIncursion|Vaal Beacons]",
+    "CompletionText": "[ContainsIncursion|Vaal Beacons] Energised",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentIncursion",
+    "MiniMapIcon": {
+      "TableName": "MinimapIcons",
+      "RowIndex": 37
+    }
+  },
+  {
+    "Id": "Expedition2",
+    "ObjectiveText": "Collect the [ContainsExpedition2|Verisium Remnants]",
+    "CompletionText": "All [ContainsExpedition2|Verisium Remnants] Collected",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentExpeditionRemnant"
+  },
+  {
+    "Id": "Breach2",
+    "ObjectiveText": "Complete all [ContainsBreach|Breach Hives]",
+    "CompletionText": "All [ContainsBreach|Breach Hives] Completed",
+    "ContentIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentBreach"
+  },
+  {
+    "Id": "Conquerors",
+    "ObjectiveText": "",
+    "CompletionText": "",
+    "ContentIcon": ""
+  }
+]

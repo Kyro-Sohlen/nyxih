@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "PrimaryVisuals",
+    "Type": "Skill Gem Effect",
+    "_2": 10000
+  },
+  {
+    "Id": "TotemSkin",
+    "Type": "Totem Skin",
+    "_2": 0
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "Tier1",
+    "FrameImage": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameBlue",
+    "FrameHighlight": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameBlueHighlight"
+  },
+  {
+    "Id": "Tier2",
+    "FrameImage": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameRed",
+    "FrameHighlight": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameRedHighlight"
+  },
+  {
+    "Id": "Tier3",
+    "FrameImage": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameYellow",
+    "FrameHighlight": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameYellowHighlight"
+  },
+  {
+    "Id": "Tier4",
+    "FrameImage": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameTier4",
+    "FrameHighlight": "Art/2DArt/UIImages/InGame/Harvest/RewardUIEnergyFrameTier4Highlight"
+  }
+]

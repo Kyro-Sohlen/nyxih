@@ -1,0 +1,7043 @@
+[
+  {
+    "Id": "ChargeEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceMonster",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_nosound",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyMonster",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_nosound",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerMonster",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_nosound",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceElder",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnduranceChargeElderVariation"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyElder",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyChargeElderVariation"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerElder",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeElderVariation"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerAlternate",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeVariant"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyBloodDance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyChargeBloodDanceVariation"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzySuper",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SuperFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeSpirit",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssSpiritCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeSiphoning",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SiphoningCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeVoid",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterVoidArrow"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeDivine",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SynthesisDivineCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeInspiration",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InspirationCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeBrutal",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterBrutalCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeAffliction",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterAfflictionCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeAbsorption",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterAbsorptionCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BloodlinesChargeZeal",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodlinesZealCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BloodlinesChargeVigor",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodlinesVigourCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseTemporalChains",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TemporalChainsOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseTemporalChainsNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TemporalChainsOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "IzaroTemporalChains",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroTemporalChainsOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "IzaroDeathTemporalChains",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroDeathTemporalChainsOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseEnfeeble",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnfeebleOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseVulnerability",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VulnerabilityOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "IzaroVulnerabilityOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroVulnerabilityOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "IzaroDeathVulnerabilityOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroDeathVulnerabilityOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseElementalWeakness",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ElementalWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "IzaroElementalWeaknessOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroElementalWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "IzaroDeathElementalWeaknessOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "IzaroDeathElementalWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseFireWeakness",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FireWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseColdWeakness",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseLightningWeakness",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseChaosWeakness",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChaosWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CursePunishment",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PunishmentOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseSilence",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SilenceOrb"
+    },
+    "_2": [
+      100
+    ],
+    "_3": [
+      "orb_idle"
+    ],
+    "_4": "orb_finish",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseWarlordsMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WarlordsMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseSnipersMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ProjectileWeaknessOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CursePoachersMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PoachersMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseAlchemistsMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "AlchemistsMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseRepulsion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "Repulsion"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "FlaskCurseImmunity",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FlaskCurseImmune"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "DoedreRedOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DoedreRedOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "DoedreGreenOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DoedreGreenOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "DoedrePurpleOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DoedrePurpleOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrinePlus",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolPlus"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineFist",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolFist"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineSword",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolSword"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineWing",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolWing"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineThorns",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolThorns"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineFire",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolFire"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineLightning",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolLightning"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineArc",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolArc"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineCold",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolCold"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineSmoke",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolSmoke"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineMassive",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolMassive"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineShield",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolShield"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineResistance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolResistance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineGodMode",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolGodMode"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineEchoing",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolEchoing"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineCurse",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolCurse"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineSkeletons",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolSkeletons"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineResonating",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolResonating"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Blind",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BlindOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BlindOrbSand",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SandBlindOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CorruptedBloodNonPlayer",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CorruptedBlood"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CorruptedBloodHeritageNonPlayer",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CorruptedBloodHeritage"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CorruptedBloodPlayer",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CorruptedBloodPlayer"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CorruptedBloodHeritagePlayer",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CorruptedBloodHeritagePlayer"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Stun",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "StunOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Debilitate",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DebilitateDebuff"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "DebilitateCelestial",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DebilitateDebuffCelestial"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Maleditction",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MaledictionDebuff"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "TormentTouched",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TormentTouched"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "PietysRage",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PietysRageOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Bonespire",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BonespireOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "AtlasAdjudicatorCharges",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "AtlasAdjudicatorCharges"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "SeaWitchScreechOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SeaWitchScreechOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "RighteousFireOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "RighteousFireOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ViperStrikeOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ViperStrikeOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "Deathmark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DeathmarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WintertideBrandOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WinterBrandOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "HackyInvisibleSymbol",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InvisibleMiscAnimated"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CurseEnfeebleNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnfeebleOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CursePunishmentNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PunishmentOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseFlammabilityNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FlammabilityOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseFrostbiteNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrostbiteOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseConductivityNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ConductivityOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseElementalWeaknessNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ElementalWeaknessOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseVulnerabilityNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VulnerabilityOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseDespairNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DespairOrbNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseDominate",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DominateOrb"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "SteelOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SteelOrbRig"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end_01",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "HeistConversionOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "HeistConversionOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "SteelOrbTemple",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SteelOrbTempleRig"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end_01",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "FanatacismCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FanatacismCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BloodScytheCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodScytheCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "UltimatumFrostInfection",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "UltimatumFrostInfection"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end_float_01",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "UltimatumPhysBuff",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "UltimatumPhysBuffCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "UltimatumEleBuff",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "UltimatumEleBuffCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WintertideBrandCelestialOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CelestialWinterBrandOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "SkadiDebuff",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SkadiDebuffOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineGreed",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolGreed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "TangleTentacleZapped",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TangleTentacleOrbDebuffOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CleansingFirePhantasmPossessionOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CleansingFirePhantasmPossessionOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "ring_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerCrystalStygian",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeCrystalStygian"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceCrystalStygian",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnduranceChargeCrystalStygian"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyCrystalStygian",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyChargeCrystalStygian"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceCrystalDemonic",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnduranceChargeDemonic"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerCrystalDemonic",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeDemonic"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyCrystalDemonic",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyChargeDemonic"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceCrystalGhostflame",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "EnduranceChargeGhostflame"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerCrystalGhostflame",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeGhostflame"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyCrystalGhostflame",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyChargeGhostflame"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerEldritchVoidBattery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeEldritchVoidBattery"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet5",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet5"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet6",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet6"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerFrenzyScalingHelmet7",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerFrenzyScalingHelmet7"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineBrineKing",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolBrineKing"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineLunaris",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolLunaris"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineSolaris",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolSolaris"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ShrineArakaali",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ShrineSymbolArakaali"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "TricksterHeartstopperHit",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TricksterHeartstopperHit"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "TricksterHeartstopperDot",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "TricksterHeartstopperDot"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "KeeperOfTheArcHit",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "KeeperOfTheArcHit"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "KeeperOfTheArcDot",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "KeeperOfTheArcDot"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEndurancePredatorFarruls",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargeEndurancePredatorFarruls"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerPredatorFarruls",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargePowerPredatorFarruls"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyPredatorFarruls",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargeFrenzyPredatorFarruls"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MarkSunprismAlchemistsMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SunprismAlchemistsMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "StarfallBloodScytheCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "StarfallBloodScytheCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFireChargeHelmet",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChargeFireChargeHelmet"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolWing",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolWing"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolFist",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolFist"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolPlus",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolPlus"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolResistance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolResistance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolMassive",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolMassive"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXGullHarpyShrineSymbolShield",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXGullHarpyShrineSymbolShield"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDruidGloveChargeEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDruidGloveChargeEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDruidGloveChargePower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDruidGloveChargePower"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDruidGloveChargeFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDruidGloveChargeFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPlanetaryOrbEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPlanetaryOrbEndurance"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPlanetaryOrbPower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPlanetaryOrbPower"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPlanetaryOrbFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPlanetaryOrbFrenzy"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEldritchPlanetaryOrbEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEldritchPlanetaryOrbEndurance"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEldritchPlanetaryOrbPower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEldritchPlanetaryOrbPower"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEldritchPlanetaryOrbFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEldritchPlanetaryOrbFrenzy"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVoidEmperorPlanetaryOrbEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVoidEmperorPlanetaryOrbEndurance"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVoidEmperorPlanetaryOrbPower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVoidEmperorPlanetaryOrbPower"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVoidEmperorPlanetaryOrbFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVoidEmperorPlanetaryOrbFrenzy"
+    },
+    "_2": [
+      -1
+    ],
+    "_3": [],
+    "_4": "fade",
+    "_5": "",
+    "_6": "startup",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDarkrayAltFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDarkrayAltFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSkullChargeEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSkullChargeEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSkullChargePower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSkullChargePower"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSkullChargeFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSkullChargeFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VineBloodScytheCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VineBloodScytheCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSentinelChargeEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSentinelChargeEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "submerge",
+    "_5": "",
+    "_6": "emerge",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSentinelChargePower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSentinelChargePower"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "submerge",
+    "_5": "",
+    "_6": "emerge",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXSentinelChargeFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXSentinelChargeFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "submerge",
+    "_5": "",
+    "_6": "emerge",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WolfHowlDebuffMark",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WolfHowlDebuffEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "QueenOfFilthTaintedLife",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "QueenOfFilthTaintedLife"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "start",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "QueenOfFilthTaintedMana",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "QueenOfFilthTaintedMana"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "start",
+    "_7": "idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "FreezingMarkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FreezingMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "FreezingMarkOrbDelirium",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FreezingMarkOrbDelirium"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VoltaicMarkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VoltaicMarkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MtxZodiacDragonPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MtxZodiacDragonPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MtxZodiacDragonFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MtxZodiacDragonFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MtxZodiacDragonEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MtxZodiacDragonEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InvocationOrbiterMeleeKill",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InvocationOrbiterMeleeKill"
+    },
+    "_2": [],
+    "_3": [
+      "idle_ready_01"
+    ],
+    "_4": "end_01",
+    "_5": "",
+    "_6": "appear_01",
+    "_7": "idle_charging_01",
+    "_8": "end_01",
+    "_9": "consume_01",
+    "_10": true,
+    "_11": ""
+  },
+  {
+    "Id": "InvocationOrbiterElemental",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InvocationOrbiterElemental"
+    },
+    "_2": [],
+    "_3": [
+      "idle_ready_01"
+    ],
+    "_4": "end_01",
+    "_5": "",
+    "_6": "appear_01",
+    "_7": "idle_charging_01",
+    "_8": "end_01",
+    "_9": "consume_01",
+    "_10": true,
+    "_11": ""
+  },
+  {
+    "Id": "InvocationOrbiterBarrier",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InvocationOrbiterBarrier"
+    },
+    "_2": [],
+    "_3": [
+      "idle_ready_01"
+    ],
+    "_4": "end_01",
+    "_5": "",
+    "_6": "appear_01",
+    "_7": "idle_charging_01",
+    "_8": "end_01",
+    "_9": "consume_01",
+    "_10": true,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeEnduranceMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargePowerMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChargeFrenzyMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CounterFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WitherCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WitherCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InstilledCold",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InstilledCold"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "animationPreSet",
+    "_5": "",
+    "_6": "",
+    "_7": "coldCharge",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InstilledFire",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InstilledFire"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "animationPreSet",
+    "_5": "",
+    "_6": "",
+    "_7": "fireCharge",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InstilledLightning",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InstilledLightning"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "animationPreSet",
+    "_5": "",
+    "_6": "",
+    "_7": "lightningCharge",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InstilledChaos",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InstilledChaos"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "animationPreSet",
+    "_5": "",
+    "_6": "",
+    "_7": "chaosCharge",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFlameChargePower",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFlameChargePower"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFlameChargeEndurance",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFlameChargeEndurance"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFlameChargeFrenzy",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFlameChargeFrenzy"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "HuntersMarkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "HuntersMark"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "InstabilityOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InstabilityOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VoltaicMarkOrbFaridun",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VoltaicMarkOrbFaridun"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "NoOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "NoEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFaeriesCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFaeriesCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "emerge_01b",
+    "_7": "idle_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFaeriesCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFaeriesCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_02",
+    "_5": "",
+    "_6": "emerge_02",
+    "_7": "idle_02",
+    "_8": "chargeConsume_02",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBreachFaeriesCharge3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBreachFaeriesCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_03",
+    "_5": "",
+    "_6": "emerge_03",
+    "_7": "idle_03",
+    "_8": "chargeConsume_03",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPurpleBreachFaeriesCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPurpleBreachFaeriesCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "emerge_01b",
+    "_7": "idle_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPurpleBreachFaeriesCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPurpleBreachFaeriesCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_02",
+    "_5": "",
+    "_6": "emerge_02",
+    "_7": "idle_02",
+    "_8": "chargeConsume_02",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXPurpleBreachFaeriesCharge3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXPurpleBreachFaeriesCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_03",
+    "_5": "",
+    "_6": "emerge_03",
+    "_7": "idle_03",
+    "_8": "chargeConsume_03",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "SanguineBoneDespairOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DespairSanguineBoneOrb"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "SanguineCurseTemporalChainsNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SanguineCurseTemporalChainsNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "SanguineCurseEnfeebleNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SanguineCurseEnfeebleNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "SanguineCurseVulnerabilityNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "SanguineCurseVulnerabilityNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "InevitableAgonyCurse",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InevitableAgonyCurseOrb"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "InevitableAgonyCurseUnique",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "InevitableAgonyCurseUniqueOrb"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseChaosWeaknessDelirium",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseChaosWeaknessDelirium"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseTemporalChainsChayula",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseTemporalChainsChayula"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseChaosWeaknessChayula",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseChaosWeaknessChayula"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseChaosWeaknessVampiric",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseChaosWeaknessVampiric"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseVulnerabilityChayula",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseVulnerabilityChayula"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseEnfeebleChayula",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseEnfeebleChayula"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseElementalWeaknessChayula",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseElementalWeaknessChayula"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "MTXRosePowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXRosePowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "charge_end_01",
+    "_5": "",
+    "_6": "emerge_01",
+    "_7": "idle_01",
+    "_8": "",
+    "_9": "False",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXRoseEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXRoseEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "charge_end_01",
+    "_5": "",
+    "_6": "emerge_01",
+    "_7": "idle_01",
+    "_8": "",
+    "_9": "False",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXRoseFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXRoseFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "charge_end_01",
+    "_5": "",
+    "_6": "emerge_01",
+    "_7": "idle_01",
+    "_8": "",
+    "_9": "False",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXMoltenPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXMoltenPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXMoltenEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXMoltenEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXMoltenFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXMoltenFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXElectroPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXElectroPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXElectroEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXElectroEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXElectroFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXElectroFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXFissionPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXFissionPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXFissionEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXFissionEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXFissionFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXFissionFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "OwlFeather",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "OwlFeather"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "feather_End_01",
+    "_5": "",
+    "_6": "feather_Start_01",
+    "_7": "feather_Start_01",
+    "_8": "feather_Consume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VividWisp",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VividWispBuffOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "orb_appear",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "RunicTemperingRune",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "RunicTemperingRune"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "RuneShatter",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ColdInfusion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdInfusion"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "",
+    "_7": "loop",
+    "_8": "consume",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "FireInfusion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "FireInfusion"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "",
+    "_7": "loop",
+    "_8": "consume",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "LightningInfusion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningInfusion"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "",
+    "_7": "loop",
+    "_8": "consume",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VerisiumInfusion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VerisiumInfusion"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "",
+    "_7": "loop",
+    "_8": "consume",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "ChaosInfusion",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ChaosInfusion"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "",
+    "_5": "",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CursePacifyActive",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PacifyOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "fadeout",
+    "_5": "",
+    "_6": "fadein",
+    "_7": "stage3",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CursePacifyActiveSlumsNun",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PacifyOrbSlumsNun"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "VaalChronoSeerCurseTemporalChainsNew",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalChronoSeerCurseTemporalChainsNew"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseElementalWeaknessAbyss",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ElementalWeaknessOrbAbyss"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "CurseElementalWeaknessDarkshard",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "ElementalWeaknessOrbDarkshard"
+    },
+    "_2": [
+      10,
+      30
+    ],
+    "_3": [
+      "stage2",
+      "stage3"
+    ],
+    "_4": "fadeout",
+    "_5": "hexproof",
+    "_6": "",
+    "_7": "",
+    "_8": "",
+    "_9": "",
+    "_10": false,
+    "_11": "stage3"
+  },
+  {
+    "Id": "WolfCrossSlashMarkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WolfCrossSlashMark"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WolfCrossSlashMarkOrbBloodMoon",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WolfCrossSlashMarkOrbBloodMoon"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "WolfCrossSlashMarkOrbAtmohua",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "WolfCrossSlashMarkOrbAtmohua"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalPowerCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalEnduranceCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalFrenzyCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalPowerChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalEnduranceChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalFrenzyChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalPowerCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalEnduranceCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalFrenzyCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalPowerChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalEnduranceChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAbyssalFrenzyChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAbyssalFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerCharge_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceCharge_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyCharge_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriPowerChargeMastery_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriPowerCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriEnduranceChargeMastery_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriEnduranceCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXAzmeriFrenzyChargeMastery_3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXAzmeriFrenzyCharge_3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcanePowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcanePowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcanePowerChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcanePowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneFrenzyChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneEnduranceChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcanePowerCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcanePowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneFrenzyCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneEnduranceCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcanePowerChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcanePowerChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneFrenzyChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneFrenzyChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneEnduranceChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneEnduranceChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainPowerChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainEnduranceChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXChainFrenzyChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXChainFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodPowerCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodEnduranceCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodFrenzyCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodPowerChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodEnduranceChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodFrenzyChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodPowerCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodEnduranceCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodFrenzyCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodPowerChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodEnduranceChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXVampiricBloodFrenzyChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXVampiricBloodFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyCharge_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyCharge_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerChargeMastery_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceChargeMastery_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyChargeMastery_1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyChargeMastery_1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyCharge_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyCharge_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyChargeMastery_2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyChargeMastery_2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerCharge_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerCharge_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceCharge_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceCharge_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyCharge_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyCharge_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerChargeMastery_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerChargeMastery_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceChargeMastery_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceChargeMastery_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyChargeMastery_1_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyChargeMastery_1_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerCharge_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerCharge_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceCharge_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceCharge_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyCharge_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyCharge_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorPowerChargeMastery_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorPowerChargeMastery_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorEnduranceChargeMastery_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorEnduranceChargeMastery_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDiseaseVectorFrenzyChargeMastery_2_attached",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDiseaseVectorFrenzyChargeMastery_2_attached"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "OrosSacrificeFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "OrosSacrificeFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "KingsguardEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "KingsguardEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "PowerChargeRedflareConduit",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeRedflareConduit"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "PowerChargeRedflareConduitMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PowerChargeRedflareConduit"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BloodCoatedFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodCoatedFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "BloodCoatedFrenzyChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodCoatedFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionPowerChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionPowerChargeMastery"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionEnduranceChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionEnduranceChargeMastery"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionFrenzyChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeMastery"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionPowerCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionEnduranceCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionFrenzyCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionPowerChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionEnduranceChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXEdictofCorruptionFrenzyChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXEdictofCorruptionFrenzyChargeRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceCharge3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyCharge3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerCharge3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceChargeMastery3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyChargeMastery3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerChargeMastery3",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceCharge4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyCharge4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerCharge4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistEnduranceChargeMastery4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistEnduranceCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistFrenzyChargeMastery4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistFrenzyCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXStonefistPowerChargeMastery4",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXStonefistPowerCharge4"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightEnduranceCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightFrenzyCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightPowerCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightEnduranceChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightFrenzyChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightPowerChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightEnduranceCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightFrenzyCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightPowerCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightPowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightEnduranceChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightFrenzyChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXBlightPowerChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXBlightPowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01_MASTERY",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerEnduranceCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerFrenzyCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerPowerCharge",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerEnduranceChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerEnduranceCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerFrenzyChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerFrenzyCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerPowerChargeMastery",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerPowerCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerEnduranceCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerFrenzyCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerPowerCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerEnduranceChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerFrenzyChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXDaggerPowerChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXDaggerShadowCharge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageEnduranceCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageEnduranceCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageFrenzyCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageFrenzyCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMagePowerCharge1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMagePowerCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageEnduranceChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageEnduranceCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageFrenzyChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageFrenzyCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMagePowerChargeMastery1",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMagePowerCharge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageEnduranceCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageFrenzyCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMagePowerCharge2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMagePowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01",
+    "_7": "chargeLoop_01",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageEnduranceChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageEnduranceCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMageFrenzyChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMageFrenzyCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "MTXArcaneMagePowerChargeMastery2",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MTXArcaneMagePowerCharge2"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "chargeEnd_01",
+    "_5": "",
+    "_6": "chargeGain_01_MASTERY",
+    "_7": "chargeLoop_01_MASTERY",
+    "_8": "chargeConsume_01",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "AssassinsMarkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "AssassinsMark"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "orb_finish",
+    "_5": "",
+    "_6": "",
+    "_7": "orb_idle",
+    "_8": "orb_break",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  },
+  {
+    "Id": "CadigansMasterworkOrb",
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "CadigansMasterworkOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": "end",
+    "_5": "",
+    "_6": "start",
+    "_7": "idle",
+    "_8": "end",
+    "_9": "",
+    "_10": false,
+    "_11": ""
+  }
+]

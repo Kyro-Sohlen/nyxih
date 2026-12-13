@@ -1,0 +1,326 @@
+[
+  {
+    "Id": "Boss_Olroth",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionBossSideArea_Olroth"
+    },
+    "MinLevel": 79,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 442
+    },
+    "ExpeditionAreas": [],
+    "_8": 0,
+    "_9": true,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Boss_Uhtred",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionBossSideArea_Uhtred"
+    },
+    "MinLevel": 79,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 443
+    },
+    "ExpeditionAreas": [],
+    "_8": 0,
+    "_9": true,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Kalguur",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaKalguur"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 437
+    },
+    "ExpeditionAreas": [],
+    "_8": 5000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Cavern",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaCavern"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 436
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        4,
+        7,
+        1,
+        3
+      ]
+    },
+    "_8": 10000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Precursor",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaPrecursor"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 447
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_8": 5000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Lair",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaLair"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 448
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        10,
+        2,
+        11,
+        8,
+        11,
+        8
+      ]
+    },
+    "_8": 10000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Volcano",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaVolcano"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 450
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        7,
+        9,
+        2
+      ]
+    },
+    "_8": 10000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Siren",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaSiren"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 449
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        1,
+        6,
+        4
+      ]
+    },
+    "_8": 7000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Vein",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaVein"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 451
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        9,
+        7,
+        2,
+        10
+      ]
+    },
+    "_8": 10000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Catacomb",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaCatacomb"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 455
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        11,
+        8
+      ]
+    },
+    "_8": 7000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Fissure",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaFissure"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 454
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        2,
+        8,
+        11,
+        10
+      ]
+    },
+    "_8": 10000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Sanctuary",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaSanctuary"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 453
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        1,
+        4,
+        6
+      ]
+    },
+    "_8": 7000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Laboratory",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaLaboratory"
+    },
+    "MinLevel": 65,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 452
+    },
+    "ExpeditionAreas": {
+      "TableName": "ExpeditionAreas",
+      "RowIndices": [
+        3,
+        2
+      ]
+    },
+    "_8": 7000,
+    "_9": false,
+    "UnearthAchievements": []
+  },
+  {
+    "Id": "Pond",
+    "ExtraFeature": {
+      "TableName": "ExtraTerrainFeatures",
+      "Id": "ExpeditionSideAreaPond"
+    },
+    "MinLevel": 79,
+    "MaxLevel": 100,
+    "_5": 1,
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 456
+    },
+    "ExpeditionAreas": [],
+    "_8": 100,
+    "_9": false,
+    "UnearthAchievements": []
+  }
+]

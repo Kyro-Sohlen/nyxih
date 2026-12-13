@@ -1,0 +1,402 @@
+[
+  {
+    "Level": 1,
+    "RequiredKills": 180
+  },
+  {
+    "Level": 2,
+    "RequiredKills": 190
+  },
+  {
+    "Level": 3,
+    "RequiredKills": 200
+  },
+  {
+    "Level": 4,
+    "RequiredKills": 210
+  },
+  {
+    "Level": 5,
+    "RequiredKills": 220
+  },
+  {
+    "Level": 6,
+    "RequiredKills": 230
+  },
+  {
+    "Level": 7,
+    "RequiredKills": 240
+  },
+  {
+    "Level": 8,
+    "RequiredKills": 260
+  },
+  {
+    "Level": 9,
+    "RequiredKills": 280
+  },
+  {
+    "Level": 10,
+    "RequiredKills": 300
+  },
+  {
+    "Level": 11,
+    "RequiredKills": 320
+  },
+  {
+    "Level": 12,
+    "RequiredKills": 340
+  },
+  {
+    "Level": 13,
+    "RequiredKills": 360
+  },
+  {
+    "Level": 14,
+    "RequiredKills": 380
+  },
+  {
+    "Level": 15,
+    "RequiredKills": 400
+  },
+  {
+    "Level": 16,
+    "RequiredKills": 420
+  },
+  {
+    "Level": 17,
+    "RequiredKills": 440
+  },
+  {
+    "Level": 18,
+    "RequiredKills": 460
+  },
+  {
+    "Level": 19,
+    "RequiredKills": 480
+  },
+  {
+    "Level": 20,
+    "RequiredKills": 500
+  },
+  {
+    "Level": 21,
+    "RequiredKills": 530
+  },
+  {
+    "Level": 22,
+    "RequiredKills": 560
+  },
+  {
+    "Level": 23,
+    "RequiredKills": 590
+  },
+  {
+    "Level": 24,
+    "RequiredKills": 620
+  },
+  {
+    "Level": 25,
+    "RequiredKills": 650
+  },
+  {
+    "Level": 26,
+    "RequiredKills": 680
+  },
+  {
+    "Level": 27,
+    "RequiredKills": 710
+  },
+  {
+    "Level": 28,
+    "RequiredKills": 740
+  },
+  {
+    "Level": 29,
+    "RequiredKills": 780
+  },
+  {
+    "Level": 30,
+    "RequiredKills": 820
+  },
+  {
+    "Level": 31,
+    "RequiredKills": 860
+  },
+  {
+    "Level": 32,
+    "RequiredKills": 900
+  },
+  {
+    "Level": 33,
+    "RequiredKills": 940
+  },
+  {
+    "Level": 34,
+    "RequiredKills": 980
+  },
+  {
+    "Level": 35,
+    "RequiredKills": 1030
+  },
+  {
+    "Level": 36,
+    "RequiredKills": 1080
+  },
+  {
+    "Level": 37,
+    "RequiredKills": 1130
+  },
+  {
+    "Level": 38,
+    "RequiredKills": 1180
+  },
+  {
+    "Level": 39,
+    "RequiredKills": 1230
+  },
+  {
+    "Level": 40,
+    "RequiredKills": 1290
+  },
+  {
+    "Level": 41,
+    "RequiredKills": 1350
+  },
+  {
+    "Level": 42,
+    "RequiredKills": 1410
+  },
+  {
+    "Level": 43,
+    "RequiredKills": 1470
+  },
+  {
+    "Level": 44,
+    "RequiredKills": 1540
+  },
+  {
+    "Level": 45,
+    "RequiredKills": 1610
+  },
+  {
+    "Level": 46,
+    "RequiredKills": 1680
+  },
+  {
+    "Level": 47,
+    "RequiredKills": 1750
+  },
+  {
+    "Level": 48,
+    "RequiredKills": 1830
+  },
+  {
+    "Level": 49,
+    "RequiredKills": 1910
+  },
+  {
+    "Level": 50,
+    "RequiredKills": 1990
+  },
+  {
+    "Level": 51,
+    "RequiredKills": 2080
+  },
+  {
+    "Level": 52,
+    "RequiredKills": 2170
+  },
+  {
+    "Level": 53,
+    "RequiredKills": 2270
+  },
+  {
+    "Level": 54,
+    "RequiredKills": 2370
+  },
+  {
+    "Level": 55,
+    "RequiredKills": 2470
+  },
+  {
+    "Level": 56,
+    "RequiredKills": 2580
+  },
+  {
+    "Level": 57,
+    "RequiredKills": 2690
+  },
+  {
+    "Level": 58,
+    "RequiredKills": 2810
+  },
+  {
+    "Level": 59,
+    "RequiredKills": 2930
+  },
+  {
+    "Level": 60,
+    "RequiredKills": 3060
+  },
+  {
+    "Level": 61,
+    "RequiredKills": 3190
+  },
+  {
+    "Level": 62,
+    "RequiredKills": 3330
+  },
+  {
+    "Level": 63,
+    "RequiredKills": 3470
+  },
+  {
+    "Level": 64,
+    "RequiredKills": 3620
+  },
+  {
+    "Level": 65,
+    "RequiredKills": 3780
+  },
+  {
+    "Level": 66,
+    "RequiredKills": 3940
+  },
+  {
+    "Level": 67,
+    "RequiredKills": 4110
+  },
+  {
+    "Level": 68,
+    "RequiredKills": 4290
+  },
+  {
+    "Level": 69,
+    "RequiredKills": 4470
+  },
+  {
+    "Level": 70,
+    "RequiredKills": 4660
+  },
+  {
+    "Level": 71,
+    "RequiredKills": 4860
+  },
+  {
+    "Level": 72,
+    "RequiredKills": 5070
+  },
+  {
+    "Level": 73,
+    "RequiredKills": 5290
+  },
+  {
+    "Level": 74,
+    "RequiredKills": 5520
+  },
+  {
+    "Level": 75,
+    "RequiredKills": 5750
+  },
+  {
+    "Level": 76,
+    "RequiredKills": 5990
+  },
+  {
+    "Level": 77,
+    "RequiredKills": 6240
+  },
+  {
+    "Level": 78,
+    "RequiredKills": 6500
+  },
+  {
+    "Level": 79,
+    "RequiredKills": 6780
+  },
+  {
+    "Level": 80,
+    "RequiredKills": 7070
+  },
+  {
+    "Level": 81,
+    "RequiredKills": 7370
+  },
+  {
+    "Level": 82,
+    "RequiredKills": 7680
+  },
+  {
+    "Level": 83,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 84,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 85,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 86,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 87,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 88,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 89,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 90,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 91,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 92,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 93,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 94,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 95,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 96,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 97,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 98,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 99,
+    "RequiredKills": 8000
+  },
+  {
+    "Level": 100,
+    "RequiredKills": 8000
+  }
+]

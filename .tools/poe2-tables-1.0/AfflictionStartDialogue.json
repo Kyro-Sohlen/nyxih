@@ -1,0 +1,1533 @@
+[
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 258
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22411,
+        22442
+      ]
+    },
+    "_2": [
+      2,
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 259
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 260
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 261
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22536
+      ]
+    },
+    "_2": [
+      1,
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 262
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 263
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22475
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 265
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 266
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 267
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22475,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 268
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 269
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 316
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 270
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 271
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 272
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 273
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 274
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 275
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22536
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 276
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 277
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 278
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 279
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 280
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22488,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 281
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22488
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 282
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 283
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 284
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 285
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 286
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22536
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 287
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 288
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 289
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 290
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 291
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 292
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 293
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 294
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22401
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 295
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 317
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 296
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 297
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 298
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 299
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 300
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 301
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 302
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 303
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 304
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 305
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 318
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22488
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 306
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22401
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3500
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 307
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 308
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22536
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 309
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22536
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 319
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 320
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22475
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 321
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22488
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 322
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22475
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 323
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 324
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22488
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 325
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 326
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 327
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 328
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 329
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 331
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 332
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 333
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 334
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547,
+        22424
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 335
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 336
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 338
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 339
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 340
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 341
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22424,
+        22521
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 342
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22488
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 343
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22411
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 345
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 346
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 347
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 348
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547,
+        22475,
+        22424,
+        22488
+      ]
+    },
+    "_2": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 349
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22547
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 350
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442,
+        22500
+      ]
+    },
+    "_2": [
+      1,
+      2
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 357
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 369
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  },
+  {
+    "WorldAreasKey": {
+      "TableName": "WorldAreas",
+      "RowIndex": 358
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22442
+      ]
+    },
+    "_2": [
+      1
+    ],
+    "_3": 3000
+  }
+]

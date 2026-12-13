@@ -1,0 +1,2784 @@
+[
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBoss_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossMap_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossEnragedMap_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossEnragedSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutioner"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerCRUEL"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossMAPDuo_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossMAPDuo2_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossCampaignSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMAP2__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMAP_clone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossCRUEL"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossHagBattleMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossHagBattleSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossHagBattleMap2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossHagBattleSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSon"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/Balbala"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaCampaignSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaSTANDALONE_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossMapSpring"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossMAPSOLO"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBoss_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossCampaignSTANDALONE"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossSTANDALONE"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossSTANDALONE"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineer"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/IcyQuadrillaBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/IcyQuadrillaBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/IcyQuadrillaBossStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/IcyQuadrillaBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJaw"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitch"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchHagBattleMap2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBoss_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossCASTAWAY_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemaster"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterSTANDALONE_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterSTANDALONE_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossMAP2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossCRUEL"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonster"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterMap_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemoth"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForest_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/Shakari_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariMap_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuo"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariDuoMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonster"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Str/ExileWarrior1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Str/ExileWarrior1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Str/ExileWarrior2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Str/ExileWarrior2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileRanger1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileRanger1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileRanger2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileRanger2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileHuntress1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileHuntress1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileHuntress2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Dex/ExileHuntress2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileWitch1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileWitch1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileWitch2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileWitch2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileSorceress1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileSorceress1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileSorceress2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/Int/ExileSorceress2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileDuelist1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileDuelist1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/StrDex/ExileMercenary2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/DexInt/ExileMonk1"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/DexInt/ExileMonk1"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/DexInt/ExileMonk2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RogueExiles/DexInt/ExileMonk2"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/AtlasBosses/DemonClawBoss/DemonClawBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/AtlasBosses/DemonClawBoss/DemonClawBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/AtlasBosses/DemonClawBoss/DemonClawBossStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/AtlasBosses/DemonClawBoss/DemonClawBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlroth_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBoss_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBoss_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TrialMaster/TheTrialmaster_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TrialMaster/TheTrialmasterSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlord"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossHumanForm"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossHumanFormMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossHumanFormWolf"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossHumanFormWolfMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfForm"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2NOUltimatum"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2NOUltimatumCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Map"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Standalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBirdDog2_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBirdDog2_Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBirdDog2_Standalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBirdDog2_Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstorm_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstormMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstormSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstormSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstormSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMAP__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossCampaignSTANDALONE_"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossSTANDALONE"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossSTANDALONE"
+    },
+    "_2": true
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/VampireQueenBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/VampireQueenBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/VampireQueenBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/VampireQueenBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ReaperBoss/EzomyteReaperBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBoss__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBoss__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothic"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothic"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothicSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothicSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothicSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothicSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Blackblood/DoomBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Blackblood/DoomBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Lightless/ConsumeBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Lightless/ConsumeBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Blackblood/DoomBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Blackblood/DoomBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Lightless/ConsumeBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Lightless/ConsumeBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ApparitionBoss/SilentSpiresApparition"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ApparitionBoss/SilentSpiresApparitionSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ApparitionBoss/SilentSpiresApparitionSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ApparitionBoss/SilentSpiresApparitionSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPast"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPastMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Doryani/DoryaniInThePast/DoryaniPastStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMech"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatzi"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOne"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_Map"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_2Map"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Map"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKing"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossMAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBoss__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss2"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss2MAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3MAP"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBoss"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossStandalone_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossStandalone_"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossMAP2_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHead"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMAP_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossMap"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossStandalone"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/IcyOwlBossStandalone"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMale__"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistMaleSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistFemale"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrecursorReactorGuardians/GeneticsScientists/GeneticsScientistFemaleSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeri"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeriCampaignSTANDALONE"
+    },
+    "_2": false
+  },
+  {
+    "BaseMonster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeriMap_"
+    },
+    "Override": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeriStandalone"
+    },
+    "_2": false
+  }
+]

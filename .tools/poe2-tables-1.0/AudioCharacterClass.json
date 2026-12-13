@@ -1,0 +1,134 @@
+[
+  {
+    "Id": "Str",
+    "_1": false
+  },
+  {
+    "Id": "Dex",
+    "_1": false
+  },
+  {
+    "Id": "Int",
+    "_1": false
+  },
+  {
+    "Id": "StrDex",
+    "_1": false
+  },
+  {
+    "Id": "StrInt",
+    "_1": false
+  },
+  {
+    "Id": "DexInt",
+    "_1": false
+  },
+  {
+    "Id": "Alt",
+    "_1": false
+  },
+  {
+    "Id": "MercStr",
+    "_1": true
+  },
+  {
+    "Id": "DemonCaster",
+    "_1": true
+  },
+  {
+    "Id": "RogueStr",
+    "_1": false
+  },
+  {
+    "Id": "RogueStrB",
+    "_1": false
+  },
+  {
+    "Id": "RogueInt",
+    "_1": false
+  },
+  {
+    "Id": "RogueIntB",
+    "_1": false
+  },
+  {
+    "Id": "RogueDex",
+    "_1": false
+  },
+  {
+    "Id": "RogueDexB",
+    "_1": false
+  },
+  {
+    "Id": "RogueStrInt",
+    "_1": false
+  },
+  {
+    "Id": "RogueStrIntB",
+    "_1": false
+  },
+  {
+    "Id": "RogueStrDex",
+    "_1": false
+  },
+  {
+    "Id": "RogueStrDexB",
+    "_1": false
+  },
+  {
+    "Id": "RogueDexInt",
+    "_1": false
+  },
+  {
+    "Id": "RogueDexIntB",
+    "_1": false
+  },
+  {
+    "Id": "WereBear",
+    "_1": false
+  },
+  {
+    "Id": "WereWolf",
+    "_1": false
+  },
+  {
+    "Id": "WereWyvern",
+    "_1": false
+  },
+  {
+    "Id": "UniqueVesselOfWrath",
+    "_1": false
+  },
+  {
+    "Id": "MtxCrocWereBear",
+    "_1": false
+  },
+  {
+    "Id": "MtxCrocWereWyvern",
+    "_1": false
+  },
+  {
+    "Id": "MtxWildShapeWereWyvern",
+    "_1": false
+  },
+  {
+    "Id": "MtxWildShapeWereBoar",
+    "_1": false
+  },
+  {
+    "Id": "MtxCrocWerewolf",
+    "_1": false
+  },
+  {
+    "Id": "MtxWereLeopard",
+    "_1": false
+  },
+  {
+    "Id": "DuelistSquire",
+    "_1": true
+  },
+  {
+    "Id": "ChayulaClone",
+    "_1": false
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "HeistTravelAndGangCostScaling",
+    "_1": 0.5,
+    "_2": 1.03
+  },
+  {
+    "Id": "HeistContractCostVSItemLevelScaling",
+    "_1": 0.2,
+    "_2": 1.0
+  },
+  {
+    "Id": "HeistContractCostVSJobRankScaling",
+    "_1": 0.2,
+    "_2": 1.0
+  },
+  {
+    "Id": "HeistBlueprintCostVSItemLevelScaling",
+    "_1": 0.2,
+    "_2": 1.0
+  },
+  {
+    "Id": "HeistBlueprintCostVSJobRankScaling",
+    "_1": 0.2,
+    "_2": 1.0
+  },
+  {
+    "Id": "HeistBlueprintRevealCostVSItemLevelScaling",
+    "_1": 0.1,
+    "_2": 1.03
+  },
+  {
+    "Id": "HeistBlueprintRevealCostVSNumRevealsScaling",
+    "_1": 0.02,
+    "_2": 1.0
+  }
+]

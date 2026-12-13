@@ -1,0 +1,24 @@
+{
+  "grim_remnant_health_stored_in_globe_%":1,
+  "grim_remnant_max_health_stored":2,
+  "parent":"skill_stat_descriptions",
+  "virtual_grim_remnant_health_stored_in_globe_%":3,
+  "1":{
+    "stats":["grim_remnant_health_stored_in_globe_%"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Remnants store {0}% of Minion maximum Life"
+      }]
+  },
+  "2":{
+    "stats":["grim_remnant_max_health_stored"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"You can store up to {0} collected Minion Life"
+      }]
+  },
+  "3":{
+    "stats":["virtual_grim_remnant_health_stored_in_globe_%"],
+    "1":[]
+  }
+}

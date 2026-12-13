@@ -1,0 +1,23 @@
+{
+  "cannot_inflict_decay":1,
+  "herald_of_chayula_active_maximum_proliferation_depth":3,
+  "parent":"skill_stat_descriptions",
+  "skill_specific_stat_description_mode":2,
+  "1":{
+    "stats":["cannot_inflict_decay"]
+  },
+  "2":{
+    "stats":["skill_specific_stat_description_mode"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Causes Herald of Chayula to Explode on Decayed target"
+      }]
+  },
+  "3":{
+    "stats":["herald_of_chayula_active_maximum_proliferation_depth"],
+    "1":[{
+        "limit":[[2,"#"]],
+        "text":"Explosions cause further explosions when Hitting Decayed targets, up to {0} times"
+      }]
+  }
+}

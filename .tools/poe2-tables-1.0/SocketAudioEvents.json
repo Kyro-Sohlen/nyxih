@@ -1,0 +1,12 @@
+[
+  {
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Id": "Metadata/Items/Gems/SkillGemDemonMagus"
+    },
+    "AudioEvent": {
+      "TableName": "CharacterAudioEvents",
+      "Id": "Skill_GiveFireDemonSkill"
+    }
+  }
+]

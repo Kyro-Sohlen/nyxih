@@ -1,0 +1,761 @@
+[
+  {
+    "Id": "HeraldOfAsh",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfAsh"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunder",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunder"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderActive",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderActive"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfIce",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfIce"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "RuthlessStage1",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Support_Ruthless_01"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "RuthlessStage2",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Support_Ruthless_02"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "TwilightOrderOfficerSmite",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Monster_Twilight_Officer_Smite"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "StormStrike",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Weapon_Overseer"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "InfernalCry",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Surge_Charge_Fire"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "IncendiaryRapidShot",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_IncendiaryRapidShot"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "IncendiaryRapidShotStygian",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_IncendiaryRapidShotStygian"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "IncendiaryRapidShotBuccaneer",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_IncendiaryRapidShotBuccaneer"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "EmpowerBarrageBase",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmpowerBarrageBase"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "EmpowerBarrageWithCharge",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmpowerBarrageWithCharge"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "IgneousShieldCharged",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_IgneousShieldCharged"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "IgneousShieldCooldown",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_IgneousShieldCooldown"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "ChargedStaff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_ChargedStaff"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "ShieldingCry",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_ShieldingCry"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfAgony",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfAgony"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "SupportChargedShots",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Weapon_SupportChargedShots"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfBlood",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfBlood"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "SupportSpectralArrows",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Weapon_SupportSpectralArrows"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "NoEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "NoEffect"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderValkyrie",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderValkyrie"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderActiveValkyrie",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderValkyrieActive"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderFaridun",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderFaridun"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderActiveFaridun",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderActiveFaridun"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderDarkTempest",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderDarkTempest"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderActiveDarkTempest",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderActiveDarkTempest"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderDoryani",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderDoryani"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfThunderActiveDoryani",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfThunderActiveDoryani"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "RequiemActive",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Requiem_Active"
+    },
+    "_2": true,
+    "_3": 2,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "ToxicDomainWeapon",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "ToxicDomainWeapon"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "VoltaicMarkWeapon",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_VoltaicMark"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "FreezingMarkWeapon",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_FreezingMark"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfIceAurora",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfIce_Aurora"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "ToxicDomainWeaponNightLotus",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "ToxicDomainWeaponNightLotus"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "ChargedStaffAurora",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_ChargedStaffAurora"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "ToxicDomainWeaponBlight",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "ToxicDomainWeaponBlight"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmpowerBarrageBaseSpiritWalker",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "EmpowerBarrageBaseSpiritWalker"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "EmpowerBarrageWithChargeSpiritWalker",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "EmpowerBarrageWithChargeSpiritWalker"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "FinalityWeaponBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "FinalityWeaponBuff"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "MoltenGoldWeaponBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "MoltenGoldWeaponBuff"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmergencyReloadBuffVampiric",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmergencyReloadBuffVampiric"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "ChargedSword",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_ChargedSword"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmergencyReloadBuffVerisium",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmergencyReloadBuffVerisium"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmergencyReloadBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmergencyReloadBuff"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "Anvil",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Weapon_Anvil"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "HeraldOfChayula",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_HeraldOfChayula"
+    },
+    "_2": true,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "SacrificialFlame",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Sacrificial_Flame"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": true
+  },
+  {
+    "Id": "GalvanisingFlame",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Galvanising_Flame"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": true
+  },
+  {
+    "Id": "ArcaneParryBuffSword",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_ArcaneParryBuffSword"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "RedbladeFerocity",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_RedbladeFerocity"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmergencyReloadBuffDivine",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmergencyReloadBuffDivine"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "EmergencyReloadBuffAbyssal",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_EmergencyReloadBuffAbyssal"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "SquireWarcry",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_SquireWarcry"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "TwilightOrderHolyFire",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "TwilightOrderHolyFire"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "SuspendInTimeClone",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_SuspendInTimeClone"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "WarpedHorizonTimeSandStacks",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Skill_WarpedHorizonTimeSandStacks"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": true
+  },
+  {
+    "Id": "AegisAuroraOnBlock",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "AegisAuroraOnBlockEffect"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "AegisAuroraRecoveringESEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "AegisAuroraRecoveringESEffect"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "BloodSacramentWeaponEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "BloodSacramentWeaponEffect"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "FulguratingStrikesWeaponEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "Fulgurating_Strikes"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "BloodTitheBuffWeaponEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "BloodTitheWeaponEffect"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": true
+  },
+  {
+    "Id": "ContingencyPlan",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "ContingencyPlan"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 1000,
+    "_5": false
+  },
+  {
+    "Id": "DomhanSwordSoulEffect",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "DomhanSoulSwordEffect"
+    },
+    "_2": false,
+    "_3": 2,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "RedbladeForgeWeaponBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "RedbladeForgeWeaponBuffEffect"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "MutewindTempestWeaponBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "MutewindTempestWeaponBuffEffect"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  },
+  {
+    "Id": "BrinerotConduitWeaponBuff",
+    "VisualEffect": {
+      "TableName": "ItemVisualEffect",
+      "Id": "BrinerotConduitWeaponBuffEffect"
+    },
+    "_2": false,
+    "_3": 0,
+    "_4": 0,
+    "_5": false
+  }
+]

@@ -1,0 +1,1817 @@
+[
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_waterelemental_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_waterelemental_sponge",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_waterelemental_sponge2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_waterspiral",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_waterspiral2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_icegolems",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_icegolems2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_icegolems3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_icegolems_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_wolves2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_wolves3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_wolves_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_coldwyvern",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/ColdEncounterWave_coldwyvern2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Cold"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_mixed_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_fast",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_fast3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_fast_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_cage",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/LightningEncounterWave_skeleton_mass",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "LightningSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_miner_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_miner_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_miner_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_miner_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_rock_golem_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_beast_stampede",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_beast_stampede2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_beast_stampede3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_bat",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/PhysicalEncounterWave_bat2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "Physical"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_mixed_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_fast",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_fast3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/MinionEncounterWave_spider_fast_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "MinionSpiders"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 85,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_mixed_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_fast",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_hellion_fast3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_fireelementals",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_fireelementals2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_fireelementals_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_firemonsters",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_firemonsters2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_firemonsters_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_fireharpy",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/FireEncounterWave_fireharpy2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "FireDogs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 85,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_mixed_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_fast",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_fast3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_zombie_fast_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericZombies"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_fast1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_revive1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_revive2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_rhoa_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericRhoas"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_modular1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_modular2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_modular3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_modular_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_demon_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_explode1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_explode2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_explode3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_bandit_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBandits"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed2_1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed2_2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed2_3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed3_1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed3_2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed4_1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_mixed4_2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_templar_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericTemplars"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_mixed",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_slammer",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_slammer2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_slammer3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_goatman_slammer_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGoatman"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_skeleton_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_skeleton_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_skeleton_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_skeleton_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_skeleton_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSkeletons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_monkeys_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericMonkeys"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_monkeys_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericMonkeys"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_monkeys_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericMonkeys"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_monkeys_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericMonkeys"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_monkeys_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericMonkeys"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_undying_slow",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericUndying"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_undying_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericUndying"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_undying_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericUndying"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_undying_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericUndying"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_undying_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericUndying"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_spawn1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_spawn2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_kamikaze1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_seawitch_kamikaze2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSeawitches"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_blackguard_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBlackguard"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_blackguard_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBlackguard"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_blackguard_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBlackguard"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_blackguard_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBlackguard"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_blackguard_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericBlackguard"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_fast1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_fast2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_snakes_fast3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericSnakes"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_kitavademon_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericKitavaDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_kitavademon_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericKitavaDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_kitavademon_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericKitavaDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_kitavademon_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericKitavaDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_kitavademon_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericKitavaDemons"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_cannibals_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCannibals"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_cannibals_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCannibals"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_cannibals_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCannibals"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_cannibals_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCannibals"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_cannibals_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCannibals"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_gladiators_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGladiators"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_gladiators_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGladiators"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_gladiators_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGladiators"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_gladiators_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGladiators"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_gladiators_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericGladiators"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_slow1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 1
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_mixed1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_mixed2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_mixed3",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_boss",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 0,
+    "Wave": 4
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_shield1",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 2
+  },
+  {
+    "MonsterSpawnerId": "Metadata/Monsters/LeagueBlight/Spawners/GenericEncounterWave_crabs_shield2",
+    "EncounterType": {
+      "TableName": "BlightEncounterTypes",
+      "Id": "GenericCrabs"
+    },
+    "_2": 1,
+    "_3": 100,
+    "_4": 100,
+    "Wave": 3
+  }
+]

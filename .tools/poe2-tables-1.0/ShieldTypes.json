@@ -1,0 +1,1423 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/ShieldDemigods"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDemigod"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr2"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr4"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr5"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr7"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr10"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr11"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr12"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr13"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex2"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex3"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex5"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex7"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex8"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex9"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex10"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex11"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt3"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt5"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt7"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt8"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt9"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt10"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt11"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex2"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex4"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex5"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex7"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex9"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex10"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex11"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex12"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex13"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr2Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr5Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr7Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8Cruel"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex1Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex2Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex3Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex5Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt1Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt3Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt5Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6Cruel"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex2Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex5Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex7Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8Cruel"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3Endgame"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6Endgame"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8Endgame"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr10Endgame"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex2Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex10Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1"
+    },
+    "Block": 28
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt7Endgame"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3Endgame"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6Endgame"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8Endgame"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex9Endgame"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr1Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr2Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr4Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr5Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr7Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr10Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr11Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr12Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr13Verisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex1Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex2Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex3Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex5Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex7Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex8Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex9Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex10Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex11Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt1Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt3Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt5Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt7Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt8Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt9Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt10Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt11Verisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex1Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex2Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex4Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex5Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex7Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex9Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex10Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex11Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex12Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex13Verisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6CruelVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr7CruelVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8CruelVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex5CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt5CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6CruelVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6CruelVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex7CruelVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8CruelVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3EndgameVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6EndgameVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr10EndgameVerisium"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex2EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex6EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex10EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt7EndgameVerisium"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3EndgameVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6EndgameVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex8EndgameVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex9EndgameVerisium"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr1VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr2VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr3VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr4VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr5VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr6VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr7VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique2"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique3"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique4"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr13VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrUnique1VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex1VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDex4VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt1VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt3VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt4VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt6VerisiumUnique1"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex1VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex2VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex3VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex4VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex5VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex6VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex11VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDex12VerisiumUnique1"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique1"
+    },
+    "Block": 26
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique2"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique3"
+    },
+    "Block": 20
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique4"
+    },
+    "Block": 25
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisiumUnique1"
+    },
+    "Block": 25
+  }
+]

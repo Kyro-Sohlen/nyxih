@@ -1,0 +1,32 @@
+[
+  {
+    "StatsKey": {
+      "TableName": "Stats",
+      "Id": "map_packs_are_undead_and_necromancers"
+    },
+    "MonsterPacksKeys": {
+      "TableName": "MonsterPacks",
+      "RowIndices": [
+        963,
+        964,
+        965
+      ]
+    },
+    "BossMonsters": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE",
+        "Metadata/Monsters/Act2/ForsakenSonSTANDALONE",
+        "Metadata/Monsters/Balbala/BalbalaSTANDALONE_",
+        "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossSTANDALONE",
+        "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE",
+        "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE",
+        "Metadata/Monsters/HusbandMonster/HusbandMonsterSTANDALONE",
+        "Metadata/Monsters/WifeMonster/VampireQueenBossSTANDALONE",
+        "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE",
+        "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE",
+        "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__"
+      ]
+    }
+  }
+]

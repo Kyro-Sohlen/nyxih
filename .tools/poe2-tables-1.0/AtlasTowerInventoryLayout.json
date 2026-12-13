@@ -1,0 +1,40 @@
+[
+  {
+    "Slot": 0,
+    "RequiredModifiers": 1,
+    "_2": 78,
+    "_3": 5029,
+    "_4": [],
+    "_5": false
+  },
+  {
+    "Slot": 1,
+    "RequiredModifiers": 3,
+    "_2": 78,
+    "_3": 5029,
+    "_4": [],
+    "_5": false
+  },
+  {
+    "Slot": 2,
+    "RequiredModifiers": 6,
+    "_2": 78,
+    "_3": 5029,
+    "_4": [],
+    "_5": false
+  },
+  {
+    "Slot": 3,
+    "RequiredModifiers": 0,
+    "_2": 78,
+    "_3": 4446,
+    "_4": {
+      "RowIndices": [
+        6,
+        7,
+        8
+      ]
+    },
+    "_5": true
+  }
+]

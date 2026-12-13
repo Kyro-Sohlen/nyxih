@@ -1,0 +1,3017 @@
+[
+  {
+    "Id": "divine_cry_weapon",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DivineCryChargeConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "divine_cry_weapon",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DivineCryWeaponCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "divine_cry_weapon",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CryWolfWarcryConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "storm_rain_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PrismaticRainLightningBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "chain_strike",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChainStrikeBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "chain_strike",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChainStrikeBeamStygian"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "orb_of_storms",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OrbOfStormsBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "orb_of_storms",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormCloudBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "orb_of_storms",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormCloudBeamDemonic"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "orb_of_storms",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormCloudBeamDarkshard"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "orb_of_storms",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "Scientist1StormOrbBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1000
+  },
+  {
+    "Id": "earthshatter_spike_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpikeSlamSpikeBeamVerdant"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "earthshatter_spike_beam_ancestral",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SpikeSlamSpikeBeamEmpoweredVerdant"
+      ]
+    },
+    "_2": 1,
+    "_3": 1,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "support_ancestral_slam_big_hit_max_count"
+    }
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "Arc"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "GuardianArc"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PietyArc"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcPurpleMTX"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "Arc"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcAutomaton"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SulphiteArcBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 8
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BlightLightningArc"
+      ]
+    },
+    "_2": 1,
+    "_3": 9
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcCurved"
+      ]
+    },
+    "_2": 1,
+    "_3": 10
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachLightningBeamNew"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HellscapeFleshFodderArcBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 12
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AtlasInvadersConsumeFodder2Arc"
+      ]
+    },
+    "_2": 1,
+    "_3": 13
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcSkeleton"
+      ]
+    },
+    "_2": 1,
+    "_3": 14
+  },
+  {
+    "Id": "arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightlessStalkerArcBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 15
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 8
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 9
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ArcExplodeBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 10
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 12
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 13
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 14
+  },
+  {
+    "Id": "arc_explode",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "InvisibleMiscBeams"
+      ]
+    },
+    "_2": 1,
+    "_3": 15
+  },
+  {
+    "Id": "storm_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ConduitSigilAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "storm_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ConduitSigilRedAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "storm_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialBrandAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "storm_brand_attack_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ConduitSigilBeamEffect"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "storm_brand_attack_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ConduitSigilRedBeamEffect"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "storm_brand_attack_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialStormBrandBeamEffect"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "armageddon_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CataclysmSigilAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "armageddon_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialBrandAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "arcanist_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TriggerSigilAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "arcanist_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialBrandAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "penance_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PenanceSigilAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "penance_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialBrandAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "penance_brand_charge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PenanceBrandChargeBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "penance_brand_charge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialPenanceBrandChargeBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "winter_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "WinterSigilAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "winter_brand_attached_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialBrandAttachBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "winter_brand_charge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "WinterBrandChargeBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "winter_brand_charge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialWinterBrandChargeBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "tempest_shield_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestShieldBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "tempest_shield_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestShieldBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "soul_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SoulLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "flame_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FlameLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "remora_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RemoraLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "bulwark_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BulwarkLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "trigger_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TriggerLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "critical_link_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CriticalLinkBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "brand_surge_cast_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BrandDetonateCastBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "brand_surge_cast_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BrandSurgeCastBeamUNUSED"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "brand_surge_cast_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BrandSurgeCastBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "crackling_lance_main_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "crackling_lance_main_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateBeamAutomaton"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "crackling_lance_main_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "crackling_lance_final_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateFinalBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "crackling_lance_final_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateFinalBeamAutomaton"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "crackling_lance_final_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisintegrateFinalBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeamBlackLotus"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeamSuffering"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RainOfSporesVineBeamOblivion"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ToxicRainVineAuspicious"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ToxicRainVineVulcan"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "toxic_rain_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TRVineBeamAzmeri"
+      ]
+    },
+    "_2": 1,
+    "_3": 1000
+  },
+  {
+    "Id": "sentinel_beam_laser",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SentinelBeamLaserBlue"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "laser_spears_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BlackStarLaserSpearLaser"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "laser_spears_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalSunApparitionLaser"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningBeamPlayer"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "EyeBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TemplarBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningCelestialBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisBallLightningBeam1",
+        "SynthesisBallLightningBeam2",
+        "SynthesisBallLightningBeam3"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CrusaderInfluenceBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisBallLightningBeam1",
+        "SynthesisBallLightningBeam2",
+        "SynthesisBallLightningBeam3"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HarvestSquidBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 8
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistTemplarCasterBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 9
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningBeamAutomaton"
+      ]
+    },
+    "_2": 1,
+    "_3": 10
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningBeamDarkshard"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalStormcallerBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1000
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChaosGodOwlBossBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1001
+  },
+  {
+    "Id": "ball_lightning_target",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "IncursionDoctorLightBloodBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1002
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TemplarBallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningCelestialBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisBallLightningBeam1",
+        "SynthesisBallLightningBeam2",
+        "SynthesisBallLightningBeam3"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CrusaderInfluenceBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisBallLightningBeam1",
+        "SynthesisBallLightningBeam2",
+        "SynthesisBallLightningBeam3"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HarvestSquidBallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 8
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "HeistTemplarCasterBallLightningGroundBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 9
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningGroundBeamAutomaton"
+      ]
+    },
+    "_2": 1,
+    "_3": 10
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BallLightningGroundBeamDarkshard"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalStormcallerBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1000
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChaosGodOwlBossBallLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1001
+  },
+  {
+    "Id": "ball_lightning_ground",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "IncursionDoctorLightBloodBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1002
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SynthesisColdRendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LegionVaalSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChildSpiritColdSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1000
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChildSpiritColdSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1001
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodPriestSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1002
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "YamaSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1003
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VoodooKingSoulRendDummyBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1004
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodPriestSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1005
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodPriestBossSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1006
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodPriestSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1007
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "YamaSoulrendBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1008
+  },
+  {
+    "Id": "monster_soulrend_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VoodooKingSoulRendDummyBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1009
+  },
+  {
+    "Id": "galvanic_field_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OrbOfStormsBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "galvanic_field_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CelestialGalvanicFieldBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "galvanic_field_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AutomatonGalvanicFieldBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "lightning_tendrils_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightningTendrilsChannelledBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "lightning_tendrils_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightningTendrilsChannelledBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "lightning_tendrils_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AutomatonLightningTendrilsChannelledBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "reap_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodScytheBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "reap_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StarfallBloodScytheBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "reap_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VineBloodScytheBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "winnowing_flame_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BloodScytheBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "charged_dash_launch",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChargedDashLaunch"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "charged_dash_launch",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChargedDashDesertLaunch"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "channelled_lightning_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChannelledLightningBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "shadow_thief_slash_link",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ShadowThiefSlashLink"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "electric_fence_arrow_wire",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ElectricFenceArrowWire"
+      ]
+    },
+    "_2": 2,
+    "_3": 0
+  },
+  {
+    "Id": "stone_gaze",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StoneGaze"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "stone_gaze",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SirenBossPetrificationBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "stone_gaze",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "UltimatumPetrificationBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "stone_gaze",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SculptorPetrificationBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 3
+  },
+  {
+    "Id": "flicker_strike_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FlickerStrikeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "flicker_strike_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachlordsFlickerStrikeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 9
+  },
+  {
+    "Id": "flicker_strike_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FlickerStrikeBeamAurora"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "searing_hecatomb_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SearingHecatombBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "galvanic_rounds_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormblastBoltZapBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "galvanic_rounds_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormblastBoltZapBeamDoryani"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "galvanic_rounds_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormblastBoltZapBeamSulphite"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "galvanic_rounds_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormblastBoltZapBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "galvanic_rounds_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "StormblastBoltZapBeamDivine"
+      ]
+    },
+    "_2": 1,
+    "_3": 7
+  },
+  {
+    "Id": "chayula_dash_breach_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChayulaDashBreachBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ice_bind",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "IceBindChain"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "lightning_arrow_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightningArrowArcBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "lightning_arrow_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightningArrowFaridunArcBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 8
+  },
+  {
+    "Id": "poison_vine_arrow_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PoisonVineArrowVine"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "poison_vine_arrow_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PoisonVineArrowVineNightLotus"
+      ]
+    },
+    "_2": 1,
+    "_3": 10
+  },
+  {
+    "Id": "poison_vine_arrow_vine",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PoisonVineArrowVineBlight"
+      ]
+    },
+    "_2": 1,
+    "_3": 11
+  },
+  {
+    "Id": "mana_remnants_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ManaRemnantsPickUp"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "sanguine_revelry_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SanguineRevelryPickUp"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "parts_scavenger_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PartsScavengerPickUp"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecall"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "anvil_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilRecall"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "anvil_throw",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilThrow"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallBreach"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallDjinn"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallAurora"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallStonebender"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallDiseaseVector"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "tempest_bell_recall",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TempestBellRecallGoldenPhantom"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "ritual_of_power_grant",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualOfPowerGrant"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ritual_of_power_grant",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualOfPowerGrantKingInTheMists"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ritual_of_power_grant",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RitualOfPowerGrantBreachflame"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "offering_of_power_grant",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OfferingOfPowerGrant"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "offering_of_power_grant",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OfferingOfPowerGrantSanguine"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "mana_drain_weave",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ManaDrainWeave"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancestral_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestralCryChargeConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancestral_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestralCryChargeConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ancestral_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestralCryChargeConsumeBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "ancestral_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CryWolfWarcryConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "ice_strike_surge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "QuarterstaffComboAttackSurgeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ice_strike_surge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "QuarterstaffComboAttackSurgeBeamAurora"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "life_remnants_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalStatueBossInvisBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "totem_defender_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TotemDefenderSpawnBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "mantra_of_destruction_weapon_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MantraOfDestructionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "mantra_of_destruction_weapon_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachlordsMantraOfDestructionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "mantra_of_destruction_weapon_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MantraOfDestructionBeamAurora"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DisengageChainBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "NoEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RipwirePinned"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "NoEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "NoEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "KalguuranBladeRainPinBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 5
+  },
+  {
+    "Id": "pinned",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "NoEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 6
+  },
+  {
+    "Id": "overcharged_spear_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OrverchargedSpearBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "overcharged_spear_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OverchargedSpearBeamValkyrie"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "overcharged_spear_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OverchargedSpearBeamDarkTempest"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "overcharged_spear_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OverchargedSpearBeamAncestral"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "overcharged_spear_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "OverchargedSpearBeamSpiritWalker"
+      ]
+    },
+    "_2": 1,
+    "_3": 4
+  },
+  {
+    "Id": "tame_beast_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CaptureBeastBeamEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "tame_beast_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CaptureBeastBeamEffectVoodooKing"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "grave_command_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "GraveCommandBeamEffect"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "breach_walk_beam_life",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachWalkBeamLife"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "breach_walk_beam_mana",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachWalkBeamMana"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "breach_walk_beam_chaos",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BreachWalkBeamChaos"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancient_gift_beam_primal",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncientGiftBeamPrimal"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancient_gift_beam_vivid",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncientGiftBeamVivid"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancient_gift_beam_wild",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncientGiftBeamWild"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "power_siphon_drain_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PowerSiphonElementalDrainBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "living_lightning",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LivingLightning"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "soulrend",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SoulrendBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "soulrend",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SoulrendCelestialBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "soulrend",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SoulrendCelestialCatBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "dark_pact_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DarkPactBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "abyssal_pact_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AbyssalPactBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "foresight_absorb",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ForesightAbsorb"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "runic_tempering_backlash",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "RunicTemperingBacklash"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "valakos_luck_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ValakosLuckBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancestrally_boosted_weapon",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestrallyBoostedWeapon"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancestrally_boosted_unarmed",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestrallyBoostedUnarmed"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "ancestrally_boosted_weapon",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestrallyBoostedWeaponFire"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "ancestrally_boosted_unarmed",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AncestrallyBoostedUnarmedFire"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "seismic_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SeismicCryChargeConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "seismic_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SeismicCryChargeConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "seismic_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SeismicCryChargeConsumeBeamCelestial"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "seismic_cry_consume",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "CryWolfWarcryConsumeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "infusion_remnants_cold",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ColdInfusionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "infusion_remnants_fire",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FireInfusionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "infusion_remnants_fire",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FireInfusionBeamStygian"
+      ]
+    },
+    "_2": 1,
+    "_3": 1
+  },
+  {
+    "Id": "infusion_remnants_lightning",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "LightningInfusionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "infusion_remnants_verisium",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VerisiumInfusionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "infusion_remnants_chaos",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChaosInfusionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "charge_remnants_endurance",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "EnduranceChargeRemnantBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "charge_remnants_frenzy",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FrenzyChargeRemnantBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "charge_remnants_power",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "PowerChargeRemnantBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "blazing_cluster_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BlazingClusterLightningInfusionBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "blazing_cluster_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BlazingClusterLightningInfusionBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 1
+  },
+  {
+    "Id": "blazing_cluster_arc",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BlazingClusterLightningInfusionBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 2
+  },
+  {
+    "Id": "suspend_in_time_clone_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "SuspendInTimeCloneBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "killing_palm_flicker_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FlickerStrikeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "killing_palm_flicker_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "FlickerStrikeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 3
+  },
+  {
+    "Id": "grounding_shocks_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "GroundingShocksBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "shattering_spite_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ShatteringSpiteBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "tangmazu_swarm_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "TangmazuSwarmBeam"
+      ]
+    },
+    "_2": 3,
+    "_3": 0
+  },
+  {
+    "Id": "empyrean_descent_comet",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "EmpyreanDescentComet"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "laser_spears_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VaalSunApparitionLaserCold"
+      ]
+    },
+    "_2": 1,
+    "_3": 2
+  },
+  {
+    "Id": "ward_remnants_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "WardRemnantBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "darkness_remnants_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "DarknessRemnantBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "voltaic_barrier_fence",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VoltaicBarrierFence"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "voltaic_barrier_zap",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "VoltaicBarrierZap"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "blade_pillar_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "BladePillarBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "chay",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "ChayulaDashBreachBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "engulfed_in_darkness_impale_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "EngulfedInDarknessImpaleBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "mounted_charge_rein",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MountedChargeRein"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "jagged_edge_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "JaggedEdgeBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "maligaros_perfection_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "MaligarosPerfectionBeam"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "redblade_throw_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilThrowRedbladeForge"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "redblade_recall_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilRecallRedbladeForge"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "mutewind_throw_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilThrowMutewindTempest"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "mutewind_recall_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilRecallMutewindTempest"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "brinerot_throw_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilThrowBrinerotConduit"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  },
+  {
+    "Id": "brinerot_recall_beam",
+    "Beam": {
+      "TableName": "MiscBeams",
+      "Ids": [
+        "AnvilRecallBrinerotConduit"
+      ]
+    },
+    "_2": 1,
+    "_3": 0
+  }
+]

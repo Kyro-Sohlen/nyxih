@@ -1,0 +1,22 @@
+[
+  {
+    "Id": 0,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveFlareMortar"
+    },
+    "_3": 0,
+    "_5": 40,
+    "_6": 5
+  },
+  {
+    "Id": 1,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DelveFlareMortarDark"
+    },
+    "_3": 0,
+    "_5": 40,
+    "_6": 5
+  }
+]

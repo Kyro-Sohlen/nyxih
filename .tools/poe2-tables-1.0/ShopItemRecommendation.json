@@ -1,0 +1,3282 @@
+[
+  {
+    "Id": "0",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "MysteryPackReturnOfTheAncientsBox",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "1",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        721
+      ]
+    },
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      1,
+      2
+    ],
+    "SkillGem": [],
+    "Mtx": "UpgradeToPremiumStashTab",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "2",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      10
+    ],
+    "SkillGem": [],
+    "Mtx": "PremiumStashTab",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "3",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        721
+      ]
+    },
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      2
+    ],
+    "SkillGem": [],
+    "Mtx": "TradeStashTab",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "4",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      11
+    ],
+    "SkillGem": [],
+    "Mtx": "CharacterSlot",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "352",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+        "Metadata/Items/Gem/SkillGemStormLance",
+        "Metadata/Items/Gem/SkillGemPrimalStrikes",
+        "Metadata/Items/Gems/SkillGemLightningSpear",
+        "Metadata/Items/Gem/SkillGemThunderousLeap"
+      ]
+    },
+    "Mtx": "DarkTempestSpearEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "353",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3",
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemDarkEffigy",
+        "Metadata/Items/Gems/SkillGemDespair",
+        "Metadata/Items/Gems/SkillGemEssenceDrain",
+        "Metadata/Items/Gems/SkillGemContagion"
+      ]
+    },
+    "Mtx": "DeliriumOccultEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "355",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWhirlingSlash",
+        "Metadata/Items/Gem/SkillGemWhirlwindLance",
+        "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
+        "Metadata/Items/Gems/SkillGemDisengage",
+        "Metadata/Items/Gem/SkillGemTwister",
+        "Metadata/Items/Gem/SkillGemTameBeast"
+      ]
+    },
+    "Mtx": "ChaosbornDruidSpearEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "356",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemUnearth",
+        "Metadata/Items/Gems/SkillGemBoneOffering",
+        "Metadata/Items/Gems/SkillGemPainOffering",
+        "Metadata/Items/Gem/SkillGemSoulOffering",
+        "Metadata/Items/Gem/SkillGemBoneBlast",
+        "Metadata/Items/Gem/SkillGemBonestorm",
+        "Metadata/Items/Gems/SkillGemVulnerability",
+        "Metadata/Items/Gems/SkillGemDespair",
+        "Metadata/Items/Gems/SkillGemTemporalChains",
+        "Metadata/Items/Gems/SkillGemEnfeeble",
+        "Metadata/Items/Gem/SkillGemBoneCage",
+        "Metadata/Items/Gems/SkillGemSummonSpectre"
+      ]
+    },
+    "Mtx": "SanguineOccultEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "247",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVolcanicFissure",
+        "Metadata/Items/Gems/SkillGemEarthquake",
+        "Metadata/Items/Gems/SkillGemRollingSlam",
+        "Metadata/Items/Gems/SkillGemSunder",
+        "Metadata/Items/Gem/SkillGemMoltenBlast",
+        "Metadata/Items/Gem/SkillGemPerfectStrike",
+        "Metadata/Items/Gems/SkillGemEarthshatter"
+      ]
+    },
+    "Mtx": "KitavaMaceEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "169",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGalvanicShards",
+        "Metadata/Items/Gems/SkillGemVoltaicGrenade",
+        "Metadata/Items/Gem/SkillGemStormblastBolts",
+        "Metadata/Items/Gem/SkillGemShockburstRounds",
+        "Metadata/Items/Gem/SkillGemPlasmaBlast"
+      ]
+    },
+    "Mtx": "SulphiteCrossbowSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "241",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVoltaicGrenade",
+        "Metadata/Items/Gem/SkillGemStormblastBolts",
+        "Metadata/Items/Gem/SkillGemPlasmaBlast",
+        "Metadata/Items/Gem/SkillGemShockburstRounds",
+        "Metadata/Items/Gem/SkillGemGalvanicShards",
+        "Metadata/Items/Gems/SkillGemHeraldOfThunder"
+      ]
+    },
+    "Mtx": "ThaumaturgesCrossbowEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "236",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElectrocutingArrow",
+        "Metadata/Items/Gem/SkillGemVoltaicMark",
+        "Metadata/Items/Gems/SkillGemLightningArrow",
+        "Metadata/Items/Gem/SkillGemLightningRod",
+        "Metadata/Items/Gem/SkillGemMagneticSalvo",
+        "Metadata/Items/Gem/SkillGemStormcallerArrow",
+        "Metadata/Items/Gem/SkillGemShockchainArrow"
+      ]
+    },
+    "Mtx": "FaridunBowEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "98",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHeraldOfThunder"
+      ]
+    },
+    "Mtx": "FaridunHeraldofThunderEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "229",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1",
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFlameWall",
+        "Metadata/Items/Gems/SkillGemFlameblast",
+        "Metadata/Items/Gems/SkillGemIncinerate",
+        "Metadata/Items/Gem/SkillGemSolarOrb",
+        "Metadata/Items/Gems/SkillGemEmberFusillade",
+        "Metadata/Items/Gems/SkillGemFirestorm",
+        "Metadata/Items/Gem/SkillGemFireball"
+      ]
+    },
+    "Mtx": "DemonfireElementalEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "165",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTempestBell",
+        "Metadata/Items/Gem/SkillGemStormWave",
+        "Metadata/Items/Gems/SkillGemFlickerStrike",
+        "Metadata/Items/Gem/SkillGemMantraOfDestruction",
+        "Metadata/Items/Gems/SkillGemKillingPalm"
+      ]
+    },
+    "Mtx": "AuroraQuarterstaffSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "224",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemKillingPalm",
+        "Metadata/Items/Gems/SkillGemWhirlingAssault",
+        "Metadata/Items/Gems/SkillGemWindBlast",
+        "Metadata/Items/Gem/SkillGemVaultingImpact",
+        "Metadata/Items/Gems/SkillGemFlickerStrike",
+        "Metadata/Items/Gem/SkillGemMantraOfDestruction",
+        "Metadata/Items/Gem/SkillGemTempestBell"
+      ]
+    },
+    "Mtx": "BreachlordQuarterstaffEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "225",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVolcano",
+        "Metadata/Items/Gems/SkillGemThunderstorm",
+        "Metadata/Items/Gems/SkillGemTornado",
+        "Metadata/Items/Gems/SkillGemLightningBolt"
+      ]
+    },
+    "Mtx": "AbyssalPrimalEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "179",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVolcano",
+        "Metadata/Items/Gems/SkillGemThunderstorm",
+        "Metadata/Items/Gems/SkillGemTornado",
+        "Metadata/Items/Gems/SkillGemLightningBolt"
+      ]
+    },
+    "Mtx": "RadiantPrimalSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "226",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWolfShred",
+        "Metadata/Items/Gem/SkillGemWolfCrossSlash",
+        "Metadata/Items/Gems/SkillGemWolfPounce",
+        "Metadata/Items/Gem/SkillGemLunarAssault",
+        "Metadata/Items/Gem/SkillGemWolfLunarBlessing",
+        "Metadata/Items/Gem/SkillGemWolfArcticHowl"
+      ]
+    },
+    "Mtx": "BloodMoonPrimalSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "126",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBearMaul",
+        "Metadata/Items/Gems/SkillGemFuriousSlam",
+        "Metadata/Items/Gem/SkillGemBearFuryOfTheMountain",
+        "Metadata/Items/Gems/SkillGemBearRampage",
+        "Metadata/Items/Gems/SkillGemFerociousRoar",
+        "Metadata/Items/Gems/SkillGemWalkingCalamity"
+      ]
+    },
+    "Mtx": "ForgemasterPrimalSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "227",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRend",
+        "Metadata/Items/Gems/SkillGemRollingMagma",
+        "Metadata/Items/Gem/SkillGemWingBlast",
+        "Metadata/Items/Gem/SkillGemWyvernDevour",
+        "Metadata/Items/Gem/SkillGemOilBarrage",
+        "Metadata/Items/Gem/SkillGemWyvernFlameBreath"
+      ]
+    },
+    "Mtx": "LichbornPrimalSkillEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "228",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemThrashingVines",
+        "Metadata/Items/Gem/SkillGemEntangle",
+        "Metadata/Items/Gem/SkillGemBarkskin"
+      ]
+    },
+    "Mtx": "BestialPrimalSkillEffectsBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "124",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "CrocoliskShapeshiftEffectBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "125",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPoisonBurstArrow",
+        "Metadata/Items/Gem/SkillGemVineArrow",
+        "Metadata/Items/Gem/SkillGemToxicGrowth",
+        "Metadata/Items/Gem/SkillGemToxicDomain",
+        "Metadata/Items/Gem/SkillGemGasArrow"
+      ]
+    },
+    "Mtx": "BlightBowSkillEffectBundle",
+    "_9": false,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "175",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEyeOfWinter",
+        "Metadata/Items/Gems/SkillGemComet",
+        "Metadata/Items/Gems/SkillGemFrostbolt",
+        "Metadata/Items/Gems/SkillGemIceNova",
+        "Metadata/Items/Gem/SkillGemFrostDarts",
+        "Metadata/Items/Gem/SkillGemElementalWeakness",
+        "Metadata/Items/Gem/SkillGemColdSnap"
+      ]
+    },
+    "Mtx": "AbyssalColdElementalSkills",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "300",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      1
+    ],
+    "SkillGem": [],
+    "Mtx": "TrackingScrollofAbysses",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "57",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SunClanRaiderBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "59",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BreachlordsKnightBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "68",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      1
+    ],
+    "SkillGem": [],
+    "Mtx": "CurrencyCollectorsBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "71",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ShiftingSandsDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "72",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2",
+        "Huntress2",
+        "Druid1",
+        "Monk3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ElusiveDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "73",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VampiricDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "102",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3",
+        "Witch3b",
+        "Ranger3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhoulDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "101",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "RollingWavesDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "74",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HonourGuardDodgeRollEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "76",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRhoaMount"
+      ]
+    },
+    "Mtx": "RitualistsRhoaMountEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "78",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [
+      1
+    ],
+    "SkillGem": [],
+    "Mtx": "SpeedrunnersMappingBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "130",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3",
+        "Witch3b",
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TormentorsRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "132",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ChaosbornDruidsRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "182",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "PlummetingChaosRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "184",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "PlummetingVaalRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "134",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3",
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "OrbitingAshCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "139",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WitchhunterBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "143",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BloodTendrilsFootprintsEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "155",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DemonicGhoulCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "174",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhoulCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "156",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhostflameGhoulCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "157",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "StygianGhoulCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "163",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk2",
+        "Mercenary2",
+        "Ranger1",
+        "Sorceress3",
+        "Monk1",
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DivineArtilleryStrikeRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "180",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "EldritchRoyaltyArmourPack",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "189",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SaqawalsFateRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "190",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2",
+        "Mercenary1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "PurifiersSwordstormRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "191",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1",
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "KaomsDesireRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "192",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "MalachaisDemiseRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "193",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ChayulasGraspRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "181",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DefilersRareFinisherEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "198",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk2",
+        "Mercenary3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemCullTheWeak",
+        "Metadata/Items/Gem/SkillGemProfaneRitual",
+        "Metadata/Items/Gem/SkillGemSiphoningStrike",
+        "Metadata/Items/Gems/SkillGemPowerSiphon",
+        "Metadata/Items/Gems/SkillGemDisengage",
+        "Metadata/Items/Gems/SkillGemKillingPalm",
+        "Metadata/Items/Gems/SkillGemSnipersMark",
+        "Metadata/Items/Gem/SkillGemCombatFrenzy",
+        "Metadata/Items/Gems/SkillGemLingeringIllusion",
+        "Metadata/Items/Gem/SkillGemMagmaBarrier",
+        "Metadata/Items/Gem/SupportGemPerfectedEndurance",
+        "Metadata/Items/Gems/SupportGemPerpetualCharge",
+        "Metadata/Items/Gem/SupportGemEnduringImpact",
+        "Metadata/Items/Gem/SupportGemBreakEndurance",
+        "Metadata/Items/Gem/SkillGemWingBlast",
+        "Metadata/Items/Gem/SkillGemWyvernDevour",
+        "Metadata/Items/Gems/SkillGemBearRampage",
+        "Metadata/Items/Gems/SkillGemFuriousSlam"
+      ]
+    },
+    "Mtx": "EldritchPlanetaryOrb",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "199",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3",
+        "Sorceress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemCullTheWeak",
+        "Metadata/Items/Gem/SkillGemProfaneRitual",
+        "Metadata/Items/Gem/SkillGemSiphoningStrike",
+        "Metadata/Items/Gems/SkillGemPowerSiphon",
+        "Metadata/Items/Gems/SkillGemDisengage",
+        "Metadata/Items/Gems/SkillGemKillingPalm",
+        "Metadata/Items/Gems/SkillGemSnipersMark",
+        "Metadata/Items/Gem/SkillGemCombatFrenzy",
+        "Metadata/Items/Gems/SkillGemLingeringIllusion",
+        "Metadata/Items/Gem/SkillGemMagmaBarrier",
+        "Metadata/Items/Gem/SupportGemPerfectedEndurance",
+        "Metadata/Items/Gems/SupportGemPerpetualCharge",
+        "Metadata/Items/Gem/SupportGemEnduringImpact",
+        "Metadata/Items/Gem/SupportGemBreakEndurance",
+        "Metadata/Items/Gem/SkillGemWingBlast",
+        "Metadata/Items/Gem/SkillGemWyvernDevour",
+        "Metadata/Items/Gems/SkillGemBearRampage",
+        "Metadata/Items/Gems/SkillGemFuriousSlam"
+      ]
+    },
+    "Mtx": "VoidEmperorPlanetaryOrb",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "255",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "StormweaversEtchedBeetlePet",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "257",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "FaridunsEtchedBeetlePet",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "258",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ChronomancersEtchedBeetlePet",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "188",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTempestBell"
+      ]
+    },
+    "Mtx": "DjinnTempestBellEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "212",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTwister"
+      ]
+    },
+    "Mtx": "ChaosbornDruidTwisterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "321",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BoarBearShapeshiftEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "322",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "PandaWarbearShapeshiftEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "323",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BatWyvernShapeshiftEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "122",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Talisman"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "CrocoliskBundle",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "319",
+    "_1": {
+      "RowIndices": [
+        11
+      ]
+    },
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Staff"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TortoiseStaffSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "315",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SeerOfTheMajiLevelupExtraEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "327",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SeerOfTheMajiCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "206",
+    "_1": [],
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRhoaMount"
+      ]
+    },
+    "Mtx": "KaruiRhoaMountEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "254",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ArbiterOfAshWings",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "262",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DevilTailHipAttachment",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "265",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk3",
+        "Huntress3",
+        "Witch3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SkeletonSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "268",
+    "_1": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "Ascendancy": [],
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WidebrimmedWitchHat",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "176",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WardensWeaponSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "271",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VaalChronoSeerWeaponSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "273",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VaalChronoSeerArmourPackAndSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "278",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VaalChronoSeerCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "279",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemTemporalChains"
+      ]
+    },
+    "Mtx": "VaalChronoSeerTemporalChainsEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "280",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBlink"
+      ]
+    },
+    "Mtx": "VaalChronoSeerBlinkEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "272",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "MoltenForgemasterArmourPack",
+    "_9": false,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "274",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "MoltenForgemasterCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "97",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPoisonBurstArrow",
+        "Metadata/Items/Gem/SkillGemVineArrow",
+        "Metadata/Items/Gem/SkillGemToxicGrowth",
+        "Metadata/Items/Gem/SkillGemToxicDomain",
+        "Metadata/Items/Gem/SkillGemGasArrow"
+      ]
+    },
+    "Mtx": "BlightbornArmourPack",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "141",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BlightbornBowAndQuiver",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "100",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1",
+        "Warrior1",
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "AwakenersWeaponEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "104",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1",
+        "Mercenary1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HallowedKeeperBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "105",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HallowedKeeperGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "106",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "NethermancerBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "107",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1",
+        "Warrior3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Ids": [
+        "Two Hand Mace"
+      ]
+    },
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TortureMace",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "108",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior1",
+        "Warrior2",
+        "Warrior3",
+        "Huntress3",
+        "Witch3",
+        "Witch3b",
+        "Sorceress1",
+        "Mercenary3",
+        "Druid1",
+        "Monk2",
+        "Monk3",
+        "Witch2",
+        "Huntress2",
+        "Duelist1",
+        "Duelist2",
+        "Shadow1",
+        "Shadow2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VanishingDye",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "109",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "CrocoliskCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "110",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "NethermancerBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "111",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "NethermancerGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "112",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HallowedKeeperBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "113",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BreachlordsCrusaderMaceSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "114",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhoulhunterBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "115",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Warrior3",
+        "Mercenary1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhoulhunterGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "116",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VerdantWeaponSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "118",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1",
+        "Monk2",
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HonourGuardBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "119",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HonourGuardGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "120",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1",
+        "Druid1",
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "HonourGuardBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "121",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SunClanRaiderCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "123",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SunClanRaiderHelmet",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "127",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Ranger1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRhoaMount"
+      ]
+    },
+    "Mtx": "HonourGuardRhoaMountEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "135",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3",
+        "Witch3",
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GoblinWitchdoctorBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "136",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GoblinWitchdoctorBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "137",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GoblinWitchdoctorGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "138",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GoblinWitchdoctorBackAttachment",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "142",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SunClanRaiderBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "147",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1",
+        "Mercenary3",
+        "Druid1",
+        "Monk2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VaalChronoSeerGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "151",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VaalChronoSeerBackAttachment",
+    "_9": false,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "144",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TimeDjinnsPortal",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "154",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DjinnArmourPack",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "158",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DjinnWeaponSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "159",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress3",
+        "Warrior3",
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DjinnCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "160",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ArcaneDjinnsPortal",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "145",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "GhoulhunterBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "148",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WitchhunterBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "149",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary3",
+        "Mercenary1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WitchhunterCrossbowSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "152",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DjinnHelmetAttachment",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "153",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Druid1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "CrocoliskBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "150",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2",
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "BloodreaverCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "161",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ImmortalBodyBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "162",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ImmortalBodyBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "164",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "ImmortalBodyGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "166",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VampiresWeaponEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "167",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "DjinnGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "168",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "AbyssalFleshwardenBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "170",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3b"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "AbyssalFleshwardenGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "171",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "FleshWardenBoots",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "172",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch3"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "FleshWardenGloves",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "173",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "WitchhunterBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "177",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Sorceress1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "RisingAshCharacterEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "178",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Mercenary1",
+        "Mercenary2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "VerisiumWeaponEffect",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "195",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistCharacterSkin",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "201",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistBodyArmour",
+    "_9": true,
+    "_10": false,
+    "_11": true
+  },
+  {
+    "Id": "202",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistBoots",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "200",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistCharges",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "197",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistGloves",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "196",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistHelmet",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "186",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Monk1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "TheStonefistSkillEffectBundle",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "146",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Witch1"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "InfernalStormborneArmourPack",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "183",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenLevelupExtraEffect",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "203",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenHelmet",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "204",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenBoots",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "205",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenGloves",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "207",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenBodyArmour",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "208",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenCloak",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "209",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenCharacterSkin",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "210",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenPortalEffect",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "211",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenSpearSkillEffectBundle",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "213",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenWeaponSkin",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "214",
+    "_1": [],
+    "Ascendancy": {
+      "TableName": "Ascendancy",
+      "Ids": [
+        "Huntress2"
+      ]
+    },
+    "QuestFlag": [],
+    "_4": [],
+    "ItemClass": [],
+    "_6": [],
+    "SkillGem": [],
+    "Mtx": "SpiritWardenBucklerSkin",
+    "_9": true,
+    "_10": true,
+    "_11": true
+  }
+]

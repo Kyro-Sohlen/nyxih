@@ -1,0 +1,14 @@
+[
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5698
+    },
+    "CompletionString": {
+      "TableName": "ClientStrings",
+      "Id": "LeagueProgressQuestFlagTrophyAllChallengesComplete"
+    },
+    "Boss": "AllChallengesComplete",
+    "_3": false
+  }
+]

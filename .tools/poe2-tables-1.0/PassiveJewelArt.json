@@ -1,0 +1,74 @@
+[
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelTimeless"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSpecialSanctumJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActive_BlueAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelStr"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveRubyJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveRedAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelDex"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveEmeraldJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveGreenAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelInt"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActive_SapphireJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActive_BlueAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelRadiusStr"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSpecialRubyJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveRedAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelRadiusDex"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSpecialEmeraldJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveGreenAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelRadiusInt"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveSpecialSapphireJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActive_BlueAlt"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelDiamond"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveDiamondBaseJewel",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/JewelSocketFilledDiamond"
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelRadiusDiamond"
+    },
+    "SocketedImage": "Art/2DArt/UIImages/InGame/PassiveSkillScreenJewelSocketActiveDiamondBaseTimelost",
+    "SocketedImageLarge": "Art/2DArt/UIImages/InGame/JewelSocketFilledDiamond"
+  }
+]

@@ -1,0 +1,784 @@
+[
+  {
+    "Id": "fully_broken_armour_consumed_to_trigger_rune_forged_blades",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_armour_break_to_trigger_rune_forged_blades"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "fully_broken_armour_consumed_for_active_skill_hit_or_stun_damage",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_consume_enemy_fully_broken_armour_to_gain_damage_+%_final",
+        "active_skill_consume_enemy_fully_broken_armour_to_gain_hit_damage_stun_multiplier_+%"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_final_from_consuming_fully_broken_armour",
+        "hit_damage_stun_multiplier_+%"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "fully_broken_armour_consumed_for_support_damage",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "support_gem_consume_enemy_fully_broken_armour_to_gain_damage_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_final_from_consuming_fully_broken_armour"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "fully_broken_armour_consumed_to_guarantee_crit",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_fully_broken_armour_to_guarantee_crit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "always_crit"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "fully_broken_armour_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_armour_broken_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_freeze_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_to_guarantee_crit",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_freeze_to_guarantee_crit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "always_crit"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_for_active_skill_hit_damage",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_consume_enemy_freeze_to_gain_damage_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_final_from_consuming_freeze"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_for_active_skill_hit_damage_from_support",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "support_active_skill_consume_enemy_freeze_to_gain_damage_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "support_damage_+%_final_from_consuming_freeze"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_to_apply_chill",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "support_active_skill_consume_enemy_freeze_to_apply_chill"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": true,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_to_apply_corrupted_blood",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": [],
+    "_11": {
+      "TableName": "MiscEffectPacks",
+      "Id": "ConsumeFreezeToApplyCorruptedBlood"
+    }
+  },
+  {
+    "Id": "shock_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_shock_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "shocked",
+        "additional_shock"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "shock_consumed_for_active_skill_damage_per_5percent_shock_effect",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_shock_to_gain_damage_+%_final_per_5%_increased_damage_taken_from_shock"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "shocked",
+        "additional_shock"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_final_from_consuming_shock"
+      ]
+    },
+    "StatKey3": {
+      "TableName": "Stats",
+      "Id": "base_damage_taken_+%_from_shock"
+    },
+    "StatKey3Value": 0.2,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "ignite_consumed_by_elemental_discharge",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "ignited"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_by_elemental_discharge",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "shock_consumed_by_elemental_discharge",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "shocked"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "dazed_consumed_for_guarantee_crit",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_dazed_to_guarantee_crit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "dazed"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "always_crit"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_daze"
+      ]
+    },
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "dazed_consumed_for_stun_buildup",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_dazed_to_gain_hit_damage_stun_multiplier_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "dazed"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "consumed_dazed_for_hit_damage_stun_multiplier_+%_final"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_daze"
+      ]
+    },
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "dazed_consumed_for_guarantee_hit",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_daze_to_always_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "dazed"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": true,
+    "_8": []
+  },
+  {
+    "Id": "ignite_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_ignite_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "ignited"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "bloodstained_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_bloodstained_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "bloodstained"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "parry_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_parried_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "parried"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": [],
+    "_9": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_count_as_consuming_parry"
+    },
+    "_10": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_cannot_consume_parry"
+    }
+  },
+  {
+    "Id": "parry_consumed_to_gain_X_frenzy_charges",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "parried"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": [],
+    "_9": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_count_as_consuming_parry"
+    },
+    "_10": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_cannot_consume_parry"
+    }
+  },
+  {
+    "Id": "parry_consumed_to_gain_charged_sword",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_charged_sword_consume_parry_to_grant_buff"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "parried"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": [],
+    "_9": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_count_as_consuming_parry"
+    },
+    "_10": {
+      "TableName": "Stats",
+      "Id": "virtual_hits_cannot_consume_parry"
+    }
+  },
+  {
+    "Id": "maim_consumed_to_break_%_armour",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_maim_on_hit_to_break_%_armour"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "maim"
+      ]
+    },
+    "StatKeys2": {
+      "TableName": "Stats",
+      "Ids": [
+        "consumed_maim_to_break_%_armour"
+      ]
+    },
+    "StatKey3Value": 0.0,
+    "StatKeys4": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_inflict_maim"
+      ]
+    },
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_for_damage_against_unique",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final",
+        "active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "dazed_consumed_for_damage",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_dazed_to_gain_damage_+%_final"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "dazed"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "poison_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_poison_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "poison"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "freeze_consumed_to_trigger_morrigan_ward",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_freeze_to_trigger_morrigan_ward"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "frozen"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "fully_broken_armour_consumed_to_trigger_armour_implosion",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_enemy_fully_broken_armour_to_trigger_armour_implosion"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "broken_armour_debuff"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "electrocute_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_electrocute_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "electrocute_display_buff"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "pin_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_consume_enemy_pinned_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "pinned"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "engulfed_in_darkness_consumed_generic",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_engulfed_in_darkness_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "engulfed_in_darkness"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  },
+  {
+    "Id": "pin_consumed_to_trigger_bone_spire",
+    "StatKeys1": {
+      "TableName": "Stats",
+      "Ids": [
+        "support_bone_spire_trigger_on_hit"
+      ]
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "pinned"
+      ]
+    },
+    "StatKeys2": [],
+    "StatKey3Value": 0.0,
+    "StatKeys4": [],
+    "_7": false,
+    "_8": []
+  }
+]

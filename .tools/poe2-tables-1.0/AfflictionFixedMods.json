@@ -1,0 +1,42 @@
+[
+  {
+    "Rarity": 0,
+    "_1": {
+      "RowIndex": 0
+    },
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionNormalFixed_"
+    }
+  },
+  {
+    "Rarity": 1,
+    "_1": {
+      "RowIndex": 0
+    },
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicFixed_"
+    }
+  },
+  {
+    "Rarity": 2,
+    "_1": {
+      "RowIndex": 0
+    },
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionRareFixed_"
+    }
+  },
+  {
+    "Rarity": 3,
+    "_1": {
+      "RowIndex": 0
+    },
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionUniqueFixed"
+    }
+  }
+]

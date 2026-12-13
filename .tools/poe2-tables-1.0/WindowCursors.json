@@ -1,0 +1,134 @@
+[
+  {
+    "Id": "Default",
+    "CursorDefault": "Art/2DArt/Cursors/Default.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Default_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Default_Hover.bmp",
+    "Description": "Regular",
+    "IsEnabled": true,
+    "_8": -100
+  },
+  {
+    "Id": "HighContrast",
+    "CursorDefault": "Art/2DArt/Cursors/Contrast.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Contrast_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Contrast_Hover.bmp",
+    "Description": "High-contrast",
+    "IsEnabled": true,
+    "_8": -99
+  },
+  {
+    "Id": "Maraketh",
+    "CursorDefault": "Art/2DArt/Cursors/Maraketh.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Maraketh_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Maraketh_Hover.bmp",
+    "Description": "",
+    "IsEnabled": false,
+    "_8": 0
+  },
+  {
+    "Id": "Vaal",
+    "CursorDefault": "Art/2DArt/Cursors/Vaal.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Vaal_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Vaal_Hover.bmp",
+    "Description": "",
+    "IsEnabled": false,
+    "_8": 0
+  },
+  {
+    "Id": "Eternal",
+    "CursorDefault": "Art/2DArt/Cursors/Eternal.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Eternal_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Eternal_Hover.bmp",
+    "Description": "",
+    "IsEnabled": false,
+    "_8": 0
+  },
+  {
+    "Id": "Karui",
+    "CursorDefault": "Art/2DArt/Cursors/Karui.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Karui_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Karui_Hover.bmp",
+    "Description": "",
+    "IsEnabled": false,
+    "_8": 0
+  },
+  {
+    "Id": "Ezomyte",
+    "CursorDefault": "Art/2DArt/Cursors/Ezomyte.bmp",
+    "CursorClick": "Art/2DArt/Cursors/Ezomyte_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/Ezomyte_Hover.bmp",
+    "Description": "",
+    "IsEnabled": false,
+    "_8": 0
+  },
+  {
+    "Id": "ContrastGreenArmour",
+    "CursorDefault": "Art/2DArt/Cursors/ContrastGreenArmour.bmp",
+    "CursorClick": "Art/2DArt/Cursors/ContrastGreenArmour_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/ContrastGreenArmour_Hover.bmp",
+    "Description": "Green",
+    "IsEnabled": true,
+    "_8": 0
+  },
+  {
+    "Id": "ContrastGreenArmourInvert",
+    "CursorDefault": "Art/2DArt/Cursors/ContrastGreenArmourInv.bmp",
+    "CursorClick": "Art/2DArt/Cursors/ContrastGreenArmourInv_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/ContrastGreenArmourInv_Hover.bmp",
+    "Description": "Green (Inverted)",
+    "IsEnabled": true,
+    "_8": 0
+  },
+  {
+    "Id": "ContrastInvert",
+    "CursorDefault": "Art/2DArt/Cursors/ContrastInvert.bmp",
+    "CursorClick": "Art/2DArt/Cursors/ContrastInvert_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/ContrastInvert_Hover.bmp",
+    "Description": "High-contrast (Inverted)",
+    "IsEnabled": true,
+    "_8": -99
+  },
+  {
+    "Id": "ContrastPinkArmour",
+    "CursorDefault": "Art/2DArt/Cursors/ContrastPinkArmour.bmp",
+    "CursorClick": "Art/2DArt/Cursors/ContrastPinkArmour_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/ContrastPinkArmour_Hover.bmp",
+    "Description": "Pink",
+    "IsEnabled": true,
+    "_8": 0
+  },
+  {
+    "Id": "ContrastPinkArmourInvert",
+    "CursorDefault": "Art/2DArt/Cursors/ContrastPinkArmourInv.bmp",
+    "CursorClick": "Art/2DArt/Cursors/ContrastPinkArmourInv_Click.bmp",
+    "_3": 0,
+    "_4": 0,
+    "CursorHover": "Art/2DArt/Cursors/ContrastPinkArmourInv_Hover.bmp",
+    "Description": "Pink (Inverted)",
+    "IsEnabled": true,
+    "_8": 0
+  }
+]

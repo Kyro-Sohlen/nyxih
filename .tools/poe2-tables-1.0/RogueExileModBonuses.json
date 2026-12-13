@@ -1,0 +1,7198 @@
+[
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenerationWhileSurrounded1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_rate_per_minute_%_while_surrounded"
+      ]
+    },
+    "StatsValues": [
+      300
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSlowPotency1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_slow_potency_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGlobalChanceToBleed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_inflict_bleeding_%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration14"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      750
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNoExtraBleedDamageWhileMoving1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_extra_bleeding_damage_while_moving"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNoLifeRegeneration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_life_regeneration"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePhysicalDamagePreventedRecoup1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_prevented_recouped_as_life_%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnduranceChargeDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "endurance_charge_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedOnEnduranceChargeConsumed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_life_per_endurance_charge_consumed"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity8"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      -20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueTakeNoExtraDamageFromCriticalStrikes1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_take_no_extra_damage_from_critical_strikes"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedLife2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRemoveSpirit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spirit_does_not_exist"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedLife26"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      900
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration15"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      240
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBePoisoned1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_poisoned"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGainRageWhenHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_x_rage_when_hit"
+      ]
+    },
+    "StatsValues": [
+      2
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGainRageWhenCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_x_rage_when_taken_crit"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGlobalEvasionOnFullLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_when_on_full_life"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocityOnFullLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_velocity_+%_when_on_full_life"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBeIgnited1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cannot_be_ignited"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFragileRegrowth1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_fragile_regrowth",
+        "gain_x_fragile_regrowth_per_second"
+      ]
+    },
+    "StatsValues": [
+      10,
+      1,
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireDamageTakenAsPhysical1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_hit_damage_taken_%_as_physical"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSetMovementVelocityPerEvasion1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_speed_is_only_base_+1%_per_x_evasion_rating"
+      ]
+    },
+    "StatsValues": [
+      60
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBurnDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_ignite_duration_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeRate2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePhysicalDamageTakenAsFire1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_hit_and_dot_damage_%_taken_as_fire"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDrainManaHealLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_body_armour_black_doubt_drain_%_mana_to_recover_life_until_full_and_dot_bypasses_es"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeConvertedToEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_%_to_convert_to_maximum_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldDelay2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_delay_-%"
+      ]
+    },
+    "StatsValues": [
+      -30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRechargeNotInterruptedRecently1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_is_not_interrupted_if_recharge_begaen_recently"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionReviveSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_resummon_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionLifeGainAsEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_maximum_life_%_to_gain_as_maximum_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellDamageLifeLeech1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_leech_from_all_spell_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      500
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRecharge1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_recharges_like_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      750
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChanceToAvoidDeath1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_avoid_death_%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReceiveBleedingWhenHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "receive_bleeding_chance_%_when_hit"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueArmourAppliesToLightningDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_armour_applies_to_lightning_damage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningResistNoReduction1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "lightning_resistance_does_not_apply_to_lighting_damage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemyExtraDamageRollsOnLowLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemy_extra_damage_rolls_when_on_low_life"
+      ]
+    },
+    "StatsValues": [
+      -1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBleedDuration2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_bleed_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePowerChargeOnCritChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "add_power_charge_on_critical_strike_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechOvercapLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_leech_can_overcap_life"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBleedDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_bleed_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSmokeCloudWhenStationary1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "smoke_cloud_while_stationary_radius"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedDamageIfNotHitRecently1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_taken_+%_if_not_hit_recently_final"
+      ]
+    },
+    "StatsValues": [
+      -20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedEvasionIfHitRecently1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_+%_if_hit_recently"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldDelay1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_delay_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReverseChill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_effect_is_reversed"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBleedsAlwaysAggravated1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "aggravate_inflicted_bleeding"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePowerChargeOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "add_power_charge_on_skill_hit_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLosePowerChargesOnMaxCharges1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "lose_all_power_charges_on_reaching_maximum_power_charges"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShockOnMaxPowerCharges1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shocked_for_4_seconds_on_reaching_maximum_power_charges"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist16"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      62
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      180
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      750
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration13"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      270
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalPhysicalDamageReduction1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_additional_physical_damage_reduction_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueConsumeCorpseRecoverLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAreaOfEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_skill_area_of_effect_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedIgniteEffectOnSelf1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_effect_on_self_+%"
+      ]
+    },
+    "StatsValues": [
+      -42
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedChillEffectOnSelf1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_effectiveness_on_self_+%"
+      ]
+    },
+    "StatsValues": [
+      -42
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedShockEffectOnSelf1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shocked_effect_on_self_+%"
+      ]
+    },
+    "StatsValues": [
+      -42
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSetElementalResistances1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "your_elemental_resistances_do_not_exist"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePoisonOnCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "poison_on_critical_strike"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueHasOnslaught1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_should_have_onslaught_from_stat"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRageOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_x_rage_on_melee_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedStunThresholdPerRage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stun_threshold_+%_per_rage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedArmourPerRage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_+%_per_rage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireShocks1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_fire_damage_shocks"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdIgnites1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_cold_damage_ignites"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningFreezes1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_lightning_damage_freezes"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteEnemiesInPresence1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_as_though_dealing_X_damage_in_your_presence"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAggravateBleedOnCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "aggravate_bleeding_on_attack_crit_chance_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechToAllies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_leeched_from_hits_also_leeches_same_amount_to_allies_in_presence"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueWarcrySpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "warcry_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueWarcryAreaOfEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "warcry_skill_area_of_effect_+%"
+      ]
+    },
+    "StatsValues": [
+      52
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotGainEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_have_current_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenPerEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_per_minute_per_maximum_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      3
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAccuracyUnaffectedDistance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "deadeye_accuracy_unaffected_by_range"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldAsPercentOfLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_%_to_gain_as_maximum_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageBypassEnergyShieldPercent1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_all_damage_bypass_energy_shield_%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueInsanity1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePainAttunement1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "keystone_pain_attunement"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueUnwaveringStance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "keystone_unwavering_stance"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration12"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      480
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      8
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      6
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      -5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed8"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      9
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFreezeDamageIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hit_damage_freeze_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      45
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueStunDamageIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hit_damage_stun_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_damage_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleIgniteChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_ignite_is_doubled"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleOnKillEffects1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "on_kill_effects_occur_twice"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChillImmunityWhenChilled1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_prevention_ms_when_chilled"
+      ]
+    },
+    "StatsValues": [
+      6000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFreezeImmunityWhenFrozen1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "freeze_prevention_ms_when_frozen"
+      ]
+    },
+    "StatsValues": [
+      6000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteImmunityWhenIgnited1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_prevention_ms_when_ignited"
+      ]
+    },
+    "StatsValues": [
+      6000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShockImmunityWhenShocked1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shock_prevention_ms_when_shocked"
+      ]
+    },
+    "StatsValues": [
+      6000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReflectCurseToSelf1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curses_reflected_to_self"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedSkillSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShareChargesWithAllies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "share_charges_with_allies_in_your_presence"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueOverrideWeaponBaseCritical1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "override_weapon_base_critical_strike_chance"
+      ]
+    },
+    "StatsValues": [
+      800
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesKilledCountAsYours1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "deathgrip_presence"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllDamageCanPoison1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_can_poison"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChillEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_effect_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalStrikesLeechIsInstant1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_leech_is_instant_on_critical"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseChanceToPoison1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_poison_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseChanceToPoison2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_poison_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePoisonStackCount1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_poison_stacks"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDecimatingStrike1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "decimating_strike"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireDamageConvertToCold1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_fire_damage_%_to_convert_to_cold"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalDamageConvertToFire1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_elemental_damage_%_to_convert_to_fire"
+      ]
+    },
+    "StatsValues": [
+      33
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalDamageConvertToCold1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_elemental_damage_%_to_convert_to_cold"
+      ]
+    },
+    "StatsValues": [
+      33
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalDamageConvertToLightning1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_elemental_damage_%_to_convert_to_lightning"
+      ]
+    },
+    "StatsValues": [
+      33
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGiantsBlood1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "keystone_giants_blood"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedLife34"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_life"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity10"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity11"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity14"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity17"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity19"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity24"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration8"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      1350
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedShockDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_shock_duration_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedChillDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_chill_duration_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedFreezeDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_freeze_duration_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeRate1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      -5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDodgeRollPhasing1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dodge_roll_phasing_without_visual"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBurningGroundWhileMovingMaximumLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_boots_secondary_ground_ignite_while_moving_base_fire_damage_%_of_life"
+      ]
+    },
+    "StatsValues": [
+      0
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShockedGroundWhileMoving1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_boots_secondary_ground_shock_while_moving"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockPercent1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_block_%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueTriggerDecomposeOnStep1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_display_triggers_corpse_cloud_on_12_units_travelled"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueOverkillDamagePhysical1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "overkill_damage_%_to_nearby_enemies"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumFrenzyCharges1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "max_frenzy_charges"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumPowerCharges1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "max_power_charges"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocityPerFrenzyCharge1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_velocity_+%_per_frenzy_charge"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalMultiplierPerPowerCharge1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_multiplier_+_per_power_charge"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldDelay3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_delay_-%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAilmentChanceRecieved1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_be_inflicted_with_an_ailment_+%"
+      ]
+    },
+    "StatsValues": [
+      90
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocityWithAilment1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_speed_+%_while_affected_by_ailment"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePhysicalDamagePin1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_physical_damage_can_pin"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRandomMovementVelocityOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_random_movement_velocity_+%_when_hit"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNoSlowPotency1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "slows_have_no_potency_on_you"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCurseNoActivationDelay1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_no_curse_delay"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueStunRecovery1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_stun_recovery_+%"
+      ]
+    },
+    "StatsValues": [
+      200
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCurseCastSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIronReflexes1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "keystone_iron_reflexes"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireResist16"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      22
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity23"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration11"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      240
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumFireResist2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePoisonOnBlock1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "poison_as_though_dealing_X_damage_on_block"
+      ]
+    },
+    "StatsValues": [
+      200
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleAccuracyRating1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "accuracy_rating_is_doubled"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesBlockedAreIntimidatedDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "intimidate_enemy_on_block_for_duration_ms"
+      ]
+    },
+    "StatsValues": [
+      8000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleStunThresholdWhileActiveBlock1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_shield_double_stun_threshold_while_active_blocking"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockChanceToAllies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "override_block_chance_for_allies_in_your_presence"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNoMovementPenaltyRaisedShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_movement_penalty_while_shield_is_raised"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDisableShieldSkills1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "your_shield_skills_are_disabled"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenerationPercent1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_rate_per_minute_%"
+      ]
+    },
+    "StatsValues": [
+      180
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenerationPercentOnLowLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_rate_per_minute_%_when_on_low_life"
+      ]
+    },
+    "StatsValues": [
+      180
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireResistOnLowLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_resistance_%_when_on_low_life"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRecoverLifePercentOnBlock1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_of_maximum_life_on_block"
+      ]
+    },
+    "StatsValues": [
+      4
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSkillEffectDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGlobalCooldownRecovery1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cooldown_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenerationRate1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeOnKill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharges_on_kill_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedAttackSpeed5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteChanceIncrease3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageAddedAsFireAttacks1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageAddedAsColdAttacks1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_all_damage_%_to_gain_as_cold_with_attacks"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAlwaysPierceBurningEnemies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "always_pierce_burning_enemies"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllAttributes3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_all_attributes"
+      ]
+    },
+    "StatsValues": [
+      75
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances11"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      -30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      8
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMovementVelocity18"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNearbyAlliesIncreasedAttackSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "allies_in_presence_attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNearbyAlliesIncreasedCastSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "allies_in_presence_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalStrikeChance9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      150
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalStrikeChance10"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNearbyAlliesCriticalStrikeChance2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "allies_in_presence_critical_strike_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNearbyAlliesCriticalMultiplier1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "allies_in_presence_critical_strike_multiplier_+"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePresenceRadius1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "presence_area_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockChanceIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "block_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumBlockChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_maximum_block_%"
+      ]
+    },
+    "StatsValues": [
+      4
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllDamage2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedSkillSpeed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedSkillSpeed4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      22
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechAmount1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_leech_amount_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGainMissingLifeBeforeHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "missing_life_%_gained_as_life_before_hit"
+      ]
+    },
+    "StatsValues": [
+      2
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNoCriticalStrikeMultiplier1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_critical_strike_multiplier"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueTakeFireDamageOnIgnite1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_damage_taken_when_enemy_ignited"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDodgeRollDistance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dodge_roll_base_travel_distance"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEvasionRatingDodgeRoll1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_if_you_dodge_rolled_recently"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRegenerationFromLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "regenerate_energy_shield_instead_of_life"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalChargeGeneration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_gain_1_more_charge_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegenerationNotApplied1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_recovery_from_regeneration_is_not_applied"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRecoverLifeBasedOnRegen1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseLimit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_limit_+"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBeLightStunned1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_light_stunned"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumLifeIncrease5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      750
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      273
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeech1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_leech_from_physical_attack_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      500
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFreezeDamageIncrease4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hit_damage_freeze_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShockChanceIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shock_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionLife3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalCurseOnEnemies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_curses_allowed"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_ignite_effect_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesIgniteChaosDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_ignite_deals_chaos_instead",
+        "use_unique_blackflame_ignite_effect"
+      ]
+    },
+    "StatsValues": [
+      1,
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBeChilledOrFrozen1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cannot_be_chilled_or_frozen"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedSkillSpeed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionReviveSpeed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_resummon_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDuplicatesRingStats1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_ring_duplicate_other_ring"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChanceToIntimidateOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_intimidate_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageAddedAsChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_all_damage_%_to_gain_as_chaos"
+      ]
+    },
+    "StatsValues": [
+      35
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueOnslaughtBuffOnKill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "onslaught_buff_duration_on_kill_ms"
+      ]
+    },
+    "StatsValues": [
+      4000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllDefences1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "global_armour_evasion_energy_shield_+%"
+      ]
+    },
+    "StatsValues": [
+      -30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRingIgniteProliferation1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_proliferation_radius_15"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRightRingSpellProjectilesChain1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_chains_for_spell_projectiles"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRightRingSpellProjectilesCannotFork1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectiles_from_spells_cannot_fork"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellsCannotPierce1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectiles_from_spells_cannot_pierce"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSelfBleedFireDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "bleeding_damage_on_self_taken_as_fire_instead"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemyExtraDamageRollsWithLightningDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_extra_damage_rolls_with_lightning_damage"
+      ]
+    },
+    "StatsValues": [
+      -1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningDamageConvertToCold1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_lightning_damage_%_to_convert_to_cold"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdDamageConvertToLightning1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_cold_damage_%_to_convert_to_lightning"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalDamageConvertToChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_elemental_damage_%_to_convert_to_chaos"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireResist3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedEnergyShield2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      570
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumFireResist1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      4
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLowLifeThreshold1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "low_life_threshold_%_override"
+      ]
+    },
+    "StatsValues": [
+      75
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGainRareMonsterModsOnKill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_rare_monster_mods_on_kill_ms"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBeShocked1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cannot_be_shocked"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePhysicalMinimumDamageModifier1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_ryslathas_coil_minimum_physical_attack_damage_+%_final"
+      ]
+    },
+    "StatsValues": [
+      -5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePhysicalMaximumDamageModifier1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_ryslathas_coil_maximum_physical_attack_damage_+%_final"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLoseEnergyShieldPerSecond1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_lost_per_minute_%"
+      ]
+    },
+    "StatsValues": [
+      300
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechExcessToEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_leech_excess_goes_to_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalDoubleStunDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_double_hit_damage_stun_build_up"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalBreakArmourOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_apply_X_armour_break_on_hit"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalFireExposureOnArmourBreak1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_apply_fire_exposure_on_full_armour_break"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAllDamageCanFreeze1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_all_damage_can_freeze"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleEnergyGain1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_generation_is_doubled"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath8"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalStunDamageIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_hit_damage_stun_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalMaimOnCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_always_maim_on_crit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAlwaysCritHeavyStun1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_always_crit_heavy_stunned_enemies"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalNoCriticalStrikeMultiplier1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_no_critical_strike_multiplier"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAftershockChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "slam_aftershock_chance_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalCritChanceOverride1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_weapon_base_crit_chance_permyriad_override"
+      ]
+    },
+    "StatsValues": [
+      10000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteChanceIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCausesBleeding1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_bleed_on_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalDazeBuildup1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_weapon_daze_chance_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLeechLifeOnSpellCast1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_leech_%_maximum_life_on_spell_cast"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGlobalChanceToBleed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_inflict_bleeding_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChanceToNotConsumeCorpse1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_not_consume_corpse_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath9"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed10"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgniteChanceIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignite_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFreezeDamageIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hit_damage_freeze_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainedFromEnemyDeath5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalIncreasedAttackSpeed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalArrow1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_arrows"
+      ]
+    },
+    "StatsValues": [
+      3
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueProjectileSpeed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_projectile_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueArrowSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_arrow_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueWeaponDamageFinalPercent1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_quill_rain_damage_+%_final"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueProjectilesSplitCount1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectile_number_to_split"
+      ]
+    },
+    "StatsValues": [
+      2
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueManaGainedFromEnemyDeath7"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_gained_on_enemy_death"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFreezeDamageIncrease3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hit_damage_freeze_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalReloadSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "reload_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      -30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChanceForNoBoltReload1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "crossbow_attack_%_chance_to_not_consume_ammo_if_reloaded_recently"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalAttackChain1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attacks_num_of_additional_chains"
+      ]
+    },
+    "StatsValues": [
+      2
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChillDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseLifeRegenToAllies1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "total_base_life_regeneration_rate_per_minute_%_granted_to_allies_in_your_presence"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAdditionalTotems1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_totems_allowed"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAggravateIgnites1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_aggravating_bleeds_also_causes_you_to_aggravate_ignites"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAlliesInPresenceGainedAsChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "allies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances18"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances19"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      12
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances20"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      35
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances21"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances23"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAllResistances26"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAlwaysHits1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "global_always_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueArrowPierceChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_pierce_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueArrowsAlwaysPierceAfterForking1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "arrows_always_pierce_after_forking"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueArrowsFork1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_projectiles_fork"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAttacksCountAsExerted1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_attacks_count_as_exerted"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseBlockDamageTaken2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_block_%_damage_taken"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBaseChanceToPoison3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_poison_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockChanceProjectiles1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "block_chance_+%_against_projectiles"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockPercent2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_block_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlockPercentWithFocus1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_block_chance_%_while_holding_focus"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCanEvadeAllDamageNotHitRecently1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "double_evasion_rating_if_you_havent_been_hit_recently"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotBeThrown1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_cannot_be_thrown"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotImmobilise1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_immobilise_enemies"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCannotUseWarcries1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_use_warcries"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChanceToBePoisoned1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_be_poisoned_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChaosDamageCanShock1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chaos_damage_can_shock"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChaosDamagePerEnduranceCharge1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_chaos_damage_taken_per_minute_per_endurance_charge"
+      ]
+    },
+    "StatsValues": [
+      6000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChaosInfusionFromCharge1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_X_instilling_chaos_when_any_charge_is_consumed"
+      ]
+    },
+    "StatsValues": [
+      2
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChaosResist26"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chaos_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChaosResist28"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chaos_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChillDuration2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChilledWhileBleeding1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_taken_chills_you_while_bleeding"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueChilledWhilePoisoned1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_taken_chills_you_while_poisoned"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdAddedAsFireChilledEnemy1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_cold_damage_%_to_gain_as_fire_per_1%_chill_effect_on_enemy"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist28"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist29"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist30"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist31"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdResist34"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cold_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueConsecratedGroundStationaryRing1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gifts_from_above_consecrated_ground_while_stationary"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueConsumeEnduranceChargeAlwaysCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_consume_endurance_charge_to_always_crit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalsCannotConsumeImpale1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_hits_cannot_extract_impale"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalWeaknessOnParry1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "apply_X_stacks_of_critical_weakness_on_parry"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCriticalWeaknessOnSpellCrit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "apply_X_stacks_of_critical_weakness_on_critical_hit_with_spells"
+      ]
+    },
+    "StatsValues": [
+      4
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageGainedAsFirePerBlock1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_physical_damage_%_to_convert_to_fire"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageRemovedFromCompanion1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "companion_takes_%_damage_before_you"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDamageTakenGainedAsLife2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_taken_goes_to_life_over_4_seconds_%"
+      ]
+    },
+    "StatsValues": [
+      7
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDefendWithArmourPerEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_+%_final_vs_hits_per_1%_current_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDisableChestSlot1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "disable_chest_slot"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueDoubleArmourEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "double_armour_effect"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalDamageTakenAsChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "elemental_damage_taken_%_as_chaos"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalPenetration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "reduce_enemy_elemental_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueElementalPenetrationBelowZero1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "elemental_penetration_can_go_down_to_override"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesInPresenceGainedAsChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesInPresenceLowLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_in_presence_count_as_low_life"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesInPresenceMonsterPower1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_redblade_banner_enemies_in_presence_monster_power_+%_final"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesInPresenceReservesLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_blood_price_enemies_in_presence_have_at_least_%_life_reserved"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemyAccuracyDistanceFalloff1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemy_hits_against_you_have_distance_based_accuracy_falloff"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemyKnockbackDirectionReversed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemy_knockback_direction_is_reversed"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldAppliesElementalReduction1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "current_energy_shield_%_as_elemental_damage_reduction"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldDelay5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_delay_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeOverride1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_delay_override_ms"
+      ]
+    },
+    "StatsValues": [
+      10000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeRate4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeRate5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      75
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnergyShieldRechargeRate6"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recharge_rate_+%"
+      ]
+    },
+    "StatsValues": [
+      1000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnfeebleOnBlockChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_on_block_enfeeble_chance_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEvasionRatingPercentOnLowLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_when_on_low_life"
+      ]
+    },
+    "StatsValues": [
+      150
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireDamageConvertToLightning1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_fire_damage_%_to_convert_to_lightning"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireResist30"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFireResist33"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_fire_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueFullyArmourBrokenShatterOnKill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shatter_on_kill_if_fully_broken_armour"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGlobalChanceToBleed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_inflict_bleeding_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGrantsCastLightningSpellOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueGrantsChaosInfusion1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueImpaleOnCriticalHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "inflict_impale_X_times_on_critical_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedCastSpeed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cast_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedEvasionRating3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_evasion_rating"
+      ]
+    },
+    "StatsValues": [
+      125
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIncreasedTotemLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "totem_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLeechEnergyShieldInsteadofLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "convert_all_life_leech_to_energy_shield_leech"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeGainPerTarget2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_gain_per_target"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechChaosDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_leech_recovers_based_on_your_chaos_damage_instead_of_physical_damage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechLocal1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_life_leech_from_physical_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      650
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechLocal2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_life_leech_from_physical_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      1000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeechLocal3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_life_leech_from_physical_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      800
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLossReservesLife1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "reserve_life_instead_of_loss_from_damage_for_x_ms"
+      ]
+    },
+    "StatsValues": [
+      5000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRecoupAppliesToEnergyShield1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_recoup_also_applies_to_energy_shield"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration16"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      2700
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration17"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      900
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration18"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      750
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration19"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      600
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration21"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      450
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration22"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      1800
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration23"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      1350
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration24"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      300
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningDamageConvertToChaos1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_lightning_damage_%_to_convert_to_chaos"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningResist23"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningResist26"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningResist28"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAddedFireDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_physical_damage_%_to_convert_to_fire"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAddedLightningDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_physical_damage_%_to_convert_to_lightning"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAllDamageCanChill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_can_chill"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAllDamageCanPin1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_all_damage_can_pin"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAlwaysMinimumOrMaximum1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_damage_roll_always_min_or_max"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalArmourBreakOnDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_armour_break_damage_%_dealt_as_armour_break"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalChanceToAggravateBleed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_aggravate_bleeding_on_hit_chance_%"
+      ]
+    },
+    "StatsValues": [
+      32
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalChanceToBleed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_chance_to_bleed_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      15
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalChanceToBleed2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_chance_to_bleed_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalIncreasedAttackSpeed15"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalIncreasedAttackSpeed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalIncreasedProjectileSpeed1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_projectile_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalInfinitePoisonStackCount1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_hits_with_this_weapon_ignore_poison_limit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalKnockback1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "global_knockback"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalPhysicalDamageAddedAsEachElement1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_main_hand_weapon"
+      ]
+    },
+    "StatsValues": [
+      5
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalPoisonOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_local_poison_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalStunDamageIncrease2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_hit_damage_stun_multiplier_+%"
+      ]
+    },
+    "StatsValues": [
+      175
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLoseTailwindOnHit1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "lose_all_tailwind_when_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumEvadeChanceOverride1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_chance_to_evade_is_50%"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMaximumPhysicalReductionOverride1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_physical_damage_reduction_is_50%"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMeleeSplash1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "melee_splash"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionLife5"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_maximum_life_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMinionsHaveUnholyMight1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minions_have_unholy_might"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMultipleCompanions1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "can_have_2_companions"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNonChilledEnemiesBleedAndChill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_to_bleeding_enemies_contributes_to_chill"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueNonChilledEnemiesPoisonAndChill1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_to_poisoned_enemies_contributes_to_chill"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueParriedCausesSpellDamageTaken1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "parry_applies_spell_damage_debuff_instead"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueParriedDebuffDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "parry_skill_effect_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueParriedDebuffDuration2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "parry_skill_effect_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      100
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueParriedDebuffMagnitude1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "parried_magnitude_+%"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePresenceRadius2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "presence_area_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePresenceRadius3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "presence_area_+%"
+      ]
+    },
+    "StatsValues": [
+      45
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueProjectileParryInfiniteDistance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "infinite_active_block_distance"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueProjectileSpeed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_projectile_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniquePurpleShockEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "use_unique_purple_shock_effect"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRaiseShieldApplyExposure1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_shield_window_of_paradise_apply_elemental_exposure_while_raised"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRandomlyCursedWhenTotemsDie1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "randomly_cursed_when_totems_die_curse_level"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBleedDuration3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_bleed_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBleedDuration4"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_bleed_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedBurnDuration2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_ignite_duration_-%"
+      ]
+    },
+    "StatsValues": [
+      40
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueReducedPoisonDuration1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_poison_duration_+%"
+      ]
+    },
+    "StatsValues": [
+      -50
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueShockChanceIncrease1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shock_chance_+%"
+      ]
+    },
+    "StatsValues": [
+      75
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSlowEffect1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_debuff_slow_magnitude_+%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellAdditionalProjectilesInCircle1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_projectile_skills_fire_X_additional_projectiles_in_a_circle"
+      ]
+    },
+    "StatsValues": [
+      4
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellDamageModifiersApplyToAttackDamage1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additive_spell_damage_modifiers_apply_to_attack_damage"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueSpellWitherOnHitChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spells_have_x%_chance_inflict_withered_on_hit"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueTailwindOnCriticalStrike1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_tailwind_on_critical_hit"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueUseTwoHandedWeaponOneHand1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "can_wield_2h_axe_sword_mace_in_one_hand"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GlobalCooldownRecoveryUnique__2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cooldown_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      22
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueHasSoulEater1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_gain_soul_eater"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueCursesNeverExpire1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curses_never_expire"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueWitherNeverExpires1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "wither_never_expires"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueIgnoreHexproof1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ignore_hexproof"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeRegeneration20"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "StatsValues": [
+      600
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLessEnemiesToBeSurrounded1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "required_enemies_to_be_considered_surrounded_offset"
+      ]
+    },
+    "StatsValues": [
+      -3
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLifeLeech2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_leech_from_physical_attack_damage_permyriad"
+      ]
+    },
+    "StatsValues": [
+      1000
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueVaalPact1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "keystone_vaal_pact"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLightningDamageCanElectrocute1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_lightning_damage_can_electrocute"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueBlindOnPoison1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "blind_on_poison_inflicted"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ChanceToPoisonWithAttacksUnique___2"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_poison_on_hit_with_attacks_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "BlindImmunityUnique__1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_blinded"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRegeneratePercentLifeIfHitRecently1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_rate_per_minute_%_if_have_been_hit_recently"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalAllDamageCanElectrocute1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_attack_damage_can_electrocute"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueColdExposureOnHitWithMagnitude1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_exposure_on_hit_magnitude"
+      ]
+    },
+    "StatsValues": [
+      20
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueRepeatNoEnemyInPresence"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unique_bow_attacks_repeat_x_times_when_no_enemies_in_your_presence",
+        "enable_lioneyes_glow_task"
+      ]
+    },
+    "StatsValues": [
+      2,
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLioneyeDodgeRoll1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dodge_roll_travel_distance_+_if_not_dodge_rolled_recently",
+        "dodge_roll_travel_distance_+_if_dodge_rolled_recently"
+      ]
+    },
+    "StatsValues": [
+      20,
+      -10
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueHinderEnemiesInPresence1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_enemies_in_your_presence_are_hindered"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueLocalChanceToBleed3"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "local_chance_to_bleed_on_hit_%"
+      ]
+    },
+    "StatsValues": [
+      25
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueAncestralBoostEveryXAttacksWhileShapeshifted1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ancestral_slam_strike_every_other_strike_or_slam_while_shapeshifted"
+      ]
+    },
+    "StatsValues": [
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueEnemiesInPresenceHaveFireExposure1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_in_presence_have_exposure",
+        "exposure_art_variation"
+      ]
+    },
+    "StatsValues": [
+      1,
+      1
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMagesLegacy01"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chaos_damage_resistance_%"
+      ]
+    },
+    "StatsValues": [
+      45
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMagesLegacy02"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_resist_all_elements_%"
+      ]
+    },
+    "StatsValues": [
+      45
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMagesLegacy03"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueMagesLegacy04"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_movement_velocity_+%"
+      ]
+    },
+    "StatsValues": [
+      30
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "UniqueKnockbackBleedingEnemiesChance1"
+    },
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "knockback_chance_%_against_bleeding_enemies_with_hits"
+      ]
+    },
+    "StatsValues": [
+      50
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetal1"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_1"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetal2"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_2"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique1"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_11"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique2"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_11"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique3"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_11"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique4"
+    },
+    "AchievementItem": {
+      "TableName": "AchievementItems",
+      "Id": "050VerisiumCrafts_11"
+    }
+  }
+]

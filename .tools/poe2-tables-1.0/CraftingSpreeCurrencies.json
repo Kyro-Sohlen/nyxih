@@ -1,0 +1,102 @@
+[
+  {
+    "Id": "Transmute",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Alteration",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollMagic"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Augmentation",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Regal",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Exalted",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Divine",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyModValues"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Vaal",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorrupt"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Scouring",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyConvertToNormal"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Alchemy",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Chaos",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Blessed",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollImplicit"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Annulment",
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRemoveMod"
+    },
+    "HasSpecificBaseItem": false
+  },
+  {
+    "Id": "Essence",
+    "HasSpecificBaseItem": true
+  }
+]

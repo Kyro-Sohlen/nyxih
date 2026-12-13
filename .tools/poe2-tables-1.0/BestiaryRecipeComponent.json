@@ -1,0 +1,2070 @@
+[
+  {
+    "Id": "LegendaryBeastTiger",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastHellionFire",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastHellionIce",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastLynx",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastChieftain",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastMonkey",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastGoatman",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastWolf",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastHound",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastPitbull",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastBeast",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastUrsa",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastBull",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSpiker",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastKiweth",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastVulture",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastRhoa",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastRhex",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastForestSnake",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSandSnake",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastIguana",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastCarrionQueen",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSandLeaper",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastDevourer",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastPlagueSpider",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastPlatedSpider",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSpider",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastScorpion",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastParasiticSquid",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSirenSpawn",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSquid",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastSandSpitter",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastShieldCrab",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastCrab",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastCrab2",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastFrog",
+    "MinLevel": 0
+  },
+  {
+    "Id": "LegendaryBeastGemFrog",
+    "MinLevel": 0
+  },
+  {
+    "Id": "RareFeline",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Felines"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RarePrimate",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Primates"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareCanine",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Canines"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareUrsa",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Ursa"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareUnnatural",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Large Mammals"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareAvian",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareReptile",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Reptiles"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareInsect",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareArachnid",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Arachnids"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareCephalopod",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareCrustacean",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareAmphibian",
+    "MinLevel": 0,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Amphibians"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWilds",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "Mammals"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareSands",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "BirdsAndReptiles"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareCaverns",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "InsectsAndArachnids"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareDepths",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "SeaCreatures"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWildsLevel70Plus",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "Mammals"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareSandsLevel70Plus",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "BirdsAndReptiles"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareCavernsLevel70Plus",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "InsectsAndArachnids"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareDepthsLevel70Plus",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "SeaCreatures"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "UniqueOozebackBloom",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheDeepDweller",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueUngulath",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheBurningMenace",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueBroodPrincess",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheFaun",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueAmarissaDaughterOfMerveil",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueAmbrosiaDaughterOfMerveil",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheGreatWhiteBeast",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueBlackDeath",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheWeaver",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueNadiaTheSoothing",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueAidanTheFrenzied",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueQuru",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueThistlesage",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheConquerorWurm",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueParadisaeVenenum",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheHundredFootShadow",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueEyepecker",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueSteelchaw",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueRaiharaTukohamasLoyal",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueHollowskullTheWillingHost",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueBrinecrack",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheGreatWhiteBones",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTunnelworm",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueBoulderback",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "UniqueTheBasilisk",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod1",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModBloodRaven1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod2",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModRootSpiderCascade1__"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod3",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModDaemonCorpseEruption"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod4",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGraspingPincers1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod5",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGoatmanAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod6",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModParasiticSquidVortex1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod7",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderCocoon1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod8",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModFire1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod9",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModIceFlowerFrog1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod10",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSandLeaperExplode1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod11",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderExplode1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod12",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModStampede1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod13",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModScorpionBurrow1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod14",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModRavenStorm1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod15",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod16",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModAgileRhexAura1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod17",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModVultureBomb1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod18",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModLynxAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod19",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModUrsaeAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod20",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod21",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModTigerRabbit1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod23",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModPouncingShade1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "RareWithBestiaryMod24",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSquidAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "SpiritBossTiger",
+    "MinLevel": 0
+  },
+  {
+    "Id": "SpiritBossAvian",
+    "MinLevel": 0
+  },
+  {
+    "Id": "SpiritBossSpider",
+    "MinLevel": 0
+  },
+  {
+    "Id": "SpiritBossCrab",
+    "MinLevel": 0
+  },
+  {
+    "Id": "Rhoa",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Rhoas"
+    }
+  },
+  {
+    "Id": "SeaWitch",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "SeaWitches"
+    }
+  },
+  {
+    "Id": "ShieldCrab",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "ShieldCrabs"
+    }
+  },
+  {
+    "Id": "Goatman",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Goatmen"
+    }
+  },
+  {
+    "Id": "GoatShaman",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "GoatShamans"
+    }
+  },
+  {
+    "Id": "Hellion",
+    "MinLevel": 0,
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Hellions"
+    }
+  },
+  {
+    "Id": "MagicGargantuan",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Gargantuans"
+    }
+  },
+  {
+    "Id": "MagicSpider",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Spiders"
+    }
+  },
+  {
+    "Id": "MagicApe",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Apes"
+    }
+  },
+  {
+    "Id": "MagicPlummetingUrsa",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "PlummetingUrsae"
+    }
+  },
+  {
+    "Id": "MagicGoliath",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Goliaths"
+    }
+  },
+  {
+    "Id": "MagicDevourer",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Devourers"
+    }
+  },
+  {
+    "Id": "MagicChimeral",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Chimerals"
+    }
+  },
+  {
+    "Id": "MagicVulture",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Vultures"
+    }
+  },
+  {
+    "Id": "MagicCockerel",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Cockerels"
+    }
+  },
+  {
+    "Id": "MagicPitbull",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Pitbulls"
+    }
+  },
+  {
+    "Id": "MagicKaruiHound",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "KaruiHounds"
+    }
+  },
+  {
+    "Id": "MagicApeChieftain",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "ApeChieftains"
+    }
+  },
+  {
+    "Id": "RareLurcher",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Lurchers"
+    }
+  },
+  {
+    "Id": "RareGargantuan",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Gargantuans"
+    }
+  },
+  {
+    "Id": "RareDevourer",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Devourers"
+    }
+  },
+  {
+    "Id": "RareBull",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Bulls"
+    }
+  },
+  {
+    "Id": "RareChimeral",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Chimerals"
+    }
+  },
+  {
+    "Id": "AlbinoRhoa",
+    "MinLevel": 0
+  },
+  {
+    "Id": "Level70RareSeaWitchesWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "SeaWitches"
+    }
+  },
+  {
+    "Id": "Level70RareOctopusesWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Octopuses"
+    }
+  },
+  {
+    "Id": "Level70RareLurcherWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Lurchers"
+    }
+  },
+  {
+    "Id": "Level70RareMawWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Maws"
+    }
+  },
+  {
+    "Id": "Level70RareAmphibianWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Amphibians"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareCrustaceanWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareCephalopodWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareUnnaturalWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Large Mammals"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareSandsWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "BirdsAndReptiles"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareDepthsWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "SeaCreatures"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareCavernsWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "InsectsAndArachnids"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareWildsWithBestiaryMod22",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "Mammals"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareWatchersWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Watchers"
+    }
+  },
+  {
+    "Id": "Level70RareGemFrogsWithBestiaryMod22",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "GemFrog"
+    }
+  },
+  {
+    "Id": "RareWolf",
+    "MinLevel": 0,
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Wolves"
+    }
+  },
+  {
+    "Id": "Level80RareDevourerWithBestiaryMod7",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderCocoon1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Devourers"
+    }
+  },
+  {
+    "Id": "Level80RareArachnoscorpionWithBestiaryMod13",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModScorpionBurrow1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Arachnoscorpions"
+    }
+  },
+  {
+    "Id": "Level80RareSpiderWithBestiaryMod11",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderExplode1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Spiders"
+    }
+  },
+  {
+    "Id": "Level80RareScorpionWithBestiaryMod15",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSpiderAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Scorpions"
+    }
+  },
+  {
+    "Id": "Level80RareLeaperWithBestiaryMod10",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSandLeaperExplode1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Leapers"
+    }
+  },
+  {
+    "Id": "Level80RareCarrionQueenWithBestiaryMod2",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModRootSpiderCascade1__"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "CarrionQueens"
+    }
+  },
+  {
+    "Id": "Level80RareSeaWitchWithBestiaryMod9",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModIceFlowerFrog1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "SeaWitches"
+    }
+  },
+  {
+    "Id": "Level80RareCrabWithBestiaryMod6",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModParasiticSquidVortex1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Crabs"
+    }
+  },
+  {
+    "Id": "Level80RareMawWithBestiaryMod24",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModSquidAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Maws"
+    }
+  },
+  {
+    "Id": "Level80RareSandSpitterWithBestiaryMod4",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGraspingPincers1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "SandSpitters"
+    }
+  },
+  {
+    "Id": "Level80RareOctopusWithBestiaryMod22",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Octopuses"
+    }
+  },
+  {
+    "Id": "Level80RareSpawnWithBestiaryMod20",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Spawn"
+    }
+  },
+  {
+    "Id": "Level80RareChimeralWithBestiaryMod3",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModDaemonCorpseEruption"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Chimerals"
+    }
+  },
+  {
+    "Id": "Level80RareVultureWithBestiaryMod17",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModVultureBomb1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Vultures"
+    }
+  },
+  {
+    "Id": "Level80RareRetchWithBestiaryMod16",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModAgileRhexAura1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Retches"
+    }
+  },
+  {
+    "Id": "Level80RareSnakeWithBestiaryMod1",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModBloodRaven1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Snakes"
+    }
+  },
+  {
+    "Id": "Level80RareRhoaWithBestiaryMod14",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModRavenStorm1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Rhoas"
+    }
+  },
+  {
+    "Id": "Level80RareHellionWithBestiaryMod21",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModTigerRabbit1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Hellions"
+    }
+  },
+  {
+    "Id": "Level80RareGoatShamanWithBestiaryMod12",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModTigerRabbit1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "GoatShamans"
+    }
+  },
+  {
+    "Id": "Level80RarePitbullWithBestiaryMod5",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGoatmanAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Pitbulls"
+    }
+  },
+  {
+    "Id": "Level80RareGoliathWithBestiaryMod19",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModUrsaeAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Goliaths"
+    }
+  },
+  {
+    "Id": "Level80RareGargantuanWithBestiaryMod8",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModFire1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Gargantuans"
+    }
+  },
+  {
+    "Id": "Level80RareApeChieftainWithBestiaryMod18",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModLynxAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "ApeChieftains"
+    }
+  },
+  {
+    "Id": "Level80RareKaruiHoundWithBestiaryMod23",
+    "MinLevel": 80,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModPouncingShade1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "KaruiHounds"
+    }
+  },
+  {
+    "Id": "Level78RareWolfWithBestiaryMod5",
+    "MinLevel": 78,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGoatmanAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Wolves"
+    }
+  },
+  {
+    "Id": "Level78RareWolfWithBestiaryMod18",
+    "MinLevel": 78,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModLynxAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Wolves"
+    }
+  },
+  {
+    "Id": "Level78RareWolfWithBestiaryMod21",
+    "MinLevel": 78,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModTigerRabbit1_"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Wolves"
+    }
+  },
+  {
+    "Id": "Level70RareCephalopodWithBestiaryMod4",
+    "MinLevel": 70,
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModGraspingPincers1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareDepthsWithBestiaryMod20",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "SeaCreatures"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModCrabAmbush1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareDepthsWithBestiaryMod6",
+    "MinLevel": 70,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "SeaCreatures"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModParasiticSquidVortex1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Level70RareSnakeWithBestiaryMod1",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModBloodRaven1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Snakes"
+    }
+  },
+  {
+    "Id": "Level70RareGargantuansWithBestiaryMod18",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModLynxAura1"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "Gargantuans"
+    }
+  },
+  {
+    "Id": "Level70RareCarrionQueensWithBestiaryMod2",
+    "MinLevel": 70,
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "BestiaryModRootSpiderCascade1__"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "BestiaryGenusKey": {
+      "TableName": "BestiaryGenus",
+      "Id": "CarrionQueens"
+    }
+  },
+  {
+    "Id": "AnyRare",
+    "MinLevel": 0,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "AnyRareLevel20Plus",
+    "MinLevel": 20,
+    "BestiaryFamiliesKey": {
+      "TableName": "BestiaryFamilies",
+      "Id": "AnyCreature"
+    },
+    "BeastRarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestBeastT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestHellionT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestBrambleHulkT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestSquidT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestVultureParasiteT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestPlatedScorpionT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestRhexT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestNessaCrabT3",
+    "MinLevel": 0
+  },
+  {
+    "Id": "MemoryLineLegendaryBeastHarvestGoatmanT3",
+    "MinLevel": 0
+  }
+]

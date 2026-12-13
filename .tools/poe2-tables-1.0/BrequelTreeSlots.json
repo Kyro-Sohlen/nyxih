@@ -1,0 +1,52 @@
+[
+  {
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "BrequelTreeCurrencySlot"
+    },
+    "BrequelSubTree": {
+      "TableName": "BrequelFruitRewardTypes",
+      "Id": "Currency"
+    }
+  },
+  {
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "BrequelTreeAmuletsSlot"
+    },
+    "BrequelSubTree": {
+      "TableName": "BrequelFruitRewardTypes",
+      "Id": "Amulets"
+    }
+  },
+  {
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "BrequelTreeBeltsSlot"
+    },
+    "BrequelSubTree": {
+      "TableName": "BrequelFruitRewardTypes",
+      "Id": "Belts"
+    }
+  },
+  {
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "BrequelTreeRingsSlot"
+    },
+    "BrequelSubTree": {
+      "TableName": "BrequelFruitRewardTypes",
+      "Id": "Rings"
+    }
+  },
+  {
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "BrequelTreeBreachstonesSlot"
+    },
+    "BrequelSubTree": {
+      "TableName": "BrequelFruitRewardTypes",
+      "Id": "Breachstones"
+    }
+  }
+]

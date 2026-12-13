@@ -1,0 +1,30 @@
+[
+  {
+    "Id": "Regular",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFrame"
+  },
+  {
+    "Id": "Advanced",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFrameAdvanced"
+  },
+  {
+    "Id": "Special",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFrameSpecial"
+  },
+  {
+    "Id": "Corruption",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFrameCorruption"
+  },
+  {
+    "Id": "Abyss",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFrameAbyss"
+  },
+  {
+    "Id": "PassivePoint",
+    "Frame": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconFramePassive"
+  },
+  {
+    "Id": "ConquerorsRecruit",
+    "Frame": "Art/2DArt/UIImages/InGame/Conquerors/WorldMapHireButtonNormal"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "Id": "RegularMonster",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/monstermarker_set.ao"
+  },
+  {
+    "Id": "EliteMonster",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/elitemarker_set.ao"
+  },
+  {
+    "Id": "ArmourChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestArmour.ao"
+  },
+  {
+    "Id": "CurrencyChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestCurrency.ao"
+  },
+  {
+    "Id": "GemChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestGems.ao"
+  },
+  {
+    "Id": "LeagueChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestLeague.ao"
+  },
+  {
+    "Id": "MapChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestMaps.ao"
+  },
+  {
+    "Id": "TrinketChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestTrinkets.ao"
+  },
+  {
+    "Id": "UniqueChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestUniques.ao"
+  },
+  {
+    "Id": "WeaponChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestWeapon.ao"
+  },
+  {
+    "Id": "GenericChest2",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/chestmarker2_set.ao"
+  },
+  {
+    "Id": "GenericChest3",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/chestmarker3_set.ao"
+  },
+  {
+    "Id": "GenericChest1",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/chestmarker_signpost_set.ao"
+  },
+  {
+    "Id": "TreasureDestinationChest",
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/ChestMarkers/ChestMetamorph.ao"
+  }
+]

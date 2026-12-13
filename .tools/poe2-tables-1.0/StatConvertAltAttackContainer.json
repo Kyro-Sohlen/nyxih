@@ -1,0 +1,374 @@
+[
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_unarmed_overide_two_handed_mace_type"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "replace_main_hand_unarmed_attack_stats_with_two_handed_mace_type"
+    },
+    "ExtraStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_use_parent_weapon_type"
+      ]
+    }
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_unarmed_overide_crossbow_type"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "replace_main_hand_unarmed_attack_stats_with_crossbow_type"
+    },
+    "ExtraStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_use_parent_weapon_type"
+      ]
+    }
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_unarmed_override_nothing_type"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "replace_main_hand_unarmed_attack_stats_with_nothing_type"
+    },
+    "ExtraStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_use_parent_weapon_type"
+      ]
+    }
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_unarmed_override_nothing_type"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "replace_off_hand_unarmed_attack_stats_with_nothing_type"
+    },
+    "ExtraStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "active_skill_use_parent_weapon_type"
+      ]
+    }
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_minimum_physical_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_minimum_physical_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_maximum_physical_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_maximum_physical_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_minimum_fire_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_minimum_fire_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_maximum_fire_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_maximum_fire_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_minimum_cold_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_minimum_cold_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_maximum_cold_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_maximum_cold_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_minimum_lightning_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_minimum_lightning_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_maximum_lightning_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_maximum_lightning_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_minimum_chaos_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_minimum_chaos_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_maximum_chaos_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_maximum_chaos_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_minimum_physical_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_minimum_physical_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_maximum_physical_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_maximum_physical_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_minimum_fire_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_minimum_fire_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_maximum_fire_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_maximum_fire_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_minimum_cold_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_minimum_cold_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_maximum_cold_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_maximum_cold_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_minimum_lightning_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_minimum_lightning_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_maximum_lightning_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_maximum_lightning_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_minimum_chaos_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_minimum_chaos_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_maximum_chaos_damage"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_maximum_chaos_damage"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_weapon_critical_strike_chance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_weapon_critical_strike_chance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_weapon_critical_strike_chance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_weapon_critical_strike_chance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_base_minimum_attack_distance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_base_minimum_attack_distance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_base_maximum_attack_distance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_base_maximum_attack_distance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_base_minimum_attack_distance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_base_minimum_attack_distance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_base_maximum_attack_distance"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_base_maximum_attack_distance"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_main_hand_base_weapon_attack_duration_ms"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_base_weapon_attack_duration_ms"
+    },
+    "ExtraStat": []
+  },
+  {
+    "AltStat": {
+      "TableName": "Stats",
+      "Id": "alt_attack_container_off_hand_base_weapon_attack_duration_ms"
+    },
+    "NormalStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_base_weapon_attack_duration_ms"
+    },
+    "ExtraStat": []
+  }
+]

@@ -1,0 +1,808 @@
+[
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsidePackSize"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideRareMonsterChance"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideMagicMonsterChance"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideMagicRareMonsterChanceGoblin"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideItemQuantityMonster"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideItemQuantityChest"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_CHEST"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideItemRarityMonster"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideItemRarityMonsterEzomyte"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideItemRarityChest"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_CHEST"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideExperience"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideExperienceKarui"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideExpeditionLogbookQuantityMonster"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideCorruptedDropChanceVaal"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideElitesDuplicated"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideIncreasedArtifactsMonster"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideIncreasedArtifactsChest"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideMissingLife"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsidePreventWeaponDrops"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsidePreventArmourDrops"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsidePreventJewelleryDrops"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideDummyStat"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialDevourerTail"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialRunicHenge"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialAzmeriWisp"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "REWARD_PACK_SIZE"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialGoblinTotem"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialSulphite"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideAvoidDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideHitsCannotBeEvaded"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideAlwaysCrit"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideCannotBeCrit"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideCannotBeLeechedFrom"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmunePhysicalDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmuneColdDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmuneLightningDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmuneFireDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmuneChaosDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicModifierStatusAilmentThreshold"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideElitesRandomCurseOnHit"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "RUNIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideImmuneToCurses"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideArmourBreak"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideGrantNoFlaskCharges"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideRegenerateLifeEveryFourSeconds"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "RUNIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDamageAttackCastMovementSpeedLowLife"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideCriticalAgainstFullLife"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideResistancesAndMaxResistances"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideBleedOnHitBleedDuration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideAllDamagePoisonsPoisonDuration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideFirePenetration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideColdPenetration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideLightningPenetration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideChaosPenetration"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDamageAsFire"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDamageAsCold"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDamageAsLightning"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDamageAsChaos"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideElementalAilmentChance"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideIncreasedSpeed"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideIncreasedDamage"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideIncreasedLife"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicDownsideDummyStat"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicModifierBeastSkin"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionRelicUpsideSpecialKaruiTotem"
+    },
+    "Categories": {
+      "TableName": "ExpeditionRelicModCategories",
+      "Ids": [
+        "GENERIC"
+      ]
+    },
+    "DestroyAchievements": []
+  }
+]

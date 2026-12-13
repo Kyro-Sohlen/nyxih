@@ -1,0 +1,12 @@
+[
+  {
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "TestingRing1_"
+    },
+    "NPCDialogue": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 8895
+    }
+  }
+]

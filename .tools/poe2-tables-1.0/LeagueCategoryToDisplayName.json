@@ -1,0 +1,51 @@
+[
+  {
+    "Id": 1,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "Standard"
+    }
+  },
+  {
+    "Id": 51,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "DawnOfTheHunt"
+    }
+  },
+  {
+    "Id": 52,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "RiseOfTheAbyssal"
+    }
+  },
+  {
+    "Id": 53,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "FateOfTheVaal"
+    }
+  },
+  {
+    "Id": 54,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "RunesofAldur"
+    }
+  },
+  {
+    "Id": 56,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "ForbiddenRites"
+    }
+  },
+  {
+    "Id": 57,
+    "LeagueName": {
+      "TableName": "LeagueNames",
+      "Id": "ConquerorsOfWraeclast"
+    }
+  }
+]

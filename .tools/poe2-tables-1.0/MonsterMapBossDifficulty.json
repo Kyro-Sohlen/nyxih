@@ -1,0 +1,2522 @@
+[
+  {
+    "MapLevel": 1,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 2,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 3,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 4,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 5,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 6,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 7,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 8,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 9,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 10,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 11,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 12,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 13,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 14,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 15,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 16,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 17,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 18,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 19,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 20,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 21,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 22,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 23,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 24,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 25,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 26,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 27,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 28,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 29,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 30,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 31,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 32,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 33,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 34,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 35,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 36,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 37,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 38,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 39,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 40,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 41,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 42,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 43,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 44,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 45,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 46,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 47,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 48,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 49,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 50,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 51,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 52,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 53,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 54,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 55,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 56,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 57,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 58,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 59,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 60,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 61,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 62,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 63,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 64,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 65,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 66,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 67,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 68,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 69,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 70,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 71,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 72,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 73,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 74,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 75,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 76,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 77,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 78,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 79,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 80,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 81,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 82,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 83,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 84,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 85,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 86,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 87,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 88,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 89,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  },
+  {
+    "MapLevel": 90,
+    "BossLifePercentIncrease": 0,
+    "BossDamagePercentIncrease": 0,
+    "Stat1": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_life_+%_final"
+    },
+    "Stat2": {
+      "TableName": "Stats",
+      "Id": "map_hidden_monster_damage_+%_final"
+    },
+    "Stat3": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_quantity_+%"
+    },
+    "BossIncItemQuantity": 0,
+    "Stat4": {
+      "TableName": "Stats",
+      "Id": "monster_dropped_item_rarity_+%"
+    },
+    "BossIncItemRarity": 0,
+    "Stat5": {
+      "TableName": "Stats",
+      "Id": "ailment_threshold_pluspercent_final_for_map_boss"
+    },
+    "BossAilmentPercentDecrease": 0
+  }
+]

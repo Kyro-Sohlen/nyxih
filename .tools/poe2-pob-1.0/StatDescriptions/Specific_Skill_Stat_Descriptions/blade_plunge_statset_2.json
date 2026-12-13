@@ -1,0 +1,69 @@
+{
+  "active_skill_area_of_effect_radius":1,
+  "active_skill_base_area_of_effect_radius":2,
+  "blade_pillar_number_of_beams_to_create":3,
+  "parent":"skill_stat_descriptions",
+  "plunging_blade_damage_+%_final_at_max_charge":4,
+  "plunging_blade_explosion_base_radius_+_at_max_charge":5,
+  "1":{
+    "stats":["active_skill_area_of_effect_radius"],
+    "1":[]
+  },
+  "2":{
+    "stats":["active_skill_base_area_of_effect_radius"],
+    "1":[{
+        "gem_quality":true,
+        "limit":[["#","#"]],
+        "text":"{0:+d} metres to zap radius",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Zaps targets within {0} metre radius",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["blade_pillar_number_of_beams_to_create"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Zaps {0} target"
+      },{
+        "limit":[["#","#"]],
+        "text":"Zaps {0} targets"
+      }]
+  },
+  "4":{
+    "stats":["plunging_blade_damage_+%_final_at_max_charge"],
+    "1":[{
+        "limit":[["#",-1]],
+        "text":"Primed blade explosions deal {0}% less damage"
+      },{
+        "limit":[[1,"#"]],
+        "text":"Primed blade explosions deal {0}% more damage"
+      }]
+  },
+  "5":{
+    "stats":["plunging_blade_explosion_base_radius_+_at_max_charge"],
+    "1":[{
+        "limit":[[10,10]],
+        "text":"Primed blade explosions have {0:+d} metre to radius",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Primed blade explosions have {0:+d} metres to radius",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      }]
+  }
+}

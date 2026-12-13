@@ -1,0 +1,76 @@
+{
+  "base_number_of_living_lightning_allowed":2,
+  "base_skill_effect_duration":1,
+  "living_lightning_beam_attack_time_ms":4,
+  "living_lightning_maximum_number_of_attacks":5,
+  "minion_base_physical_damage_%_to_convert_to_lightning":3,
+  "minion_duration":6,
+  "parent":"skill_stat_descriptions",
+  "1":{
+    "stats":["base_skill_effect_duration"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Living Lightning duration is {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Living Lightning duration is {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["base_number_of_living_lightning_allowed"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Limit {0} Living Lightning"
+      },{
+        "limit":[[2,"#"]],
+        "text":"Limit {0} Living Lightnings"
+      }]
+  },
+  "3":{
+    "stats":["minion_base_physical_damage_%_to_convert_to_lightning"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"Minions convert {0}% of Physical damage to Lightning damage"
+      }]
+  },
+  "4":{
+    "stats":["living_lightning_beam_attack_time_ms"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Minions Attack every second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Minions Attack every {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "5":{
+    "stats":["living_lightning_maximum_number_of_attacks"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Living Lightning disperse after {0} Bolt"
+      },{
+        "limit":[[2,"#"]],
+        "text":"Living Lightnings disperse after {0} Bolts"
+      }]
+  },
+  "6":{
+    "stats":["minion_duration"],
+    "1":[]
+  }
+}

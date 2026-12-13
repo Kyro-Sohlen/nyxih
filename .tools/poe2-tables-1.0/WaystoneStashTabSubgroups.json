@@ -1,0 +1,146 @@
+[
+  {
+    "Tier": 1,
+    "Text": "I",
+    "Colour": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 2,
+    "Text": "II",
+    "Colour": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 3,
+    "Text": "III",
+    "Colour": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 4,
+    "Text": "IV",
+    "Colour": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 5,
+    "Text": "V",
+    "Colour": 0,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 6,
+    "Text": "VI",
+    "Colour": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 7,
+    "Text": "VII",
+    "Colour": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 8,
+    "Text": "VIII",
+    "Colour": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 9,
+    "Text": "IX",
+    "Colour": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 10,
+    "Text": "X",
+    "Colour": 1,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 11,
+    "Text": "XI",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 12,
+    "Text": "XII",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 13,
+    "Text": "XIII",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 14,
+    "Text": "XIV",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 15,
+    "Text": "XV",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  },
+  {
+    "Tier": 16,
+    "Text": "XVI",
+    "Colour": 2,
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Map"
+    }
+  }
+]

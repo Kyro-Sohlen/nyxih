@@ -1,0 +1,3810 @@
+[
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "root_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_camera_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "head_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_Head_attachment",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "face_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "jaw_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "neck_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_Back_attachment",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "phys_skinned_L_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "phys_skinned_R_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_clavicle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_shoulder_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_shoulder_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_upperArm_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_shoulder_cTwist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_elbow_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_elbow_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_wrist_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_L_Weapon_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_L_Weapon_attachment_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_thumb_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_thumb_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_thumb_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_2_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_3_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_finger_4_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_clavicle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_shoulder_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_shoulder_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_upperArm_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_shoulder_cTwist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_elbow_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_elbow_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_wrist_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_R_Weapon_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_R_Weapon_attachment_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_thumb_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_thumb_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_thumb_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_2_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_3_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_finger_4_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "spine_2_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "spine_1_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "hip_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_thigh_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_knee_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_knee_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_foot_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_L_foot_attachment",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "L_toe_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_thigh_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_knee_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_knee_attachment_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_foot_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "aux_R_foot_attachment",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Human"
+    },
+    "Bone": "R_toe_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "root_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "hip_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "spine_1_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "butt_jntBnd",
+    "Size": 2.3
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "spine_2_jntBnd",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "belly_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_thigh_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "tail_jntBnd",
+    "Size": 2.3
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_thigh_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_01",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "chest_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_knee_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_butt_jntBnd",
+    "Size": 1.6
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_knee_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_butt_jntBnd",
+    "Size": 1.6
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_clavicle_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_clavicle_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "hump_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_shoulderblade_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_shoulderblade_jntBnd",
+    "Size": 2.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "neck_jntBnd",
+    "Size": 5.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_03",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_shoulder_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_shoulder_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "neck_mid_jntBnd",
+    "Size": 5.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_foot_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_foot_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_04",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_elbow_jntBnd",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_shoulder_cTwist_jntBnd_1",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_elbow_jntBnd",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_shoulder_cTwist_jntBnd_1",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "head_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "neck_fur_jntBnd",
+    "Size": 5.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_05",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_wrist_jntBnd",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_bicep_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_wrist_jntBnd",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_bicep_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "nose_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "jaw_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_ear_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_ear_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_upper_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_mid_upper_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_mid_upper_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_upper_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_06",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_thumb_jntBnd_5",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_finger_jntBnd_2",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_finger_jntBnd_1",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_finger_jntBnd_3",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_finger_jntBnd_4",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_thumb_jntBnd_5",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_finger_jntBnd_3",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_finger_jntBnd_4",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_finger_jntBnd_2",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_finger_jntBnd_1",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "jaw_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "L_mid_lower_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "R_mid_lower_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_07",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "lower_lip_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_08",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_09",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_10",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_11",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_12",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_13",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_14",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "phys_tail_long_jntBnd_15",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "aux_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "aux_camera_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "WereBear"
+    },
+    "Bone": "aux_animation_control_ratio",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "aux_animation_control_ratio",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "aux_camera_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "aux_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "chest_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "diaphram_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "head_jntBnd",
+    "Size": 1.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "hip_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "jaw_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "root_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "spine_1_jntBnd",
+    "Size": 2.7
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "spine_2_jntBnd",
+    "Size": 2.9
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_eye_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_top_eyelid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_bot_eyelid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_eye_membrane_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_mouth_membrane_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_eye_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_top_eyelid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_bot_eyelid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_eye_membrane_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_mouth_membrane_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_1",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_2",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_3",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_4",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_5",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_jntBnd_6",
+    "Size": 3.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_skin_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_skin_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_skin_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_skin_jntBnd_4",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "neck_skin_jntBnd_5",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "nose_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_4",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_5",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_6",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_7",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_8",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "tongue_jntBnd_9",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_scalpula_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_clavicle_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_wing_base_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_shoulder_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_shoulder_cTwist_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_F_membrane_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_spike_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_spike_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_wrist_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_thumb_1_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_thumb_1_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_thumb_1_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_1_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_1_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_1_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_1_jntBnd_4",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_2_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_2_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_2_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_3_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_3_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_finger_3_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_Weapon",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_scalpula_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_clavicle_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_wing_base_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_shoulder_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_shoulder_cTwist_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_F_membrane_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_spike_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_spike_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_wrist_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_thumb_1_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_thumb_1_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_thumb_1_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_1_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_1_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_1_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_1_jntBnd_4",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_2_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_2_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_2_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_3_jntBnd_1",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_3_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_finger_3_jntBnd_3",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_Weapon",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_01",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_03",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_04",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_05",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_06",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_07",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_09",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_10",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_L_membrane_jntBnd_11",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_01",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_03",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_04",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_05",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_06",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_07",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_09",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_10",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_R_membrane_jntBnd_11",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_thigh_jntBnd",
+    "Size": 1.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_knee_jntBnd",
+    "Size": 1.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_ankle_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_foot_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_toe_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_inner_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_inner_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_inner_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_mid_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_mid_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_mid_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_outer_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_outer_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "L_outer_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_thigh_jntBnd",
+    "Size": 1.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_knee_jntBnd",
+    "Size": 1.5
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_ankle_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_foot_jntBnd",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_toe_jntBnd",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_inner_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_inner_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_inner_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_mid_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_mid_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_mid_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_outer_toe_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_outer_toe_jntBnd_2",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "R_outer_toe_jntBnd_3",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_01",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_02",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_03",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_04",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_05",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_06",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_07",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_08",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_09",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_10",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_11",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_12",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_13",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wyvern"
+    },
+    "Bone": "phys_skinned_tail_jntBnd_14",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "aux_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "aux_camera_position",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "aux_animation_control_ratio",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "root_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_brow_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_brow_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_brow_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_brow_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_brow_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_brow_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_eye_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_eye_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "nose_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_snout_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_snout_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "tongue_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "tongue_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "tongue_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "tongue_jntBnd_4",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "tongue_jntBnd_5",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_ear_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_ear_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_ear_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_ear_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_ear_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_ear_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "jaw_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "head_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "neck_jntBnd_3",
+    "Size": 4.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "neck_jntBnd_2",
+    "Size": 3.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "neck_jntBnd_1",
+    "Size": 2.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "neck_base_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_clavicle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_trapezius_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_scalpula_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_pectoralis_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_clavicle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_trapezius_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_scalpula_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_pectoralis_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_shoulder_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_deltoid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_shoulder_cTwist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_elbow_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_elbow_tip_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_elbow_Twist_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_wrist_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_thumb_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_thumb_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_thumb_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_2_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_3_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_finger_4_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_shoulder_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_deltoid_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_shoulder_cTwist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_elbow_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_elbow_tip_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_elbow_Twist_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_wrist_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_thumb_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_thumb_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_thumb_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_1_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_2_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_3_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_finger_4_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "chest_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "diaphragm_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_latissimus_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_latissimus_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "spine_2_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "spine_1_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "hip_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_butt_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_thigh_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_knee_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_foot_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "L_toe_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_butt_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_thigh_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_knee_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_ankle_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_foot_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_1_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_1_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_2_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_2_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_3_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_3_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_4_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "R_toe_4_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_1",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_2",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_3",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_4",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_5",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_tail_jntBnd_6",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_1_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_2_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_3_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_4_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_5_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_6_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_7_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_8_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_9_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_10_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_11_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_12_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_13_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_14_jntBnd",
+    "Size": 1.0
+  },
+  {
+    "ShapeShiftForm": {
+      "TableName": "ShapeShiftForms",
+      "Id": "Wolf"
+    },
+    "Bone": "phys_tri_long_tail_15_jntBnd",
+    "Size": 1.0
+  }
+]

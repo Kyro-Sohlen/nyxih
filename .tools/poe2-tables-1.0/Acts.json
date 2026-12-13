@@ -1,0 +1,378 @@
+[
+  {
+    "Id": "Act1",
+    "UI_Title": "",
+    "ActNumber": 1,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2889,
+        2890
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 118
+    },
+    "QuestFlags2": [],
+    "Description": "Something dark awaits you in the forests of Ogham...",
+    "_14": {
+      "RowIndex": 0
+    },
+    "_15": true,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 128
+    },
+    "_17": "Act I",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup1",
+    "_19": -1,
+    "_20": false,
+    "_21": 3582000443,
+    "_22": false
+  },
+  {
+    "Id": "Act2",
+    "UI_Title": "",
+    "ActNumber": 2,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2906,
+        2907
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 119
+    },
+    "QuestFlags2": [],
+    "Description": "Once verdant plains now course with sands red and black.",
+    "_14": {
+      "RowIndex": 1
+    },
+    "_15": true,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 145
+    },
+    "_17": "Act II",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup2",
+    "_19": 0,
+    "_20": false,
+    "_21": 1836405151,
+    "_22": false
+  },
+  {
+    "Id": "Act3",
+    "UI_Title": "",
+    "ActNumber": 3,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3640,
+        3641
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 120
+    },
+    "QuestFlags2": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3765
+      ]
+    },
+    "Description": "Wild jungles have reclaimed the ruins of the Vaal Empire.",
+    "_14": {
+      "RowIndex": 2
+    },
+    "_15": true,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 183
+    },
+    "_17": "Act III",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup3",
+    "_19": 1,
+    "_20": false,
+    "_21": 3085763143,
+    "_22": false
+  },
+  {
+    "Id": "Act4",
+    "UI_Title": "",
+    "ActNumber": 4,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3861
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 121
+    },
+    "QuestFlags2": [],
+    "Description": "The sea holds many secrets. Those who seek must take care what they find.",
+    "_14": {
+      "RowIndex": 3
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 203
+    },
+    "_17": "Act IV",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup4",
+    "_19": 2,
+    "_20": false,
+    "_21": 4209848584,
+    "_22": false
+  },
+  {
+    "Id": "Act5",
+    "UI_Title": "",
+    "ActNumber": 5,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3971,
+        3972
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 122
+    },
+    "QuestFlags2": [],
+    "Description": "The thrice-damned isle of Oriath has not been fully abandoned after all...",
+    "_14": {
+      "RowIndex": 4
+    },
+    "_15": true,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 228
+    },
+    "_17": "Act V",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup5",
+    "_19": 3,
+    "_20": false,
+    "_21": 1363609024,
+    "_22": false
+  },
+  {
+    "Id": "Act6",
+    "UI_Title": "",
+    "ActNumber": 6,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5729,
+        4101,
+        4102
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 123
+    },
+    "QuestFlags2": [],
+    "Description": "The Cataclysm befouls the air, land and sea.",
+    "_14": {
+      "RowIndex": 5
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 247
+    },
+    "_17": "Act VI",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopup6",
+    "_19": 4,
+    "_20": false,
+    "_21": 560364501,
+    "_22": false
+  },
+  {
+    "Id": "Endgame",
+    "UI_Title": "Endgame",
+    "ActNumber": 10,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": true,
+    "_7": 5029,
+    "QuestFlags1": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        60
+      ]
+    },
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 124
+    },
+    "QuestFlags2": [],
+    "Description": "A shattered world awaits redemption.",
+    "_14": {
+      "RowIndex": 2
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    },
+    "_17": "Endgame",
+    "_18": "Art/2DArt/UIImages/InGame/ActPopup/ActPopupEndgame",
+    "_19": 5,
+    "_20": false,
+    "_21": 571950338,
+    "_22": false
+  },
+  {
+    "Id": "ConquerorsEzomytes",
+    "UI_Title": "",
+    "ActNumber": 11,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": [],
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 125
+    },
+    "QuestFlags2": [],
+    "Description": "",
+    "_14": {
+      "RowIndex": 0
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    },
+    "_17": "EzomyteTown",
+    "_18": "",
+    "_19": 0,
+    "_20": true,
+    "_21": 1766204958,
+    "_22": true
+  },
+  {
+    "Id": "ConquerorsMaraketh",
+    "UI_Title": "",
+    "ActNumber": 12,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": [],
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 126
+    },
+    "QuestFlags2": [],
+    "Description": "",
+    "_14": {
+      "RowIndex": 1
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    },
+    "_17": "MarakethTown",
+    "_18": "",
+    "_19": 0,
+    "_20": true,
+    "_21": 1753406434,
+    "_22": true
+  },
+  {
+    "Id": "ConquerorsKarui",
+    "UI_Title": "",
+    "ActNumber": 13,
+    "_3": "",
+    "_4": "",
+    "_5": 0,
+    "IsEndGame": false,
+    "_7": 5029,
+    "QuestFlags1": [],
+    "_9": [],
+    "_10": [],
+    "WorldAreaMap": {
+      "TableName": "WorldAreas",
+      "RowIndex": 127
+    },
+    "QuestFlags2": [],
+    "Description": "",
+    "_14": {
+      "RowIndex": 3
+    },
+    "_15": false,
+    "WorldAreaTown": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    },
+    "_17": "KaruiTown",
+    "_18": "",
+    "_19": 0,
+    "_20": true,
+    "_21": 3669084299,
+    "_22": true
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Amulet"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Ring"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Claw"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Dagger"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Wand"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Sword"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Axe"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "One Hand Mace"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Bow"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Staff"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Sword"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Axe"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Two Hand Mace"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Quiver"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Belt"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Gloves"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Boots"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Body Armour"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Helmet"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "TowerShield"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Sceptre"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "FishingRod"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Warstaff"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Spear"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Crossbow"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Focus"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Flail"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Buckler"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "TrapTool"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "UtilityFlask"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Talisman"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "LifeFlask"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "ManaFlask"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "Targe"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "CrestShield"
+    },
+    "_1": 0
+  },
+  {
+    "ItemClass": {
+      "TableName": "ItemClasses",
+      "Id": "TowerAugmentation"
+    },
+    "_1": 0
+  }
+]

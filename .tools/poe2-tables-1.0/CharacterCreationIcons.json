@@ -1,0 +1,212 @@
+[
+  {
+    "Id": "Ranger1",
+    "Name": "Long Range",
+    "Description": "Let arrows fly from afar. Kill them before they arrive. ",
+    "Video": "Art/Videos/CharacterCreation/RangerLongRange.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureRanger1"
+  },
+  {
+    "Id": "Ranger2",
+    "Name": "Agility",
+    "Description": "Shoot on the move. Jump over your enemies. Leap away from danger.",
+    "Video": "Art/Videos/CharacterCreation/RangerAgility.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureRanger2"
+  },
+  {
+    "Id": "Ranger3",
+    "Name": "Crowd Control",
+    "Description": "Slow your enemies. Freeze them in place. Don't let them reach you.",
+    "Video": "Art/Videos/CharacterCreation/Ranger_Crowd.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureRanger3"
+  },
+  {
+    "Id": "Huntress1",
+    "Name": "Hit and Run",
+    "Description": "Close in for the kill, then cover your retreat with a hail of spears. Don't let your enemies catch you.",
+    "Video": "Art/Videos/CharacterCreation/HuntressHitAndRun.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureHuntress1"
+  },
+  {
+    "Id": "Huntress2",
+    "Name": "Savage Attacks",
+    "Description": "Blind them, bleed them, maim them. Prevail at any cost.",
+    "Video": "Art/Videos/CharacterCreation/HuntressSavageAttacks.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureHuntress2"
+  },
+  {
+    "Id": "Huntress3",
+    "Name": "Primal Fury",
+    "Description": "Harness the ferocity of the wilds. Tame beasts and whip up storms.",
+    "Video": "Art/Videos/CharacterCreation/HuntressPrimalFury.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureHuntress3"
+  },
+  {
+    "Id": "Warrior1",
+    "Name": "Heavy Slams",
+    "Description": "Hit hard. Slam your mace on the ground. Crack the earth.",
+    "Video": "Art/Videos/CharacterCreation/WarriorHeavySlams.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWarrior1"
+  },
+  {
+    "Id": "Warrior2",
+    "Name": "Stuns and Knockback",
+    "Description": "Stun your enemies. Push them back. Knock them to the ground.",
+    "Video": "Art/Videos/CharacterCreation/WarriorStuns.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWarrior3"
+  },
+  {
+    "Id": "Warrior3",
+    "Name": "Defences",
+    "Description": "Shrug off small hits with heavy armour. Block big attacks with your shield. Use your large life pool to absorb the rest.",
+    "Video": "Art/Videos/CharacterCreation/WarriorDefence.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWarrior2"
+  },
+  {
+    "Id": "Sorceress1",
+    "Name": "Fire Spells",
+    "Description": "Create large explosions. Set your enemies on fire. Watch them burn.",
+    "Video": "Art/Videos/CharacterCreation/SorceressFire.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureSorceress1"
+  },
+  {
+    "Id": "Sorceress2",
+    "Name": "Cold Spells",
+    "Description": "Slow your enemies down. Freeze them in place. Control their movement.",
+    "Video": "Art/Videos/CharacterCreation/SorceressCold.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureSorceress2"
+  },
+  {
+    "Id": "Sorceress3",
+    "Name": "Lightning Spells",
+    "Description": "Bounce lightning around your foes. Shock them for even higher damage.",
+    "Video": "Art/Videos/CharacterCreation/SorceressLightning.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureSorceress3"
+  },
+  {
+    "Id": "Witch1",
+    "Name": "Minions",
+    "Description": "Send forth armies of the dead. Command them to do your bidding.",
+    "Video": "Art/Videos/CharacterCreation/Witch_Necro.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWitch1"
+  },
+  {
+    "Id": "Witch2",
+    "Name": "Chaos Magic",
+    "Description": "Let loose plague and withering afflictions. A slow but painful death.",
+    "Video": "Art/Videos/CharacterCreation/Witch_Chaos.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWitch2"
+  },
+  {
+    "Id": "Witch3",
+    "Name": "Osteomancy",
+    "Description": "Spikes of bone grow at your command. A fast and deadly magic.",
+    "Video": "Art/Videos/CharacterCreation/Witch_Bone.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureWitch3"
+  },
+  {
+    "Id": "Monk1",
+    "Name": "Quick Strikes",
+    "Description": "Overwhelm them with a ceaseless flurry of blows. Don't let up.",
+    "Video": "Art/Videos/CharacterCreation/Monk_Quick.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMonk1"
+  },
+  {
+    "Id": "Monk2",
+    "Name": "Mobility",
+    "Description": "Weave through hordes. Dodge out of danger. Close in for the kill.",
+    "Video": "Art/Videos/CharacterCreation/Monk_Mobility.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMonk2"
+  },
+  {
+    "Id": "Monk3",
+    "Name": "Combos",
+    "Description": "Build up power before unleashing devastating finishers.",
+    "Video": "Art/Videos/CharacterCreation/Monk_Combo.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMonk3"
+  },
+  {
+    "Id": "Mercenary1",
+    "Name": "Ammunition",
+    "Description": "Switch between varied crossbow ammunition. Adapt to enemy behaviour. Exploit their weaknesses.",
+    "Video": "Art/Videos/CharacterCreation/MercAmmunition.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMercenary1"
+  },
+  {
+    "Id": "Mercenary2",
+    "Name": "Elemental Rounds",
+    "Description": "Use cold to freeze them. Use fire rounds to set them aflame. Unleash cascading lightning bolts.",
+    "Video": "Art/Videos/CharacterCreation/MercElementalRounds.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMercenary2"
+  },
+  {
+    "Id": "Mercenary3",
+    "Name": "Versatile Range",
+    "Description": "Adapt to enemy behaviour. Pick them off from afar. Destroy any that get close.",
+    "Video": "Art/Videos/CharacterCreation/MercLongRange.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureMercenary3"
+  },
+  {
+    "Id": "Druid1",
+    "Name": "Shapeshifting",
+    "Description": "Crush your enemies as a Bear. Tear them to pieces as a Werewolf. Incinerate them as a Wyvern.",
+    "Video": "Art/Videos/CharacterCreation/DruidShapeshifting.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDruid1"
+  },
+  {
+    "Id": "Druid2",
+    "Name": "Lasting Destruction",
+    "Description": "The wrath of the earth is not easily stilled. The storming sky and fractured earth will not relent until your foes are dust.",
+    "Video": "Art/Videos/CharacterCreation/DruidLastingDestruction.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDruid2"
+  },
+  {
+    "Id": "Druid3",
+    "Name": "Nature's Bounty",
+    "Description": "The full might of the wilds is yours to command as you see fit. Wing and claw, fire and stone, root and vine — the choice is yours.",
+    "Video": "Art/Videos/CharacterCreation/DruidNaturesBounty.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDruid3"
+  },
+  {
+    "Id": "Duelist1",
+    "Name": "Flowing Strikes",
+    "Description": "Every swing is one part of a deadly combination. Flow with precision, and their death shall be your prize.",
+    "Video": "Art/Videos/CharacterCreation/Duelist_FlowingStrikes.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDuelist1"
+  },
+  {
+    "Id": "Duelist2",
+    "Name": "Press the Advantage",
+    "Description": "Keep your enemies off balance with blade and guile. Parry. Riposte. Make sure they never recover.",
+    "Video": "Art/Videos/CharacterCreation/Duelist_PressTheAdvantage.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDuelist2"
+  },
+  {
+    "Id": "Duelist3",
+    "Name": "Blood, Sand, and Wind",
+    "Description": "Bleed them dry. Blind them with grit. Move so fast, the air becomes your weapon.",
+    "Video": "Art/Videos/CharacterCreation/Duelist_BloodSandWind.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureDuelist3"
+  },
+  {
+    "Id": "Shadow1",
+    "Name": "Stealth",
+    "Description": "Catch your victims by surprise. Weave in and out of the shadows to strike.",
+    "Video": "Art/Videos/CharacterCreation/ShadowStealth.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureShadowStealth"
+  },
+  {
+    "Id": "Shadow2",
+    "Name": "Traps",
+    "Description": "Plan the perfect kill. Lay different combinations of death and destruction at your foes' feet.",
+    "Video": "Art/Videos/CharacterCreation/ShadowTraps.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureShadowTraps"
+  },
+  {
+    "Id": "Shadow3",
+    "Name": "Darkness",
+    "Description": "Fuel your assault with your enemies' own suffering. Rouse dark shades to echo your attacks.",
+    "Video": "Art/Videos/CharacterCreation/ShadowDarkness.bk2",
+    "Icon": "Art/2DArt/UIImages/InGame/CharacterCreation/IconFeatureShadowDarkness"
+  }
+]

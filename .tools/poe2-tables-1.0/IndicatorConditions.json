@@ -1,0 +1,413 @@
+[
+  {
+    "Id": "IsEnemyCullable",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_die",
+        "is_hidden_monster",
+        "cannot_be_damaged",
+        "immune_to_culling_strike",
+        "is_spectral_bell"
+      ]
+    },
+    "_3": 0,
+    "_4": true,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsKillableByArsonist",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster",
+        "cannot_be_damaged",
+        "is_totem_object"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": true,
+    "_7": false,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyCrushable",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_stunned",
+        "is_hidden_monster",
+        "is_spectral_bell"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        0
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyCrushableFromAssassinsMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_stunned",
+        "is_hidden_monster",
+        "is_spectral_bell"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "hits_against_you_have_poise_cull_from_assassins_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        0
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyOverloadable",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_electrocuted",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        2
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyOverloadableFromVoltaicMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_electrocuted",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "can_be_overloaded_from_voltaic_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        2
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyOverloadableFromAssassinsMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_electrocuted",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "hits_against_you_have_poise_cull_from_assassins_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        2
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyFreezable",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_frozen",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyFreezableFromFreezingMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_frozen",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "has_freeze_cull_from_freezing_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyFreezableFromAssassinsMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_frozen",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "hits_against_you_have_poise_cull_from_assassins_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyPinnableFromAssassinsMark",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_pinned",
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "hits_against_you_have_poise_cull_from_assassins_mark"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": {
+      "RowIndices": [
+        3
+      ]
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyBloodstained",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_cannot_be_bloodstained"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "is_bloodstained"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyIgnited",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "is_ignited"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyArmourBroken",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "armour_is_fully_broken"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsPrimedForPinFromStun",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster",
+        "cannot_be_pinned"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "_10": {
+      "RowIndex": 0
+    },
+    "_11": {
+      "RowIndex": 3
+    },
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyRareOrUnique",
+    "_1": 0,
+    "MonsterStats": [],
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "Id": "DoesEnemyHaveDecay",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "current_decay"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  },
+  {
+    "Id": "IsEnemyPrimedForVipersBite",
+    "_1": 0,
+    "MonsterStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_hidden_monster"
+      ]
+    },
+    "_3": 0,
+    "_4": false,
+    "_5": false,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "is_primed_for_vipers_bite"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": [],
+    "Rarity": []
+  }
+]

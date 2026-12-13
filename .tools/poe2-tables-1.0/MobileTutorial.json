@@ -1,0 +1,410 @@
+[
+  {
+    "Id": "Move_1",
+    "Text": "",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "FirstWeapon_1",
+    "Text": "<tutorialgesture>{Get ready for battle!}\r\nLoot the Weapon Rack",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "FirstWeapon_2",
+    "Text": "<tutorialgesture>{[Tap]} to pick up items or\r\nuse the Interact button",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "FirstSkillGem_1",
+    "Text": "<tutorialgesture>{[Tap]} to pick up <gem>{Skill Gem}",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_2",
+    "Text": "<gem>{Skill gems} <tutorialgesture>{must be equipped \r\nto harness its power}\r\n<tutorialgesture>{[Tap]} to open your Character Menu",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_3",
+    "Text": "Navigate to the Skills Tab",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_4",
+    "Text": "<tutorialgesture>{[Drag and Drop]} the <gem>{Skill Gem}\r\ninto a skill gem socket",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_5",
+    "Text": "<tutorialgesture>{New skill acquired!}\r\nClose the Character Menu",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_6",
+    "Text": "<tutorialgesture>{[Tap]} or <tutorialgesture>{[Tap-Hold]} to\r\ndisplay item information",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_7",
+    "Text": "<tutorialgesture>{[Drag and Drop]} the <gem>{Skill gem}\r\nto take the item",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSkillGem_8",
+    "Text": "[DNT-UNUSED]END OF SKILL GEM TUTORIAL. HIGHLIGHT SKILL BUTTON ASSOCIATED TO STARTING SKILL GEM",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "FirstSupportGem_1",
+    "Text": "Pick up <gem>{Support Gem}",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "FirstSupportGem_2",
+    "Text": "<gem>{Support gems} <tutorialgesture>{are used to augment \r\nyour} <gem>{Skill gems}\r\nOpen your Character Menu",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "FirstSupportGem_3",
+    "Text": "Navigate to the Skills Tab",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "FirstSupportGem_4",
+    "Text": "Place the <gem>{Support Gem} into\r\na support socket of the same colour",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "FirstSupportGem_5",
+    "Text": "<tutorialgesture>{Your skill has been augmented!}\r\nClose the Character Menu",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "UseFlask_1",
+    "Text": "<tutorialgesture>{You have taken damage!}\r\n<tutorialgesture>{[Tap]} a Life Flask or\r\nyour Life Orb to recover",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Attack_1",
+    "Text": "<tutorialgesture>{Combat has begun!}\r\n<tutorialgesture>{[Tap]} to attack",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 6
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_1",
+    "Text": "<tutorialgesture>{Welcome to the Atlas of Worlds!}\r\nTo get started, we will introduce \r\nsome controls",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_2",
+    "Text": "<tutorialgesture>{[Drag]} to look around",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_3",
+    "Text": "<tutorialgesture>{[Pinch]} to zoom in on the Atlas",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_4",
+    "Text": "<tutorialgesture>{[Tap]} to select the map",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_5",
+    "Text": "[DNT-UNUSED]END OF ATLAS TOUCH CONTROLS TUTORIAL. CLEAN UP TUTORIAL GESTURE STUFF HERE",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "AtlasTouchControls_6",
+    "Text": "<tutorialgesture>{The Map Device only creates six Portals to an Area}\r\nThis means there are only six Entrances before an Area is closed permanently. Tread carefully!",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 7
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_1",
+    "Text": "<tutorialgesture>{Introducing the Character Passive Skill Tree!}\r\nSkill points are used to enhance your character",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_2",
+    "Text": "<tutorialgesture>{[Tap]} Passive Skill to see its Stats",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_3",
+    "Text": "<tutorialgesture>{[Tap]} Assign Mode button\r\nto start Allocating",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_4",
+    "Text": "<tutorialgesture>{[Tap]} to select a Passive Skill\r\nto allocate",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_5",
+    "Text": "<tutorialgesture>{[Tap-Hold]} Confirm button to apply changes\r\n<tutorialgesture>{[Tap]} Passive Skill again to deselect\r\nand choose another option",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_6",
+    "Text": "<tutorialgesture>{Your character has grown in power!}\r\nSkill points are gained through levelling up, \r\nand completing certain quests.",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PassiveTreeTouchControls_7",
+    "Text": "[DNT-UNUSED]END OF PASSIVE TREE CONTROLS TUTORIAL. JUST COMPLETE TUTORIAL",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 8
+    }
+  },
+  {
+    "Id": "PortalScroll_1",
+    "Text": "<tutorialgesture>{Portal Scrolls are used to create Checkpoints}\r\n<tutorialgesture>{[Tap]} the Portal Button to create a portal \r\nback to town.\r\n<tutorialgesture>{Reminder:} You only have six Portals before the Map Device must be Reactivated!",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 9
+    }
+  },
+  {
+    "Id": "PortalScroll_2",
+    "Text": "[DNT-UNUSED]END OF PORTAL SCROLL TUTORIAL. JUST TURN OFF GLOW AND COMPLETE TUTORIAL",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 9
+    }
+  },
+  {
+    "Id": "Minimap_1",
+    "Text": "<tutorialgesture>{The Minimap can be used to help navigate the Area}\r\nExpand the map by <tutorialgesture>{[Tapping]} the Minimap",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 10
+    }
+  },
+  {
+    "Id": "Minimap_2",
+    "Text": "<tutorialgesture>{[Drag]} the Joystick to move the Map\r\nClose the Map Overlay by <tutorialgesture>{[Tapping]} the Joystick",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 10
+    }
+  },
+  {
+    "Id": "Minimap_3",
+    "Text": "[DNT-UNUSED]END OF MINIMAP TUTORIAL. JUST COMPLETE THE TUTORIAL",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 10
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_1",
+    "Text": "<tutorialgesture>{Virtue Gem Crafting}\r\nGem Artisans can craft Uncut Gems to unleash Skills within",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_2",
+    "Text": "<tutorialgesture>{[Drag]} the Uncut Skill Gem\r\ninto crafting slot",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_3",
+    "Text": "<tutorialgesture>{[Swipe]} through the Archetypes\r\nto see available Skills\r\n<tutorialgesture>{[Tap]} the Skill Icons to view the\r\ndetails of the Virtue",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_4",
+    "Text": "<tutorialgesture>{[Tap]} the Engrave button \r\nto create a new <gem>{Skill Gem}",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_4b",
+    "Text": "<tutorialgesture>{This Skill requirements a higher\r\nItem Level Uncut Skill Gem}\r\nPick a new skill to Engrave",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_5",
+    "Text": "<tutorialgesture>{[Drag]} the <gem>{Skill Gem} back to your Inventory",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_6",
+    "Text": "<tutorialgesture>{Tutorial Complete!}\r\nWhen you are ready to equip the crafted <gem>{Skill Gem} \r\ngo to the Skills menu and drag it into the slot",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "SkillGemCrafting_7",
+    "Text": "[DNT-UNUSED]END OF SKILL GEM CRAFTING TUTORIAL. JUST COMPLETE THE TUTORIAL",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "WeaponSets_1",
+    "Text": "<tutorialgesture>{Your character has two Weapon Sets}\r\nWeapon Sets switch automatically to meet Skill requirements as they are used, but switching weapons takes time!",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "WeaponSets_2",
+    "Text": "[DNT-UNUSED]END OF TUTORIAL. JUST SET COMPLETE FLAG",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "Identify_1",
+    "Text": "<tutorialgesture>{You have found an unidentified Item}\r\nAn Item must be identified before\r\nit can be equipped",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "Identify_2",
+    "Text": "<tutorialgesture>{[Drag]} and use a Scroll of Wisdom\r\non an unidentified Item",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "Identify_3",
+    "Text": "<tutorialgesture>{The Item is now identified}\r\nIn each Town, There will be a Vendor who will identify all your Items free of charge!",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "Identify_4",
+    "Text": "[DNT-UNUSED]END OF TUTORIAL. JUST SET COMPLETE FLAG",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "FlaskWell_1",
+    "Text": "<tutorialgesture>{[Tap]} to use the Well\r\nWells restore Life, Mana, and Flask Charges",
+    "Group": {
+      "TableName": "MobileTutorialGroup",
+      "RowIndex": 14
+    }
+  }
+]

@@ -1,0 +1,1517 @@
+[
+  {
+    "Id": "FireBuffSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        3,
+        46,
+        48,
+        49
+      ]
+    },
+    "IntId": 1
+  },
+  {
+    "Id": "ColdBuffSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        4,
+        125
+      ]
+    },
+    "IntId": 2
+  },
+  {
+    "Id": "ColdAoESurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        4,
+        5
+      ]
+    },
+    "IntId": 3
+  },
+  {
+    "Id": "LightningBuffSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        6
+      ]
+    },
+    "IntId": 4
+  },
+  {
+    "Id": "ChaosBuffSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        7
+      ]
+    },
+    "IntId": 5
+  },
+  {
+    "Id": "HolySurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        8
+      ]
+    },
+    "IntId": 6
+  },
+  {
+    "Id": "PoisonSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        9
+      ]
+    },
+    "IntId": 7
+  },
+  {
+    "Id": "AuraSurgeRed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        10
+      ]
+    },
+    "IntId": 8
+  },
+  {
+    "Id": "AuraSurgePurple",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        11
+      ]
+    },
+    "IntId": 9
+  },
+  {
+    "Id": "AuraSurgeGreen",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        12
+      ]
+    },
+    "IntId": 10
+  },
+  {
+    "Id": "AuraSurgeLightGreen",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        13
+      ]
+    },
+    "IntId": 11
+  },
+  {
+    "Id": "AuraSurgeGolden",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        14
+      ]
+    },
+    "IntId": 12
+  },
+  {
+    "Id": "AuraSurgeBlue",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        15
+      ]
+    },
+    "IntId": 13
+  },
+  {
+    "Id": "FocusSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        16
+      ]
+    },
+    "IntId": 14
+  },
+  {
+    "Id": "VortexSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        100,
+        142
+      ]
+    },
+    "IntId": 15
+  },
+  {
+    "Id": "AuraSurgeHuntsman",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        18
+      ]
+    },
+    "IntId": 16
+  },
+  {
+    "Id": "AuraSurgeMapcap",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        19
+      ]
+    },
+    "IntId": 17
+  },
+  {
+    "Id": "MoltenShellCast",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        20,
+        21,
+        22,
+        114,
+        126
+      ]
+    },
+    "IntId": 18
+  },
+  {
+    "Id": "VaalMoltenShellCast",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        23,
+        24,
+        22,
+        114,
+        126
+      ]
+    },
+    "IntId": 19
+  },
+  {
+    "Id": "AuraSurgeOrange",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        25
+      ]
+    },
+    "IntId": 20
+  },
+  {
+    "Id": "MinionFocusFireSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        26
+      ]
+    },
+    "IntId": 21
+  },
+  {
+    "Id": "AuraSurgePolarisBlack",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        27
+      ]
+    },
+    "IntId": 22
+  },
+  {
+    "Id": "AuraSurgePolarisWhite",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        28
+      ]
+    },
+    "IntId": 23
+  },
+  {
+    "Id": "FrenzyArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        29,
+        81
+      ]
+    },
+    "IntId": 24
+  },
+  {
+    "Id": "BaseFireArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        30,
+        101
+      ]
+    },
+    "IntId": 25
+  },
+  {
+    "Id": "BaseIceArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        31,
+        90
+      ]
+    },
+    "IntId": 26
+  },
+  {
+    "Id": "BaseLightningArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        32
+      ]
+    },
+    "IntId": 27
+  },
+  {
+    "Id": "BasePhysArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        33
+      ]
+    },
+    "IntId": 28
+  },
+  {
+    "Id": "PunctureArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        34,
+        92
+      ]
+    },
+    "IntId": 29
+  },
+  {
+    "Id": "BaseChaosArrow",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        35
+      ]
+    },
+    "IntId": 30
+  },
+  {
+    "Id": "BladeBurstSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        36,
+        37,
+        38,
+        97
+      ]
+    },
+    "IntId": 31
+  },
+  {
+    "Id": "AuraSurgeScientist",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        39
+      ]
+    },
+    "IntId": 32
+  },
+  {
+    "Id": "StygianSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        40
+      ]
+    },
+    "IntId": 33
+  },
+  {
+    "Id": "DarkSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        41
+      ]
+    },
+    "IntId": 34
+  },
+  {
+    "Id": "AuraSurgeAngelic",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        42
+      ]
+    },
+    "IntId": 35
+  },
+  {
+    "Id": "AuraSurgeDemonic",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        43
+      ]
+    },
+    "IntId": 36
+  },
+  {
+    "Id": "DragonHunterSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        44
+      ]
+    },
+    "IntId": 37
+  },
+  {
+    "Id": "DesecrateStygianSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        45
+      ]
+    },
+    "IntId": 38
+  },
+  {
+    "Id": "GhostflameSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        46
+      ]
+    },
+    "IntId": 39
+  },
+  {
+    "Id": "FlameBuffSurgeNew",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        48,
+        49,
+        91,
+        131
+      ]
+    },
+    "IntId": 40
+  },
+  {
+    "Id": "ColdBuffSurgeNew",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        50
+      ]
+    },
+    "IntId": 41
+  },
+  {
+    "Id": "LightningBuffSurgeNew",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        51
+      ]
+    },
+    "IntId": 42
+  },
+  {
+    "Id": "DetonateBrandsSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        52
+      ]
+    },
+    "IntId": 43
+  },
+  {
+    "Id": "AuraSurgeSunrise",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        53
+      ]
+    },
+    "IntId": 44
+  },
+  {
+    "Id": "AuraSurgeNightfall",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        54
+      ]
+    },
+    "IntId": 45
+  },
+  {
+    "Id": "FireSurgeMultiSpeed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        0
+      ]
+    },
+    "IntId": 46
+  },
+  {
+    "Id": "VoidSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        55
+      ]
+    },
+    "IntId": 47
+  },
+  {
+    "Id": "BladeVortexIllusionist",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        56
+      ]
+    },
+    "IntId": 48
+  },
+  {
+    "Id": "AutomatonSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        57
+      ]
+    },
+    "IntId": 49
+  },
+  {
+    "Id": "DeathWishSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        58
+      ]
+    },
+    "IntId": 50
+  },
+  {
+    "Id": "DarkwoodSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        59
+      ]
+    },
+    "IntId": 51
+  },
+  {
+    "Id": "LightningSurgeMultiSpeed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        2,
+        76,
+        48,
+        57,
+        8,
+        77
+      ]
+    },
+    "IntId": 52
+  },
+  {
+    "Id": "ColdSurgeMultiSpeed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        1
+      ]
+    },
+    "IntId": 53
+  },
+  {
+    "Id": "AuraSurgeEthercraftChaotic",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        60
+      ]
+    },
+    "IntId": 54
+  },
+  {
+    "Id": "AuraSurgeEthercraftEnraged",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        61
+      ]
+    },
+    "IntId": 55
+  },
+  {
+    "Id": "AuraSurgeEthercraftSavage",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        62
+      ]
+    },
+    "IntId": 56
+  },
+  {
+    "Id": "AuraSurgeEthercraftTranquil",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        63
+      ]
+    },
+    "IntId": 57
+  },
+  {
+    "Id": "BlasphemySurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        64
+      ]
+    },
+    "IntId": 58
+  },
+  {
+    "Id": "AuraSurgeSuffering",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        65
+      ]
+    },
+    "IntId": 59
+  },
+  {
+    "Id": "AuraSurgeMisery",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        66
+      ]
+    },
+    "IntId": 60
+  },
+  {
+    "Id": "AuraSurgeBlueDragon",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        67
+      ]
+    },
+    "IntId": 61
+  },
+  {
+    "Id": "AuraSurgeRedDragon",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        68
+      ]
+    },
+    "IntId": 62
+  },
+  {
+    "Id": "AuraSurgeCombinedDragon",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        69
+      ]
+    },
+    "IntId": 63
+  },
+  {
+    "Id": "AuraSurgeFrostViking",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        70
+      ]
+    },
+    "IntId": 64
+  },
+  {
+    "Id": "Firestorm",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        49,
+        71,
+        117
+      ]
+    },
+    "IntId": 65
+  },
+  {
+    "Id": "AuraSurgeLightbringer",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        72
+      ]
+    },
+    "IntId": 66
+  },
+  {
+    "Id": "AuraSurgeDarkshard",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        73
+      ]
+    },
+    "IntId": 67
+  },
+  {
+    "Id": "BloodTendrils",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        74,
+        96
+      ]
+    },
+    "IntId": 68
+  },
+  {
+    "Id": "BloodSurgeSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        75
+      ]
+    },
+    "IntId": 69
+  },
+  {
+    "Id": "AuraSurgeMerchant",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        78
+      ]
+    },
+    "IntId": 70
+  },
+  {
+    "Id": "CelestialSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        48
+      ]
+    },
+    "IntId": 71
+  },
+  {
+    "Id": "CelestialWaveOfConvictionSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        79
+      ]
+    },
+    "IntId": 72
+  },
+  {
+    "Id": "StygianWaveOfConvictionSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        80
+      ]
+    },
+    "IntId": 73
+  },
+  {
+    "Id": "SummonRagingSpiritSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        3,
+        46,
+        82,
+        83,
+        84,
+        85,
+        86,
+        107,
+        108,
+        119
+      ]
+    },
+    "IntId": 74
+  },
+  {
+    "Id": "PainSuppressionSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        87
+      ]
+    },
+    "IntId": 75
+  },
+  {
+    "Id": "AuraSurgeSun",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        88
+      ]
+    },
+    "IntId": 76
+  },
+  {
+    "Id": "BloodreapSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        89
+      ]
+    },
+    "IntId": 77
+  },
+  {
+    "Id": "AbsolutionBlastSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        93
+      ]
+    },
+    "IntId": 79
+  },
+  {
+    "Id": "OverseerSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        94
+      ]
+    },
+    "IntId": 80
+  },
+  {
+    "Id": "ScavengerSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        95
+      ]
+    },
+    "IntId": 81
+  },
+  {
+    "Id": "ManaSurgeMultiSpeed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        98
+      ]
+    },
+    "IntId": 82
+  },
+  {
+    "Id": "ColdSnapOverseerSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        99
+      ]
+    },
+    "IntId": 83
+  },
+  {
+    "Id": "StormCultistLightning",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        102
+      ]
+    },
+    "IntId": 84
+  },
+  {
+    "Id": "EyeOfWinterCelestialSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        103
+      ]
+    },
+    "IntId": 85
+  },
+  {
+    "Id": "TranscendenceSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        96
+      ]
+    },
+    "IntId": 86
+  },
+  {
+    "Id": "AuraSurgeSiren",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        104
+      ]
+    },
+    "IntId": 87
+  },
+  {
+    "Id": "AuraSurgeDeepwater",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        105
+      ]
+    },
+    "IntId": 88
+  },
+  {
+    "Id": "FireballDirebladeSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        106
+      ]
+    },
+    "IntId": 89
+  },
+  {
+    "Id": "CracklingLanceCelestialSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        109
+      ]
+    },
+    "IntId": 90
+  },
+  {
+    "Id": "HeritageSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        110
+      ]
+    },
+    "IntId": 91
+  },
+  {
+    "Id": "DivergenceSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        111
+      ]
+    },
+    "IntId": 92
+  },
+  {
+    "Id": "FireballOblivionSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        112
+      ]
+    },
+    "IntId": 93
+  },
+  {
+    "Id": "FireballOnyxOblivionSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        113
+      ]
+    },
+    "IntId": 94
+  },
+  {
+    "Id": "ExsanguinateMercurialSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        115
+      ]
+    },
+    "IntId": 95
+  },
+  {
+    "Id": "XenozakSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        116
+      ]
+    },
+    "IntId": 96
+  },
+  {
+    "Id": "ForbiddenRiteCatSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        120
+      ]
+    },
+    "IntId": 97
+  },
+  {
+    "Id": "FireballDemonicSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        121
+      ]
+    },
+    "IntId": 98
+  },
+  {
+    "Id": "AuraSurgeCelestialNova",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        122
+      ]
+    },
+    "IntId": 99
+  },
+  {
+    "Id": "BloodSurgeHeritageSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        123
+      ]
+    },
+    "IntId": 100
+  },
+  {
+    "Id": "LightningArrowDivineSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        124
+      ]
+    },
+    "IntId": 101
+  },
+  {
+    "Id": "IceSpearVoidEmperorSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        125
+      ]
+    },
+    "IntId": 102
+  },
+  {
+    "Id": "GalvanicFieldSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        128
+      ]
+    },
+    "IntId": 103
+  },
+  {
+    "Id": "CelestialGalvanicFieldSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        129
+      ]
+    },
+    "IntId": 104
+  },
+  {
+    "Id": "AutomatonGalvanicFieldSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        130
+      ]
+    },
+    "IntId": 105
+  },
+  {
+    "Id": "StarfallReapSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        132
+      ]
+    },
+    "IntId": 106
+  },
+  {
+    "Id": "PolymorphPlayerSurgeMTX",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        133
+      ]
+    },
+    "IntId": 107
+  },
+  {
+    "Id": "SummonerRingRitual",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        134
+      ]
+    },
+    "IntId": 108
+  },
+  {
+    "Id": "SummonerRingStygian",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        135
+      ]
+    },
+    "IntId": 109
+  },
+  {
+    "Id": "SummonerRingNecrotic",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        136
+      ]
+    },
+    "IntId": 110
+  },
+  {
+    "Id": "SummonerRingDivine",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        137
+      ]
+    },
+    "IntId": 111
+  },
+  {
+    "Id": "VaalVenomGyreSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        138,
+        139
+      ]
+    },
+    "IntId": 112
+  },
+  {
+    "Id": "EyeOfWinterButterflySurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        140
+      ]
+    },
+    "IntId": 113
+  },
+  {
+    "Id": "ColdSnapBlightedSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        141
+      ]
+    },
+    "IntId": 114
+  },
+  {
+    "Id": "ColdSnapDelirium",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        143
+      ]
+    },
+    "IntId": 115
+  },
+  {
+    "Id": "RollingThunderWaveOfConviction",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        144
+      ]
+    },
+    "IntId": 116
+  },
+  {
+    "Id": "FirestormMeteorShowerSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        117
+      ]
+    },
+    "IntId": 117
+  },
+  {
+    "Id": "ArrowBaseSurgePhysRed",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        34
+      ]
+    },
+    "IntId": 118
+  },
+  {
+    "Id": "WildlifeGraceSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        145
+      ]
+    },
+    "IntId": 119
+  },
+  {
+    "Id": "WildlifeDeterminationSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        146
+      ]
+    },
+    "IntId": 120
+  },
+  {
+    "Id": "WildlifeDisciplineSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        147
+      ]
+    },
+    "IntId": 121
+  },
+  {
+    "Id": "CorruptionCreepingFrostSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        148
+      ]
+    },
+    "IntId": 122
+  },
+  {
+    "Id": "VineReapSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        149
+      ]
+    },
+    "IntId": 123
+  },
+  {
+    "Id": "CrossbowSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        152,
+        118,
+        151,
+        150,
+        157
+      ]
+    },
+    "IntId": 1000
+  },
+  {
+    "Id": "CrossbowPSSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        152,
+        153,
+        155,
+        154,
+        157
+      ]
+    },
+    "IntId": 1001
+  },
+  {
+    "Id": "CurseTriggerSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        156
+      ]
+    },
+    "IntId": 1002
+  },
+  {
+    "Id": "SolarOrb",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        49,
+        71,
+        117
+      ]
+    },
+    "IntId": 124
+  },
+  {
+    "Id": "GreaterFireball",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        49,
+        71,
+        117
+      ]
+    },
+    "IntId": 125
+  },
+  {
+    "Id": "RollingMagma",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        49,
+        71,
+        117
+      ]
+    },
+    "IntId": 126
+  },
+  {
+    "Id": "FlameWall",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        47,
+        46,
+        49,
+        71,
+        117
+      ]
+    },
+    "IntId": 127
+  },
+  {
+    "Id": "DemonFormSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        158
+      ]
+    },
+    "IntId": 128
+  },
+  {
+    "Id": "ArchmageSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        159
+      ]
+    },
+    "IntId": 129
+  },
+  {
+    "Id": "BloodMageSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        160
+      ]
+    },
+    "IntId": 130
+  },
+  {
+    "Id": "RathpithSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        161
+      ]
+    },
+    "IntId": 131
+  },
+  {
+    "Id": "ArbiterOfDivinitySurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        162
+      ]
+    },
+    "IntId": 132
+  },
+  {
+    "Id": "ArbiterOfDivinityEmpoweredSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        163
+      ]
+    },
+    "IntId": 133
+  },
+  {
+    "Id": "VerisiumSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        164
+      ]
+    },
+    "IntId": 134
+  },
+  {
+    "Id": "ArbiterOfDivinityBossFightDivinity",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        165
+      ]
+    },
+    "IntId": 135
+  },
+  {
+    "Id": "DivineOpportunityFlaskSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        166
+      ]
+    },
+    "IntId": 136
+  },
+  {
+    "Id": "BloodPriceSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        167
+      ]
+    },
+    "IntId": 137
+  },
+  {
+    "Id": "PyromanticPactSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        168
+      ]
+    },
+    "IntId": 138
+  },
+  {
+    "Id": "FeastOfEntropySurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        169
+      ]
+    },
+    "IntId": 139
+  },
+  {
+    "Id": "VampiricallyBoostedSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        170
+      ]
+    },
+    "IntId": 140
+  },
+  {
+    "Id": "LunarisBoostedSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        171
+      ]
+    },
+    "IntId": 141
+  },
+  {
+    "Id": "HolyflameBoostedSurge",
+    "SurgeEffects": {
+      "TableName": "SurgeEffects",
+      "RowIndices": [
+        172
+      ]
+    },
+    "IntId": 142
+  }
+]

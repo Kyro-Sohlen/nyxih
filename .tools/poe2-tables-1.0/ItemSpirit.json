@@ -1,0 +1,114 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre1"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre2"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre3"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre4"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre5"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6a"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6b"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre6c"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre7"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre8"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre9"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre10"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre11"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre12"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptre13"
+    },
+    "SpiritGranted": 100
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Sceptres/FourSceptreUnique1"
+    },
+    "SpiritGranted": 100
+  }
+]

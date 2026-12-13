@@ -1,0 +1,21 @@
+[
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBoss"
+    },
+    "SkillGem": {
+      "TableName": "SkillGems",
+      "Id": "Metadata/Items/Gem/SkillGemPrimalAvatarQuadrillaSlam"
+    },
+    "ACTFile": "Metadata/Monsters/Quadrilla/PrimalAvatarQuadrilla.act",
+    "AOFile": "Metadata/Monsters/Quadrilla/PrimalAvatarQuadrilla.ao",
+    "_4": 1.0,
+    "_5": 264.41,
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "PrimalAvatarQuadrillaSlamPlayer"
+    },
+    "_7": 85.0
+  }
+]

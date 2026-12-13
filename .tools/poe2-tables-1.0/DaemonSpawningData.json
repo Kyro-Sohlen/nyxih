@@ -1,0 +1,162 @@
+[
+  {
+    "Id": "BloodWaves",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/BloodWaveDaemon"
+      ]
+    },
+    "_2": 3,
+    "_3": false,
+    "_4": 2000,
+    "_5": 0,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Id": "OrbitingInsects",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/OrbitingInsectsDaemon"
+      ]
+    },
+    "_2": 10,
+    "_3": false,
+    "_4": 2000,
+    "_5": 0,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Id": "RatTornado",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/RatTornado"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": false,
+    "_7": false,
+    "_8": true
+  },
+  {
+    "Id": "PurplePustules",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/PurplePustuleDaemon"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 2200,
+    "_5": 0,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Id": "TreeRoots",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/TreeRootDaemon"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Id": "CrimsonWolf",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/CrimsonWolfDaemon"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Id": "ToadPortals",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/ToadPortalDaemon"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Id": "CorpseFissures",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/CorpseFissureDaemon"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Id": "CreepingFog",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/LeagueRitual/Daemons/CreepingFogDaemon"
+      ]
+    },
+    "_2": 3,
+    "_3": false,
+    "_4": 3000,
+    "_5": 0,
+    "_6": false,
+    "_7": false,
+    "_8": true
+  },
+  {
+    "Id": "Queen",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziAzmeriRitual"
+      ]
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": 1000,
+    "_5": 0,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  }
+]

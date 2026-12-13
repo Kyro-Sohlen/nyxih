@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "Default",
+    "SoundEffectStereo": {
+      "TableName": "SoundEffects",
+      "Id": "LevelUpStereo"
+    },
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "LevelUp"
+    }
+  },
+  {
+    "Id": "None"
+  }
+]

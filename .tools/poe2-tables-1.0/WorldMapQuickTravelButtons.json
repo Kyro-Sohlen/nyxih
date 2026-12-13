@@ -1,0 +1,136 @@
+[
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 4
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelSelectTownHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonTown",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonTownHover",
+    "_4": true,
+    "EndgameArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 2
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelHideoutPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonHideout",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonHideoutHover",
+    "_4": false
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 3
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelGuildHideoutPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonGuildHideout",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonGuildHideoutHover",
+    "_4": false
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 166
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelSanctumPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonSanctum",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonSanctumHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 196
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelUltimatumPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonUltimatum",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonUltimatumHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 470
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelAbyssHubPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonAbyssHub",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonAbyssHubHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 480
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelIncursion2HubPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonIncursion",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonIncursionHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 465
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelBreach2HubPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonBreach",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonBreachHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 419
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelDeliriumHubPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonBreach",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonBreachHover",
+    "_4": true
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 477
+    },
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "WorldPanelEndgameTownHubPinActiveHover"
+    },
+    "ButtonArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonTown",
+    "ButtonHoverArt": "Art/2DArt/UIImages/InGame/WorldMap/MapButtonTownHover",
+    "_4": true
+  }
+]

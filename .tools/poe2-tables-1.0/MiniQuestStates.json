@@ -1,0 +1,391 @@
+[
+  {
+    "_0": 0,
+    "QuestFlagsStart": [],
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        72
+      ]
+    },
+    "_3": "Default",
+    "Act": 1,
+    "TSIFile": "",
+    "_6": 0
+  },
+  {
+    "_0": 1,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2890
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Clearfell",
+    "Act": 1,
+    "TSIFile": "",
+    "_6": 0
+  },
+  {
+    "_0": 2,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2906,
+        2907
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2917
+      ]
+    },
+    "_3": "Vastiri Outskirts",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master.tsi",
+    "_6": 112
+  },
+  {
+    "_0": 3,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2917
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3186
+      ]
+    },
+    "_3": "Quarry",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_10.tsi",
+    "_6": 111
+  },
+  {
+    "_0": 4,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2919
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3724
+      ]
+    },
+    "_3": "Dreadnought's Wake",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_11.tsi",
+    "_6": 110
+  },
+  {
+    "_0": 5,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3186
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2915
+      ]
+    },
+    "_3": "Generic Desert",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_MarakethDesert.tsi",
+    "_6": 109
+  },
+  {
+    "_0": 6,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2908,
+        2909
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2910,
+        2911,
+        2913
+      ]
+    },
+    "_3": "Gates",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_3.tsi",
+    "_6": 108
+  },
+  {
+    "_0": 7,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2910,
+        3212,
+        3213,
+        3586
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3217,
+        3216
+      ]
+    },
+    "_3": "Keth",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_4.tsi",
+    "_6": 107
+  },
+  {
+    "_0": 8,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2911
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3225
+      ]
+    },
+    "_3": "Mastodon Badlands",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_5.tsi",
+    "_6": 106
+  },
+  {
+    "_0": 9,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2913,
+        2914
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3416
+      ]
+    },
+    "_3": "Valley of Titans",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_6.tsi",
+    "_6": 105
+  },
+  {
+    "_0": 10,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2915,
+        2916
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3281
+      ]
+    },
+    "_3": "Spires",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_8.tsi",
+    "_6": 104
+  },
+  {
+    "_0": 11,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3281
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2923
+      ]
+    },
+    "_3": "White Sand Desert",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_WhiteSandDesert.tsi",
+    "_6": 103
+  },
+  {
+    "_0": 12,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2923
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3725
+      ]
+    },
+    "_3": "Dreadnought",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_12.tsi",
+    "_6": 102
+  },
+  {
+    "_0": 13,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3725
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3640
+      ]
+    },
+    "_3": "Sin Reveal",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_Worship.tsi",
+    "_6": 101
+  },
+  {
+    "_0": 14,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3640
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Generic Desert (2)",
+    "Act": 2,
+    "TSIFile": "Metadata/Terrain/Gallows/Act2/2_town/master_MarakethDesert.tsi",
+    "_6": 100
+  },
+  {
+    "_0": 15,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3640,
+        3641
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3765
+      ]
+    },
+    "_3": "Town water raised",
+    "Act": 3,
+    "TSIFile": "Metadata/Terrain/Gallows/Act3/3_town/tiles.tst",
+    "_6": 99
+  },
+  {
+    "_0": 16,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3765
+      ]
+    },
+    "QuestFlagsEnd": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3816
+      ]
+    },
+    "_3": "Town water lowered",
+    "Act": 3,
+    "TSIFile": "",
+    "_6": 98
+  },
+  {
+    "_0": 17,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3816
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Town water lowered and stairs enabled",
+    "Act": 3,
+    "TSIFile": "",
+    "_6": 97
+  },
+  {
+    "_0": 18,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3861
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Boat in town",
+    "Act": 4,
+    "TSIFile": "",
+    "_6": 96
+  },
+  {
+    "_0": 19,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3972
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Rampart",
+    "Act": 5,
+    "TSIFile": "",
+    "_6": 95
+  },
+  {
+    "_0": 20,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4101
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Beast",
+    "Act": 6,
+    "TSIFile": "",
+    "_6": 0
+  },
+  {
+    "_0": 24,
+    "QuestFlagsStart": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3808
+      ]
+    },
+    "QuestFlagsEnd": [],
+    "_3": "Endgame",
+    "Act": 10,
+    "TSIFile": "",
+    "_6": 0
+  }
+]

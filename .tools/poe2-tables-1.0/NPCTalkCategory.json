@@ -1,0 +1,248 @@
+[
+  {
+    "Id": "DISABLED",
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "AtlasMission",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER1",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Gossip",
+    "_1": false,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Topic",
+    "_1": false,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Glyph",
+    "_1": false,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER2",
+    "_1": false,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Quests",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "QuestReward",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "NextPresetQuest",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER3",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "OpenExpeditionMap",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "RightMenu",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "BuyItems",
+    "_1": true,
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "SellItems",
+    "_1": true,
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "Crafting",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER4",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "PVP",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ArenaPVP",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER5",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "TradeDivinationCards",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "CadiroOffer",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Music",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "DIVIDER6",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "SelectHideout",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "SelectGuildHideout",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "InviteToHideout",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "BuyExpeditionItems",
+    "_1": true,
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "BuySanctumRelics",
+    "_1": true,
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "IdentifyItems",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "RespecPassivePoints",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "RespecAtlasPassivePoints",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "CurrencyExchange",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ChooseOneUnique",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Recombinate",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ManageAsyncTrade",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "BuyAsyncTrade",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "ChangeAscendancy",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "AtlasTalk",
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "OpenConquerorsMissionMap",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "RecycleGems",
+    "_1": true,
+    "_2": true,
+    "_3": false
+  }
+]

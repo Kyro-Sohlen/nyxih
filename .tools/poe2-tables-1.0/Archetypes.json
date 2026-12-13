@@ -1,0 +1,19 @@
+[
+  {
+    "Id": "NoArchetype",
+    "PassiveSkillTreeURL": "",
+    "AscendancyClassName": "",
+    "Description": "",
+    "UIImageFile": "",
+    "TutorialVideo_BKFile": "",
+    "_7": 0,
+    "_8": 0.0,
+    "_9": 0.0,
+    "BackgroundImageFile": "",
+    "IsTemporary": false,
+    "_12": true,
+    "ArchetypeImage": "",
+    "_14": false,
+    "_15": false
+  }
+]

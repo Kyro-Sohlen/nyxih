@@ -1,0 +1,51 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB1"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB2"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB3"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB4"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB5"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB6"
+    },
+    "_1": false
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt3"
+    },
+    "_1": true
+  }
+]

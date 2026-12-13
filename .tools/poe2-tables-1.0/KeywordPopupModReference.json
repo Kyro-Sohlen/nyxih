@@ -1,0 +1,298 @@
+[
+  {
+    "Id": "GenesisTreeRingMaximumElementalInfusionCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMaximumElementalInfusionCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSealGainFrequencyCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltSealGainFrequencyCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeAmuletColdDamageAsPortionOfDamageCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeAmuletColdDamageAsPortionOfDamageCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeAmuletAnaemiaOnHitCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeAmuletAnaemiaOnHitCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeFireSpellBaseCriticalChanceCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeFireSpellBaseCriticalChanceCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeAdditionalMaximumSealsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeAdditionalMaximumSealsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMinionAdditionalProjectileChanceCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionAdditionalProjectileChanceCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingOfferingEffectCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingOfferingEffectCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingTemporaryMinionLimitCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingTemporaryMinionLimitCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMinionArmourBreakCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMinionArmourBreakCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMinionAilmentMagnitudeCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMinionAilmentMagnitudeCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingCommandSkillSpeedCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingCommandSkillSpeedCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMinionCooldownRecoveryCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMinionCooldownRecoveryCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMinionPuppetMasterCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMinionPuppetMasterCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSpellDamageAsExtraLightningCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingSpellDamageAsExtraLightningCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSpellDamageAsExtraFireCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingSpellDamageAsExtraFireCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSpellDamageAsExtraColdCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingSpellDamageAsExtraColdCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSpellDamageAsExtraChaosCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingSpellDamageAsExtraChaosCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingDamageTakenFromManaBeforeLifeCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingDamageTakenFromManaBeforeLifeCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingExposureEffectCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingExposureEffectCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingMaximumInvocationEnergyCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingMaximumInvocationEnergyCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeRingSpellImpaleEffectCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeRingSpellImpaleEffectCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltFireDamageIfFireInfusionCollectedLast8SecondsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltFireDamageIfFireInfusionCollectedLast8SecondsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltLightningDamageIfLightningInfusionCollectedLast8SecondsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltLightningDamageIfLightningInfusionCollectedLast8SecondsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltColdDamageIfColdInfusionCollectedLast8SecondsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltColdDamageIfColdInfusionCollectedLast8SecondsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltArchonEffectCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltArchonEffectCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltChanceToNotConsumeInfusionIfLostArchonPast6SecondsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltChanceToNotConsumeInfusionIfLostArchonPast6SecondsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltSpellElementalAilmentMagnitudeCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltSpellElementalAilmentMagnitudeCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltArchonDurationCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltArchonDurationCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltArchonUndeathOnOfferingUseCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltArchonUndeathOnOfferingUseCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionDamagePerDifferentCommandSkillUsedLast15SecondsCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionDamagePerDifferentCommandSkillUsedLast15SecondsCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionsGiganticRevivedRecentlyCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionsGiganticRevivedRecentlyCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltDamageRemovedFromSpectresCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltDamageRemovedFromSpectresCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionReservationEfficiencyCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionReservationEfficiencyCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionMeleeSplashCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionMeleeSplashCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionDurationCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionDurationCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  },
+  {
+    "Id": "GenesisTreeBeltMinionAdditionalProjectileChanceCrafted",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "GenesisTreeBeltMinionAdditionalProjectileChanceCrafted"
+    },
+    "StatDescription": "Data/StatDescriptions/advanced_mod_stat_descriptions.csd"
+  }
+]

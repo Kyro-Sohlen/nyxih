@@ -1,0 +1,554 @@
+[
+  {
+    "Id": "Water",
+    "_1": 45.0,
+    "_2": 1.5,
+    "_3": 20.0,
+    "_4": 1.15,
+    "_5": 255.0,
+    "_6": 0.45,
+    "_7": -60.0,
+    "_8": 1,
+    "Name": "Water",
+    "_12": [
+      25
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "water_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_water_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_water_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 0
+    },
+    "_17": 166
+  },
+  {
+    "Id": "Mountain",
+    "_1": 30.0,
+    "_2": 1.3,
+    "_3": 115.0,
+    "_4": 1.45,
+    "_5": 400.0,
+    "_6": 0.5,
+    "_7": 500.0,
+    "_8": 1,
+    "Name": "Mountain",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 318
+    },
+    "_12": [
+      25
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "mountain_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_mountain_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_mountain_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 1
+    },
+    "_17": 169
+  },
+  {
+    "Id": "Grass",
+    "_1": 80.0,
+    "_2": 1.9,
+    "_3": 80.0,
+    "_4": 1.1,
+    "_5": 40.0,
+    "_6": 0.28,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Grass",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 320
+    },
+    "_12": [
+      33
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "grass_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_grass_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_grass_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 2
+    },
+    "_17": 182
+  },
+  {
+    "Id": "Forest",
+    "_1": 150.0,
+    "_2": 1.95,
+    "_3": 100.0,
+    "_4": 1.2,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Forest",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 316
+    },
+    "_12": [
+      33
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "forest_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_forest_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_forest_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 3
+    },
+    "_17": 170
+  },
+  {
+    "Id": "Swamp",
+    "_1": 120.0,
+    "_2": 1.9,
+    "_3": 80.0,
+    "_4": 1.15,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Swamp",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 317
+    },
+    "_12": [
+      33
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "swamp_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_swamp_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_swamp_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 4
+    },
+    "_17": 168
+  },
+  {
+    "Id": "Desert",
+    "_1": 40.0,
+    "_2": 1.75,
+    "_3": 30.0,
+    "_4": 1.4,
+    "_5": 20.0,
+    "_6": 0.44,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Desert",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 319
+    },
+    "_12": [
+      33
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "desert_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_desert_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_desert_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 5
+    },
+    "_17": 167
+  },
+  {
+    "Id": "EzomyteCity",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Ezomyte City",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 318
+    },
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 413
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "ezomyte_city"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_ezomyte_city_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_ezomyte_city_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 6
+    },
+    "_17": 171
+  },
+  {
+    "Id": "FaridunCity",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Faridun City",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 319
+    },
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 414
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "faridun_city"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_faridun_city_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_faridun_city_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 7
+    },
+    "_17": 171
+  },
+  {
+    "Id": "VaalCity",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Vaal City",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 317
+    },
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 415
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "vaal_city"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_vaal_city_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_vaal_city_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 8
+    },
+    "_17": 171
+  },
+  {
+    "Id": "BreachCity",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Breach Stronghold",
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 320
+    },
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 467
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "breach_city"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_mountain_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_breach_city_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 9
+    },
+    "_17": 171
+  },
+  {
+    "Id": "Ocean",
+    "_1": 0.0,
+    "_2": 1.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": -60.0,
+    "_8": 1,
+    "Name": "Ocean",
+    "_12": [
+      12
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "ocean_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_water_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_ocean_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 10
+    },
+    "_17": 166
+  },
+  {
+    "Id": "Island",
+    "_1": 120.0,
+    "_2": 0.8,
+    "_3": 30.0,
+    "_4": 0.4,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Island",
+    "_12": [
+      50
+    ],
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 5
+    },
+    "_17": 167
+  },
+  {
+    "Id": "OriathCity",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Oriath",
+    "_12": [
+      0
+    ],
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 15
+    },
+    "_17": 171
+  },
+  {
+    "Id": "KaruiCastle",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Grass",
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 552
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "grass_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_grass_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_grass_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 18
+    },
+    "_17": 183
+  },
+  {
+    "Id": "MarakethCastle",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Desert",
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 550
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "desert_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_desert_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_desert_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 17
+    },
+    "_17": 183
+  },
+  {
+    "Id": "EzomyteCastle",
+    "_1": 0.0,
+    "_2": 0.0,
+    "_3": 0.0,
+    "_4": 0.0,
+    "_5": 0.0,
+    "_6": 0.0,
+    "_7": 0.0,
+    "_8": 1,
+    "Name": "Forest",
+    "BossWorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 548
+    },
+    "_12": [
+      40
+    ],
+    "AreaTag": {
+      "TableName": "Tags",
+      "Id": "forest_biome"
+    },
+    "MonsterTag": {
+      "TableName": "Tags",
+      "Id": "has_forest_biome_monsters"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_forest_biome"
+    },
+    "GroundType": {
+      "TableName": "EndgameMapBiomeGroundTypes",
+      "RowIndex": 16
+    },
+    "_17": 183
+  }
+]

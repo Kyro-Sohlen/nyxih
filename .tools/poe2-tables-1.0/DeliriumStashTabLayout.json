@@ -1,0 +1,1018 @@
+[
+  {
+    "Id": "Metadata/Items/Currency/CurrencyAfflictionShard",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAfflictionShard"
+    },
+    "XOffset": 372,
+    "YOffset": 85,
+    "FirstSlotIndex": 0,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/MapFragments/CurrencyAfflictionFragment",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyAfflictionFragment"
+    },
+    "XOffset": 492,
+    "YOffset": 85,
+    "FirstSlotIndex": 1,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion1"
+    },
+    "XOffset": 100,
+    "YOffset": 295,
+    "FirstSlotIndex": 2,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion2"
+    },
+    "XOffset": 200,
+    "YOffset": 295,
+    "FirstSlotIndex": 3,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion3"
+    },
+    "XOffset": 300,
+    "YOffset": 295,
+    "FirstSlotIndex": 4,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion4"
+    },
+    "XOffset": 150,
+    "YOffset": 395,
+    "FirstSlotIndex": 5,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion5"
+    },
+    "XOffset": 250,
+    "YOffset": 395,
+    "FirstSlotIndex": 6,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion6"
+    },
+    "XOffset": 560,
+    "YOffset": 295,
+    "FirstSlotIndex": 7,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion7"
+    },
+    "XOffset": 660,
+    "YOffset": 295,
+    "FirstSlotIndex": 8,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion8"
+    },
+    "XOffset": 760,
+    "YOffset": 295,
+    "FirstSlotIndex": 9,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion9"
+    },
+    "XOffset": 610,
+    "YOffset": 395,
+    "FirstSlotIndex": 10,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotion10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion10"
+    },
+    "XOffset": 710,
+    "YOffset": 395,
+    "FirstSlotIndex": 11,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "DeliriumMapSlot1",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 12,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot2",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 13,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot3",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 14,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot4",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 15,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot5",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 16,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot6",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 17,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot7",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 18,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot8",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 19,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot9",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 20,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot10",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 21,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot11",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 22,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot12",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 23,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot13",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 24,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot14",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 25,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot15",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 26,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot16",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 27,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot17",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 28,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot18",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 29,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot19",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 30,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot20",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 31,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot21",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 32,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot22",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 33,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot23",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 34,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot24",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 35,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot25",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 36,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot26",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 37,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot27",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 38,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "DeliriumMapSlot28",
+    "XOffset": 200,
+    "YOffset": 185,
+    "FirstSlotIndex": 39,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 1
+    },
+    "ShowIfEmpty": false
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost1"
+    },
+    "XOffset": 100,
+    "YOffset": 520,
+    "FirstSlotIndex": 40,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost2"
+    },
+    "XOffset": 200,
+    "YOffset": 520,
+    "FirstSlotIndex": 41,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost3"
+    },
+    "XOffset": 300,
+    "YOffset": 520,
+    "FirstSlotIndex": 42,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost4",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost4"
+    },
+    "XOffset": 150,
+    "YOffset": 620,
+    "FirstSlotIndex": 43,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost5",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost5"
+    },
+    "XOffset": 250,
+    "YOffset": 620,
+    "FirstSlotIndex": 44,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost6",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost6"
+    },
+    "XOffset": 560,
+    "YOffset": 520,
+    "FirstSlotIndex": 45,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost7",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost7"
+    },
+    "XOffset": 660,
+    "YOffset": 520,
+    "FirstSlotIndex": 46,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 2
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost8",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost8"
+    },
+    "XOffset": 760,
+    "YOffset": 520,
+    "FirstSlotIndex": 47,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost9",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost9"
+    },
+    "XOffset": 610,
+    "YOffset": 620,
+    "FirstSlotIndex": 48,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost10",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost10"
+    },
+    "XOffset": 710,
+    "YOffset": 620,
+    "FirstSlotIndex": 49,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+    },
+    "XOffset": 120,
+    "YOffset": 750,
+    "FirstSlotIndex": 50,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+    },
+    "XOffset": 223,
+    "YOffset": 750,
+    "FirstSlotIndex": 51,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+    },
+    "XOffset": 326,
+    "YOffset": 750,
+    "FirstSlotIndex": 52,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1"
+    },
+    "XOffset": 529,
+    "YOffset": 750,
+    "FirstSlotIndex": 53,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2"
+    },
+    "XOffset": 632,
+    "YOffset": 750,
+    "FirstSlotIndex": 54,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3"
+    },
+    "XOffset": 735,
+    "YOffset": 750,
+    "FirstSlotIndex": 55,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Metadata/Items/Currency/Delirium/DeliriumPinnacleKey",
+    "StoredItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/Delirium/DeliriumPinnacleKey"
+    },
+    "XOffset": 430,
+    "YOffset": 185,
+    "FirstSlotIndex": 56,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 0,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 3
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Jewel1",
+    "XOffset": 430,
+    "YOffset": 350,
+    "FirstSlotIndex": 57,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 2,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Jewel2",
+    "XOffset": 430,
+    "YOffset": 450,
+    "FirstSlotIndex": 58,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 2,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  },
+  {
+    "Id": "Jewel3",
+    "XOffset": 430,
+    "YOffset": 550,
+    "FirstSlotIndex": 59,
+    "Width": 1,
+    "Height": 1,
+    "SlotSize": 78,
+    "_8": 2,
+    "SlotStyle": {
+      "TableName": "StashTabInventorySlotStyle",
+      "RowIndex": 0
+    },
+    "ShowIfEmpty": true
+  }
+]

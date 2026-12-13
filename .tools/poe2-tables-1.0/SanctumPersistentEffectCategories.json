@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "None",
+    "Frame": "",
+    "Popup": "",
+    "Glow": "",
+    "Curse": false,
+    "Boon": false,
+    "Icon": "",
+    "Name": "",
+    "Deferral": false
+  },
+  {
+    "Id": "MinorCurse",
+    "Frame": "Art/2DArt/UIImages/InGame/Sanctum/CurseIconFrame",
+    "Popup": "Art/2DArt/UIImages/InGame/Sanctum/SanctumCursedPopup",
+    "Glow": "Art/2DArt/UIImages/InGame/Sanctum/CurseIconFrameGlow",
+    "Curse": true,
+    "Boon": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/MinorCurseIcon",
+    "Name": "Minor Afflictions",
+    "Deferral": false
+  },
+  {
+    "Id": "MinorBoon",
+    "Frame": "Art/2DArt/UIImages/InGame/Sanctum/BoonIconFrame",
+    "Popup": "Art/2DArt/UIImages/InGame/Sanctum/SanctumBoonPopup",
+    "Glow": "Art/2DArt/UIImages/InGame/Sanctum/BoonIconFrameGlow",
+    "Curse": false,
+    "Boon": true,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/MinorBoonIcon",
+    "Name": "Minor Boons",
+    "Deferral": false
+  },
+  {
+    "Id": "MajorCurse",
+    "Frame": "Art/2DArt/UIImages/InGame/Sanctum/MajorCurseIconFrame",
+    "Popup": "Art/2DArt/UIImages/InGame/Sanctum/SanctumCursedPopup",
+    "Glow": "Art/2DArt/UIImages/InGame/Sanctum/CurseIconFrameGlow",
+    "Curse": true,
+    "Boon": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/MajorCurseIcon",
+    "Name": "Major Afflictions",
+    "Deferral": false
+  },
+  {
+    "Id": "MajorBoon",
+    "Frame": "Art/2DArt/UIImages/InGame/Sanctum/MajorBoonIconFrame",
+    "Popup": "Art/2DArt/UIImages/InGame/Sanctum/SanctumBoonPopup",
+    "Glow": "Art/2DArt/UIImages/InGame/Sanctum/BoonIconFrameGlow",
+    "Curse": false,
+    "Boon": true,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/MajorBoonIcon",
+    "Name": "Major Boons",
+    "Deferral": false
+  },
+  {
+    "Id": "Pact",
+    "Frame": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIconFrame",
+    "Popup": "Art/2DArt/UIImages/InGame/Sanctum/SanctumBoonPopup",
+    "Glow": "Art/2DArt/UIImages/InGame/Sanctum/BoonIconFrameGlow",
+    "Curse": false,
+    "Boon": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BoonCurseIcons/MainPactIcon",
+    "Name": "Pledges",
+    "Deferral": false
+  }
+]

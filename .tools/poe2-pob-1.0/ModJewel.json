@@ -1,0 +1,5777 @@
+{
+  "CraftedJewelAdditionalPrefixAllowed":{
+    "affix":"of Delirium",
+    "group":"PrefixSuffixAllowed",
+    "level":1,
+    "modTags":[],
+    "statOrder":[17],
+    "tradeHashes":{
+      "718638445":[""],
+      "3182714256":["+1 Prefix Modifier allowed"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+1 Prefix Modifier allowed"
+  },
+  "CraftedJewelAdditionalSuffixAllowed":{
+    "affix":"Delirious",
+    "group":"PrefixSuffixAllowed",
+    "level":1,
+    "modTags":[],
+    "statOrder":[18],
+    "tradeHashes":{
+      "718638445":["+1 Suffix Modifier allowed"],
+      "3182714256":[""]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+1 Suffix Modifier allowed"
+  },
+  "CraftedJewelBlindOnHitWhileRubySapphireSocketed":{
+    "affix":"of Delirium",
+    "group":"BlindOnHitWhileRubySapphireForJewel",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4642],
+    "tradeHashes":{
+      "3587953142":["Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+  },
+  "CraftedJewelDebilitateOnHitWhileEmeraldSapphireSocketed":{
+    "affix":"of Delirium",
+    "group":"DebilitateOnHitWhileEmeraldSapphireForJewel",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4645],
+    "tradeHashes":{
+      "541021467":["Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree"
+  },
+  "CraftedJewelExposureOnHitWhileRubyEmeraldSocketed":{
+    "affix":"of Delirium",
+    "group":"ExposureOnHitWhileRubyEmeraldForJewel",
+    "level":1,
+    "modTags":["elemental"],
+    "statOrder":[4646],
+    "tradeHashes":{
+      "2951965588":["Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree"
+  },
+  "CraftedJewelMaximumChaosResistance":{
+    "affix":"of Delirium",
+    "group":"MaximumChaosResistance",
+    "level":1,
+    "modTags":["chaos_resistance","chaos","resistance"],
+    "statOrder":[1177],
+    "tradeHashes":{
+      "1301765461":["+1% to Maximum Chaos Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+1% to Maximum Chaos Resistance"
+  },
+  "CraftedJewelPrefixEffect":{
+    "affix":"of Delirium",
+    "group":"LocalPrefixEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8362],
+    "tradeHashes":{
+      "1443502073":["(40-60)% increased Effect of Prefixes"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"(40-60)% increased Effect of Prefixes"
+  },
+  "CraftedJewelRadiusChaosResistance":{
+    "affix":"of Delirium",
+    "group":"ChaosResistance",
+    "level":1,
+    "modTags":["chaos_resistance","chaos","resistance"],
+    "nodeType":2,
+    "statOrder":[1189],
+    "tradeHashes":{
+      "248192092":["Notable Passive Skills in Radius also grant +(4-5)% to Chaos Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+(4-5)% to Chaos Resistance"
+  },
+  "CraftedJewelRadiusColdResistance":{
+    "affix":"of Delirium",
+    "group":"ColdResistance",
+    "level":1,
+    "modTags":["cold_resistance","elemental_resistance","elemental","cold","resistance"],
+    "nodeType":2,
+    "statOrder":[1185],
+    "tradeHashes":{
+      "3946450303":["Notable Passive Skills in Radius also grant +(5-7)% to Cold Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+(5-7)% to Cold Resistance"
+  },
+  "CraftedJewelRadiusExtraLargeSize":{
+    "affix":"Delirious",
+    "group":"JewelRadiusLargerRadius",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8310],
+    "tradeHashes":{
+      "3891355829":["Upgrades Radius to Very Large"]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Upgrades Radius to Very Large"
+  },
+  "CraftedJewelRadiusFireResistance":{
+    "affix":"of Delirium",
+    "group":"FireResistance",
+    "level":1,
+    "modTags":["elemental_resistance","fire_resistance","elemental","fire","resistance"],
+    "nodeType":2,
+    "statOrder":[1179],
+    "tradeHashes":{
+      "2670212285":["Notable Passive Skills in Radius also grant +(5-7)% to Fire Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+(5-7)% to Fire Resistance"
+  },
+  "CraftedJewelRadiusLightningResistance":{
+    "affix":"of Delirium",
+    "group":"LightningResistance",
+    "level":1,
+    "modTags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"],
+    "nodeType":2,
+    "statOrder":[1188],
+    "tradeHashes":{
+      "1687542781":["Notable Passive Skills in Radius also grant +(5-7)% to Lightning Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"+(5-7)% to Lightning Resistance"
+  },
+  "CraftedJewelSuffixEffect":{
+    "affix":"Delirious",
+    "group":"LocalSuffixEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8363],
+    "tradeHashes":{
+      "2475221757":["(40-60)% increased Effect of Suffixes"]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"(40-60)% increased Effect of Suffixes"
+  },
+  "JewelAccuracy":{
+    "affix":"Accurate",
+    "group":"IncreasedAccuracyPercent",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[1557],
+    "tradeHashes":{
+      "624954515":["(6-9)% increased Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Accuracy Rating"
+  },
+  "JewelAdditionalMaximumImpale":{
+    "affix":"of Suffering",
+    "group":"AdditionalMaximumImpale",
+    "level":1,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[4373],
+    "tradeHashes":{
+      "3379340589":["You can apply +(1-2) Maximum Impales on targets"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"You can apply +(1-2) Maximum Impales on targets"
+  },
+  "JewelAilmentChance":{
+    "affix":"of Ailing",
+    "group":"AilmentChance",
+    "level":1,
+    "modTags":["ailment"],
+    "statOrder":[4566],
+    "tradeHashes":{
+      "1772247089":["(8-12)% increased chance to inflict Ailments"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(8-12)% increased chance to inflict Ailments"
+  },
+  "JewelAilmentEffect":{
+    "affix":"Acrimonious",
+    "group":"AilmentEffect",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "statOrder":[4571],
+    "tradeHashes":{
+      "1303248024":["(8-12)% increased Magnitude of Ailments you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(8-12)% increased Magnitude of Ailments you inflict"
+  },
+  "JewelAilmentThreshold":{
+    "affix":"of Enduring",
+    "group":"IncreasedAilmentThreshold",
+    "level":1,
+    "modTags":["ailment"],
+    "statOrder":[1273],
+    "tradeHashes":{
+      "3544800472":["(12-18)% increased Elemental Ailment Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Elemental Ailment Threshold"
+  },
+  "JewelAilmentThresholdfromEnergyShield":{
+    "affix":"of Inuring",
+    "group":"AilmentThresholdfromEnergyShield",
+    "level":1,
+    "modTags":["ailment"],
+    "statOrder":[1269],
+    "tradeHashes":{
+      "3248607513":["Add (8-12)% of maximum Energy Shield to your Ailment Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Add (8-12)% of maximum Energy Shield to your Ailment Threshold"
+  },
+  "JewelAmbushDamage":{
+    "affix":"Surprising",
+    "group":"AmbushDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[4619],
+    "tradeHashes":{
+      "4245807640":["(10-15)% increased Damage with Ambushing Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(10-15)% increased Damage with Ambushing Skills"
+  },
+  "JewelAreaofEffect":{
+    "affix":"Blasting",
+    "group":"AreaOfEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1890],
+    "tradeHashes":{
+      "280731498":["(4-6)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-6)% increased Area of Effect"
+  },
+  "JewelArmour":{
+    "affix":"Armoured",
+    "group":"GlobalPhysicalDamageReductionRatingPercent",
+    "level":1,
+    "modTags":["defences","armour"],
+    "statOrder":[1043],
+    "tradeHashes":{
+      "2866361420":["(12-18)% increased Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Armour"
+  },
+  "JewelArmourBreak":{
+    "affix":"Shattering",
+    "group":"ArmourBreak",
+    "level":1,
+    "modTags":[],
+    "statOrder":[2536],
+    "tradeHashes":{
+      "1776411443":["Break (8-12)% increased Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Break (8-12)% increased Armour"
+  },
+  "JewelArmourBreakDuration":{
+    "affix":"of Resonating",
+    "group":"ArmourBreakDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[2538],
+    "tradeHashes":{
+      "2637470878":["(12-18)% increased Armour Break Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Armour Break Duration"
+  },
+  "JewelAttackCriticalChance":{
+    "affix":"of Deadliness",
+    "group":"AttackCriticalStrikeChance",
+    "level":1,
+    "modTags":["attack","critical"],
+    "statOrder":[1143],
+    "tradeHashes":{
+      "2194114101":["(9-12)% increased Critical Hit Chance for Attacks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(9-12)% increased Critical Hit Chance for Attacks"
+  },
+  "JewelAttackCriticalDamage":{
+    "affix":"of Demolishing",
+    "group":"AttackCriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["damage","attack","critical"],
+    "statOrder":[1147],
+    "tradeHashes":{
+      "3714003708":["(12-18)% increased Critical Damage Bonus for Attack Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(12-18)% increased Critical Damage Bonus for Attack Damage"
+  },
+  "JewelAttackDamage":{
+    "affix":"Combat",
+    "group":"AttackDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1375],
+    "tradeHashes":{
+      "2843214518":["(8-12)% increased Attack Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","dexjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(8-12)% increased Attack Damage"
+  },
+  "JewelAttackSpeed":{
+    "affix":"of Alacrity",
+    "group":"IncreasedAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1151],
+    "tradeHashes":{
+      "681332047":["(2-4)% increased Attack Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-4)% increased Attack Speed"
+  },
+  "JewelAuraEffect":{
+    "affix":"Commanding",
+    "group":"AuraEffectForJewel",
+    "level":1,
+    "modTags":["aura"],
+    "statOrder":[2855],
+    "tradeHashes":{
+      "315791320":["Aura Skills have (4-6)% increased Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"Aura Skills have (4-6)% increased Magnitudes"
+  },
+  "JewelAxeDamage":{
+    "affix":"Sinister",
+    "group":"IncreasedAxeDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1454],
+    "tradeHashes":{
+      "3314142259":["(8-12)% increased Damage with Axes"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(8-12)% increased Damage with Axes"
+  },
+  "JewelAxeSpeed":{
+    "affix":"of Cleaving",
+    "group":"AxeAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1544],
+    "tradeHashes":{
+      "3550868361":["(2-4)% increased Attack Speed with Axes"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Axes"
+  },
+  "JewelBannerArea":{
+    "affix":"Rallying",
+    "group":"BannerArea",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4955],
+    "tradeHashes":{
+      "429143663":["Banner Skills have (9-12)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Banner Skills have (9-12)% increased Area of Effect"
+  },
+  "JewelBannerDuration":{
+    "affix":"of Inspiring",
+    "group":"BannerDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4957],
+    "tradeHashes":{
+      "2720982137":["Banner Skills have (16-24)% increased Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Banner Skills have (16-24)% increased Duration"
+  },
+  "JewelBannerValourGained":{
+    "affix":"of Valour",
+    "group":"BannerValourGained",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7414],
+    "tradeHashes":{
+      "1869147066":["(14-21)% increased Glory generation for Banner Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(14-21)% increased Glory generation for Banner Skills"
+  },
+  "JewelBleedingChance":{
+    "affix":"Bleeding",
+    "group":"BaseChanceToBleed",
+    "level":1,
+    "modTags":["bleed","physical","ailment"],
+    "statOrder":[2504],
+    "tradeHashes":{
+      "2174054121":["(4-6)% chance to inflict Bleeding"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% chance to inflict Bleeding"
+  },
+  "JewelBleedingDuration":{
+    "affix":"of Haemophilia",
+    "group":"BleedDuration",
+    "level":1,
+    "modTags":["bleed","physical","attack","ailment"],
+    "statOrder":[4983],
+    "tradeHashes":{
+      "1459321413":["(6-9)% increased Bleeding Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Bleeding Duration"
+  },
+  "JewelBleedingEffect":{
+    "affix":"Haemorrhaging",
+    "group":"BleedDotMultiplier",
+    "level":1,
+    "modTags":["bleed","physical_damage","damage","physical","attack","ailment"],
+    "statOrder":[2516],
+    "tradeHashes":{
+      "3166958180":["(8-12)% increased Magnitude of Bleeding you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Magnitude of Bleeding you inflict"
+  },
+  "JewelBlindEffect":{
+    "affix":"Stifling",
+    "group":"BlindEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[5252],
+    "tradeHashes":{
+      "1585769763":["(6-9)% increased Blind Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Blind Effect"
+  },
+  "JewelBlindonHit":{
+    "affix":"of Blinding",
+    "group":"AttacksBlindOnHitChance",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[4916],
+    "tradeHashes":{
+      "318953428":["(4-6)% chance to Blind Enemies on Hit with Attacks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% chance to Blind Enemies on Hit with Attacks"
+  },
+  "JewelBlock":{
+    "affix":"Protecting",
+    "group":"IncreasedBlockChance",
+    "level":1,
+    "modTags":["block"],
+    "statOrder":[1354],
+    "tradeHashes":{
+      "4147897060":["(4-6)% increased Block chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Block chance"
+  },
+  "JewelBowAccuracyRating":{
+    "affix":"Precise",
+    "group":"BowIncreasedAccuracyRating",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[1567],
+    "tradeHashes":{
+      "169946467":["(8-12)% increased Accuracy Rating with Bows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Accuracy Rating with Bows"
+  },
+  "JewelBowDamage":{
+    "affix":"Perforating",
+    "group":"IncreasedBowDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1474],
+    "tradeHashes":{
+      "4188894176":["(9-12)% increased Damage with Bows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Bows"
+  },
+  "JewelBowSpeed":{
+    "affix":"of Nocking",
+    "group":"BowAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1549],
+    "tradeHashes":{
+      "3759735052":["(2-4)% increased Attack Speed with Bows"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Bows"
+  },
+  "JewelCastSpeed":{
+    "affix":"of Enchanting",
+    "group":"IncreasedCastSpeed",
+    "level":1,
+    "modTags":["caster_speed","caster","speed"],
+    "statOrder":[1153],
+    "tradeHashes":{
+      "2891184298":["(2-4)% increased Cast Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-4)% increased Cast Speed"
+  },
+  "JewelChainFromTerrain":{
+    "affix":"of Chaining",
+    "group":"ChainFromTerrain",
+    "level":1,
+    "modTags":[],
+    "statOrder":[10071],
+    "tradeHashes":{
+      "4081947835":["Projectiles have (3-5)% chance to Chain an additional time from terrain"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Projectiles have (3-5)% chance to Chain an additional time from terrain"
+  },
+  "JewelChaosDamage":{
+    "affix":"Chaotic",
+    "group":"IncreasedChaosDamage",
+    "level":1,
+    "modTags":["chaos_damage","damage","chaos"],
+    "statOrder":[1035],
+    "tradeHashes":{
+      "736967255":["(8-12)% increased Chaos Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Chaos Damage"
+  },
+  "JewelCharmChargesGained":{
+    "affix":"of the Thicker",
+    "group":"CharmChargesGained",
+    "level":1,
+    "modTags":["charm"],
+    "statOrder":[5939],
+    "tradeHashes":{
+      "3585532255":["(8-12)% increased Charm Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Charm Charges gained"
+  },
+  "JewelCharmDamageWhileUsing":{
+    "affix":"Verdant",
+    "group":"CharmDamageWhileUsing",
+    "level":1,
+    "modTags":["charm","damage"],
+    "statOrder":[6394],
+    "tradeHashes":{
+      "627767961":["(12-18)% increased Damage while you have an active Charm"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Damage while you have an active Charm"
+  },
+  "JewelCharmDuration":{
+    "affix":"of the Woodland",
+    "group":"CharmDuration",
+    "level":1,
+    "modTags":["charm"],
+    "statOrder":[1062],
+    "tradeHashes":{
+      "1389754388":["(8-12)% increased Charm Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Charm Effect Duration"
+  },
+  "JewelChillDuration":{
+    "affix":"of Frost",
+    "group":"IncreasedChillDuration",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[1869],
+    "tradeHashes":{
+      "3485067555":["(16-24)% increased Chill Duration on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Chill Duration on Enemies"
+  },
+  "JewelColdDamage":{
+    "affix":"Chilling",
+    "group":"ColdDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "statOrder":[1033],
+    "tradeHashes":{
+      "3291658075":["(8-12)% increased Cold Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Cold Damage"
+  },
+  "JewelColdPenetration":{
+    "affix":"Numbing",
+    "group":"ColdResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "statOrder":[3006],
+    "tradeHashes":{
+      "3417711605":["Damage Penetrates (6-9)% Cold Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (6-9)% Cold Resistance"
+  },
+  "JewelCompanionDamage":{
+    "affix":"Kinship",
+    "group":"CompanionDamage",
+    "level":1,
+    "modTags":["minion_damage","damage","minion"],
+    "statOrder":[6061],
+    "tradeHashes":{
+      "234296660":["Companions deal (12-18)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Companions deal (12-18)% increased Damage"
+  },
+  "JewelCompanionLife":{
+    "affix":"Kindred",
+    "group":"CompanionLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "statOrder":[6065],
+    "tradeHashes":{
+      "1805182458":["Companions have (12-18)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Companions have (12-18)% increased maximum Life"
+  },
+  "JewelCooldownSpeed":{
+    "affix":"of Chronomancy",
+    "group":"GlobalCooldownRecovery",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4353],
+    "tradeHashes":{
+      "1004011302":["(3-5)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Cooldown Recovery Rate"
+  },
+  "JewelCorpses":{
+    "affix":"Necromantic",
+    "group":"DamageIfConsumedCorpse",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[4150],
+    "tradeHashes":{
+      "2118708619":["(12-18)% increased Damage if you have Consumed a Corpse Recently"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Damage if you have Consumed a Corpse Recently"
+  },
+  "JewelCriticalAilmentEffect":{
+    "affix":"Rancorous",
+    "group":"CriticalAilmentEffect",
+    "level":1,
+    "modTags":["damage","critical","ailment"],
+    "statOrder":[6169],
+    "tradeHashes":{
+      "440490623":["(12-18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","intjewel","strjewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(12-18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits"
+  },
+  "JewelCriticalChance":{
+    "affix":"of Annihilation",
+    "group":"CriticalStrikeChance",
+    "level":1,
+    "modTags":["critical"],
+    "statOrder":[1141],
+    "tradeHashes":{
+      "587431675":["(8-12)% increased Critical Hit Chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(8-12)% increased Critical Hit Chance"
+  },
+  "JewelCriticalDamage":{
+    "affix":"of Potency",
+    "group":"CriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["damage","critical"],
+    "statOrder":[1146],
+    "tradeHashes":{
+      "3556824919":["(12-18)% increased Critical Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","strjewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(12-18)% increased Critical Damage Bonus"
+  },
+  "JewelCrossbowDamage":{
+    "affix":"Bolting",
+    "group":"CrossbowDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[4196],
+    "tradeHashes":{
+      "427684353":["(9-12)% increased Damage with Crossbows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Crossbows"
+  },
+  "JewelCrossbowReloadSpeed":{
+    "affix":"of Reloading",
+    "group":"CrossbowReloadSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[10297],
+    "tradeHashes":{
+      "3192728503":["(10-15)% increased Crossbow Reload speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(10-15)% increased Crossbow Reload speed"
+  },
+  "JewelCrossbowSpeed":{
+    "affix":"of Rapidity",
+    "group":"CrossbowSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[4200],
+    "tradeHashes":{
+      "1135928777":["(2-4)% increased Attack Speed with Crossbows"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Crossbows"
+  },
+  "JewelCurseArea":{
+    "affix":"Expanding",
+    "group":"CurseAreaOfEffect",
+    "level":1,
+    "modTags":["caster","curse"],
+    "statOrder":[2175],
+    "tradeHashes":{
+      "153777645":["(8-12)% increased Area of Effect of Curses"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Area of Effect of Curses"
+  },
+  "JewelCurseDelay":{
+    "affix":"of Chanting",
+    "group":"CurseDelay",
+    "level":1,
+    "modTags":["caster","curse"],
+    "statOrder":[6282],
+    "tradeHashes":{
+      "1104825894":["8% faster Curse Activation"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"8% faster Curse Activation"
+  },
+  "JewelCurseDuration":{
+    "affix":"of Continuation",
+    "group":"BaseCurseDuration",
+    "level":1,
+    "modTags":["caster","curse"],
+    "statOrder":[1766],
+    "tradeHashes":{
+      "3824372849":["(16-24)% increased Curse Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Curse Duration"
+  },
+  "JewelCurseEffect":{
+    "affix":"Hexing",
+    "group":"CurseEffectivenessForJewel",
+    "level":1,
+    "modTags":["caster","curse"],
+    "statOrder":[2667],
+    "tradeHashes":{
+      "2353576063":["(2-4)% increased Curse Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-4)% increased Curse Magnitudes"
+  },
+  "JewelDaggerCriticalChance":{
+    "affix":"of Backstabbing",
+    "group":"CritChanceWithDaggerForJewel",
+    "level":1,
+    "modTags":["attack","critical"],
+    "statOrder":[1589],
+    "tradeHashes":{
+      "4018186542":["(9-12)% increased Critical Hit Chance with Daggers"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(9-12)% increased Critical Hit Chance with Daggers"
+  },
+  "JewelDaggerDamage":{
+    "affix":"Lethal",
+    "group":"IncreasedDaggerDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1466],
+    "tradeHashes":{
+      "3586984690":["(9-12)% increased Damage with Daggers"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Daggers"
+  },
+  "JewelDaggerSpeed":{
+    "affix":"of Slicing",
+    "group":"DaggerAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1547],
+    "tradeHashes":{
+      "2538566497":["6% increased Attack Speed with Daggers"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"6% increased Attack Speed with Daggers"
+  },
+  "JewelDamageVsRareOrUnique":{
+    "affix":"Slaying",
+    "group":"DamageVsRareOrUnique",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[3207],
+    "tradeHashes":{
+      "1852872083":["(12-18)% increased Damage with Hits against Rare and Unique Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Damage with Hits against Rare and Unique Enemies"
+  },
+  "JewelDamagefromMana":{
+    "affix":"of Mind",
+    "group":"DamageRemovedFromManaBeforeLife",
+    "level":1,
+    "modTags":["resource","life","mana"],
+    "statOrder":[2762],
+    "tradeHashes":{
+      "458438597":["6% of Damage is taken from Mana before Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"6% of Damage is taken from Mana before Life"
+  },
+  "JewelDamagevsArmourBrokenEnemies":{
+    "affix":"Exploiting",
+    "group":"DamagevsArmourBrokenEnemies",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[6310],
+    "tradeHashes":{
+      "2301718443":["(16-24)% increased Damage against Enemies with Fully Broken Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Damage against Enemies with Fully Broken Armour"
+  },
+  "JewelDamagingAilmentDuration":{
+    "affix":"of Suffusion",
+    "group":"DamagingAilmentDuration",
+    "level":1,
+    "modTags":["ailment"],
+    "statOrder":[6439],
+    "tradeHashes":{
+      "1829102168":["(6-9)% increased Duration of Damaging Ailments on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(6-9)% increased Duration of Damaging Ailments on Enemies"
+  },
+  "JewelDazeBuildup":{
+    "affix":"of Dazing",
+    "group":"DazeBuildup",
+    "level":1,
+    "modTags":[],
+    "statOrder":[4994],
+    "tradeHashes":{
+      "3146310524":["(6-9)% chance to Daze on Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(6-9)% chance to Daze on Hit"
+  },
+  "JewelDebuffExpiry":{
+    "affix":"of Diminishing",
+    "group":"DebuffTimePassed",
+    "level":1,
+    "modTags":[],
+    "statOrder":[6474],
+    "tradeHashes":{
+      "1238227257":["Debuffs on you expire (6-9)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","dexjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Debuffs on you expire (6-9)% faster"
+  },
+  "JewelElementalAilmentDuration":{
+    "affix":"of Suffering",
+    "group":"ElementalAilmentDuration",
+    "level":1,
+    "modTags":["elemental","fire","cold","lightning","ailment"],
+    "statOrder":[7788],
+    "tradeHashes":{
+      "1062710370":["(6-9)% increased Duration of Ignite, Shock and Chill on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Duration of Ignite, Shock and Chill on Enemies"
+  },
+  "JewelElementalDamage":{
+    "affix":"Prismatic",
+    "group":"ElementalDamagePercent",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire","cold","lightning"],
+    "statOrder":[1951],
+    "tradeHashes":{
+      "3141070085":["(8-12)% increased Elemental Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","intjewel","dexjewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(8-12)% increased Elemental Damage"
+  },
+  "JewelEmpoweredAttackDamage":{
+    "affix":"Empowering",
+    "group":"ExertedAttackDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[6753],
+    "tradeHashes":{
+      "1569101201":["Empowered Attacks deal (12-18)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Empowered Attacks deal (12-18)% increased Damage"
+  },
+  "JewelEnergy":{
+    "affix":"of Generation",
+    "group":"EnergyGeneration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[6860],
+    "tradeHashes":{
+      "4236566306":["Meta Skills gain (4-8)% increased Energy"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Meta Skills gain (4-8)% increased Energy"
+  },
+  "JewelEnergyShield":{
+    "affix":"Shimmering",
+    "group":"GlobalEnergyShieldPercent",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1047],
+    "tradeHashes":{
+      "2482852589":["(12-18)% increased maximum Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased maximum Energy Shield"
+  },
+  "JewelEnergyShieldDelay":{
+    "affix":"Serene",
+    "group":"EnergyShieldDelay",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1204],
+    "tradeHashes":{
+      "1782086450":["(10-15)% faster start of Energy Shield Recharge"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(10-15)% faster start of Energy Shield Recharge"
+  },
+  "JewelEnergyShieldRecharge":{
+    "affix":"Fevered",
+    "group":"EnergyShieldRegeneration",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[1203],
+    "tradeHashes":{
+      "2339757871":["(12-18)% increased Energy Shield Recharge Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(12-18)% increased Energy Shield Recharge Rate"
+  },
+  "JewelEvasion":{
+    "affix":"Evasive",
+    "group":"GlobalEvasionRatingPercent",
+    "level":1,
+    "modTags":["defences","evasion"],
+    "statOrder":[1045],
+    "tradeHashes":{
+      "2106365538":["(12-18)% increased Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Evasion Rating"
+  },
+  "JewelFasterAilments":{
+    "affix":"of Decrepifying",
+    "group":"FasterAilmentDamageForJewel",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "statOrder":[2630],
+    "tradeHashes":{
+      "538241406":["Damaging Ailments deal damage (4-6)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Damaging Ailments deal damage (4-6)% faster"
+  },
+  "JewelFireDamage":{
+    "affix":"Flaming",
+    "group":"FireDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "statOrder":[1032],
+    "tradeHashes":{
+      "3962278098":["(8-12)% increased Fire Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Fire Damage"
+  },
+  "JewelFirePenetration":{
+    "affix":"Searing",
+    "group":"FireResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "statOrder":[3005],
+    "tradeHashes":{
+      "2653955271":["Damage Penetrates (6-9)% Fire Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (6-9)% Fire Resistance"
+  },
+  "JewelFlailCriticalChance":{
+    "affix":"of Thrashing",
+    "group":"FlailCriticalChance",
+    "level":1,
+    "modTags":["attack","critical"],
+    "statOrder":[4190],
+    "tradeHashes":{
+      "1484710594":["(9-12)% increased Critical Hit Chance with Flails"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(9-12)% increased Critical Hit Chance with Flails"
+  },
+  "JewelFlailDamage":{
+    "affix":"Flailing",
+    "group":"FlailDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[4185],
+    "tradeHashes":{
+      "1731242173":["(9-12)% increased Damage with Flails"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(9-12)% increased Damage with Flails"
+  },
+  "JewelFlaskChargesGained":{
+    "affix":"of Gathering",
+    "group":"IncreasedFlaskChargesGained",
+    "level":1,
+    "modTags":["flask"],
+    "statOrder":[7095],
+    "tradeHashes":{
+      "1836676211":["(6-9)% increased Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Flask Charges gained"
+  },
+  "JewelFlaskDuration":{
+    "affix":"of Prolonging",
+    "group":"FlaskDuration",
+    "level":1,
+    "modTags":["flask"],
+    "statOrder":[1064],
+    "tradeHashes":{
+      "3741323227":["(6-9)% increased Flask Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Flask Effect Duration"
+  },
+  "JewelFocusEnergyShield":{
+    "affix":"Focusing",
+    "group":"FocusEnergyShield",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "statOrder":[6871],
+    "tradeHashes":{
+      "3174700878":["(32-48)% increased Energy Shield from Equipped Focus"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(32-48)% increased Energy Shield from Equipped Focus"
+  },
+  "JewelForkingProjectiles":{
+    "affix":"of Forking",
+    "group":"ForkingProjectiles",
+    "level":1,
+    "modTags":[],
+    "statOrder":[5844],
+    "tradeHashes":{
+      "3003542304":["Projectiles have (10-15)% chance for an additional Projectile when Forking"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Projectiles have (10-15)% chance for an additional Projectile when Forking"
+  },
+  "JewelFragmentDamage":{
+    "affix":"Clustered",
+    "group":"FragmentDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[7123],
+    "tradeHashes":{
+      "3127297696":["Fragment Skills deal (10-15)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Fragment Skills deal (10-15)% increased Damage"
+  },
+  "JewelFreezeAmount":{
+    "affix":"of Freezing",
+    "group":"FreezeDamageIncrease",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[1240],
+    "tags":["no_fire_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "473429811":["(12-18)% increased Freeze Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Freeze Buildup"
+  },
+  "JewelFreezeThreshold":{
+    "affix":"of Snowbreathing",
+    "group":"FreezeThreshold",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[1277],
+    "tradeHashes":{
+      "3780644166":["(20-30)% increased Freeze Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(20-30)% increased Freeze Threshold"
+  },
+  "JewelHazardDamage":{
+    "affix":"Hazardous",
+    "group":"HazardDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[7495],
+    "tradeHashes":{
+      "1697951953":["(12-18)% increased Hazard Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Hazard Damage"
+  },
+  "JewelHazardRearmChance":{
+    "affix":"of Rearming",
+    "group":"HazardRearmChance",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7497],
+    "tradeHashes":{
+      "3459470913":["Hazards have (4-6)% Surpassing Chance to Rearm"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Hazards have (4-6)% Surpassing Chance to Rearm"
+  },
+  "JewelHeraldDamage":{
+    "affix":"Heralding",
+    "group":"HeraldDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[6399],
+    "tradeHashes":{
+      "21071013":["Herald Skills deal (16-24)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Herald Skills deal (16-24)% increased Damage"
+  },
+  "JewelIgniteChance":{
+    "affix":"of Ignition",
+    "group":"IgniteChanceIncrease",
+    "level":1,
+    "modTags":["elemental","fire","ailment"],
+    "statOrder":[1238],
+    "tags":["no_cold_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "2968503605":["(12-18)% increased Flammability Magnitude"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(12-18)% increased Flammability Magnitude"
+  },
+  "JewelIgniteEffect":{
+    "affix":"Burning",
+    "group":"IgniteEffect",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire","ailment"],
+    "statOrder":[1293],
+    "tradeHashes":{
+      "3791899485":["(8-12)% increased Ignite Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(8-12)% increased Ignite Magnitude"
+  },
+  "JewelImpaleMagnitude":{
+    "affix":"Shanking",
+    "group":"ImpaleEffect",
+    "level":1,
+    "modTags":["physical"],
+    "statOrder":[4375],
+    "tradeHashes":{
+      "859094198":["(8-12)% increased Impale Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Impale Magnitude"
+  },
+  "JewelImpaleSurpassingExtract":{
+    "affix":"Sadistic",
+    "group":"ImpaleSurpassingChanceExtraction",
+    "level":1,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[10804],
+    "tradeHashes":{
+      "2158964500":["(6-10)% Surpassing chance to extract an additional Impale"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-10)% Surpassing chance to extract an additional Impale"
+  },
+  "JewelIncisionChance":{
+    "affix":"Incise",
+    "group":"IncisionChance",
+    "level":1,
+    "modTags":["bleed","physical","ailment"],
+    "statOrder":[5881],
+    "tradeHashes":{
+      "300723956":["(16-24)% chance for Attack Hits to apply Incision"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(16-24)% chance for Attack Hits to apply Incision"
+  },
+  "JewelIncreasedDuration":{
+    "affix":"of Lengthening",
+    "group":"SkillEffectDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1905],
+    "tradeHashes":{
+      "3377888098":["(6-9)% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(6-9)% increased Skill Effect Duration"
+  },
+  "JewelKnockback":{
+    "affix":"of Fending",
+    "group":"KnockbackDistance",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1969],
+    "tradeHashes":{
+      "565784293":["(8-12)% increased Knockback Distance"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Knockback Distance"
+  },
+  "JewelLifeCost":{
+    "affix":"of Sacrifice",
+    "group":"LifeCost",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[5080],
+    "tradeHashes":{
+      "2480498143":["(4-6)% of Skill Mana Costs Converted to Life Costs"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% of Skill Mana Costs Converted to Life Costs"
+  },
+  "JewelLifeFlaskChargeGen":{
+    "affix":"of Pathfinding",
+    "group":"LifeFlaskChargePercentGeneration",
+    "level":1,
+    "modTags":["flask"],
+    "statOrder":[7958],
+    "tradeHashes":{
+      "4009879772":["(12-18)% increased Life Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Life Flask Charges gained"
+  },
+  "JewelLifeFlaskRecovery":{
+    "affix":"of Recovery",
+    "group":"GlobalFlaskLifeRecovery",
+    "level":1,
+    "modTags":["flask","resource","life"],
+    "statOrder":[2020],
+    "tradeHashes":{
+      "821241191":["(8-12)% increased Life Recovery from Flasks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Life Recovery from Flasks"
+  },
+  "JewelLifeLeech":{
+    "affix":"of Frenzy",
+    "group":"LifeLeechAmount",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[2119],
+    "tradeHashes":{
+      "2112395885":["(8-12)% increased amount of Life Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased amount of Life Leeched"
+  },
+  "JewelLifeRecoup":{
+    "affix":"of Infusion",
+    "group":"LifeRecoupForJewel",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[1217],
+    "tradeHashes":{
+      "1444556985":["(2-3)% of Damage taken Recouped as Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% of Damage taken Recouped as Life"
+  },
+  "JewelLifeRegeneration":{
+    "affix":"of Regeneration",
+    "group":"LifeRegenerationRate",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[1216],
+    "tradeHashes":{
+      "44972811":["(6-9)% increased Life Regeneration rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Life Regeneration rate"
+  },
+  "JewelLifeonKill":{
+    "affix":"of Success",
+    "group":"MaximumLifeOnKillPercent",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[1737],
+    "tradeHashes":{
+      "2023107756":["Recover (1-2)% of maximum Life on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Recover (1-2)% of maximum Life on Kill"
+  },
+  "JewelLightningDamage":{
+    "affix":"Humming",
+    "group":"LightningDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "statOrder":[1034],
+    "tradeHashes":{
+      "2231156303":["(8-12)% increased Lightning Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Lightning Damage"
+  },
+  "JewelLightningPenetration":{
+    "affix":"Surging",
+    "group":"LightningResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "statOrder":[3007],
+    "tradeHashes":{
+      "818778753":["Damage Penetrates (6-9)% Lightning Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (6-9)% Lightning Resistance"
+  },
+  "JewelMaceDamage":{
+    "affix":"Beating",
+    "group":"IncreasedMaceDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1470],
+    "tradeHashes":{
+      "1181419800":["(9-12)% increased Damage with Maces"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Maces"
+  },
+  "JewelMaceStun":{
+    "affix":"of Thumping",
+    "group":"MaceStun",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[8513],
+    "tradeHashes":{
+      "872504239":["(16-24)% increased Stun Buildup with Maces"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Stun Buildup with Maces"
+  },
+  "JewelManaFlaskChargeGen":{
+    "affix":"of Fountains",
+    "group":"ManaFlaskChargePercentGeneration",
+    "level":1,
+    "modTags":["flask"],
+    "statOrder":[8546],
+    "tradeHashes":{
+      "3590792340":["(12-18)% increased Mana Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Mana Flask Charges gained"
+  },
+  "JewelManaFlaskRecovery":{
+    "affix":"of Quenching",
+    "group":"FlaskManaRecovery",
+    "level":1,
+    "modTags":["flask","resource","mana"],
+    "statOrder":[2021],
+    "tradeHashes":{
+      "2222186378":["(8-12)% increased Mana Recovery from Flasks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Mana Recovery from Flasks"
+  },
+  "JewelManaLeech":{
+    "affix":"of Thirsting",
+    "group":"ManaLeechAmount",
+    "level":1,
+    "modTags":["resource","mana"],
+    "statOrder":[2121],
+    "tradeHashes":{
+      "2839066308":["(8-12)% increased amount of Mana Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased amount of Mana Leeched"
+  },
+  "JewelManaRegeneration":{
+    "affix":"of Energy",
+    "group":"ManaRegeneration",
+    "level":1,
+    "modTags":["resource","mana"],
+    "statOrder":[1223],
+    "tradeHashes":{
+      "789117908":["(8-12)% increased Mana Regeneration Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Mana Regeneration Rate"
+  },
+  "JewelManaonKill":{
+    "affix":"of Osmosis",
+    "group":"ManaGainedOnKillPercentage",
+    "level":1,
+    "modTags":["resource","mana"],
+    "statOrder":[1743],
+    "tradeHashes":{
+      "1604736568":["Recover (1-2)% of maximum Mana on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Recover (1-2)% of maximum Mana on Kill"
+  },
+  "JewelMarkCastSpeed":{
+    "affix":"of Targeting",
+    "group":"MarkCastSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[2168],
+    "tradeHashes":{
+      "1714971114":["Mark Skills have (8-12)% increased Use Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Mark Skills have (8-12)% increased Use Speed"
+  },
+  "JewelMarkDuration":{
+    "affix":"of Tracking",
+    "group":"MarkDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[9396],
+    "tradeHashes":{
+      "2594634307":["Mark Skills have (20-30)% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Mark Skills have (20-30)% increased Skill Effect Duration"
+  },
+  "JewelMarkEffect":{
+    "affix":"Marking",
+    "group":"MarkEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[2669],
+    "tradeHashes":{
+      "712554801":["(4-8)% increased Effect of your Mark Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-8)% increased Effect of your Mark Skills"
+  },
+  "JewelMaximumColdResistance":{
+    "affix":"of the Kraken",
+    "group":"MaximumColdResist",
+    "level":1,
+    "modTags":["cold_resistance","elemental_resistance","elemental","cold","resistance"],
+    "statOrder":[1175],
+    "tradeHashes":{
+      "3676141501":["+1% to Maximum Cold Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+1% to Maximum Cold Resistance"
+  },
+  "JewelMaximumFireResistance":{
+    "affix":"of the Phoenix",
+    "group":"MaximumFireResist",
+    "level":1,
+    "modTags":["elemental_resistance","fire_resistance","elemental","fire","resistance"],
+    "statOrder":[1174],
+    "tradeHashes":{
+      "4095671657":["+1% to Maximum Fire Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+1% to Maximum Fire Resistance"
+  },
+  "JewelMaximumLightningResistance":{
+    "affix":"of the Leviathan",
+    "group":"MaximumLightningResistance",
+    "level":1,
+    "modTags":["elemental_resistance","lightning_resistance","elemental","lightning","resistance"],
+    "statOrder":[1176],
+    "tradeHashes":{
+      "1011760251":["+1% to Maximum Lightning Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+1% to Maximum Lightning Resistance"
+  },
+  "JewelMaximumRage":{
+    "affix":"Angry",
+    "group":"MaximumRage",
+    "level":1,
+    "modTags":[],
+    "statOrder":[10140],
+    "tradeHashes":{
+      "1181501418":["+(1-2) to Maximum Rage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+(1-2) to Maximum Rage"
+  },
+  "JewelMeleeDamage":{
+    "affix":"Clashing",
+    "group":"MeleeDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1408],
+    "tradeHashes":{
+      "1002362373":["(8-12)% increased Melee Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Melee Damage"
+  },
+  "JewelMeleeDamageIfProjectileHitRecently":{
+    "affix":"Engaging",
+    "group":"MeleeDamageIfProjectileHitRecently",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[9493],
+    "tradeHashes":{
+      "3028809864":["(12-18)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"
+  },
+  "JewelMinionAccuracy":{
+    "affix":"Training",
+    "group":"MinionAccuracyRatingForJewel",
+    "level":1,
+    "modTags":["attack","minion"],
+    "statOrder":[9569],
+    "tradeHashes":{
+      "1718147982":["(12-18)% increased Minion Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(12-18)% increased Minion Accuracy Rating"
+  },
+  "JewelMinionArea":{
+    "affix":"Companion",
+    "group":"MinionAreaOfEffect",
+    "level":1,
+    "modTags":["minion"],
+    "statOrder":[3042],
+    "tradeHashes":{
+      "3811191316":["Minions have (5-8)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (5-8)% increased Area of Effect"
+  },
+  "JewelMinionAttackandCastSpeed":{
+    "affix":"of Orchestration",
+    "group":"MinionAttackSpeedAndCastSpeed",
+    "level":1,
+    "modTags":["caster_speed","minion_speed","attack","caster","speed","minion"],
+    "statOrder":[9577],
+    "tradeHashes":{
+      "3091578504":["Minions have (2-4)% increased Attack and Cast Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (2-4)% increased Attack and Cast Speed"
+  },
+  "JewelMinionChaosResistance":{
+    "affix":"of Righteousness",
+    "group":"MinionChaosResistance",
+    "level":1,
+    "modTags":["chaos_resistance","minion_resistance","chaos","resistance","minion"],
+    "statOrder":[2951],
+    "tradeHashes":{
+      "3837707023":["Minions have +(8-12)% to Chaos Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have +(8-12)% to Chaos Resistance"
+  },
+  "JewelMinionCriticalChance":{
+    "affix":"of Marshalling",
+    "group":"MinionCriticalStrikeChanceIncrease",
+    "level":1,
+    "modTags":["minion","critical"],
+    "statOrder":[9605],
+    "tradeHashes":{
+      "491450213":["Minions have (12-18)% increased Critical Hit Chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"Minions have (12-18)% increased Critical Hit Chance"
+  },
+  "JewelMinionCriticalMultiplier":{
+    "affix":"of Gripping",
+    "group":"MinionCriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["minion_damage","damage","minion","critical"],
+    "statOrder":[9607],
+    "tradeHashes":{
+      "1854213750":["Minions have (16-24)% increased Critical Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (16-24)% increased Critical Damage Bonus"
+  },
+  "JewelMinionDamage":{
+    "affix":"Authoritative",
+    "group":"MinionDamage",
+    "level":1,
+    "modTags":["minion_damage","damage","minion"],
+    "statOrder":[1945],
+    "tradeHashes":{
+      "1589917703":["Minions deal (8-12)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions deal (8-12)% increased Damage"
+  },
+  "JewelMinionLife":{
+    "affix":"Fortuitous",
+    "group":"MinionLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "statOrder":[1191],
+    "tradeHashes":{
+      "770672621":["Minions have (8-12)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (8-12)% increased maximum Life"
+  },
+  "JewelMinionPhysicalDamageReduction":{
+    "affix":"of Confidence",
+    "group":"MinionPhysicalDamageReduction",
+    "level":1,
+    "modTags":["physical","minion"],
+    "statOrder":[2247],
+    "tradeHashes":{
+      "3119612865":["Minions have (9-12)% additional Physical Damage Reduction"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (9-12)% additional Physical Damage Reduction"
+  },
+  "JewelMinionResistances":{
+    "affix":"of Acclimatisation",
+    "group":"MinionElementalResistance",
+    "level":1,
+    "modTags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","minion_resistance","elemental","fire","cold","lightning","resistance","minion"],
+    "statOrder":[2950],
+    "tradeHashes":{
+      "1423639565":["Minions have +(6-9)% to all Elemental Resistances"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have +(6-9)% to all Elemental Resistances"
+  },
+  "JewelMinionReviveSpeed":{
+    "affix":"of Revival",
+    "group":"MinionReviveSpeed",
+    "level":1,
+    "modTags":["minion"],
+    "statOrder":[9663],
+    "tradeHashes":{
+      "2639966148":["Minions Revive (8-12)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"Minions Revive (8-12)% faster"
+  },
+  "JewelMovementSpeed":{
+    "affix":"of Speed",
+    "group":"MovementVelocity",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[837],
+    "tradeHashes":{
+      "2250533757":["(1-2)% increased Movement Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Movement Speed"
+  },
+  "JewelOfferingDuration":{
+    "affix":"of Offering",
+    "group":"OfferingDuration",
+    "level":1,
+    "modTags":["minion"],
+    "statOrder":[9861],
+    "tradeHashes":{
+      "2957407601":["Offering Skills have (16-24)% increased Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Offering Skills have (16-24)% increased Duration"
+  },
+  "JewelOfferingLife":{
+    "affix":"Sacrificial",
+    "group":"OfferingLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "statOrder":[9862],
+    "tradeHashes":{
+      "3787460122":["Offerings have (16-24)% increased Maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Offerings have (16-24)% increased Maximum Life"
+  },
+  "JewelParriedDebuffDuration":{
+    "affix":"of Unsettling",
+    "group":"ParriedDebuffDuration",
+    "level":1,
+    "modTags":["block"],
+    "statOrder":[9907],
+    "tradeHashes":{
+      "3401186585":["(10-15)% increased Parried Debuff Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(10-15)% increased Parried Debuff Duration"
+  },
+  "JewelParryDamage":{
+    "affix":"Parrying",
+    "group":"ParryDamage",
+    "level":1,
+    "modTags":["block","damage"],
+    "statOrder":[9898],
+    "tradeHashes":{
+      "1569159338":["(16-24)% increased Parry Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Parry Damage"
+  },
+  "JewelPhysicalDamage":{
+    "affix":"Sharpened",
+    "group":"PhysicalDamagePercent",
+    "level":1,
+    "modTags":["physical_damage","damage","physical"],
+    "statOrder":[1406],
+    "tradeHashes":{
+      "1310194496":["(8-12)% increased Global Physical Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Global Physical Damage"
+  },
+  "JewelPiercingProjectiles":{
+    "affix":"of Piercing",
+    "group":"ChanceToPierce",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1284],
+    "tradeHashes":{
+      "2321178454":["+(12-18)% Surpassing chance to Pierce a target"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+(12-18)% Surpassing chance to Pierce a target"
+  },
+  "JewelPinBuildup":{
+    "affix":"of Pinning",
+    "group":"PinBuildup",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7714],
+    "tradeHashes":{
+      "3473929743":["(12-18)% increased Pin Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Pin Buildup"
+  },
+  "JewelPlantDamage":{
+    "affix":"Overgrown",
+    "group":"PlantDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[10011],
+    "tradeHashes":{
+      "2518900926":["(5-15)% increased Damage with Plant Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","strjewel","dexjewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(5-15)% increased Damage with Plant Skills"
+  },
+  "JewelPoisonChance":{
+    "affix":"of Poisoning",
+    "group":"BaseChanceToPoison",
+    "level":1,
+    "modTags":["ailment"],
+    "statOrder":[3180],
+    "tradeHashes":{
+      "795138349":["(6-9)% chance to Poison on Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(6-9)% chance to Poison on Hit"
+  },
+  "JewelPoisonDamage":{
+    "affix":"Venomous",
+    "group":"PoisonEffect",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "statOrder":[10026],
+    "tradeHashes":{
+      "2487305362":["(8-12)% increased Magnitude of Poison you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Magnitude of Poison you inflict"
+  },
+  "JewelPoisonDuration":{
+    "affix":"of Infection",
+    "group":"PoisonDuration",
+    "level":1,
+    "modTags":["poison","chaos","ailment"],
+    "statOrder":[3177],
+    "tradeHashes":{
+      "2011656677":["(6-9)% increased Poison Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Poison Duration"
+  },
+  "JewelPresenceRadius":{
+    "affix":"Iconic",
+    "group":"PresenceRadius",
+    "level":1,
+    "modTags":["aura"],
+    "statOrder":[1285],
+    "tradeHashes":{
+      "101878827":["(16-24)% increased Presence Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(16-24)% increased Presence Area of Effect"
+  },
+  "JewelProjectileDamage":{
+    "affix":"Archer's",
+    "group":"ProjectileDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[1963],
+    "tradeHashes":{
+      "1839076647":["(8-12)% increased Projectile Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Projectile Damage"
+  },
+  "JewelProjectileDamageIfMeleeHitRecently":{
+    "affix":"Retreating",
+    "group":"ProjectileDamageIfMeleeHitRecently",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[10075],
+    "tradeHashes":{
+      "3596695232":["(12-18)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"
+  },
+  "JewelProjectileSpeed":{
+    "affix":"Soaring",
+    "group":"ProjectileSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[1059],
+    "tradeHashes":{
+      "3759663284":["(4-8)% increased Projectile Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-8)% increased Projectile Speed"
+  },
+  "JewelQuarterstaffDamage":{
+    "affix":"Monk's",
+    "group":"IncreasedStaffDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1459],
+    "tradeHashes":{
+      "4045894391":["(9-12)% increased Damage with Quarterstaves"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Quarterstaves"
+  },
+  "JewelQuarterstaffFreezeBuildup":{
+    "affix":"of Glaciers",
+    "group":"QuarterstaffFreezeBuildup",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "statOrder":[10127],
+    "tradeHashes":{
+      "1697447343":["(12-18)% increased Freeze Buildup with Quarterstaves"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(12-18)% increased Freeze Buildup with Quarterstaves"
+  },
+  "JewelQuarterstaffSpeed":{
+    "affix":"of Sequencing",
+    "group":"StaffAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1545],
+    "tradeHashes":{
+      "3283482523":["(2-4)% increased Attack Speed with Quarterstaves"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Quarterstaves"
+  },
+  "JewelQuiverEffect":{
+    "affix":"Fletching",
+    "group":"QuiverModifierEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[10136],
+    "tradeHashes":{
+      "1200678966":["(4-6)% increased bonuses gained from Equipped Quiver"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased bonuses gained from Equipped Quiver"
+  },
+  "JewelRadiusAccuracy":{
+    "affix":"Accurate",
+    "group":"IncreasedAccuracyPercent",
+    "level":1,
+    "modTags":["attack"],
+    "nodeType":1,
+    "statOrder":[1557],
+    "tradeHashes":{
+      "533892981":["Small Passive Skills in Radius also grant (1-2)% increased Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Accuracy Rating"
+  },
+  "JewelRadiusAilmentChance":{
+    "affix":"of Ailing",
+    "group":"AilmentChance",
+    "level":1,
+    "modTags":["ailment"],
+    "nodeType":2,
+    "statOrder":[4566],
+    "tradeHashes":{
+      "412709880":["Notable Passive Skills in Radius also grant (4-6)% increased chance to inflict Ailments"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-6)% increased chance to inflict Ailments"
+  },
+  "JewelRadiusAilmentEffect":{
+    "affix":"Acrimonious",
+    "group":"AilmentEffect",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "nodeType":2,
+    "statOrder":[4571],
+    "tradeHashes":{
+      "1321104829":["Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Ailments you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-6)% increased Magnitude of Ailments you inflict"
+  },
+  "JewelRadiusAilmentThreshold":{
+    "affix":"of Enduring",
+    "group":"IncreasedAilmentThreshold",
+    "level":1,
+    "modTags":["ailment"],
+    "nodeType":1,
+    "statOrder":[1273],
+    "tradeHashes":{
+      "3409275777":["Small Passive Skills in Radius also grant (2-3)% increased Elemental Ailment Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Elemental Ailment Threshold"
+  },
+  "JewelRadiusAilmentThresholdfromEnergyShield":{
+    "affix":"of Inuring",
+    "group":"AilmentThresholdfromEnergyShield",
+    "level":1,
+    "modTags":["ailment"],
+    "nodeType":1,
+    "statOrder":[1269],
+    "tradeHashes":{
+      "316295639":["Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Ailment Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Add (1-2)% of maximum Energy Shield to your Ailment Threshold"
+  },
+  "JewelRadiusAmbushDamage":{
+    "affix":"Surprising",
+    "group":"AmbushDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[4619],
+    "tradeHashes":{
+      "1202697865":["Small Passive Skills in Radius also grant (2-3)% increased Damage with Ambushing Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Damage with Ambushing Skills"
+  },
+  "JewelRadiusAreaofEffect":{
+    "affix":"Blasting",
+    "group":"AreaOfEffect",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[1890],
+    "tradeHashes":{
+      "3391917254":["Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(2-3)% increased Area of Effect"
+  },
+  "JewelRadiusArmour":{
+    "affix":"Armoured",
+    "group":"GlobalPhysicalDamageReductionRatingPercent",
+    "level":1,
+    "modTags":["defences","armour"],
+    "nodeType":1,
+    "statOrder":[1043],
+    "tradeHashes":{
+      "3858398337":["Small Passive Skills in Radius also grant (2-3)% increased Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Armour"
+  },
+  "JewelRadiusArmourBreak":{
+    "affix":"Shattering",
+    "group":"ArmourBreak",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[2536],
+    "tradeHashes":{
+      "4089835882":["Small Passive Skills in Radius also grant Break (1-2)% increased Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Break (1-2)% increased Armour"
+  },
+  "JewelRadiusArmourBreakDuration":{
+    "affix":"of Resonating",
+    "group":"ArmourBreakDuration",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[2538],
+    "tradeHashes":{
+      "504915064":["Notable Passive Skills in Radius also grant (6-9)% increased Armour Break Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Armour Break Duration"
+  },
+  "JewelRadiusAttackCriticalChance":{
+    "affix":"of Deadliness",
+    "group":"AttackCriticalStrikeChance",
+    "level":1,
+    "modTags":["attack","critical"],
+    "nodeType":2,
+    "statOrder":[1143],
+    "tradeHashes":{
+      "3865605585":["Notable Passive Skills in Radius also grant (4-6)% increased Critical Hit Chance for Attacks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Critical Hit Chance for Attacks"
+  },
+  "JewelRadiusAttackCriticalDamage":{
+    "affix":"of Demolishing",
+    "group":"AttackCriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["damage","attack","critical"],
+    "nodeType":2,
+    "statOrder":[1147],
+    "tradeHashes":{
+      "1352561456":["Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus for Attack Damage"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(6-9)% increased Critical Damage Bonus for Attack Damage"
+  },
+  "JewelRadiusAttackDamage":{
+    "affix":"Combat",
+    "group":"AttackDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1375],
+    "tradeHashes":{
+      "1426522529":["Small Passive Skills in Radius also grant (1-2)% increased Attack Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","dex_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(1-2)% increased Attack Damage"
+  },
+  "JewelRadiusAttackSpeed":{
+    "affix":"of Alacrity",
+    "group":"IncreasedAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1151],
+    "tradeHashes":{
+      "2822644689":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Attack Speed"
+  },
+  "JewelRadiusAuraEffect":{
+    "affix":"Commanding",
+    "group":"AuraEffectForJewel",
+    "level":1,
+    "modTags":["aura"],
+    "nodeType":2,
+    "statOrder":[2855],
+    "tradeHashes":{
+      "3243034867":["Notable Passive Skills in Radius also grant Aura Skills have (1-3)% increased Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"Aura Skills have (1-3)% increased Magnitudes"
+  },
+  "JewelRadiusAxeDamage":{
+    "affix":"Sinister",
+    "group":"IncreasedAxeDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1454],
+    "tradeHashes":{
+      "2508922991":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Axes"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Damage with Axes"
+  },
+  "JewelRadiusAxeSpeed":{
+    "affix":"of Cleaving",
+    "group":"AxeAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1544],
+    "tradeHashes":{
+      "2433102767":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Axes"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Axes"
+  },
+  "JewelRadiusBannerArea":{
+    "affix":"Rallying",
+    "group":"BannerArea",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[4955],
+    "tradeHashes":{
+      "4142814612":["Small Passive Skills in Radius also grant Banner Skills have (2-3)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Banner Skills have (2-3)% increased Area of Effect"
+  },
+  "JewelRadiusBannerDuration":{
+    "affix":"of Inspiring",
+    "group":"BannerDuration",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[4957],
+    "tradeHashes":{
+      "2690740379":["Small Passive Skills in Radius also grant Banner Skills have (3-4)% increased Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Banner Skills have (3-4)% increased Duration"
+  },
+  "JewelRadiusBannerValourGained":{
+    "affix":"of Valour",
+    "group":"BannerValourGained",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[7414],
+    "tradeHashes":{
+      "2907381231":["Notable Passive Skills in Radius also grant (8-12)% increased Glory generation for Banner Skills"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Glory generation for Banner Skills"
+  },
+  "JewelRadiusBleedingChance":{
+    "affix":"Bleeding",
+    "group":"BaseChanceToBleed",
+    "level":1,
+    "modTags":["bleed","physical","ailment"],
+    "nodeType":1,
+    "statOrder":[2504],
+    "tradeHashes":{
+      "944643028":["Small Passive Skills in Radius also grant 1% chance to inflict Bleeding"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"1% chance to inflict Bleeding"
+  },
+  "JewelRadiusBleedingDuration":{
+    "affix":"of Haemophilia",
+    "group":"BleedDuration",
+    "level":1,
+    "modTags":["bleed","physical","attack","ailment"],
+    "nodeType":2,
+    "statOrder":[4983],
+    "tradeHashes":{
+      "1505023559":["Notable Passive Skills in Radius also grant (4-6)% increased Bleeding Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Bleeding Duration"
+  },
+  "JewelRadiusBleedingEffect":{
+    "affix":"Haemorrhaging",
+    "group":"BleedDotMultiplier",
+    "level":1,
+    "modTags":["bleed","physical_damage","damage","physical","attack","ailment"],
+    "nodeType":2,
+    "statOrder":[2516],
+    "tradeHashes":{
+      "391602279":["Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Bleeding you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Magnitude of Bleeding you inflict"
+  },
+  "JewelRadiusBlindEffect":{
+    "affix":"Stifling",
+    "group":"BlindEffect",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[5252],
+    "tradeHashes":{
+      "2912416697":["Notable Passive Skills in Radius also grant (3-5)% increased Blind Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Blind Effect"
+  },
+  "JewelRadiusBlindonHit":{
+    "affix":"of Blinding",
+    "group":"AttacksBlindOnHitChance",
+    "level":1,
+    "modTags":["attack"],
+    "nodeType":1,
+    "statOrder":[4916],
+    "tradeHashes":{
+      "2610562860":["Small Passive Skills in Radius also grant 1% chance to Blind Enemies on Hit with Attacks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"1% chance to Blind Enemies on Hit with Attacks"
+  },
+  "JewelRadiusBlock":{
+    "affix":"Protecting",
+    "group":"IncreasedBlockChance",
+    "level":1,
+    "modTags":["block"],
+    "nodeType":2,
+    "statOrder":[1354],
+    "tradeHashes":{
+      "3821543413":["Notable Passive Skills in Radius also grant (1-3)% increased Block chance"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-3)% increased Block chance"
+  },
+  "JewelRadiusBowAccuracyRating":{
+    "affix":"Precise",
+    "group":"BowIncreasedAccuracyRating",
+    "level":1,
+    "modTags":["attack"],
+    "nodeType":1,
+    "statOrder":[1567],
+    "tradeHashes":{
+      "1285594161":["Small Passive Skills in Radius also grant (1-2)% increased Accuracy Rating with Bows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Accuracy Rating with Bows"
+  },
+  "JewelRadiusBowDamage":{
+    "affix":"Perforating",
+    "group":"IncreasedBowDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1474],
+    "tradeHashes":{
+      "945774314":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Bows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Bows"
+  },
+  "JewelRadiusBowSpeed":{
+    "affix":"of Nocking",
+    "group":"BowAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1549],
+    "tradeHashes":{
+      "3641543553":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Bows"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Bows"
+  },
+  "JewelRadiusCastSpeed":{
+    "affix":"of Enchanting",
+    "group":"IncreasedCastSpeed",
+    "level":1,
+    "modTags":["caster_speed","caster","speed"],
+    "nodeType":2,
+    "statOrder":[1153],
+    "tradeHashes":{
+      "1022759479":["Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Cast Speed"
+  },
+  "JewelRadiusChainFromTerrain":{
+    "affix":"of Chaining",
+    "group":"ChainFromTerrain",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[10071],
+    "tradeHashes":{
+      "2334956771":["Notable Passive Skills in Radius also grant Projectiles have (1-2)% chance to Chain an additional time from terrain"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Projectiles have (1-2)% chance to Chain an additional time from terrain"
+  },
+  "JewelRadiusChaosDamage":{
+    "affix":"Chaotic",
+    "group":"IncreasedChaosDamage",
+    "level":1,
+    "modTags":["chaos_damage","damage","chaos"],
+    "nodeType":1,
+    "statOrder":[1035],
+    "tradeHashes":{
+      "1309799717":["Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Chaos Damage"
+  },
+  "JewelRadiusCharmChargesGained":{
+    "affix":"of the Thicker",
+    "group":"CharmChargesGained",
+    "level":1,
+    "modTags":["charm"],
+    "nodeType":2,
+    "statOrder":[5939],
+    "tradeHashes":{
+      "2320654813":["Notable Passive Skills in Radius also grant (4-6)% increased Charm Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Charm Charges gained"
+  },
+  "JewelRadiusCharmDamageWhileUsing":{
+    "affix":"Verdant",
+    "group":"CharmDamageWhileUsing",
+    "level":1,
+    "modTags":["charm","damage"],
+    "nodeType":1,
+    "statOrder":[6394],
+    "tradeHashes":{
+      "3752589831":["Small Passive Skills in Radius also grant (2-3)% increased Damage while you have an active Charm"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Damage while you have an active Charm"
+  },
+  "JewelRadiusCharmDuration":{
+    "affix":"of the Woodland",
+    "group":"CharmDuration",
+    "level":1,
+    "modTags":["charm"],
+    "nodeType":1,
+    "statOrder":[1062],
+    "tradeHashes":{
+      "3088348485":["Small Passive Skills in Radius also grant (1-2)% increased Charm Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Charm Effect Duration"
+  },
+  "JewelRadiusChillDuration":{
+    "affix":"of Frost",
+    "group":"IncreasedChillDuration",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "nodeType":2,
+    "statOrder":[1869],
+    "tradeHashes":{
+      "61644361":["Notable Passive Skills in Radius also grant (8-12)% increased Chill Duration on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Chill Duration on Enemies"
+  },
+  "JewelRadiusColdDamage":{
+    "affix":"Chilling",
+    "group":"ColdDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "nodeType":1,
+    "statOrder":[1033],
+    "tradeHashes":{
+      "2442527254":["Small Passive Skills in Radius also grant (1-2)% increased Cold Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Cold Damage"
+  },
+  "JewelRadiusColdPenetration":{
+    "affix":"Numbing",
+    "group":"ColdResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","cold"],
+    "nodeType":1,
+    "statOrder":[3006],
+    "tradeHashes":{
+      "1896066427":["Small Passive Skills in Radius also grant Damage Penetrates (1-2)% Cold Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (1-2)% Cold Resistance"
+  },
+  "JewelRadiusCompanionDamage":{
+    "affix":"Kinship",
+    "group":"CompanionDamage",
+    "level":1,
+    "modTags":["minion_damage","damage","minion"],
+    "nodeType":1,
+    "statOrder":[6061],
+    "tradeHashes":{
+      "1494950893":["Small Passive Skills in Radius also grant Companions deal (2-3)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Companions deal (2-3)% increased Damage"
+  },
+  "JewelRadiusCompanionLife":{
+    "affix":"Kindred",
+    "group":"CompanionLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "nodeType":1,
+    "statOrder":[6065],
+    "tradeHashes":{
+      "2638756573":["Small Passive Skills in Radius also grant Companions have (2-3)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Companions have (2-3)% increased maximum Life"
+  },
+  "JewelRadiusCooldownSpeed":{
+    "affix":"of Chronomancy",
+    "group":"GlobalCooldownRecovery",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[4353],
+    "tradeHashes":{
+      "2149603090":["Notable Passive Skills in Radius also grant (1-3)% increased Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-3)% increased Cooldown Recovery Rate"
+  },
+  "JewelRadiusCorpses":{
+    "affix":"Necromantic",
+    "group":"DamageIfConsumedCorpse",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[4150],
+    "tradeHashes":{
+      "1892122971":["Small Passive Skills in Radius also grant (2-3)% increased Damage if you have Consumed a Corpse Recently"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Damage if you have Consumed a Corpse Recently"
+  },
+  "JewelRadiusCriticalAilmentEffect":{
+    "affix":"Rancorous",
+    "group":"CriticalAilmentEffect",
+    "level":1,
+    "modTags":["damage","critical","ailment"],
+    "nodeType":2,
+    "statOrder":[6169],
+    "tradeHashes":{
+      "4092130601":["Notable Passive Skills in Radius also grant (6-9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(6-9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits"
+  },
+  "JewelRadiusCriticalChance":{
+    "affix":"of Annihilation",
+    "group":"CriticalStrikeChance",
+    "level":1,
+    "modTags":["critical"],
+    "nodeType":2,
+    "statOrder":[1141],
+    "tradeHashes":{
+      "2077117738":["Notable Passive Skills in Radius also grant (4-6)% increased Critical Hit Chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Critical Hit Chance"
+  },
+  "JewelRadiusCriticalDamage":{
+    "affix":"of Potency",
+    "group":"CriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["damage","critical"],
+    "nodeType":2,
+    "statOrder":[1146],
+    "tradeHashes":{
+      "2359002191":["Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(6-9)% increased Critical Damage Bonus"
+  },
+  "JewelRadiusCrossbowDamage":{
+    "affix":"Bolting",
+    "group":"CrossbowDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[4196],
+    "tradeHashes":{
+      "517664839":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Crossbows"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Crossbows"
+  },
+  "JewelRadiusCrossbowReloadSpeed":{
+    "affix":"of Reloading",
+    "group":"CrossbowReloadSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[10297],
+    "tradeHashes":{
+      "3856744003":["Notable Passive Skills in Radius also grant (5-7)% increased Crossbow Reload speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(5-7)% increased Crossbow Reload speed"
+  },
+  "JewelRadiusCrossbowSpeed":{
+    "affix":"of Rapidity",
+    "group":"CrossbowSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[4200],
+    "tradeHashes":{
+      "715957346":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Crossbows"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Crossbows"
+  },
+  "JewelRadiusCurseArea":{
+    "affix":"Expanding",
+    "group":"CurseAreaOfEffect",
+    "level":1,
+    "modTags":["caster","curse"],
+    "nodeType":2,
+    "statOrder":[2175],
+    "tradeHashes":{
+      "3859848445":["Notable Passive Skills in Radius also grant (4-6)% increased Area of Effect of Curses"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Area of Effect of Curses"
+  },
+  "JewelRadiusCurseDuration":{
+    "affix":"of Continuation",
+    "group":"BaseCurseDuration",
+    "level":1,
+    "modTags":["caster","curse"],
+    "nodeType":1,
+    "statOrder":[1766],
+    "tradeHashes":{
+      "1087108135":["Small Passive Skills in Radius also grant (2-4)% increased Curse Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-4)% increased Curse Duration"
+  },
+  "JewelRadiusCurseEffect":{
+    "affix":"Hexing",
+    "group":"CurseEffectivenessForJewel",
+    "level":1,
+    "modTags":["caster","curse"],
+    "nodeType":2,
+    "statOrder":[2667],
+    "tradeHashes":{
+      "2770044702":["Notable Passive Skills in Radius also grant 1% increased Curse Magnitudes"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"1% increased Curse Magnitudes"
+  },
+  "JewelRadiusDaggerCriticalChance":{
+    "affix":"of Backstabbing",
+    "group":"CritChanceWithDaggerForJewel",
+    "level":1,
+    "modTags":["attack","critical"],
+    "nodeType":2,
+    "statOrder":[1589],
+    "tradeHashes":{
+      "4260437915":["Notable Passive Skills in Radius also grant (4-6)% increased Critical Hit Chance with Daggers"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Critical Hit Chance with Daggers"
+  },
+  "JewelRadiusDaggerDamage":{
+    "affix":"Lethal",
+    "group":"IncreasedDaggerDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1466],
+    "tradeHashes":{
+      "1441232665":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Daggers"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Daggers"
+  },
+  "JewelRadiusDaggerSpeed":{
+    "affix":"of Slicing",
+    "group":"DaggerAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1547],
+    "tradeHashes":{
+      "2172391939":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Daggers"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Daggers"
+  },
+  "JewelRadiusDamageVsRareOrUnique":{
+    "affix":"Slaying",
+    "group":"DamageVsRareOrUnique",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[3207],
+    "tradeHashes":{
+      "147764878":["Small Passive Skills in Radius also grant (2-3)% increased Damage with Hits against Rare and Unique Enemies"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Damage with Hits against Rare and Unique Enemies"
+  },
+  "JewelRadiusDamagefromMana":{
+    "affix":"of Mind",
+    "group":"DamageRemovedFromManaBeforeLife",
+    "level":1,
+    "modTags":["resource","life","mana"],
+    "nodeType":2,
+    "statOrder":[2762],
+    "tradeHashes":{
+      "2709646369":["Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"1% of Damage is taken from Mana before Life"
+  },
+  "JewelRadiusDamagevsArmourBrokenEnemies":{
+    "affix":"Exploiting",
+    "group":"DamagevsArmourBrokenEnemies",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[6310],
+    "tradeHashes":{
+      "1834658952":["Small Passive Skills in Radius also grant (3-4)% increased Damage against Enemies with Fully Broken Armour"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-4)% increased Damage against Enemies with Fully Broken Armour"
+  },
+  "JewelRadiusDamagingAilmentDuration":{
+    "affix":"of Suffusion",
+    "group":"DamagingAilmentDuration",
+    "level":1,
+    "modTags":["ailment"],
+    "nodeType":2,
+    "statOrder":[6439],
+    "tradeHashes":{
+      "2272980012":["Notable Passive Skills in Radius also grant (4-5)% increased Duration of Damaging Ailments on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-5)% increased Duration of Damaging Ailments on Enemies"
+  },
+  "JewelRadiusDazeBuildup":{
+    "affix":"of Dazing",
+    "group":"DazeBuildup",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[4994],
+    "tradeHashes":{
+      "4258000627":["Small Passive Skills in Radius also grant 1% chance to Daze on Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"1% chance to Daze on Hit"
+  },
+  "JewelRadiusDebuffExpiry":{
+    "affix":"of Diminishing",
+    "group":"DebuffTimePassed",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[6474],
+    "tradeHashes":{
+      "2256120736":["Notable Passive Skills in Radius also grant Debuffs on you expire (3-5)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","dex_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Debuffs on you expire (3-5)% faster"
+  },
+  "JewelRadiusElementalAilmentDuration":{
+    "affix":"of Suffering",
+    "group":"ElementalAilmentDuration",
+    "level":1,
+    "modTags":["elemental","fire","cold","lightning","ailment"],
+    "nodeType":2,
+    "statOrder":[7788],
+    "tradeHashes":{
+      "1323216174":["Notable Passive Skills in Radius also grant (3-5)% increased Duration of Ignite, Shock and Chill on Enemies"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Duration of Ignite, Shock and Chill on Enemies"
+  },
+  "JewelRadiusElementalDamage":{
+    "affix":"Prismatic",
+    "group":"ElementalDamagePercent",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire","cold","lightning"],
+    "nodeType":1,
+    "statOrder":[1951],
+    "tradeHashes":{
+      "3222402650":["Small Passive Skills in Radius also grant (1-2)% increased Elemental Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","dex_radius_jewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(1-2)% increased Elemental Damage"
+  },
+  "JewelRadiusEmpoweredAttackDamage":{
+    "affix":"Empowering",
+    "group":"ExertedAttackDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[6753],
+    "tradeHashes":{
+      "3395186672":["Small Passive Skills in Radius also grant Empowered Attacks deal (2-3)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Empowered Attacks deal (2-3)% increased Damage"
+  },
+  "JewelRadiusEnergy":{
+    "affix":"of Generation",
+    "group":"EnergyGeneration",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[6860],
+    "tradeHashes":{
+      "2849546516":["Notable Passive Skills in Radius also grant Meta Skills gain (2-4)% increased Energy"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Meta Skills gain (2-4)% increased Energy"
+  },
+  "JewelRadiusEnergyShield":{
+    "affix":"Shimmering",
+    "group":"GlobalEnergyShieldPercent",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "nodeType":1,
+    "statOrder":[1047],
+    "tradeHashes":{
+      "3665922113":["Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased maximum Energy Shield"
+  },
+  "JewelRadiusEnergyShieldDelay":{
+    "affix":"Serene",
+    "group":"EnergyShieldDelay",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "nodeType":2,
+    "statOrder":[1204],
+    "tradeHashes":{
+      "3394832998":["Notable Passive Skills in Radius also grant (5-7)% faster start of Energy Shield Recharge"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(5-7)% faster start of Energy Shield Recharge"
+  },
+  "JewelRadiusEnergyShieldRecharge":{
+    "affix":"Fevered",
+    "group":"EnergyShieldRegeneration",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "nodeType":1,
+    "statOrder":[1203],
+    "tradeHashes":{
+      "1552666713":["Small Passive Skills in Radius also grant (2-3)% increased Energy Shield Recharge Rate"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-3)% increased Energy Shield Recharge Rate"
+  },
+  "JewelRadiusEvasion":{
+    "affix":"Evasive",
+    "group":"GlobalEvasionRatingPercent",
+    "level":1,
+    "modTags":["defences","evasion"],
+    "nodeType":1,
+    "statOrder":[1045],
+    "tradeHashes":{
+      "1994296038":["Small Passive Skills in Radius also grant (2-3)% increased Evasion Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Evasion Rating"
+  },
+  "JewelRadiusFasterAilments":{
+    "affix":"of Decrepifying",
+    "group":"FasterAilmentDamageForJewel",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "nodeType":2,
+    "statOrder":[2630],
+    "tradeHashes":{
+      "3173882956":["Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2-3)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Damaging Ailments deal damage (2-3)% faster"
+  },
+  "JewelRadiusFireDamage":{
+    "affix":"Flaming",
+    "group":"FireDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "nodeType":1,
+    "statOrder":[1032],
+    "tradeHashes":{
+      "139889694":["Small Passive Skills in Radius also grant (1-2)% increased Fire Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Fire Damage"
+  },
+  "JewelRadiusFirePenetration":{
+    "affix":"Searing",
+    "group":"FireResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire"],
+    "nodeType":1,
+    "statOrder":[3005],
+    "tradeHashes":{
+      "1432756708":["Small Passive Skills in Radius also grant Damage Penetrates (1-2)% Fire Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (1-2)% Fire Resistance"
+  },
+  "JewelRadiusFlailCriticalChance":{
+    "affix":"of Thrashing",
+    "group":"FlailCriticalChance",
+    "level":1,
+    "modTags":["attack","critical"],
+    "nodeType":2,
+    "statOrder":[4190],
+    "tradeHashes":{
+      "1441673288":["Notable Passive Skills in Radius also grant (4-6)% increased Critical Hit Chance with Flails"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Critical Hit Chance with Flails"
+  },
+  "JewelRadiusFlailDamage":{
+    "affix":"Flailing",
+    "group":"FlailDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[4185],
+    "tradeHashes":{
+      "2482383489":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Flails"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Damage with Flails"
+  },
+  "JewelRadiusFlaskChargesGained":{
+    "affix":"of Gathering",
+    "group":"IncreasedFlaskChargesGained",
+    "level":1,
+    "modTags":["flask"],
+    "nodeType":2,
+    "statOrder":[7095],
+    "tradeHashes":{
+      "2066964205":["Notable Passive Skills in Radius also grant (3-5)% increased Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Flask Charges gained"
+  },
+  "JewelRadiusFlaskDuration":{
+    "affix":"of Prolonging",
+    "group":"FlaskDuration",
+    "level":1,
+    "modTags":["flask"],
+    "nodeType":1,
+    "statOrder":[1064],
+    "tradeHashes":{
+      "1773308808":["Small Passive Skills in Radius also grant (1-2)% increased Flask Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Flask Effect Duration"
+  },
+  "JewelRadiusFocusEnergyShield":{
+    "affix":"Focusing",
+    "group":"FocusEnergyShield",
+    "level":1,
+    "modTags":["defences","energy_shield"],
+    "nodeType":2,
+    "statOrder":[6871],
+    "tradeHashes":{
+      "3419203492":["Notable Passive Skills in Radius also grant (16-24)% increased Energy Shield from Equipped Focus"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Energy Shield from Equipped Focus"
+  },
+  "JewelRadiusForkingProjectiles":{
+    "affix":"of Forking",
+    "group":"ForkingProjectiles",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[5844],
+    "tradeHashes":{
+      "4258720395":["Notable Passive Skills in Radius also grant Projectiles have (5-7)% chance for an additional Projectile when Forking"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Projectiles have (5-7)% chance for an additional Projectile when Forking"
+  },
+  "JewelRadiusFragmentDamage":{
+    "affix":"Clustered",
+    "group":"FragmentDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[7123],
+    "tradeHashes":{
+      "787297801":["Small Passive Skills in Radius also grant Fragment Skills deal (2-3)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Fragment Skills deal (2-3)% increased Damage"
+  },
+  "JewelRadiusFreezeAmount":{
+    "affix":"of Freezing",
+    "group":"FreezeDamageIncrease",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "nodeType":2,
+    "statOrder":[1240],
+    "tags":["no_fire_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "1087531620":["Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Freeze Buildup"
+  },
+  "JewelRadiusFreezeThreshold":{
+    "affix":"of Snowbreathing",
+    "group":"FreezeThreshold",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "nodeType":1,
+    "statOrder":[1277],
+    "tradeHashes":{
+      "830345042":["Small Passive Skills in Radius also grant (2-4)% increased Freeze Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-4)% increased Freeze Threshold"
+  },
+  "JewelRadiusHazardDamage":{
+    "affix":"Hazardous",
+    "group":"HazardDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[7495],
+    "tradeHashes":{
+      "255840549":["Small Passive Skills in Radius also grant (2-3)% increased Hazard Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Hazard Damage"
+  },
+  "JewelRadiusHazardRearmChance":{
+    "affix":"of Rearming",
+    "group":"HazardRearmChance",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[7497],
+    "tradeHashes":{
+      "3326644072":["Notable Passive Skills in Radius also grant Hazards have (3-5)% Surpassing Chance to Rearm"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Hazards have (3-5)% Surpassing Chance to Rearm"
+  },
+  "JewelRadiusHeraldDamage":{
+    "affix":"Heralding",
+    "group":"HeraldDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[6399],
+    "tradeHashes":{
+      "3065378291":["Small Passive Skills in Radius also grant Herald Skills deal (2-4)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Herald Skills deal (2-4)% increased Damage"
+  },
+  "JewelRadiusIgniteChance":{
+    "affix":"of Ignition",
+    "group":"IgniteChanceIncrease",
+    "level":1,
+    "modTags":["elemental","fire","ailment"],
+    "nodeType":1,
+    "statOrder":[1238],
+    "tags":["no_cold_spell_mods","no_lightning_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "394473632":["Small Passive Skills in Radius also grant (2-3)% increased Flammability Magnitude"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(2-3)% increased Flammability Magnitude"
+  },
+  "JewelRadiusIgniteEffect":{
+    "affix":"Burning",
+    "group":"IgniteEffect",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","fire","ailment"],
+    "nodeType":2,
+    "statOrder":[1293],
+    "tradeHashes":{
+      "253641217":["Notable Passive Skills in Radius also grant (4-6)% increased Ignite Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-6)% increased Ignite Magnitude"
+  },
+  "JewelRadiusImpaleMagnitude":{
+    "affix":"Shanking",
+    "group":"ImpaleEffect",
+    "level":1,
+    "modTags":["physical"],
+    "nodeType":1,
+    "statOrder":[4375],
+    "tradeHashes":{
+      "4122481434":["Small Passive Skills in Radius also grant (2-3)% increased Impale Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Impale Magnitude"
+  },
+  "JewelRadiusImpaleSurpassingExtract":{
+    "affix":"Sadistic",
+    "group":"ImpaleSurpassingChanceExtraction",
+    "level":1,
+    "modTags":["physical_damage","damage","physical"],
+    "nodeType":2,
+    "statOrder":[10804],
+    "tradeHashes":{
+      "3121643068":["Notable Passive Skills in Radius also grant (3-4)% Surpassing chance to extract an additional Impale"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-4)% Surpassing chance to extract an additional Impale"
+  },
+  "JewelRadiusIncColdFreToLightning":{
+    "affix":"Wrath",
+    "group":"IncreasedColdFreToLightning",
+    "level":1,
+    "modTags":["elemental","fire","cold","lightning"],
+    "statOrder":[8338,8338.1],
+    "tradeHashes":{
+      "895564377":["Increases and Reductions to"," Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Increases and Reductions to",
+    "2":" Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
+  },
+  "JewelRadiusIncLightningColdToFire":{
+    "affix":"Anger",
+    "group":"IncreasedLightningColdToFire",
+    "level":1,
+    "modTags":["elemental","fire","cold","lightning"],
+    "statOrder":[8339,8339.1],
+    "tradeHashes":{
+      "1400313697":["Increases and Reductions to"," Cold and Lightning Damage in Radius are transformed to apply to Fire Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Increases and Reductions to",
+    "2":" Cold and Lightning Damage in Radius are transformed to apply to Fire Damage"
+  },
+  "JewelRadiusIncLightningFireToCold":{
+    "affix":"Hatred",
+    "group":"IncreasedLightningFireToCold",
+    "level":1,
+    "modTags":["elemental","fire","cold","lightning"],
+    "statOrder":[8340,8340.1],
+    "tradeHashes":{
+      "3368921525":["Increases and Reductions to"," Fire and Lightning Damage in Radius are transformed to apply to Cold Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"Increases and Reductions to",
+    "2":" Fire and Lightning Damage in Radius are transformed to apply to Cold Damage"
+  },
+  "JewelRadiusIncisionChance":{
+    "affix":"Incise",
+    "group":"IncisionChance",
+    "level":1,
+    "modTags":["bleed","physical","ailment"],
+    "nodeType":1,
+    "statOrder":[5881],
+    "tradeHashes":{
+      "318092306":["Small Passive Skills in Radius also grant (3-5)% chance for Attack Hits to apply Incision"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(3-5)% chance for Attack Hits to apply Incision"
+  },
+  "JewelRadiusIncreasedDuration":{
+    "affix":"of Lengthening",
+    "group":"SkillEffectDuration",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[1905],
+    "tradeHashes":{
+      "3113764475":["Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(3-5)% increased Skill Effect Duration"
+  },
+  "JewelRadiusKnockback":{
+    "affix":"of Fending",
+    "group":"KnockbackDistance",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[1969],
+    "tradeHashes":{
+      "2976476845":["Notable Passive Skills in Radius also grant (4-6)% increased Knockback Distance"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Knockback Distance"
+  },
+  "JewelRadiusLargeSize":{
+    "affix":"Grand",
+    "group":"JewelRadiusLargerRadiusTwo",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8310,8334],
+    "tradeHashes":{
+      "1060572482":["25% reduced Effect of Small Passive Skills in Radius"],
+      "3891355829":["Upgrades Radius to Large"]
+    },
+    "type":"Prefix",
+    "weightKey":["radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Upgrades Radius to Large",
+    "2":"25% reduced Effect of Small Passive Skills in Radius"
+  },
+  "JewelRadiusLifeCost":{
+    "affix":"of Sacrifice",
+    "group":"LifeCost",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":2,
+    "statOrder":[5080],
+    "tradeHashes":{
+      "3386297724":["Notable Passive Skills in Radius also grant (2-3)% of Skill Mana Costs Converted to Life Costs"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% of Skill Mana Costs Converted to Life Costs"
+  },
+  "JewelRadiusLifeFlaskChargeGen":{
+    "affix":"of Pathfinding",
+    "group":"LifeFlaskChargePercentGeneration",
+    "level":1,
+    "modTags":["flask"],
+    "nodeType":2,
+    "statOrder":[7958],
+    "tradeHashes":{
+      "942519401":["Notable Passive Skills in Radius also grant (6-9)% increased Life Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Life Flask Charges gained"
+  },
+  "JewelRadiusLifeFlaskRecovery":{
+    "affix":"of Recovery",
+    "group":"GlobalFlaskLifeRecovery",
+    "level":1,
+    "modTags":["flask","resource","life"],
+    "nodeType":1,
+    "statOrder":[2020],
+    "tradeHashes":{
+      "980177976":["Small Passive Skills in Radius also grant (2-3)% increased Life Recovery from Flasks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Life Recovery from Flasks"
+  },
+  "JewelRadiusLifeLeech":{
+    "affix":"of Frenzy",
+    "group":"LifeLeechAmount",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":1,
+    "statOrder":[2119],
+    "tradeHashes":{
+      "3666476747":["Small Passive Skills in Radius also grant (2-3)% increased amount of Life Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased amount of Life Leeched"
+  },
+  "JewelRadiusLifeRecoup":{
+    "affix":"of Infusion",
+    "group":"LifeRecoupForJewel",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":2,
+    "statOrder":[1217],
+    "tradeHashes":{
+      "3669820740":["Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"1% of Damage taken Recouped as Life"
+  },
+  "JewelRadiusLifeRegeneration":{
+    "affix":"of Regeneration",
+    "group":"LifeRegenerationRate",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":2,
+    "statOrder":[1216],
+    "tradeHashes":{
+      "1185341308":["Notable Passive Skills in Radius also grant (3-5)% increased Life Regeneration rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Life Regeneration rate"
+  },
+  "JewelRadiusLifeonKill":{
+    "affix":"of Success",
+    "group":"MaximumLifeOnKillPercent",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":2,
+    "statOrder":[1737],
+    "tradeHashes":{
+      "2726713579":["Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Recover 1% of maximum Life on Kill"
+  },
+  "JewelRadiusLightningDamage":{
+    "affix":"Humming",
+    "group":"LightningDamagePercentage",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "nodeType":1,
+    "statOrder":[1034],
+    "tradeHashes":{
+      "2768899959":["Small Passive Skills in Radius also grant (1-2)% increased Lightning Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Lightning Damage"
+  },
+  "JewelRadiusLightningPenetration":{
+    "affix":"Surging",
+    "group":"LightningResistancePenetration",
+    "level":1,
+    "modTags":["elemental_damage","damage","elemental","lightning"],
+    "nodeType":1,
+    "statOrder":[3007],
+    "tradeHashes":{
+      "868556494":["Small Passive Skills in Radius also grant Damage Penetrates (1-2)% Lightning Resistance"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Damage Penetrates (1-2)% Lightning Resistance"
+  },
+  "JewelRadiusMaceDamage":{
+    "affix":"Beating",
+    "group":"IncreasedMaceDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1470],
+    "tradeHashes":{
+      "1852184471":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Maces"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Maces"
+  },
+  "JewelRadiusMaceStun":{
+    "affix":"of Thumping",
+    "group":"MaceStun",
+    "level":1,
+    "modTags":["attack"],
+    "nodeType":2,
+    "statOrder":[8513],
+    "tradeHashes":{
+      "2392824305":["Notable Passive Skills in Radius also grant (8-12)% increased Stun Buildup with Maces"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Stun Buildup with Maces"
+  },
+  "JewelRadiusManaFlaskChargeGen":{
+    "affix":"of Fountains",
+    "group":"ManaFlaskChargePercentGeneration",
+    "level":1,
+    "modTags":["flask"],
+    "nodeType":2,
+    "statOrder":[8546],
+    "tradeHashes":{
+      "3171212276":["Notable Passive Skills in Radius also grant (6-9)% increased Mana Flask Charges gained"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Mana Flask Charges gained"
+  },
+  "JewelRadiusManaFlaskRecovery":{
+    "affix":"of Quenching",
+    "group":"FlaskManaRecovery",
+    "level":1,
+    "modTags":["flask","resource","mana"],
+    "nodeType":1,
+    "statOrder":[2021],
+    "tradeHashes":{
+      "3774951878":["Small Passive Skills in Radius also grant (1-2)% increased Mana Recovery from Flasks"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Mana Recovery from Flasks"
+  },
+  "JewelRadiusManaLeech":{
+    "affix":"of Thirsting",
+    "group":"ManaLeechAmount",
+    "level":1,
+    "modTags":["resource","mana"],
+    "nodeType":1,
+    "statOrder":[2121],
+    "tradeHashes":{
+      "3700202631":["Small Passive Skills in Radius also grant (1-2)% increased amount of Mana Leeched"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased amount of Mana Leeched"
+  },
+  "JewelRadiusManaRegeneration":{
+    "affix":"of Energy",
+    "group":"ManaRegeneration",
+    "level":1,
+    "modTags":["resource","mana"],
+    "nodeType":1,
+    "statOrder":[1223],
+    "tradeHashes":{
+      "3256879910":["Small Passive Skills in Radius also grant (1-2)% increased Mana Regeneration Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Mana Regeneration Rate"
+  },
+  "JewelRadiusManaonKill":{
+    "affix":"of Osmosis",
+    "group":"ManaGainedOnKillPercentage",
+    "level":1,
+    "modTags":["resource","mana"],
+    "nodeType":2,
+    "statOrder":[1743],
+    "tradeHashes":{
+      "525523040":["Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Recover 1% of maximum Mana on Kill"
+  },
+  "JewelRadiusMarkCastSpeed":{
+    "affix":"of Targeting",
+    "group":"MarkCastSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":1,
+    "statOrder":[2168],
+    "tradeHashes":{
+      "2202308025":["Small Passive Skills in Radius also grant Mark Skills have (2-3)% increased Use Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Mark Skills have (2-3)% increased Use Speed"
+  },
+  "JewelRadiusMarkDuration":{
+    "affix":"of Tracking",
+    "group":"MarkDuration",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[9396],
+    "tradeHashes":{
+      "4162678661":["Small Passive Skills in Radius also grant Mark Skills have (3-4)% increased Skill Effect Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Mark Skills have (3-4)% increased Skill Effect Duration"
+  },
+  "JewelRadiusMarkEffect":{
+    "affix":"Marking",
+    "group":"MarkEffect",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[2669],
+    "tradeHashes":{
+      "179541474":["Notable Passive Skills in Radius also grant (2-3)% increased Effect of your Mark Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Effect of your Mark Skills"
+  },
+  "JewelRadiusMaximumRage":{
+    "affix":"Angry",
+    "group":"MaximumRage",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[10140],
+    "tradeHashes":{
+      "1846980580":["Notable Passive Skills in Radius also grant +1 to Maximum Rage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+1 to Maximum Rage"
+  },
+  "JewelRadiusMediumSize":{
+    "affix":"Greater",
+    "group":"JewelRadiusLargerRadius",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8310],
+    "tradeHashes":{
+      "3891355829":["Upgrades Radius to Medium"]
+    },
+    "type":"Prefix",
+    "weightKey":["radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Upgrades Radius to Medium"
+  },
+  "JewelRadiusMeleeDamage":{
+    "affix":"Clashing",
+    "group":"MeleeDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1408],
+    "tradeHashes":{
+      "1337740333":["Small Passive Skills in Radius also grant (1-2)% increased Melee Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Melee Damage"
+  },
+  "JewelRadiusMeleeDamageIfProjectileHitRecently":{
+    "affix":"Engaging",
+    "group":"MeleeDamageIfProjectileHitRecently",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[9493],
+    "tradeHashes":{
+      "2421151933":["Small Passive Skills in Radius also grant (2-3)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds"
+  },
+  "JewelRadiusMinionAccuracy":{
+    "affix":"Training",
+    "group":"MinionAccuracyRatingForJewel",
+    "level":1,
+    "modTags":["attack","minion"],
+    "nodeType":1,
+    "statOrder":[9569],
+    "tradeHashes":{
+      "793875384":["Small Passive Skills in Radius also grant (2-3)% increased Minion Accuracy Rating"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-3)% increased Minion Accuracy Rating"
+  },
+  "JewelRadiusMinionArea":{
+    "affix":"Companion",
+    "group":"MinionAreaOfEffect",
+    "level":1,
+    "modTags":["minion"],
+    "nodeType":2,
+    "statOrder":[3042],
+    "tradeHashes":{
+      "2534359663":["Notable Passive Skills in Radius also grant Minions have (3-5)% increased Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (3-5)% increased Area of Effect"
+  },
+  "JewelRadiusMinionAttackandCastSpeed":{
+    "affix":"of Orchestration",
+    "group":"MinionAttackSpeedAndCastSpeed",
+    "level":1,
+    "modTags":["caster_speed","minion_speed","attack","caster","speed","minion"],
+    "nodeType":2,
+    "statOrder":[9577],
+    "tradeHashes":{
+      "3106718406":["Notable Passive Skills in Radius also grant Minions have (1-2)% increased Attack and Cast Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (1-2)% increased Attack and Cast Speed"
+  },
+  "JewelRadiusMinionChaosResistance":{
+    "affix":"of Righteousness",
+    "group":"MinionChaosResistance",
+    "level":1,
+    "modTags":["chaos_resistance","minion_resistance","chaos","resistance","minion"],
+    "nodeType":1,
+    "statOrder":[2951],
+    "tradeHashes":{
+      "1756380435":["Small Passive Skills in Radius also grant Minions have +(1-2)% to Chaos Resistance"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have +(1-2)% to Chaos Resistance"
+  },
+  "JewelRadiusMinionCriticalChance":{
+    "affix":"of Marshalling",
+    "group":"MinionCriticalStrikeChanceIncrease",
+    "level":1,
+    "modTags":["minion","critical"],
+    "nodeType":2,
+    "statOrder":[9605],
+    "tradeHashes":{
+      "3628935286":["Notable Passive Skills in Radius also grant Minions have (6-9)% increased Critical Hit Chance"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (6-9)% increased Critical Hit Chance"
+  },
+  "JewelRadiusMinionCriticalMultiplier":{
+    "affix":"of Gripping",
+    "group":"MinionCriticalStrikeMultiplier",
+    "level":1,
+    "modTags":["minion_damage","damage","minion","critical"],
+    "nodeType":2,
+    "statOrder":[9607],
+    "tradeHashes":{
+      "593241812":["Notable Passive Skills in Radius also grant Minions have (8-12)% increased Critical Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (8-12)% increased Critical Damage Bonus"
+  },
+  "JewelRadiusMinionDamage":{
+    "affix":"Authoritative",
+    "group":"MinionDamage",
+    "level":1,
+    "modTags":["minion_damage","damage","minion"],
+    "nodeType":1,
+    "statOrder":[1945],
+    "tradeHashes":{
+      "2954360902":["Small Passive Skills in Radius also grant Minions deal (1-2)% increased Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions deal (1-2)% increased Damage"
+  },
+  "JewelRadiusMinionLife":{
+    "affix":"Fortuitous",
+    "group":"MinionLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "nodeType":1,
+    "statOrder":[1191],
+    "tradeHashes":{
+      "378796798":["Small Passive Skills in Radius also grant Minions have (1-2)% increased maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (1-2)% increased maximum Life"
+  },
+  "JewelRadiusMinionPhysicalDamageReduction":{
+    "affix":"of Confidence",
+    "group":"MinionPhysicalDamageReduction",
+    "level":1,
+    "modTags":["physical","minion"],
+    "nodeType":1,
+    "statOrder":[2247],
+    "tradeHashes":{
+      "30438393":["Small Passive Skills in Radius also grant Minions have (1-2)% additional Physical Damage Reduction"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have (1-2)% additional Physical Damage Reduction"
+  },
+  "JewelRadiusMinionResistances":{
+    "affix":"of Acclimatisation",
+    "group":"MinionElementalResistance",
+    "level":1,
+    "modTags":["cold_resistance","elemental_resistance","fire_resistance","lightning_resistance","minion_resistance","elemental","fire","cold","lightning","resistance","minion"],
+    "nodeType":1,
+    "statOrder":[2950],
+    "tradeHashes":{
+      "3225608889":["Small Passive Skills in Radius also grant Minions have +(1-2)% to all Elemental Resistances"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Minions have +(1-2)% to all Elemental Resistances"
+  },
+  "JewelRadiusMinionReviveSpeed":{
+    "affix":"of Revival",
+    "group":"MinionReviveSpeed",
+    "level":1,
+    "modTags":["minion"],
+    "nodeType":2,
+    "statOrder":[9663],
+    "tradeHashes":{
+      "50413020":["Notable Passive Skills in Radius also grant Minions Revive (4-6)% faster"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"Minions Revive (4-6)% faster"
+  },
+  "JewelRadiusMovementSpeed":{
+    "affix":"of Speed",
+    "group":"MovementVelocity",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":2,
+    "statOrder":[837],
+    "tradeHashes":{
+      "844449513":["Notable Passive Skills in Radius also grant 1% increased Movement Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"1% increased Movement Speed"
+  },
+  "JewelRadiusNotableEffect":{
+    "affix":"of Influence",
+    "group":"JewelRadiusSmallNodeEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8334],
+    "tradeHashes":{
+      "1060572482":["(16-24)% increased Effect of Small Passive Skills in Radius"]
+    },
+    "type":"Suffix",
+    "weightKey":["radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(16-24)% increased Effect of Small Passive Skills in Radius"
+  },
+  "JewelRadiusNotableEffectNew":{
+    "affix":"of Supremacy",
+    "group":"JewelRadiusNotableEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8329],
+    "tradeHashes":{
+      "4234573345":["(16-24)% increased Effect of Notable Passive Skills in Radius"]
+    },
+    "type":"Suffix",
+    "weightKey":["radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Effect of Notable Passive Skills in Radius"
+  },
+  "JewelRadiusOfferingDuration":{
+    "affix":"of Offering",
+    "group":"OfferingDuration",
+    "level":1,
+    "modTags":["minion"],
+    "nodeType":2,
+    "statOrder":[9861],
+    "tradeHashes":{
+      "2374711847":["Notable Passive Skills in Radius also grant Offering Skills have (8-12)% increased Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Offering Skills have (8-12)% increased Duration"
+  },
+  "JewelRadiusOfferingLife":{
+    "affix":"Sacrificial",
+    "group":"OfferingLife",
+    "level":1,
+    "modTags":["resource","life","minion"],
+    "nodeType":1,
+    "statOrder":[9862],
+    "tradeHashes":{
+      "2107703111":["Small Passive Skills in Radius also grant Offerings have (2-3)% increased Maximum Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Offerings have (2-3)% increased Maximum Life"
+  },
+  "JewelRadiusParriedDebuffDuration":{
+    "affix":"of Unsettling",
+    "group":"ParriedDebuffDuration",
+    "level":1,
+    "modTags":["block"],
+    "nodeType":2,
+    "statOrder":[9907],
+    "tradeHashes":{
+      "1514844108":["Notable Passive Skills in Radius also grant (6-9)% increased Parried Debuff Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Parried Debuff Duration"
+  },
+  "JewelRadiusParryDamage":{
+    "affix":"Parrying",
+    "group":"ParryDamage",
+    "level":1,
+    "modTags":["block","damage"],
+    "nodeType":1,
+    "statOrder":[9898],
+    "tradeHashes":{
+      "1007380041":["Small Passive Skills in Radius also grant (2-3)% increased Parry Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Parry Damage"
+  },
+  "JewelRadiusPhysicalDamage":{
+    "affix":"Sharpened",
+    "group":"PhysicalDamagePercent",
+    "level":1,
+    "modTags":["physical_damage","damage","physical"],
+    "nodeType":1,
+    "statOrder":[1406],
+    "tradeHashes":{
+      "1417267954":["Small Passive Skills in Radius also grant (1-2)% increased Global Physical Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Global Physical Damage"
+  },
+  "JewelRadiusPiercingProjectiles":{
+    "affix":"of Piercing",
+    "group":"ChanceToPierce",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[1284],
+    "tradeHashes":{
+      "1800303440":["Notable Passive Skills in Radius also grant +(6-9)% Surpassing chance to Pierce a target"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"+(6-9)% Surpassing chance to Pierce a target"
+  },
+  "JewelRadiusPinBuildup":{
+    "affix":"of Pinning",
+    "group":"PinBuildup",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[7714],
+    "tradeHashes":{
+      "1944020877":["Notable Passive Skills in Radius also grant (6-9)% increased Pin Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Pin Buildup"
+  },
+  "JewelRadiusPlantDamage":{
+    "affix":"Overgrown",
+    "group":"PlantDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[10011],
+    "tradeHashes":{
+      "1590846356":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Plant Skills"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","str_radius_jewel","dex_radius_jewel","jewel"],
+    "weightVal":[1,1,1,0],
+    "1":"(1-2)% increased Damage with Plant Skills"
+  },
+  "JewelRadiusPoisonChance":{
+    "affix":"of Poisoning",
+    "group":"BaseChanceToPoison",
+    "level":1,
+    "modTags":["ailment"],
+    "nodeType":1,
+    "statOrder":[3180],
+    "tradeHashes":{
+      "2840989393":["Small Passive Skills in Radius also grant 1% chance to Poison on Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"1% chance to Poison on Hit"
+  },
+  "JewelRadiusPoisonDamage":{
+    "affix":"Venomous",
+    "group":"PoisonEffect",
+    "level":1,
+    "modTags":["damage","ailment"],
+    "nodeType":2,
+    "statOrder":[10026],
+    "tradeHashes":{
+      "462424929":["Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Poison you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Magnitude of Poison you inflict"
+  },
+  "JewelRadiusPoisonDuration":{
+    "affix":"of Infection",
+    "group":"PoisonDuration",
+    "level":1,
+    "modTags":["poison","chaos","ailment"],
+    "nodeType":2,
+    "statOrder":[3177],
+    "tradeHashes":{
+      "221701169":["Notable Passive Skills in Radius also grant (4-6)% increased Poison Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Poison Duration"
+  },
+  "JewelRadiusPresenceRadius":{
+    "affix":"Iconic",
+    "group":"PresenceRadius",
+    "level":1,
+    "modTags":["aura"],
+    "nodeType":2,
+    "statOrder":[1285],
+    "tradeHashes":{
+      "4032352472":["Notable Passive Skills in Radius also grant (8-12)% increased Presence Area of Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(8-12)% increased Presence Area of Effect"
+  },
+  "JewelRadiusProjectileDamage":{
+    "affix":"Archer's",
+    "group":"ProjectileDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[1963],
+    "tradeHashes":{
+      "455816363":["Small Passive Skills in Radius also grant (1-2)% increased Projectile Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Projectile Damage"
+  },
+  "JewelRadiusProjectileDamageIfMeleeHitRecently":{
+    "affix":"Retreating",
+    "group":"ProjectileDamageIfMeleeHitRecently",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[10075],
+    "tradeHashes":{
+      "288364275":["Small Passive Skills in Radius also grant (2-3)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds"
+  },
+  "JewelRadiusProjectileSpeed":{
+    "affix":"Soaring",
+    "group":"ProjectileSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":2,
+    "statOrder":[1059],
+    "tradeHashes":{
+      "1777421941":["Notable Passive Skills in Radius also grant (2-3)% increased Projectile Speed"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Projectile Speed"
+  },
+  "JewelRadiusQuarterstaffDamage":{
+    "affix":"Monk's",
+    "group":"IncreasedStaffDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1459],
+    "tradeHashes":{
+      "821948283":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Quarterstaves"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Quarterstaves"
+  },
+  "JewelRadiusQuarterstaffFreezeBuildup":{
+    "affix":"of Glaciers",
+    "group":"QuarterstaffFreezeBuildup",
+    "level":1,
+    "modTags":["elemental","cold","ailment"],
+    "nodeType":2,
+    "statOrder":[10127],
+    "tradeHashes":{
+      "127081978":["Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup with Quarterstaves"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(6-9)% increased Freeze Buildup with Quarterstaves"
+  },
+  "JewelRadiusQuarterstaffSpeed":{
+    "affix":"of Sequencing",
+    "group":"StaffAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1545],
+    "tradeHashes":{
+      "111835965":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Quarterstaves"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Quarterstaves"
+  },
+  "JewelRadiusQuiverEffect":{
+    "affix":"Fletching",
+    "group":"QuiverModifierEffect",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[10136],
+    "tradeHashes":{
+      "4180952808":["Notable Passive Skills in Radius also grant (2-3)% increased bonuses gained from Equipped Quiver"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased bonuses gained from Equipped Quiver"
+  },
+  "JewelRadiusRageonHit":{
+    "affix":"of Raging",
+    "group":"RageOnHit",
+    "level":1,
+    "modTags":["attack"],
+    "nodeType":2,
+    "statOrder":[7366],
+    "tradeHashes":{
+      "2969557004":["Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Gain 1 Rage on Melee Hit"
+  },
+  "JewelRadiusRagewhenHit":{
+    "affix":"of Retribution",
+    "group":"GainRageWhenHit",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[7370],
+    "tradeHashes":{
+      "2131720304":["Notable Passive Skills in Radius also grant Gain (1-2) Rage when Hit by an Enemy"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Gain (1-2) Rage when Hit by an Enemy"
+  },
+  "JewelRadiusSanddiskArea":{
+    "affix":"of Kinesis",
+    "group":"SanddiskArea",
+    "level":1,
+    "modTags":["physical"],
+    "nodeType":2,
+    "statOrder":[10372],
+    "tradeHashes":{
+      "2087242495":["Notable Passive Skills in Radius also grant Sand Disks have (3-4)% increased Area of Effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Sand Disks have (3-4)% increased Area of Effect"
+  },
+  "JewelRadiusSanddiskTravelDistance":{
+    "affix":"of Hurling",
+    "group":"SanddiskTravelDistance",
+    "level":1,
+    "modTags":["physical"],
+    "nodeType":2,
+    "statOrder":[10375],
+    "tradeHashes":{
+      "4260011184":["Notable Passive Skills in Radius also grant (3-4)% increased Sand Disk Travel Distance"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(3-4)% increased Sand Disk Travel Distance"
+  },
+  "JewelRadiusShadeDuration":{
+    "affix":"of Night",
+    "group":"ShadeDuration",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[10403],
+    "tradeHashes":{
+      "4042144317":["Small Passive Skills in Radius also grant (2-3)% increased Shade duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(2-3)% increased Shade duration"
+  },
+  "JewelRadiusShadeLife":{
+    "affix":"Deepening",
+    "group":"ShadeLife",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":1,
+    "statOrder":[10405],
+    "tradeHashes":{
+      "2952321065":["Small Passive Skills in Radius also grant Shades have (2-3)% increased maximum Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Shades have (2-3)% increased maximum Life"
+  },
+  "JewelRadiusShapeshiftDamage":{
+    "affix":"Bestial",
+    "group":"ShapeshiftDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[6333],
+    "tradeHashes":{
+      "266564538":["Small Passive Skills in Radius also grant (1-2)% increased Damage while Shapeshifted"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(1-2)% increased Damage while Shapeshifted"
+  },
+  "JewelRadiusShapeshiftSpeed":{
+    "affix":"of the Wild",
+    "group":"ShapeshiftSkillSpeedForJewel",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":2,
+    "statOrder":[10516],
+    "tradeHashes":{
+      "3579898587":["Notable Passive Skills in Radius also grant (1-2)% increased Skill Speed while Shapeshifted"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","str_radius_jewel","jewel"],
+    "weightVal":[0,0,0],
+    "1":"(1-2)% increased Skill Speed while Shapeshifted"
+  },
+  "JewelRadiusShieldDefences":{
+    "affix":"Shielding",
+    "group":"ShieldArmourIncrease",
+    "level":1,
+    "modTags":["defences"],
+    "nodeType":2,
+    "statOrder":[10426],
+    "tradeHashes":{
+      "3429148113":["Notable Passive Skills in Radius also grant (9-14)% increased Armour, Evasion and Energy Shield from Equipped Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-14)% increased Armour, Evasion and Energy Shield from Equipped Shield"
+  },
+  "JewelRadiusShockChance":{
+    "affix":"of Shocking",
+    "group":"ShockChanceIncrease",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "nodeType":1,
+    "statOrder":[1246],
+    "tags":["no_fire_spell_mods","no_cold_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "1039268420":["Small Passive Skills in Radius also grant (2-3)% increased chance to Shock"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(2-3)% increased chance to Shock"
+  },
+  "JewelRadiusShockDuration":{
+    "affix":"of Paralyzing",
+    "group":"ShockDuration",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "nodeType":1,
+    "statOrder":[1870],
+    "tradeHashes":{
+      "3513818125":["Small Passive Skills in Radius also grant (2-3)% increased Shock Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(2-3)% increased Shock Duration"
+  },
+  "JewelRadiusShockEffect":{
+    "affix":"Jolting",
+    "group":"ShockEffect",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "nodeType":2,
+    "statOrder":[10435],
+    "tradeHashes":{
+      "1166140625":["Notable Passive Skills in Radius also grant (5-7)% increased Magnitude of Shock you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(5-7)% increased Magnitude of Shock you inflict"
+  },
+  "JewelRadiusSlowEffectOnSelf":{
+    "affix":"of Hastening",
+    "group":"SlowPotency",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[5085],
+    "tradeHashes":{
+      "2580617872":["Notable Passive Skills in Radius also grant (2-5)% reduced Slowing Potency of Debuffs on You"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-5)% reduced Slowing Potency of Debuffs on You"
+  },
+  "JewelRadiusSmallNodeEffect":{
+    "affix":"of Potency",
+    "group":"JewelRadiusSmallNodeEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[8334],
+    "tradeHashes":{
+      "1060572482":["(16-24)% increased Effect of Small Passive Skills in Radius"]
+    },
+    "type":"Suffix",
+    "weightKey":["radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Effect of Small Passive Skills in Radius"
+  },
+  "JewelRadiusSpearAttackSpeed":{
+    "affix":"of Spearing",
+    "group":"SpearAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1552],
+    "tradeHashes":{
+      "1266413530":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Spears"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Spears"
+  },
+  "JewelRadiusSpearCriticalDamage":{
+    "affix":"of Hunting",
+    "group":"SpearCriticalDamage",
+    "level":1,
+    "modTags":["attack","critical"],
+    "nodeType":2,
+    "statOrder":[1618],
+    "tradeHashes":{
+      "138421180":["Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus with Spears"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(6-9)% increased Critical Damage Bonus with Spears"
+  },
+  "JewelRadiusSpearDamage":{
+    "affix":"Spearheaded",
+    "group":"SpearDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1488],
+    "tradeHashes":{
+      "2809428780":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Spears"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Spears"
+  },
+  "JewelRadiusSpellCriticalChance":{
+    "affix":"of Annihilating",
+    "group":"SpellCriticalStrikeChance",
+    "level":1,
+    "modTags":["caster_critical","caster","critical"],
+    "nodeType":2,
+    "statOrder":[1144],
+    "tradeHashes":{
+      "2704905000":["Notable Passive Skills in Radius also grant (4-6)% increased Critical Hit Chance for Spells"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Critical Hit Chance for Spells"
+  },
+  "JewelRadiusSpellCriticalDamage":{
+    "affix":"of Unmaking",
+    "group":"SpellCritMultiplierForJewel",
+    "level":1,
+    "modTags":["caster_critical","caster_damage","damage","caster","critical"],
+    "nodeType":2,
+    "statOrder":[1148],
+    "tradeHashes":{
+      "2466785537":["Notable Passive Skills in Radius also grant (6-9)% increased Critical Spell Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(6-9)% increased Critical Spell Damage Bonus"
+  },
+  "JewelRadiusSpellDamage":{
+    "affix":"Mystic",
+    "group":"WeaponSpellDamage",
+    "level":1,
+    "modTags":["caster_damage","damage","caster"],
+    "nodeType":1,
+    "statOrder":[1030],
+    "tradeHashes":{
+      "1137305356":["Small Passive Skills in Radius also grant (1-2)% increased Spell Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Spell Damage"
+  },
+  "JewelRadiusStunBuildup":{
+    "affix":"of Stunning",
+    "group":"StunDamageIncrease",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[1234],
+    "tradeHashes":{
+      "4173554949":["Notable Passive Skills in Radius also grant (6-9)% increased Stun Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Stun Buildup"
+  },
+  "JewelRadiusStunThreshold":{
+    "affix":"of Withstanding",
+    "group":"IncreasedStunThreshold",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[1265],
+    "tradeHashes":{
+      "484792219":["Small Passive Skills in Radius also grant (1-2)% increased Stun Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Stun Threshold"
+  },
+  "JewelRadiusStunThresholdDuringParry":{
+    "affix":"of Biding",
+    "group":"StunThresholdDuringParry",
+    "level":1,
+    "modTags":["block"],
+    "nodeType":2,
+    "statOrder":[9908],
+    "tradeHashes":{
+      "1495814176":["Notable Passive Skills in Radius also grant (8-12)% increased Stun Threshold while Parrying"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Stun Threshold while Parrying"
+  },
+  "JewelRadiusStunThresholdIfNotStunnedRecently":{
+    "affix":"of Stoutness",
+    "group":"IncreasedStunThresholdIfNoRecentStun",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[1266],
+    "tradeHashes":{
+      "654207792":["Small Passive Skills in Radius also grant (2-3)% increased Stun Threshold if you haven't been Stunned Recently"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Stun Threshold if you haven't been Stunned Recently"
+  },
+  "JewelRadiusStunThresholdfromEnergyShield":{
+    "affix":"of Barriers",
+    "group":"StunThresholdfromEnergyShield",
+    "level":1,
+    "modTags":[],
+    "nodeType":1,
+    "statOrder":[1251],
+    "tradeHashes":{
+      "3231324164":["Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Stun Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Add (1-2)% of maximum Energy Shield to your Stun Threshold"
+  },
+  "JewelRadiusSurpassingFissure":{
+    "affix":"of Apocalypse",
+    "group":"SurpassingChanceFissure",
+    "level":1,
+    "modTags":["physical","elemental","fire"],
+    "nodeType":2,
+    "statOrder":[10803],
+    "tradeHashes":{
+      "4145229342":["Notable Passive Skills in Radius also grant (3-4)% Surpassing Chance to create an additional Fissure"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-4)% Surpassing Chance to create an additional Fissure"
+  },
+  "JewelRadiusSwordDamage":{
+    "affix":"Vicious",
+    "group":"IncreasedSwordDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[1480],
+    "tradeHashes":{
+      "1417549986":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Swords"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Damage with Swords"
+  },
+  "JewelRadiusSwordSpeed":{
+    "affix":"of Fencing",
+    "group":"SwordAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[1550],
+    "tradeHashes":{
+      "3492019295":["Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed with Swords"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Attack Speed with Swords"
+  },
+  "JewelRadiusThorns":{
+    "affix":"Retaliating",
+    "group":"ThornsDamageIncrease",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[10862],
+    "tradeHashes":{
+      "1320662475":["Small Passive Skills in Radius also grant (2-3)% increased Thorns damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Thorns damage"
+  },
+  "JewelRadiusTotemDamage":{
+    "affix":"Shaman's",
+    "group":"TotemDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[1374],
+    "tradeHashes":{
+      "2108821127":["Small Passive Skills in Radius also grant (2-3)% increased Totem Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Totem Damage"
+  },
+  "JewelRadiusTotemLife":{
+    "affix":"Carved",
+    "group":"IncreasedTotemLife",
+    "level":1,
+    "modTags":["resource","life"],
+    "nodeType":1,
+    "statOrder":[1759],
+    "tradeHashes":{
+      "442393998":["Small Passive Skills in Radius also grant (2-3)% increased Totem Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Totem Life"
+  },
+  "JewelRadiusTotemPlacementSpeed":{
+    "affix":"of Ancestry",
+    "group":"SummonTotemCastSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":1,
+    "statOrder":[2651],
+    "tradeHashes":{
+      "1145481685":["Small Passive Skills in Radius also grant (2-3)% increased Totem Placement speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Totem Placement speed"
+  },
+  "JewelRadiusTrapCooldownRecovery":{
+    "affix":"of Scavenging",
+    "group":"TrapCooldownRecovery",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[3426],
+    "tradeHashes":{
+      "93265040":["Notable Passive Skills in Radius also grant (3-4)% increased Cooldown Recovery Rate for throwing Traps"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","int_radius_jewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(3-4)% increased Cooldown Recovery Rate for throwing Traps"
+  },
+  "JewelRadiusTrapDamage":{
+    "affix":"Trapping",
+    "group":"TrapDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[1031],
+    "tradeHashes":{
+      "836472423":["Small Passive Skills in Radius also grant (1-2)% increased Trap Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(1-2)% increased Trap Damage"
+  },
+  "JewelRadiusTriggeredSpellDamage":{
+    "affix":"Triggered",
+    "group":"DamageWithTriggeredSpells",
+    "level":1,
+    "modTags":["caster_damage","damage","caster"],
+    "nodeType":1,
+    "statOrder":[10935],
+    "tradeHashes":{
+      "473917671":["Small Passive Skills in Radius also grant Triggered Spells deal (2-3)% increased Spell Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Triggered Spells deal (2-3)% increased Spell Damage"
+  },
+  "JewelRadiusUnarmedAttackSpeed":{
+    "affix":"of Jabbing",
+    "group":"UnarmedAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":2,
+    "statOrder":[10958],
+    "tradeHashes":{
+      "541647121":["Notable Passive Skills in Radius also grant (1-2)% increased Unarmed Attack Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Unarmed Attack Speed"
+  },
+  "JewelRadiusUnarmedDamage":{
+    "affix":"Punching",
+    "group":"UnarmedDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "nodeType":1,
+    "statOrder":[3529],
+    "tradeHashes":{
+      "347569644":["Small Passive Skills in Radius also grant (1-2)% increased Damage with Unarmed Attacks"]
+    },
+    "type":"Prefix",
+    "weightKey":["dex_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(1-2)% increased Damage with Unarmed Attacks"
+  },
+  "JewelRadiusVolatilityOnKillChance":{
+    "affix":"of Volatility",
+    "group":"VolatilityOnKillChance",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[11069],
+    "tradeHashes":{
+      "4225700219":["Notable Passive Skills in Radius also grant 1% chance to gain Volatility on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"1% chance to gain Volatility on Kill"
+  },
+  "JewelRadiusWarcryBuffEffect":{
+    "affix":"of Warcries",
+    "group":"WarcryEffect",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[11093],
+    "tradeHashes":{
+      "2675129731":["Notable Passive Skills in Radius also grant (4-6)% increased Warcry Buff Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(4-6)% increased Warcry Buff Effect"
+  },
+  "JewelRadiusWarcryCooldown":{
+    "affix":"of Rallying",
+    "group":"WarcryCooldownSpeed",
+    "level":1,
+    "modTags":[],
+    "nodeType":2,
+    "statOrder":[3312],
+    "tradeHashes":{
+      "2056107438":["Notable Passive Skills in Radius also grant (4-6)% increased Warcry Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(4-6)% increased Warcry Cooldown Recovery Rate"
+  },
+  "JewelRadiusWarcryDamage":{
+    "affix":"Yelling",
+    "group":"WarcryDamage",
+    "level":1,
+    "modTags":["damage"],
+    "nodeType":1,
+    "statOrder":[11096],
+    "tradeHashes":{
+      "1160637284":["Small Passive Skills in Radius also grant (2-3)% increased Damage with Warcries"]
+    },
+    "type":"Prefix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Damage with Warcries"
+  },
+  "JewelRadiusWarcrySpeed":{
+    "affix":"of Lungs",
+    "group":"WarcrySpeed",
+    "level":1,
+    "modTags":["speed"],
+    "nodeType":1,
+    "statOrder":[3267],
+    "tradeHashes":{
+      "1602294220":["Small Passive Skills in Radius also grant (2-3)% increased Warcry Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["str_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(2-3)% increased Warcry Speed"
+  },
+  "JewelRadiusWeaponSwapSpeed":{
+    "affix":"of Swapping",
+    "group":"WeaponSwapSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "nodeType":1,
+    "statOrder":[11125],
+    "tradeHashes":{
+      "1129429646":["Small Passive Skills in Radius also grant (2-4)% increased Weapon Swap Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"(2-4)% increased Weapon Swap Speed"
+  },
+  "JewelRadiusWitheredEffect":{
+    "affix":"Withering",
+    "group":"WitheredEffect",
+    "level":1,
+    "modTags":["chaos"],
+    "nodeType":2,
+    "statOrder":[11153],
+    "tradeHashes":{
+      "3936121440":["Notable Passive Skills in Radius also grant (3-5)% increased Withered Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["int_radius_jewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(3-5)% increased Withered Magnitude"
+  },
+  "JewelRageonHit":{
+    "affix":"of Raging",
+    "group":"RageOnHit",
+    "level":1,
+    "modTags":["attack"],
+    "statOrder":[7366],
+    "tradeHashes":{
+      "2709367754":["Gain 1 Rage on Melee Hit"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Gain 1 Rage on Melee Hit"
+  },
+  "JewelRagewhenHit":{
+    "affix":"of Retribution",
+    "group":"GainRageWhenHit",
+    "level":1,
+    "modTags":[],
+    "statOrder":[7370],
+    "tradeHashes":{
+      "3292710273":["Gain (1-3) Rage when Hit by an Enemy"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Gain (1-3) Rage when Hit by an Enemy"
+  },
+  "JewelSanddiskArea":{
+    "affix":"of Kinesis",
+    "group":"SanddiskArea",
+    "level":1,
+    "modTags":["physical"],
+    "statOrder":[10372],
+    "tradeHashes":{
+      "1876670776":["Sand Disks have (4-6)% increased Area of Effect"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","strjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Sand Disks have (4-6)% increased Area of Effect"
+  },
+  "JewelSanddiskTravelDistance":{
+    "affix":"of Hurling",
+    "group":"SanddiskTravelDistance",
+    "level":1,
+    "modTags":["physical"],
+    "statOrder":[10375],
+    "tradeHashes":{
+      "2745872050":["(4-6)% increased Sand Disk Travel Distance"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","strjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(4-6)% increased Sand Disk Travel Distance"
+  },
+  "JewelShadeDuration":{
+    "affix":"of Night",
+    "group":"ShadeDuration",
+    "level":1,
+    "modTags":[],
+    "statOrder":[10403],
+    "tradeHashes":{
+      "2401517567":["(10-15)% increased Shade duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(10-15)% increased Shade duration"
+  },
+  "JewelShadeLife":{
+    "affix":"Deepening",
+    "group":"ShadeLife",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[10405],
+    "tradeHashes":{
+      "3725547027":["Shades have (10-15)% increased maximum Life"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"Shades have (10-15)% increased maximum Life"
+  },
+  "JewelShapeshiftDamage":{
+    "affix":"Bestial",
+    "group":"ShapeshiftDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[6333],
+    "tradeHashes":{
+      "2440073079":["(5-15)% increased Damage while Shapeshifted"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","strjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(5-15)% increased Damage while Shapeshifted"
+  },
+  "JewelShapeshiftSpeed":{
+    "affix":"of the Wild",
+    "group":"ShapeshiftSkillSpeedForJewel",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[10516],
+    "tradeHashes":{
+      "918325986":["(2-4)% increased Skill Speed while Shapeshifted"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","strjewel","jewel"],
+    "weightVal":[0,0,0],
+    "1":"(2-4)% increased Skill Speed while Shapeshifted"
+  },
+  "JewelShieldDefences":{
+    "affix":"Shielding",
+    "group":"ShieldArmourIncrease",
+    "level":1,
+    "modTags":["defences"],
+    "statOrder":[10426],
+    "tradeHashes":{
+      "2523933828":["(20-30)% increased Armour, Evasion and Energy Shield from Equipped Shield"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(20-30)% increased Armour, Evasion and Energy Shield from Equipped Shield"
+  },
+  "JewelShockChance":{
+    "affix":"of Shocking",
+    "group":"ShockChanceIncrease",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "statOrder":[1246],
+    "tags":["no_fire_spell_mods","no_cold_spell_mods","no_chaos_spell_mods"],
+    "tradeHashes":{
+      "293638271":["(12-18)% increased chance to Shock"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(12-18)% increased chance to Shock"
+  },
+  "JewelShockDuration":{
+    "affix":"of Paralyzing",
+    "group":"ShockDuration",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "statOrder":[1870],
+    "tradeHashes":{
+      "3668351662":["(16-24)% increased Shock Duration"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(16-24)% increased Shock Duration"
+  },
+  "JewelShockEffect":{
+    "affix":"Jolting",
+    "group":"ShockEffect",
+    "level":1,
+    "modTags":["elemental","lightning","ailment"],
+    "statOrder":[10435],
+    "tradeHashes":{
+      "2527686725":["(10-15)% increased Magnitude of Shock you inflict"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(10-15)% increased Magnitude of Shock you inflict"
+  },
+  "JewelSlowEffectOnSelf":{
+    "affix":"of Hastening",
+    "group":"SlowPotency",
+    "level":1,
+    "modTags":[],
+    "statOrder":[5085],
+    "tradeHashes":{
+      "924253255":["6% reduced Slowing Potency of Debuffs on You"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"6% reduced Slowing Potency of Debuffs on You"
+  },
+  "JewelSpearAttackSpeed":{
+    "affix":"of Spearing",
+    "group":"SpearAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1552],
+    "tradeHashes":{
+      "1165163804":["(2-4)% increased Attack Speed with Spears"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Spears"
+  },
+  "JewelSpearCriticalDamage":{
+    "affix":"of Hunting",
+    "group":"SpearCriticalDamage",
+    "level":1,
+    "modTags":["attack","critical"],
+    "statOrder":[1618],
+    "tradeHashes":{
+      "2456523742":["(12-18)% increased Critical Damage Bonus with Spears"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(12-18)% increased Critical Damage Bonus with Spears"
+  },
+  "JewelSpearDamage":{
+    "affix":"Spearheaded",
+    "group":"SpearDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1488],
+    "tradeHashes":{
+      "2696027455":["(9-12)% increased Damage with Spears"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Spears"
+  },
+  "JewelSpellCriticalChance":{
+    "affix":"of Annihilating",
+    "group":"SpellCriticalStrikeChance",
+    "level":1,
+    "modTags":["caster_critical","caster","critical"],
+    "statOrder":[1144],
+    "tradeHashes":{
+      "737908626":["(8-12)% increased Critical Hit Chance for Spells"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(8-12)% increased Critical Hit Chance for Spells"
+  },
+  "JewelSpellCriticalDamage":{
+    "affix":"of Unmaking",
+    "group":"SpellCritMultiplierForJewel",
+    "level":1,
+    "modTags":["caster_critical","caster_damage","damage","caster","critical"],
+    "statOrder":[1148],
+    "tradeHashes":{
+      "274716455":["(12-18)% increased Critical Spell Damage Bonus"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(12-18)% increased Critical Spell Damage Bonus"
+  },
+  "JewelSpellDamage":{
+    "affix":"Mystic",
+    "group":"WeaponSpellDamage",
+    "level":1,
+    "modTags":["caster_damage","damage","caster"],
+    "statOrder":[1030],
+    "tradeHashes":{
+      "2974417149":["(8-12)% increased Spell Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Spell Damage"
+  },
+  "JewelStunBuildup":{
+    "affix":"of Stunning",
+    "group":"StunDamageIncrease",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1234],
+    "tradeHashes":{
+      "239367161":["(12-18)% increased Stun Buildup"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Stun Buildup"
+  },
+  "JewelStunThreshold":{
+    "affix":"of Withstanding",
+    "group":"IncreasedStunThreshold",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1265],
+    "tradeHashes":{
+      "680068163":["(9-12)% increased Stun Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Stun Threshold"
+  },
+  "JewelStunThresholdDuringParry":{
+    "affix":"of Biding",
+    "group":"StunThresholdDuringParry",
+    "level":1,
+    "modTags":["block"],
+    "statOrder":[9908],
+    "tradeHashes":{
+      "1911237468":["(16-24)% increased Stun Threshold while Parrying"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Stun Threshold while Parrying"
+  },
+  "JewelStunThresholdIfNotStunnedRecently":{
+    "affix":"of Stoutness",
+    "group":"IncreasedStunThresholdIfNoRecentStun",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1266],
+    "tradeHashes":{
+      "1405298142":["(16-24)% increased Stun Threshold if you haven't been Stunned Recently"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(16-24)% increased Stun Threshold if you haven't been Stunned Recently"
+  },
+  "JewelStunThresholdfromEnergyShield":{
+    "affix":"of Barriers",
+    "group":"StunThresholdfromEnergyShield",
+    "level":1,
+    "modTags":[],
+    "statOrder":[1251],
+    "tradeHashes":{
+      "3102607795":["Add (8-12)% of maximum Energy Shield to your Stun Threshold"]
+    },
+    "type":"Suffix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Add (8-12)% of maximum Energy Shield to your Stun Threshold"
+  },
+  "JewelSurpassingFissure":{
+    "affix":"of Apocalypse",
+    "group":"SurpassingChanceFissure",
+    "level":1,
+    "modTags":["physical","elemental","fire"],
+    "statOrder":[10803],
+    "tradeHashes":{
+      "202130147":["(6-10)% Surpassing Chance to create an additional Fissure"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-10)% Surpassing Chance to create an additional Fissure"
+  },
+  "JewelSwordDamage":{
+    "affix":"Vicious",
+    "group":"IncreasedSwordDamageForJewel",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[1480],
+    "tradeHashes":{
+      "83050999":["(9-12)% increased Damage with Swords"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Damage with Swords"
+  },
+  "JewelSwordSpeed":{
+    "affix":"of Fencing",
+    "group":"SwordAttackSpeedForJewel",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[1550],
+    "tradeHashes":{
+      "3293699237":["(2-4)% increased Attack Speed with Swords"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Attack Speed with Swords"
+  },
+  "JewelThorns":{
+    "affix":"Retaliating",
+    "group":"ThornsDamageIncrease",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[10862],
+    "tradeHashes":{
+      "1315743832":["(12-18)% increased Thorns damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Thorns damage"
+  },
+  "JewelTotemDamage":{
+    "affix":"Shaman's",
+    "group":"TotemDamageForJewel",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[1374],
+    "tradeHashes":{
+      "3851254963":["(12-16)% increased Totem Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-16)% increased Totem Damage"
+  },
+  "JewelTotemLife":{
+    "affix":"Carved",
+    "group":"IncreasedTotemLife",
+    "level":1,
+    "modTags":["resource","life"],
+    "statOrder":[1759],
+    "tradeHashes":{
+      "686254215":["(12-18)% increased Totem Life"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Totem Life"
+  },
+  "JewelTotemPlacementSpeed":{
+    "affix":"of Ancestry",
+    "group":"SummonTotemCastSpeed",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[2651],
+    "tradeHashes":{
+      "3374165039":["(12-18)% increased Totem Placement speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Totem Placement speed"
+  },
+  "JewelTrapCooldownRecovery":{
+    "affix":"of Scavenging",
+    "group":"TrapCooldownRecovery",
+    "level":1,
+    "modTags":[],
+    "statOrder":[3426],
+    "tradeHashes":{
+      "3417757416":["(6-10)% increased Cooldown Recovery Rate for throwing Traps"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","intjewel","jewel"],
+    "weightVal":[1,1,0],
+    "1":"(6-10)% increased Cooldown Recovery Rate for throwing Traps"
+  },
+  "JewelTrapDamage":{
+    "affix":"Trapping",
+    "group":"TrapDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[1031],
+    "tradeHashes":{
+      "2941585404":["(9-12)% increased Trap Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(9-12)% increased Trap Damage"
+  },
+  "JewelTriggeredSpellDamage":{
+    "affix":"Triggered",
+    "group":"DamageWithTriggeredSpells",
+    "level":1,
+    "modTags":["caster_damage","damage","caster"],
+    "statOrder":[10935],
+    "tradeHashes":{
+      "3067892458":["Triggered Spells deal (12-16)% increased Spell Damage"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"Triggered Spells deal (12-16)% increased Spell Damage"
+  },
+  "JewelUnarmedAttackSpeed":{
+    "affix":"of Jabbing",
+    "group":"UnarmedAttackSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[10958],
+    "tradeHashes":{
+      "662579422":["(2-4)% increased Unarmed Attack Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(2-4)% increased Unarmed Attack Speed"
+  },
+  "JewelUnarmedDamage":{
+    "affix":"Punching",
+    "group":"UnarmedDamage",
+    "level":1,
+    "modTags":["damage","attack"],
+    "statOrder":[3529],
+    "tradeHashes":{
+      "2037855018":["(9-12)% increased Damage with Unarmed Attacks"]
+    },
+    "type":"Prefix",
+    "weightKey":["dexjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(9-12)% increased Damage with Unarmed Attacks"
+  },
+  "JewelVolatilityOnKillChance":{
+    "affix":"of Volatility",
+    "group":"VolatilityOnKillChance",
+    "level":1,
+    "modTags":[],
+    "statOrder":[11069],
+    "tradeHashes":{
+      "3749502527":["(2-3)% chance to gain Volatility on Kill"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"(2-3)% chance to gain Volatility on Kill"
+  },
+  "JewelWarcryBuffEffect":{
+    "affix":"of Warcries",
+    "group":"WarcryEffect",
+    "level":1,
+    "modTags":[],
+    "statOrder":[11093],
+    "tradeHashes":{
+      "3037553757":["(8-12)% increased Warcry Buff Effect"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[0,0],
+    "1":"(8-12)% increased Warcry Buff Effect"
+  },
+  "JewelWarcryCooldown":{
+    "affix":"of Rallying",
+    "group":"WarcryCooldownSpeed",
+    "level":1,
+    "modTags":[],
+    "statOrder":[3312],
+    "tradeHashes":{
+      "4159248054":["(8-12)% increased Warcry Cooldown Recovery Rate"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(8-12)% increased Warcry Cooldown Recovery Rate"
+  },
+  "JewelWarcryDamage":{
+    "affix":"Yelling",
+    "group":"WarcryDamage",
+    "level":1,
+    "modTags":["damage"],
+    "statOrder":[11096],
+    "tradeHashes":{
+      "1594812856":["(12-18)% increased Damage with Warcries"]
+    },
+    "type":"Prefix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Damage with Warcries"
+  },
+  "JewelWarcrySpeed":{
+    "affix":"of Lungs",
+    "group":"WarcrySpeed",
+    "level":1,
+    "modTags":["speed"],
+    "statOrder":[3267],
+    "tradeHashes":{
+      "1316278494":["(12-18)% increased Warcry Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["strjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(12-18)% increased Warcry Speed"
+  },
+  "JewelWeaponSwapSpeed":{
+    "affix":"of Swapping",
+    "group":"WeaponSwapSpeed",
+    "level":1,
+    "modTags":["attack","speed"],
+    "statOrder":[11125],
+    "tradeHashes":{
+      "3233599707":["(15-25)% increased Weapon Swap Speed"]
+    },
+    "type":"Suffix",
+    "weightKey":["jewel"],
+    "weightVal":[0],
+    "1":"(15-25)% increased Weapon Swap Speed"
+  },
+  "JewelWitheredEffect":{
+    "affix":"Withering",
+    "group":"WitheredEffect",
+    "level":1,
+    "modTags":["chaos"],
+    "statOrder":[11153],
+    "tradeHashes":{
+      "3973629633":["(6-9)% increased Withered Magnitude"]
+    },
+    "type":"Prefix",
+    "weightKey":["intjewel","jewel"],
+    "weightVal":[1,0],
+    "1":"(6-9)% increased Withered Magnitude"
+  }
+}

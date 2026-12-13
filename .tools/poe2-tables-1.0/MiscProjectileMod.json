@@ -1,0 +1,136 @@
+[
+  {
+    "Id": "ExplosiveShotTest",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/fireball/fireball_new2.ao",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "MTXSoulWeaponTrailFadeOut"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "ToxicDomainArrow",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "ToxicDomainArrowAttachment"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "ShatteringConcoctionProjectile",
+    "_1": "jntBnd_botle",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/ascendancy_classes/pathfinder/flask_cold_proj.ao",
+    "_6": ""
+  },
+  {
+    "Id": "ExplosiveConcoctionProjectile",
+    "_1": "jntBnd_botle",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/ascendancy_classes/pathfinder/flask_fire_proj.ao",
+    "_6": ""
+  },
+  {
+    "Id": "FulminatingConcoctionProjectile",
+    "_1": "jntBnd_botle",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/ascendancy_classes/pathfinder/flask_lightning_proj.ao",
+    "_6": ""
+  },
+  {
+    "Id": "BleedingConcoctionProjectile",
+    "_1": "jntBnd_botle",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/ascendancy_classes/pathfinder/flask_blood_proj.ao",
+    "_6": ""
+  },
+  {
+    "Id": "PoisonousConcoctionProjectile",
+    "_1": "jntBnd_botle",
+    "_2": "",
+    "AOFile": "Metadata/Effects/Spells/ascendancy_classes/pathfinder/flask_poison_proj.ao",
+    "_6": ""
+  },
+  {
+    "Id": "MirrorOfRefractionMod",
+    "_1": "",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "MirrorOfRefractionProjectileEffect"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "ToxicDomainArrowNightLotus",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "ToxicDomainArrowAttachmentNightLotus"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "ToxicDomainArrowBlight",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "ToxicDomainArrowAttachmentBlight"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "AncestrallyBoostedSpell",
+    "_1": "pfx_bone",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "AncestrallyBoostedSpellProjectileEPK"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "VoltaicBarrierProjectileBoost",
+    "_1": "",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "VoltaicBarrierProjectileBoost"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "FlameTornadoNova",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "BlazingVortexFlameArrow"
+    },
+    "_6": ""
+  },
+  {
+    "Id": "MutewindTempestMod",
+    "_1": "aux_front_01",
+    "_2": "",
+    "AOFile": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Id": "MutewindTempestProj"
+    },
+    "_6": ""
+  }
+]

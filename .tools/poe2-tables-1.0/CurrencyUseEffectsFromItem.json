@@ -1,0 +1,168 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "MTXChaosBornUseChaosOrb"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_chaos_orb_armour_effects"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare2"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "MTXChaosBornUseChaosOrb"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_chaos_orb_armour_effects"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare3"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "MTXChaosBornUseChaosOrb"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_chaos_orb_armour_effects"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox1x1"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox1x2"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox1x3"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox1x4"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox2x1"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox2x2"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox2x3"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox2x4"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox3x2"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox3x1"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MicrotransactionCurrency/GiftBox4x1"
+    },
+    "_1": 0,
+    "Effect": {
+      "TableName": "CurrencyUseEffects",
+      "Id": "UnwrapGiftwrapedItem"
+    }
+  }
+]

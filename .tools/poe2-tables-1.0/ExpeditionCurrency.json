@@ -1,0 +1,58 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction1"
+    },
+    "Faction": {
+      "TableName": "ExpeditionFactions",
+      "Id": "Faction1"
+    },
+    "LootSound": {
+      "TableName": "SoundEffects",
+      "Id": "ExpeditionCurrencyAutoLoot"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction2"
+    },
+    "Faction": {
+      "TableName": "ExpeditionFactions",
+      "Id": "Faction2"
+    },
+    "LootSound": {
+      "TableName": "SoundEffects",
+      "Id": "ExpeditionCurrencyAutoLoot"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction3"
+    },
+    "Faction": {
+      "TableName": "ExpeditionFactions",
+      "Id": "Faction3"
+    },
+    "LootSound": {
+      "TableName": "SoundEffects",
+      "Id": "ExpeditionCurrencyAutoLoot"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/ExpeditionVendorCurrencyFaction4"
+    },
+    "Faction": {
+      "TableName": "ExpeditionFactions",
+      "Id": "Faction4"
+    },
+    "LootSound": {
+      "TableName": "SoundEffects",
+      "Id": "ExpeditionCurrencyAutoLoot"
+    }
+  }
+]

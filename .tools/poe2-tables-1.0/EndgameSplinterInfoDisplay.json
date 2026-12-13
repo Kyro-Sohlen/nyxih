@@ -1,0 +1,30 @@
+[
+  {
+    "Id": "Breach",
+    "Text": "<<MiniIconBreach>> The Twisted Domain",
+    "_2": 427,
+    "_3": 428,
+    "_4": 429
+  },
+  {
+    "Id": "Simulacrum",
+    "Text": "<<MiniIconDelirium>> The Simulacrum",
+    "_2": 617,
+    "_3": 618,
+    "_4": 619
+  },
+  {
+    "Id": "Expedition",
+    "Text": "<<MiniIconExpedition>> The Kalguuran Tomb",
+    "_2": 609,
+    "_3": 610,
+    "_4": 611
+  },
+  {
+    "Id": "Ritual",
+    "Text": "<<MiniIconRitual>> The Crux of Nothingness",
+    "_2": 421,
+    "_3": 422,
+    "_4": 423
+  }
+]

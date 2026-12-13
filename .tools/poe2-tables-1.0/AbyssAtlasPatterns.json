@@ -1,0 +1,71 @@
+[
+  {
+    "Id": "Blackblood",
+    "_1": 1,
+    "ContentType": {
+      "TableName": "EndgameMapContent",
+      "Id": "AbyssDepths"
+    },
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "AtlasAbyssCrackBlackBlood1",
+        "AtlasAbyssCrackBlackBlood2",
+        "AtlasAbyssCrackBlackBlood3",
+        "AtlasAbyssCrackBlackBlood4",
+        "AtlasAbyssCrackBlackBlood5",
+        "AtlasAbyssCrackBlackBlood6"
+      ]
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssChasmRandom01"
+    }
+  },
+  {
+    "Id": "Lightless",
+    "_1": 2,
+    "ContentType": {
+      "TableName": "EndgameMapContent",
+      "Id": "AbyssDepths"
+    },
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "AtlasAbyssCrackLightless1",
+        "AtlasAbyssCrackLightless2",
+        "AtlasAbyssCrackLightless3",
+        "AtlasAbyssCrackLightless4",
+        "AtlasAbyssCrackLightless5",
+        "AtlasAbyssCrackLightless6"
+      ]
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssChasmRandom02"
+    }
+  },
+  {
+    "Id": "OfThePit",
+    "_1": 3,
+    "ContentType": {
+      "TableName": "EndgameMapContent",
+      "Id": "AbyssOverrun"
+    },
+    "Mods": {
+      "TableName": "Mods",
+      "Ids": [
+        "AtlasAbyssCrackOfThePit1",
+        "AtlasAbyssCrackOfThePit2",
+        "AtlasAbyssCrackOfThePit3",
+        "AtlasAbyssCrackOfThePit4",
+        "AtlasAbyssCrackOfThePit5",
+        "AtlasAbyssCrackOfThePit6"
+      ]
+    },
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Id": "AbyssChasmRandom03"
+    }
+  }
+]

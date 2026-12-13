@@ -1,0 +1,131 @@
+[
+  {
+    "Id": "Abyss"
+  },
+  {
+    "Id": "Incursion"
+  },
+  {
+    "Id": "Anarchy"
+  },
+  {
+    "Id": "Bestiary"
+  },
+  {
+    "Id": "Beyond"
+  },
+  {
+    "Id": "Blight"
+  },
+  {
+    "Id": "Boss"
+  },
+  {
+    "Id": "Breach"
+  },
+  {
+    "Id": "CleansingFire"
+  },
+  {
+    "Id": "Conqueror"
+  },
+  {
+    "Id": "Delirium"
+  },
+  {
+    "Id": "Delve"
+  },
+  {
+    "Id": "Domination"
+  },
+  {
+    "Id": "ElderShaper"
+  },
+  {
+    "Id": "Essence"
+  },
+  {
+    "Id": "Expedition"
+  },
+  {
+    "Id": "Harbinger"
+  },
+  {
+    "Id": "Harvest"
+  },
+  {
+    "Id": "Heist"
+  },
+  {
+    "Id": "Betrayal"
+  },
+  {
+    "Id": "Labyrinth"
+  },
+  {
+    "Id": "Legion"
+  },
+  {
+    "Id": "Map Tier"
+  },
+  {
+    "Id": "Metamorph"
+  },
+  {
+    "Id": "Quality"
+  },
+  {
+    "Id": "Rares"
+  },
+  {
+    "Id": "Ritual"
+  },
+  {
+    "Id": "Scarab"
+  },
+  {
+    "Id": "Sextant"
+  },
+  {
+    "Id": "Strongbox"
+  },
+  {
+    "Id": "Synthesis"
+  },
+  {
+    "Id": "Tangle"
+  },
+  {
+    "Id": "Torment"
+  },
+  {
+    "Id": "Unique"
+  },
+  {
+    "Id": "Vaal"
+  },
+  {
+    "Id": "Kirac"
+  },
+  {
+    "Id": "Maven"
+  },
+  {
+    "Id": "AzmeriSpirits"
+  },
+  {
+    "Id": "Biome"
+  },
+  {
+    "Id": "Generic"
+  },
+  {
+    "Id": "RogueExile"
+  },
+  {
+    "Id": "Shrine"
+  },
+  {
+    "Id": "StoneCircles"
+  }
+]

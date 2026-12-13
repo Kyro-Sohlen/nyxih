@@ -1,0 +1,51 @@
+[
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone01_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone1"
+    }
+  },
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone02_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone2"
+    }
+  },
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone03_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone3"
+    }
+  },
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone04_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone4"
+    }
+  },
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone05_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone5"
+    }
+  },
+  {
+    "Id": "Metadata/Terrain/Doodads/Desert/Glyph/WayFarerStone06_01",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "FourWayFarerStone6"
+    }
+  },
+  {
+    "Id": "Metadata/NPC/Four_Act1/HoodedMentor/HoodedMentorHoodDown",
+    "NPCPortrait": {
+      "TableName": "NPCPortraits",
+      "Id": "Hooded One No Hood"
+    }
+  }
+]

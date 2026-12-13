@@ -1,0 +1,88 @@
+[
+  {
+    "Id": "Tangle",
+    "_1": 2,
+    "_2": 351,
+    "_3": 212,
+    "_4": 8,
+    "InfluenceComplete": {
+      "TableName": "MiscAnimated",
+      "Id": "TangleInfluenceComplete"
+    },
+    "MiniBossInvitation": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/Primordial/CurrencyTangleKey"
+    },
+    "BossInvitation": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/Primordial/CurrencyTangleBossKey"
+    },
+    "PickUpKey": {
+      "TableName": "QuestFlags",
+      "RowIndex": 958
+    },
+    "MinorBossKey": {
+      "TableName": "QuestItems",
+      "Id": "Metadata/Items/MapFragments/Primordial/QuestTangleKey"
+    },
+    "BossQuestKey": {
+      "TableName": "QuestItems",
+      "Id": "Metadata/Items/MapFragments/Primordial/QuestTangleBossKey"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "tangle_altar"
+    },
+    "Altar": {
+      "TableName": "MiscObjects",
+      "Id": "KethDoor"
+    },
+    "AltarActivated": {
+      "TableName": "MiscAnimated",
+      "Id": "TangleAltarActivated"
+    }
+  },
+  {
+    "Id": "CleansingFire",
+    "_1": 3,
+    "_2": 352,
+    "_3": 328,
+    "_4": 8,
+    "InfluenceComplete": {
+      "TableName": "MiscAnimated",
+      "Id": "CleansingFireInfluenceComplete"
+    },
+    "MiniBossInvitation": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/Primordial/CurrencyCleansingFireKey"
+    },
+    "BossInvitation": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/Primordial/CurrencyCleansingFireBossKey"
+    },
+    "PickUpKey": {
+      "TableName": "QuestFlags",
+      "RowIndex": 959
+    },
+    "MinorBossKey": {
+      "TableName": "QuestItems",
+      "Id": "Metadata/Items/MapFragments/Primordial/QuestCleansingFireKey"
+    },
+    "BossQuestKey": {
+      "TableName": "QuestItems",
+      "Id": "Metadata/Items/MapFragments/Primordial/QuestCleansingFireBossKey"
+    },
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "cleansing_fire_altar"
+    },
+    "Altar": {
+      "TableName": "MiscObjects",
+      "Id": "KethDoor"
+    },
+    "AltarActivated": {
+      "TableName": "MiscAnimated",
+      "Id": "CleansingFireAltarActivated"
+    }
+  }
+]

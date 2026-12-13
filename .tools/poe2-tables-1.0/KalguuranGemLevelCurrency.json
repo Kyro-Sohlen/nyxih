@@ -1,0 +1,142 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel1"
+    },
+    "GemLevel": 1
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel2"
+    },
+    "GemLevel": 2
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel3"
+    },
+    "GemLevel": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel4"
+    },
+    "GemLevel": 4
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel5"
+    },
+    "GemLevel": 5
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel6"
+    },
+    "GemLevel": 6
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel7"
+    },
+    "GemLevel": 7
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel8"
+    },
+    "GemLevel": 8
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel9"
+    },
+    "GemLevel": 9
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel10"
+    },
+    "GemLevel": 10
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel11"
+    },
+    "GemLevel": 11
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel12"
+    },
+    "GemLevel": 12
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel13"
+    },
+    "GemLevel": 13
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel14"
+    },
+    "GemLevel": 14
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel15"
+    },
+    "GemLevel": 15
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel16"
+    },
+    "GemLevel": 16
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel17"
+    },
+    "GemLevel": 17
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel18"
+    },
+    "GemLevel": 18
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel19"
+    },
+    "GemLevel": 19
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel20"
+    },
+    "GemLevel": 20
+  }
+]

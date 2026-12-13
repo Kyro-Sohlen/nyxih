@@ -1,0 +1,3056 @@
+[
+  {
+    "Id": "Acceleration",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "acceleration_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "acceleration_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Speed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Lightning",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "lightning_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Cold",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "cold_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Fire",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "fire_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Fire"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Arc",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "arc_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArcActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArcName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Criticals",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "diamond_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "diamond_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Brutal",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "brutal_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "brutal_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Thorns",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "thorns_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "thorns_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineThornsActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineThornsName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Regen",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": true,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "regen_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "regen_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Massive",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "massive_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "massive_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Defence",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "defence_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "defence_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Resistance",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "resistance_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "resistance_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "GodMode",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "godmode_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "godmode_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGodModeActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGodModeName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Multi",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_echoing_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_echoing_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMultiActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMultiName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Curses",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "curses_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "curses_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCursesActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCursesName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Skeletons",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "skeleton_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Skele"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSkeletonsActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSkeletonsName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Smoke",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "smoke_player"
+    },
+    "_4": 0,
+    "_5": 100,
+    "_9": 0,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Smoke"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSmokeActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSmokeName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "PVPAcceleration",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "acceleration_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 12,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Speed"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPAccelerationActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPAccelerationName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "PVPRegen",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": true,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "regen_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 12,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPRegenName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "PVPBrutal",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "brutal_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPBrutalActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrinePVPBrutalName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "CTFBrutal",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "brutal_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": true,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFBrutalActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFBrutalName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "CTFRegen",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": true,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "regen_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": true,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFRegenName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "CTFMassive",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "massive_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": true,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFMassiveActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFMassiveName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "CTFDefence",
+    "TimeoutInSeconds": 45,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "defence_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": true,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": true,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFDefenceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCTFDefenceName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "AccelerationLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "acceleration_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Speed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "BrutalLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "brutal_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RegenLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "regen_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "MassiveLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "massive_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "ResistanceLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "resistance_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "DefenceLesser",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "defence_lesser"
+    },
+    "_4": 0,
+    "_5": 1,
+    "_9": 0,
+    "Duration": 20,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": true,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceLesserName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Resonating",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "resonating_player"
+    },
+    "_4": 0,
+    "_5": 2,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "resonating_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Resonating"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResonatingActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResonatingName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Gloom",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "gloom_player"
+    },
+    "_4": 0,
+    "_5": 2,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "gloom_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Gloom"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineAccelerating",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineAccelerating"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Speed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineBrutal",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineBrutal"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrutalName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineBurning",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineBurning"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Fire"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineCharged",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineCharged"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Resonating"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResonatingActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResonatingName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineDiamond",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineDiamond"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineEchoing",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineEchoing"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMultiActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMultiName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineFreezing",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineFreezing"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineGloom",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineGloom"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Gloom"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCursesActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineHexing",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineHexing"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCursesActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCursesName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineImpenetrable",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineImpenetrable"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineDefenceName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineLightning",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineLightning"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineMassive",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineMassive"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineReplenishing",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineReplenishing"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineResistance",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineResistance"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineShrouded",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineShrouded"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Smoke"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSmokeActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSmokeName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "RoyaleShrineStatic",
+    "TimeoutInSeconds": 60,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "RoyaleShrineStatic"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 10,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArcActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArcName"
+    },
+    "_19": true,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "Greed",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_greed_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_greed_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Greed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGreedActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGreedName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_greed_monster"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "BrineKing",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_brineking_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_brineking_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrineKingActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineBrineKingName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_brineking_monster"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "Lunaris",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lunaris_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lunaris_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLunarisActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLunarisName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lunaris_monster"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "Solaris",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_solaris_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_solaris_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Fire"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSolarisActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineSolarisName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_solaris_monster"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "Arakaali",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_arakaali_player"
+    },
+    "_4": 0,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_arakaali_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Gloom"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArakaaliActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineArakaaliName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_arakaali_monster"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "FireShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_fire_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_fire_2_monster"
+    },
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineFireDaemon_"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineFireDaemonPlayer"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Fire"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "ElementalShrineChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_elemental_shrine_chance_+%_final"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_fire_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "LightningShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lightning_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lightning_2_monster"
+    },
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineLightningDaemon"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineLightningDaemonPlayer"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "ElementalShrineChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_elemental_shrine_chance_+%_final"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_lightning_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "ColdShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_cold_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_cold_2_monster"
+    },
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineColdDaemon"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineColdDaemonPlayer"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "ElementalShrineChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_elemental_shrine_chance_+%_final"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_cold_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "GloomShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_gloom_2_player "
+    },
+    "_4": 45,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_gloom_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Gloom"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "MapSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_gloom_shrine_chance_+%"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_gloom_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "AccelerationShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_acceleration_2_player "
+    },
+    "_4": 30,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_acceleration_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Speed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineAccelerationName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_acceleration_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "DivineShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_godmode_2_player "
+    },
+    "_4": 5,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_godmode_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGodModeActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGodModeName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_godmode_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "MagicFindShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_magicfind_2_player "
+    },
+    "_4": 30,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_magicfind_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Greed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMagicFindActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMagicFindName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "MapSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_covetous_shrine_chance_+%"
+    },
+    "MapShrineEffectStat": {
+      "TableName": "Stats",
+      "Id": "map_covetous_shrine_effect_+%"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_magicfind_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "MassiveShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_massive_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_massive_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineMassiveName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_massive_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "RegenerationShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": true,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_regeneration_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_regeneration_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Regen"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineRegenName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_regeneration_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "ExperienceShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_experience_2_player "
+    },
+    "_4": 45,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_experience_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Greed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineExperienceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineExperienceName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "MapSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_enlightening_shrine_chance_+%"
+    },
+    "MapShrineEffectStat": {
+      "TableName": "Stats",
+      "Id": "map_enlightening_shrine_effect_+%"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_experience_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "GoldShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_goldfind_2_player "
+    },
+    "_4": 0,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_goldfind_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Greed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGoldFindActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGoldFindName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "MapSpawnChanceStat": {
+      "TableName": "Stats",
+      "Id": "map_greed_shrine_chance_+%"
+    },
+    "MapShrineEffectStat": {
+      "TableName": "Stats",
+      "Id": "map_greed_shrine_effect_+%"
+    },
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_goldfind_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "ResistanceShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_resistance_2_player "
+    },
+    "_4": 60,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_resistance_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Shield"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineResistanceName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_resistance_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "DiamondShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_critical_2_player "
+    },
+    "_4": 30,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_critical_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCriticalsName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_critical_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "CorruptShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_corrupt_2_player"
+    },
+    "_4": 0,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_corrupt_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Sword"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCorruptedActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineCorruptedName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_corrupt_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "UniqueGuidingPalmFireShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "unqiue_guiding_palm_shrine_fire"
+    },
+    "_4": 0,
+    "_5": 0,
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineFireDaemon_"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineFireDaemonPlayer"
+    },
+    "_9": 0,
+    "Duration": 60,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Fire"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineFireName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "UniqueGuidingPalmLightningShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "unqiue_guiding_palm_shrine_lightning"
+    },
+    "_4": 0,
+    "_5": 0,
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineLightningDaemon"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineLightningDaemonPlayer"
+    },
+    "_9": 0,
+    "Duration": 60,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Lightning"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineLightningName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "UniqueGuidingPalmColdShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "unqiue_guiding_palm_shrine_cold"
+    },
+    "_4": 0,
+    "_5": 0,
+    "SummonMonster_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineColdDaemon"
+    },
+    "SummonPlayer_MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Daemon/Shrines/ShrineColdDaemonPlayer"
+    },
+    "_9": 0,
+    "Duration": 60,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Cold"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineColdName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "UniqueClosedFistChaosShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "unique_closed_fist_shrine_chaos"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_9": 0,
+    "Duration": 60,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Gloom"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": false,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGloomName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": [],
+    "_28": ""
+  },
+  {
+    "Id": "NoEquipmentShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_noequipment_2"
+    },
+    "_4": 0,
+    "_5": 1,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_noequipment_2_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Greed"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGoldFindActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineGoldFindName"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrine_enable_no_equipment_shrine"
+      ]
+    },
+    "BossBuffTemplate": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_noequipment_2_boss"
+    },
+    "_28": ""
+  },
+  {
+    "Id": "VampireCorruptedBloodAuraShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_corrupted_blood_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_corrupted_blood_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCorruptedBloodAuraActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCorruptedBloodAura"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireBeyondShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_beyond_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_beyond_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireBeyondActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireBeyond"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire_beyond"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireBleedShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_bleed_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_bleed_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireBleedActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireBleed"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireCullingShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_cull_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_cull_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCullingActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCulling"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireLeechShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_leech_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_leech_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireLeechActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireLeech"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireCorruptedBloodOpeningBlowShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_corrupted_blood_opening_blow_player"
+    },
+    "_4": 30,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_corrupted_blood_opening_blow_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCorruptedBloodOpeningBlowActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireCorruptedBloodOpeningBlow"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  },
+  {
+    "Id": "VampireSouleaterShrine",
+    "TimeoutInSeconds": 0,
+    "ChargesShared": false,
+    "Player_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_souleater_player"
+    },
+    "_4": 20,
+    "_5": 0,
+    "Monster_ShrineBuffsKey": {
+      "TableName": "BuffTemplates",
+      "Id": "shrine_vampire_souleater_monster"
+    },
+    "_9": 50,
+    "Duration": 45,
+    "ShrineSoundsKey": {
+      "TableName": "ShrineSounds",
+      "Id": "Brutal"
+    },
+    "_12": false,
+    "AchievementItemsKeys": [],
+    "IsPVPOnly": false,
+    "_15": true,
+    "IsLesserShrine": false,
+    "Description": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireSouleaterActivation"
+    },
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "ShrineVampireSouleater"
+    },
+    "_19": false,
+    "MonsterPacks": [],
+    "EnableStat": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_shrines_can_be_vampire"
+      ]
+    },
+    "_28": "Metadata/Shrines/CultureShrines/Vampire_shrine.ao"
+  }
+]

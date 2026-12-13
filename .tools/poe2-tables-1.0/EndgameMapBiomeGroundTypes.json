@@ -1,0 +1,173 @@
+[
+  {
+    "Id": "Water",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt"
+  },
+  {
+    "Id": "Mountain",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_mountains.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_mountains_corrupted.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_mountains_corrupted.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_mountains_sanctified.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_mountains_island.gt"
+  },
+  {
+    "Id": "Grass",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground_corrupted.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground_sanctified.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt"
+  },
+  {
+    "Id": "Forest",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_forest.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_forest_corrupted.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_forest_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_forest_sanctified.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_forest_island.gt"
+  },
+  {
+    "Id": "Swamp",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_swamp.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_swamp_corrupted.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_swamp_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_swamp_sanctified.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_swamp.gt"
+  },
+  {
+    "Id": "Desert",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_desert.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_desert_corrupted.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_desert_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_desert_sanctified.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_desert_island.gt"
+  },
+  {
+    "Id": "EzomyteCity",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ezomyte_city.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ezomyte_city.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ezomyte_city.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ezomyte_city.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ezomyte_city.gt"
+  },
+  {
+    "Id": "FaridunCity",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_faridun_city.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_faridun_city.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_faridun_city.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_faridun_city.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_faridun_city.gt"
+  },
+  {
+    "Id": "VaalCity",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_vaal_city.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_vaal_city.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_vaal_city.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_vaal_city.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_vaal_city.gt"
+  },
+  {
+    "Id": "BreachCity",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_breach_city.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_breach_city.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_breach_city.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_breach_city.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_breach_city.gt"
+  },
+  {
+    "Id": "Ocean",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_water.gt"
+  },
+  {
+    "Id": "Ritual",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ritual.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ritual.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ritual_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ritual.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ritual.gt"
+  },
+  {
+    "Id": "Incursion",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_incursion.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_incursion.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_incursion_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_incursion.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_incursion.gt"
+  },
+  {
+    "Id": "Delirium",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_delirium.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_delirium.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_delirium_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_delirium.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_delirium.gt"
+  },
+  {
+    "Id": "Abyss",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_abyss.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_abyss.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_abyss_cosmetic.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_abyss.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_abyss.gt"
+  },
+  {
+    "Id": "OriathCity",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_oriath_city.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_oriath_city.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_oriath_city.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_oriath_city.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_oriath_city.gt"
+  },
+  {
+    "Id": "ConquererEzomyte",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_ezomyte.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_ezomyte.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_ezomyte.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_ezomyte.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_ezomyte.gt"
+  },
+  {
+    "Id": "ConquererMaraketh",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_maraketh.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_maraketh.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_maraketh.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_maraketh.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_maraketh.gt"
+  },
+  {
+    "Id": "ConquererKarui",
+    "_1": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_ground.gt",
+    "_2": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_karui.gt",
+    "_3": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_karui.gt",
+    "_4": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_karui.gt",
+    "_5": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_karui.gt",
+    "_6": "Metadata/Terrain/WorldMaps/Maps/Tiles/endgame_map_conqueror_karui.gt"
+  }
+]

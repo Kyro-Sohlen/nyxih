@@ -1,0 +1,614 @@
+{
+  "26725": {
+    "passive": "jewel_slot1956",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "36634": {
+    "passive": "jewel_slot1957",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "33989": {
+    "passive": "jewel_slot1958",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "41263": {
+    "passive": "jewel_slot1959",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "60735": {
+    "passive": "jewel_slot1960",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "61834": {
+    "passive": "jewel_slot1961",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "31683": {
+    "passive": "jewel_slot1963",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "28475": {
+    "passive": "jewel_slot1964",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "6230": {
+    "passive": "jewel_slot1966",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "48768": {
+    "passive": "jewel_slot1967",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "34483": {
+    "passive": "jewel_slot1968",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "7960": {
+    "passive": "jewel_slot1969",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "46882": {
+    "passive": "jewel_slot1970",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "55190": {
+    "passive": "jewel_slot1971",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "61419": {
+    "passive": "jewel_slot1972",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "2491": {
+    "passive": "jewel_slot1974",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "54127": {
+    "passive": "jewel_slot1975",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "32763": {
+    "passive": "jewel_slot1976",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "26196": {
+    "passive": "jewel_slot1977",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "33631": {
+    "passive": "jewel_slot1978",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "21984": {
+    "passive": "jewel_slot1979",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "59740": {
+    "passive": "jewel_slot1980",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "63132": {
+    "passive": "jewel_slot1981",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "36044": {
+    "passive": "jewel_slot1982",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "17788": {
+    "passive": "AscendancyWitch3Notable1",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "62152": {
+    "passive": "voices_jewel_slot1",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "26178": {
+    "passive": "voices_jewel_slot2",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "23960": {
+    "passive": "voices_jewel_slot3__",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "39087": {
+    "passive": "voices_jewel_slot4",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "3367": {
+    "passive": "voices_jewel_slot5",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "11184": {
+    "passive": "DeliriumAnoint_ZarokhsGift_",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": true
+  },
+  "36578": {
+    "passive": "jewel_slot1983",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "20785": {
+    "passive": "jewel_slot1984",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "42961": {
+    "passive": "jewel_slot1985",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "11753": {
+    "passive": "jewel_slot1986",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "23788": {
+    "passive": "jewel_slot1987",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "54258": {
+    "passive": "jewel_slot1988",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "39047": {
+    "passive": "jewel_slot1989",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "45196": {
+    "passive": "jewel_slot1990",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "40415": {
+    "passive": "jewel_slot1991",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "58953": {
+    "passive": "jewel_slot1992",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "19598": {
+    "passive": "jewel_slot1993_",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "15484": {
+    "passive": "jewel_slot1994",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "24912": {
+    "passive": "jewel_slot1995",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "22613": {
+    "passive": "jewel_slot1996",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "42747": {
+    "passive": "jewel_slot1997",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "51396": {
+    "passive": "jewel_slot1998",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "47055": {
+    "passive": "jewel_slot1999",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "17820": {
+    "passive": "jewel_slot2000",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "38296": {
+    "passive": "jewel_slot2001",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "53779": {
+    "passive": "jewel_slot2002_",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "32671": {
+    "passive": "jewel_slot2003",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "25809": {
+    "passive": "jewel_slot2004",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "15438": {
+    "passive": "jewel_slot2005",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "28544": {
+    "passive": "jewel_slot2006",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "36130": {
+    "passive": "jewel_slot2007",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "50864": {
+    "passive": "jewel_slot2008",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "29123": {
+    "passive": "jewel_slot2009",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "13511": {
+    "passive": "jewel_slot2010_",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "25970": {
+    "passive": "jewel_slot2011",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "344": {
+    "passive": "jewel_slot2012",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "60028": {
+    "passive": "jewel_slot2013",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "38615": {
+    "passive": "jewel_slot2014",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "60234": {
+    "passive": "jewel_slot2015",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "57242": {
+    "passive": "jewel_slot2016",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "27860": {
+    "passive": "jewel_slot2017",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "16878": {
+    "passive": "jewel_slot2018",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  },
+  "43398": {
+    "passive": "jewel_slot2019",
+    "cluster_size": null,
+    "cluster_index": 0,
+    "replaces_slot": null,
+    "proxy": null,
+    "start_indices": [],
+    "is_sinister": false
+  }
+}

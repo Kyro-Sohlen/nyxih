@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "None",
+    "Text": ""
+  },
+  {
+    "Id": "Common",
+    "Text": "Rare"
+  },
+  {
+    "Id": "Uncommon",
+    "Text": "Very Rare"
+  },
+  {
+    "Id": "Rare",
+    "Text": "Extremely Rare"
+  },
+  {
+    "Id": "Mythic",
+    "Text": "Mythic"
+  }
+]

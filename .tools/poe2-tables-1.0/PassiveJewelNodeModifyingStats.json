@@ -1,0 +1,86 @@
+[
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_small_passives_in_radius_grant_physical_damage_reduction_rating_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "physical_damage_reduction_rating_+%"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": false
+  },
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_small_passives_in_radius_grant_evasion_rating_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "evasion_rating_+%"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": false
+  },
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_small_passives_in_radius_grant_maximum_energy_shield_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "maximum_energy_shield_+%"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": false
+  },
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_notables_in_radius_grant_base_skill_area_of_effect_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "base_skill_area_of_effect_+%"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": false
+  },
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_notables_in_radius_grant_base_projectile_speed_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "base_projectile_speed_+%"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": false
+  },
+  {
+    "JwelStat": {
+      "TableName": "Stats",
+      "Id": "local_jewel_notables_in_radius_grant_curse_effect_+%"
+    },
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "curse_effect_+%"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": false
+  }
+]

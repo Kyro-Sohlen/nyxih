@@ -1,0 +1,112 @@
+[
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4622
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_IsleOfKin"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4281
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_KedgeBay"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4625
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_TropicalIsland"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 244
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_Sinkhole"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4627
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_Prison"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5207
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_RuggedTor"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 295
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_TwilightEnclave_a"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 346
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_TwilightEnclave_b"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5097
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_NgatiTenua_a"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5168
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_NgatiTenua_b"
+    }
+  },
+  {
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5171
+    },
+    "MapPin": {
+      "TableName": "MapPins",
+      "Id": "G4_ShipMarker_TreasureSite"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "Player",
+    "PanelUpperBackground": "Art/2DArt/UIImages/InGame/MicrotransactionPanelUpperBackground",
+    "UpperBackground": "Art/2DArt/UIImages/InGame/Console/MicrotransactionsPanelBackground"
+  },
+  {
+    "Id": "HideoutMannequin",
+    "PanelUpperBackground": "Art/2DArt/UIImages/InGame/MicrotransactionPanelUpperBackground",
+    "UpperBackground": "Art/2DArt/UIImages/InGame/Console/MicrotransactionsPanelBackground"
+  }
+]

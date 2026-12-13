@@ -1,0 +1,2413 @@
+[
+  {
+    "Id": "MainHandAttack",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_physical_damage",
+        "main_hand_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_fire_damage",
+        "main_hand_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_lightning_damage",
+        "main_hand_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_cold_damage",
+        "main_hand_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_chaos_damage",
+        "main_hand_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_attack_damage_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_base_stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_attacks_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_chance_to_knockback_%"
+    },
+    "Text": "main hand",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "AttackHit"
+    },
+    "Type": 0,
+    "IsAttack": true,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_main_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "MainHandFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "DoubleCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_effetive_total_chance_permyriad_for_hit_to_be_double_critical"
+    },
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_main_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_main_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_main_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_main_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_main_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_main_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_main_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_main_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_main_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_main_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_main_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_main_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_main_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_main_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_always_hit"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_physical_damage_permyriad_unscalable",
+        "main_hand_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_fire_damage_permyriad_unscalable",
+        "main_hand_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_lightning_damage_permyriad_unscalable",
+        "main_hand_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_cold_damage_permyriad_unscalable",
+        "main_hand_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_chaos_damage_permyriad_unscalable",
+        "main_hand_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "MainHandFakeHitForAilments",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_physical_damage",
+        "main_hand_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_fire_damage",
+        "main_hand_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_lightning_damage",
+        "main_hand_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_cold_damage",
+        "main_hand_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_chaos_damage",
+        "main_hand_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_attack_damage_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "_12": false,
+    "Text": "main hand fake hit ailment",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "AttackHit"
+    },
+    "Type": 0,
+    "IsAttack": true,
+    "IsFakeHitForAilments": true,
+    "DoubleCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_effetive_total_chance_permyriad_for_hit_to_be_double_critical"
+    },
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_critical_strike_chance"
+    },
+    "_40": false,
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_physical_damage_permyriad_unscalable",
+        "main_hand_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_fire_damage_permyriad_unscalable",
+        "main_hand_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_lightning_damage_permyriad_unscalable",
+        "main_hand_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_cold_damage_permyriad_unscalable",
+        "main_hand_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_minimum_chaos_damage_permyriad_unscalable",
+        "main_hand_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "OffHandAttack",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_physical_damage",
+        "off_hand_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_fire_damage",
+        "off_hand_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_lightning_damage",
+        "off_hand_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_cold_damage",
+        "off_hand_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_chaos_damage",
+        "off_hand_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_attack_damage_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_base_stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_attacks_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_chance_to_knockback_%"
+    },
+    "Text": "off hand",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "AttackHit"
+    },
+    "Type": 1,
+    "IsAttack": true,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_off_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "OffHandFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "DoubleCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_effetive_total_chance_permyriad_for_hit_to_be_double_critical"
+    },
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_off_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_off_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_off_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_off_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_off_hand_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_off_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_off_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_off_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_off_hand_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_off_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_off_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_off_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_off_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_off_hand_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_always_hit"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_physical_damage_permyriad_unscalable",
+        "off_hand_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_fire_damage_permyriad_unscalable",
+        "off_hand_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_lightning_damage_permyriad_unscalable",
+        "off_hand_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_cold_damage_permyriad_unscalable",
+        "off_hand_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_chaos_damage_permyriad_unscalable",
+        "off_hand_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "OffHandFakeHitForAilments",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_physical_damage",
+        "off_hand_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_fire_damage",
+        "off_hand_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_lightning_damage",
+        "off_hand_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_cold_damage",
+        "off_hand_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_chaos_damage",
+        "off_hand_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_attack_damage_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "_12": false,
+    "Text": "off hand fake hit ailment",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "AttackHit"
+    },
+    "Type": 1,
+    "IsAttack": true,
+    "IsFakeHitForAilments": true,
+    "DoubleCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_effetive_total_chance_permyriad_for_hit_to_be_double_critical"
+    },
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_critical_strike_chance"
+    },
+    "_40": false,
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_physical_damage_permyriad_unscalable",
+        "off_hand_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_fire_damage_permyriad_unscalable",
+        "off_hand_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_lightning_damage_permyriad_unscalable",
+        "off_hand_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_cold_damage_permyriad_unscalable",
+        "off_hand_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_minimum_chaos_damage_permyriad_unscalable",
+        "off_hand_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "Spell",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_physical_damage",
+        "spell_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_fire_damage",
+        "spell_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_lightning_damage",
+        "spell_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_cold_damage",
+        "spell_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_chaos_damage",
+        "spell_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "spell_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "spell_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "base_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "skill_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "global_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "global_chance_to_knockback_%"
+    },
+    "Text": "spell",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SpellHit"
+    },
+    "Type": 2,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_spell_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SpellFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "spell_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_spell_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_spell_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_spell_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_spell_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_spell_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_spell_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_spell_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_spell_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_spell_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_spell_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_spell_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_spell_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_spell_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_spell_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "spell_always_hit"
+    },
+    "CanEvadeStat": {
+      "TableName": "Stats",
+      "Id": "can_evade_spells"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "spells_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_physical_damage_permyriad_unscalable",
+        "spell_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_fire_damage_permyriad_unscalable",
+        "spell_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_lightning_damage_permyriad_unscalable",
+        "spell_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_cold_damage_permyriad_unscalable",
+        "spell_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_chaos_damage_permyriad_unscalable",
+        "spell_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SpellFakeHitForAilments",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_physical_damage",
+        "spell_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_fire_damage",
+        "spell_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_lightning_damage",
+        "spell_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_cold_damage",
+        "spell_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_chaos_damage",
+        "spell_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "spell_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "spell_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "_12": false,
+    "Text": "spell fake hit ailment",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SpellHit"
+    },
+    "Type": 2,
+    "IsAttack": false,
+    "IsFakeHitForAilments": true,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "spell_critical_strike_chance"
+    },
+    "_40": false,
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "spells_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_physical_damage_permyriad_unscalable",
+        "spell_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_fire_damage_permyriad_unscalable",
+        "spell_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_lightning_damage_permyriad_unscalable",
+        "spell_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_cold_damage_permyriad_unscalable",
+        "spell_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_minimum_chaos_damage_permyriad_unscalable",
+        "spell_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "Secondary",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "base_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "global_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "global_chance_to_knockback_%"
+    },
+    "Text": "secondary",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_always_hit"
+    },
+    "CanEvadeStat": {
+      "TableName": "Stats",
+      "Id": "can_evade_spells"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SecondarySelfDamage",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "base_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": false,
+    "Text": "secondary self",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "self_damage_accuracy"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SecondaryFakeHitForAilments",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "_12": false,
+    "Text": "secondary fake hit ailment",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "IsFakeHitForAilments": true,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "_40": false,
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SecondaryWithMainHandDefence",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_attacks_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_chance_to_knockback_%"
+    },
+    "Text": "secondary main hand",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_main_hand_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "main_hand_always_hit"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SecondaryWithOffHandDefence",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_attacks_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_chance_to_knockback_%"
+    },
+    "Text": "secondary off hand",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_off_hand_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "off_hand_always_hit"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "SecondaryWithSpellDefence",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage",
+        "secondary_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage",
+        "secondary_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage",
+        "secondary_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage",
+        "secondary_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage",
+        "secondary_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "base_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "CannotBlockStat": {
+      "TableName": "Stats",
+      "Id": "skill_cannot_be_blocked"
+    },
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "global_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "global_chance_to_knockback_%"
+    },
+    "Text": "secondary spell",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "SecondaryHit"
+    },
+    "Type": 3,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "secondary_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "AccuracyRatingStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_rating"
+    },
+    "AccuracyRatingIncreasedStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%"
+    },
+    "AccuracyOverrideFromMinionParentStat": {
+      "TableName": "Stats",
+      "Id": "generic_accuracy_override_from_minion_parent"
+    },
+    "AccuracyRatingFinalStat": {
+      "TableName": "Stats",
+      "Id": "virtual_accuracy_rating_+%_final"
+    },
+    "AccuracyUnaffectedByDistanceStat": {
+      "TableName": "Stats",
+      "Id": "accuracy_is_unaffected_by_distance"
+    },
+    "AlwaysHitStat": {
+      "TableName": "Stats",
+      "Id": "spell_always_hit"
+    },
+    "CanEvadeStat": {
+      "TableName": "Stats",
+      "Id": "can_evade_spells"
+    },
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "secondary_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_physical_damage_permyriad_unscalable",
+        "secondary_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_fire_damage_permyriad_unscalable",
+        "secondary_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_lightning_damage_permyriad_unscalable",
+        "secondary_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_cold_damage_permyriad_unscalable",
+        "secondary_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "secondary_minimum_chaos_damage_permyriad_unscalable",
+        "secondary_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  },
+  {
+    "Id": "Thorns",
+    "PhysicalDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_physical_damage",
+        "thorns_maximum_physical_damage"
+      ]
+    },
+    "FireDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_fire_damage",
+        "thorns_maximum_fire_damage"
+      ]
+    },
+    "LightningDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_lightning_damage",
+        "thorns_maximum_lightning_damage"
+      ]
+    },
+    "ColdDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_cold_damage",
+        "thorns_maximum_cold_damage"
+      ]
+    },
+    "ChaosDamageStats": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_chaos_damage",
+        "thorns_maximum_chaos_damage"
+      ]
+    },
+    "CritChanceStat": {
+      "TableName": "Stats",
+      "Id": "thorns_effetive_total_chance_permyriad_for_hit_to_be_critical"
+    },
+    "CritBonusStat": {
+      "TableName": "Stats",
+      "Id": "thorns_critical_hit_damage_bonus"
+    },
+    "AlwaysCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_always_crit"
+    },
+    "CannotCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_cannot_crit"
+    },
+    "StunThresholdStat": {
+      "TableName": "Stats",
+      "Id": "base_stun_threshold_reduction_+%"
+    },
+    "StunDurationStat": {
+      "TableName": "Stats",
+      "Id": "stun_duration_+%"
+    },
+    "_12": true,
+    "KnockbackStat": {
+      "TableName": "Stats",
+      "Id": "global_knockback"
+    },
+    "KnockbackOnCritStat": {
+      "TableName": "Stats",
+      "Id": "virtual_global_knockback_on_crit"
+    },
+    "KnockbackChanceStat": {
+      "TableName": "Stats",
+      "Id": "global_chance_to_knockback_%"
+    },
+    "Text": "thorns",
+    "StatContextFlags": {
+      "TableName": "VirtualStatContextFlags",
+      "Id": "Thorns"
+    },
+    "Type": 4,
+    "IsAttack": false,
+    "PhysicalStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FakeHitForAilments": {
+      "TableName": "DamageCalculationTypes",
+      "Id": "SecondaryFakeHitForAilments"
+    },
+    "IsFakeHitForAilments": false,
+    "BaseCritChanceStat": {
+      "TableName": "Stats",
+      "Id": "thorns_critical_strike_chance"
+    },
+    "PhysicalFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "FireStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ColdStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "LightningStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "ChaosStunMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_stun_multiplier_+%_including_final"
+    },
+    "FireFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ColdFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "LightningFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "ChaosFreezeMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_freeze_multiplier_+%_including_final"
+    },
+    "PhysicalPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_physical_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "FirePinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_fire_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ColdPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_cold_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "LightningPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_lightning_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "ChaosPinMultiplierStat": {
+      "TableName": "Stats",
+      "Id": "combined_chaos_other_hit_damage_pin_multiplier_+%_including_final"
+    },
+    "_40": true,
+    "EventualCritStat": {
+      "TableName": "Stats",
+      "Id": "thorns_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"
+    },
+    "_49": {
+      "TableName": "Stats",
+      "Id": "base_extra_damage_rolls"
+    },
+    "_50": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_physical_damage_permyriad_unscalable",
+        "thorns_maximum_physical_damage_permyriad_unscalable"
+      ]
+    },
+    "_51": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_fire_damage_permyriad_unscalable",
+        "thorns_maximum_fire_damage_permyriad_unscalable"
+      ]
+    },
+    "_52": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_lightning_damage_permyriad_unscalable",
+        "thorns_maximum_lightning_damage_permyriad_unscalable"
+      ]
+    },
+    "_53": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_cold_damage_permyriad_unscalable",
+        "thorns_maximum_cold_damage_permyriad_unscalable"
+      ]
+    },
+    "_54": {
+      "TableName": "Stats",
+      "Ids": [
+        "thorns_minimum_chaos_damage_permyriad_unscalable",
+        "thorns_maximum_chaos_damage_permyriad_unscalable"
+      ]
+    }
+  }
+]

@@ -1,0 +1,4264 @@
+[
+  {
+    "Id": "Accuracy1",
+    "HASH16": 57597,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Accuracy2",
+    "HASH16": 51147,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_accuracy_rating_equal_to_intelligence"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Accuracy3",
+    "HASH16": 64775,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Accuracy4",
+    "HASH16": 9632,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minions_accuracy_is_equal_to_yours"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Accuracy5",
+    "HASH16": 39178,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "accuracy_rating_per_level"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Accuracy6",
+    "HASH16": 9755,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "accuracy_rating",
+        "accuracy_rating_per_level"
+      ]
+    },
+    "Stat1Value": 500,
+    "Stat2Value": -2,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour1",
+    "HASH16": 46180,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "X_to_armour_per_2_strength"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour2",
+    "HASH16": 48720,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_critical_strike_multiplier_-%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour3",
+    "HASH16": 59754,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_double_armour_effect_on_hit_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour4",
+    "HASH16": 7137,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_maximum_all_elemental_resistances_%_if_all_equipment_grants_armour"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour5",
+    "HASH16": 59936,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_+%_per_second_while_stationary_up_to_100"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Armour6",
+    "HASH16": 10680,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_from_gloves_and_boots_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion1",
+    "HASH16": 49522,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "defend_with_%_armour_against_ranged_attacks",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 120,
+    "Stat2Value": 5,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion2",
+    "HASH16": 62285,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_reduction_rating_+%_per_endurance_charge",
+        "evasion_rating_+%_per_frenzy_charge"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 8,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion3",
+    "HASH16": 5108,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_stun_recovery_+%"
+      ]
+    },
+    "Stat1Value": 80,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion4",
+    "HASH16": 23955,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "every_4_seconds_regenerate_%_of_armour_and_evasion_as_life_over_1_second"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion5",
+    "HASH16": 58876,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_+%_if_you_havent_been_hit_recently",
+        "evasion_+%_if_hit_recently"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 40,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEvasion6",
+    "HASH16": 43258,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "immune_to_poison_if_helmet_grants_higher_evasion_than_armour",
+        "immune_to_bleeding_if_helmet_grants_higher_armour_than_evasion"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield1",
+    "HASH16": 40578,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_defend_with_150%_armour_%_per_5%_missing_energy_shield"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield2",
+    "HASH16": 37614,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_energy_shield_over_1_second_when_you_take_physical_damage_from_enemy_hits"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield3",
+    "HASH16": 16215,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_armour_%_applies_to_chaos_damage"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield4",
+    "HASH16": 18301,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield5",
+    "HASH16": 8653,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_and_energy_shield_+%_from_body_armour_if_gloves_helmet_boots_have_armour_and_energy_shield"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "ArmourEnergyShield6",
+    "HASH16": 65504,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_taken_%_as_chaos"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack1",
+    "HASH16": 28524,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "melee_range_+"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack2",
+    "HASH16": 39154,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "melee_attack_number_of_spirit_strikes"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack3",
+    "HASH16": 38401,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack4",
+    "HASH16": 64511,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack5",
+    "HASH16": 11938,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_speed_+%_per_enemy_in_close_range"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attack6",
+    "HASH16": 19500,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "nearby_enemies_are_intimidated_while_you_have_rage"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attributes1",
+    "HASH16": 5356,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_attributes_+%"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attributes2",
+    "HASH16": 41483,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_per_5_of_your_lowest_attribute"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attributes3",
+    "HASH16": 26621,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_strength_per_allocated_mastery"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attributes4",
+    "HASH16": 52604,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_intelligence_per_allocated_mastery"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Attributes5",
+    "HASH16": 15826,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_dexterity_per_allocated_mastery"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe1",
+    "HASH16": 28354,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_explode_on_kill"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe2",
+    "HASH16": 11049,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "faster_bleed_%"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe3",
+    "HASH16": 9088,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "onslaught_effect_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe4",
+    "HASH16": 50175,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe5",
+    "HASH16": 64228,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Axe6",
+    "HASH16": 233,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_x_rage_on_hit_with_axes_swords_1s_cooldown"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bleeding1",
+    "HASH16": 59626,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_extra_bleeding_damage_while_moving"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bleeding2",
+    "HASH16": 10546,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bleeding3",
+    "HASH16": 3449,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_bleed_duration_+%"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bleeding4",
+    "HASH16": 23936,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%_vs_bleeding_enemies"
+      ]
+    },
+    "Stat1Value": 80,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bleeding5",
+    "HASH16": 38703,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "bleeding_effect_+%_per_endurance_charge"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Blind1",
+    "HASH16": 43524,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "blind_effect_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Blind2",
+    "HASH16": 7831,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "blind_duration_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Blind3",
+    "HASH16": 57463,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%_vs_blinded_enemies"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Blind4",
+    "HASH16": 12100,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "avoid_blind_%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Block1",
+    "HASH16": 55013,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_maximum_block_%"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Block2",
+    "HASH16": 44840,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Block3",
+    "HASH16": 23442,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_gained_on_block",
+        "mana_gained_on_block"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 20,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Block4",
+    "HASH16": 4500,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Block5",
+    "HASH16": 41322,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_damage_+%_per_5%_block_chance"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow1",
+    "HASH16": 59634,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "blink_and_mirror_arrow_cooldown_speed_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow2",
+    "HASH16": 45512,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "area_of_effect_+%_while_wielding_bow"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow3",
+    "HASH16": 42952,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "arrow_critical_strike_chance_+%_max_as_distance_travelled_increases"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow4",
+    "HASH16": 26894,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mirage_archer_duration_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow5",
+    "HASH16": 36967,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "accuracy_rating_+_per_green_socket_on_bow"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Bow6",
+    "HASH16": 56951,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "arrow_speed_additive_modifiers_also_apply_to_bow_damage"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand1",
+    "HASH16": 37186,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_mana_when_attached_brand_expires"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand2",
+    "HASH16": 5907,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "brand_area_of_effect_+%_if_50%_attached_duration_expired"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand3",
+    "HASH16": 20630,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "brands_reattach_on_activation"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand4",
+    "HASH16": 39863,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sigil_recall_cooldown_speed_+%"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand5",
+    "HASH16": 32877,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_total_number_of_sigils_allowed"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Brand6",
+    "HASH16": 46672,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sigil_target_search_range_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster1",
+    "HASH16": 48358,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster2",
+    "HASH16": 33089,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "spell_damage_+%_final_if_you_have_been_stunned_while_casting_recently"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster3",
+    "HASH16": 61071,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cast_speed_+%_per_num_unique_spells_cast_recently"
+      ]
+    },
+    "Stat1Value": 6,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster4",
+    "HASH16": 50906,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_intensify_stacks"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster5",
+    "HASH16": 27401,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_seals_for_skill"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Caster6",
+    "HASH16": 23471,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "open_nearby_chests_on_cast_chance_%"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos1",
+    "HASH16": 50933,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_gained_on_kill_per_wither_stack_on_slain_enemy_%"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos2",
+    "HASH16": 59574,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chaos_skill_gem_level_+",
+        "lose_%_of_life_and_energy_shield_when_you_use_a_chaos_skill"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 10,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos3",
+    "HASH16": 1727,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_chaos_damage_resistance_%"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos4",
+    "HASH16": 21652,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_physical_damage_%_to_convert_to_chaos"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos5",
+    "HASH16": 28678,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_chaos_damage_+%_final_against_enemies_with_energy_shield"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Chaos6",
+    "HASH16": 65015,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "apply_maximum_wither_stacks_%_chance_when_you_apply_withered"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Charges1",
+    "HASH16": 28720,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_ignited_while_at_maximum_endurance_charges"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Charges2",
+    "HASH16": 48661,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_chilled_while_at_maximum_frenzy_charges"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Charges3",
+    "HASH16": 14100,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_shocked_while_at_maximum_power_charges"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Charges4",
+    "HASH16": 29652,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_charge_duration_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Charges5",
+    "HASH16": 40307,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_per_frenzy_power_or_endurance_charge"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw1",
+    "HASH16": 40041,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "main_hand_claw_life_gain_on_hit",
+        "off_hand_claw_mana_gain_on_hit"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 25,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw2",
+    "HASH16": 7389,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dual_wield_inherent_attack_speed_is_doubled_while_dual_wielding_claws"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw3",
+    "HASH16": 36475,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "claw_damage_against_enemies_on_low_life_+%"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw4",
+    "HASH16": 4516,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw5",
+    "HASH16": 2823,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stealth_+%_if_have_hit_with_claw_recently"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Claw6",
+    "HASH16": 22056,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skills_supported_by_nightblade_have_elusive_effect_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold1",
+    "HASH16": 4116,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_physical_damage_%_to_convert_to_cold"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold2",
+    "HASH16": 13267,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_inflict_cold_exposure_on_hit_with_cold_damage_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold3",
+    "HASH16": 38814,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shatter_has_%_chance_to_cover_in_frost"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold4",
+    "HASH16": 33129,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_cold_damage_resistance_%"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold5",
+    "HASH16": 19495,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chill_minimum_slow_%_from_mastery"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Cold6",
+    "HASH16": 26782,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "permanent_damage_+%_per_second_of_freeze"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals1",
+    "HASH16": 9986,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_damaging_ailment_effect_+%_with_critical_strikes"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals2",
+    "HASH16": 2987,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_multiplier_+_vs_unique_enemies"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals3",
+    "HASH16": 59734,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stun_duration_on_critical_strike_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals4",
+    "HASH16": 38070,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_support_gem_level_+"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals5",
+    "HASH16": 61534,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_self_critical_strike_multiplier_-%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Criticals6",
+    "HASH16": 52684,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_against_enemies_on_full_life_+%"
+      ]
+    },
+    "Stat1Value": 150,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse1",
+    "HASH16": 13382,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse2",
+    "HASH16": 43250,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "extra_damage_taken_from_crit_+%_from_cursed_enemy"
+      ]
+    },
+    "Stat1Value": -40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse3",
+    "HASH16": 45691,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_cursed_enemies_you_curse_are_blinded_for_4_seconds"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse4",
+    "HASH16": 35426,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "while_curse_is_50%_expired_curse_effect_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse5",
+    "HASH16": 34663,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_you_curse_have_15%_hinder"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Curse6",
+    "HASH16": 18130,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_maximum_mana_when_cursing_non_cursed_enemy",
+        "recover_%_maximum_life_when_cursing_non_cursed_enemy"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger1",
+    "HASH16": 63223,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_multiplier_vs_enemies_on_full_life_+"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger2",
+    "HASH16": 33315,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "crits_have_culling_strike"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger3",
+    "HASH16": 20515,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger4",
+    "HASH16": 42559,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger5",
+    "HASH16": 58309,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectile_speed_+%_with_daggers"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Dagger6",
+    "HASH16": 44869,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DamageOverTime1",
+    "HASH16": 2459,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cruelty_effect_+%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DamageOverTime2",
+    "HASH16": 1251,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_over_time_multiplier_+_if_enemy_killed_recently"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DamageOverTime3",
+    "HASH16": 34420,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration_+%",
+        "base_all_ailment_duration_+%"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 15,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DamageOverTime4",
+    "HASH16": 11521,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_damage_taken_over_time_+%_final"
+      ]
+    },
+    "Stat1Value": -10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield1",
+    "HASH16": 14796,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "no_inherent_chance_to_block_while_dual_wielding",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 15,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield2",
+    "HASH16": 6090,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_off_hand_critical_strike_chance_while_dual_wielding"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield3",
+    "HASH16": 46493,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_while_wielding_two_different_weapon_types"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield4",
+    "HASH16": 7972,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_gain_elusive_when_you_block_while_dual_wielding_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield5",
+    "HASH16": 60440,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_block_attack_damage_if_not_blocked_recently_%"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "DualWield6",
+    "HASH16": 33959,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_main_hand_maim_on_hit_%",
+        "base_off_hand_chance_to_blind_on_hit_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 20,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Duration1",
+    "HASH16": 17852,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_more_skill_effect_duration_+%_final"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Duration2",
+    "HASH16": 21730,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_less_skill_effect_duration_+%_final"
+      ]
+    },
+    "Stat1Value": -10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Duration3",
+    "HASH16": 24352,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "debuff_time_passed_+%"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Duration4",
+    "HASH16": 14881,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "self_elemental_status_duration_-%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental1",
+    "HASH16": 48385,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_exposure_you_inflict_has_minimum_resistance_lower_%"
+      ]
+    },
+    "Stat1Value": 18,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental2",
+    "HASH16": 4119,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "elemental_reflect_damage_taken_+%"
+      ]
+    },
+    "Stat1Value": -60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental3",
+    "HASH16": 59343,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "exposure_effect_on_you_+%"
+      ]
+    },
+    "Stat1Value": -50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental4",
+    "HASH16": 17942,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental5",
+    "HASH16": 30502,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Elemental6",
+    "HASH16": 25681,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield1",
+    "HASH16": 51424,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "light_radius_scales_with_energy_shield",
+        "light_radius_+%"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 30,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield2",
+    "HASH16": 30520,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_physical_damage_taken_+%_final_while_on_full_energy_shield"
+      ]
+    },
+    "Stat1Value": -10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield3",
+    "HASH16": 571,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stun_threshold_based_on_%_energy_shield_instead_of_life"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield4",
+    "HASH16": 35810,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_energy_shield_regeneration_rate_per_minute_%"
+      ]
+    },
+    "Stat1Value": 120,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield5",
+    "HASH16": 29586,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chaos_damage_bypass_energy_shield_%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EnergyShield6",
+    "HASH16": 31556,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_from_helmet_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Evasion1",
+    "HASH16": 25487,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_light_stunned_if_have_not_been_hit_recently"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Evasion2",
+    "HASH16": 37190,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_+%_if_hit_recently"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Evasion3",
+    "HASH16": 6462,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_speed_+%_if_have_not_taken_damage_recently"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Evasion4",
+    "HASH16": 61741,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_avoid_bleed_%",
+        "base_avoid_poison_%",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 30,
+    "Stat3Value": 30
+  },
+  {
+    "Id": "Evasion5",
+    "HASH16": 57074,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Evasion6",
+    "HASH16": 28676,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "body_armour_evasion_rating_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield1",
+    "HASH16": 11541,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_while_you_have_energy_shield"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield2",
+    "HASH16": 46099,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_recovery_rate_+%_if_not_hit_recently"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield3",
+    "HASH16": 47151,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "energy_shield_+%_if_both_rings_have_evasion_mod",
+        "energy_shield_recharge_+%_if_amulet_has_evasion_mod"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 40,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield4",
+    "HASH16": 38423,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_if_energy_shield_recharge_started_in_past_2_seconds"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield5",
+    "HASH16": 4606,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_+%_per_5_intelligence"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "EvasionEnergyShield6",
+    "HASH16": 27103,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "regenerate_energy_shield_equal_to_%_evasion_rating_over_1_second_every_4_seconds"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire1",
+    "HASH16": 24180,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fire_exposure_you_inflict_lowers_fire_resistance_by_extra_%"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire2",
+    "HASH16": 65020,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_physical_damage_%_to_convert_to_fire"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire3",
+    "HASH16": 37,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "explode_burning_enemies_for_10%_life_as_fire_on_kill_chance_%"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire4",
+    "HASH16": 36313,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "refresh_ignite_duration_on_critical_strike_chance_%"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire5",
+    "HASH16": 55308,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_regeneration_per_minute_per_1%_uncapped_fire_damage_resistance"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fire6",
+    "HASH16": 6216,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strikes_do_not_always_ignite",
+        "hit_damage_+%_vs_ignited_enemies"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 100,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask1",
+    "HASH16": 29214,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_flask_charges_recovered_per_3_seconds",
+        "mana_flasks_gain_X_charges_every_3_seconds"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask2",
+    "HASH16": 59906,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "remove_random_elemental_ailment_on_mana_flask_use"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask3",
+    "HASH16": 11869,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "remove_random_non_elemental_ailment_on_life_flask_use"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask4",
+    "HASH16": 40906,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_flask_chance_on_crit_%"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask5",
+    "HASH16": 20464,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "flask_charges_+%_from_enemies_with_status_ailments"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Flask6",
+    "HASH16": 10815,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_maximum_life_on_flask_use"
+      ]
+    },
+    "Stat1Value": 4,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify1",
+    "HASH16": 37925,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_X_life_when_fortification_expires_per_fortification_lost"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify2",
+    "HASH16": 51153,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_X_fortification_on_killing_rare_or_unique_monster"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify3",
+    "HASH16": 27173,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "duration_of_ailments_on_self_+%_per_fortification"
+      ]
+    },
+    "Stat1Value": -2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify4",
+    "HASH16": 4710,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "block_and_stun_+%_recovery_per_fortification"
+      ]
+    },
+    "Stat1Value": 4,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify5",
+    "HASH16": 28469,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_fortify_on_melee_hit_+%",
+        "base_max_fortification"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": -3,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Fortify6",
+    "HASH16": 23472,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_over_time_taken_+%_while_you_have_at_least_20_fortification"
+      ]
+    },
+    "Stat1Value": -10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale1",
+    "HASH16": 43295,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fishing_reeling_stability_+%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale2",
+    "HASH16": 56133,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fishing_reeling_stability_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale3",
+    "HASH16": 29209,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "steel_steal_cast_speed_+%",
+        "steel_steal_area_of_effect_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 40,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale4",
+    "HASH16": 43308,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "max_steel_ammo",
+        "steel_steal_reflect_damage_+%"
+      ]
+    },
+    "Stat1Value": 4,
+    "Stat2Value": 10,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale5",
+    "HASH16": 20273,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "impale_magnitude_+%_for_impales_inflicted_on_non_impaled_enemies"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Impale6",
+    "HASH16": 36787,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "fishing_reeling_stability_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech1",
+    "HASH16": 62252,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "leech_%_is_instant"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech2",
+    "HASH16": 2249,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_evasion_+%_while_leeching"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech3",
+    "HASH16": 5995,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech4",
+    "HASH16": 53627,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_recouped_as_life_%_if_leech_removed_by_filling_recently"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech5",
+    "HASH16": 57298,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "leech_rate_+%"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Leech6",
+    "HASH16": 52876,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life1",
+    "HASH16": 64381,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_mastery_count_maximum_life_+%_final"
+      ]
+    },
+    "Stat1Value": 4,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life2",
+    "HASH16": 34242,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "maximum_life_+%_if_no_life_tags_on_body_armour"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life3",
+    "HASH16": 47642,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_maximum_life"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life4",
+    "HASH16": 31822,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "low_life_threshold_%_override"
+      ]
+    },
+    "Stat1Value": 55,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life5",
+    "HASH16": 21468,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "full_life_threshold_%_override"
+      ]
+    },
+    "Stat1Value": 90,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Life6",
+    "HASH16": 38454,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_skill_cost_life_instead_of_mana_%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link1",
+    "HASH16": 59815,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "link_skills_grant_redirect_elemental_ailments_to_link_source"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link2",
+    "HASH16": 26985,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_near_link_skill_target_have_exposure"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link3",
+    "HASH16": 18365,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "link_grace_period_8_second_override"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link4",
+    "HASH16": 46059,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "link_to_X_additional_random_allies"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link5",
+    "HASH16": 64655,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "linked_targets_share_endurance_frenzy_power_charges_with_you"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Link6",
+    "HASH16": 18435,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "movement_speed_is_equal_to_highest_linked_party_member"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning1",
+    "HASH16": 53046,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "non_skill_base_physical_damage_%_to_convert_to_lightning"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning2",
+    "HASH16": 64241,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_chance_+%_vs_exposed"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning3",
+    "HASH16": 50993,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shock_maximum_magnitude_+"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning4",
+    "HASH16": 28569,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "shock_enemies_in_150cm_radius_on_shock_chance_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning5",
+    "HASH16": 64063,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additive_mana_modifiers_apply_to_shock_effect_at_30%_value"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Lightning6",
+    "HASH16": 20364,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_extra_damage_rolls_with_lightning_damage_while_you_are_shocked"
+      ]
+    },
+    "Stat1Value": -1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace1",
+    "HASH16": 37132,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace2",
+    "HASH16": 17821,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "area_of_effect_+%_if_have_crit_recently"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace3",
+    "HASH16": 12139,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hits_from_maces_and_sceptres_crush_enemies"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace4",
+    "HASH16": 22542,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_deal_double_attack_damage_%_if_attack_time_longer_than_1_second"
+      ]
+    },
+    "Stat1Value": 12,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace5",
+    "HASH16": 40991,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_stun_duration_+%"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mace6",
+    "HASH16": 16425,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stuns_have_culling_strike"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana1",
+    "HASH16": 2902,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_regeneration_rate_per_minute"
+      ]
+    },
+    "Stat1Value": 300,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana2",
+    "HASH16": 55886,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_of_maximum_mana_over_1_second_on_guard_skill_use"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana3",
+    "HASH16": 59064,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_taken_goes_to_mana_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana4",
+    "HASH16": 12119,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_cost_-%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana5",
+    "HASH16": 64642,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_10%_of_maximum_mana_on_skill_use_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mana6",
+    "HASH16": 64875,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_mana_reservation_efficiency_+%"
+      ]
+    },
+    "Stat1Value": 12,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark1",
+    "HASH16": 2800,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "marked_enemies_cannot_regenerate_life"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark2",
+    "HASH16": 34031,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_near_marked_enemy_are_blinded"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark3",
+    "HASH16": 48980,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_frenzy_charge_on_hitting_marked_enemy_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark4",
+    "HASH16": 50841,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "marked_enemies_cannot_deal_critical_strikes"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark5",
+    "HASH16": 52153,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Mark6",
+    "HASH16": 23152,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence1",
+    "HASH16": 61283,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_maximum_all_elemental_resistances_%"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence2",
+    "HASH16": 20153,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "link_skills_can_target_minions"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence3",
+    "HASH16": 15574,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence4",
+    "HASH16": 58106,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "convocation_cooldown_speed_+%"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence5",
+    "HASH16": 43400,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_maximum_life_+%",
+        "minion_life_recovery_rate_+%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": -15,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionDefence6",
+    "HASH16": 46636,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_recover_%_maximum_life_on_minion_death"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence1",
+    "HASH16": 47429,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minions_attacks_overwhelm_%_physical_damage_reduction"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence2",
+    "HASH16": 9876,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minions_penetrate_elemental_resistances_%_vs_cursed_enemies"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence3",
+    "HASH16": 40073,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence4",
+    "HASH16": 41544,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_skill_area_of_effect_+%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence5",
+    "HASH16": 11723,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "minion_accuracy_rating"
+      ]
+    },
+    "Stat1Value": 250,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "MinionOffence6",
+    "HASH16": 57179,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "offering_spells_effect_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical1",
+    "HASH16": 62782,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_reflect_damage_taken_+%"
+      ]
+    },
+    "Stat1Value": -60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical2",
+    "HASH16": 32255,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical3",
+    "HASH16": 20173,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_stunned_by_hits_of_only_physical_damage"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical4",
+    "HASH16": 39010,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "hits_ignore_enemy_monster_physical_damage_reduction_%_chance"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical5",
+    "HASH16": 18859,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "physical_damage_+%_if_skill_costs_life"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Physical6",
+    "HASH16": 59010,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "bleeding_effect_+%_per_impale_on_enemy"
+      ]
+    },
+    "Stat1Value": 6,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison1",
+    "HASH16": 34563,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 300,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison2",
+    "HASH16": 62897,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "faster_poison_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison3",
+    "HASH16": 45300,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "poison_effect_+%_vs_bleeding_enemies"
+      ]
+    },
+    "Stat1Value": 12,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison4",
+    "HASH16": 64264,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison5",
+    "HASH16": 16264,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_maximum_life_on_killing_poisoned_enemy"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Poison6",
+    "HASH16": 52120,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "plague_bearer_maximum_stored_poison_damage_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile1",
+    "HASH16": 16644,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectile_damage_+%_per_pierced_enemy"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile2",
+    "HASH16": 2198,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectile_damage_+%_per_chain"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile3",
+    "HASH16": 52404,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "projectile_damage_+%_per_16_dexterity"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile4",
+    "HASH16": 14813,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "knockback_on_crit_with_projectile_damage"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile5",
+    "HASH16": 1167,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_more_projectile_speed_+%_final"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Projectile6",
+    "HASH16": 44240,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "passive_mastery_less_projectile_speed_+%_final"
+      ]
+    },
+    "Stat1Value": -15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery1",
+    "HASH16": 19002,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_maximum_life_on_enemy_killed_chance_%"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery2",
+    "HASH16": 24305,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recoup_life_effects_apply_over_3_seconds_instead"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery3",
+    "HASH16": 6630,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery4",
+    "HASH16": 36081,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_mastery_nearby_enemy_life_regeneration_rate_+%"
+      ]
+    },
+    "Stat1Value": -50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery5",
+    "HASH16": 16013,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "life_recovery_from_regeneration_is_not_applied",
+        "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 6,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Recovery6",
+    "HASH16": 45653,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_regeneration_rate_per_minute"
+      ]
+    },
+    "Stat1Value": 3000,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation1",
+    "HASH16": 28638,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_per_your_aura_or_herald_skill_affecting_you"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation2",
+    "HASH16": 34383,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additional_maximum_all_elemental_resistances_%_with_reserved_life_and_mana"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation3",
+    "HASH16": 23621,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_life_reservation_efficiency_+%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation4",
+    "HASH16": 56471,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_aura_area_of_effect_+%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation5",
+    "HASH16": 61097,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "aura_effect_on_self_from_your_skills_+%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Reservation6",
+    "HASH16": 12046,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_effect_duration_+%_with_non_curse_aura_skills"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance1",
+    "HASH16": 19422,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "withered_effect_on_self_+%"
+      ]
+    },
+    "Stat1Value": -65,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance2",
+    "HASH16": 4319,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "elemental_resistance_cannot_be_lowered_by_curses"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance3",
+    "HASH16": 9074,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_inflicted_by_corrupted_blood"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance4",
+    "HASH16": 46807,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "avoid_maim_%_chance",
+        "you_cannot_be_hindered"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance5",
+    "HASH16": 53837,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Resistance6",
+    "HASH16": 31331,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_have_more_than_1_damaging_ailment",
+        "cannot_have_more_than_1_non_damaging_ailment"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield1",
+    "HASH16": 45263,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "counterattacks_debilitate_for_1_second_on_hit_%_chance"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield2",
+    "HASH16": 30612,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_block_attack_damage_per_5%_chance_to_block_on_equipped_shield_+%"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield3",
+    "HASH16": 10059,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "intimidate_enemies_for_4_seconds_on_block_while_holding_a_shield"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield4",
+    "HASH16": 50228,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "avoid_ailments_%_while_holding_shield"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield5",
+    "HASH16": 35302,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "attack_damage_+%_per_75_armour_or_evasion_on_shield"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Shield6",
+    "HASH16": 45307,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_multiplier_+%_per_10_max_es_on_shield"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff1",
+    "HASH16": 50863,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_%_life_when_you_block_attack_damage_while_wielding_a_staff",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 2,
+    "Stat2Value": 2,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff2",
+    "HASH16": 28589,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_evasion_energy_shield_+%_while_wielding_quarterstaff"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff3",
+    "HASH16": 47249,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_block_attack_damage_if_stunned_an_enemy_recently_+%"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff4",
+    "HASH16": 22149,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_double_stun_duration_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff5",
+    "HASH16": 9143,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Staff6",
+    "HASH16": 65233,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_multiplier_+_if_have_not_dealt_critical_strike_recently"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun1",
+    "HASH16": 52274,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_stun_threshold_reduction_+%",
+        "base_stun_duration_+%"
+      ]
+    },
+    "Stat1Value": -100,
+    "Stat2Value": 200,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun2",
+    "HASH16": 45652,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_endurance_charge_on_melee_stun_%"
+      ]
+    },
+    "Stat1Value": 20,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun3",
+    "HASH16": 6906,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "critical_strike_multiplier_+_vs_stunned_enemies"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun4",
+    "HASH16": 52557,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "cannot_be_crit_if_you_have_been_stunned_recently"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun5",
+    "HASH16": 18881,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "stun_nearby_enemies_when_stunned_chance_%"
+      ]
+    },
+    "Stat1Value": 25,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Stun6",
+    "HASH16": 4842,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_adrenaline_for_x_ms_per_100_ms_stun_duration_on_you"
+      ]
+    },
+    "Stat1Value": 2000,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression1",
+    "HASH16": 58447,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression2",
+    "HASH16": 7677,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression3",
+    "HASH16": 42014,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": -2,
+    "Stat2Value": 1,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression4",
+    "HASH16": 2474,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": -50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression5",
+    "HASH16": 13757,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 8,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Suppression6",
+    "HASH16": 45317,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword1",
+    "HASH16": 47595,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "melee_range_+_with_sword"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword2",
+    "HASH16": 47299,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 0,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword3",
+    "HASH16": 8018,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_frenzy_charge_on_hitting_unique_enemy_%"
+      ]
+    },
+    "Stat1Value": 8,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword4",
+    "HASH16": 23247,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "off_hand_accuracy_equal_to_main_hand_accuracy_while_wielding_sword"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword5",
+    "HASH16": 50922,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "sword_critical_strike_chance_+%",
+        "sword_critical_strike_multiplier_+"
+      ]
+    },
+    "Stat1Value": 120,
+    "Stat2Value": -20,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Sword6",
+    "HASH16": 54067,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem1",
+    "HASH16": 60050,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "totems_action_speed_cannot_be_modified_below_base"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem2",
+    "HASH16": 27718,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_summon_two_totems_%"
+      ]
+    },
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem3",
+    "HASH16": 12747,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_removed_from_your_nearest_totem_before_life_or_es_%"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem4",
+    "HASH16": 53005,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "totems_taunt_enemies_around_them_for_x_seconds_when_summoned"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem5",
+    "HASH16": 32279,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "increased_critical_strike_chance_buff_for_x_milliseconds_on_placing_a_totem"
+      ]
+    },
+    "Stat1Value": 4000,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Totem6",
+    "HASH16": 16950,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "ancestor_totem_buff_linger_time_ms"
+      ]
+    },
+    "Stat1Value": 3000,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap1",
+    "HASH16": 13257,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_throw_4_additional_traps_%"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap2",
+    "HASH16": 8298,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 0,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap3",
+    "HASH16": 50265,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "number_of_additional_traps_allowed"
+      ]
+    },
+    "Stat1Value": 5,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap4",
+    "HASH16": 20694,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "trap_trigger_radius_+%"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap5",
+    "HASH16": 763,
+    "Stats": [],
+    "Stat1Value": 30,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Trap6",
+    "HASH16": 43061,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand1",
+    "HASH16": 35582,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_chance_to_deal_triple_damage_%"
+      ]
+    },
+    "Stat1Value": 3,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand2",
+    "HASH16": 27095,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_to_rare_and_unique_enemies"
+      ]
+    },
+    "Stat1Value": 40,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand3",
+    "HASH16": 31564,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "armour_+%_per_red_socket_on_main_hand_weapon",
+        "evasion_rating_+%_per_green_socket_on_main_hand_weapon"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 10,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand4",
+    "HASH16": 31038,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand5",
+    "HASH16": 1626,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "damage_+%_with_two_handed_weapons",
+        "attack_speed_+%"
+      ]
+    },
+    "Stat1Value": 60,
+    "Stat2Value": -10,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "TwoHand6",
+    "HASH16": 60246,
+    "Stats": [],
+    "Stat1Value": 0,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand1",
+    "HASH16": 16545,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "gain_power_charge_on_critical_strike_with_wands_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand2",
+    "HASH16": 26785,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "unnerve_for_4_seconds_on_hit_with_wands"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand3",
+    "HASH16": 42540,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand4",
+    "HASH16": 61352,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "additive_spell_damage_modifiers_apply_to_attack_damage_at_%_value_while_wielding_wand"
+      ]
+    },
+    "Stat1Value": 100,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand5",
+    "HASH16": 15133,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing",
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 50,
+    "Stat2Value": 50,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Wand6",
+    "HASH16": 63280,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "dummy_stat_display_nothing"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry1",
+    "HASH16": 14206,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "travel_skills_cannot_be_exerted"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry2",
+    "HASH16": 23021,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "restore_life_on_warcry_%"
+      ]
+    },
+    "Stat1Value": 15,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry3",
+    "HASH16": 60034,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "warcries_have_minimum_10_power"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry4",
+    "HASH16": 12916,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "warcries_debilitate_enemies_for_1_second"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry5",
+    "HASH16": 63994,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "remove_all_damaging_ailments_on_warcry"
+      ]
+    },
+    "Stat1Value": 1,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  },
+  {
+    "Id": "Warcry6",
+    "HASH16": 14032,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_gain_3_additional_exerted_attacks_%"
+      ]
+    },
+    "Stat1Value": 10,
+    "Stat2Value": 0,
+    "Stat3Value": 0
+  }
+]

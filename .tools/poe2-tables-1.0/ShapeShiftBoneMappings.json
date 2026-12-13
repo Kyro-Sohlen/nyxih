@@ -1,0 +1,1257 @@
+[
+  {
+    "Id": "root_jntBnd",
+    "_1": [
+      "root_jntBnd"
+    ],
+    "_2": [
+      "root_jntBnd"
+    ],
+    "_3": [
+      "root_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_camera_position",
+    "_1": [
+      "aux_camera_position",
+      "aux_animation_control_ratio"
+    ],
+    "_2": [
+      "aux_camera_position",
+      "aux_animation_control_ratio"
+    ],
+    "_3": [
+      "aux_camera_position",
+      "aux_animation_control_ratio"
+    ]
+  },
+  {
+    "Id": "aux_position",
+    "_1": [
+      "aux_position"
+    ],
+    "_2": [
+      "aux_position"
+    ],
+    "_3": [
+      "aux_position"
+    ]
+  },
+  {
+    "Id": "head_jntBnd",
+    "_1": [
+      "head_jntBnd",
+      "nose_jntBnd",
+      "L_ear_jntBnd",
+      "R_ear_jntBnd"
+    ],
+    "_2": [
+      "head_jntBnd",
+      "L_eye_jntBnd",
+      "L_top_eyelid_jntBnd",
+      "L_bot_eyelid_jntBnd",
+      "L_eye_membrane_jntBnd",
+      "R_eye_jntBnd",
+      "R_top_eyelid_jntBnd",
+      "R_bot_eyelid_jntBnd",
+      "R_eye_membrane_jntBnd"
+    ],
+    "_3": [
+      "head_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_Head_attachment",
+    "_1": [
+      "*head_jntBnd"
+    ],
+    "_2": [
+      "*head_jntBnd"
+    ],
+    "_3": [
+      "*head_jntBnd"
+    ]
+  },
+  {
+    "Id": "face_jntBnd",
+    "_1": [
+      "*head_jntBnd"
+    ],
+    "_2": [
+      "L_mouth_membrane_jntBnd",
+      "R_mouth_membrane_jntBnd",
+      "nose_jntBnd"
+    ],
+    "_3": [
+      "L_brow_jntBnd_1",
+      "L_brow_jntBnd_2",
+      "L_brow_jntBnd_3",
+      "R_brow_jntBnd_1",
+      "R_brow_jntBnd_2",
+      "R_brow_jntBnd_3",
+      "L_eye_jntBnd",
+      "R_eye_jntBnd",
+      "L_ear_jntBnd_1",
+      "L_ear_jntBnd_2",
+      "L_ear_jntBnd_3",
+      "R_ear_jntBnd_1",
+      "R_ear_jntBnd_2",
+      "R_ear_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "jaw_jntBnd",
+    "_1": [
+      "jaw_jntBnd_1",
+      "jaw_jntBnd_2",
+      "L_upper_lip_jntBnd",
+      "L_lip_jntBnd",
+      "L_mid_upper_lip_jntBnd",
+      "R_lip_jntBnd",
+      "R_mid_upper_lip_jntBnd",
+      "R_upper_lip_jntBnd",
+      "L_mid_lower_lip_jntBnd",
+      "R_mid_lower_lip_jntBnd",
+      "lower_lip_jntBnd"
+    ],
+    "_2": [
+      "jaw_jntBnd",
+      "tongue_jntBnd_1",
+      "tongue_jntBnd_2",
+      "tongue_jntBnd_3",
+      "tongue_jntBnd_4",
+      "tongue_jntBnd_5",
+      "tongue_jntBnd_6",
+      "tongue_jntBnd_7",
+      "tongue_jntBnd_8",
+      "tongue_jntBnd_9"
+    ],
+    "_3": [
+      "nose_jntBnd",
+      "L_snout_jntBnd",
+      "R_snout_jntBnd",
+      "tongue_jntBnd_1",
+      "tongue_jntBnd_2",
+      "tongue_jntBnd_3",
+      "tongue_jntBnd_4",
+      "tongue_jntBnd_5",
+      "jaw_jntBnd"
+    ]
+  },
+  {
+    "Id": "neck_jntBnd",
+    "_1": [
+      "neck_jntBnd",
+      "neck_mid_jntBnd",
+      "neck_fur_jntBnd"
+    ],
+    "_2": [
+      "neck_jntBnd_1",
+      "neck_jntBnd_2",
+      "neck_jntBnd_3",
+      "neck_jntBnd_4",
+      "neck_jntBnd_5",
+      "neck_jntBnd_6",
+      "neck_skin_jntBnd_1",
+      "neck_skin_jntBnd_2",
+      "neck_skin_jntBnd_3",
+      "neck_skin_jntBnd_4",
+      "neck_skin_jntBnd_5"
+    ],
+    "_3": [
+      "neck_jntBnd_1",
+      "neck_jntBnd_2",
+      "neck_jntBnd_3",
+      "neck_base_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_Back_attachment",
+    "_1": [
+      "*chest_jntBnd"
+    ],
+    "_2": [
+      "*chest_jntBnd"
+    ],
+    "_3": [
+      "*chest_jntBnd"
+    ]
+  },
+  {
+    "Id": "chest_jntBnd",
+    "_1": [
+      "chest_jntBnd",
+      "hump_jntBnd"
+    ],
+    "_2": [
+      "chest_jntBnd",
+      "diaphram_jntBnd"
+    ],
+    "_3": [
+      "chest_jntBnd",
+      "diaphragm_jntBnd",
+      "L_latissimus_jntBnd",
+      "R_latissimus_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_chest_jntBnd",
+    "_1": [
+      "L_chest_jntBnd"
+    ],
+    "_2": [
+      "*chest_jntBnd"
+    ],
+    "_3": [
+      "L_pectoralis_jntBnd"
+    ]
+  },
+  {
+    "Id": "phys_skinned_L_chest_jntBnd",
+    "_1": [
+      "*L_chest_jntBnd"
+    ],
+    "_2": [
+      "*chest_jntBnd"
+    ],
+    "_3": [
+      "*chest_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_chest_jntBnd",
+    "_1": [
+      "R_chest_jntBnd"
+    ],
+    "_2": [
+      "*chest_jntBnd"
+    ],
+    "_3": [
+      "R_pectoralis_jntBnd"
+    ]
+  },
+  {
+    "Id": "phys_skinned_R_chest_jntBnd",
+    "_1": [
+      "*R_chest_jntBnd"
+    ],
+    "_2": [
+      "*chest_jntBnd"
+    ],
+    "_3": [
+      "*chest_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_clavicle_jntBnd",
+    "_1": [
+      "L_clavicle_jntBnd"
+    ],
+    "_2": [
+      "L_clavicle_jntBnd",
+      "L_scalpula_jntBnd"
+    ],
+    "_3": [
+      "L_clavicle_jntBnd",
+      "L_scalpula_jntBnd",
+      "L_trapezius_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_shoulder_jntBnd",
+    "_1": [
+      "L_shoulder_jntBnd",
+      "L_shoulderblade_jntBnd"
+    ],
+    "_2": [
+      "L_shoulder_jntBnd",
+      "L_wing_base_jntBnd"
+    ],
+    "_3": [
+      "L_shoulder_jntBnd",
+      "L_deltoid_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_shoulder_attachment_jntBnd",
+    "_1": [
+      "*L_shoulder_jntBnd"
+    ],
+    "_2": [
+      "*L_shoulder_jntBnd"
+    ],
+    "_3": [
+      "*L_shoulder_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_upperArm_attachment_jntBnd",
+    "_1": [
+      "*L_shoulder_cTwist_jntBnd_1"
+    ],
+    "_2": [
+      "*L_shoulder_cTwist_jntBnd_1"
+    ],
+    "_3": [
+      "*L_shoulder_cTwist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_shoulder_cTwist_jntBnd_1",
+    "_1": [
+      "L_shoulder_cTwist_jntBnd_1",
+      "L_bicep_jntBnd"
+    ],
+    "_2": [
+      "L_shoulder_cTwist_jntBnd_1",
+      "phys_skinned_L_membrane_jntBnd_01",
+      "phys_skinned_L_membrane_jntBnd_02"
+    ],
+    "_3": [
+      "L_shoulder_cTwist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_elbow_jntBnd",
+    "_1": [
+      "L_elbow_jntBnd"
+    ],
+    "_2": [
+      "L_elbow_jntBnd"
+    ],
+    "_3": [
+      "L_elbow_jntBnd",
+      "L_elbow_tip_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_elbow_attachment_jntBnd",
+    "_1": [
+      "*L_elbow_jntBnd"
+    ],
+    "_2": [
+      "*L_elbow_jntBnd"
+    ],
+    "_3": [
+      "*L_elbow_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_elbow_Twist_jntBnd_1",
+    "_1": [
+      "L_elbow_Twist_jntBnd_1"
+    ],
+    "_2": [
+      "L_elbow_Twist_jntBnd_1",
+      "L_elbow_F_membrane_jntBnd",
+      "L_elbow_spike_jntBnd_1"
+    ],
+    "_3": [
+      "L_elbow_Twist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_elbow_Twist_jntBnd_2",
+    "_1": [
+      "L_elbow_Twist_jntBnd_2"
+    ],
+    "_2": [
+      "L_elbow_Twist_jntBnd_2",
+      "L_elbow_spike_jntBnd_2"
+    ],
+    "_3": [
+      "L_elbow_Twist_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_elbow_Twist_jntBnd_3",
+    "_1": [
+      "L_elbow_Twist_jntBnd_3"
+    ],
+    "_2": [
+      "L_elbow_Twist_jntBnd_3"
+    ],
+    "_3": [
+      "L_elbow_Twist_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "L_wrist_jntBnd",
+    "_1": [
+      "L_wrist_jntBnd"
+    ],
+    "_2": [
+      "L_wrist_jntBnd"
+    ],
+    "_3": [
+      "L_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_L_Weapon_attachment_jntBnd",
+    "_1": [
+      "*L_wrist_jntBnd"
+    ],
+    "_2": [
+      "L_Weapon"
+    ],
+    "_3": [
+      "*L_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_L_Weapon_attachment_jntBnd_02",
+    "_1": [
+      "*L_wrist_jntBnd"
+    ],
+    "_2": [
+      "*L_Weapon"
+    ],
+    "_3": [
+      "*L_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_thumb_1_jntBnd_1",
+    "_1": [
+      "*L_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "L_thumb_1_jntBnd_1"
+    ],
+    "_3": [
+      "L_thumb_1_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_thumb_1_jntBnd_2",
+    "_1": [
+      "L_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "L_thumb_1_jntBnd_2"
+    ],
+    "_3": [
+      "L_thumb_1_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_thumb_1_jntBnd_3",
+    "_1": [
+      "*L_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "L_thumb_1_jntBnd_3",
+      "L_finger_1_jntBnd_4"
+    ],
+    "_3": [
+      "L_thumb_1_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "L_finger_1_jntBnd_1",
+    "_1": [
+      "*L_finger_jntBnd_1"
+    ],
+    "_2": [
+      "L_finger_1_jntBnd_1",
+      "phys_skinned_L_membrane_jntBnd_09"
+    ],
+    "_3": [
+      "L_finger_1_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_finger_1_jntBnd_2",
+    "_1": [
+      "L_finger_jntBnd_1"
+    ],
+    "_2": [
+      "L_finger_1_jntBnd_2",
+      "phys_skinned_L_membrane_jntBnd_10"
+    ],
+    "_3": [
+      "L_finger_1_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_finger_1_jntBnd_3",
+    "_1": [
+      "*L_finger_jntBnd_1"
+    ],
+    "_2": [
+      "L_finger_1_jntBnd_3",
+      "phys_skinned_L_membrane_jntBnd_11"
+    ],
+    "_3": [
+      "L_finger_1_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "L_finger_2_jntBnd_1",
+    "_1": [
+      "*L_finger_jntBnd_2"
+    ],
+    "_2": [
+      "L_finger_2_jntBnd_1",
+      "phys_skinned_L_membrane_jntBnd_06"
+    ],
+    "_3": [
+      "L_finger_2_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_finger_2_jntBnd_2",
+    "_1": [
+      "L_finger_jntBnd_2"
+    ],
+    "_2": [
+      "L_finger_2_jntBnd_2",
+      "phys_skinned_L_membrane_jntBnd_07"
+    ],
+    "_3": [
+      "L_finger_2_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_finger_2_jntBnd_3",
+    "_1": [
+      "*L_finger_jntBnd_2"
+    ],
+    "_2": [
+      "L_finger_2_jntBnd_3"
+    ],
+    "_3": [
+      "L_finger_2_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "L_finger_3_jntBnd_1",
+    "_1": [
+      "*L_finger_jntBnd_3"
+    ],
+    "_2": [
+      "L_finger_3_jntBnd_1",
+      "phys_skinned_L_membrane_jntBnd_03"
+    ],
+    "_3": [
+      "L_finger_3_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_finger_3_jntBnd_2",
+    "_1": [
+      "L_finger_jntBnd_3"
+    ],
+    "_2": [
+      "L_finger_3_jntBnd_2",
+      "phys_skinned_L_membrane_jntBnd_04"
+    ],
+    "_3": [
+      "L_finger_3_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_finger_3_jntBnd_3",
+    "_1": [
+      "*L_finger_jntBnd_3"
+    ],
+    "_2": [
+      "L_finger_3_jntBnd_3",
+      "phys_skinned_L_membrane_jntBnd_05"
+    ],
+    "_3": [
+      "L_finger_3_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "L_finger_4_jntBnd_1",
+    "_1": [
+      "*L_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*L_finger_3_jntBnd_1"
+    ],
+    "_3": [
+      "L_finger_4_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "L_finger_4_jntBnd_2",
+    "_1": [
+      "L_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*L_finger_3_jntBnd_2"
+    ],
+    "_3": [
+      "L_finger_4_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "L_finger_4_jntBnd_3",
+    "_1": [
+      "*L_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*L_finger_3_jntBnd_3"
+    ],
+    "_3": [
+      "L_finger_4_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_clavicle_jntBnd",
+    "_1": [
+      "R_clavicle_jntBnd"
+    ],
+    "_2": [
+      "R_clavicle_jntBnd",
+      "R_scalpula_jntBnd"
+    ],
+    "_3": [
+      "R_clavicle_jntBnd",
+      "R_scalpula_jntBnd",
+      "R_trapezius_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_shoulder_jntBnd",
+    "_1": [
+      "R_shoulder_jntBnd",
+      "R_shoulderblade_jntBnd"
+    ],
+    "_2": [
+      "R_shoulder_jntBnd",
+      "R_wing_base_jntBnd"
+    ],
+    "_3": [
+      "R_shoulder_jntBnd",
+      "R_deltoid_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_shoulder_attachment_jntBnd",
+    "_1": [
+      "*R_shoulder_jntBnd"
+    ],
+    "_2": [
+      "*R_shoulder_jntBnd"
+    ],
+    "_3": [
+      "*R_shoulder_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_upperArm_attachment_jntBnd",
+    "_1": [
+      "*R_shoulder_cTwist_jntBnd_1"
+    ],
+    "_2": [
+      "*R_shoulder_cTwist_jntBnd_1"
+    ],
+    "_3": [
+      "*R_shoulder_cTwist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_shoulder_cTwist_jntBnd_1",
+    "_1": [
+      "R_shoulder_cTwist_jntBnd_1",
+      "R_bicep_jntBnd"
+    ],
+    "_2": [
+      "R_shoulder_cTwist_jntBnd_1",
+      "phys_skinned_R_membrane_jntBnd_01",
+      "phys_skinned_R_membrane_jntBnd_02"
+    ],
+    "_3": [
+      "R_shoulder_cTwist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_elbow_jntBnd",
+    "_1": [
+      "R_elbow_jntBnd"
+    ],
+    "_2": [
+      "R_elbow_jntBnd"
+    ],
+    "_3": [
+      "R_elbow_jntBnd",
+      "R_elbow_tip_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_elbow_attachment_jntBnd",
+    "_1": [
+      "*R_elbow_jntBnd"
+    ],
+    "_2": [
+      "*R_elbow_jntBnd"
+    ],
+    "_3": [
+      "*R_elbow_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_elbow_Twist_jntBnd_1",
+    "_1": [
+      "R_elbow_Twist_jntBnd_1"
+    ],
+    "_2": [
+      "R_elbow_Twist_jntBnd_1",
+      "R_elbow_F_membrane_jntBnd",
+      "R_elbow_spike_jntBnd_1"
+    ],
+    "_3": [
+      "R_elbow_Twist_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_elbow_Twist_jntBnd_2",
+    "_1": [
+      "R_elbow_Twist_jntBnd_2"
+    ],
+    "_2": [
+      "R_elbow_Twist_jntBnd_2",
+      "R_elbow_spike_jntBnd_2"
+    ],
+    "_3": [
+      "R_elbow_Twist_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_elbow_Twist_jntBnd_3",
+    "_1": [
+      "R_elbow_Twist_jntBnd_3"
+    ],
+    "_2": [
+      "R_elbow_Twist_jntBnd_3"
+    ],
+    "_3": [
+      "R_elbow_Twist_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_wrist_jntBnd",
+    "_1": [
+      "R_wrist_jntBnd"
+    ],
+    "_2": [
+      "R_wrist_jntBnd"
+    ],
+    "_3": [
+      "R_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_R_Weapon_attachment_jntBnd",
+    "_1": [
+      "*R_wrist_jntBnd"
+    ],
+    "_2": [
+      "R_Weapon"
+    ],
+    "_3": [
+      "*R_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_R_Weapon_attachment_jntBnd_02",
+    "_1": [
+      "*R_wrist_jntBnd"
+    ],
+    "_2": [
+      "*R_Weapon"
+    ],
+    "_3": [
+      "*R_wrist_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_thumb_1_jntBnd_1",
+    "_1": [
+      "*R_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "R_thumb_1_jntBnd_1"
+    ],
+    "_3": [
+      "R_thumb_1_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_thumb_1_jntBnd_2",
+    "_1": [
+      "R_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "R_thumb_1_jntBnd_2"
+    ],
+    "_3": [
+      "R_thumb_1_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_thumb_1_jntBnd_3",
+    "_1": [
+      "*R_thumb_jntBnd_5"
+    ],
+    "_2": [
+      "R_thumb_1_jntBnd_3",
+      "R_finger_1_jntBnd_4"
+    ],
+    "_3": [
+      "R_thumb_1_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_finger_1_jntBnd_1",
+    "_1": [
+      "*R_finger_jntBnd_1"
+    ],
+    "_2": [
+      "R_finger_1_jntBnd_1",
+      "phys_skinned_R_membrane_jntBnd_09"
+    ],
+    "_3": [
+      "R_finger_1_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_finger_1_jntBnd_2",
+    "_1": [
+      "R_finger_jntBnd_1"
+    ],
+    "_2": [
+      "R_finger_1_jntBnd_2",
+      "phys_skinned_R_membrane_jntBnd_10"
+    ],
+    "_3": [
+      "R_finger_1_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_finger_1_jntBnd_3",
+    "_1": [
+      "*R_finger_jntBnd_1"
+    ],
+    "_2": [
+      "R_finger_1_jntBnd_3",
+      "phys_skinned_R_membrane_jntBnd_11"
+    ],
+    "_3": [
+      "R_finger_1_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_finger_2_jntBnd_1",
+    "_1": [
+      "*R_finger_jntBnd_2"
+    ],
+    "_2": [
+      "R_finger_2_jntBnd_1",
+      "phys_skinned_R_membrane_jntBnd_06"
+    ],
+    "_3": [
+      "R_finger_2_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_finger_2_jntBnd_2",
+    "_1": [
+      "R_finger_jntBnd_2"
+    ],
+    "_2": [
+      "R_finger_2_jntBnd_2",
+      "phys_skinned_R_membrane_jntBnd_07"
+    ],
+    "_3": [
+      "R_finger_2_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_finger_2_jntBnd_3",
+    "_1": [
+      "*R_finger_jntBnd_2"
+    ],
+    "_2": [
+      "R_finger_2_jntBnd_3"
+    ],
+    "_3": [
+      "R_finger_2_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_finger_3_jntBnd_1",
+    "_1": [
+      "*R_finger_jntBnd_3"
+    ],
+    "_2": [
+      "R_finger_3_jntBnd_1",
+      "phys_skinned_R_membrane_jntBnd_03"
+    ],
+    "_3": [
+      "R_finger_3_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_finger_3_jntBnd_2",
+    "_1": [
+      "R_finger_jntBnd_3"
+    ],
+    "_2": [
+      "R_finger_3_jntBnd_2",
+      "phys_skinned_R_membrane_jntBnd_04"
+    ],
+    "_3": [
+      "R_finger_3_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_finger_3_jntBnd_3",
+    "_1": [
+      "*R_finger_jntBnd_3"
+    ],
+    "_2": [
+      "R_finger_3_jntBnd_3",
+      "phys_skinned_R_membrane_jntBnd_05"
+    ],
+    "_3": [
+      "R_finger_3_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "R_finger_4_jntBnd_1",
+    "_1": [
+      "*R_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*R_finger_3_jntBnd_1"
+    ],
+    "_3": [
+      "R_finger_4_jntBnd_1"
+    ]
+  },
+  {
+    "Id": "R_finger_4_jntBnd_2",
+    "_1": [
+      "R_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*R_finger_3_jntBnd_2"
+    ],
+    "_3": [
+      "R_finger_4_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_finger_4_jntBnd_3",
+    "_1": [
+      "*R_finger_jntBnd_4"
+    ],
+    "_2": [
+      "*R_finger_3_jntBnd_3"
+    ],
+    "_3": [
+      "R_finger_4_jntBnd_3"
+    ]
+  },
+  {
+    "Id": "spine_2_jntBnd",
+    "_1": [
+      "spine_2_jntBnd"
+    ],
+    "_2": [
+      "spine_2_jntBnd"
+    ],
+    "_3": [
+      "spine_2_jntBnd"
+    ]
+  },
+  {
+    "Id": "spine_1_jntBnd",
+    "_1": [
+      "spine_1_jntBnd",
+      "belly_jntBnd"
+    ],
+    "_2": [
+      "spine_1_jntBnd"
+    ],
+    "_3": [
+      "spine_1_jntBnd"
+    ]
+  },
+  {
+    "Id": "hip_jntBnd",
+    "_1": [
+      "hip_jntBnd",
+      "butt_jntBnd",
+      "tail_jntBnd",
+      "phys_tail_long_jntBnd_01",
+      "phys_tail_long_jntBnd_02",
+      "phys_tail_long_jntBnd_03",
+      "phys_tail_long_jntBnd_04",
+      "phys_tail_long_jntBnd_05",
+      "phys_tail_long_jntBnd_06",
+      "phys_tail_long_jntBnd_07",
+      "phys_tail_long_jntBnd_08",
+      "phys_tail_long_jntBnd_09",
+      "phys_tail_long_jntBnd_10",
+      "phys_tail_long_jntBnd_11",
+      "phys_tail_long_jntBnd_12",
+      "phys_tail_long_jntBnd_13",
+      "phys_tail_long_jntBnd_14",
+      "phys_tail_long_jntBnd_15"
+    ],
+    "_2": [
+      "hip_jntBnd",
+      "phys_skinned_tail_jntBnd_01",
+      "phys_skinned_tail_jntBnd_02",
+      "phys_skinned_tail_jntBnd_03",
+      "phys_skinned_tail_jntBnd_04",
+      "phys_skinned_tail_jntBnd_05",
+      "phys_skinned_tail_jntBnd_06",
+      "phys_skinned_tail_jntBnd_07",
+      "phys_skinned_tail_jntBnd_08",
+      "phys_skinned_tail_jntBnd_09",
+      "phys_skinned_tail_jntBnd_10",
+      "phys_skinned_tail_jntBnd_11",
+      "phys_skinned_tail_jntBnd_12",
+      "phys_skinned_tail_jntBnd_13",
+      "phys_skinned_tail_jntBnd_14"
+    ],
+    "_3": [
+      "hip_jntBnd",
+      "phys_tri_tail_jntBnd_1",
+      "phys_tri_tail_jntBnd_2",
+      "phys_tri_tail_jntBnd_3",
+      "phys_tri_tail_jntBnd_4",
+      "phys_tri_tail_jntBnd_5",
+      "phys_tri_tail_jntBnd_6",
+      "phys_tri_long_tail_1_jntBnd",
+      "phys_tri_long_tail_2_jntBnd",
+      "phys_tri_long_tail_3_jntBnd",
+      "phys_tri_long_tail_4_jntBnd",
+      "phys_tri_long_tail_5_jntBnd",
+      "phys_tri_long_tail_6_jntBnd",
+      "phys_tri_long_tail_7_jntBnd",
+      "phys_tri_long_tail_8_jntBnd",
+      "phys_tri_long_tail_9_jntBnd",
+      "phys_tri_long_tail_10_jntBnd",
+      "phys_tri_long_tail_11_jntBnd",
+      "phys_tri_long_tail_12_jntBnd",
+      "phys_tri_long_tail_13_jntBnd",
+      "phys_tri_long_tail_14_jntBnd",
+      "phys_tri_long_tail_15_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_thigh_jntBnd",
+    "_1": [
+      "L_thigh_jntBnd",
+      "L_butt_jntBnd"
+    ],
+    "_2": [
+      "L_thigh_jntBnd"
+    ],
+    "_3": [
+      "L_thigh_jntBnd",
+      "L_butt_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_knee_jntBnd",
+    "_1": [
+      "L_knee_jntBnd"
+    ],
+    "_2": [
+      "L_knee_jntBnd"
+    ],
+    "_3": [
+      "L_knee_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_knee_attachment_jntBnd",
+    "_1": [
+      "*L_knee_jntBnd"
+    ],
+    "_2": [
+      "*L_knee_jntBnd"
+    ],
+    "_3": [
+      "*L_knee_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_ankle_jntBnd",
+    "_1": [
+      "L_ankle_jntBnd"
+    ],
+    "_2": [
+      "L_ankle_jntBnd"
+    ],
+    "_3": [
+      "L_ankle_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_foot_jntBnd",
+    "_1": [
+      "L_foot_jntBnd"
+    ],
+    "_2": [
+      "L_foot_jntBnd"
+    ],
+    "_3": [
+      "L_foot_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_L_foot_attachment",
+    "_1": [
+      "*L_foot_jntBnd"
+    ],
+    "_2": [
+      "*L_foot_jntBnd"
+    ],
+    "_3": [
+      "*L_foot_jntBnd"
+    ]
+  },
+  {
+    "Id": "L_toe_jntBnd",
+    "_1": [
+      "*L_foot_jntBnd"
+    ],
+    "_2": [
+      "L_toe_jntBnd",
+      "L_inner_toe_jntBnd_1",
+      "L_inner_toe_jntBnd_2",
+      "L_inner_toe_jntBnd_3",
+      "L_mid_toe_jntBnd_1",
+      "L_mid_toe_jntBnd_2",
+      "L_mid_toe_jntBnd_3",
+      "L_outer_toe_jntBnd_1",
+      "L_outer_toe_jntBnd_2",
+      "L_outer_toe_jntBnd_3"
+    ],
+    "_3": [
+      "L_toe_jntBnd",
+      "L_toe_1_jntBnd_1",
+      "L_toe_1_jntBnd_2",
+      "L_toe_2_jntBnd_1",
+      "L_toe_2_jntBnd_2",
+      "L_toe_3_jntBnd_1",
+      "L_toe_3_jntBnd_2",
+      "L_toe_4_jntBnd_1",
+      "L_toe_4_jntBnd_2"
+    ]
+  },
+  {
+    "Id": "R_thigh_jntBnd",
+    "_1": [
+      "R_thigh_jntBnd",
+      "R_butt_jntBnd"
+    ],
+    "_2": [
+      "R_thigh_jntBnd"
+    ],
+    "_3": [
+      "R_thigh_jntBnd",
+      "R_butt_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_knee_jntBnd",
+    "_1": [
+      "R_knee_jntBnd"
+    ],
+    "_2": [
+      "R_knee_jntBnd"
+    ],
+    "_3": [
+      "R_knee_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_knee_attachment_jntBnd",
+    "_1": [
+      "*R_knee_jntBnd"
+    ],
+    "_2": [
+      "*R_knee_jntBnd"
+    ],
+    "_3": [
+      "*R_knee_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_ankle_jntBnd",
+    "_1": [
+      "R_ankle_jntBnd"
+    ],
+    "_2": [
+      "R_ankle_jntBnd"
+    ],
+    "_3": [
+      "R_ankle_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_foot_jntBnd",
+    "_1": [
+      "R_foot_jntBnd"
+    ],
+    "_2": [
+      "R_foot_jntBnd"
+    ],
+    "_3": [
+      "R_foot_jntBnd"
+    ]
+  },
+  {
+    "Id": "aux_R_foot_attachment",
+    "_1": [
+      "*R_foot_jntBnd"
+    ],
+    "_2": [
+      "*R_foot_jntBnd"
+    ],
+    "_3": [
+      "*R_foot_jntBnd"
+    ]
+  },
+  {
+    "Id": "R_toe_jntBnd",
+    "_1": [
+      "*R_foot_jntBnd"
+    ],
+    "_2": [
+      "R_toe_jntBnd",
+      "R_inner_toe_jntBnd_1",
+      "R_inner_toe_jntBnd_2",
+      "R_inner_toe_jntBnd_3",
+      "R_mid_toe_jntBnd_1",
+      "R_mid_toe_jntBnd_2",
+      "R_mid_toe_jntBnd_3",
+      "R_outer_toe_jntBnd_1",
+      "R_outer_toe_jntBnd_2",
+      "R_outer_toe_jntBnd_3"
+    ],
+    "_3": [
+      "R_toe_jntBnd",
+      "R_toe_1_jntBnd_1",
+      "R_toe_1_jntBnd_2",
+      "R_toe_2_jntBnd_1",
+      "R_toe_2_jntBnd_2",
+      "R_toe_3_jntBnd_1",
+      "R_toe_3_jntBnd_2",
+      "R_toe_4_jntBnd_1",
+      "R_toe_4_jntBnd_2"
+    ]
+  }
+]

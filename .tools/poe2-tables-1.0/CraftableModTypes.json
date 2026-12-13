@@ -1,0 +1,1409 @@
+[
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "Strength"
+    },
+    "HASH16": 22335
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "Dexterity"
+    },
+    "HASH16": 53708
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "Intelligence"
+    },
+    "HASH16": 38728
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AllAttributes"
+    },
+    "HASH16": 42784
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "FireResistance"
+    },
+    "HASH16": 24751
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ColdResistance"
+    },
+    "HASH16": 6108
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightningResistance"
+    },
+    "HASH16": 25895
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AllResistances"
+    },
+    "HASH16": 57399
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAllResistances"
+    },
+    "HASH16": 44244
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ChaosResistance"
+    },
+    "HASH16": 54912
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedLife"
+    },
+    "HASH16": 31066
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumLifeIncreasePercent"
+    },
+    "HASH16": 48581
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedMana"
+    },
+    "HASH16": 549
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumManaIncreasePercent"
+    },
+    "HASH16": 38023
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "PhysicalDamageReductionRating"
+    },
+    "HASH16": 19840
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "EvasionRating"
+    },
+    "HASH16": 62727
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "EnergyShield"
+    },
+    "HASH16": 7224
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalPhysicalDamageReductionRatingPercent"
+    },
+    "HASH16": 64186
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalEvasionRatingPercent"
+    },
+    "HASH16": 49969
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalEnergyShieldPercent"
+    },
+    "HASH16": 56498
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalPhysicalDamageReductionRating"
+    },
+    "HASH16": 44820
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEvasionRating"
+    },
+    "HASH16": 42008
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEnergyShield"
+    },
+    "HASH16": 13379
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalBaseArmourAndEvasionRating"
+    },
+    "HASH16": 43788
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalBaseArmourAndEnergyShield"
+    },
+    "HASH16": 52965
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalBaseEvasionRatingAndEnergyShield"
+    },
+    "HASH16": 42009
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalPhysicalDamageReductionRatingPercent"
+    },
+    "HASH16": 34404
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEvasionRatingIncreasePercent"
+    },
+    "HASH16": 11451
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEnergyShieldPercent"
+    },
+    "HASH16": 62113
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalArmourAndEvasion"
+    },
+    "HASH16": 64233
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalArmourAndEnergyShield"
+    },
+    "HASH16": 55240
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEvasionAndEnergyShield"
+    },
+    "HASH16": 3668
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalArmourAndStunThreshold"
+    },
+    "HASH16": 45125
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEvasionAndStunThreshold"
+    },
+    "HASH16": 55444
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEnergyShieldAndStunThreshold"
+    },
+    "HASH16": 14712
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalArmourAndEvasionAndStunThreshold"
+    },
+    "HASH16": 62322
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalArmourAndEnergyShieldAndStunThreshold"
+    },
+    "HASH16": 32235
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalEvasionAndEnergyShieldAndStunThreshold"
+    },
+    "HASH16": 20928
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndLife"
+    },
+    "HASH16": 18797
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndLife"
+    },
+    "HASH16": 28205
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEnergyShieldAndLife"
+    },
+    "HASH16": 20417
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEvasionAndLife"
+    },
+    "HASH16": 43109
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEnergyShieldAndLife"
+    },
+    "HASH16": 46591
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndEnergyShieldAndLife"
+    },
+    "HASH16": 30472
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndMana"
+    },
+    "HASH16": 19427
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndMana"
+    },
+    "HASH16": 42489
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEnergyShieldAndMana"
+    },
+    "HASH16": 40033
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEvasionAndMana"
+    },
+    "HASH16": 29129
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEnergyShieldAndMana"
+    },
+    "HASH16": 9749
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndEnergyShieldAndMana"
+    },
+    "HASH16": 22210
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndBase"
+    },
+    "HASH16": 47404
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndBase"
+    },
+    "HASH16": 39398
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEnergyShieldAndBase"
+    },
+    "HASH16": 1671
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEvasionAndBase"
+    },
+    "HASH16": 28685
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedArmourAndEnergyShieldAndBase"
+    },
+    "HASH16": 41693
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedEvasionAndEnergyShieldAndBase"
+    },
+    "HASH16": 4528
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalAttributeRequirements"
+    },
+    "HASH16": 30086
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "StunThreshold"
+    },
+    "HASH16": 492
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MovementVelocity"
+    },
+    "HASH16": 13054
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ThornsPhysicalDamage"
+    },
+    "HASH16": 2860
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "EnergyShieldRegeneration"
+    },
+    "HASH16": 60059
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "EnergyShieldDelay"
+    },
+    "HASH16": 22336
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ArmourAppliesToElementalDamage"
+    },
+    "HASH16": 63045
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "EvasionAppliesToDeflection"
+    },
+    "HASH16": 40109
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "PhysicalDamage"
+    },
+    "HASH16": 36507
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "FireDamage"
+    },
+    "HASH16": 10329
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ColdDamage"
+    },
+    "HASH16": 56525
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightningDamage"
+    },
+    "HASH16": 32151
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalPhysicalDamage"
+    },
+    "HASH16": 14570
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalPhysicalDamageTwoHanded"
+    },
+    "HASH16": 60527
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalFireDamage"
+    },
+    "HASH16": 15771
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalFireDamageTwoHand"
+    },
+    "HASH16": 43956
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalColdDamage"
+    },
+    "HASH16": 17684
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalColdDamageTwoHand"
+    },
+    "HASH16": 1482
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalLightningDamage"
+    },
+    "HASH16": 24710
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalLightningDamageTwoHand"
+    },
+    "HASH16": 52345
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAddedPhysicalDamage"
+    },
+    "HASH16": 60619
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAddedFireDamage"
+    },
+    "HASH16": 42808
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAddedColdDamage"
+    },
+    "HASH16": 32400
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAddedLightningDamage"
+    },
+    "HASH16": 4633
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalPhysicalDamagePercent"
+    },
+    "HASH16": 36909
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedPhysicalDamagePercentAndAccuracyRating"
+    },
+    "HASH16": 41093
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceAllDamage"
+    },
+    "HASH16": 36251
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "WeaponSpellDamage"
+    },
+    "HASH16": 2038
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "WeaponSpellDamageAndMana"
+    },
+    "HASH16": 34587
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "FireDamageWeaponPrefix"
+    },
+    "HASH16": 63413
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ColdDamageWeaponPrefix"
+    },
+    "HASH16": 16926
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightningDamageWeaponPrefix"
+    },
+    "HASH16": 14650
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ChaosDamageWeaponPrefix"
+    },
+    "HASH16": 27284
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "PhysicalSpellDamageWeaponPrefix"
+    },
+    "HASH16": 59967
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapDamageOnWeapon"
+    },
+    "HASH16": 57302
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "WeaponTrapDamageAndMana"
+    },
+    "HASH16": 29560
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseSpellSkillGemLevel"
+    },
+    "HASH16": 46276
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseFireSpellSkillGemLevel"
+    },
+    "HASH16": 7066
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseColdSpellSkillGemLevel"
+    },
+    "HASH16": 43593
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseLightningSpellSkillGemLevel"
+    },
+    "HASH16": 36640
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseChaosSpellSkillGemLevel"
+    },
+    "HASH16": 41605
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreasePhysicalSpellSkillGemLevel"
+    },
+    "HASH16": 59613
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseMinionSpellSkillGemLevel"
+    },
+    "HASH16": 29808
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseTrapSkillGemLevel"
+    },
+    "HASH16": 15945
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseMeleeSkillGemLevel"
+    },
+    "HASH16": 25845
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseProjectileSkillGemLevel"
+    },
+    "HASH16": 16925
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 37562
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseFireSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 49840
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseColdSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 33268
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseLightningSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 27172
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseChaosSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 45059
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreasePhysicalSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 27350
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseMinionSpellSkillGemLevelWeapon"
+    },
+    "HASH16": 38632
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseTrapSkillGemLevelWeapon"
+    },
+    "HASH16": 62281
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseMeleeSkillGemLevelWeapon"
+    },
+    "HASH16": 59912
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "GlobalIncreaseProjectileSkillGemLevelWeapon"
+    },
+    "HASH16": 10795
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeRegeneration"
+    },
+    "HASH16": 13821
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceLifeRegeneration"
+    },
+    "HASH16": 12511
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ManaRegeneration"
+    },
+    "HASH16": 5667
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeLeechPermyriad"
+    },
+    "HASH16": 13844
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeLeechLocalPermyriad"
+    },
+    "HASH16": 23507
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ManaLeechPermyriad"
+    },
+    "HASH16": 52924
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ManaLeechLocalPermyriad"
+    },
+    "HASH16": 33237
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeGainedFromEnemyDeath"
+    },
+    "HASH16": 9844
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ManaGainedFromEnemyDeath"
+    },
+    "HASH16": 9475
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeGainPerTarget"
+    },
+    "HASH16": 22821
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LifeGainPerTargetLocal"
+    },
+    "HASH16": 45947
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedAttackSpeed"
+    },
+    "HASH16": 17494
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedAttackSpeed"
+    },
+    "HASH16": 36958
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceIncreasedAttackSpeed"
+    },
+    "HASH16": 23396
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedCastSpeed"
+    },
+    "HASH16": 32468
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceIncreasedCastSpeed"
+    },
+    "HASH16": 47430
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapThrowSpeed"
+    },
+    "HASH16": 64478
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedAccuracy"
+    },
+    "HASH16": 23116
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalAccuracyRating"
+    },
+    "HASH16": 65410
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceIncreasedAccuracy"
+    },
+    "HASH16": 63481
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "CriticalStrikeChance"
+    },
+    "HASH16": 38564
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalBaseCriticalStrikeChance"
+    },
+    "HASH16": 37613
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "SpellCriticalStrikeChance"
+    },
+    "HASH16": 55450
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AttackCriticalStrikeChance"
+    },
+    "HASH16": 18691
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapCriticalStrikeChance"
+    },
+    "HASH16": 21370
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceCriticalStrikeChance"
+    },
+    "HASH16": 44072
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "CriticalStrikeMultiplier"
+    },
+    "HASH16": 63217
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalCriticalStrikeMultiplier"
+    },
+    "HASH16": 8895
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "SpellCriticalStrikeMultiplier"
+    },
+    "HASH16": 30503
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AttackCriticalStrikeMultiplier"
+    },
+    "HASH16": 42788
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapCriticalStrikeMultiplier"
+    },
+    "HASH16": 61743
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AlliesInPresenceCriticalStrikeMultiplier"
+    },
+    "HASH16": 2264
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ItemFoundRarityIncrease"
+    },
+    "HASH16": 20842
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ItemFoundRarityIncreasePrefix"
+    },
+    "HASH16": 37022
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightRadiusAndAccuracy"
+    },
+    "HASH16": 23935
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalLightRadiusAndAccuracy"
+    },
+    "HASH16": 11486
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightRadiusAndManaRegeneration"
+    },
+    "HASH16": 28349
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedShieldBlockPercentage"
+    },
+    "HASH16": 63501
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedBlockPercentage"
+    },
+    "HASH16": 36121
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedShieldBlockPercentageAndStunThreshold"
+    },
+    "HASH16": 13616
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BaseSpirit"
+    },
+    "HASH16": 48615
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedSpiritPercent"
+    },
+    "HASH16": 14336
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalIncreasedSpiritAndMana"
+    },
+    "HASH16": 15731
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedBleedDuration"
+    },
+    "HASH16": 14557
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedPoisonDuration"
+    },
+    "HASH16": 49994
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedBurnDuration"
+    },
+    "HASH16": 14098
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedShockDuration"
+    },
+    "HASH16": 35260
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedChillDuration"
+    },
+    "HASH16": 53599
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedFreezeDuration"
+    },
+    "HASH16": 44575
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedExtraDamageFromCrits"
+    },
+    "HASH16": 21944
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ReducedPhysicalDamageTaken"
+    },
+    "HASH16": 56013
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumFireResist"
+    },
+    "HASH16": 1990
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumColdResist"
+    },
+    "HASH16": 11353
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumLightningResistance"
+    },
+    "HASH16": 51913
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumChaosResistance"
+    },
+    "HASH16": 8675
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MaximumElementalResistance"
+    },
+    "HASH16": 37348
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AdditionalArrows"
+    },
+    "HASH16": 25250
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AdditionalAmmo"
+    },
+    "HASH16": 992
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltFlaskLifeRecoveryRate"
+    },
+    "HASH16": 57032
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltFlaskManaRecoveryRate"
+    },
+    "HASH16": 34393
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltIncreasedCharmDuration"
+    },
+    "HASH16": 50847
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltIncreasedFlaskChargesGained"
+    },
+    "HASH16": 553
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltReducedFlaskChargesUsed"
+    },
+    "HASH16": 2771
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltIncreasedCharmChargesGained"
+    },
+    "HASH16": 11126
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "BeltReducedCharmChargesUsed"
+    },
+    "HASH16": 48057
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "AdditionalCharm"
+    },
+    "HASH16": 8898
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IgniteChanceIncrease"
+    },
+    "HASH16": 61225
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "FreezeDamageIncrease"
+    },
+    "HASH16": 25893
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ShockChanceIncrease"
+    },
+    "HASH16": 29482
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ProjectileSpeed"
+    },
+    "HASH16": 27965
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "DamageTakenGainedAsLife"
+    },
+    "HASH16": 32406
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "PercentDamageGoesToMana"
+    },
+    "HASH16": 60577
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalStunDuration"
+    },
+    "HASH16": 22608
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LocalStunDamageIncrease"
+    },
+    "HASH16": 27791
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "SpellDamage"
+    },
+    "HASH16": 65062
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "FireDamagePercentage"
+    },
+    "HASH16": 9108
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ColdDamagePercentage"
+    },
+    "HASH16": 36971
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "LightningDamagePercentage"
+    },
+    "HASH16": 39082
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedChaosDamage"
+    },
+    "HASH16": 46306
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "IncreasedWeaponElementalDamagePercent"
+    },
+    "HASH16": 49864
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "DamageGainedAsFire"
+    },
+    "HASH16": 6397
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "DamageGainedAsCold"
+    },
+    "HASH16": 45308
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "DamageGainedAsLightning"
+    },
+    "HASH16": 30482
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "DamageWithBowSkills"
+    },
+    "HASH16": 49755
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "ChanceToPierce"
+    },
+    "HASH16": 8637
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "PresenceRadius"
+    },
+    "HASH16": 2815
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "MinionLife"
+    },
+    "HASH16": 11665
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapTriggerRadius"
+    },
+    "HASH16": 52188
+  },
+  {
+    "ModType": {
+      "TableName": "ModType",
+      "Id": "TrapCascadeSpeed"
+    },
+    "HASH16": 19246
+  }
+]

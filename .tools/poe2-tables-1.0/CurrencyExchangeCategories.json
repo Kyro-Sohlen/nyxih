@@ -1,0 +1,226 @@
+[
+  {
+    "Id": "Currency",
+    "Name": "Currency"
+  },
+  {
+    "Id": "CurrencyQuality",
+    "Name": "Quality Currency"
+  },
+  {
+    "Id": "CurrencySockets",
+    "Name": "Jewellers' Currency"
+  },
+  {
+    "Id": "CurrencyIdentification",
+    "Name": "Identification Currency"
+  },
+  {
+    "Id": "Shards",
+    "Name": "Currency Shards"
+  },
+  {
+    "Id": "Fragments",
+    "Name": "Fragments"
+  },
+  {
+    "Id": "Ritual",
+    "Name": "Ritual"
+  },
+  {
+    "Id": "FragmentsUltimatum",
+    "Name": "Ultimatum Fragments"
+  },
+  {
+    "Id": "FragmentsPinnacle",
+    "Name": "Pinnacle Fragments"
+  },
+  {
+    "Id": "FragmentsVaultKey",
+    "Name": "Reliquary Keys"
+  },
+  {
+    "Id": "EssencesLesser",
+    "Name": "Lesser Essences"
+  },
+  {
+    "Id": "Essences",
+    "Name": "Essences"
+  },
+  {
+    "Id": "EssencesGreater",
+    "Name": "Greater Essences"
+  },
+  {
+    "Id": "EssencesPerfect",
+    "Name": "Perfect Essences"
+  },
+  {
+    "Id": "EssencesCorrupted",
+    "Name": "Corrupted Essences"
+  },
+  {
+    "Id": "Breach",
+    "Name": "Breach"
+  },
+  {
+    "Id": "BreachSplinters",
+    "Name": "Breach Splinters"
+  },
+  {
+    "Id": "BreachCatalyst",
+    "Name": "Catalysts"
+  },
+  {
+    "Id": "Delirium",
+    "Name": "Delirium"
+  },
+  {
+    "Id": "DeliriumSplinters",
+    "Name": "Simulacrum"
+  },
+  {
+    "Id": "DeliriumInstill",
+    "Name": "Liquid Emotions"
+  },
+  {
+    "Id": "DivinationCards",
+    "Name": "Divination Cards"
+  },
+  {
+    "Id": "DivinationCardsWeaponsArmour",
+    "Name": "Divination Cards Rewarding Weapons or Armour"
+  },
+  {
+    "Id": "DivinationCardsJewelleryJewels",
+    "Name": "Divination Cards Rewarding Jewellery or Jewels"
+  },
+  {
+    "Id": "DivinationCardsCurrency",
+    "Name": "Divination Cards Rewarding Currency"
+  },
+  {
+    "Id": "DivinationCardsGems",
+    "Name": "Divination Cards Rewarding Gems"
+  },
+  {
+    "Id": "DivinationCardsMapsFragments",
+    "Name": "Divination Cards Rewarding Maps or Fragments"
+  },
+  {
+    "Id": "DivinationCardsFlasks",
+    "Name": "Divination Cards Rewarding Flasks"
+  },
+  {
+    "Id": "DivinationCardsMisc",
+    "Name": "Other Divination Cards"
+  },
+  {
+    "Id": "Expedition",
+    "Name": "Expedition"
+  },
+  {
+    "Id": "ExpeditionArtifacts",
+    "Name": "Artifacts"
+  },
+  {
+    "Id": "Verisium",
+    "Name": "Verisium"
+  },
+  {
+    "Id": "Alloys",
+    "Name": "Alloys"
+  },
+  {
+    "Id": "Fluxes",
+    "Name": "Fluxes"
+  },
+  {
+    "Id": "StarlitOre",
+    "Name": "Starlit Ore"
+  },
+  {
+    "Id": "Popular",
+    "Name": "Popular"
+  },
+  {
+    "Id": "Owned",
+    "Name": "Owned"
+  },
+  {
+    "Id": "Runes",
+    "Name": "Runes"
+  },
+  {
+    "Id": "PerfectRunes",
+    "Name": "Perfect Runes"
+  },
+  {
+    "Id": "GreaterRunes",
+    "Name": "Greater Runes"
+  },
+  {
+    "Id": "SoulCore",
+    "Name": "Soul Cores"
+  },
+  {
+    "Id": "Omens",
+    "Name": "Omens"
+  },
+  {
+    "Id": "OmensSpecial",
+    "Name": "Special Omens"
+  },
+  {
+    "Id": "Idol",
+    "Name": "Idols"
+  },
+  {
+    "Id": "UncutGems",
+    "Name": "Uncut Gems"
+  },
+  {
+    "Id": "UncutSupportGems",
+    "Name": "Uncut Support Gems"
+  },
+  {
+    "Id": "UncutSkillGems",
+    "Name": "Uncut Skill Gems"
+  },
+  {
+    "Id": "UncutReservationGems",
+    "Name": "Uncut Reservation Gems"
+  },
+  {
+    "Id": "Abyss",
+    "Name": "Abyss"
+  },
+  {
+    "Id": "AbyssTickets",
+    "Name": "Abyssal Bones"
+  },
+  {
+    "Id": "Gems",
+    "Name": "Gems"
+  },
+  {
+    "Id": "LineageSupports",
+    "Name": "Lineage Support Gems"
+  },
+  {
+    "Id": "Incursion",
+    "Name": "Atziri's Temple"
+  },
+  {
+    "Id": "AbyssalEye",
+    "Name": "Abyssal Eyes"
+  },
+  {
+    "Id": "Favourites",
+    "Name": "Favourites"
+  },
+  {
+    "Id": "Conquerors",
+    "Name": "Conquerors"
+  }
+]

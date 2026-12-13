@@ -1,0 +1,4378 @@
+[
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDamageGainedAsFire1"
+    },
+    "Name": "Extra Fire Damage",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDamageGainedAsFire1"
+    },
+    "Name": "[MonsterDamageGainedAsFire1|Extra Fire Damage]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDamageGainedAsCold1"
+    },
+    "Name": "Extra Cold Damage",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDamageGainedAsCold1"
+    },
+    "Name": "[MonsterDamageGainedAsCold1|Extra Cold Damage]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDamageGainedAsLightning1"
+    },
+    "Name": "Extra Lightning Damage",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDamageGainedAsLightning1"
+    },
+    "Name": "[MonsterDamageGainedAsLightning1|Extra Lightning Damage]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterIncreasedSpeed1"
+    },
+    "Name": "Hasted",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIncreasedSpeed1"
+    },
+    "Name": "[MonsterIncreasedSpeed1|Hasted]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCriticalStrikeChance1"
+    },
+    "Name": "Extra Crits",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterCriticalStrikeChance1"
+    },
+    "Name": "[MonsterCriticalStrikeChance1|Extra Crits]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterStunDamageIncrease1"
+    },
+    "Name": "Stuns",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterStunDamageIncrease1"
+    },
+    "Name": "[MonsterStunDamageIncrease1|Stuns]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterExtraArmour1"
+    },
+    "Name": "Armoured",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterExtraArmour1"
+    },
+    "Name": "[MonsterExtraArmour1|Armoured]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterExtraEvasion1"
+    },
+    "Name": "Evasive",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterExtraEvasion1"
+    },
+    "Name": "[MonsterExtraEvasion1|Evasive]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterExtraEnergyShield1"
+    },
+    "Name": "Extra Energy Shield",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterExtraEnergyShield1"
+    },
+    "Name": "[MonsterExtraEnergyShield1|Extra Energy Shield]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAlwaysPoison1"
+    },
+    "Name": "Always Poisons",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAlwaysPoison1"
+    },
+    "Name": "[Poison|Always Poisons]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAlwaysBleed1"
+    },
+    "Name": "Always Bleeds",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAlwaysBleed1"
+    },
+    "Name": "[Bleeding|Always Bleeds]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBurningGroundOnDeath1"
+    },
+    "Name": "Periodically unleashes Fire",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFireGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBurningGroundOnDeath1"
+    },
+    "Name": "[IgnitedGround|Burning Ground] on Death",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFireGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBurningGroundOnDeathMinion1"
+    },
+    "Name": "Burning Ground on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterChilledGroundOnDeath1"
+    },
+    "Name": "Periodically unleashes Ice",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterChilledGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterChilledGroundOnDeath1"
+    },
+    "Name": "Periodically unleashes [Cold|Ice]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterChilledGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterChilledGroundOnDeathMinion1"
+    },
+    "Name": "Chilled Ground on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShockedGroundOnDeath1"
+    },
+    "Name": "Periodically unleashes Lightning",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShockedGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterShockedGroundOnDeath1"
+    },
+    "Name": "Periodically unleashes [Lightning]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShockedGroundOnDeath"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShockedGroundOnDeathMinion1"
+    },
+    "Name": "Shocked Ground on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImmuneToStun1"
+    },
+    "Name": "Increased Stun Threshold",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterImmuneToStun1"
+    },
+    "Name": "[MonsterImmuneToStun1|Increased Stun Threshold]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterStunResilience1"
+    },
+    "Name": "Stun Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterStunResilience1"
+    },
+    "Name": "[MonsterStunResilience1|Stun Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFireResistance1"
+    },
+    "Name": "Fire Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFireResistance1"
+    },
+    "Name": "[MonsterFireResistance1|Fire Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterColdResistance1"
+    },
+    "Name": "Cold Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterColdResistance1"
+    },
+    "Name": "[MonsterColdResistance1|Cold Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLightningResistance1"
+    },
+    "Name": "Lightning Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLightningResistance1"
+    },
+    "Name": "[MonsterLightningResistance1|Lightning Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterArmourPenetration1"
+    },
+    "Name": "Breaks Armour",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterArmourPenetration1"
+    },
+    "Name": "[MonsterArmourPenetration1|Breaks Armour]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterIncreasedAccuracy1"
+    },
+    "Name": "Accurate",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIncreasedAccuracy1"
+    },
+    "Name": "[MonsterIncreasedAccuracy1|Accurate]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDamageGainedAsChaos1"
+    },
+    "Name": "Extra Chaos Damage",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDamageGainedAsChaos1"
+    },
+    "Name": "[MonsterDamageGainedAsChaos1|Extra Chaos Damage]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLifeRegenerationRatePercentage1"
+    },
+    "Name": "Regenerates Life",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLifeRegenerationRatePercentage1"
+    },
+    "Name": "[MonsterLifeRegenerationRatePercentage1|Regenerates Life]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAdditionalProjectiles1"
+    },
+    "Name": "Additional Projectiles",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAdditionalProjectiles1"
+    },
+    "Name": "[MonsterAdditionalProjectiles1|Additional Projectiles]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAreaOfEffect1"
+    },
+    "Name": "Increased Area of Effect",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAreaOfEffect1"
+    },
+    "Name": "[MonsterAreaOfEffect1|Increased Area of Effect]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterIgniteChanceIncrease1"
+    },
+    "Name": "All Damage Ignites",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIgniteChanceIncrease1"
+    },
+    "Name": "All Damage [Ignite|Ignites]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFreezeDamageIncrease1"
+    },
+    "Name": "All Damage Chills",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFreezeDamageIncrease1"
+    },
+    "Name": "All Damage [Chill|Chills]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShockChanceIncrease1"
+    },
+    "Name": "All Damage Shocks",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterShockChanceIncrease1"
+    },
+    "Name": "All Damage [Shock|Shocks]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImpaleChance1"
+    },
+    "Name": "All Damage [Impale|Impales]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterImpaleChance1"
+    },
+    "Name": "All Damage [Impale|Impales]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBurningGroundTrail1"
+    },
+    "Name": "Trail of Fire",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterBurningGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBurningGroundTrail1"
+    },
+    "Name": "[IgnitedGround|Trail of Fire]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterBurningGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterChilledGroundTrail1"
+    },
+    "Name": "Trail of Ice",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterChilledGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterChilledGroundTrail1"
+    },
+    "Name": "[ChilledGround|Trail of Ice]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterChilledGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShockedGroundTrail1"
+    },
+    "Name": "Trail of Lightning",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShockedGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterShockedGroundTrail1"
+    },
+    "Name": "[MonsterShockedGroundTrail1|Trail of Lightning]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShockedGroundTrail"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImmuneToSlow1"
+    },
+    "Name": "Slow Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterImmuneToSlow1"
+    },
+    "Name": "[MonsterImmuneToSlow1|Slow Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterModReducedCritMulti1"
+    },
+    "Name": "Crit Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterModReducedCritMulti1"
+    },
+    "Name": "[MonsterModReducedCritMulti1|Crit Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterChaosResistance1"
+    },
+    "Name": "Chaos Resistant",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterChaosResistance1"
+    },
+    "Name": "[MonsterChaosResistance1|Chaos Resistant]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFlameBeacons1"
+    },
+    "Name": "Periodic Fire Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlameBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFlameBeacons1"
+    },
+    "Name": "Periodic [Fire] Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlameBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFrostBeacons1"
+    },
+    "Name": "Periodic Cold Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFrostBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFrostBeacons1"
+    },
+    "Name": "Periodic [Cold] Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFrostBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLightningBeacons1"
+    },
+    "Name": "Periodic Lightning Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLightningBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLightningBeacons1"
+    },
+    "Name": "Periodic [Lightning] Explosions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLightningBeacons"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterPrismaticBeacons1"
+    },
+    "Name": "Periodic Elemental Explosions",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPrismaticBeacons1"
+    },
+    "Name": "Periodic [ElementalDamage|Elemental] Explosions",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionFlameBeacons1"
+    },
+    "Name": "Fire Explosion on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionFrostBeacons1"
+    },
+    "Name": "Cold Explosion on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionLightningBeacons1"
+    },
+    "Name": "Lightning Explosion on Death",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterStrongerMinions1"
+    },
+    "Name": "Powerful Minions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterStrongerMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterStrongerMinions1"
+    },
+    "Name": "[MonsterStrongerMinions1|Powerful Minions]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterStrongerMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionStrongerMinions1"
+    },
+    "Name": "Empowered",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMinionStrongerMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterPhysicalDamageAura1"
+    },
+    "Name": "Extra Physical Damage Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPhysicalDamageAura1"
+    },
+    "Name": "[MonsterPhysicalDamageAura1|Extra Physical Damage Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterIncreasedSpeedAura1"
+    },
+    "Name": "Haste Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIncreasedSpeedAura1"
+    },
+    "Name": "[MonsterIncreasedSpeedAura1|Haste Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIncreasedSpeedAuraMinion1"
+    },
+    "Name": "[MonsterIncreasedSpeedAura1|Haste Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterEnergyShieldAura1"
+    },
+    "Name": "Energy Shield Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterEnergyShieldAura1"
+    },
+    "Name": "[MonsterEnergyShieldAura1|Energy Shield Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterEnergyShieldAuraMinion1"
+    },
+    "Name": "[MonsterEnergyShieldAura1|Energy Shield Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterResistanceAura1"
+    },
+    "Name": "Elemental Resistance Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterResistanceAura1"
+    },
+    "Name": "[MonsterResistanceAura1|Elemental Resistance Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterTemporalAura1"
+    },
+    "Name": "Temporal Bubble",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterTemporalAura1"
+    },
+    "Name": "[MonsterTemporalAura1|Temporal Bubble]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterTemporalAuraMinion1"
+    },
+    "Name": "[MonsterTemporalAura1|Temporal Bubble]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterHinderAura1"
+    },
+    "Name": "Hinder Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterHinderAura1"
+    },
+    "Name": "[MonsterHinderAura1|Hinder Aura]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterPreventRecoveryAura1"
+    },
+    "Name": "Prevents Recovery Above 50%",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPreventRecoveryAura1"
+    },
+    "Name": "[MonsterPreventRecoveryAura1|Prevents Recovery Above 50%]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBlindingAura1"
+    },
+    "Name": "Blinding Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBlindingAura1"
+    },
+    "Name": "Blinding Aura",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterGhostCannon1"
+    },
+    "Name": "Spectral Cannons",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterGhostCannon1"
+    },
+    "Name": "Spectral Cannons",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterSmokeClone1"
+    },
+    "Name": "[DNT-UNUSED] Smoke Clone",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterSmokeClone1"
+    },
+    "Name": "[DNT-UNUSED] Smoke Clone",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterSmokeSplit1"
+    },
+    "Name": "Echoes",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterSmokeSplit1"
+    },
+    "Name": "Echoes",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterTwilightOrderChains1"
+    },
+    "Name": "Test of Virtue",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterTwilightOrderChains1"
+    },
+    "Name": "Test of Virtue",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterIvoryLegionImmunityAura1"
+    },
+    "Name": "Covered in Ivory",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterIvoryLegionImmunityAura1"
+    },
+    "Name": "Covered in Ivory",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterSpawningWatchers1"
+    },
+    "Name": "Watchers",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterSpawningWatchers1"
+    },
+    "Name": "Watchers",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBoneArmour1"
+    },
+    "Name": "Bone Armour",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBoneArmour1"
+    },
+    "Name": "Bone Armour",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDivineRelic1"
+    },
+    "Name": "Resonating Relic",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDivineRelic1"
+    },
+    "Name": "Resonating Relic",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 12
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterInfestation1"
+    },
+    "Name": "Infestation",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterInfestation1"
+    },
+    "Name": "Infestation",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterJadeShards1"
+    },
+    "Name": "Shards of Jade",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterJadeShards1"
+    },
+    "Name": "Shards of Jade",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterDarkWings1"
+    },
+    "Name": "Dark Wings",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterDarkWings1"
+    },
+    "Name": "Dark Wings",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBrambleVolatiles1"
+    },
+    "Name": "Bramble Volatiles",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBrambleVolatiles1"
+    },
+    "Name": "Bramble Volatiles",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAvariceGrasp1"
+    },
+    "Name": "Avarice's Grasp",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAvariceGrasp1"
+    },
+    "Name": "Avarice's Grasp",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImmuneAura1"
+    },
+    "Name": "Periodic Invulnerability Aura",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterImmuneAura1"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterImmuneAura1"
+    },
+    "Name": "[MonsterImmuneAura1|Periodic Invulnerability Aura]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterImmuneAura1"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImmuneAura2"
+    },
+    "Name": "Empowered Periodic Invulnerability Aura",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterImmuneAura1"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterImmuneAura2"
+    },
+    "Name": "[MonsterImmuneAura2|Empowered Periodic Invulnerability Aura]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterImmuneAura1"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterImmuneAuraMinion2"
+    },
+    "Name": "Increased Life",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterManaSiphonAura1"
+    },
+    "Name": "Siphons Mana and Deals Lightning Damage",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaSiphonAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterManaSiphonAura1"
+    },
+    "Name": "[MonsterManaSiphonAura1|Siphons Mana and Deals Lightning Damage]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaSiphonAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterManaSiphonAura2"
+    },
+    "Name": "Siphons Mana and Deals Lightning Damage",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaSiphonAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterManaSiphonAura2"
+    },
+    "Name": "[MonsterManaSiphonAura2|Siphons Mana and Deals Lightning Damage]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaSiphonAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterHealingNova1"
+    },
+    "Name": "Heals Allies and Suppresses Foe Recovery",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterHealingNova"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterHealingNova1"
+    },
+    "Name": "[MonsterHealingNova1|Heals Allies and Suppresses Foe Recovery]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterHealingNova"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFlaskRemovalAura1"
+    },
+    "Name": "Siphons Flask Charges",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlaskDrainAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFlaskRemovalAura1"
+    },
+    "Name": "[MonsterFlaskRemovalAura1|Siphons Flask Charges]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlaskDrainAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterRevivesMinions1"
+    },
+    "Name": "Reviving Minions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterRevivesMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterRevivesMinions1"
+    },
+    "Name": "[MonsterRevivesMinions1|Reviving Minions]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterRevivesMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterRevivesMinions2"
+    },
+    "Name": "Empowered Reviving Minions",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterRevivesMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterRevivesMinions2"
+    },
+    "Name": "[MonsterRevivesMinions2|Empowered Reviving Minions]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterRevivesMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionsTakeLifeInstead1"
+    },
+    "Name": "Damage Taken From Minions First",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMinionsTakeLifeInstead"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterMinionsTakeLifeInstead1"
+    },
+    "Name": "[MonsterMinionsTakeLifeInstead1|Damage Taken From Minions First]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMinionsTakeLifeInstead"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMinionsTakeLifeInsteadMinions1"
+    },
+    "Name": "",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMinionsTakeLifeInsteadMinions"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShroudWalker1"
+    },
+    "Name": "Shroud Walker",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShroudWalker"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterShroudWalker1"
+    },
+    "Name": "[MonsterShroudWalker1|Shroud Walker]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShroudWalker"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterShroudWalker2"
+    },
+    "Name": "Shroud Walker",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShroudWalker"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterShroudWalker2"
+    },
+    "Name": "[MonsterShroudWalker2|Shroud Walker]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterShroudWalker"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterPeriodicEnrage1"
+    },
+    "Name": "Periodically Enrages",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterPeriodicEnrage"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPeriodicEnrage1"
+    },
+    "Name": "[MonsterPeriodicEnrage1|Periodically Enrages]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterPeriodicEnrage"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterPeriodicEnrage2"
+    },
+    "Name": "Enraged",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterConstantEnrage"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPeriodicEnrage2"
+    },
+    "Name": "[MonsterPeriodicEnrage2|Enraged]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterConstantEnrage"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterPeriodicEnrageMinion2"
+    },
+    "Name": "[MonsterPeriodicEnrage2|Enraged]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterPeriodicEnrage"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorpseExploder1"
+    },
+    "Name": "Explodes Nearby Corpses",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterCorpseExplode"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterCorpseExploder1"
+    },
+    "Name": "Explodes Nearby [Corpse|Corpses]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterCorpseExplode"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLightningMirage1"
+    },
+    "Name": "Lightning Mirage When Hit",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLightningMirage1"
+    },
+    "Name": "[MonsterLightningMirage1|Lightning Mirage When Hit]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLightningMirage2"
+    },
+    "Name": "Lightning Mirages When Hit",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLightningMirage2"
+    },
+    "Name": "[MonsterLightningMirage2|Lightning Mirages When Hit]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterMagmaBarrier1"
+    },
+    "Name": "Magma Barrier",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMagmaBarrier"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterMagmaBarrier1"
+    },
+    "Name": "[MonsterMagmaBarrier1|Magma Barrier]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterMagmaBarrier"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterGlacialPrison1"
+    },
+    "Name": "Conjures Ice Prisons",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterGlacialPrison"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterGlacialPrison1"
+    },
+    "Name": "[MonsterGlacialPrison1|Conjures Ice Prisons]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterGlacialPrison"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterFlamewaller1"
+    },
+    "Name": "Conjures Flamewalls",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlamewaller"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterFlamewaller1"
+    },
+    "Name": "[MonsterFlamewaller1|Conjures Flamewalls]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterFlamewaller"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLightningStorms1"
+    },
+    "Name": "Conjures Lightning Storms",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLightningStorms"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLightningStorms1"
+    },
+    "Name": "Conjures [Lightning] Storms",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLightningStorms"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterLivingCrystals1"
+    },
+    "Name": "Volatile Crystals",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLivingCrystals"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterLivingCrystals1"
+    },
+    "Name": "[MonsterLivingCrystals1|Volatile Crystals]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterLivingCrystals"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterVolatilePlants1"
+    },
+    "Name": "Volatile Plants",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterVolatilePlants"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterVolatilePlants1"
+    },
+    "Name": "[MonsterVolatilePlants1|Volatile Plants]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterVolatilePlants"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterVolatilePlants2"
+    },
+    "Name": "Empowering Volatile Plants",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterVolatilePlants"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterVolatilePlants2"
+    },
+    "Name": "[MonsterVolatilePlants2|Empowering Volatile Plants]",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterVolatilePlants"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterVolatileRocks1"
+    },
+    "Name": "Volatile Crag",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterVolatileRocks1"
+    },
+    "Name": "[MonsterVolatileRocks1|Volatile Crag]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterVolatileRocks2"
+    },
+    "Name": "Empowering Volatile Crag",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterVolatileRocks2"
+    },
+    "Name": "[MonsterVolatileRocks2|Empowering Volatile Crag]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterProximalTangibility1"
+    },
+    "Name": "Proximal Tangibility",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterProximalTangibility1"
+    },
+    "Name": "[MonsterProximalTangibility1|Proximal Tangibility]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterBombardier1"
+    },
+    "Name": "Bombardier",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterBombardier1"
+    },
+    "Name": "Periodically unleashes [Fire]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterSoulEater1"
+    },
+    "Name": "Soul Eater",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterSoulEater1"
+    },
+    "Name": "[SoulEater|Soul Eater]",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterElementalWaller1"
+    },
+    "Name": "Conjures Elemental Hazards",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterElementalWaller"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterElementalWaller1"
+    },
+    "Name": "Conjures Elemental Hazards",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterElementalWaller"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 2
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssVolatileRocks1"
+    },
+    "Name": "Volatile Souls",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssVolatileRocks1"
+    },
+    "Name": "Volatile Souls",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssSiphonAura1"
+    },
+    "Name": "Soul Siphoner",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaAbyssSiphonAura"
+    },
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssSiphonAura1"
+    },
+    "Name": "Soul Siphoner",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterManaAbyssSiphonAura"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssLastGasp1"
+    },
+    "Name": "Kurgal's Last Gasp",
+    "TextStyles": [
+      "archnemesismodabyssspecial"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssLastGasp1"
+    },
+    "Name": "Kurgal's Last Gasp",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssImmuneAura1"
+    },
+    "Name": "Undying Will",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssImmuneAura1"
+    },
+    "Name": "Undying Will",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssFactionRunes"
+    },
+    "Name": "Lithomantic Runes",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssFactionRunes"
+    },
+    "Name": "Lithomantic Runes",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssMeteor"
+    },
+    "Name": "Meteoric Demise",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssMeteor"
+    },
+    "Name": "Meteoric Demise",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssApparitionBeamcaster"
+    },
+    "Name": "Kulemak's Desecration",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssApparitionBeamcaster"
+    },
+    "Name": "Kulemak's Desecration",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssPitSplitting"
+    },
+    "Name": "Ulaman's Legion",
+    "TextStyles": [
+      "archnemesismodabyssspecial"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssPitSplitting"
+    },
+    "Name": "Ulaman's Legion",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssLightlessFaction1"
+    },
+    "Name": "Amanamu's Void",
+    "TextStyles": [
+      "archnemesismodabyssspecial"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssLightlessFaction1"
+    },
+    "Name": "Amanamu's Void",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssLeechAura"
+    },
+    "Name": "Lifestealer Aura",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssApparitionMirage1"
+    },
+    "Name": "Unstable Revenants",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssPustuleGround1"
+    },
+    "Name": "Bubonic Trail",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssPustuleGround1"
+    },
+    "Name": "Bubonic Trail",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssalCrystalMineWall1"
+    },
+    "Name": "Crystalline Barrier",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterAbyssCrystalWaller"
+    },
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssalCrystalMineWall1"
+    },
+    "Name": "Crystalline Barrier",
+    "Visual": {
+      "TableName": "ArchnemesisModVisuals",
+      "Id": "MonsterAbyssCrystalWaller"
+    },
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssGeyserWalls1"
+    },
+    "Name": "Soulflame Geysers",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssGeyserWalls1"
+    },
+    "Name": "Soulflame Geysers",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssShadeWalker1"
+    },
+    "Name": "Shade Walker",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssShadeWalker1"
+    },
+    "Name": "Shade Walker",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAbyssSoulcano1"
+    },
+    "Name": "Eruption of Souls",
+    "TextStyles": [
+      "archnemesismodabyss"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerMonsterAbyssSoulcano1"
+    },
+    "Name": "Eruption of Souls",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 10
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneFire"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneFirePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneFire"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneCold"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneColdPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneCold"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneLightning"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneLightningPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneLightning"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTempest"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTempestPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneTempest"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneMomentum"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneMomentumPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneMomentum"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneBloodletting"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneBloodlettingPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneBloodletting"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneStone"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneStonePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneStone"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneAdaptive"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneAdaptivePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneAdaptive"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneArcane"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneArcanePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneArcane"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneToxic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneToxicPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneToxic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneElectrocuting"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneElectrocutingPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneElectrocuting"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneProtective"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneProtectivePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneCyclonic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneCyclonicPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneCyclonic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneVision"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneVisionPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneVision"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTidal"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTidalPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneRebirth"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneRebirthPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRunePrismatic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRunePrismaticPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRunePrismatic"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneGasp"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneGaspPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneGasp"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneMoon"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneMoonPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneCelestial"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneCelestialPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneOpulent"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneOpulentPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneOpulent"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneRage"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneRagePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneWisdom"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneWisdomPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneWisdom"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneSky"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneSkyPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneEarth"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneEarthPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneLife"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneLifePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneLife"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneBond"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneBondPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneBond"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneWard"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneWardPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneWard"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneSoul"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneSoulPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneDeath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneDeathPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneOath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneOathPower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTime"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRuneTimePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PlayerExpeditionMonsterModRuneTime"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionMonsterModRunePower"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "ExpeditionTransferRareMod"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 8
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRandomPackTeleport"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardLightningBolt"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardFireSnap"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardSoulMortarOnDeath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardSpineCascadeOnDeath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardDebuffRecoveryRate__"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardDebuffActionSpeed"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardDebuffDamageTaken"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardDebuffFlaskEffect_"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionVolatileOnDeath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionMagicRewardSlamma"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionFirestormOnDeath"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionRareCold2"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionRareFire1"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionRareLightning3"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionRarePhysical1"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionUniqueCold2_"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionUniqueFire1"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionUniqueLightning3__"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterAfflictionUniquePhysical1__"
+    },
+    "Name": "",
+    "TextStyles": [],
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": 6
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModAdditionalMonsterModifier"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModHitsOnMonsterHaveDecimatingStrike"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModDuplicateMonster"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModHitsOnMonsterHaveCullingStrike"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModReviveOnDeath"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterCorruptionModGigantic"
+    },
+    "Name": "Corrupted",
+    "TextStyles": [
+      "archnemesismodcorrupted"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "MonsterSpecialBloodbound"
+    },
+    "Name": "Bloodbound to Romira",
+    "TextStyles": [
+      "archnemesismodvampire"
+    ],
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": 1
+  }
+]

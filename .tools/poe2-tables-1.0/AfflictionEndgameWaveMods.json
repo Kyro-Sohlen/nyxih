@@ -1,0 +1,128 @@
+[
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDamageAsChaosQuant"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDamageRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumSkillSpeedRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumCriticalStrikeChanceRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDamageAsFireRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDamageAsColdRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDamageAsLightningRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumMonsterEffectiveness"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumMonsterRarity"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumMonsterModifierChance"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumLifeExperience"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumDefenceExperience"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumResistExperience"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  },
+  {
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MapSimulacrumStunAilmentThresholdExperience"
+    },
+    "_1": 1,
+    "_2": 8,
+    "_3": 100
+  }
+]

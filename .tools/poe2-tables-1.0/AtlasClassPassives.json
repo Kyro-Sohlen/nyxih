@@ -1,0 +1,828 @@
+[
+  {
+    "Id": "JadoKeystone1",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone1.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive1.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rare_chest_amount_+%",
+        "map_strongboxes_chance_to_be_unique_+%"
+      ]
+    },
+    "StatValues": [
+      100,
+      100
+    ],
+    "Name": "Trove Seekers",
+    "FlavourText": "The Order hunts and secures artefacts too powerful for the world to handle.",
+    "_8": 60546,
+    "_9": 1
+  },
+  {
+    "Id": "JadoKeystone2",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone2.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive2.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_powerful_boss_has_guaranteed_unique_item"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "In The Wrong Hands",
+    "FlavourText": "...There is no telling what damage could be wrought by such relics.",
+    "_8": 41251,
+    "_9": 1
+  },
+  {
+    "Id": "JadoKeystone3",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone3.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive3.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_corrupted_waystone_world_area_is_random_map",
+        "map_corrupted_waystone_additional_mods_+"
+      ]
+    },
+    "StatValues": [
+      1,
+      1
+    ],
+    "Name": "Unexpected Missions",
+    "FlavourText": "We go where our duty demands.",
+    "_8": 35554,
+    "_9": 1
+  },
+  {
+    "Id": "JadoKeystone4",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone4.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive4.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_completion_reveal_hidden_map_type_chance_%"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Name": "Unforeseen Threats",
+    "FlavourText": "We must remain vigilant.",
+    "_8": 60818,
+    "_9": 2
+  },
+  {
+    "Id": "JadoKeystone5",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone5.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive5.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_keys_drop_from_unique_monsters_chance_%",
+        "map_strongbox_keys_drop_from_strongbox_rare_monsters_chance_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      5
+    ],
+    "Name": "Mysterious Gifts",
+    "FlavourText": "I have no answers for you. Some things... simply exist.",
+    "_8": 21395,
+    "_9": 2
+  },
+  {
+    "Id": "JadoKeystone6",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone6.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive6.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_possess_player_when_not_releasing_x_seconds_scaled_by_empowerment",
+        "map_tormented_spirits_maximum_power_+%"
+      ]
+    },
+    "StatValues": [
+      20,
+      -50
+    ],
+    "Name": "Secrets of the Azmeri",
+    "FlavourText": "They have failed the test of strength, and now we claim their spirit.",
+    "_8": 59365,
+    "_9": 2
+  },
+  {
+    "Id": "JadoKeystone7",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone7.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive7.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "tablet_effect_+%_when_opening_a_map_random_chance_up_to_X"
+      ]
+    },
+    "StatValues": [
+      40
+    ],
+    "Name": "Partial Translations",
+    "FlavourText": "We have spent centuries deciphering Precursor writings. We know... a little.",
+    "_8": 6537,
+    "_9": 3
+  },
+  {
+    "Id": "JadoKeystone8",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone8.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive8.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_can_find_reliquary_box"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Stolen Relics",
+    "FlavourText": "Twenty years ago, the Order lost much. We will recover it.",
+    "_8": 58441,
+    "_9": 3
+  },
+  {
+    "Id": "JadoKeystone9",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone9.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive9.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "atlas_keystone_extra_content_chance_+%_final"
+      ]
+    },
+    "StatValues": [
+      20
+    ],
+    "Name": "Long Days",
+    "FlavourText": "We do not have the benefit of rest. Our task is never complete.",
+    "_8": 13257,
+    "_9": 3
+  },
+  {
+    "Id": "JadoKeystone10",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone10.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive10.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_items_drop_exceptional_chance_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Keen Appraisal",
+    "FlavourText": "As a seeker of powerful artefacts, I know how to spot master works.",
+    "_8": 22624,
+    "_9": 4
+  },
+  {
+    "Id": "JadoKeystone11",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone11.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive11.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_pinnacle_second_lineage_support_drop_chance_+%",
+        "map_pinnacle_damage_taken_+%_final_from_master_keystone",
+        "map_lineage_support_drop_chance_+%"
+      ]
+    },
+    "StatValues": [
+      50,
+      -35,
+      35
+    ],
+    "Name": "Untold Histories",
+    "FlavourText": "We are keepers of a world lost to the marches of time.",
+    "_8": 60847,
+    "_9": 4
+  },
+  {
+    "Id": "JadoKeystone12",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 3
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystone12.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/JadoKeystoneActive12.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_powerful_map_boss_chance_to_add_atlas_event_when_killed_%"
+      ]
+    },
+    "StatValues": [
+      5
+    ],
+    "Name": "Ancient Activations",
+    "FlavourText": "There is a great mystery all around us. Be careful what you disturb.",
+    "_8": 11861,
+    "_9": 4
+  },
+  {
+    "Id": "DoryaniKeystone1",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone1.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive1.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_contains_+_portals"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Stitch the Flesh",
+    "FlavourText": "Did you think I would let a simple thing like dying interfere with our work?",
+    "_8": 871,
+    "_9": 1
+  },
+  {
+    "Id": "DoryaniKeystone2",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone2.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive2.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_monsters_are_corrupt",
+        "map_essence_%_chance_double_corrupted"
+      ]
+    },
+    "StatValues": [
+      1,
+      13
+    ],
+    "Name": "Archaic Corruption",
+    "FlavourText": "Trapped within, Corruption endlessly matured.",
+    "_8": 37172,
+    "_9": 1
+  },
+  {
+    "Id": "DoryaniKeystone3",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone3.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive3.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_monster_dropped_item_rarity_+%_per_explicit_map_mod_affecting_area",
+        "map_monster_potency_+%_per_explicit_map_mod_affecting_area",
+        "map_rare_monster_modifiers_chance_%_per_explicit_map_mod_affecting_area"
+      ]
+    },
+    "StatValues": [
+      1,
+      2,
+      3
+    ],
+    "Name": "Evolutionary Pressure",
+    "FlavourText": "The leylines can affect more than just the terrain... curious...",
+    "_8": 489,
+    "_9": 1
+  },
+  {
+    "Id": "DoryaniKeystone4",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone4.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive4.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "atlas_keystone_prefix_or_suffix_mod_effect_+%_final"
+      ]
+    },
+    "StatValues": [
+      25
+    ],
+    "Name": "Improved Calibration",
+    "FlavourText": "The more we work with these leylines, the more I feel I... understand them...",
+    "_8": 13356,
+    "_9": 2
+  },
+  {
+    "Id": "DoryaniKeystone5",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone5.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive5.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_opened_maps_are_irradiated"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Disengaged Safeties",
+    "FlavourText": "Our long-term survival no longer matters. We are already dead men walking.",
+    "_8": 5655,
+    "_9": 2
+  },
+  {
+    "Id": "DoryaniKeystone6",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone6.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive6.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_magic_monster_additional_modifier_chance_%"
+      ]
+    },
+    "StatValues": [
+      35
+    ],
+    "Name": "Careful Procurement",
+    "FlavourText": "We will need quite a few resources if we are to succeed. I will teach you.",
+    "_8": 60922,
+    "_9": 2
+  },
+  {
+    "Id": "DoryaniKeystone7",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone7.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive7.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_additional_corrupt_or_cleansed_mod_chance_%"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "Name": "Volatile Connection",
+    "FlavourText": "I need more data on a new process. Please, do what you do best.",
+    "_8": 25817,
+    "_9": 3
+  },
+  {
+    "Id": "DoryaniKeystone8",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone8.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive8.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_strongbox_robot_rare_guard_enabled",
+        "map_strongboxes_have_+%_quantity_per_mod"
+      ]
+    },
+    "StatValues": [
+      1,
+      2
+    ],
+    "Name": "Mechanical Guardians",
+    "FlavourText": "Their creators are long since dust, but their duty remains.",
+    "_8": 4793,
+    "_9": 3
+  },
+  {
+    "Id": "DoryaniKeystone9",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone9.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive9.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_nearby_maps_accessible_on_completion_chance_%"
+      ]
+    },
+    "StatValues": [
+      10
+    ],
+    "Name": "Hidden Patterns",
+    "FlavourText": "It's all connected. The Grand Project... I can almost see its intent...",
+    "_8": 21335,
+    "_9": 3
+  },
+  {
+    "Id": "DoryaniKeystone10",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone10.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive10.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirits_only_possess_at_full_power",
+        "map_azmeri_spirits_can_touch_rares",
+        "map_tormented_spirits_touched_rare_monster_+%_power_when_slain"
+      ]
+    },
+    "StatValues": [
+      1,
+      1,
+      100
+    ],
+    "Name": "Dam the River",
+    "FlavourText": "There's some sort of energy flow underneath reality. Could it be...?",
+    "_8": 56534,
+    "_9": 4
+  },
+  {
+    "Id": "DoryaniKeystone11",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone11.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive11.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_spawn_precursor_terraformer_chance_%"
+      ]
+    },
+    "StatValues": [
+      20
+    ],
+    "Name": "Remnants of Greatness",
+    "FlavourText": "They are drawn to the power of the Grand Project. They know not why.",
+    "_8": 62105,
+    "_9": 4
+  },
+  {
+    "Id": "DoryaniKeystone12",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 1
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystone12.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/DoryaniKeystoneActive12.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_pinnacles_have_1_portal",
+        "map_pinnacle_boss_additional_unique_drop_chance_%",
+        "map_powerful_map_boss_chance_to_reveal_citadel_nearby_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      25,
+      5
+    ],
+    "Name": "Head of the Snake",
+    "FlavourText": "We need a smarter strategy. We must aim for the top.",
+    "_8": 18015,
+    "_9": 4
+  },
+  {
+    "Id": "HildaKeystone1",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone1.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive1.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rare_monster_modifiers_chance_%",
+        "map_number_of_rare_packs_+%"
+      ]
+    },
+    "StatValues": [
+      25,
+      15
+    ],
+    "Name": "Breeding Season",
+    "FlavourText": "What's gotten into this lot, I wonder?",
+    "_8": 8891,
+    "_9": 1
+  },
+  {
+    "Id": "HildaKeystone2",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone2.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive2.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_powerful_boss_chance_%"
+      ]
+    },
+    "StatValues": [
+      25
+    ],
+    "Name": "Mighty Prey",
+    "FlavourText": "Some days you're the spear, some days you're the boar!",
+    "_8": 19404,
+    "_9": 1
+  },
+  {
+    "Id": "HildaKeystone3",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone3.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive3.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_essence_passes_to_random_unique_monster_when_slain_chance_%"
+      ]
+    },
+    "StatValues": [
+      25
+    ],
+    "Name": "Contagious Carrion",
+    "FlavourText": "Unnatural power, spreadin' from beast to beast like an infection.",
+    "_8": 56559,
+    "_9": 1
+  },
+  {
+    "Id": "HildaKeystone4",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone4.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive4.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_rogue_exile_flee_to_adjacent_map_on_death_chance_%"
+      ]
+    },
+    "StatValues": [
+      20
+    ],
+    "Name": "Dangerous Game",
+    "FlavourText": "They're not gonna make it easy.",
+    "_8": 19616,
+    "_9": 2
+  },
+  {
+    "Id": "HildaKeystone5",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone5.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive5.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_unique_monsters_gain_effectiveness_from_slain_power_+%"
+      ]
+    },
+    "StatValues": [
+      2
+    ],
+    "Name": "Soul Eaters",
+    "FlavourText": "Some days, the hunt is thankless and brutal.",
+    "_8": 1062,
+    "_9": 2
+  },
+  {
+    "Id": "HildaKeystone6",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone6.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive6.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_azmeri_spirit_cannot_possess_rare_monsters"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "Name": "Will of the Draíocht",
+    "FlavourText": "Sometimes, they hold out for bigger prey. I ken there's a reason.",
+    "_8": 61044,
+    "_9": 2
+  },
+  {
+    "Id": "HildaKeystone7",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone7.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive7.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_unique_tormented_spirit_release_chance_%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "Name": "Call of the Spirits",
+    "FlavourText": "All you've got do is listen, aye, and they'll guide you on.",
+    "_8": 19961,
+    "_9": 3
+  },
+  {
+    "Id": "HildaKeystone8",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone8.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive8.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "tablet_effect_+%_when_opening_a_map_per_different_tablet_affecting_area"
+      ]
+    },
+    "StatValues": [
+      8
+    ],
+    "Name": "Ancient Inscriptions",
+    "FlavourText": "Got no idea what they say, but they seem to fit together.",
+    "_8": 50083,
+    "_9": 3
+  },
+  {
+    "Id": "HildaKeystone9",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone9.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive9.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_unique_monster_potency_+%_if_modified"
+      ]
+    },
+    "StatValues": [
+      40
+    ],
+    "Name": "Lethal Adaptation",
+    "FlavourText": "Something's changin' 'em. Be ready to get bloody.",
+    "_8": 11331,
+    "_9": 3
+  },
+  {
+    "Id": "HildaKeystone10",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone10.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive10.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_1_rare_monster_replaced_by_random_map_boss_chance_%",
+        "map_3_rare_monster_replaced_by_random_map_boss_chance_%"
+      ]
+    },
+    "StatValues": [
+      25,
+      5
+    ],
+    "Name": "Patient Battue",
+    "FlavourText": "I'll make some noise and holler. Let's see if I can drive them your way!",
+    "_8": 45661,
+    "_9": 4
+  },
+  {
+    "Id": "HildaKeystone11",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone11.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive11.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_pinnacle_can_get_bonus_loot_from_corpse_chance_%",
+        "map_unique_monster_can_get_guaranteed_unique_from_corpse_chance_%"
+      ]
+    },
+    "StatValues": [
+      5,
+      1
+    ],
+    "Name": "Gutting and Skinning",
+    "FlavourText": "Use every part of what you kill. To do otherwise is disrespectful.",
+    "_8": 4435,
+    "_9": 4
+  },
+  {
+    "Id": "HildaKeystone12",
+    "Class": {
+      "TableName": "AtlasClassPassiveClasses",
+      "RowIndex": 2
+    },
+    "KeystoneArt": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystone12.dds",
+    "KeystoneArtActive": "Art/2DArt/SkillIcons/passives/AtlasMasters/HildaKeystoneActive12.dds",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "map_powerful_map_boss_added_content_adds_extra_content_+%"
+      ]
+    },
+    "StatValues": [
+      45
+    ],
+    "Name": "Claimed Territories",
+    "FlavourText": "You really wanna challenge their claim? Alright then... Let's see how this goes.",
+    "_8": 9336,
+    "_9": 4
+  }
+]

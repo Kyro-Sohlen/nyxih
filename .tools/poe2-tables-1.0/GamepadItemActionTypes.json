@@ -1,0 +1,551 @@
+[
+  {
+    "Id": "PickUpToCursor",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsolePickUp"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PlaceFromCursor",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionPlace"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Equip",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionEquip"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "UnEquip",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionUnequip"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "Identify",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionIdentify"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "Use",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionUse"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "StartApplyMode",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionUse"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ApplyOnItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionRepeatApply"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "EndApplyMode",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionEndApplyMode"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Unstack",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionUnstack"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "MoveToStash",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionStash"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "TakeNPCItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionTakeItem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "Buy",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionBuyItem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "Sell",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionSellItem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "Discard",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionDiscard"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CorruptItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "RelicAtlarCraftingButton"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "CorruptGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "RelicAtlarCraftingButton"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ApplyToWorldObject",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleApply"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "BulkQuickMove",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionBulkQuickMove"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "QuickMove",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionMoveItem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ReturnCursorHeldItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionReturnPickedUpItem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "OpenCraftingMenu",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadActionOpenCraftingMenu"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "EquipReplace",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionReplaceEquip"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ReclaimSellItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleMTXReclaimLegend"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "SocketSkillGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionSocket"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "LevelSkillGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionLevelUpSkillGem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CraftUncutSkillGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionCraftSkillGem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "CraftUncutSupportGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionCraftSupportGem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ChangeShownWeaponSet",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionChangeShownWeaponSet"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ApplyOnItemOnce",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleApply"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "RitualDeferItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "RitualRewardWindowPrepayButton"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "RitualUndeferItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadActionRitualDeselectItem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Disenchant",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "SellWindowTitle"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ShowUseItemFailedError",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "Error"
+    },
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "CraftUncutReservationGem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionCraftSkillGem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "TransferToOtherCouchCoopPlayer",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionTransferItemToOtherCouchCoopPlayer"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "OfferInTrade",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleTradePanelOfferItem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "LinkItemToChat",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionLinkItemToChat"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ShowQuest",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionShowQuest"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "SalvageItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "AdvancedCraftingBenchSalvageButton"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "OpenItemNoteEditor",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleSetItemNoteLabel"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "PlaceJewelInEquipment",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionSocketJewel"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PickUpJewelFromEquipment",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsolePickUp"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ManageEquipmentSockets",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionSockets"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "EndManageEquipmentSockets",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "Cancel"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PlaceSingleFromCursor",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionPlaceSingle"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CancelApplyMode",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionEndApplyMode"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ViewTrialProgress",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionViewTrialProgress"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "ApplyApplicableMTX",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleApply"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ReclaimItemSkin",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionReclaimSkinItem"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "PropagateEquipment",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionPropagateEquipment"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CloseStashFolderSubtab",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "OptionsPanelCloseButtonText"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "StealItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "DealDeclineUpgradeButton"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "SetActiveWeaponSet",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleSelect"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "CycleTalismanForms",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadActionCycleTalismanForms"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ListForSale",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadItemActionListForSale"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ChangeApplyItem",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadActionChangeApplyItem"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "OpenBlightCraftingWindow",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "GamepadActionOpenBlightCraftingWindow"
+    },
+    "_2": false,
+    "_3": true
+  },
+  {
+    "Id": "ETradeMarketPriceCheck",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ETradeMarketGamepadItemActionPriceCheck"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "InsertIntoGraphicalItemReceptacleDisplay",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "ConsoleActionUse"
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "OpenEquipmentItemSelection",
+    "ClientString": {
+      "TableName": "ClientStrings",
+      "Id": "SelectItemLegend"
+    },
+    "_2": false,
+    "_3": false
+  }
+]

@@ -1,0 +1,595 @@
+[
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Lockpick1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Lockpicking",
+        "Perception",
+        "Agility"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/KarstCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        113
+      ]
+    },
+    "StatValues": [
+      -15.0
+    ],
+    "_6": 1.1,
+    "SkillLevel_Values": [
+      5,
+      3,
+      2
+    ],
+    "Name": "Karst, the Lockpick",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/KarstCharacterSilhouette",
+    "_10": 5029,
+    "_11": 0,
+    "StatValues2": [
+      -5.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistLockPick1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/KarstIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Karst/Karst.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 45
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Interrogator1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "CounterThaumaturge",
+        "Deception"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/NilesCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        57,
+        106
+      ]
+    },
+    "StatValues": [
+      1.0,
+      1.0
+    ],
+    "_6": 1.2,
+    "SkillLevel_Values": [
+      5,
+      4
+    ],
+    "Name": "Niles, the Interrogator",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/NilesCharacterSilhouette",
+    "_10": 742,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/Soldier1"
+    },
+    "StatValues2": [
+      0.0,
+      0.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistInterrogator1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/NilesIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "CounterThaumaturge"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Niles/Niles.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 46
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Soldier1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Lockpicking",
+        "BruteForce",
+        "Demolition",
+        "Engineering"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/HuckCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        108,
+        134
+      ]
+    },
+    "StatValues": [
+      1.0,
+      5.0
+    ],
+    "_6": 0.7,
+    "SkillLevel_Values": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "Name": "Huck, the Soldier",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/HuckCharacterSilhouette",
+    "_10": 739,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/Lockpick1"
+    },
+    "StatValues2": [
+      0.0,
+      5.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistSoldier1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/HuckIcon",
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Huck/Huck.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 47
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/HeavyLifter1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "BruteForce",
+        "Demolition"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/TibbsCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        58
+      ]
+    },
+    "StatValues": [
+      1.0
+    ],
+    "_6": 0.9,
+    "SkillLevel_Values": [
+      5,
+      4
+    ],
+    "Name": "Tibbs, the Giant",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/TibbsCharacterSilhouette",
+    "_10": 5029,
+    "_11": 0,
+    "StatValues2": [
+      0.2
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistHeavyLifter1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/TibbsIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "BruteForce"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Tibbs/Tibbs.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 48
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Detector1"
+    },
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Dummy/D"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Perception",
+        "CounterThaumaturge"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/NenetCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        109,
+        114
+      ]
+    },
+    "StatValues": [
+      1.0,
+      -5.0
+    ],
+    "_6": 1.0,
+    "SkillLevel_Values": [
+      5,
+      4
+    ],
+    "Name": "Nenet, the Scout",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/NenetCharacterSilhouette",
+    "_10": 741,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/CatBurglar1"
+    },
+    "StatValues2": [
+      0.0,
+      -3.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistDetector1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/NenetIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Nenet/Nenet.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 49
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Demolitionist1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Demolition",
+        "TrapDisarmament",
+        "Engineering"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/VinderiCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        115,
+        56
+      ]
+    },
+    "StatValues": [
+      10.0,
+      4.0
+    ],
+    "_6": 1.2,
+    "SkillLevel_Values": [
+      5,
+      5,
+      2
+    ],
+    "Name": "Vinderi, the Dismantler",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/VinderiCharacterSilhouette",
+    "_10": 743,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/Interrogator1"
+    },
+    "StatValues2": [
+      4.0,
+      2.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistDemolitionist1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/VinderiIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Demolition"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Vinderi/Vinderi.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 50
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/CatBurglar1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Agility",
+        "Lockpicking",
+        "TrapDisarmament"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/TullinaCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        110,
+        116
+      ]
+    },
+    "StatValues": [
+      6.0,
+      -4.0
+    ],
+    "_6": 0.9,
+    "SkillLevel_Values": [
+      5,
+      3,
+      2
+    ],
+    "Name": "Tullina, the Catburglar",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/TullinaCharacterSilhouette",
+    "_10": 740,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/HeavyLifter1"
+    },
+    "StatValues2": [
+      4.0,
+      -2.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistCatBurglar1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/TullinaIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Agility"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Tullina/Tullina.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 51
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Illusionist1"
+    },
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Dummy/Placeholder1"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Deception",
+        "Perception",
+        "CounterThaumaturge"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/GiannaCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        107,
+        111
+      ]
+    },
+    "StatValues": [
+      1.0,
+      -5.0
+    ],
+    "_6": 1.1,
+    "SkillLevel_Values": [
+      5,
+      2,
+      3
+    ],
+    "Name": "Gianna, the Master of Disguise",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/GiannaCharacterSilhouette",
+    "_10": 744,
+    "_11": 50,
+    "HeistNPCsKey": {
+      "TableName": "HeistNPCs",
+      "Id": "Metadata/NPC/League/Heist/Demolitionist1"
+    },
+    "StatValues2": [
+      0.0,
+      -5.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistIllusionist1_"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/GiannaIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Deception"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Gianna/Gianna.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 52
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Engineer1"
+    },
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Dummy/Placeholder2"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Engineering",
+        "TrapDisarmament"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/IslaCharacterPortrait",
+    "HeistNPCStatsKeys": {
+      "TableName": "HeistNPCStats",
+      "RowIndices": [
+        16,
+        117
+      ]
+    },
+    "StatValues": [
+      25.0,
+      25.0
+    ],
+    "_6": 1.0,
+    "SkillLevel_Values": [
+      5,
+      4
+    ],
+    "Name": "Isla, the Engineer",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/IslaCharacterSilhouette",
+    "_10": 5029,
+    "_11": 0,
+    "StatValues2": [
+      5.0,
+      5.0
+    ],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistEngineer1"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/IslaIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Engineering"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Isla/Isla.ao",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 53
+    }
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/Driver"
+    },
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Dummy/Placeholder3"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Perception"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/AdiyahCharacterPortrait",
+    "HeistNPCStatsKeys": [],
+    "StatValues": [],
+    "_6": 1.0,
+    "SkillLevel_Values": [
+      5
+    ],
+    "Name": "Adiyah, the Wayfinder",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/AdiyahCharacterSilhouette",
+    "_10": 5029,
+    "_11": 0,
+    "StatValues2": [],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistAdiyah"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/AdiyahIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Adiyah/Adiyah.ao"
+  },
+  {
+    "NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/League/Heist/TheBoss"
+    },
+    "MonsterVarietiesKey": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Dummy/Placeholder4"
+    },
+    "SkillLevel_HeistJobsKeys": {
+      "TableName": "HeistJobs",
+      "Ids": [
+        "Lockpicking"
+      ]
+    },
+    "PortraitFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/KuraCharacterPortrait",
+    "HeistNPCStatsKeys": [],
+    "StatValues": [],
+    "_6": 1.0,
+    "SkillLevel_Values": [
+      5
+    ],
+    "Name": "Kurai, the Administrator",
+    "SilhouetteFile": "Art/2DArt/UIImages/InGame/Heist/CharacterPortraits/KuraCharacterSilhouette",
+    "_10": 5029,
+    "_11": 0,
+    "StatValues2": [],
+    "Ally_NPCsKey": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Monsters/LeagueHeist/NPCAllies/HeistKurai"
+    },
+    "ActiveNPCIcon": "Art/2DArt/UIImages/InGame/Heist/ActiveNPCs/KuraiIcon",
+    "HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "Equip_AchievementItemsKeys": [],
+    "AOFile": "Metadata/NPC/League/Heist/Kura/Kura.ao"
+  }
+]

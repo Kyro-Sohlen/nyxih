@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "Kalguuran",
+    "Format": "Kalguuran {0}"
+  },
+  {
+    "Id": "Ezomyte",
+    "Format": "Ezomyte {0}"
+  },
+  {
+    "Id": "Vaal",
+    "Format": "Vaal {0}"
+  },
+  {
+    "Id": "Seven-League",
+    "Format": "Socketless {0}"
+  }
+]

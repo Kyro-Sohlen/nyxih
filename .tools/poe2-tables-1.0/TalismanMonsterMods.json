@@ -1,0 +1,12 @@
+[
+  {
+    "ModTypeKey": {
+      "TableName": "ModType",
+      "Id": "IncreasedLife"
+    },
+    "ModsKey": {
+      "TableName": "Mods",
+      "Id": "MonsterIncreasedLife1"
+    }
+  }
+]

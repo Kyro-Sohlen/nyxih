@@ -1,0 +1,70 @@
+[
+  {
+    "Id": "Flesh",
+    "Boss": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueHellscape/FleshFaction/HellscapeFleshBoss"
+    },
+    "_2": {
+      "RowIndex": 640
+    },
+    "_3": {
+      "RowIndex": 641
+    },
+    "_4": {
+      "RowIndex": 642
+    },
+    "_5": true
+  },
+  {
+    "Id": "Demon",
+    "Boss": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueHellscape/DemonFaction/HellscapeDemonBoss"
+    },
+    "_2": {
+      "RowIndex": 640
+    },
+    "_3": {
+      "RowIndex": 641
+    },
+    "_4": {
+      "RowIndex": 642
+    },
+    "_5": true
+  },
+  {
+    "Id": "Pale",
+    "Boss": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueHellscape/PaleFaction/HellscapePaleBoss"
+    },
+    "_2": {
+      "RowIndex": 640
+    },
+    "_3": {
+      "RowIndex": 641
+    },
+    "_4": {
+      "RowIndex": 642
+    },
+    "_5": true
+  },
+  {
+    "Id": "Vampire",
+    "Boss": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueHellscape/PaleFaction/HellscapePaleBoss"
+    },
+    "_2": {
+      "RowIndex": 644
+    },
+    "_3": {
+      "RowIndex": 645
+    },
+    "_4": {
+      "RowIndex": 646
+    },
+    "_5": false
+  }
+]

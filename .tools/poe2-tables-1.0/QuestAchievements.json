@@ -1,0 +1,1312 @@
+[
+  {
+    "Id": "CompleteAllOptionalQuests",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        72
+      ]
+    },
+    "_2": [],
+    "AchievementItems": [],
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "Act1Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3000
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "Act1Normal_1",
+        "FRAct1Complete"
+      ]
+    },
+    "NPCs": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampment",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan"
+      ]
+    },
+    "_5": false
+  },
+  {
+    "Id": "Act2Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3725
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "Act2Normal_1",
+        "UniqueBossesAct2_10",
+        "FRAct2Complete",
+        "FRHundredDifferentBosses_PerennialKingAbomination"
+      ]
+    },
+    "NPCs": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampment",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan"
+      ]
+    },
+    "_5": false
+  },
+  {
+    "Id": "Act3Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3907
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "Act3Normal_1",
+        "FRAct3Complete"
+      ]
+    },
+    "NPCs": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampment",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan"
+      ]
+    },
+    "_5": false
+  },
+  {
+    "Id": "Act4Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        375
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRAct4Complete",
+        "FRHundredDifferentBosses_KaruiCaptain"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "Act5Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5729
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRAct5Complete"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "Act6Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5738
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRAct6Complete"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "AllAscendancyPoints",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2690,
+        2691,
+        2692,
+        2693
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FullyAscend_1"
+      ]
+    },
+    "NPCs": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampment",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan"
+      ]
+    },
+    "_5": false
+  },
+  {
+    "Id": "CraftingBenchUnlocks",
+    "QuestFlags": [],
+    "_2": [
+      4026
+    ],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "UpgradeCraftingBench_1"
+      ]
+    },
+    "NPCs": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/HoodedMentor",
+        "Metadata/NPC/Four_Act1/HoodedMentorAfterIronCount",
+        "Metadata/NPC/Four_Act3/HoodedMentorZigguratEncampment",
+        "Metadata/NPC/Four_Act2/HoodedMentorCaravan"
+      ]
+    },
+    "_5": false
+  },
+  {
+    "Id": "030MillerKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2934
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "030MillerReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "030GrimTangleKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4663
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "030GrimTangleReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "030IronCountKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3000
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "030IronCountReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "040MillerKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2934
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "040MillerReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "040GrimTangleKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4663
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "040GrimTangleReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "040IronCountKill",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3000
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "040IronCountReward"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "050Ascendancy1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2690
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "050FullyAscend_1",
+        "060FullyAscend_1",
+        "FRAscend1",
+        "100FullyAscend_1"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "050Ascendancy2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2691
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "050FullyAscend_2",
+        "060FullyAscend_2",
+        "FRAscend2",
+        "100FullyAscend_3"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "050Ascendancy3",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2692
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "050FullyAscend_3",
+        "060FullyAscend_3",
+        "FRAscend3",
+        "100FullyAscend_2"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "050Ascendancy4",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        2693
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "050FullyAscend_4",
+        "060FullyAscend_4",
+        "100FullyAscend_4"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "050PinnacleBossesKulemak",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        751
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "050PinnacleBosses_1"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "GemSkull1Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4753
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRGemSkull1",
+        "100OptionalQuests_02"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "GemSkull2Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4755
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRGemSkull2",
+        "100OptionalQuests_06"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "GemSkull3Achievement",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        1005
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRGemSkull3",
+        "100OptionalQuests_14"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act1-1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5873,
+        5874,
+        5875,
+        5876
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_1"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act1-2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5902,
+        5903,
+        5904,
+        5906
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_2"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act2-1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5907,
+        5908,
+        5909,
+        5910
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_3"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act2-2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5911,
+        5912,
+        5913,
+        5914
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_4"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act3-1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5915,
+        5916,
+        5917,
+        6062
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_5"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act3-2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5918,
+        5919,
+        5920,
+        5922
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_6"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act4-1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5923,
+        5924,
+        5925,
+        5926
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_7"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Act4-2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5927,
+        5928,
+        5929,
+        5930
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_8"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Interlude1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5931,
+        5933,
+        5934
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_9"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Interlude2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5935,
+        5936,
+        5937
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_10"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "060CompleteRituals_Interlude3",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5939,
+        5940,
+        5941
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "060CompleteRituals_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "Act4KalguuranSubAreaEntered",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6258
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "FRKalguuranTombAct4Entered"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests01_CroneDropUsed",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3733
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_01"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests03_ManorGargoyleUsed",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3735
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_03"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests04_Medallion",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        7195
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_04"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests05_KinarhaShrineActivated",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4898
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_05"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests07_SnakeLadyPotionUsed1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3783
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_07"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests07_SnakeLadyPotionUsed2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4686
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_07"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests07_SnakeLadyPotionUsed3",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        4688
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_07"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests08_SoulCoreConsumableUsed",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        3785
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_08"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests09_Act4TotemUsed1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5638
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_09"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests09_Act4TotemUsed2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5639
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_09"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests10_JusticeScale",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        278
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_10"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        305,
+        307,
+        309
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        471,
+        307,
+        309
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed3",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        305,
+        473,
+        309
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed4",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        305,
+        307,
+        475
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed5",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        471,
+        473,
+        309
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed6",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        471,
+        307,
+        475
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed7",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        305,
+        473,
+        475
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests11_HotD_TattooUsed8",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        471,
+        473,
+        475
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_11"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests12_NavaliCorpseActivated",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        1762
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_12"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100OptionalQuests13_WaterWheelVial",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        5356
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100OptionalQuests_13"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCampaign_1",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6539
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCampaign_1"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCampaign_2",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6588
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCampaign_2"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCampaign_3",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6594
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCampaign_3"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCampaign_4",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6615
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCampaign_4"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCampaign_5",
+    "QuestFlags": {
+      "TableName": "QuestFlags",
+      "RowIndices": [
+        6624
+      ]
+    },
+    "_2": [],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCampaign_5"
+      ]
+    },
+    "NPCs": [],
+    "_5": false
+  },
+  {
+    "Id": "100ConqCompleteCastle_1",
+    "QuestFlags": [],
+    "_2": [
+      4975,
+      4976,
+      4977,
+      4978,
+      4979,
+      4980,
+      4981,
+      4982,
+      4983,
+      4984,
+      4985,
+      4986,
+      4987,
+      4988,
+      4989,
+      4990,
+      4991,
+      4992,
+      4993,
+      4994,
+      4995,
+      4996,
+      4997
+    ],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCompleteCastle_1"
+      ]
+    },
+    "NPCs": [],
+    "_5": true
+  },
+  {
+    "Id": "100ConqCompleteCastle_2",
+    "QuestFlags": [],
+    "_2": [
+      4929,
+      4930,
+      4931,
+      4932,
+      4933,
+      4934,
+      4935,
+      4936,
+      4937,
+      4938,
+      4939,
+      4940,
+      4941,
+      4942,
+      4943,
+      4944,
+      4945,
+      4946,
+      4947,
+      4948,
+      4949,
+      4950,
+      4951
+    ],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCompleteCastle_2"
+      ]
+    },
+    "NPCs": [],
+    "_5": true
+  },
+  {
+    "Id": "100ConqCompleteCastle_3",
+    "QuestFlags": [],
+    "_2": [
+      4952,
+      4953,
+      4954,
+      4955,
+      4956,
+      4957,
+      4958,
+      4959,
+      4960,
+      4961,
+      4962,
+      4963,
+      4964,
+      4965,
+      4966,
+      4967,
+      4968,
+      4969,
+      4970,
+      4971,
+      4972,
+      4973,
+      4974
+    ],
+    "AchievementItems": {
+      "TableName": "AchievementItems",
+      "Ids": [
+        "100ConqCompleteCastle_3"
+      ]
+    },
+    "NPCs": [],
+    "_5": true
+  }
+]

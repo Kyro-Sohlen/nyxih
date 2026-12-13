@@ -1,0 +1,45 @@
+{
+  "version": null,
+  "game": "PoE 2",
+  "modules_run": [
+    "stat_descriptions",
+    "mods",
+    "mod_scalability",
+    "essence",
+    "runes",
+    "timeless_jewels",
+    "pantheons",
+    "bases",
+    "flavour_text",
+    "inventory_slots",
+    "skills",
+    "assets",
+    "minions",
+    "world_areas",
+    "misc",
+    "costs"
+  ],
+  "modules_skipped": {
+    "mod_master": "PoE 2 has no crafting bench",
+    "enchantments": "PoE 2 has no enchantments",
+    "crucible": "crucible is a PoE 1 league",
+    "tattoos": "tattoos are a PoE 1 item",
+    "cluster_jewels": "cluster jewels are a PoE 1 item",
+    "bosses": "PoB-PoE2 switches bossData.lua off and ships PoE 1's boss files"
+  },
+  "modules_failed": {},
+  "tables": [],
+  "not_game_data": {
+    "ModCache": "PoB's mod parser run over every mod line",
+    "SkillStatMap": "PoB's own map from skill stats to its modifiers",
+    "Rares": "rare item templates PoB writes by hand",
+    "Uniques": "unique items PoB writes by hand; the game keeps them on the server",
+    "QueryMods": "the official trade site's stat ids, fetched from the site",
+    "TradeSiteStats": "the official trade site's stat list, fetched from the site",
+    "QuestRewards": "quest rewards PoB writes by hand",
+    "ModMap": "map mods PoB writes by hand",
+    "ClusterJewels": "a PoE 1 leftover in PoB's PoE 2 data; PoE 2 has no cluster jewels",
+    "Bosses, BossSkills": "PoE 1's files, which PoB ships for PoE 2 with its boss exporter switched off",
+    "TimelessJewelData/LegionTradeIds, NodeIndexMapping": "trade site ids and PoB's own node numbering"
+  }
+}

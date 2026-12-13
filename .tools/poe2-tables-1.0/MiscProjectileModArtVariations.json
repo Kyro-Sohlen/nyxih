@@ -1,0 +1,156 @@
+[
+  {
+    "Id": "explosive_shot_test",
+    "_1": 0,
+    "_2": 3,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        0
+      ]
+    }
+  },
+  {
+    "Id": "toxic_domain",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        1
+      ]
+    }
+  },
+  {
+    "Id": "toxic_domain",
+    "_1": 1,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        8
+      ]
+    }
+  },
+  {
+    "Id": "toxic_domain",
+    "_1": 2,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        9
+      ]
+    }
+  },
+  {
+    "Id": "shattering_concoction",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        2
+      ]
+    }
+  },
+  {
+    "Id": "explosive_concoction",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        3
+      ]
+    }
+  },
+  {
+    "Id": "fulminating_concoction",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        4
+      ]
+    }
+  },
+  {
+    "Id": "bleeding_concoction",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        5
+      ]
+    }
+  },
+  {
+    "Id": "poisonous_concoction",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        6
+      ]
+    }
+  },
+  {
+    "Id": "mirror_of_refraction",
+    "_1": 0,
+    "_2": 3,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        7
+      ]
+    }
+  },
+  {
+    "Id": "ancestrally_boosted_spell",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        10
+      ]
+    }
+  },
+  {
+    "Id": "voltaic_barrier_triggered_chain_lighting",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        11
+      ]
+    }
+  },
+  {
+    "Id": "flame_tornado_nova",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        12
+      ]
+    }
+  },
+  {
+    "Id": "tempest_of_the_mutewind",
+    "_1": 0,
+    "_2": 1,
+    "ProjectileMod": {
+      "TableName": "MiscProjectileMod",
+      "RowIndices": [
+        13
+      ]
+    }
+  }
+]

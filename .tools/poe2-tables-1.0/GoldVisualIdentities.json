@@ -1,0 +1,32 @@
+[
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 0
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGoldCoinSmallPile"
+    }
+  },
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGoldCoinMediumPile"
+    }
+  },
+  {
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "CurrencyGoldCoinLargePile"
+    }
+  }
+]

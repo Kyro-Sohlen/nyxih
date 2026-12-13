@@ -1,0 +1,107 @@
+[
+  {
+    "Id": "QuestReward",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/QuestReward",
+    "Text": "Quest Reward"
+  },
+  {
+    "Id": "Quests",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Quest",
+    "Text": "Quests"
+  },
+  {
+    "Id": "Gossip",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Talk",
+    "Text": "Info"
+  },
+  {
+    "Id": "MasterAction",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Master",
+    "Text": "Actions"
+  },
+  {
+    "Id": "BuyItems",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Shop",
+    "Text": "Purchase Items"
+  },
+  {
+    "Id": "SellItems",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Sell",
+    "Text": "Sell Items"
+  },
+  {
+    "Id": "PVP",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/PvP",
+    "Text": "PvP"
+  },
+  {
+    "Id": "Atlas",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Atlas",
+    "Text": "Atlas"
+  },
+  {
+    "Id": "Prophecy",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Prophecy",
+    "Text": "Prophecy"
+  },
+  {
+    "Id": "Cosmic",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Craft",
+    "Text": "Cosmic"
+  },
+  {
+    "Id": "MasterMission",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/MasterMission",
+    "Text": "MasterMission"
+  },
+  {
+    "Id": "Accept",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Accept",
+    "Text": "Accept"
+  },
+  {
+    "Id": "Craft",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Craft",
+    "Text": "Craft"
+  },
+  {
+    "Id": "Hideout",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Hideout",
+    "Text": "Hideout"
+  },
+  {
+    "Id": "Portal",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Portal",
+    "Text": "Portal"
+  },
+  {
+    "Id": "Identify",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Identify",
+    "Text": "Identify"
+  },
+  {
+    "Id": "Quests2",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Quest",
+    "Text": "Quests"
+  },
+  {
+    "Id": "Research",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/MasterMission",
+    "Text": "Research"
+  },
+  {
+    "Id": "Research2",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/MasterMission",
+    "Text": "Research cont..."
+  },
+  {
+    "Id": "Shrines",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Talk",
+    "Text": "Shrines"
+  },
+  {
+    "Id": "Entities",
+    "Icon": "Art/2DArt/UIImages/InGame/Mobile/NPC/Icons/Talk",
+    "Text": "Entities"
+  }
+]

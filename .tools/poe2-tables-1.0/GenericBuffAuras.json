@@ -1,0 +1,77 @@
+[
+  {
+    "Id": "visual_override"
+  },
+  {
+    "Id": "chilled"
+  },
+  {
+    "Id": "shocked"
+  },
+  {
+    "Id": "fire_exposure"
+  },
+  {
+    "Id": "cold_exposure"
+  },
+  {
+    "Id": "lightning_exposure"
+  },
+  {
+    "Id": "hindered"
+  },
+  {
+    "Id": "intimidated"
+  },
+  {
+    "Id": "unnerved"
+  },
+  {
+    "Id": "blinded"
+  },
+  {
+    "Id": "maim"
+  },
+  {
+    "Id": "crushed"
+  },
+  {
+    "Id": "malediction"
+  },
+  {
+    "Id": "shock_variable"
+  },
+  {
+    "Id": "all_exposure"
+  },
+  {
+    "Id": "chilled_variable"
+  },
+  {
+    "Id": "scorched"
+  },
+  {
+    "Id": "tangle_drowning"
+  },
+  {
+    "Id": "onslaught"
+  },
+  {
+    "Id": "taunt"
+  },
+  {
+    "Id": "covered_in_ash"
+  },
+  {
+    "Id": "timerot"
+  },
+  {
+    "Id": "chaotic_freeze_debuff"
+  },
+  {
+    "Id": "skill_enemies_affected_by_non_ailment_damage_over_time_life_regeneration"
+  },
+  {
+    "Id": "haunted"
+  }
+]

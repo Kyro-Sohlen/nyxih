@@ -1,0 +1,7 @@
+{
+  "active_skill_shock_chance_+%_final":1,
+  "parent":"skill_stat_descriptions",
+  "1":{
+    "stats":["active_skill_shock_chance_+%_final"]
+  }
+}

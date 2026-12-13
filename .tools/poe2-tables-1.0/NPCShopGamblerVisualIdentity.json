@@ -1,0 +1,837 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourOneHandSword1",
+        "FourOneHandSword4",
+        "FourOneHandSword7",
+        "FourOneHandSword9",
+        "FourOneHandSword11"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourTwoHandSword1",
+        "FourTwoHandSword4_",
+        "FourTwoHandSword7",
+        "FourTwoHandSword9",
+        "FourTwoHandSword11__"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxeGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourOneHandAxe1",
+        "FourOneHandAxe4",
+        "FourOneHandAxe7",
+        "FourOneHandAxe9",
+        "FourOneHandAxe11"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandAxes/FourTwoHandAxeGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourTwoHandAxe1",
+        "FourTwoHandAxe4",
+        "FourTwoHandAxe7",
+        "FourTwoHandAxe9",
+        "FourTwoHandAxe11_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourOneHandMace1",
+        "FourOneHandMace4",
+        "FourOneHandMace7",
+        "FourOneHandMace10_",
+        "FourOneHandMace6",
+        "FourOneHandMace3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourTwoHandMace1",
+        "FourTwoHandMace4",
+        "FourTwoHandMace7_",
+        "FourTwoHandMace10",
+        "FourTwoHandMace6",
+        "FourTwoHandMace3_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpearGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourSpear1_",
+        "FourSpear4__",
+        "FourSpear7",
+        "FourSpear10",
+        "FourSpear13",
+        "FourSpear2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Claws/FourClawGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourClaw1",
+        "FourClaw4_",
+        "FourClaw7_",
+        "FourClaw9",
+        "FourClaw11_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourDagger1_",
+        "FourDagger4",
+        "FourDagger7",
+        "FourDagger9",
+        "FourDagger11"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaffGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourQuarterstaff1",
+        "FourQuarterstaff4",
+        "FourQuarterstaff7",
+        "FourQuarterstaff10",
+        "FourQuarterstaff5",
+        "FourQuarterstaff3_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Flails/FourFlailGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourFlail1__",
+        "FourFlail4",
+        "FourFlail7_",
+        "FourFlail9",
+        "FourFlail11"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Wands/FourWandGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourWand1"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourStaffGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourStaff1_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBowGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBow1",
+        "FourBow4",
+        "FourBow7",
+        "FourBow10",
+        "FourBow6",
+        "FourBow2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourCrossbow1",
+        "FourCrossbow4",
+        "FourCrossbow7_",
+        "FourCrossbow10",
+        "FourCrossbow5",
+        "FourCrossbow3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourSceptreGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourSceptre1",
+        "FourSceptre4",
+        "FourSceptre4",
+        "FourSceptre10_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Traps/FourTrapGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourTrap1"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/OneHandWeapons/Talisman/FourTalismanGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourTalisman1_",
+        "FourTalisman4",
+        "FourTalisman7",
+        "FourTalisman9",
+        "FourTalisman6",
+        "FourTalisman2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyStrGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyStr1",
+        "FourBodyStr4",
+        "FourBodyStr7_",
+        "FourBodyStr10",
+        "FourBodyStr6",
+        "FourBodyStr3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyDex1",
+        "FourBodyDex4",
+        "FourBodyDex7",
+        "FourBodyDex10",
+        "FourBodyDex6_",
+        "FourBodyDex3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyInt1_",
+        "FourBodyInt4",
+        "FourBodyInt7",
+        "FourBodyInt10",
+        "FourBodyInt6",
+        "FourBodyInt3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyStrDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyStrDex1",
+        "FourBodyStrDex3",
+        "FourBodyStrDex5",
+        "FourBodyStrDex8_",
+        "FourBodyStrDex4",
+        "FourBodyStrDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyStrIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyStrInt1",
+        "FourBodyStrInt3__",
+        "FourBodyStrInt5",
+        "FourBodyStrInt8",
+        "FourBodyStrInt4_",
+        "FourBodyStrInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyDexIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBodyDexInt1",
+        "FourBodyDexInt3",
+        "FourBodyDexInt5_",
+        "FourBodyDexInt8",
+        "FourBodyDexInt4",
+        "FourBodyDexInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetStrGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetStr1",
+        "FourHelmetStr3",
+        "FourHelmetStr5",
+        "FourHelmetStr8",
+        "FourHelmetStr4",
+        "FourHelmetStr2_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetDex1",
+        "FourHelmetDex3__",
+        "FourHelmetDex5",
+        "FourHelmetDex8",
+        "FourHelmetDex4",
+        "FourHelmetDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetInt1",
+        "FourHelmetInt3",
+        "FourHelmetInt5",
+        "FourHelmetInt8",
+        "FourHelmetInt4",
+        "FourHelmetInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetStrDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetStrDex1",
+        "FourHelmetStrDex3",
+        "FourHelmetStrDex5",
+        "FourHelmetStrDex4",
+        "FourHelmetStrDex5",
+        "FourHelmetStrDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetStrIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetStrInt1",
+        "FourHelmetStrInt3____",
+        "FourHelmetStrInt5",
+        "FourHelmetStrInt4",
+        "FourHelmetStrInt5",
+        "FourHelmetStrInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetDexIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourHelmetDexInt1",
+        "FourHelmetDexInt3_",
+        "FourHelmetDexInt5_",
+        "FourHelmetDexInt4_",
+        "FourHelmetDexInt5_",
+        "FourHelmetDexInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesStrGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesStr1",
+        "FourGlovesStr3_",
+        "FourGlovesStr5",
+        "FourGlovesStr4",
+        "FourGlovesStr5",
+        "FourGlovesStr2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesDex1",
+        "FourGlovesDex3",
+        "FourGlovesDex5_",
+        "FourGlovesDex4",
+        "FourGlovesDex5_",
+        "FourGlovesDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesInt1__",
+        "FourGlovesInt3",
+        "FourGlovesInt5_",
+        "FourGlovesInt4",
+        "FourGlovesInt5_",
+        "FourGlovesInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesStrDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesStrDex1",
+        "FourGlovesStrDex2",
+        "FourGlovesStrDex3",
+        "FourGlovesStrDex3",
+        "FourGlovesStrDex1",
+        "FourGlovesStrDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesStrIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesStrInt1",
+        "FourGlovesStrInt2__",
+        "FourGlovesStrInt3",
+        "FourGlovesStrInt3",
+        "FourGlovesStrInt1",
+        "FourGlovesStrInt2__"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesDexIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourGlovesDexInt1",
+        "FourGlovesDexInt2_",
+        "FourGlovesDexInt3",
+        "FourGlovesDexInt3",
+        "FourGlovesDexInt1",
+        "FourGlovesDexInt2_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsStrGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsStr1_",
+        "FourBootsStr3",
+        "FourBootsStr5",
+        "FourBootsStr4_",
+        "FourBootsStr5",
+        "FourBootsStr2_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsDex1",
+        "FourBootsDex3",
+        "FourBootsDex5",
+        "FourBootsDex4",
+        "FourBootsDex5",
+        "FourBootsDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsInt1_",
+        "FourBootsInt3",
+        "FourBootsInt5_",
+        "FourBootsInt4",
+        "FourBootsInt5_",
+        "FourBootsInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsStrDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsStrDex1",
+        "FourBootsStrDex2",
+        "FourBootsStrDex3",
+        "FourBootsStrDex3",
+        "FourBootsStrDex1",
+        "FourBootsStrDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsStrIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsStrInt1",
+        "FourBootsStrInt2",
+        "FourBootsStrInt3",
+        "FourBootsStrInt3",
+        "FourBootsStrInt1",
+        "FourBootsStrInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Boots/FourBootsDexIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBootsDexInt1",
+        "FourBootsDexInt2",
+        "FourBootsDexInt3__",
+        "FourBootsDexInt3__",
+        "FourBootsDexInt1",
+        "FourBootsDexInt2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourShieldStr1",
+        "FourShieldStr4",
+        "FourShieldStr7_",
+        "FourShieldStr10",
+        "FourShieldStr6",
+        "FourShieldStr3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourShieldStrDex1",
+        "FourShieldStrDex3",
+        "FourShieldStrDex5_",
+        "FourShieldStrDex7",
+        "FourShieldStrDex4_",
+        "FourShieldStrDex2"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldStrIntGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourShieldStrInt1_",
+        "FourShieldStrInt3",
+        "FourShieldStrInt5",
+        "FourShieldStrInt8",
+        "FourShieldStrInt4",
+        "FourShieldStrInt2_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Shields/FourShieldDexGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourShieldDex1",
+        "FourShieldDex4___",
+        "FourShieldDex7",
+        "FourShieldDex10",
+        "FourShieldDex6",
+        "FourShieldDex3"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Focii/FourFocusGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourFocus1",
+        "FourFocus4",
+        "FourFocus7",
+        "FourFocus10",
+        "FourFocus6",
+        "FourFocus3_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Quivers/FourQuiverGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourQuiver1"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourAmulet1_"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourRing1"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "FourBelt1"
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Runes/FourRuneGamble"
+    },
+    "VisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Ids": [
+        "RuneBlank"
+      ]
+    }
+  }
+]

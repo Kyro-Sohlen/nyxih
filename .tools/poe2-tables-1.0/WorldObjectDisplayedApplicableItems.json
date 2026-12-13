@@ -1,0 +1,36 @@
+[
+  {
+    "Id": "StrongBox",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyIdentification",
+        "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+        "Metadata/Items/Currency/CurrencyAddModToMagic",
+        "Metadata/Items/Currency/CurrencyUpgradeToRare",
+        "Metadata/Items/Currency/CurrencyUpgradeMagicToRare",
+        "Metadata/Items/Currency/CurrencyAddModToRare",
+        "Metadata/Items/Currency/StrongboxKey"
+      ]
+    }
+  },
+  {
+    "Id": "Essence",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyAddModToRare",
+        "Metadata/Items/Currency/CurrencyCorrupt"
+      ]
+    }
+  },
+  {
+    "Id": "Remnant",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Ids": [
+        "Metadata/Items/Currency/CurrencyRerollRemnant"
+      ]
+    }
+  }
+]

@@ -1,0 +1,4419 @@
+[
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "DrTestapus' Charm"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cannot Die"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Attribute Override"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ailment Durations"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "De-Playerification"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: Jamanra's Rest"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: Breaking the Unbreakable"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: Heart of Glory"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: The Slaver King"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: Death to Darnaw"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Contract: The Twins"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Peacemaker's Draught"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Desperate Alliance"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Changing Seasons"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Remembered Tales"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Burden of Leadership"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Last Flame"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bramblejack"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blackbraid"
+    },
+    "Price": 18567
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Edyrn's Tusks"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Immortan"
+    },
+    "Price": 30281
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Titanrot Cataphract"
+    },
+    "Price": 10379
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wandering Reliquary"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kingsguard"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Greed's Embrace"
+    },
+    "Price": 23372
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nightmare Shell"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "INCOMPLETE"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Brass Dome"
+    },
+    "Price": 27060
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prospero's Vault"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kaom's Heart"
+    },
+    "Price": 43219
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death's Oath"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bristleboar"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Foxshade"
+    },
+    "Price": 9283
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ashrend"
+    },
+    "Price": 19496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sands of Silk"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Briskwrap"
+    },
+    "Price": 10525
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dustbloom"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Rat Cage"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Quatl's Molt"
+    },
+    "Price": 23210
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Seastrider"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Queen of the Forest"
+    },
+    "Price": 38655
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Yriel's Fostering"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hyrri's Ire"
+    },
+    "Price": 45067
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ghostwrithe"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bitterbloom"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Black Doubt"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Necromantle"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cloak of Flame"
+    },
+    "Price": 21050
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prayers for Rain"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tetzlapokal's Desire"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Covenant"
+    },
+    "Price": 35800
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gloamgown"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Velvet Orchestra"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Vis Mortis"
+    },
+    "Price": 27060
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cloak of Defiance"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Silks of Veneration"
+    },
+    "Price": 43219
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shavronne's Wrappings"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Coat of Red"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Barrow Dweller"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Irongrasp"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pariah's Embrace"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Belly of the Beast"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Doryani's Prototype"
+    },
+    "Price": 23372
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Widow's Reign"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lightning Coil"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Fallen Formation"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Daresso's Defiance"
+    },
+    "Price": 13530
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Coming Calamity"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fear of the Embrace"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Sunken Vessel"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Enfolding Dawn"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Highborn Lowlander"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Icetomb"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Husk of Dreams"
+    },
+    "Price": 21950
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voll's Protector"
+    },
+    "Price": 27249
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Soul Mantle"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Mutable Star"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Waveshaper"
+    },
+    "Price": 12885
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Couture of Crimson"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Chains of Command"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Geofri's Sanctuary"
+    },
+    "Price": 13816
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sacrosanctum"
+    },
+    "Price": 28813
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Ivory Tower"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Loreweave"
+    },
+    "Price": 36557
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Apron of Emiran"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gloomform"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sierran Inheritance"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Dancing Mirage"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Redflare Conduit"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Zerphi's Serape"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sorrowshroud"
+    },
+    "Price": 25770
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Victario's Influence"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tinkerskin"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Carcass Jack"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Paleshade"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cospri's Will"
+    },
+    "Price": 30044
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tabula Rasa"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Horns of Bynden"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wings of Caelyn"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ezomyte Peak"
+    },
+    "Price": 9816
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Black Sun Crest"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Thrillsteel"
+    },
+    "Price": 21798
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Deidbell"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Corona of the Red Sun"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Baron"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blood Price"
+    },
+    "Price": 25770
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gravis Grimace"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Abyssus"
+    },
+    "Price": 27060
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Innsmouth"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Goldrim"
+    },
+    "Price": 19360
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Radiant Grief"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rat's Nest"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Elevore"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Constricting Command"
+    },
+    "Price": 23536
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Black Insignia"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Starkonja's Head"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heatshiver"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Myris Uxor"
+    },
+    "Price": 26872
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Alpha's Howl"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Crown of Thorns"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Devouring Diadem"
+    },
+    "Price": 9680
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Visage of Ayah"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Forbidden Gaze"
+    },
+    "Price": 21646
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mask of the Stitched Demon"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Disdain"
+    },
+    "Price": 11933
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Crown of Eyes"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Scold's Bridle"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Benedictus Domini"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heretic's Veil"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Indigon"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Greymake"
+    },
+    "Price": 18696
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Erian's Cobble"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ironride"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Smiling Knight"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Vile Knight"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Honoured Dead"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Bringer of Rain"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Echoes of Creation"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Crown of the Victor"
+    },
+    "Price": 18696
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bronzebeard"
+    },
+    "Price": 9680
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Crown of the Pale King"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Veil of the Night"
+    },
+    "Price": 21950
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cornathaum"
+    },
+    "Price": 34094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Deepest Tower"
+    },
+    "Price": 37071
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Golden Atonement"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ravenous Passion"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Hollow Mask"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mask of the Sanguimancer"
+    },
+    "Price": 19360
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Leer Cast"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atsak's Sight"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Vertex"
+    },
+    "Price": 34094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Three Dragons"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fidelio"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mind of the Council"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Facebreaker"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Treefingers"
+    },
+    "Price": 19496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lochtonial Caress"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dreadfist"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Acuity"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Empire's Grasp"
+    },
+    "Price": 13158
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Celestial Brace"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Northpaw"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Grip of Winter"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bramblesiege"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Idle Hands"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Snakebite"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Maligaro's Virtuosity"
+    },
+    "Price": 37071
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Abhorrent Interrogation"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Painter's Servant"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Candlemaker"
+    },
+    "Price": 19632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Doedre's Tenure"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kitoko's Current"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demon Stitcher"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nightscale"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Leopold's Applause"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voidbringer"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Jarngreipr"
+    },
+    "Price": 9414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Aurseize"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Deathblow"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Valako's Vice"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Aerisvane's Wings"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demon's Lantern"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gravebind"
+    },
+    "Price": 18696
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shackles of the Wretched"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blueflame Bracers"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Prisoner's Manacles"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hands of the High Templar"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shaper's Touch"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Plaguefinger"
+    },
+    "Price": 18567
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Killjoy"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Slavedriver's Hand"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Black Vise"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Essentia Sanguis"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Thunderfist"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Legionstride"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Corpsewade"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Infinite Pursuit"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Trampletoe"
+    },
+    "Price": 21798
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Birth of Fury"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Torchoak Step"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kaom's Roots"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Deerstalker"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Briarpatch"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gamblesprint"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Thunderstep"
+    },
+    "Price": 21950
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bushwhack"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Goldwyrm"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sibling Rivalry"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Luminous Pace"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wanderlust"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bones of Ullr"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wondertrap"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Windscream"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rainbowstride"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pauper's Path"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Knight-errant"
+    },
+    "Price": 9414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Darkray Vectors"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Obern's Bastion"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shankgonne"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Timberwolf"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wake of Destruction"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ralakesh's Impatience"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death's Door"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Tempest Rising"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nightwalker"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ghostmarch"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Powertread"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dionadair"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wulfsbane"
+    },
+    "Price": 9414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Doomgate"
+    },
+    "Price": 9816
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Window to Paradise"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Wailing Wall"
+    },
+    "Price": 31356
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lycosidae"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Redblade Banner"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Surrender"
+    },
+    "Price": 30466
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tukohama's Fortress"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wings of Vastiri"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Magna Eclipsis"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Chernobog's Pillar"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Arvil's Wheel"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Merit of Service"
+    },
+    "Price": 19092
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Flawed Refuge"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Feathered Fortress"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Thousand Teeth Temu"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tale of the Tempest"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kiloava's Bluster"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Ghastly Theatre"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Alkem Eira"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Oaksworn"
+    },
+    "Price": 9480
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Saffell's Frame"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Crest of Ardura"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prism Guardian"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rise of the Phoenix"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Herald of Wraeclast"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Broken Faith"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Aegis Aurora"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dunkelhalt"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nocturne"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rondel de Ezo"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bloodbarrier"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kaltenhalt"
+    },
+    "Price": 10525
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Silverthorne"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Chalice of Horrors"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Mirror"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Stalwart Ode"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mistwall"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Calgyra's Arc"
+    },
+    "Price": 13158
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sunsplinter"
+    },
+    "Price": 40874
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Deathrattle"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Threaded Light"
+    },
+    "Price": 9414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Effigy of Cruelty"
+    },
+    "Price": 19360
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Carrion Call"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Serpent's Lesson"
+    },
+    "Price": 21050
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Eternal Spark"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Apep's Supremacy"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rathpith Globe"
+    },
+    "Price": 45700
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Matua Tupuna"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Esh's Visage"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Asphyxia's Wrath"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blackgleam"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Lethal Draw"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wax and Wane"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rearguard"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Murkshaft"
+    },
+    "Price": 23701
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cadiro's Gambit"
+    },
+    "Price": 42919
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Drillneck"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Soul Strike"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voidfletcher"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Igniferis"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Idol of Uldurn"
+    },
+    "Price": 21346
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Everlasting Gaze"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ungil's Harmony"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Revered Resin"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Carnage Heart"
+    },
+    "Price": 22571
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Surefooted Sigil"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Defiance of Destiny"
+    },
+    "Price": 40307
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Stone of Lazhwar"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ligurium Talisman"
+    },
+    "Price": 11524
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nighthowl"
+    },
+    "Price": 24202
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rondel of Fragility"
+    },
+    "Price": 9954
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Anvil"
+    },
+    "Price": 20471
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Yoke of Suffering"
+    },
+    "Price": 30707
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Astramentis"
+    },
+    "Price": 32243
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fixation of Yix"
+    },
+    "Price": 21496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Beacon of Azis"
+    },
+    "Price": 11129
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fireflower"
+    },
+    "Price": 25950
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Eye of Chayula"
+    },
+    "Price": 23049
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Serpent's Egg"
+    },
+    "Price": 23049
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hinekora's Sight"
+    },
+    "Price": 24542
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blackheart"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Icefang Orbit"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Venopuncture"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prized Pain"
+    },
+    "Price": 25236
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Glowswarm"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Doedre's Damning"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Seed of Cataclysm"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cracklecreep"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blistering Bond"
+    },
+    "Price": 9546
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Emberwake"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Polcirkeln"
+    },
+    "Price": 9816
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dream Fragments"
+    },
+    "Price": 29448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Whisper of the Brotherhood"
+    },
+    "Price": 11286
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Levinstone"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Burrower"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Call of the Brotherhood"
+    },
+    "Price": 11286
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ming's Heart"
+    },
+    "Price": 10379
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blackflame"
+    },
+    "Price": 20759
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Original Sin"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Vigilant View"
+    },
+    "Price": 21646
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death Rush"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Thief's Torment"
+    },
+    "Price": 21646
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Evergrasping Ring"
+    },
+    "Price": 11286
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heartbound Loop"
+    },
+    "Price": 11286
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Snakepit"
+    },
+    "Price": 22571
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gifts from Above"
+    },
+    "Price": 11524
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Berek's Grip"
+    },
+    "Price": 36303
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Berek's Pass"
+    },
+    "Price": 36303
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Berek's Respite"
+    },
+    "Price": 36303
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Taming"
+    },
+    "Price": 36303
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Perandus Seal"
+    },
+    "Price": 23867
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Andvarius"
+    },
+    "Price": 23867
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ventor's Gamble"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voideye"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Kalandra's Touch"
+    },
+    "Price": 34573
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Grip of Kulemak"
+    },
+    "Price": 35800
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Meginord's Girdle"
+    },
+    "Price": 11933
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Midnight Braid"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Keelhaul"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Umbilicus Immortalis"
+    },
+    "Price": 10673
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Birthright Buckle"
+    },
+    "Price": 9954
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Brynabas"
+    },
+    "Price": 19908
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Circle of Protection"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Soul Tether"
+    },
+    "Price": 10379
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Infernoclasp"
+    },
+    "Price": 21496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Goregirdle"
+    },
+    "Price": 21496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Siegebreaker"
+    },
+    "Price": 11207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ryslatha's Coil"
+    },
+    "Price": 22414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Coward's Legacy"
+    },
+    "Price": 23867
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Spirit Link"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bijouborne"
+    },
+    "Price": 24542
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Silverpoint"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Waistgate"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Headhunter"
+    },
+    "Price": 38386
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cat O' Nine Tails"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sunblast"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shavronne's Satchel"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Victario's Study"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Darkness Enthroned"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blood of the Warrior"
+    },
+    "Price": 11933
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lavianga's Spirits"
+    },
+    "Price": 35800
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Redbeak"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bluetongue"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Greentusk"
+    },
+    "Price": 9680
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Dancing Dervish"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Elysium"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Varunastra"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Brynhand's Mark"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wylund's Stake"
+    },
+    "Price": 18567
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Frostbreath"
+    },
+    "Price": 9680
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Trenchtimbre"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sculpted Suffering"
+    },
+    "Price": 10525
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Seeing Stars"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nebuloch"
+    },
+    "Price": 26872
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Goldshaper"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Serle's Grit"
+    },
+    "Price": 25061
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ngamahu's Call"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pulpit Pulper"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mjölner"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hoghunt"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hrimnor's Hymn"
+    },
+    "Price": 18567
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Trephina"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Brain Rattler"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Empty Roar"
+    },
+    "Price": 10525
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shyaba"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Chober Chaber"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Quecholli"
+    },
+    "Price": 23536
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tidebreaker"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Marohi Erqi"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Hammer of Faith"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Splinter of Loratta"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tyranny's Grip"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Chainsting"
+    },
+    "Price": 9680
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Skysliver"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Daevata's Wind"
+    },
+    "Price": 10452
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Tangletongue"
+    },
+    "Price": 10823
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Saitha's Spear"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Napuatzi's Bite"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Towering Shadow"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Riptide"
+    },
+    "Price": 25770
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Spire of Ire"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Winter's Bite"
+    },
+    "Price": 18182
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Blood Thorn"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pillar of the Caged God"
+    },
+    "Price": 9283
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Sentry"
+    },
+    "Price": 9748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Strike of Inspiration"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Matsya"
+    },
+    "Price": 20759
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nazir's Judgement"
+    },
+    "Price": 10975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Great Serpent's Bane"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Perilous Pendulum"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Wicked Quill"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sanguine Diviner"
+    },
+    "Price": 9155
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lifesprig"
+    },
+    "Price": 9155
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Adonia's Ego"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Enezun's Charge"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Grasp of Undeath"
+    },
+    "Price": 10748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cursecarver"
+    },
+    "Price": 11365
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Relic of the Pact"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ashcaller"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dusk Vigil"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Taryn's Shiver"
+    },
+    "Price": 18309
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Earthbound"
+    },
+    "Price": 9155
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Searing Touch"
+    },
+    "Price": 20188
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sire of Shards"
+    },
+    "Price": 10748
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Grimgrasp"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Unborn Lich"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Whispering Ice"
+    },
+    "Price": 45700
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Soulwrest"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Widowhail"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Quill Rain"
+    },
+    "Price": 18696
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ironbound"
+    },
+    "Price": 19496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Splinterheart"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Doomfletch"
+    },
+    "Price": 31576
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death's Harp"
+    },
+    "Price": 21950
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voltaxic Rift"
+    },
+    "Price": 46993
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Slivertongue"
+    },
+    "Price": 11850
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fairgraves' Curse"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Falling Snow"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Lioneye's Glare"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mist Whisper"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rampart Raptor"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Windpiercer"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Double Vision"
+    },
+    "Price": 10379
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rhoa Reaver"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Gatecrasher"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Last Lament"
+    },
+    "Price": 46342
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Dark Defiler"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rhea's Rhythm"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Font of Power"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Guiding Palm of the Heart"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Guiding Palm of the Eye"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Guiding Palm of the Mind"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Palm of the Dreamer"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heartseeker"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death's Hand"
+    },
+    "Price": 11605
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Midnight Bargain"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nascent Hope"
+    },
+    "Price": 19632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sanguis Heroum"
+    },
+    "Price": 10236
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Arakaali's Gift"
+    },
+    "Price": 10673
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Beira's Anguish"
+    },
+    "Price": 11286
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Black Cat"
+    },
+    "Price": 22571
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "For Utopia"
+    },
+    "Price": 28638
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Fall of the Axe"
+    },
+    "Price": 29040
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ngamahu's Chosen"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Breath of the Mountains"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Valako's Roar"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Forsaken Bangle"
+    },
+    "Price": 23867
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Morior Invictus"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Solus Ipse"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sine Aequo"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ab Aeterno"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sacred Flame"
+    },
+    "Price": 32469
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Temporalis"
+    },
+    "Price": 31576
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sandstorm Visage"
+    },
+    "Price": 32469
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Blessed Bonds"
+    },
+    "Price": 30281
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sekhema's Resolve Fire"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sekhema's Resolve Cold"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sekhema's Resolve Lightning"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Glimpse of Chaos"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Zerphi's Genesis"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mahuxotl's Machination"
+    },
+    "Price": 34815
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hateforge"
+    },
+    "Price": 34094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Svalinn"
+    },
+    "Price": 37071
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Keeper of the Arc"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Olroth's Resolve"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Olrovasara"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Assailum"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Perfidy"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Melting Maelstrom"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Collapsing Horizon"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Strugglescream"
+    },
+    "Price": 32243
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Burden of Shadows"
+    },
+    "Price": 32243
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Beetlebite"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ingenuity"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pragmatism"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Skin of the Loyal"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hand of Wisdom and Action"
+    },
+    "Price": 34094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Beyond Reach"
+    },
+    "Price": 27632
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Xoph's Blood"
+    },
+    "Price": 19092
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Choir of the Storm"
+    },
+    "Price": 19092
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Pandemonius"
+    },
+    "Price": 19092
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Unnatural Evolution"
+    },
+    "Price": 35800
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Rite of Passage"
+    },
+    "Price": 38386
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Gnashing Sash"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bursting Decay"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Death Articulated"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Grand Spectrum"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Megalomaniac"
+    },
+    "Price": 20759
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heroic Tragedy"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "From Nothing"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Controlled Metamorphosis"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Prism of Belief"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Adorned"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Against the Darkness"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Undying Hate"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Heart of the Well"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Virtue"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Duty"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Loyalty"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Valor"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Fortitude"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Demigod's Judgement"
+    },
+    "Price": 27273
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Wraeclast Besieged"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Forgotten By Time"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Clear Skies"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Freedom of Faith"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Grand Project"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Visions of Paradise"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Season of the Hunt"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cruel Hegemony"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Guiding Palm"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Splendour"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Step"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Contempt"
+    },
+    "Price": 44753
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Atziri's Rule"
+    },
+    "Price": 44133
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Amor Mandragora"
+    },
+    "Price": 9091
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hysseg's Claw"
+    },
+    "Price": 10094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Flesh Poppet"
+    },
+    "Price": 23867
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fury of the King"
+    },
+    "Price": 44753
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Flesh Crucible"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Unforeseen Consequences"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Liminal Coil"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Raven's Flock"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mastered Domain"
+    },
+    "Price": 14207
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Mageblood"
+    },
+    "Price": 39473
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Redemption"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Brutus' Lead Sprinkler"
+    },
+    "Price": 37071
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Auspex"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Nightfall"
+    },
+    "Price": 29422
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Unleashed"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Decree of Loyalty"
+    },
+    "Price": 29422
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Forgotten Warden"
+    },
+    "Price": 44133
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Decree of Acuity"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Vestige of Darkness"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Horror's Flight"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Decree of Flight"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Eyes of the Runefather"
+    },
+    "Price": 27825
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Eventide Petals"
+    },
+    "Price": 36813
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Immaculate Adherence"
+    },
+    "Price": 36813
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Veilpiercer"
+    },
+    "Price": 20759
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Opportunity"
+    },
+    "Price": 41160
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sadist's Mercy"
+    },
+    "Price": 28813
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Twisted Empyrean"
+    },
+    "Price": 44133
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Ordained"
+    },
+    "Price": 46993
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Duality"
+    },
+    "Price": 28414
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Periphery"
+    },
+    "Price": 43219
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sylvan's Effigy"
+    },
+    "Price": 28241
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "[DNT] Cradle of Conflict"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Split Personality"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Voices"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Runeseeker's Call"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Surge of the Tide"
+    },
+    "Price": 12975
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Uhtred's Chalice"
+    },
+    "Price": 38386
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Spiteful Floret"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shiversting"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Agnar"
+    },
+    "Price": 28838
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hiltless"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Oro's Sacrifice"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Makoto"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Windripper"
+    },
+    "Price": 40589
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Master's Reach"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ako's Answer"
+    },
+    "Price": 23372
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Seven-League Step"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Shattered Moon"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hinekora's Will"
+    },
+    "Price": 36813
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "[DNT] Ethershard"
+    },
+    "Price": 34094
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Viper's Pledge"
+    },
+    "Price": 23701
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Belmund's Bandolier"
+    },
+    "Price": 27440
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Caged Mammoth"
+    },
+    "Price": 13158
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ancestral Arbalest"
+    },
+    "Price": 38386
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Sands of Time"
+    },
+    "Price": 40589
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Benevolence"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Requiem"
+    },
+    "Price": 46020
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Wanderer"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Cradle of Blood"
+    },
+    "Price": 27440
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Graveturn Bell"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Edge of Confluence"
+    },
+    "Price": 10899
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Sable Edge"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Reins of the Lord"
+    },
+    "Price": 23536
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Belmund's Bane"
+    },
+    "Price": 41448
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Penance"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Pale Sovereign's Demand"
+    },
+    "Price": 31138
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Ervig's Cane"
+    },
+    "Price": 19496
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Watcher in the Dark"
+    },
+    "Price": 42621
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dreadroar"
+    },
+    "Price": 24202
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Fellflight"
+    },
+    "Price": 24202
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Leviathan"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Hand of Weeping Black"
+    },
+    "Price": 21646
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Thaumic Draw"
+    },
+    "Price": 27060
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Dreamer's Benediction"
+    },
+    "Price": 22729
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Zalatl's Ire"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Spinehail"
+    },
+    "Price": 26315
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Duskblight"
+    },
+    "Price": 13816
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Bonemeld"
+    },
+    "Price": 12357
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Solerai's Radiance"
+    },
+    "Price": 24714
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Flame of Hope"
+    },
+    "Price": 25591
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Screamcatcher"
+    },
+    "Price": 12707
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Vile Communion"
+    },
+    "Price": 26132
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Silver Wolves Heirloom"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Echo of Kalandra"
+    },
+    "Price": 0
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "Seske's Spoon"
+    },
+    "Price": 9348
+  },
+  {
+    "Name": {
+      "TableName": "Words",
+      "Id": "The Hallowed Monarch"
+    },
+    "Price": 39473
+  }
+]

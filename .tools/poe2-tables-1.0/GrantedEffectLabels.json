@@ -1,0 +1,1745 @@
+[
+  {
+    "Id": "Hidden",
+    "Text": "Hidden",
+    "_2": false,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "Shown",
+    "Text": "Shown",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Melee",
+    "Text": "Melee",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Projectile",
+    "Text": "Projectile",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Impact",
+    "Text": "Impact",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Explosion",
+    "Text": "Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FirstForm",
+    "Text": "First Form",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SecondForm",
+    "Text": "Second Form",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "InitialStrike",
+    "Text": "Initial Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FinalStrike",
+    "Text": "Final Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "DamageOverTime",
+    "Text": "Damage over Time",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Beam",
+    "Text": "Beam",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Base",
+    "Text": "Base",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ThirdStrike",
+    "Text": "Third Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FinalSpike",
+    "Text": "Final Burst",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Wave",
+    "Text": "Wave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "JaggedGroundEruption",
+    "Text": "Jagged Ground Eruption",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "FreezeConsumption",
+    "Text": "Vs Frozen",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Aftershock",
+    "Text": "Aftershock",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "Armed",
+    "Text": "When Armed",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SecondProjectile",
+    "Text": "Second Projectile",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "FireTrail",
+    "Text": "Fire Trail",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "DSFirstImpact",
+    "Text": "First Slam",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "DSSecondImpact",
+    "Text": "Second Slam",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "Shockwave",
+    "Text": "Shockwave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Storm",
+    "Text": "Storm",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Stormhunt",
+    "Text": "Stormhunt",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Stormshroud",
+    "Text": "Stormshroud",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "WhenSlammed",
+    "Text": "When Slammed",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Minion",
+    "Text": "Minion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Bolt",
+    "Text": "Bolt",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Arrow",
+    "Text": "Arrow",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Firebolts",
+    "Text": "Firebolts",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "CastOnFrostbolt",
+    "Text": "Cast on Frostbolt",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Nova",
+    "Text": "Nova",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "NormalStrike",
+    "Text": "Normal Strikes",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PerfectStrike",
+    "Text": "Perfect Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Collision",
+    "Text": "Collision",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Vines",
+    "Text": "Vines",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Support",
+    "Text": "Support",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AoE",
+    "Text": "Area of Effect",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Buff",
+    "Text": "Buff",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "HowlBuff",
+    "Text": "Howl Buff",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Hoofbeat",
+    "Text": "[DNT-UNUSED] Hoofbeat",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Crystal",
+    "Text": "Crystal",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FireRain",
+    "Text": "Fire Rain",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ChaosRain",
+    "Text": "Chaos Rain",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Slam",
+    "Text": "Slam",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Swing",
+    "Text": "Swing",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Screech",
+    "Text": "Screech",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Pulse",
+    "Text": "Pulse",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "StaggeringPalmStaffProjectile",
+    "Text": "Projectile (Quarterstaff)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "StaggeringPalmUnarmedProjectile",
+    "Text": "Projectile (Unarmed)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ExplosionStatSuppress",
+    "Text": "Explosion",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "StarFall",
+    "Text": "Star Fall",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FourthStrike",
+    "Text": "Fourth Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Curses",
+    "Text": "Curses",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Banners",
+    "Text": "Banners",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Illusion",
+    "Text": "Illusion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "VoidIllusion",
+    "Text": "Void Illusion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ShadowIllusion",
+    "Text": "Shadow Illusion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Shrapnel",
+    "Text": "Shrapnel",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "GroundEffect",
+    "Text": "Ground Surface",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ProjectileHideDescription",
+    "Text": "Projectile",
+    "_2": true,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "Id": "ImpactHideDescription",
+    "Text": "Impact",
+    "_2": true,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "Id": "Mark",
+    "Text": "Mark",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "EternalHunt",
+    "Text": "Eternal Hunt",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Wall",
+    "Text": "Wall",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Shard",
+    "Text": "Shard",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "GasCloud",
+    "Text": "Gas Cloud",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "GasCloudExplosion",
+    "Text": "Gas Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Footsteps",
+    "Text": "Footsteps",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ExplosionNoStats",
+    "Text": "Explosion",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "Shards",
+    "Text": "Shards",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FrozenShards",
+    "Text": "Frozen Shards",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "WildStrikeFire",
+    "Text": "Fiery Explosion",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "WildStrikeCold",
+    "Text": "Icy Wave",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "WildStrikeLightning",
+    "Text": "Arcing Bolt",
+    "_2": true,
+    "_3": false,
+    "_4": true
+  },
+  {
+    "Id": "Strike",
+    "Text": "Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BoltsNoDescription",
+    "Text": "Bolts",
+    "_2": true,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "Id": "ArtilleryNoDescription",
+    "Text": "Artillery",
+    "_2": true,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "Id": "Ballista",
+    "Text": "Ballista",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Hands",
+    "Text": "Hands",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "CrushingVacuum",
+    "Text": "Crushing Vacuum",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Tornado",
+    "Text": "Tornado",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LargeSquall",
+    "Text": "Large Squall",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SmallSquall",
+    "Text": "Small Squall",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PrimaryGrenade",
+    "Text": "Primary Grenade",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MiniGrenades",
+    "Text": "Mini Grenades",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ArmourBroken",
+    "Text": "Vs Armour Broken",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IgnitedGround",
+    "Text": "Ignited Ground",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Totem",
+    "Text": "Totem",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Ammo",
+    "Text": "Ammunition",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MinionInfo",
+    "Text": "Minion Info",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MinionInfoHidden",
+    "Text": "Minion Info",
+    "_2": false,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Swoop",
+    "Text": "Swoop",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MirrorBreaker",
+    "Text": "Mirror Breaker",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Firestorm",
+    "Text": "Firestorm",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ImprovedBolt",
+    "Text": "Improved Bolt",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "NormalDash",
+    "Text": "Normal Dash",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PerfectDash",
+    "Text": "Perfect Dash",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ChilledGround",
+    "Text": "Chilled Ground",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Command",
+    "Text": "Command",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Tear",
+    "Text": "Tear",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Dash",
+    "Text": "Dash",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Lunge",
+    "Text": "Lunge",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Fire",
+    "Text": "Fire",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Lightning",
+    "Text": "Lightning",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Cold",
+    "Text": "Cold",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LingeringIgnite",
+    "Text": "Lingering Ignite",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Heal",
+    "Text": "Heal",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PoisonBurst",
+    "Text": "Poison Burst",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Ignite",
+    "Text": "Ignite",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LightningBolts",
+    "Text": "Lightning Bolts",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Spin",
+    "Text": "Spin",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Stab",
+    "Text": "Stab",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SecondSlash",
+    "Text": "Second Slash",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Whirlwind",
+    "Text": "Whirlwind",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "StrongExplosion",
+    "Text": "Strong Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Fireball",
+    "Text": "Fireball",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Wall1",
+    "Text": "Wall 1",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Wall2",
+    "Text": "Wall 2",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Wall3",
+    "Text": "Wall 3",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FireWave",
+    "Text": "Fire Wave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "HeavyStun",
+    "Text": "Heavy Stun",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Spear",
+    "Text": "Spear",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Detonation",
+    "Text": "Detonation",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FireSurge",
+    "Text": "Fire Surge",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ColdSurge",
+    "Text": "Cold Surge",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LightningSurge",
+    "Text": "Lightning Surge",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "DeathFromAbove",
+    "Text": "Death From Above",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LodgedSpear",
+    "Text": "Lodged Spear",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "InfusedSpear",
+    "Text": "Infused Spear",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Thrust",
+    "Text": "Thrust",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Serpent",
+    "Text": "Serpent",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "EmpoweredSpear",
+    "Text": "Empowered Spear",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FrenzyCharged",
+    "Text": "Frenzy-Charged",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Spirits",
+    "Text": "Spirits",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Tendrils",
+    "Text": "Tendrils",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ProjectileDamage",
+    "Text": "Projectile Damage",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponSpearLunge",
+    "Text": "Lunge (Spear)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponMaceSlam",
+    "Text": "Slam (Mace)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponStaffSpin",
+    "Text": "Sweep (Quarterstaff)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponTalismanRake",
+    "Text": "Rake (Talisman)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponSwordEcho",
+    "Text": "Echo Slash (Sword)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AnimatedWeaponDaggerStab",
+    "Text": "Defile (Dagger)",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Pustules",
+    "Text": "Pustules",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Enraged",
+    "Text": "Enraged",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Orb",
+    "Text": "Orb",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Eruption",
+    "Text": "Eruption",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Flare",
+    "Text": "Flare",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IcyBlast",
+    "Text": "Icy Blast",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Roots",
+    "Text": "Roots",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Requiem",
+    "Text": "Requiem",
+    "_2": true,
+    "_3": true,
+    "_4": false
+  },
+  {
+    "Id": "Empowered",
+    "Text": "Empowered",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Mirage",
+    "Text": "Mirage",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Cascade",
+    "Text": "[DNT-UNUSED] Knife Cascade",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Warcry",
+    "Text": "Warcry",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ToxicDomainBloom",
+    "Text": "Toxic Bloom",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ToxicDomainPustuleExplosion",
+    "Text": "Pustule Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IceFragment",
+    "Text": "Ice Fragment",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Fissures",
+    "Text": "Fissures",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "TawhoasVengeance",
+    "Text": "Tawhoa's Vengeance",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Mortar",
+    "Text": "Mortar",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IceChunk",
+    "Text": "Ice Chunk",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IceBolts",
+    "Text": "Ice Bolts",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "HeavyStunExplosion",
+    "Text": "Heavy Blast",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Dazed",
+    "Text": "Vs Dazed",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FireInfused",
+    "Text": "Fire-Infused",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ColdInfused",
+    "Text": "Cold-Infused",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LightningInfused",
+    "Text": "Lightning-Infused",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "VerisiumInfused",
+    "Text": "Verisium-Infused",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Flask",
+    "Text": "Flask",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AcidicBurst",
+    "Text": "Acidic Burst",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MiniFlask",
+    "Text": "Mini Flasks",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Core",
+    "Text": "Core",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FieryReclamation",
+    "Text": "Fiery Reclamation",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Projectiles",
+    "Text": "Projectiles",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "VsMarked",
+    "Text": "Vs Marked",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Blast",
+    "Text": "Blast",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "AtzirisCall",
+    "Text": "Atziri's Call",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LightningCharged",
+    "Text": "Lightning-Charged",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LeapSlam",
+    "Text": "Leap Slam",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Leap",
+    "Text": "Leap",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ApocalypseFire",
+    "Text": "Meteor",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ApocalypseCold",
+    "Text": "Hailstorm",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ApocalypseLightningPulse",
+    "Text": "Crash Lightning",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ApocalypseLightningFinalStrike",
+    "Text": "Final Strike",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Charge",
+    "Text": "Charge",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "HolyBlastWave",
+    "Text": "Holy Blast Wave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SocketedWarcry",
+    "Text": "Socketed Warcry",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SmallMeteor",
+    "Text": "Small Meteor",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LargeMeteor",
+    "Text": "Large Meteor",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SmallComet",
+    "Text": "Small Star",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "LargeComet",
+    "Text": "Large Star",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FastStrikes",
+    "Text": "Fast Strikes",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "FinalPulse",
+    "Text": "Final Pulse",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PoisonSporesToxicPustules",
+    "Text": "Toxic Pustule",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Mushroom",
+    "Text": "Mushroom",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Cackle",
+    "Text": "Cackle",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Rune",
+    "Text": "Rune",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Emergence",
+    "Text": "Emergence",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "OilGround",
+    "Text": "Oil Ground",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ChargedMark",
+    "Text": "Charged Mark",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Bash",
+    "Text": "Bash",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Throw",
+    "Text": "Throw",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BloodEnhanced",
+    "Text": "Blood-Enhanced",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SandEnhanced",
+    "Text": "Sand-Enhanced",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SandDisk",
+    "Text": "Sand Disk",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SandDisks",
+    "Text": "Sand Disks",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Physical",
+    "Text": "Physical",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Chaos",
+    "Text": "Chaos",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Readied",
+    "Text": "Readied",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "NonReadied",
+    "Text": "Base",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Bells",
+    "Text": "Bells",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "RunicShockwave",
+    "Text": "Runic Shockwave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ParryDashBash",
+    "Text": "Non-Dazed",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Drill",
+    "Text": "Drill",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "IceBurst",
+    "Text": "Ice Burst",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "RepulsionWave",
+    "Text": "Repulsion Wave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "VolatileIce",
+    "Text": "Volatile Ice",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "TempestShockwave",
+    "Text": "Tempest Shockwave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SocketedSkills",
+    "Text": "Socketed Skills",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Pillars",
+    "Text": "Pillars",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Implosion",
+    "Text": "Implosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BloodWaves",
+    "Text": "Blood Waves",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ChargedSlashReadiedSpin",
+    "Text": "Readied Spin",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Strikes",
+    "Text": "Strikes",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "ChargedBlades",
+    "Text": "Charged Blades",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BloodWave",
+    "Text": "Blood Wave",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BloodGround",
+    "Text": "Blood Ground",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Standard",
+    "Text": "Standard",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "PrimaryExplosion",
+    "Text": "Primary Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SmallExplosions",
+    "Text": "Small Explosions",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Stealth",
+    "Text": "Stealth",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "VolatileSparks",
+    "Text": "Volatile Sparks",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Active",
+    "Text": "Active",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Ambushing",
+    "Text": "Ambushing",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Embers",
+    "Text": "Embers",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Shade",
+    "Text": "Shade",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Trap",
+    "Text": "Trap",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Blades",
+    "Text": "Blades",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Anvil",
+    "Text": "Anvil",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MoltenForgeSlam",
+    "Text": "Forge Slam",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "Extraction",
+    "Text": "Extraction",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "SecondaryExplosion",
+    "Text": "Secondary Explosion",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "BladeVortexSpecialBehaviourDisplay",
+    "Text": "Enhanced Blades",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MalignantGrowthSpell",
+    "Text": "Malignant Growth ([Matching|S])",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  },
+  {
+    "Id": "MalignantGrowthAttack",
+    "Text": "Malignant Growth ([Matching|A])",
+    "_2": true,
+    "_3": true,
+    "_4": true
+  }
+]

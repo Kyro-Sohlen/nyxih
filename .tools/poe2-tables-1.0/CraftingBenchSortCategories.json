@@ -1,0 +1,58 @@
+[
+  {
+    "Id": "CannotBeGenerated",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryCannotBeGenerated"
+    },
+    "IsVisible": false
+  },
+  {
+    "Id": "Prefix",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryPrefix"
+    },
+    "IsVisible": true
+  },
+  {
+    "Id": "Suffix",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategorySuffix"
+    },
+    "IsVisible": true
+  },
+  {
+    "Id": "Other",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryOther"
+    },
+    "IsVisible": true
+  },
+  {
+    "Id": "Enchant",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryEnchant"
+    },
+    "IsVisible": true
+  },
+  {
+    "Id": "Undiscovered",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryUndiscovered"
+    },
+    "IsVisible": true
+  },
+  {
+    "Id": "Veiled",
+    "Name": {
+      "TableName": "ClientStrings",
+      "Id": "UnifiedCraftingCategoryVeiled"
+    },
+    "IsVisible": true
+  }
+]

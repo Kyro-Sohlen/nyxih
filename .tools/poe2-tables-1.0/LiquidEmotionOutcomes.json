@@ -1,0 +1,594 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion1"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelArmour"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelEvasion"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelEnergyShield"
+    },
+    "HASH32": 3558973508
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion2"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelFireDamage"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelLightningDamage"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelColdDamage"
+    },
+    "HASH32": 1060236306
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion3"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelPhysicalDamage"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelElementalDamage"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelChaosDamage"
+    },
+    "HASH32": 179907527
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion4"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelAttackDamage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelAttackSpeed"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelCastSpeed"
+    },
+    "HASH32": 2925687957
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion5"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelLifeCost"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelCooldownSpeed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelSpellDamage"
+    },
+    "HASH32": 2534866128
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion6"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelLifeRegeneration"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelLifeonKill"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelManaonKill"
+    },
+    "HASH32": 1329267521
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion7"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRageonHit"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelAilmentEffect"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelIncreasedDuration"
+    },
+    "HASH32": 3302909607
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion8"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelCriticalDamage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelCriticalDamage"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelCriticalDamage"
+    },
+    "HASH32": 378934824
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion9"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelMaximumRage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelMovementSpeed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelAreaofEffect"
+    },
+    "HASH32": 2607837952
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion10"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelMaximumFireResistance"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelMaximumLightningResistance"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelMaximumColdResistance"
+    },
+    "DiamondSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelMaximumChaosResistance"
+    },
+    "HASH32": 2842802550
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost1"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusArmour"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusEvasion"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusEnergyShield"
+    },
+    "HASH32": 3161404305
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost2"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusFireDamage"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLightningDamage"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusColdDamage"
+    },
+    "HASH32": 3291328320
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost3"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusPhysicalDamage"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusElementalDamage"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusChaosDamage"
+    },
+    "HASH32": 698967992
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost4"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusAttackDamage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusAttackSpeed"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusCastSpeed"
+    },
+    "HASH32": 2406518609
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost5"
+    },
+    "RadiusJewel": 1,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLifeCost"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusCooldownSpeed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusSpellDamage"
+    },
+    "HASH32": 1939435155
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost6"
+    },
+    "RadiusJewel": 1,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLifeRegeneration"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLifeonKill"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusManaonKill"
+    },
+    "HASH32": 1150604461
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost7"
+    },
+    "RadiusJewel": 1,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusRageonHit"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusAilmentEffect"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusIncreasedDuration"
+    },
+    "HASH32": 3545994693
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost8"
+    },
+    "RadiusJewel": 1,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusCriticalDamage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusCriticalDamage"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusCriticalDamage"
+    },
+    "HASH32": 3843095764
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost9"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusMaximumRage"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusMovementSpeed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusAreaofEffect"
+    },
+    "HASH32": 2748975130
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotionTimeLost10"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusIncLightningColdToFire"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusIncColdFreToLightning"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusIncLightningFireToCold"
+    },
+    "HASH32": 2010310018
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+    },
+    "RadiusJewel": 0,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelDebilitateOnHitWhileEmeraldSapphireSocketed"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelBlindOnHitWhileRubySapphireSocketed"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelExposureOnHitWhileRubyEmeraldSocketed"
+    },
+    "HASH32": 1144488204
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelSuffixEffect"
+    },
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelPrefixEffect"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelSuffixEffect"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelPrefixEffect"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelSuffixEffect"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelPrefixEffect"
+    },
+    "DiamondPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelSuffixEffect"
+    },
+    "DiamondSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelPrefixEffect"
+    },
+    "HASH32": 3533069787
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+    },
+    "RadiusJewel": 0,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "DiamondPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "DiamondSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "HASH32": 881805295
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLargeSize"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLargeSize"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLargeSize"
+    },
+    "DiamondPrefix": {
+      "TableName": "Mods",
+      "Id": "JewelRadiusLargeSize"
+    },
+    "HASH32": 3420892531
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2"
+    },
+    "RadiusJewel": 1,
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelRadiusFireResistance"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelRadiusLightningResistance"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelRadiusColdResistance"
+    },
+    "DiamondSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelRadiusChaosResistance"
+    },
+    "HASH32": 2624348676
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3"
+    },
+    "RadiusJewel": 1,
+    "RubyPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "RubySuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "EmeraldPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "EmeraldSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "SapphirePrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "SapphireSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "DiamondPrefix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalSuffixAllowed"
+    },
+    "DiamondSuffix": {
+      "TableName": "Mods",
+      "Id": "CraftedJewelAdditionalPrefixAllowed"
+    },
+    "HASH32": 220014110
+  }
+]

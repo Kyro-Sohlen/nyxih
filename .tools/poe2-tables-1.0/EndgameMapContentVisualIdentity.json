@@ -1,0 +1,1118 @@
+[
+  {
+    "Id": "PowerfulMapBoss",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentMapBoss",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "DeadlyMapBoss",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentMapBossSpecial",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Irradiated",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentIrradiated",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Sanctified",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentSanctification",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "SanctifiedBoss",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentSanctificationBoss",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "CorruptionNexus",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruptionNexus",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 3
+    }
+  },
+  {
+    "Id": "Corrupted",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCorruption",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Hideout",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentHideout",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Trader",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentTrader",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "UniqueMap",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentUniqueMap",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "Breach",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentBreach",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Expedition",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentExpedition",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Delirium",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentDelirium",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "DeliriumGigaMirror",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentGigaMirror",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Ritual",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentRitual",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Abyss",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyss",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "AbyssOverrun",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyssOverrun",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "AbyssDepths",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAbyssalDepths",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 4
+    }
+  },
+  {
+    "Id": "Incursion",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentIncursion",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Ancient_EssenceOverrun",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentEssence",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_StrongboxMonsterousTreasure",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentStrongBox",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AzmeriSpiritGuide",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAzmeriSpirit",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_MagicMonsters",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ItemQuantityandRarity.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_RogueExileHuntingGrounds",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Hunter.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrinesReleaseSpirits",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/HybridShrineAzmeriSpirit.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "HildaHuntBoss",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/CompanionsNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Ancient_EssenceTwinned",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/EssenceNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_EssenceTransfer",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/EssenceNotable2.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AzmeriSpiritHighPower",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/MoreWildWisps.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AzmeriMovingMaps",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/VividPrimalWildWisps.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "AzmeriMovingMapsUpgraded",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/MoreSacredWisps.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Simulacrum",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/DeliriumNotable7.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "QuestArea",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/AtlasMasteryBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Ancient_StrongboxUnique",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StrongboxNotable2.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_StrongboxOpenTwiceChance",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StrongboxNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrineEffect",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/Shrines.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrinePackSize",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ShrinesNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrineElementalBonus",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableSpawnAdditionalShrine.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrineExiry",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/GreedShrinenoteble.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ShrineRogueExile",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/Anarchy5.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_RogueExileTwin",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/AnarchyNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_RogueExilePossesOnSpiritDeath",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/Anarchy4.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_StoneCircleDoubleBoss",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StoneCircles.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_StoneCircleExtras",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StoneCirclesNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "MapChanged",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/Mapnode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "RogueExileUpgraded",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/AnarchyNotable2.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "BreachHive",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BreachNotable4.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Ancient_OneOfAll",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ElderShaperNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ItemRarity",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossMapDrops.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_BossUniqueItem",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ExceptionalItemsWeaponsShields.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_BossUltimarumKey",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/VaalNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_BossSanctumKey",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/SorceressSandDjinnCorpseBeetles.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AzmeriSpiritBossPossessed",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableAzmeriSpirit.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_GiantMonsters",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/MinionsandManaNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_RareCurrencyOnly",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/CurrencyNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_StoneCircleBossEmpoweredPerEnemySlain",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Infernalist/ScorchTheEarth.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_Headhunter",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/skullcracking.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AzmeriSpiritSwarm",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/EnduranceFrenzyPowerChargeNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_MapBossesInArea",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableSpawnBeyondMonsters.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_CorruptionRandomArea",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/CorruptedDefences.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_TabletDoubleEffect",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/CaptivatedInterestKeystone.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ExceptionalItemChance",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ExceptionalItemsBodyArmour.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_WaterBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/WaterBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_MountainBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/MountainBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_GrassBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/GrassBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ForestBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ForestBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_SwampBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/SwampBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_DesertBiome",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/DesertBiome.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AllDropsNotEquipment",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/Currency2.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ExperienceGain",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableGrantMoreExperience.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_AllDropsNotGold",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableDropMoreItems.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_LivesAndEffectiveness",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/IncreaseMinionLifeNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_ItemRarityGreater",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ItemQuantity.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "Ancient_DuplicatedRares",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Necromancer/GenericMinionNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "GrandExpedition",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ExpeditionNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "Wildwood",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAzmeriSpirit",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "PlayerSubmittedHideout",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentArchon",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "PlayerSubmittedHideoutMod",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentArchon",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAttackEzomyte",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAttackBlue",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "ConquerorsAttackMaraketh",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAttackYellow",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "ConquerorsAttackKarui",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentAttackGreen",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Id": "ConquerorsCastleEzomyte",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCrownBlue",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "ConquerorsCastleMaraketh",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCrownYellow",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "ConquerorsCastleKarui",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCrownGreen",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "ConquerorsCastleVampire",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconContentCrownRed",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Id": "FortressTower",
+    "AtlasIcon": "Art/2DArt/UIImages/InGame/AtlasScreen/AtlasIconContent/AtlasIconCitadelTower",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 5
+    }
+  },
+  {
+    "Id": "IncreasedSupplies",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StrongboxNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsRecruit",
+    "AtlasIcon": "",
+    "PassiveArt": "",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 6
+    }
+  },
+  {
+    "Id": "ConquerorsKarui",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Knight/KnightBannerKarui.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsEzomyte",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Knight/KnightBannerEzomyte.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsMaraketh",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Knight/KnightBannerMaraketh.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampire",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ItemRarity",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossMapDrops.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ExperienceGain",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotableGrantMoreExperience.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "DuplicatedRares",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Necromancer/GenericMinionNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "MagicMonsters",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ItemQuantityandRarity.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "MapLevel",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/MapDuplication.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "MonsterPotency",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AreaofEffectofMinionsNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "AdditionalRareModifiers",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/RareMonstersnode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "AdditionalMapModifiers",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ModifierTier.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireBeyond",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireRogues",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Bloodmage/BloodPhysicalDamageExtraGore.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireShrines",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/BloodSiphon.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireAzmeriSpirits",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireEssence",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AcolyteofChayula/AcolyteOfChayulaExtraChaosDamageRed.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireStoneCircle",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/TasteforBlood.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireStrongbox",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/HeistNotable1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireAllChance",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Bloodmage/BloodMageHigherSpellBaseCritStrike.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsVampireWildwood",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksCrowbell",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/WallofThorns2.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMudburrowerhead",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/SandDjinnCorpseBeetles.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksChimerawetlands",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/4K/ElementalDamageRanger.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksRathbreaker",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksQuadrilla",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksMutantbird2",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/bonesmasher.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksShakari",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/Wildspeaker/WildspeakerCompanionDmgWeapon.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "ConquerorsAdditionalPacksGreatWhiteOne",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/DiscipleoftheDjinn/WaterDjinnCommandOasis.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Strongbox",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StrongboxNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "AzmeriWisp",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/AzmeriSpiritsNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Essence",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/EssenceNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Shrines",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/ShrinesNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "SummoningCircles",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/StoneCirclesNode.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "Exiles",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/AnarchyNode1.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Id": "CitadelIsUpgraded",
+    "AtlasIcon": "",
+    "PassiveArt": "Art/2DArt/SkillIcons/passives/AtlasTrees/BossNotablePlusOneLevel.dds",
+    "ContentFamily": {
+      "TableName": "EndgameMapContentFrameType",
+      "RowIndex": 2
+    }
+  }
+]

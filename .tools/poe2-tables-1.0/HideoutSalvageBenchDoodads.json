@@ -1,0 +1,62 @@
+[
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTransmutationBench"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "Default"
+    }
+  },
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMektulSalvageBench"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "Forgemaster"
+    }
+  },
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDeepwaterSalvageBench"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "Deepwater"
+    }
+  },
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutVaalSalvageBench"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "VaalLavaBench"
+    }
+  },
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutVaalSalvageBench2"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "VaalLaserBench"
+    }
+  },
+  {
+    "HideoutDoodads": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutGiantBirdSalvageBench"
+    },
+    "InterfaceVisuals": {
+      "TableName": "HideoutSalvageBenchInterfaceVisuals",
+      "Id": "GiantBirdBench"
+    }
+  }
+]

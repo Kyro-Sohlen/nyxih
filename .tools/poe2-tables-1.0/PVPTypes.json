@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "TeamArena"
+  },
+  {
+    "Id": "CTF"
+  },
+  {
+    "Id": "FreeForAll",
+    "Ruleset": {
+      "TableName": "Rulesets",
+      "RowIndex": 6
+    }
+  },
+  {
+    "Id": "Royale",
+    "Ruleset": {
+      "TableName": "Rulesets",
+      "RowIndex": 23
+    }
+  }
+]

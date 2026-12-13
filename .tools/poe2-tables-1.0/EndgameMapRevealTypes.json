@@ -1,0 +1,87 @@
+[
+  {
+    "Id": "Ocean",
+    "Script1": "IfLeagueQuestFlagSet( triggerer, OceanBiomeRevealedFirstDialogue, (){}, (){  IfInArea( MapUberBoss_FallenStar, { DelayIgnoringPause( 2, { SuspendAtlasInput(); globals.makoru_ruins.RequestAtlasTalk( Makoru_StartLogbookQuestP3, MapUberBoss_FallenStar ); } ); } ); } );",
+    "Script2": "Delay( 1, { triggerer.SetLeagueQuestFlag( OceanBiomeRevealedFirstDialogue ); } );"
+  },
+  {
+    "Id": "BreachCity",
+    "Script1": "IfLeagueQuestFlagSet( triggerer, EndgameBreachNextStepP3Seen, (){}, (){  IfInArea( ChayulaLeague, { DelayIgnoringPause( 2, { SuspendAtlasInput(); globals.ailith_monastery.RequestAtlasTalk( Ailith_OnNextStepP3, ChayulaLeague_TowerBoss ); } ); } ); } );",
+    "Script2": "DelayIgnoringPause( 1, { triggerer.SetLeagueQuestFlag( EndgameBreachNextStepP3Seen ); } );"
+  },
+  {
+    "Id": "ForestKing",
+    "Script1": "IfLeagueQuestFlagSet( triggerer, RitualAoifeCruxOfNothingnessRevealed, {}, { IfInArea( MapUberBoss_Ritual, { DelayIgnoringPause( 2, { SuspendAtlasInput(); globals.ritual_npc.RequestAtlasTalk( AoifeEG_AfterTributeP3, RitualLeagueBoss ); } ); } ); } );",
+    "Script2": "DelayIgnoringPause( 1, { triggerer.SetLeagueQuestFlag( RitualAoifeCruxOfNothingnessRevealed ); } );"
+  },
+  {
+    "Id": "ReactorNorth",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "ReactorEast",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "ReactorSouth",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "ReactorWest",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower1",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower2",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower3",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower4",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower5",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower6",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower7",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "Tower8",
+    "Script1": "",
+    "Script2": ""
+  },
+  {
+    "Id": "CorruptedNexus",
+    "Script1": "IfLeagueQuestFlagSet( triggerer, CorruptedNexusVisible, (){}, (){ RequestAtlasTalk( DoryaniEG_FirstCorruptedNexus, AtlasOutsideFortressPath34 ); }",
+    "Script2": "DelayIgnoringPause( 1, { triggerer.SetLeagueQuestFlag( CorruptedNexusVisible ); } );"
+  },
+  {
+    "Id": "PlayerHideoutMods",
+    "Script1": "",
+    "Script2": ""
+  }
+]

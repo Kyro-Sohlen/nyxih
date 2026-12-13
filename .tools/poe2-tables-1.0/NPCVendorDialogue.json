@@ -1,0 +1,5266 @@
+[
+  {
+    "Id": "RenlyBuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Renly",
+        "Metadata/NPC/Four_Act1/RenlyAfterIronCount",
+        "Metadata/NPC/Four_Act1/RenlyIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12026
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RenlyBuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Renly",
+        "Metadata/NPC/Four_Act1/RenlyAfterIronCount",
+        "Metadata/NPC/Four_Act1/RenlyIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12048
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RenlySellItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Renly",
+        "Metadata/NPC/Four_Act1/RenlyAfterIronCount",
+        "Metadata/NPC/Four_Act1/RenlyIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12090
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RenlyOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Renly",
+        "Metadata/NPC/Four_Act1/RenlyAfterIronCount",
+        "Metadata/NPC/Four_Act1/RenlyIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12070
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaCloseShopNoBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12899
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopCloseNoPurchase"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaGambleNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12922
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaGambleMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12909
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaGambleRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12956
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaGambleUnique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12986
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12941
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AlvaSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/AlvaZigguratEncampment",
+        "Metadata/NPC/Four_Endgame/Alva",
+        "Metadata/NPC/Four_Endgame/AlvaPlayerWakeup"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12969
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "OswaldBuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12999
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "OswaldBuyMelee",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13037
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMeleeWeapon"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "OswaldBuyNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13045
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 3,
+    "Script": ""
+  },
+  {
+    "Id": "OswaldBuyMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13022
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 3,
+    "Script": ""
+  },
+  {
+    "Id": "OswaldBuyRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampment",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentNearTimePortal",
+        "Metadata/NPC/Four_Act3/OswaldZigguratEncampmentAfterTimePortalEntered",
+        "Metadata/NPC/Four_Act3/OswaldIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13066
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 3,
+    "Script": ""
+  },
+  {
+    "Id": "FinnGambleNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13131
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FinnGambleMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13111
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FinnGambleRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13155
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FinnGambleUnique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13168
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FinnOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13182
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FinnSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Finn",
+        "Metadata/NPC/Four_Act1/FinnHoodedMentorInjured",
+        "Metadata/NPC/Four_Interlude/Part1/Finn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13198
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "UnaBuyFlaskLife",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13215
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskLife"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "UnaBuyFlaskMana",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13229
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskMana"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "UnaBuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13239
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "UnaOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13284
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "UnaSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act1/Una",
+        "Metadata/NPC/Four_Act1/UnaAfterHealHoodedMentor",
+        "Metadata/NPC/Four_Act1/UnaAfterIronCount",
+        "Metadata/NPC/Four_Act1/UnaHoodedOneInjured"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13299
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13313
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiBuyCharm",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13324
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyCharm"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiBuyFlaskLife",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13335
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskLife"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiBuyFlaskMana",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13351
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskMana"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13389
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ServiSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/ServiZigguratEncampment"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13404
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigEGOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig",
+        "Metadata/Monsters/LeagueExpedition/NPC/ExpeditionDannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13509
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigEGExchange",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig",
+        "Metadata/Monsters/LeagueExpedition/NPC/ExpeditionDannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13479
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ShambrinOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13599
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ShambrinBuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13545
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 1,
+    "_5": 2,
+    "Script": ""
+  },
+  {
+    "Id": "ShambrinBuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13576
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 1,
+    "_5": 2,
+    "Script": ""
+  },
+  {
+    "Id": "ShambrinBuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13562
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 1,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ShambrinSellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/MarakethTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13614
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RisuOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13688
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RisuSellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13703
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "SebastianOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_03/SebastianCarroway_"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14263
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "SebastianBuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_03/SebastianCarroway_"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14272
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "SebastianSellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_03/SebastianCarroway_"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14281
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "GwendolynOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_01/GwendolynAlbright"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14304
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "GwendolynBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_01/GwendolynAlbright"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14308
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "GwendolynSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Monsters/TreasureHunters/TreasureHunter_01/GwendolynAlbright"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14312
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "NamelessSeerOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Endgame/WanderingUniques"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14321
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "NamelessSeerBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Endgame/WanderingUniques"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14324
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CauldronCroneBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/FriendlyCauldronCrone"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10420
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CauldronCroneSell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act3/FriendlyCauldronCrone"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10422
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigA4OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Dannig",
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17857
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigA4BuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Dannig",
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17869
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigA4BuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Dannig",
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17881
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigA4SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Dannig",
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17893
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DannigA4ExitNoBuy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Dannig",
+        "Metadata/NPC/Four_Endgame/Expedition/Dannig"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17905
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopCloseNoPurchase"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RogA4OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Rog",
+        "Metadata/NPC/Four_Act4/Expedition/RogKingsmarchIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17929
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RogA4BuyMagicItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Rog",
+        "Metadata/NPC/Four_Act4/Expedition/RogKingsmarchIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17941
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyCharm"
+      ]
+    },
+    "_4": 5,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RogA4BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Rog",
+        "Metadata/NPC/Four_Act4/Expedition/RogKingsmarchIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17990
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 1,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "RogA4SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/Expedition/Rog",
+        "Metadata/NPC/Four_Act4/Expedition/RogKingsmarchIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 17954
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Normal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18159
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Magic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18163
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Rare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18167
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Unique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18171
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Open",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18274
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Sell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18175
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CrueltyGamblerMTX_Close",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/CrueltyGambler/CrueltyAltGambler"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18287
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopClose"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "MariusOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/G4_8a/ClericArastas"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19049
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "MariusBuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/G4_8a/ClericArastas"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19055
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "MariusSellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/G4_8a/ClericArastas"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19037
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "MariusBuybackGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/G4_8a/ClericArastas"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19028
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuybackGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "WraithHoodedVendor_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part1/WraithHooded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19068
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "WraithHoodedVendor_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part1/WraithHooded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19076
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AsalaP2_BuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMatriarch",
+        "Metadata/Monsters/NPC/MarakethMatriarchTemple",
+        "Metadata/Monsters/NPC/MarakethMatriarchQimah"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19284
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AsalaP2_BuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMatriarch",
+        "Metadata/Monsters/NPC/MarakethMatriarchTemple",
+        "Metadata/Monsters/NPC/MarakethMatriarchQimah"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19300
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AsalaP2_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMatriarch",
+        "Metadata/Monsters/NPC/MarakethMatriarchTemple",
+        "Metadata/Monsters/NPC/MarakethMatriarchQimah"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19323
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AsalaP2_Buyback",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMatriarch",
+        "Metadata/Monsters/NPC/MarakethMatriarchTemple",
+        "Metadata/Monsters/NPC/MarakethMatriarchQimah"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19292
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuybackGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "AsalaP2_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMatriarch",
+        "Metadata/Monsters/NPC/MarakethMatriarchTemple",
+        "Metadata/Monsters/NPC/MarakethMatriarchQimah"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19315
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DelwynP3_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/Delwyn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19394
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DelwynP3_BuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/Delwyn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19362
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DelwynP3_BuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/Delwyn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19378
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DelwynP3_SellItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/Delwyn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19402
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DelwynP3_Buyback",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/Delwyn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19370
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuybackGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Madox_BuyItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/DromionLey"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19410
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Madox_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/DromionLey"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19418
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19555
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_GambleNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19500
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_GambleMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19481
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_GambleRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19523
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_GambleUnique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19539
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_Buyback",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19433
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuybackGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Hilda_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part3/MonsterHunter"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19571
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zarka_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMysticIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19660
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zarka_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMysticIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19636
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zarka_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMysticIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19628
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zarka_BuyFlaskLife",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMysticIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19644
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskLife"
+      ]
+    },
+    "_4": 0,
+    "_5": 10,
+    "Script": ""
+  },
+  {
+    "Id": "Zarka_BuyFlaskMana",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMystic",
+        "Metadata/NPC/Four_Act2/MarakethMysticIntro"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19652
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskMana"
+      ]
+    },
+    "_4": 0,
+    "_5": 10,
+    "Script": ""
+  },
+  {
+    "Id": "Ruhaki_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/KaruiWoodcarver"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19709
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ruhaki_BuyArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/KaruiWoodcarver"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19675
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ruhaki_BuyWeapon",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/KaruiWoodcarver"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19693
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "WeaponBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ruhaki_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/KaruiWoodcarver"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19717
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Torbik_BuyItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/TrappedInCartVendor"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19725
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Torbik_SellItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/TrappedInCartVendor"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19745
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Torbik_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Interlude/Part2/TrappedInCartVendor"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19739
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zolin_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/VaalTimeScientist",
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19817
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zolin_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/VaalTimeScientist",
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19829
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zolin_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/VaalTimeScientist",
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19756
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zolin_FlaskLife",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/VaalTimeScientist",
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19792
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskLife"
+      ]
+    },
+    "_4": 0,
+    "_5": 10,
+    "Script": ""
+  },
+  {
+    "Id": "Zolin_FlaskMana",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/VaalTimeScientist",
+        "Metadata/NPC/Four_Endgame/Vaal/VaalTimeScientist"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19805
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyFlaskMana"
+      ]
+    },
+    "_4": 0,
+    "_5": 10,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13688
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_GambleNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13649
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_GambleMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13637
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_GambleRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13664
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_GambleUnique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13676
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Risu_SellItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act2/Risu",
+        "Metadata/NPC/Four_Act2/RisuCaravan",
+        "Metadata/NPC/Four_Act2/RisuCouncil",
+        "Metadata/NPC/Four_Interlude/Part2/Risu"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 13703
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zelina_Buy",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/BloodPriestFemale",
+        "Metadata/NPC/Four_Endgame/Bloodpriests/BloodPriestFemale"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19852
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zelina_Sell",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/BloodPriestFemale",
+        "Metadata/NPC/Four_Endgame/Bloodpriests/BloodPriestFemale"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19888
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Zelina_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Hideout/BloodPriestFemale",
+        "Metadata/NPC/Four_Endgame/Bloodpriests/BloodPriestFemale"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19876
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20042
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20058
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19963
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyBelt",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19979
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyBelt"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyRing",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19979
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRing"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyAmulet",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19979
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyAmulet"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyStaff",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19952
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyStaff"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyWand",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19952
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyWand"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_BuyWaystone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19995
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyWaystone"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Doryani_SellWaystone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/DoryaniTown",
+        "Metadata/NPC/Four_Interlude/Part3/Doryani",
+        "Metadata/NPC/Hideout/Doryani",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgamePlayerWakeup",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameAfterFirstMap",
+        "Metadata/NPC/Four_Endgame/Doryani/DoryaniEndgameNextToCorruptedNexus"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20074
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellWaystone"
+      ]
+    },
+    "_4": 0,
+    "_5": 5,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncListItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18975
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncPriceLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18965
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncPriceHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18955
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19009
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncItemSoldInOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 19009
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_AsyncItemBoughtAway",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18985
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_CEPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18940
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Ange_CEReceiveOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act4/AngeKingsmarch",
+        "Metadata/NPC/Four_Act4/AngeShoreline",
+        "Metadata/NPC/Hideout/Ange",
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VaalAnge/VaalAnge"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 18947
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncListItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20286
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncPriceLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20336
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncPriceHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20310
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20363
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_OpenAwayShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20447
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncOpenAwayShop"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncItemSoldInOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20399
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_AsyncItemBoughtAway",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20202
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_CEPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20235
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "ManInBox_CEReceiveOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ShadyFigure/ShadyFigure"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 20256
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncListItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 21924
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncPriceLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 21950
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncPriceHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 21975
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 21999
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 22020
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_AsyncItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 22043
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_CEPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 22069
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_CEReceiveOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 22094
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DjinnTrader_OpenAwayShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/ImprisonedDjinn/ImprisonedDjinn"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 22118
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncOpenAwayShop"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncListitem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23586
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncPriceLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23598
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncPriceHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23610
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23626
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23641
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_AsyncItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23652
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_CEPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23683
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_CEReceiveOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23695
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FleabagTrader_OpenAwayShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/WandererTrader/WandererTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23671
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncOpenAwayShop"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncListItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23906
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncPriceLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23843
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncPriceHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23830
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23954
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23970
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_AsyncItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23933
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_CEPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23854
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_CEReceiveOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23870
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "VampireServant_OpenAwayShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/VampiresServant/VampireServant"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 23944
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncOpenAwayShop"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24567
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_PurchaseNormal",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24586
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyNormalGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_PurchaseMagic",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24606
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyMagicGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_PurchaseRare",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24626
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyRareGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_PurchaseUnique",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24646
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuyUniqueGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_SellItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24702
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_ExitNoPurchase",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24666
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopCloseNoPurchase"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24682
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "FarrowVendor_Buyback",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/League/Expedition/FarrowTown",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting",
+        "Metadata/NPC/League/Expedition/FarrowTown_Sitting_Kingsmarch"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24737
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuybackGeneric"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25350
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_CloseNoPurchase",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25366
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopCloseNoPurchase"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_PurchaseGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25382
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_PurchaseSwordOneHanded",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25398
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuySwordOneHanded"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_PurchaseSwordTwoHanded",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25398
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuySwordTwoHanded"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_PurchaseArmour",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25414
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ArmourBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25430
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_SellSwordOneHanded",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25446
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellSwordOneHanded"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CedrusVendor_SellSwordTwoHanded",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/CedrusTown",
+        "Metadata/NPC/Four_Act5/CedrusTownAfterFirstConvo",
+        "Metadata/NPC/Four_Act5/CedrusPlazaOfPatrons",
+        "Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25446
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellSwordTwoHanded"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "DavinBossHead_Listing",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25496
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_AdjustLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25517
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_02 );"
+  },
+  {
+    "Id": "DavinBossHead_AdjustHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25539
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_ItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25558
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_ItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25578
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_ItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25657
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_CurrencyPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25596
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_CurrencyReceived",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25614
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_generic_01 );"
+  },
+  {
+    "Id": "DavinBossHead_OpenAwayShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/MobBoss/MobBossTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25681
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncOpenAwayShop"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "QueueAnimation( idle_relaxed_04 );"
+  },
+  {
+    "Id": "Elwynian_OpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/Elwallian/Elwynian",
+        "Metadata/NPC/Four_Act5/Elwallian/ElwynianDominusSummon"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 24996
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Elwynian_CloseShopNoPurchase",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/Elwallian/Elwynian",
+        "Metadata/NPC/Four_Act5/Elwallian/ElwynianDominusSummon"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25012
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopCloseNoPurchase"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Elwynian_BuyGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/Elwallian/Elwynian",
+        "Metadata/NPC/Four_Act5/Elwallian/ElwynianDominusSummon"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25026
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Elwynian_SellGeneric",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act5/Elwallian/Elwynian",
+        "Metadata/NPC/Four_Act5/Elwallian/ElwynianDominusSummon"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 25042
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultSell"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "CorruptionTrader_Listing",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_Listing, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_AdjustLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_AdjustLower, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_AdjustHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_AdjustHigher, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_ItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_ItemSoldInZone, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_ItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_ItemSoldOutOfZone, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_ItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_ItemBought, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_CurrencyPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_CurrencyPlaceOrder, triggerer );"
+  },
+  {
+    "Id": "CorruptionTrader_CurrencyReceived",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/EdictCorruptionTrader/EdictCorruptionTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 27197
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": "Call( CorruptionTrader_CurrencyReceived, triggerer );"
+  },
+  {
+    "Id": "Swordmaster_Listing",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29531
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncListForSale"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_AdjustLower",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29570
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceLower"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_AdjustHigher",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29559
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncAdjustPriceHigher"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ItemSoldInZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29582
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemInZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ItemSoldOutOfZone",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29597
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncSellItemOutOfZone"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ItemBought",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29459
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "AsyncBuyItem"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ItemBoughtSword",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29474
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuySwordOneHanded"
+      ]
+    },
+    "_4": 10,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ItemBoughtSwordTwo",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29474
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "BuySwordTwoHanded"
+      ]
+    },
+    "_4": 10,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ListingSword",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29546
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellSwordOneHanded"
+      ]
+    },
+    "_4": 10,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ListingSwordTwo",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29546
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellSwordTwoHanded"
+      ]
+    },
+    "_4": 10,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_ListingSwordSecret",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29558
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "SellSwordTwoHandedSecret"
+      ]
+    },
+    "_4": 100,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_CurrencyPlaceOrder",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29486
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CEPlaceOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "Swordmaster_CurrencyReceived",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/Terrain/HideoutDecorations/Microtransactions/SwordMasterTrader/SwordMasterTrader"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29501
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "CERecieveOrder"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "KaladiOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act6/WaterPriestess"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29734
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "KaladiBuyItem",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Act6/WaterPriestess"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29689
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "DefaultBuy"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  },
+  {
+    "Id": "BertrandOpenShop",
+    "NPC": {
+      "TableName": "NPCs",
+      "Ids": [
+        "Metadata/NPC/Four_Endgame/UniqueMerchants/DromionLey"
+      ]
+    },
+    "NPCAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 29883
+    },
+    "DialogueCondition": {
+      "TableName": "NPCVendorDialogueConditions",
+      "Ids": [
+        "ShopOpen"
+      ]
+    },
+    "_4": 0,
+    "_5": 1,
+    "Script": ""
+  }
+]

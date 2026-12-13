@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "Default",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/StashItemBg",
+    "_2": 10,
+    "_3": 10,
+    "_4": 20,
+    "_5": 20,
+    "_6": 60,
+    "_7": 60
+  },
+  {
+    "Id": "Generic",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/StashItemGenericBg",
+    "_2": 10,
+    "_3": 10,
+    "_4": 20,
+    "_5": 20,
+    "_6": 60,
+    "_7": 60
+  },
+  {
+    "Id": "Fancy",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/StashItemFancyBg",
+    "_2": 10,
+    "_3": 10,
+    "_4": 20,
+    "_5": 20,
+    "_6": 60,
+    "_7": 60
+  },
+  {
+    "Id": "Epic",
+    "BackgroundArt": "Art/2DArt/UIImages/InGame/MTX/StashItemEpicBg",
+    "_2": 10,
+    "_3": 10,
+    "_4": 20,
+    "_5": 20,
+    "_6": 60,
+    "_7": 60
+  }
+]

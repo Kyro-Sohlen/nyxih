@@ -1,0 +1,118 @@
+[
+  {
+    "Id": "Heist",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Heist/Blueprints/BlueprintIconDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Heist/Blueprints/BlueprintIconHighlight",
+    "_3": false,
+    "IconWASD": "",
+    "_7": false
+  },
+  {
+    "Id": "AbyssLichBlackblood",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonBlackbloodDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonBlackbloodHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssLichPower"
+    },
+    "_7": true
+  },
+  {
+    "Id": "AbyssLichLightless",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonLightlessDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonLightlessHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssLichPower"
+    },
+    "_7": true
+  },
+  {
+    "Id": "AbyssLichPit",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonPitDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonPitHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssLichPower"
+    },
+    "_7": true
+  },
+  {
+    "Id": "AbyssLichTheHeir",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonTheHeirDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssInfuseButtonTheHeirHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssLichPower"
+    },
+    "_7": true
+  },
+  {
+    "Id": "AbyssCraftingAltar",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssCraftingAltarButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssJumpDown"
+    },
+    "_7": false
+  },
+  {
+    "Id": "AbyssJump",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Abyss/AbyssJumpButtonDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Abyss/AbyssJumpButtonHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Abyss/AbyssJumpButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssJumpDown"
+    },
+    "Sound2": {
+      "TableName": "SoundEffects",
+      "Id": "AbyssJumpUp"
+    },
+    "_7": false
+  },
+  {
+    "Id": "RitualWendigoBossFall",
+    "IconDefault": "Art/2DArt/UIImages/InGame/Ritual/RitualActivateButtonDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/Ritual/RitualActivateButtonHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/Ritual/RitualActivateButtonWASD",
+    "Sound1": {
+      "TableName": "SoundEffects",
+      "Id": "RitualWendigoBossFallDown"
+    },
+    "Sound2": {
+      "TableName": "SoundEffects",
+      "Id": "RitualWendigoBossFallUp"
+    },
+    "_7": false
+  },
+  {
+    "Id": "ConquerorsLootBody",
+    "IconDefault": "Art/2DArt/UIImages/InGame/EquipmentLootIconDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/EquipmentLootIconHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/GenericHighlight",
+    "_7": false
+  },
+  {
+    "Id": "ConquerorsLootContainer",
+    "IconDefault": "Art/2DArt/UIImages/InGame/GenericLootIconDefault",
+    "IconLight": "Art/2DArt/UIImages/InGame/GenericLootIconHighlight",
+    "_3": true,
+    "IconWASD": "Art/2DArt/UIImages/InGame/GenericHighlight",
+    "_7": false
+  }
+]

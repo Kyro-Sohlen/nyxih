@@ -1,0 +1,6729 @@
+[
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 1,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 2,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "DelveSpiderAzuriteStrike"
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 3,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 4,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 42
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 43
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 5,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 44
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 45
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 6,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 108
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 108
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 109
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 109
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 110
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 110
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 111
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 7,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 112
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 8,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 114
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 113
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 114
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 113
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 9,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 123
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 123
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 124
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 10,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 125
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 125
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 11,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 126
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 12,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 127
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 13,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 128
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 14,
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 66
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 100,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 129
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 130
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "Monster_Trail_R",
+    "_13": "Monster_Trail_L"
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "melee"
+    },
+    "_1": 200,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_unarmed"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_quarterstaff"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_flail"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_1hsword"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_sword_shield"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_sword_sword"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_2hsword"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_1haxe"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_axe_axe"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_2haxe"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_1hmace"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_mace_mace"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_2hmace"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_claw"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_claw_claw"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_dagger"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_dagger_dagger"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_spear"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_spear_no_offhand"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_bow"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "player_melee_crossbow"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "playtest_attack"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frenzy"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 30
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 29
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 32
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 31
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 35
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 33
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 34
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frenzy"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 144
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 143
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 146
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 145
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 149
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 147
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 148
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "double_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 24
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 25
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 28
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 26
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 27
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "double_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 0
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 1
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 4
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 2
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 3
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_double_strike_two"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 24
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 25
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 28
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 26
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 27
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_double_strike_two"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 0
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 1
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 4
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 2
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 3
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "armour_breaker"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 182
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flicker_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flicker_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flicker_strike"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flicker_strike"
+    },
+    "_1": 3,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flicker_strike"
+    },
+    "_1": 4,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_flicker_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "infernal_blow_new"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 49
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 48
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 51
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 50
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 52
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 53
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 54
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "glacial_hammer"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 77
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 76
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 71
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 70
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 75
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 72
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 73
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "viper_strike"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 290
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 290
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vigilant_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 63
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 62
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 65
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 64
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 69
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 66
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 67
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/fortify/surge/fortify_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frost_blades"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 85
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 84
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 79
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 78
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 83
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 80
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 81
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_surge_frostblades.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wild_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "reave"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "reave"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 0,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpact"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 49
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 48
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 51
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 50
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 52
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 53
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 54
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 3,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpactStygian"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 4,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 5,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpactCelestial"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/molten_strike/celestial/Celestial_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 6,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_strike"
+    },
+    "_1": 7,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "smite"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 87
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 86
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 89
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 88
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 92
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 91
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 90
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/smite/weaponfx/smite_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "smite"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 6
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 5
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 8
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 7
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 9
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 9
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 9
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "smite"
+    },
+    "_1": 3,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 171
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 172
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 173
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 174
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 175
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 175
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 175
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_reave"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dominating_blow"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 87
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 86
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 89
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 88
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 92
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 91
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 90
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/smite/weaponfx/holy_phys_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dominating_blow"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 131
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 131
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 132
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 132
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 135
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 133
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 134
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/dominating_blow/celestial/holy_celestial_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "puncture"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "slice_and_dice"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 46
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 47
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 46
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 47
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 46
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 46
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 47
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "ice_crash"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 85
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 84
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 79
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 78
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 83
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 80
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 81
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/ice_surge_frostblades.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "ice_crash"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 122
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 121
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 116
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 115
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 120
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 117
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 118
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/automaton_icecrash/weaponsurge/ice_surge_automaton.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "endurance_charge_slam"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 56
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 55
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 58
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 57
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 59
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 60
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 61
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "holy_path"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 87
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 86
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 89
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 88
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 92
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 91
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 90
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/smite/weaponfx/holy_fire_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "holy_path"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 141
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 140
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 139
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 138
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 142
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 136
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 137
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bone_golem_multi_attack"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "serpent_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "serpent_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "serpent_strike"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "serpent_strike"
+    },
+    "_1": 3,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "serpent_strike"
+    },
+    "_1": 4,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "coiling_assault"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dual_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 97
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 98
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dual_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 97
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 98
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "dual_strike"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 157
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 158
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/nightfall_dualstrike/weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leap_slam"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 211
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leap_slam"
+    },
+    "_1": 25,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 99
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 99
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 100
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 100
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 101
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 102
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 102
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leap_slam_squire"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 211
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "playtest_slam"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "pestilent_slash"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 206
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "snapping_adder"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vulture_leap_slam"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leap_slam_behind"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "geometry_attack"
+    },
+    "_1": 1,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 127
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "boneshatter"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 162
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 162
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 159
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 159
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 160
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 160
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 161
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/trauma_strike/weapon_buildup.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "boneshatter"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 131
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 131
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 132
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 132
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 135
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 133
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 134
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/trauma_strike/celestial/weapon_buildup.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "boneshatter_minion"
+    },
+    "_1": 0,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 160
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/trauma_strike/weapon_buildup.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "infernal_blow_new"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 150
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 151
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 152
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 153
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 154
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 155
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 156
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/StygianInfernalBlow/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rapid_assault"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "retreating_strike"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 230
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_slash"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 231
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_slash"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 232
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_slash"
+    },
+    "_1": 3,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 233
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirlwind_spear"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/dominating_blow/celestial/holy_celestial_weapon_surge.epk",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 176
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 177
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "lightning_spear"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "spearfield"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bonespear_field"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_chop"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_slash"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_assault"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_assault"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 188
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_assault"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 190
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "whirling_assault"
+    },
+    "_1": 4,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 192
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rolling_slam"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 211
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wind_blast"
+    },
+    "_1": 0,
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 194
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 194
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wind_blast"
+    },
+    "_1": 3,
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 196
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 196
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "blade_dance"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "claw_rake"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "evasive_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "spinning_flail"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frozen_sweep"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "volcanic_fissure"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "volcanic_fissure"
+    },
+    "_1": 1,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/volcanic_fissure/kitava/epk/weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_molten_strike"
+    },
+    "_1": 0,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpact"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 49
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 48
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 51
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 50
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 52
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 53
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 54
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_molten_strike"
+    },
+    "_1": 3,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpactStygian"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_molten_strike"
+    },
+    "_1": 5,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenStrikeMeleeImpactCelestial"
+    },
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/molten_strike/celestial/Celestial_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_volcanic_fissure"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 49
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 48
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 51
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 50
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 52
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 53
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 54
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/weapon_hit_fx/elemental_powerups/fire_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_snapping_adder"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaal_smite"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 87
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 86
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 89
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 88
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 92
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 91
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 90
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/smite/weaponfx/smite_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_execute"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_leaping_chop"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_whirling_slash"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_raised_chop"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "axe_heavy_cleave"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "palm_strike_placeholder"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wave_of_frost"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "sword_lunge"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "distance_scaled_ground_slam"
+    },
+    "_1": 0,
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "quarterstaff_storm_strike"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "ice_strike"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 198
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "ice_strike"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 201
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "flame_slice"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "triple_slash"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "hyper_slash"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_ambush"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shield_bash"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "killing_palm"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "crushing_fear"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shattering_palm"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "falling_thunder"
+    },
+    "_1": 0,
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 184
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 184
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "falling_thunder"
+    },
+    "_1": 1,
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 185
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 185
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_maul"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_maul"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 227
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_maul"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 228
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_maul"
+    },
+    "_1": 10,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 229
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "leaping_axe_catch"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_thief_slash"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 204
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Spells/smite/weaponfx/smite_weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wolf_pounce"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_rampage"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "supercharged_slam"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "new_sunder"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "disengage"
+    },
+    "_1": 0,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 230
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 230
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "disengage"
+    },
+    "_1": 1,
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 238
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 238
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "furious_slam"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "blood_hunt"
+    },
+    "_1": 0,
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "PunctureOnHitEffect"
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shield_phalanx_bash"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "resonating_slam"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 234
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "tempest_flurry"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "staggering_palm"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "staggering_palm"
+    },
+    "_1": 2,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "siphoning_strike"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "tempest_bell"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_forge_fall"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "frozen_locus"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "channel_shield_charge"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "spinning_inferno"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 186
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "stampede"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "vaulting_impact"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "storm_wave"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "gathering_storm"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "fangs_of_frost"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "fangs_of_frost"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 267
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rake"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 236
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 235
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "elemental_siphon"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "earthquake"
+    },
+    "_1": 14,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/Earthquake/kitava/epk/weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "perfect_strike"
+    },
+    "_1": 1,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/mace_perfect_strike/kitava/epk/charge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "perfect_strike"
+    },
+    "_1": 2,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/spear_glaciallance/KaruiAncestor/EPKs/surge_Weapon.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "primal_strikes"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 237
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "primal_strikes"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 239
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "primal_strikes"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 240
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "primal_strikes"
+    },
+    "_1": 3,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 268
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_blast"
+    },
+    "_1": 1,
+    "_10": true,
+    "SurgeEffect_EPKFile": "Metadata/Effects/Microtransactions/Spells/warrior_molten_blast/kitava/epk/weapon_surge.epk",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "hand_of_chayula"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shield_block"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "kinetic_overload"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cull_the_weak"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rend"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 241
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rend"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 243
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "rend"
+    },
+    "_1": 2,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 245
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "tree_whip"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shred"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 255
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "reap"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 247
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "his_winnowing_flame"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 248
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "companion_bear_maul"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "bear_landslide"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "lunar_assault"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 249
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "starborn_onslaught"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 269
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "molten_crash"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 226
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shred"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 259
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "lunar_assault"
+    },
+    "_1": 1,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 251
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shred"
+    },
+    "_1": 10,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 263
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "lunar_assault"
+    },
+    "_1": 10,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 253
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "mist_raven_dive_bomb"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "perfect_draw"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 273
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "earthrend"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "engage"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "cyclone"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "arctic_cyclone"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "channelled_bloodied_blade"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 271
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "channelled_sand_scour"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 272
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "wind_blade_attack"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 274
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "perforate"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "charged_slash"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 280
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "charged_slash"
+    },
+    "_1": 1,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 283
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "charged_slash"
+    },
+    "_1": 2,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 286
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "haemorrhage"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 289
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "tasalios_charge"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "infernal_step"
+    },
+    "_1": 0,
+    "MeleeTrail1": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 10
+    },
+    "MeleeTrail2": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 11
+    },
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 12
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 13
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 16
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 14
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 15
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_assault"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": false,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_assault_shade_stab"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 217
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 210
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 222
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "blade_of_night"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 291
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_extraction_backstab"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "shadow_extraction"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "knife_in_the_dark"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 293
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "nightmare_strike"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "stormhunt"
+    },
+    "_1": 0,
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": ""
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "gladiators_prowess"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 297
+    }
+  },
+  {
+    "ActiveSkill": {
+      "TableName": "ActiveSkills",
+      "Id": "eviscerate"
+    },
+    "_1": 0,
+    "MeleeTrail3": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "MeleeTrail4": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "MeleeTrail5": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "MeleeTrail6": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "MeleeTrail7": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "_10": true,
+    "SurgeEffect_EPKFile": "",
+    "_12": "",
+    "_13": "",
+    "MeleeTrail8": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    },
+    "MeleeTrail9": {
+      "TableName": "MeleeTrails",
+      "RowIndex": 299
+    }
+  }
+]

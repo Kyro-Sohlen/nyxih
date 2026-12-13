@@ -1,0 +1,35 @@
+[
+  {
+    "Id": 1,
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedRed"
+    },
+    "DropStat": {
+      "TableName": "Stats",
+      "Id": "monster_drops_x_red_lifeforce"
+    }
+  },
+  {
+    "Id": 2,
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedGreen"
+    },
+    "DropStat": {
+      "TableName": "Stats",
+      "Id": "monster_drops_x_green_lifeforce"
+    }
+  },
+  {
+    "Id": 3,
+    "BaseItem": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/HarvestSeedBlue"
+    },
+    "DropStat": {
+      "TableName": "Stats",
+      "Id": "monster_drops_x_blue_lifeforce"
+    }
+  }
+]

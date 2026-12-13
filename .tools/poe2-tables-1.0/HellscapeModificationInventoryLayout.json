@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "DefaultSlot",
+    "Column": 0,
+    "Row": 0,
+    "IsMapSlot": false,
+    "_4": 5029,
+    "Width": 2,
+    "Height": 4,
+    "StatValue": 0
+  },
+  {
+    "Id": "ExtraSlot1",
+    "Column": 2,
+    "Row": 0,
+    "IsMapSlot": false,
+    "_4": 5029,
+    "Width": 2,
+    "Height": 4,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "hellscape_extra_item_slots"
+    },
+    "StatValue": 1,
+    "UnlockedWith": {
+      "TableName": "HellscapePassives",
+      "Id": "MicrowaveSlotNonMap1"
+    }
+  },
+  {
+    "Id": "ExtraSlot2",
+    "Column": 4,
+    "Row": 0,
+    "IsMapSlot": false,
+    "_4": 1160,
+    "Width": 2,
+    "Height": 4,
+    "StatValue": 0
+  },
+  {
+    "Id": "MapSlot1",
+    "Column": 0,
+    "Row": 4,
+    "IsMapSlot": true,
+    "_4": 1157,
+    "Width": 1,
+    "Height": 1,
+    "StatValue": 0
+  },
+  {
+    "Id": "MapSlot2",
+    "Column": 1,
+    "Row": 4,
+    "IsMapSlot": true,
+    "_4": 1157,
+    "Width": 1,
+    "Height": 1,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "hellscape_extra_map_slots"
+    },
+    "StatValue": 1,
+    "UnlockedWith": {
+      "TableName": "HellscapePassives",
+      "Id": "MicrowaveSlotMap"
+    }
+  }
+]

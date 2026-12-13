@@ -1,0 +1,68 @@
+{
+  "base_skill_buff_life_regeneration_rate_per_minute_to_apply":1,
+  "base_skill_buff_movement_speed_+%_to_apply":2,
+  "base_skill_effect_duration":3,
+  "bastion_of_light_consecrated_ground_radius":4,
+  "parent":"skill_stat_descriptions",
+  "1":{
+    "stats":["base_skill_buff_life_regeneration_rate_per_minute_to_apply"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Bastion of Light grants {0} Life Regeneration per second",
+        "1":{
+          "k":"per_minute_to_per_second",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["base_skill_buff_movement_speed_+%_to_apply"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"Bastion of Light grants {0}% increased Movement Speed"
+      },{
+        "limit":[["#",-1]],
+        "text":"Bastion of Light grants {0}% reduced Movement Speed",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["base_skill_effect_duration"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Buff duration is {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Buff duration is {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "4":{
+    "stats":["bastion_of_light_consecrated_ground_radius"],
+    "1":[{
+        "limit":[[10,10]],
+        "text":"Consecrated Ground radius is {0} metre",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Consecrated Ground radius is {0} metres",
+        "1":{
+          "k":"divide_by_ten_1dp_if_required",
+          "v":1
+        }
+      }]
+  }
+}

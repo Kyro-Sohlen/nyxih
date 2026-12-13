@@ -1,0 +1,778 @@
+[
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CrowBell/CrowBellBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GuillotineExecutioner/GuillotineExecutionerSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SwollenMiller/SwollenMillerBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MudBurrower/MudBurrowerHeadBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BitterGuy/BitterGuyBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Hags/UrchinHagBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RustKing/TheRustKingBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChimeraWetlandsBoss/ChimeraWetlandsBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Act2/ForsakenSonSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Balbala/BalbalaSTANDALONE_"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MastodonBoss/MastodonBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HyenaMonster/RathbreakerBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SerpentClanMonster/SerpentClanCasterBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BoneCultists/BoneCultist_Necromancer/BoneCultist_NecromancerBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GiantSnakeSkeletonBoss/GiantSkeletonSnakeBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/RudjaDreadEngineer/RudjaDreadEngineerSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwigMonsters/DredgeFiendShamanBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Quadrilla/QuadrillaBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BlackJawSuperunique/BlackJawLightningSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/IgnagdukBogWitch/IgnagdukBogWitchSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalSunWorshipper/VaalSunWorshipperSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/QueenOfFilth/QueenofFilfthBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainRothBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalForgeMaster/VaalForgemasterSTANDALONE_"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalBossStatue/VaalStatueBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Gargoyle/GargoyleBoss/ManorGargoyleBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/WifeMonsterSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/BeehiveBehemoth/FungusBehemothSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/CarnivorousPlantEater/OldForest/CarnivorousPlantEaterOldForestSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/Shakari/ShakariSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/HusbandMonsterSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/AtlasBosses/DemonClawBoss/DemonClawBossStandalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/FaridunOlroth/FaridunOlrothSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestessBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TrialMaster/TheTrialmasterSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrder/TwilightOrderExcavationOverlord/TwilightOrderOverlordSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandaloneInvasion"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": {
+      "RowIndices": [
+        88
+      ]
+    },
+    "_4": [
+      1
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Baron/BaronBossCorruptedWolfFormStandaloneInvasion"
+    },
+    "_1": 1,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      2
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBird2Standalone"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Bird2/MutantBirdDog2_Standalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ChaosGodOwlBoss/ChaosGodOwlBoss__Standalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Pirates/CaptainSandstormSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TitanBoss/TitanBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SirenMonster/SirenBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/YamaBoss/YamaBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/WifeMonster/VampireQueenBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/SaltGolem/SaltGolemBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ReaperBoss/EzomyteReaperBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelMaceBossGothicSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/MarakethSanctumTrial/Boss/SentinelUnarmedBossGothicSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Blackblood/DoomBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/LeagueAbyss/Lightless/ConsumeBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/HusbandMonster/BloodKnightBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ForsakenSon/FrozenOneBossSTANDALONE__"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/ApparitionBoss/SilentSpiresApparitionSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_Invasion"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": {
+      "RowIndices": [
+        89
+      ]
+    },
+    "_4": [
+      1
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/DoryaniMechSuit/DoryaniMechStandalone_Invasion"
+    },
+    "_1": 1,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      2
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/Beast/ArenaBeastBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VaalMonsters/ViperNapuatzi/ViperNapuatziSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderGuardBossSTANDALONE"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/GreatWhiteOne/GreatWhiteOneStandalone_"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/KaruiChieftain/KaruiCaptainBoss_3Standalone"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      3
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_Invasion"
+    },
+    "_1": 0,
+    "_2": false,
+    "_3": {
+      "RowIndices": [
+        87
+      ]
+    },
+    "_4": [
+      1
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingStage2/PerennialKingStandalone_Invasion"
+    },
+    "_1": 1,
+    "_2": false,
+    "_3": [],
+    "_4": [
+      2
+    ]
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PerennialKingHumanBossStandalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Ultimatum/ChimeraUltimatumBossStandalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/VoodooKing/VoodooKingBoss3Standalone"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/Goblins/GoblinGiantBoss/GoblinGiantBossStandalone_"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Monster": {
+      "TableName": "MonsterVarieties",
+      "Id": "Metadata/Monsters/PrisonerBoss/PrisonerBossStandalone_"
+    },
+    "_1": 0,
+    "_2": true,
+    "_3": [],
+    "_4": []
+  }
+]

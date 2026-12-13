@@ -1,0 +1,2858 @@
+[
+  {
+    "Id": "Caverns_Arena_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Arena_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Arena_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Arena_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Arena_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Arena_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Arena_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Arena/arena_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Ritual_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Ritual_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Ritual_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Ritual_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Ritual_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Ritual_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Ritual_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Ritual/ritual_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Lair_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Lair_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Lair/lair_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Explore_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Explore/explore_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Gauntlet_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Gauntlet_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Caverns_Gauntlet_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Gauntlet_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Gauntlet_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Gauntlet_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_Gauntlet_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Gauntlet/gauntlet_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Caverns_Boss_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Unique/boss_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 9
+    },
+    "Script": "telepad1 teleport2disabled-Arena telepad2",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureWaterMajor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_water_major.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 17
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureWaterMinor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_water_minor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 18
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendPledge",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_pledge.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 12
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendWater",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_water.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 13
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendCurse",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_curse.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 14
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendBoon",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_boon.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 15
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendRandom",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_random.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 16
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureLegendHonor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_legend_honor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 11
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureMerchant_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_merchant.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 10
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureKeyBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_key_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 20
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureKeySilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_key_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 21
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureKeyGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_key_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 22
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureChestBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_chest_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 23
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureChestSilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_chest_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 24
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Caverns_TreasureChestGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_1/Rooms/Treasure/treasure_chest_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 25
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 0
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Ruins_Arena_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Arena_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Arena/arena_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Lair_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Lair/lair_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Explore_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Explore/explore_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Ritual_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Ritual/ritual_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Gauntlet_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Gauntlet/gauntlet_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_Boss_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Unique/boss_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 9
+    },
+    "Script": "telepad1 teleport2disabled-Arena telepad2",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Ruins_TreasureWaterMajor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_water_major.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 17
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureWaterMinor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_water_minor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 18
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendWater",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_water.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 13
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendPledge",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_pledge.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 12
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendCurse",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_curse.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 14
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendBoon",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_boon.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 15
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendRandom",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_random.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 16
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureLegendHonor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_legend_honor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 11
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureMerchant_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_merchant.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 10
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureKeyBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_key_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 20
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureKeySilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_key_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 21
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureKeyGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_key_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 22
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureChestBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_chest_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 23
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureChestSilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_chest_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 24
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Ruins_TreasureChestGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_2/Rooms/Treasure/treasure_chest_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 25
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 1
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Depths_Arena_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Arena_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Arena/arena_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Lair_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Lair_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Lair_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Lair_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Lair_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Lair_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Lair_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Lair/lair_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Explore_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Explore_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Explore_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Explore_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Explore_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Explore_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Explore_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Explore/explore_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 2
+  },
+  {
+    "Id": "Depths_Gauntlet_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Gauntlet_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Gauntlet/gauntlet_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Ritual_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Depths_Ritual_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Ritual/ritual_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_Boss_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Unique/boss_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 9
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Depths_TreasureWaterMajor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_water_major.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 17
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureWaterMinor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_water_minor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 18
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendPledge",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_pledge.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 12
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendWater",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_water.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 13
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendCurse",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_curse.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 14
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendBoon",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_boon.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 15
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendRandom",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_random.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 16
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureLegendHonor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_legend_honor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 11
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureMerchant_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_merchant.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 10
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureKeyBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_key_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 20
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureKeySilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_key_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 21
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureKeyGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_key_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 22
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureChestBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_chest_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 23
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureChestSilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_chest_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 24
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Depths_TreasureChestGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_3/Rooms/Treasure/treasure_chest_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 25
+    },
+    "Script": "exit3 exit2 exit1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 2
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Arena_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Arena/arena_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 1
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Lair_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Lair/lair_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 3
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Explore_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Explore/explore_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 0
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Gauntlet_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Gauntlet/gauntlet_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 5
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_02",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_02.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_03",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_03.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_04",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_04.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_05",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_05.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_06",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_06.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Ritual_07",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Ritual/ritual_07.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 2
+    },
+    "Script": "telepad1",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_Boss_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Unique/boss_01.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 9
+    },
+    "Script": "telepad1 teleport2disabled-Arena telepad2 teleport3disabled-Portal telepad3 teleport4-Portal telepad4",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 0
+  },
+  {
+    "Id": "Abyss_TreasureWaterMajor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_water_major.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 17
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureWaterMinor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_water_minor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 18
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendPledge",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_pledge.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 12
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendWater",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_water.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 13
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendCurse",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_curse.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 14
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendBoon",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_boon.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 15
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendRandom",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_random.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 16
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureLegendHonor",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_legend_honor.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 11
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureMerchant_01",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_merchant.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 10
+    },
+    "Script": "exit1 exit2 exit3",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureKeyBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_key_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 20
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureKeySilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_key_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 21
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureKeyGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_key_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 22
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureChestBronze",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_chest_bronze.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 23
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureChestSilver",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_chest_silver.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 24
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  },
+  {
+    "Id": "Abyss_TreasureChestGold",
+    "ArmFile": "Metadata/Terrain/Gallows/Leagues/Sanctum/Level_4/Rooms/Treasure/treasure_chest_gold.arm",
+    "RoomType": {
+      "TableName": "SanctumRoomTypes",
+      "RowIndex": 25
+    },
+    "Script": "exit1-Portal exit2-Portal exit3-Portal",
+    "Floor": {
+      "TableName": "SanctumFloors",
+      "RowIndex": 3
+    },
+    "_6": 1
+  }
+]

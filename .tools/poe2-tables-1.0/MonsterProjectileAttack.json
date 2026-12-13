@@ -1,0 +1,4446 @@
+[
+  {
+    "Id": 0,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Scavenger"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Snake"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 2,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SnakeSpine"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 3,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LightningSoul"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 4,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SnakeSpine"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 5,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 6,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootSpiderSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 7,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BookThrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 8,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TaniwhaSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 9,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DefaultArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 10,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaomWarriorElectricArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 11,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HalfSkeletonSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 12,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MassSkeletonArrowProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 13,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TaniwhaBlue"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 14,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LightningWandProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 15,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 16,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CrossbowBolt"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 17,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KnifeMonsterProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 18,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GruestSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 19,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BloodProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 20,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LunarisGlaiveProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 21,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaomWarriorIceArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 22,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RampageProjectilePoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 23,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LunarisGlaiveProjectileVertical"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 24,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChromeSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 25,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChromeSpikeySpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 26,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BasiliskProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 27,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ParasiteSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 28,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ElderGuardianChaosStrafe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 29,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AbyssBoneHuskSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 30,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiarySpiderBossTailSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 31,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaProjectile1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 32,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaProjectile2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 33,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaProjectile3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 34,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaBossProjectile1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 35,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaBossProjectile2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 36,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryIguanaBossProjectile3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 37,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BestiaryMarakethSpiritBossProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 38,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IcicleBurstTriggered"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 39,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpine"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 40,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineBloodGuard"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 41,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineFaithGuard"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 42,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EinharMultishot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 43,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineCelestial"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 44,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalToraSnipeArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 45,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonkeyBomb"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 46,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalSecretPoliceDagger"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 47,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalToraDashArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 48,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalAislinDaggerPoison1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 49,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalAislinDaggerPoison2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 50,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalAislinDagger"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 51,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalSkeletonSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 52,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalThaneCleaveShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 53,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EinharSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 54,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRikerMultiSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 55,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRinSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 56,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectileFire"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 57,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectileCold"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 58,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectileLightning"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 59,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectilePhysical"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 60,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectileBlood"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 61,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PlayerGenericProjectilePoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 62,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectileFire"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 63,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectileCold"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 64,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectileLightning"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 65,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectilePhysical"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 66,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectileBlood"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 67,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterGenericProjectilePoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 68,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineDemonic"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 69,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionKaruiArcherSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 70,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionMarakethRiderQuicksandSnipe"
+    },
+    "_2": true,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 71,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionKaruiHyrriSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 72,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionHyrriRocketJumpProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 73,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionLioneyeDefaultProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 74,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionTemplarDeceleratingShieldEpic"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 75,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionEternalEmpireSpearThrow"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 76,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionMarakethRangedDash"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 77,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRikerMultiSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 78,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionLioneyeSnipeMedium"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 79,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionLioneyeSnipeLarge"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 80,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineEmpyrean"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 81,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpinePolarisWhite"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 82,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileCrusaderSpectralThrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 85,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SnakeCausticOnImpact"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 86,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskSnakeProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 87,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskWyvernProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 88,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskWyvernProjectileLarge"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 91,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasBasiliskVirulentArrowSnipe"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 92,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasEyrieArcherSnipe1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 93,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasEyrieArcherSnipeTrickshot"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 96,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasWarlordMasterSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 97,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileBasiliskDualProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 5
+  },
+  {
+    "Id": 98,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtlasExileBasiliskDualProjectile2"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 5
+  },
+  {
+    "Id": 99,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionBossSwordThrowLeft"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 5
+  },
+  {
+    "Id": 100,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionDemonColdSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 101,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionDemonColdSpearGroundTarget"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 102,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionLightningFlailProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 103,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionMinionDeathSpike"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 104,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionBossSwordThrowRight"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 105,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineStygian"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 106,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineDragonHunter"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 107,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineGlimmerwood"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 108,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestParasiteSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 109,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestRhexTailBolt"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 110,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestSpikerSpikeProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 111,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestParasiteSpitTriple"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 112,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestIguanaProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 113,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HarvestDevourerSnakeProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 7
+  },
+  {
+    "Id": 114,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistLockpickerDaggerToss"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 115,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTemplarRangedSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 116,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HalfSkeletonSpikeChaosBreach"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 117,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerBullChargeProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 60
+  },
+  {
+    "Id": 118,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 119,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DagobahTreeLog"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 100
+  },
+  {
+    "Id": 120,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineDarkwood"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 121,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistCultistWandProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 122,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistMilitaryMinibossSwordShard"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 123,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistScientistWandProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 124,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugRangedBurningArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 125,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugRangedExplosiveArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 126,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistThugFlamingShield"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 127,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistRobotDroneProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 128,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistSkeletonProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 129,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVicBasicShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 130,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVinBasicShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 131,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVicSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 132,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVinSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 133,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVicBasicShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 134,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsVinBasicShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 135,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsTotemFire"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 136,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeistTwinsTotemIce"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 137,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerBullSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 138,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HeraldOfAgonyMinionSpineDespair"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 139,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtziriSpearRitual"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 140,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SabreSpiderCycloneCreator"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 141,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BowGuardBarrage"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": 0
+  },
+  {
+    "Id": 142,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BowGuardBarrageRuin"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": 0
+  },
+  {
+    "Id": 143,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrialmasterThrownWeapon"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 144,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionBoneThrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 145,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionArbalestProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 146,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionArbalestSnipeProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 147,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionOlrothThrownSwordOut"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 148,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionOlrothThrownSwordBack"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 149,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionOlrothLacerate"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 150,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionMercurialAxe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 151,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionOlrothLacerate2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 152,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionOlrothLacerate3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 153,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExpeditionEternalEmpireSpearThrow"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 154,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapePaleBossThrownAxe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 155,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapePaleBossMegaSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 156,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HellscapePaleBossThrownAxe2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 157,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootSpiderSpitBoss"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 158,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BetrayalRinSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 159,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LegionLioneyeSnipeMedium"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 160,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AzmeriPictBowSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 161,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AzmeriFabricationSkull"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1000,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabSpike"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1001,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SlingUrchinProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1002,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabShrapnelAudio"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1003,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabShrapnel"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1004,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabSpikePoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1005,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabShrapnelAudioPoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1006,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabShrapnelPoison"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1007,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RustKingShards"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1008,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RustKingShards"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1010,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RustKingShards"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1011,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RustKingShards"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1012,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RustKingShards"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1014,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1015,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1016,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DemonVineSprayTotemProjectileFast"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1017,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ForsakenSon"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1018,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RamGiantWheel"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1019,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutewindJavelin"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 100
+  },
+  {
+    "Id": 1020,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HyenaCentaurSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 40
+  },
+  {
+    "Id": 1021,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RisenArbalestBurningSnipe"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1022,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RisenArbalestMultiShot"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1023,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RisenArbalestBasicProjectile"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1024,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BanditGirlGhostSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": true,
+    "_5": 0
+  },
+  {
+    "Id": 1025,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DemonVineSprayTotemProjectileLightning"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1026,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FarudinUniqueCorruptionSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1028,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ParasiteSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1029,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ParasiteSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1030,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalSavageThrownSpear"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1031,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalSavageBlowDart"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1032,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BoneRabbleSnipe"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1033,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerAcidMortarSmall"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1034,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGuardBlazeArrow"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1035,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGuardSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1036,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FreezingBoltRapidShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1037,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateCannonball"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1038,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalCyborgRocketFist"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1039,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalCyborgLightningArrowGround"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1041,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AnchormanAnchorToss"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1042,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1043,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateGrenade"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 7
+  },
+  {
+    "Id": 1044,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateGrenadeOnDeath"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1045,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateBarrelBarrel"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1046,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CaptainRothCannonball"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1047,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChattersawSawblade"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1048,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PaleHulkGrabby"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1049,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/QuillCrabShrapnelTropical"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1050,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CenobiteStoneThrower"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1051,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GoblinGiantBossLimb"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1052,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/OctopusTongueProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1053,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ParasiteHostBoneVomit"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1054,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BloodFeverCaptainHookToss"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 35
+  },
+  {
+    "Id": 1055,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KelpDregPuncture"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1056,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/InfectedMercenarySnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1057,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/InfectedMercenaryMinigun"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1058,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightOrderDaggerSpin"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 18
+  },
+  {
+    "Id": 1059,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightOrderDaggerStraight"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 18
+  },
+  {
+    "Id": 1060,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightGuardBossBoulder"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1061,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightGuardBossAxe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1062,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ShipwreckBossSwortar"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1063,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BloodClanKina"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1064,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BloodClanTrapperBearTrap"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1065,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IceSpikerProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1066,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootedHeadSpike"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1067,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CreepingHumanVomit"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1068,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GemlingArcherBossLightningArrows"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1069,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GemlingArcherBossColdArrows"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 20
+  },
+  {
+    "Id": 1070,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GemlingArcherBossLightningSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1071,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/LieutenantBruteShieldThrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1072,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CactusSpikeShots"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1073,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GinsengSpine"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1074,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GinsengPod"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1075,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Scientist4Snipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1076,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalAscendantLacerate"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1077,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PrisonerBossBallistaBolt"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1078,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Scientist3IceSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 35
+  },
+  {
+    "Id": 1079,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DemonFemaleRemakeSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 20
+  },
+  {
+    "Id": 1080,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MutantBirdSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1081,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CaptainRothGhostCannonballBarrage"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1082,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GoblinSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1083,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ForsakenSonRubble"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1084,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HyenaCentaurSpearBallistic"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1085,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateGrenadeBounced"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1086,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FallenGodBossChaos"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1087,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FallenGodBossExalt"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1088,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FallenGodBossDivine"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1089,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBackStatue1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1090,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBackStatue2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1091,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBackStatue3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1092,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBackStatue4"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1093,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FountainStatueBackStatue5"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1094,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalHumanoidCannon"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 4
+  },
+  {
+    "Id": 1095,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExecratusBlackPrinceLacerate1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1096,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExecratusBlackPrinceLacerate2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1097,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ExecratusBlackPrinceLacerate3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1098,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DefaultArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1099,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BabyProjectileOverhead"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1100,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BabyProjectileUnderarm"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1101,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KinarhaChargedProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1102,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootSpiderSpitHuntingGround"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -8
+  },
+  {
+    "Id": 1103,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FarudinCorpseStriderSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 35
+  },
+  {
+    "Id": 1104,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaExplosiveGrenade"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1105,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaTarGrenade"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1106,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaFlashbang"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1107,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaGasGrenade"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1108,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PerennialKingObsidianSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1109,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/IncendiaryBoltPowerShot"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -7
+  },
+  {
+    "Id": 1110,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaFlashbangQuick"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1111,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaTarGrenadeQuick"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1112,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaExplosiveGrenadeBounce"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1113,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RudjaExplosiveGrenadeBounce"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1114,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SnakeFlowerManSpit"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1115,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerBloodProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": -8
+  },
+  {
+    "Id": 1116,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerGoopMortar"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1117,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerGoopProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1118,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MudBurrowerAcidMortarSmall"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1119,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CountsGuardRangedSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1120,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BaronGigaStabProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1121,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DrudgeExplosiveGrenade"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1122,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TitanBossRocks"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1123,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TitanBossBigRocks"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1124,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/InfectedMercenarySnipeIncin"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1125,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PerennialKingObsidianSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1126,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpike"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1127,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PerennialKingObsidianMinigun"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1128,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ViperLegionnaireClawProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1129,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ViperNapuatziLightningSpear"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1130,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootSpiderSpitSpires"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1131,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BalbalaThrownSummonKnife"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1132,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BalbalaPoisonKnife"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1133,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ProcessionBowFireArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1134,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalGoliathCrystalCannisterCrystal"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1135,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalWeaponAxeThrow"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 15
+  },
+  {
+    "Id": 1136,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DoryaniMechLeg"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1137,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ViperNapuatziLightningSpearSmallProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1138,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ShakariAcidSpray"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1139,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BreachFodderDemonFemaleRemakeSpike"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 20
+  },
+  {
+    "Id": 1140,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AfflictionMinionVomitChunk"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1141,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ConstrictorCorpseMortar"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1142,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MarakethSentinalMaceBossIceBall"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1143,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ShakariDart"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1144,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VultureRegurgitatorDecomposeProj"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -3
+  },
+  {
+    "Id": 1145,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MonsterLightningArrowMock"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1146,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TriheadBatPosionSpray"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1147,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BreachBatTailSpine"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1148,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RitualRootSpiderSpit"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -8
+  },
+  {
+    "Id": 1149,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BreachBossSpiderWeb"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1150,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlackStriderWebProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1151,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BlackStriderWebProjectileSanctum"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1152,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadtata/Projectiles/AttributeEssenceProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1153,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SpikerSpikeSanctum"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1154,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RootSpiderSpitSpiresSanctum"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1155,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SanctifiedTentacleProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1156,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/WildBreachBossFingerProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1157,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CleansedMonstrosityRailgun"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1158,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SanctifiedSpiderSpit"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1159,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiChieftainJadeShard"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1160,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiChieftainBoulderToss"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1161,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiChieftainCrystalShatterShards"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1162,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GoblinRock"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1163,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FallenKaruiArcherSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1164,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiChieftainUnhingedRockSpray"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1165,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FrozenOneIcicles"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1166,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/SharkBossPiranhaProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1167,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TrawlerTrapProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1168,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiChieftainUnhingedRockSpray"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1169,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChronoPrinceSword"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1170,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CaptainSandStormRailGun"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1171,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightGuardBossAxeHoly"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1172,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ChronoPrinceSwordTerrainStick"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1173,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KelpDregPunctureIce"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1174,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightGuardBossBoulderHoly"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1175,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightGuardBossTwinAxeHoly"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1176,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GemlingBossGemProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1177,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/Scientist4Arrrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1178,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/RitualWendigoBossChainedAttackRubble"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1179,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AtziriBloodSpear"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -10
+  },
+  {
+    "Id": 1180,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PrimordialMiniBossBileSpray"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 10
+  },
+  {
+    "Id": 1181,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/FallenKnightShieldProjectile"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1182,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAAoDP1_SpearToss"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -20
+  },
+  {
+    "Id": 1184,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/HyenaCentaurRunemarkedSnipe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1185,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ArbalestRunemarkedSalvo"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1186,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DerliriumMaliceJumpSpikes"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1187,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MedvedBossAxe"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1188,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MedvedBossRock"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1189,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/BurrowerRunemarkedSpit"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -8
+  },
+  {
+    "Id": 1190,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DrudgeBedrockBlasterRunemarkedClusterBomb"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1191,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/DrudgeBedrockBlasterRunemarkedSmallBomb"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1192,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/VaalForgeManRunemarkedShardProjectile"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1193,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAAoDP2_SpearToss"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -20
+  },
+  {
+    "Id": 1194,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CyclopsSpiderShotgun"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1195,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAKalguuranManifestation"
+    },
+    "_2": true,
+    "_3": true,
+    "_4": false,
+    "_5": 40
+  },
+  {
+    "Id": 1196,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GladiatorBoloThrowDagger"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1197,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TheBeastFleshBoneSpears"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1198,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GhostCannonballBarrageDaemon"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1199,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GhostCannonballBarrageDaemonPlayer"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1200,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/GhostCannoneerCannonball"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1201,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PauliusShieldThrowProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1202,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PirateBarrelBarrelOriath"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1203,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPWTavakaiDreamBossUnhingedKickProjckProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1204,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPWTavakaiDreamBossJadeSunderProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1205,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeballSpikes"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1206,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PorcupineAntSpikeballSpikesSanctum"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1207,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/PauliusShieldThrowProjFinal"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1208,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1209,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1210,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1211,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj4"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1212,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj5"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1213,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordFanProj6"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1214,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossWindowShardStormProj"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1215,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageLeft1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1216,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageLeft2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1217,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageLeft3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1218,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageRight1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1219,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageRight2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1220,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPACountessDreamBossSwordBarrageRight3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1221,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightOrderStigmataArcherHolyArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1222,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TwilightOrderStigmataArcherRainArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1223,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AsalaDreamSplittingArrow"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": -30
+  },
+  {
+    "Id": 1224,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CreepingMouthVomitProj"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1225,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/JadeAkoyaJadeShard"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1226,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ProcessionAssassinKnifeExplode"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1227,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MarakethWarriorAsalaBowBasicShot"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1228,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MarakethWarriorAsalaBowTornadoShot"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1229,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CountsArcherBurningArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1230,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/TheBeastArmorShatterProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1231,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/OriathPirateGhoulCrossbowBasicShot"
+    },
+    "_2": false,
+    "_3": true,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1232,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/OriathPirateGhoulCrossbowRapidShot"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1233,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/ConquerorsCatapultFire"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1234,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/AsalaDreamComboArrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1235,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CorruptedNeedlebackBeast"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1236,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/CountessHands2ThrownDagger"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1237,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/EliteBloaterBeastShrapnel"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1238,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPWAmberTavakaiDreamBossUnhingedKickProj"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1239,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/KaruiJadeSpearThrow"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1240,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1241,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1242,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1243,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj4"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1244,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj5"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1245,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordFanProj6"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1246,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossWindowShardStormProj"
+    },
+    "_2": true,
+    "_3": false,
+    "_4": false,
+    "_5": 0
+  },
+  {
+    "Id": 1247,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageLeft1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1248,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageLeft2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1249,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageLeft3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1250,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageRight1"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1251,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageRight2"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  },
+  {
+    "Id": 1252,
+    "Projectile": {
+      "TableName": "Projectiles",
+      "Id": "Metadata/Projectiles/MPAConqCountessDreamBossSwordBarrageRight3"
+    },
+    "_2": false,
+    "_3": false,
+    "_4": false,
+    "_5": 30
+  }
+]

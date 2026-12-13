@@ -1,0 +1,236 @@
+[
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/Stash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/GuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFairgravesStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFairgravesGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTwilightStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTwilightGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutWarlordStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutWarlordGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutApollyonStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutApollyonGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMidnightPactStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMidnightPactGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAtlantisStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAtlantisGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutHarmonyStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutHarmonyGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSentinelStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSentinelGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutHoardersStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutHoardersGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutLakeofKalandraStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutLakeofKalandraGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDragonHoardStash"
+    },
+    "_1": true,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDragonHoardGuildStash"
+    },
+    "_1": false,
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutCrucibleStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutCrucibleGuildStash"
+    },
+    "_1": false,
+    "_2": false,
+    "_3": false
+  }
+]

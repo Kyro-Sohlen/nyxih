@@ -1,0 +1,122 @@
+[
+  {
+    "Id": "Conqueror1",
+    "_1": 0,
+    "Name": "Baran, The Crusader",
+    "_4": 1,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapCrusader.dds",
+    "DDSFileNew": "Art/2DItems/Maps/Atlas2Maps/New/Base13Crusader.dds",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "Conqueror2",
+    "_1": 0,
+    "Name": "Veritania, The Redeemer",
+    "_4": 2,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapRedeemer.dds",
+    "DDSFileNew": "Art/2DItems/Maps/Atlas2Maps/New/Base13Redeemer.dds",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "Conqueror3",
+    "_1": 0,
+    "Name": "Al-Hezmin, The Hunter",
+    "_4": 3,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapHunter.dds",
+    "DDSFileNew": "Art/2DItems/Maps/Atlas2Maps/New/Base13Hunter.dds",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "Conqueror4",
+    "_1": 0,
+    "Name": "Drox, The Warlord",
+    "_4": 4,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapWarlord.dds",
+    "DDSFileNew": "Art/2DItems/Maps/Atlas2Maps/New/Base13Warlord.dds",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "ElderGuardian1",
+    "_1": 1,
+    "Name": "The Enslaver",
+    "_4": 1,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapGuardianFireItem.dds",
+    "DDSFileNew": "",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": true
+  },
+  {
+    "Id": "ElderGuardian2",
+    "_1": 1,
+    "Name": "The Eradicator",
+    "_4": 2,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapGuardianLightningItem.dds",
+    "DDSFileNew": "",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": true
+  },
+  {
+    "Id": "ElderGuardian3",
+    "_1": 1,
+    "Name": "The Constrictor",
+    "_4": 3,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapGuardianChaosItem.dds",
+    "DDSFileNew": "",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": true
+  },
+  {
+    "Id": "ElderGuardian4",
+    "_1": 1,
+    "Name": "The Purifier",
+    "_4": 4,
+    "DDSFile": "Art/2DItems/Maps/AtlasMapGuardianHolyItem.dds",
+    "DDSFileNew": "",
+    "IsShaperGuardian": false,
+    "IsElderGuardian": true
+  },
+  {
+    "Id": "ShaperGuardian1",
+    "_1": 2,
+    "Name": "Pit of the Chimera",
+    "_4": 1,
+    "DDSFile": "",
+    "DDSFileNew": "",
+    "IsShaperGuardian": true,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "ShaperGuardian2",
+    "_1": 2,
+    "Name": "Lair of the Hydra",
+    "_4": 2,
+    "DDSFile": "",
+    "DDSFileNew": "",
+    "IsShaperGuardian": true,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "ShaperGuardian3",
+    "_1": 2,
+    "Name": "Forge of the Phoenix",
+    "_4": 3,
+    "DDSFile": "",
+    "DDSFileNew": "",
+    "IsShaperGuardian": true,
+    "IsElderGuardian": false
+  },
+  {
+    "Id": "ShaperGuardian4",
+    "_1": 2,
+    "Name": "Maze of the Minotaur",
+    "_4": 4,
+    "DDSFile": "",
+    "DDSFileNew": "",
+    "IsShaperGuardian": true,
+    "IsElderGuardian": false
+  }
+]

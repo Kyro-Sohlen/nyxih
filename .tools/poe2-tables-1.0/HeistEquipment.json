@@ -1,0 +1,566 @@
+[
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentWeaponTest"
+    },
+    "RequiredLevel": 0
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentToolTest"
+    },
+    "RequiredLevel": 0
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentUtilityTest"
+    },
+    "RequiredLevel": 0
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentRewardTest"
+    },
+    "RequiredLevel": 0
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCloak1"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCloak2"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCloak3"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCloak4"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBrooch1"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBrooch2"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBrooch3"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBrooch4"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentLockpicking1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentLockpicking2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentLockpicking3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentLockpicking4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Lockpicking"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBruteForce1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "BruteForce"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBruteForce2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "BruteForce"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBruteForce3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "BruteForce"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentBruteForce4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "BruteForce"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentPerception1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentPerception2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentPerception3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentPerception4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Perception"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDemolition1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Demolition"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDemolition2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Demolition"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDemolition3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Demolition"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDemolition4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Demolition"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCounterThaumaturge1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "CounterThaumaturge"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCounterThaumaturge2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "CounterThaumaturge"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCounterThaumaturge3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "CounterThaumaturge"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCounterThaumaturge4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "CounterThaumaturge"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentTrapDisarmament1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "TrapDisarmament"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentTrapDisarmament2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "TrapDisarmament"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentTrapDisarmament3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "TrapDisarmament"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentTrapDisarmament4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "TrapDisarmament"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentAgility1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Agility"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentAgility2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Agility"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentAgility3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Agility"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentAgility4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Agility"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDeception1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Deception"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDeception2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Deception"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDeception3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Deception"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentDeception4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Deception"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentEngineering1"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Engineering"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentEngineering2"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Engineering"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentEngineering3"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Engineering"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentEngineering4"
+    },
+    "RequiredJob_HeistJobsKey": {
+      "TableName": "HeistJobs",
+      "Id": "Engineering"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentMelee1"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentMelee2"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentMelee3"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentMelee4"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentRanged1"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentRanged2"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentRanged3"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentRanged4"
+    },
+    "RequiredLevel": 5
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCaster1"
+    },
+    "RequiredLevel": 2
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCaster2"
+    },
+    "RequiredLevel": 3
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCaster3"
+    },
+    "RequiredLevel": 4
+  },
+  {
+    "BaseItemTypesKey": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistEquipmentCaster4"
+    },
+    "RequiredLevel": 5
+  }
+]

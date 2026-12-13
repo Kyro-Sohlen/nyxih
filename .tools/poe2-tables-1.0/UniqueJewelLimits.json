@@ -1,0 +1,93 @@
+[
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Grand Spectrum"
+    },
+    "Limit": 3
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Megalomaniac"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "The Adorned"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Against the Darkness"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Prism of Belief"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "From Nothing"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Controlled Metamorphosis"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Heart of the Well"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Flesh Crucible"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Unnatural Instinct"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Voices"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Split Personality"
+    },
+    "Limit": 1
+  },
+  {
+    "JewelName": {
+      "TableName": "Words",
+      "Id": "Pale Sovereign's Demand"
+    },
+    "Limit": 1
+  }
+]

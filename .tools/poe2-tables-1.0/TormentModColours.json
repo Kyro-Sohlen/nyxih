@@ -1,0 +1,344 @@
+[
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOwlTouched"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOwlPossessed"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheSnakeTouched"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheSnakePossessed"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheMonkeyTouched"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheMonkeyPossessed"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBearTouched"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBearPossessed"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBoarTouched"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheBoarPossessed"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOxTouched"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheOxPossessed"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheWolfTouched"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheWolfPossessed"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagTouched"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagPossessed"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheCatTouched"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheCatPossessed"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheRabbitTouched"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheRabbitRarePossessed"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheRabbitUniquePossessed"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheFoxTouched"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheFoxPossessed"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheStagIntroPossessed"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOwl"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestSerpent"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestPrimate"
+    },
+    "_1": [
+      "spiritprimal"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBear"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestBoar"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestOx"
+    },
+    "_1": [
+      "spiritwild"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestWolf"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestStag"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestCat"
+    },
+    "_1": [
+      "spiritvivid"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestRabbit"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestFox"
+    },
+    "_1": [
+      "spiritsacred"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheAbyssPossessed"
+    },
+    "_1": [
+      "archnemesismodabyss"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "SpiritOfTheAbyssTouched"
+    },
+    "_1": [
+      "archnemesismodabyss"
+    ]
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "PossessedChestAbyss"
+    },
+    "_1": [
+      "archnemesismodabyss"
+    ]
+  }
+]

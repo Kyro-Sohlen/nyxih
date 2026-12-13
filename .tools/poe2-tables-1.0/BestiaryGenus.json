@@ -1,0 +1,422 @@
+[
+  {
+    "Id": "Gargantuans",
+    "Name": "Gargantuans",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Ursa"
+    },
+    "Name2": "Gargantuan",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Gargantuans"
+  },
+  {
+    "Id": "Goatmen",
+    "Name": "Goatmen",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Primates"
+    },
+    "Name2": "Goatman",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Goatman"
+  },
+  {
+    "Id": "GoatShamans",
+    "Name": "Goat Shamans",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Primates"
+    },
+    "Name2": "Goat Shaman",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/GoatShamans"
+  },
+  {
+    "Id": "Hellions",
+    "Name": "Hellions",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Felines"
+    },
+    "Name2": "Hellion",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Hellions"
+  },
+  {
+    "Id": "Wolves",
+    "Name": "Wolves",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Canines"
+    },
+    "Name2": "Wolf",
+    "Icon": ""
+  },
+  {
+    "Id": "Apes",
+    "Name": "Apes",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Primates"
+    },
+    "Name2": "Ape",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/BloodMonkey"
+  },
+  {
+    "Id": "Rhoas",
+    "Name": "Rhoas",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "Name2": "Rhoa",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Rhoa"
+  },
+  {
+    "Id": "SandSpitters",
+    "Name": "Sand Spitters",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "Name2": "Sand Spitter",
+    "Icon": ""
+  },
+  {
+    "Id": "SeaWitches",
+    "Name": "Sea Witches",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "Name2": "Sea Witch",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Seawitch"
+  },
+  {
+    "Id": "ShieldCrabs",
+    "Name": "Shield Crabs",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "Name2": "Shield Crab",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/ShieldCrabs"
+  },
+  {
+    "Id": "Snakes",
+    "Name": "Snakes",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Reptiles"
+    },
+    "Name2": "Snake",
+    "Icon": ""
+  },
+  {
+    "Id": "Spawn",
+    "Name": "Spawn",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "Name2": "Spawn",
+    "Icon": ""
+  },
+  {
+    "Id": "Spiders",
+    "Name": "Spiders",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Arachnids"
+    },
+    "Name2": "Spider",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Spiders"
+  },
+  {
+    "Id": "Maws",
+    "Name": "Maws",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Amphibians"
+    },
+    "Name2": "Maw",
+    "Icon": ""
+  },
+  {
+    "Id": "Chimerals",
+    "Name": "Chimerals",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Reptiles"
+    },
+    "Name2": "Chimeral",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Iguana"
+  },
+  {
+    "Id": "CarrionQueens",
+    "Name": "Carrion Queens",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "Name2": "Carrion Queen",
+    "Icon": ""
+  },
+  {
+    "Id": "CarrionInsects",
+    "Name": "Carrion Insects",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "Name2": "Carrion Insect",
+    "Icon": ""
+  },
+  {
+    "Id": "Retches",
+    "Name": "Retches",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "Name2": "Retch",
+    "Icon": ""
+  },
+  {
+    "Id": "Goliaths",
+    "Name": "Goliaths",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Large Mammals"
+    },
+    "Name2": "Goliath",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Spiker"
+  },
+  {
+    "Id": "Devourers",
+    "Name": "Devourers",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "Name2": "Devourer",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/RootSpider"
+  },
+  {
+    "Id": "Watchers",
+    "Name": "Watchers",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "Name2": "Watcher",
+    "Icon": ""
+  },
+  {
+    "Id": "PlummetingUrsae",
+    "Name": "Plummeting Ursae",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Ursa"
+    },
+    "Name2": "Plummeting Ursa",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/DropBear"
+  },
+  {
+    "Id": "Vultures",
+    "Name": "Vultures",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "Name2": "Vulture",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Vulture"
+  },
+  {
+    "Id": "Leapers",
+    "Name": "Leapers",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "Name2": "Leaper",
+    "Icon": ""
+  },
+  {
+    "Id": "KaruiHounds",
+    "Name": "Karui Hounds",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Canines"
+    },
+    "Name2": "Karui Hound",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Hound"
+  },
+  {
+    "Id": "Pitbulls",
+    "Name": "Pitbulls",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Canines"
+    },
+    "Name2": "Pitbull",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Pitbull"
+  },
+  {
+    "Id": "Cockerels",
+    "Name": "Cockerels",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "Name2": "Cockerel",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Eyepecker"
+  },
+  {
+    "Id": "Bulls",
+    "Name": "Bulls",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Large Mammals"
+    },
+    "Name2": "Bull",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Bull"
+  },
+  {
+    "Id": "ApeChieftains",
+    "Name": "Ape Chieftains",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Primates"
+    },
+    "Name2": "Ape Chieftain",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/BloodChieftain"
+  },
+  {
+    "Id": "Parasites",
+    "Name": "Parasites",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Insects"
+    },
+    "Name2": "Parasite",
+    "Icon": ""
+  },
+  {
+    "Id": "Crabs",
+    "Name": "Crabs",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "Name2": "Crab",
+    "Icon": ""
+  },
+  {
+    "Id": "Hounds",
+    "Name": "Hounds",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Canines"
+    },
+    "Name2": "Hound",
+    "Icon": ""
+  },
+  {
+    "Id": "Lurchers",
+    "Name": "Lurchers",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "Name2": "Lurcher",
+    "Icon": "Art/2DArt/UIImages/InGame/Bestiary/SmallIcons/Lurchers"
+  },
+  {
+    "Id": "Arachnoscorpions",
+    "Name": "Arachnoscorpions",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Arachnids"
+    },
+    "Name2": "Arachnoscorpion",
+    "Icon": ""
+  },
+  {
+    "Id": "Rhexes",
+    "Name": "Rhexes",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Avians"
+    },
+    "Name2": "Rhex",
+    "Icon": ""
+  },
+  {
+    "Id": "Scorpions",
+    "Name": "Scorpions",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Arachnids"
+    },
+    "Name2": "Scorpion",
+    "Icon": ""
+  },
+  {
+    "Id": "Lynxes",
+    "Name": "Lynxes",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Felines"
+    },
+    "Name2": "Lynx",
+    "Icon": ""
+  },
+  {
+    "Id": "Tigers",
+    "Name": "Tigers",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Felines"
+    },
+    "Name2": "Tiger",
+    "Icon": ""
+  },
+  {
+    "Id": "SpiderCrabs",
+    "Name": "Spider Crabs",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Crustaceans"
+    },
+    "Name2": "Spider Crab",
+    "Icon": ""
+  },
+  {
+    "Id": "Octopuses",
+    "Name": "Octopuses",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Cephalopod"
+    },
+    "Name2": "Octopus",
+    "Icon": ""
+  },
+  {
+    "Id": "GemFrog",
+    "Name": "Gem Frogs",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Amphibians"
+    },
+    "Name2": "Gem Frog",
+    "Icon": ""
+  },
+  {
+    "Id": "Frog",
+    "Name": "Frogs",
+    "BestiaryGroupsKey": {
+      "TableName": "BestiaryGroups",
+      "Id": "Amphibians"
+    },
+    "Name2": "Frog",
+    "Icon": ""
+  }
+]

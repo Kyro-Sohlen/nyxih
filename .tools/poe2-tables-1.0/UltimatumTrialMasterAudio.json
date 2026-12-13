@@ -1,0 +1,386 @@
+[
+  {
+    "Id": "ApproachShout",
+    "Variant": 0,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10874
+    },
+    "RoundsMin": 1,
+    "RoundsMax": 1
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 1,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10874
+    },
+    "RoundsMin": 2,
+    "RoundsMax": 2
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 2,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10874
+    },
+    "RoundsMin": 3,
+    "RoundsMax": 3
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 3,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10874
+    },
+    "RoundsMin": 4,
+    "RoundsMax": 4
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 4,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10874
+    },
+    "RoundsMin": 5,
+    "RoundsMax": 5
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 5,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10882
+    },
+    "RoundsMin": 6,
+    "RoundsMax": 6
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 6,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10882
+    },
+    "RoundsMin": 7,
+    "RoundsMax": 7
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 7,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10882
+    },
+    "RoundsMin": 8,
+    "RoundsMax": 8
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 8,
+    "_2": -256,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10882
+    },
+    "RoundsMin": 9,
+    "RoundsMax": 9
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 9,
+    "_2": -256,
+    "_3": -5,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10909
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 10,
+    "_2": -4,
+    "_3": -2,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10900
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 11,
+    "_2": -1,
+    "_3": -1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10888
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 12,
+    "_2": 0,
+    "_3": 0,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10806
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 13,
+    "_2": 1,
+    "_3": 1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10818
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 14,
+    "_2": 2,
+    "_3": 2,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10838
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 15,
+    "_2": 3,
+    "_3": 4,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10841
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "ApproachShout",
+    "Variant": 16,
+    "_2": 5,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10856
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 0
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 0,
+    "_2": -256,
+    "_3": -5,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11495
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 1,
+    "_2": -4,
+    "_3": -2,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11489
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 2,
+    "_2": -1,
+    "_3": -1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11483
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 3,
+    "_2": 0,
+    "_3": 0,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11501
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 4,
+    "_2": 1,
+    "_3": 1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11501
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 5,
+    "_2": 2,
+    "_3": 4,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11507
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 6,
+    "_2": 100,
+    "_3": 100,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11480
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerWon",
+    "Variant": 7,
+    "_2": 5,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 11513
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 0,
+    "_2": -256,
+    "_3": -5,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10776
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 1,
+    "_2": -4,
+    "_3": -2,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10764
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 2,
+    "_2": -1,
+    "_3": -1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10737
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 3,
+    "_2": 0,
+    "_3": 0,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10737
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 4,
+    "_2": 1,
+    "_3": 1,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10737
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 5,
+    "_2": 2,
+    "_3": 4,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10737
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  },
+  {
+    "Id": "PlayerLost",
+    "Variant": 6,
+    "_2": 5,
+    "_3": 256,
+    "TextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 10737
+    },
+    "RoundsMin": 0,
+    "RoundsMax": 10
+  }
+]

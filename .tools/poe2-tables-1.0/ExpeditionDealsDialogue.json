@@ -1,0 +1,497 @@
+[
+  {
+    "_0": 0,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14110
+    }
+  },
+  {
+    "_0": 1,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14187
+    }
+  },
+  {
+    "_0": 2,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14209
+    }
+  },
+  {
+    "_0": 3,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14110
+    }
+  },
+  {
+    "_0": 4,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14083
+    }
+  },
+  {
+    "_0": 5,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14092
+    }
+  },
+  {
+    "_0": 6,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14134
+    }
+  },
+  {
+    "_0": 7,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14110
+    }
+  },
+  {
+    "_0": 8,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14248
+    }
+  },
+  {
+    "_0": 9,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14101
+    }
+  },
+  {
+    "_0": 11,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14110
+    }
+  },
+  {
+    "_0": 18,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14074
+    }
+  },
+  {
+    "_0": 15,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14143
+    }
+  },
+  {
+    "_0": 16,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14152
+    }
+  },
+  {
+    "_0": 13,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14161
+    }
+  },
+  {
+    "_0": 14,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14178
+    }
+  },
+  {
+    "_0": 12,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 2
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 14169
+    }
+  },
+  {
+    "_0": 0,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12448
+    }
+  },
+  {
+    "_0": 1,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12329
+    }
+  },
+  {
+    "_0": 2,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12338
+    }
+  },
+  {
+    "_0": 12,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12347
+    }
+  },
+  {
+    "_0": 13,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12356
+    }
+  },
+  {
+    "_0": 14,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12365
+    }
+  },
+  {
+    "_0": 4,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12374
+    }
+  },
+  {
+    "_0": 5,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12383
+    }
+  },
+  {
+    "_0": 6,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12391
+    }
+  },
+  {
+    "_0": 15,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12400
+    }
+  },
+  {
+    "_0": 16,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12408
+    }
+  },
+  {
+    "_0": 17,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12420
+    }
+  },
+  {
+    "_0": 9,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12428
+    }
+  },
+  {
+    "_0": 18,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 0
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12439
+    }
+  },
+  {
+    "_0": 0,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12682
+    }
+  },
+  {
+    "_0": 1,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12750
+    }
+  },
+  {
+    "_0": 2,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12759
+    }
+  },
+  {
+    "_0": 12,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12729
+    }
+  },
+  {
+    "_0": 13,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12738
+    }
+  },
+  {
+    "_0": 14,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12744
+    }
+  },
+  {
+    "_0": 4,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12658
+    }
+  },
+  {
+    "_0": 5,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12667
+    }
+  },
+  {
+    "_0": 6,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12720
+    }
+  },
+  {
+    "_0": 15,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12705
+    }
+  },
+  {
+    "_0": 16,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12714
+    }
+  },
+  {
+    "_0": 17,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12796
+    }
+  },
+  {
+    "_0": 9,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12673
+    }
+  },
+  {
+    "_0": 18,
+    "NPC": {
+      "TableName": "ExpeditionNPCs",
+      "RowIndex": 1
+    },
+    "NPCTextAudio": {
+      "TableName": "NPCTextAudio",
+      "RowIndex": 12650
+    }
+  }
+]

@@ -1,0 +1,1481 @@
+[
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Path"
+    },
+    "Level": 1,
+    "Id": "",
+    "Description": "",
+    "Name": "Path",
+    "Icon_DDSFile": "",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapHiddenChestIncrease"
+    },
+    "ModValues": [
+      40
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Garrison"
+    },
+    "Level": 1,
+    "Id": "garrison_lvl1",
+    "Description": "",
+    "Name": "Guardhouse",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGarrison",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapNumberOfPacks"
+    },
+    "ModValues": [
+      8,
+      0
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Garrison"
+    },
+    "Level": 2,
+    "Id": "garrison_lvl2",
+    "Description": "",
+    "Name": "Barracks",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGarrison",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapNumberOfPacks"
+    },
+    "ModValues": [
+      12,
+      10
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Garrison"
+    },
+    "Level": 3,
+    "Id": "garrison_lvl3",
+    "Description": "",
+    "Name": "Hall of War",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGarrison",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapNumberOfPacks"
+    },
+    "ModValues": [
+      16,
+      15
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Garrison"
+    },
+    "Level": 4,
+    "Id": "garrison_lvl4",
+    "Description": "",
+    "Name": "Warrior Assembly",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGarrison",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapNumberOfPacks"
+    },
+    "ModValues": [
+      20,
+      18
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Commander"
+    },
+    "Level": 1,
+    "Id": "commander_lvl1",
+    "Description": "",
+    "Name": "Commander's Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCommander",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterEffectiveness"
+    },
+    "ModValues": [
+      10
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Commander"
+    },
+    "Level": 2,
+    "Id": "commander_lvl2",
+    "Description": "",
+    "Name": "Commander's Hall",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCommander",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterEffectiveness"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Commander"
+    },
+    "Level": 3,
+    "Id": "commander_lvl3",
+    "Description": "",
+    "Name": "Commander's Headquarters",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCommander",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterEffectiveness"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": "May drop [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Commander"
+    },
+    "Level": 4,
+    "Id": "commander_lvl4",
+    "Description": "",
+    "Name": "Commander's Station",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCommander",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterEffectiveness"
+    },
+    "ModValues": [
+      40
+    ],
+    "Description2": "May drop [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Armoury"
+    },
+    "Level": 1,
+    "Id": "armoury_lvl1",
+    "Description": "Contains [Equipment]",
+    "Name": "Depot",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconArmoury",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncrusionMapHumanoidMonsterEffectiveness"
+    },
+    "ModValues": [
+      10
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Armoury"
+    },
+    "Level": 2,
+    "Id": "armoury_lvl2",
+    "Description": "Contains [Equipment]",
+    "Name": "Arsenal",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconArmoury",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncrusionMapHumanoidMonsterEffectiveness"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Armoury"
+    },
+    "Level": 3,
+    "Id": "armoury_lvl3",
+    "Description": "Contains [Rarity|Rare] [Equipment]",
+    "Name": "Gallery",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconArmoury",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncrusionMapHumanoidMonsterEffectiveness"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Armoury"
+    },
+    "Level": 4,
+    "Id": "armoury_lvl4",
+    "Description": "Contains [Rarity|Rare] [Equipment]",
+    "Name": "Royal Reserves",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconArmoury",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncrusionMapHumanoidMonsterEffectiveness"
+    },
+    "ModValues": [
+      40
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Smithy"
+    },
+    "Level": 1,
+    "Id": "smithy_lvl1",
+    "Description": "Contains the Forging Workbench which can be used to improve [Quality] of [Equipment]",
+    "Name": "Bronzeworks",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSmithy",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapChestRarity"
+    },
+    "ModValues": [
+      15
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Smithy"
+    },
+    "Level": 2,
+    "Id": "smithy_lvl2",
+    "Description": "Contains the Forging Mechanism which can be used to add an [Augment] socket to [Equipment]",
+    "Name": "Chamber of Iron",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSmithy",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapChestRarity"
+    },
+    "ModValues": [
+      30
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Smithy"
+    },
+    "Level": 3,
+    "Id": "smithy_lvl3",
+    "Description": "Contains the Masterwork Forge which can be used to increase the [Quality] of an [Equipment] item that already has 20% [Quality]",
+    "Name": "Golden Forge",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSmithy",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapChestRarity"
+    },
+    "ModValues": [
+      45
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Smithy"
+    },
+    "Level": 4,
+    "Id": "smithy_lvl4",
+    "Description": "Contains the Masterwork Forge which can be used to increase the [Quality] of an [Equipment] item that already has 20% [Quality]\r\n[Rarity|Unique] Boss drops additional Infusers",
+    "Name": "Immaculate Forge",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSmithy",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapChestRarity"
+    },
+    "ModValues": [
+      50
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Generator"
+    },
+    "Level": 1,
+    "Id": "generator_lvl1",
+    "Description": "Provides [IncursionPower|Power] to nearby rooms, increasing in distance with Room tier",
+    "Name": "Dynamo",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGenerator",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapConstructMonsterEffectiveness"
+    },
+    "ModValues": [
+      10,
+      0
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Generator"
+    },
+    "Level": 2,
+    "Id": "generator_lvl2",
+    "Description": "Provides [IncursionPower|Power] to nearby rooms, increasing in distance with Room tier",
+    "Name": "Shrine of Empowerment",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGenerator",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapConstructMonsterEffectiveness"
+    },
+    "ModValues": [
+      25,
+      0
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Generator"
+    },
+    "Level": 3,
+    "Id": "generator_lvl3",
+    "Description": "Provides [IncursionPower|Power] to nearby rooms, increasing in distance with Room tier",
+    "Name": "Solar Nexus",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGenerator",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapConstructMonsterEffectiveness"
+    },
+    "ModValues": [
+      35,
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Generator"
+    },
+    "Level": 4,
+    "Id": "generator_lvl4",
+    "Description": "Provides [IncursionPower|Power] to nearby rooms, increasing in distance with Room tier",
+    "Name": "Infinite Horizon",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGenerator",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapConstructMonsterEffectiveness"
+    },
+    "ModValues": [
+      40,
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperSpymaster"
+    },
+    "Level": 1,
+    "Id": "viperspymaster_lvl1",
+    "Description": "Room Tier can be increased by defeating other Spymasters",
+    "Name": "Spymaster's Study",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapSpymasterIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      8,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperSpymaster"
+    },
+    "Level": 2,
+    "Id": "viperspymaster_lvl2",
+    "Description": "Room Tier can be increased by defeating other Spymasters",
+    "Name": "Hall of Shadows",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapSpymasterIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      15,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperSpymaster"
+    },
+    "Level": 3,
+    "Id": "viperspymaster_lvl3",
+    "Description": "Room Tier can be increased by defeating other Spymasters",
+    "Name": "Omnipresent Panopticon",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapSpymasterIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      22,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperSpymaster"
+    },
+    "Level": 4,
+    "Id": "viperspymaster_lvl4",
+    "Description": "",
+    "Name": "Espionage Core",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapSpymasterIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      25,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperLegionBarracks"
+    },
+    "Level": 2,
+    "Id": "viperlegionbarracks_lvl2",
+    "Description": "",
+    "Name": "Viper's Loyals",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperLegionBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedRareMonsters"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperLegionBarracks"
+    },
+    "Level": 3,
+    "Id": "viperlegionbarracks_lvl3",
+    "Description": "",
+    "Name": "Elite Legion",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperLegionBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedRareMonsters"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "ViperLegionBarracks"
+    },
+    "Level": 4,
+    "Id": "viperlegionbarracks_lvl4",
+    "Description": "",
+    "Name": "Unmatched Legionnaires",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperLegionBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedRareMonsters"
+    },
+    "ModValues": [
+      40
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SynthfleshLab"
+    },
+    "Level": 1,
+    "Id": "synthfleshlab_lvl1",
+    "Description": "",
+    "Name": "Prosthetic Research",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSynthflesh",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedExperience"
+    },
+    "ModValues": [
+      10
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SynthfleshLab"
+    },
+    "Level": 2,
+    "Id": "synthfleshlab_lvl2",
+    "Description": "",
+    "Name": "Synthflesh Sanctum",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSynthflesh",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedExperience"
+    },
+    "ModValues": [
+      20
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SynthfleshLab"
+    },
+    "Level": 3,
+    "Id": "synthfleshlab_lvl3",
+    "Description": "",
+    "Name": "Crucible of Transcendence",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSynthflesh",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedExperience"
+    },
+    "ModValues": [
+      30
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SynthfleshLab"
+    },
+    "Level": 4,
+    "Id": "synthfleshlab_lvl4",
+    "Description": "",
+    "Name": "Supremacy of Function",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSynthflesh",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedExperience"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "FleshSurgeon"
+    },
+    "Level": 1,
+    "Id": "fleshsurgeon_lvl1",
+    "Description": "",
+    "Name": "Surgeon's Ward",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconFleshSurgeon",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapUniqueMonsterEffectiveness"
+    },
+    "ModValues": [
+      10
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "FleshSurgeon"
+    },
+    "Level": 2,
+    "Id": "fleshsurgeon_lvl2",
+    "Description": "",
+    "Name": "Surgeon's Theatre",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconFleshSurgeon",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapUniqueMonsterEffectiveness"
+    },
+    "ModValues": [
+      20
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "FleshSurgeon"
+    },
+    "Level": 3,
+    "Id": "fleshsurgeon_lvl3",
+    "Description": "Contains the Transcension Device, allowing for [IncursionLimbModification|Limb Modification]",
+    "Name": "Surgeon's Symphony",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconFleshSurgeon",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapUniqueMonsterEffectiveness"
+    },
+    "ModValues": [
+      30
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "FleshSurgeon"
+    },
+    "Level": 4,
+    "Id": "fleshsurgeon_lvl4",
+    "Description": "Contains the Transcension Device, allowing for [IncursionLimbModification|Limb Modification], which can be used twice",
+    "Name": "Surgical Glory",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconFleshSurgeon",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapUniqueMonsterEffectiveness"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "TranscendentBarracks"
+    },
+    "Level": 2,
+    "Id": "transcendentbarracks_lvl2",
+    "Description": "",
+    "Name": "Steelflesh Quarters",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconTranscendentBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedMagicMonsters"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "TranscendentBarracks"
+    },
+    "Level": 3,
+    "Id": "transcendentbarracks_lvl3",
+    "Description": "",
+    "Name": "Collective Legion",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconTranscendentBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedMagicMonsters"
+    },
+    "ModValues": [
+      35
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "TranscendentBarracks"
+    },
+    "Level": 4,
+    "Id": "transcendentbarracks_lvl4",
+    "Description": "",
+    "Name": "Chamber of the Perfected",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconTranscendentBarracks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapIncreasedMagicMonsters"
+    },
+    "ModValues": [
+      40
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "AlchemyLab"
+    },
+    "Level": 1,
+    "Id": "alchemylab_lvl1",
+    "Description": "",
+    "Name": "Chamber of Souls",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAlchemyLab",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapItemRarityOfMonsters"
+    },
+    "ModValues": [
+      10
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "AlchemyLab"
+    },
+    "Level": 2,
+    "Id": "alchemylab_lvl2",
+    "Description": "",
+    "Name": "Core Machinarium",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAlchemyLab",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapItemRarityOfMonsters"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "AlchemyLab"
+    },
+    "Level": 3,
+    "Id": "alchemylab_lvl3",
+    "Description": "Contains the Soul Core Infuser which can be used to modify [SoulCore|Soul Cores]\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Grand Phylactory",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAlchemyLab",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRarityAndGold"
+    },
+    "ModValues": [
+      35,
+      50
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "AlchemyLab"
+    },
+    "Level": 4,
+    "Id": "alchemylab_lvl4",
+    "Description": "Contains the Soul Core Infuser which can be used to modify [SoulCore|Soul Cores]\r\nRoom [IncursionDestabilization|Destabilises] once device is used\r\n[Rarity|Unique] Boss drops additional Soul Cores",
+    "Name": "Decorous Phylactory",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAlchemyLab",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRarityAndGold"
+    },
+    "ModValues": [
+      40,
+      60
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Thaumaturge"
+    },
+    "Level": 1,
+    "Id": "thaumaturge_lvl1",
+    "Description": "",
+    "Name": "Thaumaturge's Laboratory",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconThaumaturge",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapThaumaturgeIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      8,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Thaumaturge"
+    },
+    "Level": 2,
+    "Id": "thaumaturge_lvl2",
+    "Description": "Contains the Gemcutting Mechanism which can be used to increase the [Quality] of a Skill Gem",
+    "Name": "Thaumaturge's Cuttery",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconThaumaturge",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapThaumaturgeIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      15,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Thaumaturge"
+    },
+    "Level": 3,
+    "Id": "thaumaturge_lvl3",
+    "Description": "Contains the Gem Corrupter which can be used to modify a [Corrupted] Skill Gem unpredictably\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Thaumaturge's Cathedral",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconThaumaturge",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapThaumaturgeIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      22,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Thaumaturge"
+    },
+    "Level": 4,
+    "Id": "thaumaturge_lvl4",
+    "Description": "Contains the Gem Corrupter which can be used to modify a [Corrupted] Skill Gem unpredictably\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Thaumaturge's Culmination",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconThaumaturge",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapThaumaturgeIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      25,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "GolemWorks"
+    },
+    "Level": 1,
+    "Id": "golemworks_lvl1",
+    "Description": "",
+    "Name": "Workshop",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGolemWorks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapGolemworksIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      8,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "GolemWorks"
+    },
+    "Level": 2,
+    "Id": "golemworks_lvl2",
+    "Description": "",
+    "Name": "Automaton Lab",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGolemWorks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapGolemworksIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      15,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "GolemWorks"
+    },
+    "Level": 3,
+    "Id": "golemworks_lvl3",
+    "Description": "",
+    "Name": "Stone Legion",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGolemWorks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapGolemworksIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      22,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "GolemWorks"
+    },
+    "Level": 4,
+    "Id": "golemworks_lvl4",
+    "Description": "",
+    "Name": "Precision of Science",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconGolemWorks",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapGolemworksIncreasedEffectOfRooms"
+    },
+    "ModValues": [
+      25,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion] or [IncursionMedallionRerollRoomCards|Puhuarte's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Corruption"
+    },
+    "Level": 1,
+    "Id": "corruption_lvl1",
+    "Description": "Contains a Corruption Altar which can be used to [Corrupted|Corrupt] items",
+    "Name": "Crimson Hall",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCorruption",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterAdditionalModifiers"
+    },
+    "ModValues": [
+      10,
+      0
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Corruption"
+    },
+    "Level": 2,
+    "Id": "corruption_lvl2",
+    "Description": "Contains a Corruption Altar which can be used to [Corrupted|Corrupt] items",
+    "Name": "Catalyst of Corruption",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCorruption",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterAdditionalModifiers"
+    },
+    "ModValues": [
+      25,
+      0
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Corruption"
+    },
+    "Level": 3,
+    "Id": "corruption_lvl3",
+    "Description": "Contains a Corruption Altar which can be used to modify [Corrupted] [Equipment] or Jewels unpredictably\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Locus of Corruption",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCorruption",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterAdditionalModifiers"
+    },
+    "ModValues": [
+      35,
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Corruption"
+    },
+    "Level": 4,
+    "Id": "corruption_lvl4",
+    "Description": "Contains a Corruption Altar which can be used to modify [Corrupted] [Equipment] or Jewels unpredictably\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Rapture of Corruption",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconCorruption",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareMonsterAdditionalModifiers"
+    },
+    "ModValues": [
+      40,
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Vault"
+    },
+    "Level": 1,
+    "Id": "vault",
+    "Description": "Contains a variety of valuable Chests based on surrounding Rooms\r\nRoom [IncursionDestabilization|Destabilises] once the central Vault is opened",
+    "Name": "Sealed Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconVault",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapItemRarityOfMonsters"
+    },
+    "ModValues": [
+      25
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SacrificialChamber"
+    },
+    "Level": 1,
+    "Id": "sacrificechamber_lvl1",
+    "Description": "Contains a Unique Item",
+    "Name": "Altar of Sacrifice",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSacrificialChamber",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareChestAmount"
+    },
+    "ModValues": [
+      15,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SacrificialChamber"
+    },
+    "Level": 2,
+    "Id": "sacrificechamber_lvl2",
+    "Description": "Contains a Unique Item",
+    "Name": "Hall of Offerings",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSacrificialChamber",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareChestAmount"
+    },
+    "ModValues": [
+      30,
+      0
+    ],
+    "Description2": "May drop [IncursionMedallionIncreaseRoomTier|Quipolatl's Medallion] or [IncursionMedallionAddRoom|Uromoti's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SacrificialChamber"
+    },
+    "Level": 3,
+    "Id": "sacrificechamber_lvl3",
+    "Description": "Contains a Unique Item\r\nContains the Morphology Mechanism which can be used to modify [Corrupted] Unique Items\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Apex of Oblation",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSacrificialChamber",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareChestAmount"
+    },
+    "ModValues": [
+      45,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SacrificialChamber"
+    },
+    "Level": 4,
+    "Id": "sacrificechamber_lvl4",
+    "Description": "Contains a Unique Item\r\nContains the Morphology Mechanism which can be used to modify [Corrupted] Unique Items\r\nRoom [IncursionDestabilization|Destabilises] once device is used",
+    "Name": "Empyrean of Blood",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconSacrificialChamber",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "IncursionMapRareChestAmount"
+    },
+    "ModValues": [
+      50,
+      1
+    ],
+    "Description2": "May drop [IncursionMedallionPreventDestabilise|Juatalotli's Medallion], [IncursionMedallionRerollRestrictedRoom|Hayoxi's Medallion], [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionAddAdditionalRestrictedRoom|Estazunti's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Architect"
+    },
+    "Level": 1,
+    "Id": "architect",
+    "Description": "Defeating the Architect allows use of Xipocado's Console which can be used to place various [IncursionRestrictedRoom|Restricted Rooms]\r\nDefeating the Architect also unlocks [IncursionMedallions|Medallions]",
+    "Name": "Architect's Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconArchitect",
+    "ModValues": [],
+    "Description2": "May drop [IncursionMedallionAddRoom|Uromoti's Medallion], [IncursionMedallionRerollRoomCards|Puhuarte's Medallion] or [IncursionMedallionAddTempleModifier|Zantipi's Medallion]"
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Entrance"
+    },
+    "Level": 1,
+    "Id": "entrance",
+    "Description": "",
+    "Name": "Foyer",
+    "Icon_DDSFile": "",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "CurrencyReward"
+    },
+    "Level": 1,
+    "Id": "currency_reward",
+    "Description": "Contains Rare Treasury Chests containing Currency\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Kishara's Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardCurrency",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "LineageSupportReward"
+    },
+    "Level": 1,
+    "Id": "lineage_support_reward",
+    "Description": "Contains a Historic Chest containing a random [LineageSupports|Lineage Support Gem]\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Vault of Reverence",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardGem",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SocketableReward"
+    },
+    "Level": 1,
+    "Id": "socketable_reward",
+    "Description": "Contains a Rune Cache containing [Rune|Runes]\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Jiquani's Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardSocketable",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "TabletReward"
+    },
+    "Level": 1,
+    "Id": "tablet_reward",
+    "Description": "Contains the Corrupted Precursor Machine which allows the [Corrupted|Corruption] of a [Tablet|Tablet]\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Tablet Research Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardTablet",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "UniqueReward"
+    },
+    "Level": 1,
+    "Id": "unique_reward",
+    "Description": "Contains a Reliquary Display which holds a Unique item\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Ancient Reliquary Vault",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardUnique",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "AccessChamber"
+    },
+    "Level": 1,
+    "Id": "access_chamber",
+    "Description": "Completion unlocks access to Atziri's Chamber\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Royal Access Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAccessChamber",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "UnsocketingReward"
+    },
+    "Level": 1,
+    "Id": "unsocketing_reward",
+    "Description": "Contains the Extraction Workbench which can be used to destroy an [Equipment] item, returning any [Augment|Augments] socketed in it\r\nRoom [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Extraction Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconRewardExtract",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "SacrificeRoom"
+    },
+    "Level": 1,
+    "Id": "",
+    "Description": "",
+    "Name": "Sacrifice Room",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/SacrificeRoom",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "Atziri"
+    },
+    "Level": 1,
+    "Id": "",
+    "Description": "Complete the Royal Access Chamber to unlock",
+    "Name": "Atziri's Chamber",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconAtziri",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "DeadSpymaster"
+    },
+    "Level": 1,
+    "Id": "viperspymaster_defeated_lvl1",
+    "Description": "",
+    "Name": "Spymaster's Study",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "DeadSpymaster"
+    },
+    "Level": 2,
+    "Id": "viperspymaster_defeated_lvl2",
+    "Description": "",
+    "Name": "Hall of Shadows",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "DeadSpymaster"
+    },
+    "Level": 3,
+    "Id": "viperspymaster_defeated_lvl3",
+    "Description": "",
+    "Name": "Omnipresent Panopticon",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "DeadSpymaster"
+    },
+    "Level": 4,
+    "Id": "viperspymaster_defeated_lvl4",
+    "Description": "",
+    "Name": "Espionage Core",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconViperSpymaster",
+    "ModValues": [],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeWater"
+    },
+    "Level": 1,
+    "Id": "biome_water",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Water",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeWater",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsWaterBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeMountain"
+    },
+    "Level": 1,
+    "Id": "biome_mountain",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Mountain",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeMountain",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsMountainBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeGrass"
+    },
+    "Level": 1,
+    "Id": "biome_grass",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Grass",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeGrass",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsGrassBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeForest"
+    },
+    "Level": 1,
+    "Id": "biome_forest",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Forest",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeForest",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsForestBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeSwamp"
+    },
+    "Level": 1,
+    "Id": "biome_swamp",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Swamp",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeSwamp",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsSwampBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  },
+  {
+    "Room": {
+      "TableName": "Incursion2Rooms",
+      "Id": "BiomeDesert"
+    },
+    "Level": 1,
+    "Id": "biome_desert",
+    "Description": "Room [IncursionDestabilization|Destabilises] once accessible",
+    "Name": "Terraforming Research: Desert",
+    "Icon_DDSFile": "Art/2DArt/UIImages/InGame/Incursion2/RoomIcons/IconBiomeDesert",
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "AreaCountsAsDesertBiome"
+    },
+    "ModValues": [
+      1
+    ],
+    "Description2": ""
+  }
+]

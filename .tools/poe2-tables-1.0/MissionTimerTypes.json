@@ -1,0 +1,262 @@
+[
+  {
+    "Id": "Generic",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Incursion",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerIncursion",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerIncursionBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Zana",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerZana",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerZanaBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Legion",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerLegion",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerLegionBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Breach",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerBreach",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBreachBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Abyss",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerAbyss",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerAbyssBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Affliction",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Heist",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Ultimatum",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerUltimatum",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerUltimatumBackground",
+    "SoundEffects": {
+      "TableName": "SoundEffects",
+      "Ids": [
+        "UltimatumOutOfRing3Sec",
+        "UltimatumOutOfRing2Sec",
+        "UltimatumOutOfRing1Sec"
+      ]
+    },
+    "_4": [
+      3.0,
+      2.0,
+      1.0
+    ],
+    "_5": {
+      "TableName": "SoundEffects",
+      "Id": "UltimatumOutOfRingStart"
+    },
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Royale",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": {
+      "TableName": "SoundEffects",
+      "Ids": [
+        "RoyaleCountIn5",
+        "RoyaleCountIn4",
+        "RoyaleCountIn3",
+        "RoyaleCountIn2",
+        "RoyaleCountIn1"
+      ]
+    },
+    "_4": [
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0
+    ],
+    "_6": {
+      "TableName": "SoundEffects",
+      "Id": "RoyaleEventStartSG"
+    },
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Hellscape",
+    "Image": "Art/2DArt/UIImages/InGame/Hellscape/HellscapeTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerHellscapeBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Kirac",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimerKirac",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerKiracBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "HideoutPvp",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": {
+      "TableName": "SoundEffects",
+      "Ids": [
+        "RoyaleCountIn3",
+        "RoyaleCountIn2",
+        "RoyaleCountIn1",
+        "RoyaleCountIn0"
+      ]
+    },
+    "_4": [
+      3.0,
+      2.0,
+      1.0,
+      0.0
+    ],
+    "_6": {
+      "TableName": "SoundEffects",
+      "Id": "RoyaleEventStartSG"
+    },
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "Clock",
+    "Image": "",
+    "BackgroundImage": "",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "POE2_Ultimatum",
+    "Image": "Art/2DArt/UIImages/InGame/Ultimatum/UltimatumTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerUltimatumBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 60,
+    "_8": 80
+  },
+  {
+    "Id": "POE2_Sanctum",
+    "Image": "Art/2DArt/UIImages/InGame/Sanctum/SanctumTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 62,
+    "_8": 80
+  },
+  {
+    "Id": "ActionFreeze",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": [],
+    "_4": [],
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "BrambleBash",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": {
+      "TableName": "SoundEffects",
+      "Ids": [
+        "RoyaleCountIn3",
+        "RoyaleCountIn2",
+        "RoyaleCountIn1",
+        "RoyaleCountIn0"
+      ]
+    },
+    "_4": [
+      3.0,
+      2.0,
+      1.0,
+      0.0
+    ],
+    "_6": {
+      "TableName": "SoundEffects",
+      "Id": "RoyaleEventStartSG"
+    },
+    "_7": 80,
+    "_8": 80
+  },
+  {
+    "Id": "HideoutMaze",
+    "Image": "Art/2DArt/UIImages/InGame/MissionTimer",
+    "BackgroundImage": "Art/2DArt/UIImages/InGame/Console/TimerBackground",
+    "SoundEffects": {
+      "TableName": "SoundEffects",
+      "Ids": [
+        "HideoutMazeCountIn5",
+        "HideoutMazeCountIn4",
+        "HideoutMazeCountIn3",
+        "HideoutMazeCountIn2",
+        "HideoutMazeCountIn1",
+        "HideoutMazeCountIn0"
+      ]
+    },
+    "_4": [
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.0,
+      0.0
+    ],
+    "_6": {
+      "TableName": "SoundEffects",
+      "Id": "HideoutMazeStartSG"
+    },
+    "_7": 80,
+    "_8": 80
+  }
+]

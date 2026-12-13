@@ -1,0 +1,128 @@
+[
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/DaughterOfSin"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/TencentGirl/TencentGirl01",
+        "Metadata/Pet/TencentGirl/TencentGirl02",
+        "Metadata/Pet/TencentGirl/TencentGirl03",
+        "Metadata/Pet/DaughterOfSinSpring/DaughterOfSinSpringPremium",
+        "Metadata/Pet/DaughterOfSinSpring/DaughterOfSinSpringPremiumExpired"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/Freya"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/FreyaCompanion/Freya",
+        "Metadata/Pet/FreyaCompanion/FreyaPremium",
+        "Metadata/Pet/FreyaCompanion/FreyaPremiumExpired",
+        "Metadata/Pet/FreyaCompanion/FreyaSummerPremium",
+        "Metadata/Pet/FreyaCompanion/FreyaSummerPremiumExpired"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/Hasina"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/Hasina/Hasina01",
+        "Metadata/Pet/Hasina/Hasina02",
+        "Metadata/Pet/Hasina/Hasina03",
+        "Metadata/Pet/HasinaSpring/HasinaSpringPremium",
+        "Metadata/Pet/HasinaSpring/HasinaSpringPremiumExpired"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/Skadi"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/Skadi/Skadi",
+        "Metadata/Pet/Skadi/SkadiPremium",
+        "Metadata/Pet/Skadi/SkadiPremiumExpired"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/BladeSoul"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/BladeSoul/BladeSoulSword",
+        "Metadata/Pet/BladeSoul/BladeSoulCompanion",
+        "Metadata/Pet/BladeSoul/BladeSoulCompanionExpired"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/NPC/Mel"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/AlchemistCompanion/AlchemistCompanion01",
+        "Metadata/Pet/AlchemistCompanion/AlchemistCompanion02",
+        "Metadata/Pet/AlchemistCompanion/AlchemistCompanion03"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Pet/LoyalCompanion/LoyalCompanion01"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/LoyalCompanion/LoyalCompanion01"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Pet/LoyalCompanion/LoyalCompanion02"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/LoyalCompanion/LoyalCompanion02"
+      ]
+    }
+  },
+  {
+    "Id": {
+      "TableName": "NPCs",
+      "Id": "Metadata/Pet/LoyalCompanion/LoyalCompanion03"
+    },
+    "Pet": {
+      "TableName": "Pet",
+      "Ids": [
+        "Metadata/Pet/LoyalCompanion/LoyalCompanion03"
+      ]
+    }
+  }
+]

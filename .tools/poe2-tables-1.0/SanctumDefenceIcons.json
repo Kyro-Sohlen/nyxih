@@ -1,0 +1,36 @@
+[
+  {
+    "Id": "ResolveArmour",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "sanctum_damage_taken_+%_final_from_armour"
+    },
+    "DefenceIcon": "Art/2DArt/UIImages/InGame/Sanctum/ResolveDefenceArmour",
+    "DefenceBrokenIcon": "",
+    "Description": "Mitigation prevents a portion of Resolve loss and scales with your Armour"
+  },
+  {
+    "Id": "ResolveEvasion",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "chance_to_avoid_sanctum_damage_%"
+    },
+    "DefenceIcon": "Art/2DArt/UIImages/InGame/Sanctum/ResolveDefenceEvasion",
+    "DefenceBrokenIcon": "",
+    "Description": "This scales with your Evasion Rating"
+  },
+  {
+    "Id": "ResolveEnergyShield",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "sanctum_damage_aegis_max_absorption"
+    },
+    "DefenceIcon": "Art/2DArt/UIImages/InGame/Sanctum/ResolveDefenceEnergyShield",
+    "DefenceBrokenIcon": "Art/2DArt/UIImages/InGame/Sanctum/ResolveDefenceEnergyShieldBroken",
+    "BrokenStat": {
+      "TableName": "Stats",
+      "Id": "sanctum_aegis_broken"
+    },
+    "Description": "Up to 50% of Resolve loss from Enemy Hits is removed from the Aegis before Resolve or Inspiration\nAegis is broken when any Resolve is lost from Enemy Hits\nAegis is instantly restored after 4 seconds of no Resolve being lost\nResolve Aegis scales with your maximum Energy Shield"
+  }
+]

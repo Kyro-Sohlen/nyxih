@@ -1,0 +1,208 @@
+[
+  {
+    "Id": "MicrotransactionBreachHandOnKill",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        2,
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [
+      50,
+      100
+    ],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionRareUnique",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        2,
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionRare",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        2
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionAllRarities",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionUnique",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionCursedRare",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        2
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_count"
+      ]
+    }
+  },
+  {
+    "Id": "MicrotransactionCursedUnique",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_count"
+      ]
+    }
+  },
+  {
+    "Id": "TriggeredFromCode",
+    "Rarity": [],
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [
+      0
+    ],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "SandwraithMastodon",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 40,
+    "_5": false,
+    "_6": [],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  },
+  {
+    "Id": "MicrotransactionAllRaritiesPhrecian",
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "_2": [],
+    "_3": [],
+    "_4": 1,
+    "_5": false,
+    "_6": [
+      30,
+      60,
+      100,
+      100
+    ],
+    "_7": 0,
+    "_8": false,
+    "_9": [],
+    "Stats": []
+  }
+]

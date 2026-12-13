@@ -1,0 +1,2236 @@
+[
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 0
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 129
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 130
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 131
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 132
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 133
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 134
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 135
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 136
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 137
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 138
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 139
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 140
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthCanopy"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 141
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 142
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 143
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 144
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 146
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 147
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 148
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 151
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 152
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 153
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 154
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 155
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 156
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 157
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 158
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 160
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 161
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 162
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 163
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 164
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 165
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 184
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 185
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 186
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 187
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 188
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 189
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 190
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 191
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 192
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 193
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 194
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 197
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 198
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 199
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 200
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 201
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 205
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 206
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 207
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 208
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 209
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 210
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 211
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 212
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 214
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 215
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 216
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 217
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 219
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightTown"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 221
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 223
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 224
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 263
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 267
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 268
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 269
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 316
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 271
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 272
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 273
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 274
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthCanopy"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 276
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 277
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 278
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 280
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 281
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 282
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 283
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 285
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 286
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 287
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 295
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 293
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 289
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 290
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 294
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 270
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 266
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 284
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 288
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 318
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 275
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 301
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 297
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 265
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 302
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 299
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 304
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 291
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 279
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 261
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 303
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 305
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 300
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 296
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 317
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 292
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 258
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 259
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 260
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 262
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 306
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 307
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 308
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 309
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 319
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 320
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightCliff"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 324
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 342
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 341
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 340
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 339
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 334
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 346
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightTown"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 333
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 338
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 345
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 326
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 348
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightCliff"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 349
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 335
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 350
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 369
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightTown"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 355
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 336
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 329
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthFaridun"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 347
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthTwilightTown"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 327
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 298
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 328
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 331
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthCanopy"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 356
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 323
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 353
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 354
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 357
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthMaraketh"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 343
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 325
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 358
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 372
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthExcavation"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 362
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalExterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 365
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthEzomyte"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 364
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 363
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 352
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 413
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthManor"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 415
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthVaalInterior"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 416
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpedition"
+    },
+    "PlinthAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2PlinthKarui"
+    }
+  },
+  {
+    "Area": {
+      "TableName": "WorldAreas",
+      "RowIndex": 432
+    },
+    "RemnantAnimation": {
+      "TableName": "MiscAnimated",
+      "Id": "Expedition2RemnantExpeditionHeath"
+    }
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "karui_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Karui_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_karui_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "twilight_order_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Twilight_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_twilight_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "carver_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/General_shrine.ao"
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "lost_men_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Badlands_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_badlands_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "ezomyte_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Ezomyte_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_ezomyte_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "faridun_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Farudin_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_faridun_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "maraketh_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Keth_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_keth_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "vaal_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Vaal_shrine.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_vaal_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "frost_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/FrostCult/FrostShrine_01_01.ao",
+    "BuffVisual": {
+      "TableName": "BuffVisuals",
+      "Id": "shrine_frost_monster_affected"
+    }
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "precursor_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Precursor_shrine.ao"
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "oriathan_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Oriath_shrine.ao"
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "logbook_digsite_shrine"
+    },
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/PrecursorRockPile01.ao"
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "logbook_wastes_shrine"
+    },
+    "AOFile": "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/PrecursorSulfurPile01.ao"
+  },
+  {
+    "Tag": {
+      "TableName": "Tags",
+      "Id": "beast_shrine"
+    },
+    "AOFile": "Metadata/Shrines/CultureShrines/Beast_shrine.ao"
+  }
+]

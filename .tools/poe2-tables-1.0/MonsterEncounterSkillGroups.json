@@ -1,0 +1,23 @@
+[
+  {
+    "Id": "QuillCrab",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/QuillCrab/QuillCrab",
+        "Metadata/Monsters/QuillCrab/QuillCrabBig"
+      ]
+    }
+  },
+  {
+    "Id": "HuhuGrub",
+    "MonsterVarieties": {
+      "TableName": "MonsterVarieties",
+      "Ids": [
+        "Metadata/Monsters/HuhuGrub/HuhuGrubLarvae",
+        "Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeRanged1",
+        "Metadata/Monsters/HuhuGrub/HuhuGrubLarvaeEmerge1"
+      ]
+    }
+  }
+]

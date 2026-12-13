@@ -1,0 +1,408 @@
+[
+  {
+    "Id": "Normal",
+    "_1": true,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderWhite",
+    "HeaderDouble": "ItemsHeaderWhite",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderWhite",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderWhite",
+    "Color": [
+      200,
+      200,
+      200
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorWhite",
+    "_9": false,
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 0
+    },
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringNormal"
+    },
+    "ColorMarkup": "<rgb(200,200,200)>{",
+    "_13": "",
+    "_14": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 11
+    }
+  },
+  {
+    "Id": "Magic",
+    "_1": true,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderMagic",
+    "HeaderDouble": "ItemsHeaderMagic",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderMagic",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderMagic",
+    "Color": [
+      123,
+      151,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorMagic",
+    "_9": false,
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 1
+    },
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringMagic"
+    },
+    "ColorMarkup": "<rgb(123,151,255)>{",
+    "_13": "",
+    "_14": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 12
+    }
+  },
+  {
+    "Id": "Rare",
+    "_1": true,
+    "DoubleLine": true,
+    "HeaderSingle": "ItemsHeaderRareSingleLine",
+    "HeaderDouble": "ItemsHeaderRare",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderRareSingleLine",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderRare",
+    "Color": [
+      255,
+      225,
+      87
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorRare",
+    "_9": false,
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 2
+    },
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringRare"
+    },
+    "ColorMarkup": "<rgb(255,225,87)>{",
+    "_13": "",
+    "_14": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 13
+    }
+  },
+  {
+    "Id": "Unique",
+    "_1": true,
+    "DoubleLine": true,
+    "HeaderSingle": "ItemsHeaderUniqueSingleLine",
+    "HeaderDouble": "ItemsHeaderUnique",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderUniqueSingleLine",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderUnique",
+    "Color": [
+      241,
+      107,
+      34
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorUnique",
+    "_9": false,
+    "Rarity": {
+      "TableName": "Rarity",
+      "RowIndex": 3
+    },
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringUnique"
+    },
+    "ColorMarkup": "<rgb(241,107,34)>{",
+    "_13": "",
+    "_14": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 14
+    }
+  },
+  {
+    "Id": "Gem",
+    "_1": true,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderGem",
+    "HeaderDouble": "ItemsHeaderGem",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderGem",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderGem",
+    "Color": [
+      27,
+      162,
+      155
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorGem",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringGem"
+    },
+    "ColorMarkup": "<rgb(27,162,155)>{",
+    "_13": ""
+  },
+  {
+    "Id": "Currency",
+    "_1": true,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderCurrency",
+    "HeaderDouble": "ItemsHeaderCurrency",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderCurrency",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderCurrency",
+    "Color": [
+      170,
+      158,
+      130
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorCurrency",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringCurrency"
+    },
+    "ColorMarkup": "<rgb(170,158,130)>{",
+    "_13": ""
+  },
+  {
+    "Id": "DivinationCard",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderDivinationCardFrame",
+    "HeaderDouble": "ItemsHeaderDivinationCardFrame",
+    "HardmodeHeaderSingle": "ItemsHeaderDivinationCardFrame",
+    "HardmodeHeaderDouble": "ItemsHeaderDivinationCardFrame",
+    "Color": [
+      14,
+      186,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorDivinationCardFrame",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringDivinationCard"
+    },
+    "ColorMarkup": "<rgb(14,186,255)>{",
+    "_13": ""
+  },
+  {
+    "Id": "Quest",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderQuest",
+    "HeaderDouble": "ItemsHeaderQuest",
+    "HardmodeHeaderSingle": "ItemsHeaderQuest",
+    "HardmodeHeaderDouble": "ItemsHeaderQuest",
+    "Color": [
+      74,
+      230,
+      58
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorQuest",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringQuest"
+    },
+    "ColorMarkup": "<rgb(74,230,58)>{",
+    "_13": ""
+  },
+  {
+    "Id": "Prophecy",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderProphecy",
+    "HeaderDouble": "ItemsHeaderProphecy",
+    "HardmodeHeaderSingle": "ItemsHeaderProphecy",
+    "HardmodeHeaderDouble": "ItemsHeaderProphecy",
+    "Color": [
+      181,
+      75,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorProphecy",
+    "_9": false,
+    "ColorMarkup": "<rgb(181,75,255)>{",
+    "_13": ""
+  },
+  {
+    "Id": "Foil",
+    "_1": true,
+    "DoubleLine": true,
+    "HeaderSingle": "ItemsHeaderFoilSingleLine",
+    "HeaderDouble": "ItemsHeaderFoil",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderFoilSingleLine",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderFoil",
+    "Color": [
+      130,
+      173,
+      106
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorFoil",
+    "_9": true,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringUnique"
+    },
+    "ColorMarkup": "<rgb(130,173,106)>{",
+    "_13": ""
+  },
+  {
+    "Id": "SupporterFoil",
+    "_1": true,
+    "DoubleLine": true,
+    "HeaderSingle": "ItemsHeaderSupporterFoilSingleLine",
+    "HeaderDouble": "ItemsHeaderSupporterFoil",
+    "HardmodeHeaderSingle": "HardmodeItemsHeaderSupporterFoilSingleLine",
+    "HardmodeHeaderDouble": "HardmodeItemsHeaderSupporterFoil",
+    "Color": [
+      255,
+      255,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorSupporterFoil",
+    "_9": true,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringUnique"
+    },
+    "ColorMarkup": "<rgb(255,255,255)>{",
+    "_13": "",
+    "_14": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 15
+    }
+  },
+  {
+    "Id": "RunicNormal",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "RunicItemsHeaderWhite",
+    "HeaderDouble": "RunicItemsHeaderWhite",
+    "HardmodeHeaderSingle": "RunicItemsHeaderWhite",
+    "HardmodeHeaderDouble": "RunicItemsHeaderWhite",
+    "Color": [
+      200,
+      200,
+      200
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorWhite",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringNormal"
+    },
+    "ColorMarkup": "<rgb(200,200,200)>{",
+    "_13": "Runic"
+  },
+  {
+    "Id": "RunicMagic",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "RunicItemsHeaderMagic",
+    "HeaderDouble": "RunicItemsHeaderMagic",
+    "HardmodeHeaderSingle": "RunicItemsHeaderMagic",
+    "HardmodeHeaderDouble": "RunicItemsHeaderMagic",
+    "Color": [
+      123,
+      151,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorMagic",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringMagic"
+    },
+    "ColorMarkup": "<rgb(123,151,255)>{",
+    "_13": "Runic"
+  },
+  {
+    "Id": "RunicRare",
+    "_1": false,
+    "DoubleLine": true,
+    "HeaderSingle": "RunicItemsHeaderRareSingleLine",
+    "HeaderDouble": "RunicItemsHeaderRare",
+    "HardmodeHeaderSingle": "RunicItemsHeaderRareSingleLine",
+    "HardmodeHeaderDouble": "RunicItemsHeaderRare",
+    "Color": [
+      255,
+      225,
+      87
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorRare",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringRare"
+    },
+    "ColorMarkup": "<rgb(255,225,87)>{",
+    "_13": "Runic"
+  },
+  {
+    "Id": "RunicUnique",
+    "_1": false,
+    "DoubleLine": true,
+    "HeaderSingle": "RunicItemsHeaderUniqueSingleLine",
+    "HeaderDouble": "RunicItemsHeaderUnique",
+    "HardmodeHeaderSingle": "RunicItemsHeaderUniqueSingleLine",
+    "HardmodeHeaderDouble": "RunicItemsHeaderUnique",
+    "Color": [
+      241,
+      107,
+      34
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorUnique",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringUnique"
+    },
+    "ColorMarkup": "<rgb(241,107,34)>{",
+    "_13": "Runic"
+  },
+  {
+    "Id": "RunicSupporterFoil",
+    "_1": false,
+    "DoubleLine": true,
+    "HeaderSingle": "RunicItemsHeaderSupporterFoilSingleLine",
+    "HeaderDouble": "RunicItemsHeaderSupporterFoil",
+    "HardmodeHeaderSingle": "RunicItemsHeaderSupporterFoilSingleLine",
+    "HardmodeHeaderDouble": "RunicItemsHeaderSupporterFoil",
+    "Color": [
+      255,
+      255,
+      255
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorSupporterFoil",
+    "_9": true,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringUnique"
+    },
+    "ColorMarkup": "<rgb(255,255,255)>{",
+    "_13": "Runic"
+  },
+  {
+    "Id": "Sentinel",
+    "_1": false,
+    "DoubleLine": false,
+    "HeaderSingle": "ItemsHeaderSentinel",
+    "HeaderDouble": "ItemsHeaderSentinel",
+    "HardmodeHeaderSingle": "ItemsHeaderSentinel",
+    "HardmodeHeaderDouble": "ItemsHeaderSentinel",
+    "Color": [
+      186,
+      172,
+      133
+    ],
+    "Separator": "Art/2DArt/UIImages/InGame/ItemsSeparatorSentinel",
+    "_9": false,
+    "DisplayString": {
+      "TableName": "ClientStrings",
+      "Id": "ItemDisplayStringNormal"
+    },
+    "ColorMarkup": "<rgb(186,172,133)>{",
+    "_13": ""
+  }
+]

@@ -1,0 +1,550 @@
+[
+  {
+    "Id": "Explore",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 223
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 222
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Escape Trial",
+      "Escape Trial",
+      "Escape Trial",
+      "Escape Trial"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "TimerArena",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 291
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 292
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Hourglass Trial",
+      "Hourglass Trial",
+      "Hourglass Trial",
+      "Hourglass Trial"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "PortalArena",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 293
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 294
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Ritual Trial",
+      "Ritual Trial",
+      "Ritual Trial",
+      "Ritual Trial"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Lair",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 295
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 296
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Chalice Trial",
+      "Chalice Trial",
+      "Chalice Trial",
+      "Chalice Trial"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Maze",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 227
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 222
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Sacred Chronicles",
+      "Sacred Chronicles",
+      "Sacred Chronicles",
+      "Sacred Chronicles"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Gauntlet",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 227
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 222
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Gauntlet Trial",
+      "Gauntlet Trial",
+      "Gauntlet Trial",
+      "Gauntlet Trial"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Miniboss",
+    "_1": false,
+    "_2": true,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 229
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 228
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": true,
+    "Description": "",
+    "_9": [
+      "Scriptorium",
+      "Reliquary",
+      "Sanctum Bellum",
+      "Mausoleum"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Vault",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 223
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 222
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Repository",
+      "Treasury",
+      "Forsaken Arcae",
+      "Templar Coffers"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Puzzle",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 227
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 226
+    },
+    "_5": false,
+    "Icon": "",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Puzzle",
+      "Conundrum",
+      "Enigma",
+      "Quandary"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Boss",
+    "_1": false,
+    "_2": false,
+    "QuestFlagEnter": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 231
+    },
+    "QuestFlagComplete": {
+      "TableName": "SessionQuestFlags",
+      "RowIndex": 232
+    },
+    "_5": true,
+    "Icon": "",
+    "_7": true,
+    "Description": "",
+    "_9": [
+      "Collapsing Cavern",
+      "Ceremonial Chamber",
+      "Sand Pit",
+      "Outside of Time"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Merchant",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MerchantIcon",
+    "_7": false,
+    "Description": "Contains Merchant",
+    "_9": [
+      "Merchant",
+      "Merchant",
+      "Merchant",
+      "Merchant"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "LegendHonor",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MarakethStatueIcon",
+    "_7": false,
+    "Description": "Awards a Shrine to restore Honour",
+    "_9": [
+      "Honour Tabana",
+      "Honour Tabana",
+      "Honour Tabana",
+      "Honour Tabana"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "LegendPledge",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MarakethStatuePactIcon",
+    "_7": false,
+    "Description": "Awards a Pledge which can be accepted to change the Trial's Parameters",
+    "_9": [
+      "Pledge to Kochai",
+      "Pledge to Kochai",
+      "Pledge to Kochai",
+      "Pledge to Kochai"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "LegendWater",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/CurrencyRewardIcon",
+    "_7": false,
+    "Description": "Awards a Shrine to restore Honour and gain Sacred Water",
+    "_9": [
+      "Honour Halani",
+      "Honour Halani",
+      "Honour Halani",
+      "Honour Halani"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": true
+  },
+  {
+    "Id": "LegendCurse",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MarakethStatueCurseIcon",
+    "_7": false,
+    "Description": "Awards a Shrine that greatly restores Honour and burdens you with an Affliction",
+    "_9": [
+      "Honour Ahkeli",
+      "Honour Ahkeli",
+      "Honour Ahkeli",
+      "Honour Ahkeli"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "LegendBoon",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MarakethStatueBoonIcon",
+    "_7": false,
+    "Description": "Awards a Shrine that restores Honour and grants you a Boon",
+    "_9": [
+      "Honour Orbala",
+      "Honour Orbala",
+      "Honour Orbala",
+      "Honour Orbala"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "LegendRandom",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MarakethStatueSpecialIcon",
+    "_7": false,
+    "Description": "Awards a Shrine that bestows the fickle Blessings of the Wind",
+    "_9": [
+      "Honour Galai",
+      "Honour Galai",
+      "Honour Galai",
+      "Honour Galai"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "WaterMajor",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/MoreHealingFountainIcon",
+    "_7": false,
+    "Description": "Awards a Large Sacred Water Fountain",
+    "_9": [
+      "Fountain",
+      "Fountain",
+      "Fountain",
+      "Fountain"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "WaterMinor",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/HealingFountainIcon",
+    "_7": false,
+    "Description": "Awards a Sacred Water Fountain",
+    "_9": [
+      "Fountain",
+      "Fountain",
+      "Fountain",
+      "Fountain"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "Final",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/GargoyleBossIcon",
+    "_7": false,
+    "Description": "",
+    "_9": [
+      "Candlelit Chapel",
+      "Candlelit Chapel",
+      "Candlelit Chapel",
+      "Candlelit Chapel"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "BronzeKey",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BronzeKeyIcon",
+    "_7": false,
+    "Description": "Awards Bronze Key",
+    "_9": [
+      "Bronze Key",
+      "Bronze Key",
+      "Bronze Key",
+      "Bronze Key"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "SilverKey",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/SilverKeyIcon",
+    "_7": false,
+    "Description": "Awards Silver Key",
+    "_9": [
+      "Silver Key",
+      "Silver Key",
+      "Silver Key",
+      "Silver Key"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "GoldKey",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/GoldKeyIcon",
+    "_7": false,
+    "Description": "Awards Gold Key",
+    "_9": [
+      "Gold Key",
+      "Gold Key",
+      "Gold Key",
+      "Gold Key"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "BronzeKeyChest",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/BronzeChestIcon",
+    "_7": false,
+    "Description": "Awards a Bronze Cache. Requires a Bronze Key to Open",
+    "_9": [
+      "Bronze Cache",
+      "Bronze Cache",
+      "Bronze Cache",
+      "Bronze Cache"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "SilverKeyChest",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/SilverChestIcon",
+    "_7": false,
+    "Description": "Awards a Silver Cache. Requires a Silver Key to Open",
+    "_9": [
+      "Silver Cache",
+      "Silver Cache",
+      "Silver Cache",
+      "Silver Cache"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  },
+  {
+    "Id": "GoldKeyChest",
+    "_1": true,
+    "_2": false,
+    "_5": false,
+    "Icon": "Art/2DArt/UIImages/InGame/Sanctum/GoldChestIcon",
+    "_7": false,
+    "Description": "Awards a Gold Cache. Requires a Gold Key to Open",
+    "_9": [
+      "Golden Cache",
+      "Golden Cache",
+      "Golden Cache",
+      "Golden Cache"
+    ],
+    "Rooms": [],
+    "_11": "",
+    "_12": false
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "Id": "MetamorphosisMinionSinkEffect",
+    "AOFile": "Metadata/Effects/Spells/monsters_effects/League_Delve/general/monster_sink/sinking_med.ao",
+    "EPKFile": "",
+    "AOFiles": [],
+    "_4": 7932,
+    "_5": false,
+    "_6": 0,
+    "_7": 0,
+    "_8": false
+  },
+  {
+    "Id": "MtxUndertakerAmulet",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset01Held.ao",
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset02Held.ao",
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset03Held.ao"
+    ],
+    "_4": 44192,
+    "_5": true,
+    "_6": 0,
+    "_7": 300,
+    "_8": false
+  },
+  {
+    "Id": "MtxHighTemplarWeaponEffectAsh",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [
+      "Metadata/Effects/Microtransactions/Weapon_effects/Weapon_effects/high_templar/ash_decal.ao"
+    ],
+    "_4": 52411,
+    "_5": false,
+    "_6": 0,
+    "_7": 0,
+    "_8": false
+  },
+  {
+    "Id": "MtxBlobPetOoze",
+    "AOFile": "",
+    "EPKFile": "Metadata/Pet/Blob/epk/absorb_melt.epk",
+    "AOFiles": [
+      "Metadata/Pet/Blob/bones/bone_controller.ao"
+    ],
+    "_4": 16499,
+    "_5": true,
+    "_6": 0,
+    "_7": 0,
+    "_8": true
+  },
+  {
+    "Id": "MtxBreachHandOnKill",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset01Held.ao",
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset02Held.ao",
+      "Metadata/Items/Amulets/GravestoneAmulet/Gravestones/GraveAsset03Held.ao"
+    ],
+    "_4": 26718,
+    "_5": true,
+    "_6": 2883,
+    "_7": 2883,
+    "_8": false
+  },
+  {
+    "Id": "MtxMagmaSlag",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [
+      "Metadata/Effects/Microtransactions/Misc/uniques/Molten_Liquify/pool_medium_idle.ao"
+    ],
+    "_4": 1379,
+    "_5": false,
+    "_6": 2500,
+    "_7": 2500,
+    "_8": true
+  },
+  {
+    "Id": "MtxBloodAndGore",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [
+      "Metadata/Effects/Microtransactions/Misc/uniques/Gore_Crunch/GoreGib_Explode.ao"
+    ],
+    "_4": 57844,
+    "_5": true,
+    "_6": 500,
+    "_7": 500,
+    "_8": false
+  },
+  {
+    "Id": "MicrotransactionCrueltyFinisher",
+    "AOFile": "",
+    "EPKFile": "",
+    "AOFiles": [],
+    "_4": 32335,
+    "_5": false,
+    "_6": 1200,
+    "_7": 1200,
+    "_8": true
+  }
+]

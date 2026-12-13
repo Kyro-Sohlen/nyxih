@@ -1,0 +1,108 @@
+[
+  {
+    "Element": "Physical",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachPhysicalShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragmentPhysical"
+    },
+    "BossMapMod": {
+      "TableName": "Stats",
+      "Id": "map_breach_chance_to_be_uul_netol_+%"
+    },
+    "DuplicateBoss": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_duplicate_breach_boss_uul_netol"
+    }
+  },
+  {
+    "Element": "Fire",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachFireShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragmentFire"
+    },
+    "BossMapMod": {
+      "TableName": "Stats",
+      "Id": "map_breach_chance_to_be_xoph_+%"
+    },
+    "DuplicateBoss": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_duplicate_breach_boss_xoph"
+    }
+  },
+  {
+    "Element": "Cold",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachColdShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragmentCold"
+    },
+    "BossMapMod": {
+      "TableName": "Stats",
+      "Id": "map_breach_chance_to_be_tul_+%"
+    },
+    "DuplicateBoss": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_duplicate_breach_boss_tul"
+    }
+  },
+  {
+    "Element": "Lightning",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachLightningShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragmentLightning"
+    },
+    "BossMapMod": {
+      "TableName": "Stats",
+      "Id": "map_breach_chance_to_be_esh_+%"
+    },
+    "DuplicateBoss": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_duplicate_breach_boss_esh"
+    }
+  },
+  {
+    "Element": "Chaos",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachChaosShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragmentChaos"
+    },
+    "BossMapMod": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_breaches_to_be_chayula_+%"
+    },
+    "DuplicateBoss": {
+      "TableName": "Stats",
+      "Id": "map_chance_for_area_%_to_duplicate_breach_boss_chayula"
+    }
+  },
+  {
+    "Element": "Four",
+    "ShardBaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachShard"
+    },
+    "BaseBreachstone": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragment"
+    }
+  }
+]

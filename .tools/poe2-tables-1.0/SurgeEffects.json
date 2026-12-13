@@ -1,0 +1,1867 @@
+[
+  {
+    "Id": "FireSurgeMultiSpeed",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FireSurgeMultiSpeed"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "FireSurgeMultiSpeed",
+        "FireSurgeMultiSpeed",
+        "FireSurgeMultiSpeed"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "ColdSurgeMultiSpeed",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSurgeMultiSpeed"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "ColdSurgeMultiSpeed",
+        "ColdSurgeMultiSpeed",
+        "ColdSurgeMultiSpeed"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "LightningSurgeMultiSpeed",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningSurgeMultiSpeed"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "LightningSurgeMultiSpeed",
+        "LightningSurgeMultiSpeed",
+        "LightningSurgeMultiSpeed"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "FlameSurge3",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FlameSurge3"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ColdSurge1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSurge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "GemlingColdSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "GemlingColdSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "LightningSurge1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningSurge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ChaosSurge1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ChaosSurge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "HolySurge1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "HolySurge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PoisonSurge1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PoisonSurge1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeRed1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeRed1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgePurple1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgePurple1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeGreen1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeGreen1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeLightGreen1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeLightGreen1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeGolden1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeGolden1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeBlue1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeBlue1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FocusSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FocusSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VortexSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VortexSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "HuntsmanAuraStart",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "HuntsmanAuraStart"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MadcapPhaseRunStart",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MadcapPhaseRunStart"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MoltenShellCast",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenShellCast"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StygianMoltenShellCast",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StygianMoltenShellCast"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MoltenShellCastViper",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenShellCastViper"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VaalMoltenShellCast",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalMoltenShellCast"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StygianVaalMoltenShellCast",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StygianVaalMoltenShellCast"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeOrange1",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeOrange1"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MinionFocusFireSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MinionFocusFireSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PolarisBlackAuraStart",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PolarisBlackAuraStart"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PolarisWhiteAuraStart",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PolarisWhiteAuraStart"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FrenzyArrowBaseSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyArrowBaseSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgeFire",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgeFire"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgeIce",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgeIce"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgeLightning",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgeLightning"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgePhys",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgePhys"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgePhysRed",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgePhysRed"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowBaseSurgeChaos",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowBaseSurgeChaos"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BladeBurstSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BladeBurstSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "IllusionistBladeBlastSurgeEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "IllusionistBladeBlastSurgeEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SawbladeBladeBlastSurgeEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SawbladeBladeBlastSurgeEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AuraSurgeScientist",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AuraSurgeScientist"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StygianSurgeNew",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StygianSurgeNew"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DarkSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DarkSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AngelicAuraEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AngelicAuraEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DemonicAuraEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DemonicAuraEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MicrotransactionDragonHunterSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionDragonHunterSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DesecrateStygianSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DesecrateStygianSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "GhostflameSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "GhostflameSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FlameSurgeNew",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FlameSurgeNew"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CelestialSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CelestialSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "HarbingerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "HarbingerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ColdSurgeNew",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSurgeNew"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "LightningSurgeNew",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningSurgeNew"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DetonateBrandsSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DetonateBrandsSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SunriseAuraEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SunriseAuraEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "NightfallAuraEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "NightfallAuraEffect"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VoidSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VoidSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BladeVortexIllusionist",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BladeVortexIllusionist"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AutomatonSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AutomatonSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DeathWishSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DeathWishSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DarkwoodSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DarkwoodSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ChaoticEthercraftAura",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ChaoticEthercraftAura"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "EnragedEthercraftAura",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "EnragedEthercraftAura"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SavageEthercraftAura",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SavageEthercraftAura"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "TranquilEthercraftAura",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "TranquilEthercraftAura"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BlasphemySurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BlasphemySurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SufferingSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SufferingSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MiserySurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MiserySurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BlueDragonSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BlueDragonSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RedDragonSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "RedDragonSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CombinedDragonSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CombinedDragonSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MicrotransactionFrostVikingSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionFrostVikingSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FirestormCelestialSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FirestormCelestialSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MicrotransactionLightbringerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionLightbringerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MicrotransactionDarkshardSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionDarkshardSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodTendrilsSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodTendrilsSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodSurgeSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodSurgeSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArcPurpleSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArcPurpleSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RadiantSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "RadiantSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MicrotransactionMerchantSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionMerchantSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CelestialWaveOfConvictionSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CelestialWaveOfConvictionSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StygianWaveOfConvictionSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StygianWaveOfConvictionSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FrenzyArrowSurgeArcane",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FrenzyArrowSurgeArcane"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonRavenSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonRavenSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonBloodRavenSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonBloodRavenSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonBeesSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonBeesSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CelestialSummonRagingSpiritSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CelestialSummonRagingSpiritSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonArcaneEyeSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArcaneRagingSpiritsSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PainSuppressionSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PainSuppressionSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SunSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SunSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodreapSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodreapSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "IceShotVaalOrbSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "IceShotSurgeVaalOrb"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RighteousFireLightbringerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "RighteousFireLightbringerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowSurgeStygianPuncture",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArrowSurgeStygianPuncture"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AbsolutionBlastSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AbsolutionBlastSurgeEffect"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AbsolutionBlastSurgeEffect",
+        "AbsolutionBlastSurgeEffect",
+        "AbsolutionBlastSurgeEffect"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "OverseerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "OverseerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ScavengerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ScavengerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodTendrilsSurgeTranscendence",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodTendrilsSurgeTranscendence"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VoidEmperorBladeBurstSurgeEffect",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BladeBurstSurgeVoidEmperor"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ManaSurgeMultiSpeed",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ManaSurgeMultiSpeed"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "ManaSurgeMultiSpeed",
+        "ManaSurgeMultiSpeed",
+        "ManaSurgeMultiSpeed"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "ColdSnapOverseerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSnapSurgeOverseer"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VortexSurgeMyrmidon",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VortexSurgeMyrmidon"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArrowSurgeFireMystic",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BurningArrowMuzzleFlashMystic"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StormCultistLightningSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StormCultistLightningSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "EyeOfWinterCelestialSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "EyeOfWinterCelestialSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SirenSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionAuraSurgeSiren"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DeepwaterSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionAuraSurgeDeepwater"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DirebladeFireballMultiSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionDirebladeFireMultiSurge"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDirebladeFireMultiSurge",
+        "MicrotransactionDirebladeFireMultiSurge",
+        "MicrotransactionDirebladeFireMultiSurge"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "SummonRagingSpiritsOblivionSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonRagingSpiritsOblivionSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonRagingSpiritsOnyxOblivionSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonRagingSpiritsOnyxOblivionSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CracklingLanceCelestial",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CracklingLanceCelestialSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "HeritageSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionHeritageSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DivergenceSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionDivergenceSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "OblivionFireballSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionOblivionFireallMultiSurge"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionOblivionFireallMultiSurge",
+        "MicrotransactionOblivionFireallMultiSurge",
+        "MicrotransactionOblivionFireallMultiSurge"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "OnyxOblivionFireballSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionOnyxOblivionFireballMultiSurge"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionOnyxOblivionFireballMultiSurge",
+        "MicrotransactionOnyxOblivionFireballMultiSurge",
+        "MicrotransactionOnyxOblivionFireballMultiSurge"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "MoltenShellCastDivine",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenShellCastDivine"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodTendrilsSurgeMercurial",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodTendrilsSurgeMercurial"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "XenozakSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "XenozakSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FirestormMeteorShowerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FirestormMeteorShowerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "IncendiaryBoltSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "IncendiaryBoltSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonRagingSpiritsDemonicSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonRagingSpiritsDemonicSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ForbiddenRiteCatSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ForbiddenRiteCatSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DemonicFireballSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionDemonicFireallMultiSurge"
+    },
+    "_2": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "_3": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDemonicFireallMultiSurge",
+        "MicrotransactionDemonicFireallMultiSurge",
+        "MicrotransactionDemonicFireallMultiSurge"
+      ]
+    },
+    "_4": [
+      "slow",
+      "medium",
+      "fast"
+    ]
+  },
+  {
+    "Id": "CelestialNovaSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MicrotransactionCelestialNovaSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodSurgeHeritageSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodSurgeHeritageSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "LightningArrowDivineSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "LightningArrowDivineSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "IceSpearVoidEmperorSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "IceSpearVoidEmperorSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "MoltenShellCastMercury",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "MoltenShellCastMercury"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VaalMoltenShellCastMercury",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalMoltenShellCastMercury"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "GalvanicFieldSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "GalvanicFieldSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CelestialGalvanicFieldSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CelestialGalvanicFieldSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "AutomatonGalvanicFieldSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "AutomatonGalvanicFieldSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RighteousFireTranscendenceSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "RighteousFireTranscendenceSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StarfallReapSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StarfallBloodScytheSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PolymorphPlayerSurgeMTX",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PolymorphPlayerSurgeMTX"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonerRingRitual",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonerRingRitualSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonerRingStygian",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonerRingStygianSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonerRingNecrotic",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonerRingNecroticSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "SummonerRingDivine",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "SummonerRingDivineSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VaalVenomGyreSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalVenomGyreSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VaalVenomGyreSurgeIllusionist",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VaalVenomGyreSurgeIllusionist"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "EyeOfWinterButterflySurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "EyeOfWinterButterflySurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ColdSnapBlightedSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSnapSurgeBlight"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VortexSurgeDeathly",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VortexSurgeDeathly"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ColdSnapDelirium",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ColdSnapSurgeDelirium"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RollingThunderWaveOfConviction",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PurgeSurgeRollingStorm"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "WildlifeGraceSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "WildlifeGraceSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "WildlifeDeterminationSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "WildlifeDeterminationSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "WildlifeDisciplineSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "WildlifeDisciplineSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CorruptionCreepingFrostSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CorruptionCreepingFrostSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VineReapSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VineBloodScytheSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FreezingBoltSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FreezingBoltSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArmourPiercingBoltSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArmourPiercingBoltSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CrossbowSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CrossbowSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "IncendiaryPowerShotSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "IncendiaryPSSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FreezingPowerShotSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FreezingPSSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArmourPiercingPowerShotSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "APPSSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "CurseTriggerSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "CurseTriggerSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "StormblastSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "StormblastSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DemonFormSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DemonTransformSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArchmageSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArchmageSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodmageSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodmageSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "RathpithSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "RathpithSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArbiterOfDivinitySurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArbiterOfDivinitySurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArbiterOfDivinityEmpoweredSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArbiterOfDivinityEmpoweredSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VerisiumSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VerisiumSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "ArbiterOfDivinityBossFightDivinity",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "ArbiterOfDivinityBossFightDivinity"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "DivineOpportunityFlaskSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "DivineOpportunityFlaskSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "BloodPriceSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "BloodPriceSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "PyromanticPactSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "PyromanticPactSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "FeastOfEntropySurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "FeastOfEntropySurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "VampiricallyBoostedSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "VampiricallyBoostedSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "LunarisBoostedSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "LunarisBoostedSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  },
+  {
+    "Id": "HolyflameBoostedSurge",
+    "_1": {
+      "TableName": "MiscAnimated",
+      "Id": "HolyflameBoostedSurge"
+    },
+    "_2": [],
+    "_3": [],
+    "_4": []
+  }
+]

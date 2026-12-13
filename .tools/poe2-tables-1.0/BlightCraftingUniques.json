@@ -1,0 +1,44 @@
+[
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Cowl of the Thermophile"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Cowl of the Cryophile"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Cowl of the Ceraunophile"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "The Stampede"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Breathstealer"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Sporeguard"
+    }
+  },
+  {
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Replica Stampede"
+    }
+  }
+]

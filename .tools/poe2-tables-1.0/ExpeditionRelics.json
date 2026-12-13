@@ -1,0 +1,394 @@
+[
+  {
+    "Id": "AtollEzomyteRemnantLogbook",
+    "Name": "Ezomyte Runestone",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_atoll_remnant_logbook"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/EzomyteRocks/StandingStone_set.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 428
+    },
+    "_7": 0,
+    "_8": 0,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionRelic"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  },
+  {
+    "Id": "TundraVaalRemnantLogbook",
+    "Name": "Vaal Relic",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_tundra_remnant_logbook"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MapSpecificRemnants/TundraVaalRemnant.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 427
+    },
+    "_7": 6,
+    "_8": 9,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionRelic"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  },
+  {
+    "Id": "TropicalKaruiRemnantLogbook",
+    "Name": "Karui Idol",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_tropical_remnant_logbook"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MapSpecificRemnants/TropicalKaruiRemnant.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 426
+    },
+    "_7": 6,
+    "_8": 9,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionRelic"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  },
+  {
+    "Id": "PeninsulaGoblinRemnantLogbook",
+    "Name": "Kin Totem",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_peninsula_remnant_logbook"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/KinTotem01.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 425
+    },
+    "_7": 6,
+    "_8": 9,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionGoblinRemnant"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  },
+  {
+    "Id": "BeastSkinFakeRelic",
+    "Name": "Beast Skin",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_vaal_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/CrystallineBeastSkinCluster01.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "_7": 1,
+    "_8": 1,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionRelic"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  },
+  {
+    "Id": "HeathHengeRemnantLogbook",
+    "Name": "Runic Henge",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_heath_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/HeathHenge01.ao",
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/HeathHenge02.ao",
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/HeathHenge03.ao",
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/HeathHenge04.ao",
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/HeathHenge05.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 432
+    },
+    "_7": 8,
+    "_8": 8,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionHeathHengeRemnant"
+    },
+    "_10": true,
+    "_11": false,
+    "_12": -15,
+    "_13": 15,
+    "_14": 110
+  },
+  {
+    "Id": "DigsiteBeaconRemnantLogbook",
+    "Name": "Precursor Leyline",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_digsite_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/Digsite_Lighthouse_02.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 429
+    },
+    "_7": 3,
+    "_8": 3,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionDigsiteRemnant"
+    },
+    "_10": true,
+    "_11": false,
+    "_12": -15,
+    "_13": 15,
+    "_14": 135
+  },
+  {
+    "Id": "PrairieWispRemnantLogbook_Wild",
+    "Name": "Imprisoned Wild Wisp",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_prairie_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/EzomyteWispTrap03.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 435
+    },
+    "_7": 1,
+    "_8": 2,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionWispRemnant_Wild"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 120
+  },
+  {
+    "Id": "PrairieWispRemnantLogbook_Vivid",
+    "Name": "Imprisoned Vivid Wisp",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_prairie_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/EzomyteWispTrap02.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 435
+    },
+    "_7": 1,
+    "_8": 2,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionWispRemnant_Vivid"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 120
+  },
+  {
+    "Id": "PrairieWispRemnantLogbook_Primal",
+    "Name": "Imprisoned Primal Wisp",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_prairie_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/EzomyteWispTrap01.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 435
+    },
+    "_7": 1,
+    "_8": 2,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionWispRemnant_Primal"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 120
+  },
+  {
+    "Id": "WastesSulphiteRemnantLogbook",
+    "Name": "Sulphite Stalagmite",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_wastes_sulphite_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/WastesSulphitePillar.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 431
+    },
+    "_7": 3,
+    "_8": 5,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionSulphitePillarRemnant"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 60
+  },
+  {
+    "Id": "WastesKaruiRemnantLogbook",
+    "Name": "Karui Totem",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_wastes_karui_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/WastesKaruiTotem.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 431
+    },
+    "_7": 2,
+    "_8": 4,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionKaruiTotemRemnant"
+    },
+    "_10": true,
+    "_11": true,
+    "_12": 165,
+    "_13": 195,
+    "_14": 100
+  },
+  {
+    "Id": "ReefClamRemnantLogbook",
+    "Name": "Overgrown Clam",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_reef_clam_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/ReefClam.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 430
+    },
+    "_7": 3,
+    "_8": 5,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionClamRemnant"
+    },
+    "_10": true,
+    "_11": true,
+    "_12": -45,
+    "_13": 45,
+    "_14": 100
+  },
+  {
+    "Id": "GullyDevourerRemnantLogbook",
+    "Name": "Dormant Burrower",
+    "ItemTag": {
+      "TableName": "Tags",
+      "Id": "expedition_gully_devourer_remnant"
+    },
+    "AOFiles": [
+      "Metadata/Terrain/Doodads/Leagues/Expedition/MiscExplodables/DevourerBodySegment.ao"
+    ],
+    "MinLevel": 1,
+    "MaxLevel": 100,
+    "WorldArea": {
+      "TableName": "WorldAreas",
+      "RowIndex": 434
+    },
+    "_7": 2,
+    "_8": 4,
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionDevourerRemnant"
+    },
+    "_10": false,
+    "_11": false,
+    "_12": 0,
+    "_13": 0,
+    "_14": 100
+  }
+]

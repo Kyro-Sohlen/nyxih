@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "Enslaver",
+    "MapIcon": "Art/2DItems/Maps/AtlasMapGuardianFireItem.dds"
+  },
+  {
+    "Id": "Eradicator",
+    "MapIcon": "Art/2DItems/Maps/AtlasMapGuardianLightningItem.dds"
+  },
+  {
+    "Id": "Constrictor",
+    "MapIcon": "Art/2DItems/Maps/AtlasMapGuardianChaosItem.dds"
+  },
+  {
+    "Id": "Purifier",
+    "MapIcon": "Art/2DItems/Maps/AtlasMapGuardianHolyItem.dds"
+  }
+]

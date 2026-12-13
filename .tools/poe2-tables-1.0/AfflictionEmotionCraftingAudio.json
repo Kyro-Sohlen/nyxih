@@ -1,0 +1,236 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion1"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22329
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22338
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion2"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22311
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22320
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion3"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22293
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22302
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion4"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22365
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22374
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion5"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22257
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22266
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion6"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22240
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22248
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion7"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22222
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22231
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion8"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22275
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22284
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion9"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22383
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22392
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion10"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22347
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22356
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22347
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22356
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22329
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22338
+      ]
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+    },
+    "NPCAudio1": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22257
+      ]
+    },
+    "NPCAudio2": {
+      "TableName": "NPCTextAudio",
+      "RowIndices": [
+        22266
+      ]
+    }
+  }
+]

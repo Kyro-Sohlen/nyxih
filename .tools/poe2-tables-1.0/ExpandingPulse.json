@@ -1,0 +1,709 @@
+[
+  {
+    "IntId": 0,
+    "StringId": "Default",
+    "_2": [
+      25,
+      30,
+      35,
+      40
+    ],
+    "_3": [
+      0.0,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "VaalExpandingPulse1",
+        "VaalExpandingPulse2",
+        "VaalExpandingPulse3",
+        "VaalExpandingPulse4"
+      ]
+    },
+    "_5": 3,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 1,
+    "StringId": "Powerball1",
+    "_2": [
+      20,
+      26,
+      32
+    ],
+    "_3": [
+      0.0,
+      0.5,
+      0.5
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 2,
+    "StringId": "Powerball2",
+    "_2": [
+      20,
+      26,
+      32,
+      38
+    ],
+    "_3": [
+      0.0,
+      0.33,
+      0.33,
+      0.33
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 3,
+    "StringId": "Powerball3",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 4,
+    "StringId": "Powerball4",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44,
+      50
+    ],
+    "_3": [
+      0.0,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5",
+        "SynthesisGolemExpandingPulse6"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 5,
+    "StringId": "Powerball5",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44,
+      50,
+      56
+    ],
+    "_3": [
+      0.0,
+      0.17,
+      0.17,
+      0.17,
+      0.17,
+      0.16,
+      0.16
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5",
+        "SynthesisGolemExpandingPulse6",
+        "SynthesisGolemExpandingPulse7"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 6,
+    "StringId": "Powerball6",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44,
+      50,
+      56,
+      62
+    ],
+    "_3": [
+      0.0,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.14,
+      0.15,
+      0.15
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5",
+        "SynthesisGolemExpandingPulse6",
+        "SynthesisGolemExpandingPulse7",
+        "SynthesisGolemExpandingPulse8"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 7,
+    "StringId": "Powerball7",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44,
+      50,
+      56,
+      62,
+      68
+    ],
+    "_3": [
+      0.0,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.13,
+      0.13,
+      0.13,
+      0.13
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5",
+        "SynthesisGolemExpandingPulse6",
+        "SynthesisGolemExpandingPulse7",
+        "SynthesisGolemExpandingPulse8",
+        "SynthesisGolemExpandingPulse9"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 8,
+    "StringId": "Powerball8",
+    "_2": [
+      20,
+      26,
+      32,
+      38,
+      44,
+      50,
+      56,
+      62,
+      68,
+      74
+    ],
+    "_3": [
+      0.0,
+      0.11,
+      0.11,
+      0.11,
+      0.11,
+      0.11,
+      0.11,
+      0.11,
+      0.11,
+      0.11
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SynthesisGolemExpandingPulse1",
+        "SynthesisGolemExpandingPulse2",
+        "SynthesisGolemExpandingPulse3",
+        "SynthesisGolemExpandingPulse4",
+        "SynthesisGolemExpandingPulse5",
+        "SynthesisGolemExpandingPulse6",
+        "SynthesisGolemExpandingPulse7",
+        "SynthesisGolemExpandingPulse8",
+        "SynthesisGolemExpandingPulse9",
+        "SynthesisGolemExpandingPulse10"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 9,
+    "StringId": "ViperNaputzi",
+    "_2": [
+      40,
+      33,
+      26,
+      19,
+      0
+    ],
+    "_3": [
+      0.0,
+      0.6,
+      0.6,
+      3.0
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "LegionVaalViperExpandingPulse1",
+        "LegionVaalViperExpandingPulse2",
+        "LegionVaalViperExpandingPulse3",
+        "LegionVaalViperExpandingPulse4"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": true
+  },
+  {
+    "IntId": 10,
+    "StringId": "MetamorphShockNova",
+    "_2": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "_3": [
+      0.0,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "KudukuNewShockNova",
+        "KudukuNewShockNova",
+        "KudukuNewShockNova",
+        "KudukuNewShockNova",
+        "KudukuNewShockNova",
+        "KudukuNewShockNova"
+      ]
+    },
+    "_5": 2,
+    "_6": 0,
+    "_7": true
+  },
+  {
+    "IntId": 11,
+    "StringId": "AfflictionExplosion1",
+    "_2": [
+      9,
+      18,
+      28
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 12,
+    "StringId": "AfflictionExplosion2",
+    "_2": [
+      9,
+      18,
+      28,
+      37
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 13,
+    "StringId": "AfflictionExplosion3",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 14,
+    "StringId": "AfflictionExplosion4",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46,
+      55
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5",
+        "AfflictionDeathZoneExplosion6"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 15,
+    "StringId": "AfflictionExplosion5",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46,
+      55,
+      64
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5",
+        "AfflictionDeathZoneExplosion6",
+        "AfflictionDeathZoneExplosion7"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 16,
+    "StringId": "AfflictionExplosion6",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46,
+      55,
+      64,
+      74
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5",
+        "AfflictionDeathZoneExplosion6",
+        "AfflictionDeathZoneExplosion7",
+        "AfflictionDeathZoneExplosion8"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 17,
+    "StringId": "AfflictionExplosion7",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46,
+      55,
+      64,
+      74,
+      83
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5",
+        "AfflictionDeathZoneExplosion6",
+        "AfflictionDeathZoneExplosion7",
+        "AfflictionDeathZoneExplosion8",
+        "AfflictionDeathZoneExplosion9"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 18,
+    "StringId": "AfflictionExplosion8",
+    "_2": [
+      9,
+      18,
+      28,
+      37,
+      46,
+      55,
+      64,
+      74,
+      83,
+      92
+    ],
+    "_3": [
+      0.0,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "AfflictionDeathZoneExplosion1",
+        "AfflictionDeathZoneExplosion2",
+        "AfflictionDeathZoneExplosion3",
+        "AfflictionDeathZoneExplosion4",
+        "AfflictionDeathZoneExplosion5",
+        "AfflictionDeathZoneExplosion6",
+        "AfflictionDeathZoneExplosion7",
+        "AfflictionDeathZoneExplosion8",
+        "AfflictionDeathZoneExplosion9",
+        "AfflictionDeathZoneExplosion10"
+      ]
+    },
+    "_5": 4,
+    "_6": 0,
+    "_7": false
+  },
+  {
+    "IntId": 19,
+    "StringId": "SudokuTotemShocknova",
+    "_2": [
+      12,
+      24,
+      36,
+      48,
+      60,
+      72,
+      84,
+      96,
+      108,
+      120,
+      132
+    ],
+    "_3": [
+      0.0,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "Animation": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SudokuTotemShockNova1",
+        "SudokuTotemShockNova1",
+        "SudokuTotemShockNova1",
+        "SudokuTotemShockNova2",
+        "SudokuTotemShockNova2",
+        "SudokuTotemShockNova2",
+        "SudokuTotemShockNova3",
+        "SudokuTotemShockNova3",
+        "SudokuTotemShockNova3",
+        "SudokuTotemShockNova3"
+      ]
+    },
+    "_5": 2,
+    "_6": 0,
+    "_7": true
+  }
+]

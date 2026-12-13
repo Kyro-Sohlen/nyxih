@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "GenericLimit1",
+    "Limit": 1,
+    "Text": "",
+    "_3": false
+  },
+  {
+    "Id": "GenericLimit2",
+    "Limit": 2,
+    "Text": "",
+    "_3": false
+  },
+  {
+    "Id": "AncientAugment",
+    "Limit": 1,
+    "Text": "{0} [Ancient|Ancient Augment]",
+    "_3": true
+  },
+  {
+    "Id": "AldursLegacyLimit1",
+    "Limit": 1,
+    "Text": "{0} [AldursLegacy|Aldur's Legacy]",
+    "_3": true
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "Default",
+    "_1": "Art/2DArt/UIImages/InGame/Shield",
+    "_2": "Art/2DArt/UIImages/InGame/Console/Shield",
+    "_3": "Art/2DArt/UIImages/InGame/ShieldTrim",
+    "_4": "Art/2DArt/UIImages/InGame/ShieldTrim",
+    "_5": "Art/2DArt/UIImages/InGame/Console/HUD_BarManaEnergyShield",
+    "_6": "Art/2DArt/UIImages/InGame/Console/ShieldOverManaTrim",
+    "_7": "Art/2DArt/UIImages/InGame/ShieldHP",
+    "_8": "Art/2DArt/UIImages/InGame/Console/Shield",
+    "_9": true,
+    "_10": "Art/2DArt/UIImages/InGame/Mobile/HUD/ShieldHalf",
+    "_11": "Art/2DArt/UIImages/InGame/Mobile/HUD/ShieldHalf",
+    "_12": 0
+  },
+  {
+    "Id": "Ice",
+    "_1": "Art/2DArt/UIImages/InGame/IceShield",
+    "_2": "Art/2DArt/UIImages/InGame/Console/IceShield",
+    "_3": "Art/2DArt/UIImages/InGame/IceShieldTrim",
+    "_4": "Art/2DArt/UIImages/InGame/IceShieldTrim",
+    "_5": "Art/2DArt/UIImages/InGame/Console/HUD_BarManaIceShield",
+    "_6": "Art/2DArt/UIImages/InGame/Console/IceShieldOverManaTrim",
+    "_7": "Art/2DArt/UIImages/InGame/IceShieldHP",
+    "_8": "Art/2DArt/UIImages/InGame/Console/IceShield",
+    "_9": true,
+    "_10": "Art/2DArt/UIImages/InGame/Mobile/HUD/IceShieldHalf",
+    "_11": "Art/2DArt/UIImages/InGame/Mobile/HUD/IceShieldHalf",
+    "_12": 0
+  },
+  {
+    "Id": "CosmicDevouringDiadem",
+    "_1": "Art/2DArt/UIImages/InGame/DevouringDiademShield",
+    "_2": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShield",
+    "_3": "Art/2DArt/UIImages/InGame/DevouringDiademShieldTrim",
+    "_4": "Art/2DArt/UIImages/InGame/DevouringDiademShieldTrim",
+    "_5": "Art/2DArt/UIImages/InGame/Console/HUD_DiademBarManaEnergyShield",
+    "_6": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShieldOverManaTrim",
+    "_7": "Art/2DArt/UIImages/InGame/DevouringDiademShield",
+    "_8": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShield",
+    "_9": false,
+    "_10": "Art/2DArt/UIImages/InGame/Mobile/HUD/DevouringDiademShieldHalf",
+    "_11": "Art/2DArt/UIImages/InGame/Mobile/HUD/DevouringDiademShieldHalf",
+    "_12": 0
+  },
+  {
+    "Id": "Divinity",
+    "_1": "Art/2DArt/UIImages/InGame/DevouringDiademShield",
+    "_2": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShield",
+    "_3": "Art/2DArt/UIImages/InGame/DevouringDiademShieldTrim",
+    "_4": "Art/2DArt/UIImages/InGame/DevouringDiademShieldTrim",
+    "_5": "Art/2DArt/UIImages/InGame/Console/HUD_DiademBarManaEnergyShield",
+    "_6": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShieldOverManaTrim",
+    "_7": "Art/2DArt/UIImages/InGame/DevouringDiademShield",
+    "_8": "Art/2DArt/UIImages/InGame/Console/DevouringDiademShield",
+    "_9": true,
+    "_10": "Art/2DArt/UIImages/InGame/Mobile/HUD/DevouringDiademShieldHalf",
+    "_11": "Art/2DArt/UIImages/InGame/Mobile/HUD/DevouringDiademShieldHalf",
+    "_12": 0
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion1"
+    },
+    "Tier": 1,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Ire",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium1"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion2"
+    },
+    "Tier": 2,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Guilt",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium2"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion3"
+    },
+    "Tier": 3,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Greed",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium3"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion4"
+    },
+    "Tier": 4,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Paranoia",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium4"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion5"
+    },
+    "Tier": 5,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Envy",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium5"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion6"
+    },
+    "Tier": 6,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Disgust",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium6"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion7"
+    },
+    "Tier": 7,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Despair",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium7"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion8"
+    },
+    "Tier": 8,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Fear",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium8"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion9"
+    },
+    "Tier": 9,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Suffering",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium9"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/DistilledEmotion10"
+    },
+    "Tier": 10,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Isolation",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium10"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+    },
+    "Tier": 11,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Melancholy",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium10"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+    },
+    "Tier": 12,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Ferocity",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium10"
+    }
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+    },
+    "Tier": 13,
+    "Achievements": [],
+    "UseType": 0,
+    "NameShort": "Contempt",
+    "EnchantedMod": {
+      "TableName": "Mods",
+      "Id": "InstilledMapDelirium10"
+    }
+  }
+]

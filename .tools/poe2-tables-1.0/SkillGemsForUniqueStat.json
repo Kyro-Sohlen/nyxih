@@ -1,0 +1,2686 @@
+[
+  {
+    "Index": 1,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnCritical"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 2,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnDodge"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 3,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBlink"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 4,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemDreadBanner"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 5,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemAttrition"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 6,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElementalConflux"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 7,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemChargeInfusion"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 8,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemAlchemistsBoon"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 9,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemReapersInvocation"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 10,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSacrifice"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 11,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemArchmage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 12,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBerserk"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 13,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFlickerStrike"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 14,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemTemporalChains"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 15,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFlameblast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 16,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalBrute"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 17,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalCleric"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 18,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEyeOfWinter"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 19,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLightningConduit"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 20,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSpiralVolley"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 21,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemAncestralWarriorTotem"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 22,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSoulOffering"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 23,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHammerOfTheGods"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 24,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSiegeCascade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 25,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPlasmaBlast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 26,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemClusterGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 27,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMagneticSalvo"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 28,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGatheringStorm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 29,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFirestorm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 30,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBallLightning"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 31,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBoneOffering"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 32,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalStormMage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 33,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSeismicCry"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 34,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHexblast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 35,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWhirlingAssault"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 36,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSuperchargedSlam"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 37,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemComet"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 38,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemShatteringPalm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 39,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemStampede"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 40,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHailstormRounds"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 41,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemShockburstRounds"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 42,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemShockchainArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 43,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemEmergencyReload"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 44,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTornadoShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 45,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFrostWall"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 46,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemDespair"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 47,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLightningWarp"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 48,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRainOfArrows"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 49,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSunder"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 50,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalReaver"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 51,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemArtilleryBallista"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 52,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVolcanicFissure"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 53,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemManaTempest"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 54,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemOilGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 55,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemChargedStaff"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 56,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemDetonatingArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 57,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFireball"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 58,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemDarkEffigy"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 59,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemStormblastBolts"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 60,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMantraOfDestruction"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 61,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemIceShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 62,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHandOfChayula"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 63,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBlasphemy"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 64,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnShock"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 65,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnFreeze"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 66,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnIgnite"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 67,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBarrierInvocation"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 68,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLingeringIllusion"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 69,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnMinionDeath"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 70,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemDefianceBanner"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 71,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTimeOfNeed"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 72,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElementalInvocation"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 73,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemShardScavenger"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 74,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemOverwhelmingPresence"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 75,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHeraldOfPlague"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 76,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemCombatFrenzy"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 77,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLeapSlam"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 78,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemDetonateDead"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 79,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSnipersMark"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 80,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFlammability"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 81,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHypothermia"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 82,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemConductivity"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 83,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVulnerability"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 84,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEarthshatter"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 85,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWaveOfFrost"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 86,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRipwireBallista"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 87,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVoltaicGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 88,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSiphoningStrike"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 89,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGasArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 90,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemProfaneRitual"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 91,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemShieldWall"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 92,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemExplosiveShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 93,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGlacialBolt"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 94,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemStormWave"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 95,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFreezingMark"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 96,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemVoltaicMark"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 97,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRaiseZombie"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 98,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemArc"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 99,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemIncinerate"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 100,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBarrage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 101,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalFrostMage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 102,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWindBlast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 103,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemIceStrike"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 104,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGasGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 105,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemPainOffering"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 106,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemTempestFlurry"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 107,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBonestorm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 108,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemToxicGrowth"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 109,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSolarOrb"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 110,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElectrocutingArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 111,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemColdSnap"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 112,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPerfectStrike"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 113,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemResonatingShield"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 114,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMoltenBlast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 115,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemRapidShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 116,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemIceShards"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 117,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGalvanicShards"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 118,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFreezingSalvo"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 119,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemArcticArmour"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 120,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHeraldOfAsh"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 121,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHeraldOfIce"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 122,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemHeraldOfThunder"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 123,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemPlagueBearer"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 124,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemGhostDance"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 125,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemManaRemnants"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 126,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMagmaBarrier"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 127,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemRagingSpirits"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 128,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWindDancer"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 129,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemGrimFeast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 130,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemScavengedPlating"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 131,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWarBanner"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 132,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWitheringPresence"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 133,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemShieldCharge"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 134,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEnfeeble"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 135,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemArmourBreaker"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 136,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemShockwaveTotem"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 137,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemInfernalCry"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 138,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemOrbOfStorms"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 139,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEssenceDrain"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 140,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFrostbolt"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 141,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalArsonist"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 142,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFlashGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 143,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemStaggeringPalm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 144,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTempestBell"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 145,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBoneCage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 146,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemStormcallerArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 147,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSnipe"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 148,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemVineArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 149,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEmberFusillade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 150,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHighVelocityRounds"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 151,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemIncendiaryShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 152,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemVaultingImpact"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 153,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemIceNova"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 154,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSpark"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 155,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFallingThunder"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 156,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLightningArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 157,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFrostBomb"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 158,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEarthquake"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 159,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemContagion"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 160,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalSniper"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 161,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSkeletalSniper"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 162,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFlameWall"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 163,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBoneshatter"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 164,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRollingSlam"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 165,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEscapeShot"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 166,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemGlacialCascade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 167,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemKillingPalm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 168,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemExplosiveGrenade"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 169,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFrozenLocus"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 170,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemUnearth"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 171,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPoisonBurstArrow"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 172,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemLightningRod"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 173,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFragmentationRounds"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 174,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemArmourPiercingRounds"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 175,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPermafrostBolts"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 176,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRapidAssault"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 177,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemDisengage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 178,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBloodHunt"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 179,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWhirlingSlash"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 180,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSpearfield"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 181,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemLightningSpear"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 182,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemGlacialLance"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 183,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTwister"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 184,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemExplosiveSpear"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 185,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemThunderousLeap"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 186,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 187,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWhirlwindLance"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 188,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemPrimalStrikes"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 189,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFangsOfFrost"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 190,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWindSerpentsFury"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 191,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemRake"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 192,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBloodhoundsMark"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 193,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSummonBeast"
+      ]
+    },
+    "_2": false,
+    "_3": "Tamed Companion"
+  },
+  {
+    "Index": 194,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSpearOfSolaris"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 195,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemStormLance"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 196,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElementalSundering"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 197,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemTrinity"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 198,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemTrailOfCaltrops"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 199,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 200,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSummonSpectre"
+      ]
+    },
+    "_2": false,
+    "_3": "Summon Spectre"
+  },
+  {
+    "Index": 201,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSummonBeast"
+      ]
+    },
+    "_2": false,
+    "_3": "Tamed Companion"
+  },
+  {
+    "Index": 202,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemConvalescence"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 203,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemCullTheWeak"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 204,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemRavenousSwarm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 205,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemIronWard"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 206,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFortifyingCry"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 207,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemForgeHammer"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 208,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemAncestralCry"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 209,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemToxicDomain"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 210,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemIceTippedArrows"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 211,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFrostDarts"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 212,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMortarCannon"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 213,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemMirageArcher"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 214,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemSiphonElements"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 215,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemCastOnElementalAilment"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 216,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemElementalWeakness"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 217,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemRollingMagma"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 218,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemTornado"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 219,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemVolcano"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 220,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWolfPack"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 221,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWolfPounce"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 222,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBearRampage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 223,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemThunderstorm"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 224,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFuriousSlam"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 225,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemFerociousRoar"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 226,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSpellTotem"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 227,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWingBlast"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 228,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemOilBarrage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 229,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWyvernFlameBreath"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 230,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemEntangle"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 231,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBearFuryOfTheMountain"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 232,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWolfCrossSlash"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 233,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemLunarAssault"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 234,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWyvernDevour"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 235,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemThrashingVines"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 236,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWolfLunarBlessing"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 237,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemWolfArcticHowl"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 238,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemBriarpatch"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 239,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemEternalRage"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 240,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemSavageFury"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 241,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gems/SkillGemWalkingCalamity"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 242,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemBarkskin"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 243,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemFeralInvocation"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  },
+  {
+    "Index": 244,
+    "SkillGems": {
+      "TableName": "SkillGems",
+      "Ids": [
+        "Metadata/Items/Gem/SkillGemLivingBombPlayer"
+      ]
+    },
+    "_2": false,
+    "_3": ""
+  }
+]

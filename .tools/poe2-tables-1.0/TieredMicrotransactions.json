@@ -1,0 +1,5943 @@
+[
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionReaperCloak"
+    },
+    "TierThresholds": [
+      0,
+      10000,
+      500000,
+      2000000
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "character_kill_count"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMaroiderBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      150,
+      500,
+      1000,
+      1500
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "strength"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_strength"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBigBrainHelmet"
+    },
+    "TierThresholds": [
+      0,
+      150,
+      500,
+      1000,
+      1500
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "intelligence"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_intelligence"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSapphireScintillationBodyArmour"
+    },
+    "TierThresholds": [
+      74,
+      75
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "cold_damage_resistance_%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_cold_damage_resistance_%"
+    },
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRubyScintillationBodyArmour"
+    },
+    "TierThresholds": [
+      74,
+      75
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "fire_damage_resistance_%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_fire_damage_resistance_%"
+    },
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTopazScintillationBodyArmour"
+    },
+    "TierThresholds": [
+      74,
+      75
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "lightning_damage_resistance_%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_lightning_damage_resistance_%"
+    },
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPrismaticScintillationBodyArmour"
+    },
+    "TierThresholds": [
+      74,
+      75
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_lowest_elemental_resistance_%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_resist_all_elements_%"
+    },
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonStormstriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      250,
+      325
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVulcanStormstriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      250,
+      325
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantStormstriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      250,
+      325
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormstriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      250,
+      325
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAstralStormstriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      250,
+      325
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonThunderstrikeGloves"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      7,
+      13,
+      25,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lightning_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVulcanThunderstrikeGloves"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      7,
+      13,
+      25,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lightning_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantThunderstrikeGloves"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      7,
+      13,
+      25,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lightning_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThunderstrikeGloves"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      7,
+      13,
+      25,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lightning_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAstralThunderstrikeGloves"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      7,
+      13,
+      25,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lightning_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFieryPhoenixHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_fire_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianPhoenixHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_fire_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPurplePyrePhoenixHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_fire_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDemonflamePhoenixHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_fire_skills_used_in_past_16_seconds"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneDeathnotchBow"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_arrows_fired_from_last_arrow_firing_skill_used"
+    },
+    "_3": [],
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonDeathnotchBow"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_arrows_fired_from_last_arrow_firing_skill_used"
+    },
+    "_3": [],
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShadowDeathnotchBow"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_arrows_fired_from_last_arrow_firing_skill_used"
+    },
+    "_3": [],
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectralDeathnotchBow"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      12
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_arrows_fired_from_last_arrow_firing_skill_used"
+    },
+    "_3": [],
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDiamondSplinteringShield"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      5,
+      10
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_hits_blocked_in_past_30_seconds"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSapphireSplinteringShield"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      5,
+      10
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_hits_blocked_in_past_30_seconds"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRubySplinteringShield"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      5,
+      10
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_hits_blocked_in_past_30_seconds"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEmeraldSplinteringShield"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      5,
+      10
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_hits_blocked_in_past_30_seconds"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionAmberFlareCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      90,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionDivineFlareCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      90,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionCeruleanFlareCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      90,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionVioletFlareCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      90,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEmeraldShardcrown"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_maximum_frenzy_charges"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_minimum_frenzy_charges"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionQuartzShardcrown"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_maximum_frenzy_charges"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_minimum_frenzy_charges"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTopazShardcrown"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_maximum_frenzy_charges"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_minimum_frenzy_charges"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRubyShardcrown"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_maximum_frenzy_charges"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_minimum_frenzy_charges"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVoidbaneShield"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      10,
+      15,
+      20,
+      25
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "highest_level_chaos_spell_cast_this_area"
+    },
+    "_3": [],
+    "TierCount": 6,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrystallisedAmberBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "strength"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_strength"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrystallisedJadeBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "dexterity"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_dexterity"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrystallisedLapisBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "intelligence"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_intelligence"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCrystallisedQuartzBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "total_attributes"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "additional_all_attributes"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOmniscienceScalingBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "ascendance"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_ascendance"
+    },
+    "TierCount": 8,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBronzeTreasureHunterHelmet"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "item_found_rarity_+%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_item_found_rarity_+%"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSilverTreasureHunterHelmet"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "item_found_rarity_+%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_item_found_rarity_+%"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldTreasureHunterHelmet"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "item_found_rarity_+%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_item_found_rarity_+%"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBismuthTreasureHunterHelmet"
+    },
+    "TierThresholds": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "item_found_rarity_+%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_item_found_rarity_+%"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/BeastOfBurdenPet"
+    },
+    "TierThresholds": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "player_num_main_inventory_slots_filled"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIridescentHelmetAttachment"
+    },
+    "TierThresholds": [
+      0,
+      12,
+      20,
+      29
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lake_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIridescentWeaponEffect"
+    },
+    "TierThresholds": [
+      0,
+      14,
+      22,
+      32
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lake_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionIridescentEmperorCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      16,
+      24,
+      35
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lake_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIridescentMonarchWings"
+    },
+    "TierThresholds": [
+      0,
+      18,
+      26,
+      38
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_lake_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldPlumedGloriousHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      50,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_current_killstreak_stacks"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEmeraldPlumedGloriousHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      50,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_current_killstreak_stacks"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVioletPlumedGloriousHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      50,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_current_killstreak_stacks"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzurePlumedGloriousHelmet"
+    },
+    "TierThresholds": [
+      0,
+      20,
+      50,
+      100
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_current_killstreak_stacks"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSorcererWand"
+    },
+    "TierThresholds": [
+      0,
+      30,
+      65,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "combined_spell_all_damage_+%"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "spell_damage_+%"
+    },
+    "TierCount": 6,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionScalingEldritchBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMistWings"
+    },
+    "TierThresholds": [
+      0,
+      25,
+      50,
+      75
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionBloodsoakedCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      100000,
+      1000000
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "character_kill_count"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVictoriousBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      18,
+      26,
+      38
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_sanctum_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVictoriousHelmet"
+    },
+    "TierThresholds": [
+      0,
+      16,
+      24,
+      35
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_sanctum_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVictoriousGloves"
+    },
+    "TierThresholds": [
+      0,
+      12,
+      20,
+      29
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_sanctum_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVictoriousBoots"
+    },
+    "TierThresholds": [
+      0,
+      14,
+      22,
+      32
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "number_of_sanctum_league_challenges_completed"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "exalted_armour_footprints_from_mtx"
+      ]
+    },
+    "_7": [
+      1
+    ],
+    "_8": [
+      4
+    ],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGemlingSageWings3"
+    },
+    "TierThresholds": [
+      1,
+      34,
+      70,
+      90,
+      120
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "highest_number_of_total_gem_levels_in_one_equipped_item"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_maximum_life"
+    },
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVulcanFlamestriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      22,
+      55,
+      88
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonFlamestriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      22,
+      55,
+      88
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantFlamestriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      22,
+      55,
+      88
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVerdantFlamestriderBoots"
+    },
+    "TierThresholds": [
+      0,
+      22,
+      55,
+      88
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "movement_velocity_+permyriad"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_movement_velocity_+%"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBattlePassFourShavronnesWrappings"
+    },
+    "TierThresholds": [
+      0,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/HaemomancerPet"
+    },
+    "TierThresholds": [
+      0,
+      1,
+      2
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "life_per_level"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionScalingHeavyArmourBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      1000,
+      5000,
+      10000,
+      15000,
+      20000
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "armour"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "base_physical_damage_reduction_rating"
+    },
+    "TierCount": 6,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChaosbornBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      18,
+      26,
+      38,
+      38
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_effective_number_of_crucible_league_challenges_completed"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "number_of_crucible_league_challenges_completed"
+    },
+    "TierCount": 5,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_chaos_orb_armour_effects",
+        "mtx_chaos_orb_armour_effects",
+        "mtx_chaos_orb_armour_entity",
+        "mtx_chaos_orb_armour_effects"
+      ]
+    },
+    "_7": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_8": [
+      3,
+      4,
+      5,
+      5
+    ],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChaosbornHelmet"
+    },
+    "TierThresholds": [
+      0,
+      16,
+      24,
+      35
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_effective_number_of_crucible_league_challenges_completed"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "number_of_crucible_league_challenges_completed"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChaosbornGloves"
+    },
+    "TierThresholds": [
+      0,
+      12,
+      20,
+      29
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_effective_number_of_crucible_league_challenges_completed"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "number_of_crucible_league_challenges_completed"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChaosbornBoots"
+    },
+    "TierThresholds": [
+      0,
+      14,
+      22,
+      32
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "virtual_effective_number_of_crucible_league_challenges_completed"
+    },
+    "_3": [],
+    "_4": {
+      "TableName": "Stats",
+      "Id": "number_of_crucible_league_challenges_completed"
+    },
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": true,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGolemMace"
+    },
+    "TierThresholds": [
+      0,
+      10,
+      20,
+      50,
+      100,
+      150,
+      200
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_current_killcounter_stacks"
+    },
+    "_3": [],
+    "TierCount": 7,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClericsBellBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivinePaladinHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivinePaladinBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivinePaladinBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_consecrating_corpses",
+        "mtx_consecrating_corpses"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPenanceBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKingoftheFaridunBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordofOghamHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordofOghamBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThaumaturgeoftheVaalHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGigaHandsBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWitchhunterBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGhoulhunterBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBreachlordsKnightHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBreachlordsCrusaderHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWitchhunterCrossbowSkin"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGhoulhunterCrossbowSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionPoleVaultDodgeRollEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "level"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "dodge_roll_art_variation",
+        "dodge_roll_art_variation"
+      ]
+    },
+    "_7": [
+      0,
+      4
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShackledImmortalHelmet"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShackledImmortalBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShackledImmortalGloves"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionShackledImmortalBoots"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHyenaRangerCharacterSkin"
+    },
+    "TierThresholds": [
+      0,
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": [
+      1,
+      2,
+      0
+    ]
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSandwraithAssassinBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_sandwraith_assassin_on_kill_effect_enabled"
+      ]
+    },
+    "_7": [
+      1
+    ],
+    "_8": [
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCruelTrarthanExecutionerHelmet"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionPhrecianMagistrateCharacterEffect"
+    },
+    "TierThresholds": [
+      0,
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonoftheAtlasHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonoftheAtlasGloves"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonoftheAtlasBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "_8": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonoftheAtlasBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPhrecianImperialMagistrateBackAttachment"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_phrecian_magistrate_on_kill",
+        "mtx_phrecian_magistrate_on_kill"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWatchersWrathHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWatchersWrathBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWatchersWrathGloves"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWatchersWrathBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCatarinaHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCruelTrarthanExecutionerBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_killstreak_helmet_track_enemies_killed_recently"
+      ]
+    },
+    "_7": [
+      1
+    ],
+    "_8": [
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionExilesHood"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStygianSkullHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionGoblinSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionWhiteGoblinSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVaalSerpentGodBodyArmour"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGrandVerdantMagusHelmet"
+    },
+    "TierThresholds": [
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEchoesOfTheMavenBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKeeperoftheFlameBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKeeperoftheFlameGloves"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKeeperoftheFlameBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKeeperoftheFlameHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKalguuranSeafarerHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionKalguuranSeafarerBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIncursionMask"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFrigidStormborneHuntressBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalStormborneHuntressBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionThunderousStormborneHuntressBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionChaoticStormborneHuntressBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionPorcelainMarionettesRevengeCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMarionettesRevengeCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVaalChronoSeerHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGrandCuratorOfWisdomHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTortureMace"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrbRegaliaHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrbRegaliaBoots"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrbRegaliaGloves"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOrbRegaliaBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGrandCuratorOfWisdomBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTravellingWisdomBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_azmeri_dominant_stat_calculation_enabled",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_azmeri_dominant_stat_calculation_enabled",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_azmeri_dominant_stat_calculation_enabled",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_azmeri_dominant_stat_calculation_enabled"
+      ]
+    },
+    "_7": [
+      16,
+      16,
+      16,
+      0,
+      17,
+      17,
+      17,
+      0,
+      18,
+      18,
+      18,
+      0,
+      29,
+      29,
+      29,
+      1
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAbyssalChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      14,
+      14,
+      14,
+      15,
+      15,
+      15
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionBloodreaverChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      22,
+      22,
+      22,
+      23,
+      23,
+      23
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMoltenForgemasterCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_mektul_life_visuals",
+        "mtx_mektul_life_visuals"
+      ]
+    },
+    "_7": [
+      1,
+      0
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriWeaponEffect"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 5,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAzmeriDodgeRollEffect"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 5,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "dodge_roll_art_variation",
+        "dodge_roll_art_variation",
+        "dodge_roll_art_variation",
+        "dodge_roll_art_variation",
+        "dodge_roll_art_variation",
+        "mtx_azmeri_dominant_stat_calculation_enabled"
+      ]
+    },
+    "_7": [
+      22,
+      23,
+      24,
+      25,
+      30,
+      1
+    ],
+    "_8": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEliteBloodreaverHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEliteBloodreaverBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAzmeriPortalEffect"
+    },
+    "TierThresholds": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 5,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_azmeri_portal_colour",
+        "mtx_azmeri_portal_colour",
+        "mtx_azmeri_portal_colour",
+        "mtx_azmeri_portal_colour",
+        "mtx_azmeri_portal_colour"
+      ]
+    },
+    "_7": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "_8": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWendigoCrownofHornsHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 6,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEldritchTouchedEmperorBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEldritchTouchedAssassinBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEldritchTouchedEmperorHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionEldritchTouchedAssassinHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFeatheredWendigoHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorruptedWendigoHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDreamkeeperBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDreamkeeperHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionDreamkeeperCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheStonefistGloves"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionRunicChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      19,
+      19,
+      19,
+      20,
+      20,
+      20
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPlaguebearerCharges"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      25,
+      25,
+      25,
+      24,
+      24,
+      24
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBoneHornsHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldenHornsHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSmoulderingHornsHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRemidusKnightHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpiritWardenCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 5,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_azmeri_tattoo_skin_tier",
+        "mtx_azmeri_tattoo_skin_tier",
+        "mtx_azmeri_tattoo_skin_tier",
+        "mtx_azmeri_tattoo_skin_tier",
+        "mtx_azmeri_tattoo_skin_tier"
+      ]
+    },
+    "_7": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "_8": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSilverAvianKnightBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldAvianKnightBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionDiseaseVectorCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeerOfTheMajiHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionNocturneWatchmenHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionScarletWatchmenHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDeepwaterAtlasPassHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRemidusKnightBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_remidus_back_attachment",
+        "mtx_remidus_back_attachment"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPlaguebearerBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_disease_back_attachment_spreads_plague_ground",
+        "mtx_disease_back_attachment_alternate_charge_behaviour",
+        "mtx_disease_back_attachment_spreads_plague_ground",
+        "mtx_disease_back_attachment_alternate_charge_behaviour"
+      ]
+    },
+    "_7": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "_8": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedOrbRegaliaHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedOrbRegaliaBoots"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedOrbRegaliaGloves"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRedOrbRegaliaBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueWatchersWrathHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueWatchersWrathBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueWatchersWrathGloves"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlueWatchersWrathBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionCorruptionCharges"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      28,
+      28,
+      28,
+      34,
+      34,
+      34
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTheStonefistCharges"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation"
+      ]
+    },
+    "_7": [
+      33,
+      33,
+      33,
+      35,
+      35,
+      35,
+      36,
+      36,
+      36,
+      37,
+      37,
+      37
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionArchonofAshCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofAshHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionBlightChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      39,
+      39,
+      39,
+      38,
+      38,
+      38
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionArcaneMageChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      42,
+      42,
+      42,
+      41,
+      41,
+      41
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDivinityHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDivinityBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofCorruptionBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofRebirthHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofCorruptionHelmet"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArchonofDestructionBackAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMinotaurCharacterSkin"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBlindfoldHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectacleHelmetAttachment"
+    },
+    "TierThresholds": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 4,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLordswornBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 10,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": true,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionDaggerChargesEffect"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation",
+        "mtx_endurance_charge_art_variation",
+        "mtx_frenzy_charge_art_variation",
+        "mtx_power_charge_art_variation"
+      ]
+    },
+    "_7": [
+      43,
+      43,
+      43,
+      40,
+      40,
+      40
+    ],
+    "_8": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTwilightOrderCloak"
+    },
+    "TierThresholds": [
+      1,
+      3,
+      5
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "mtx_referred_friend_count"
+    },
+    "_3": [],
+    "TierCount": 3,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": false,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGreenMinotaurBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGreenMinotaurBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldMinotaurBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldMinotaurBoots"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": [],
+    "_7": [],
+    "_8": [],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireMonkeyKingBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSunFireMonkeyKingBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWhiteChangEBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  },
+  {
+    "MTX": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoldenErlangShenBodyArmour"
+    },
+    "TierThresholds": [
+      1,
+      1
+    ],
+    "_2": {
+      "TableName": "Stats",
+      "Id": "is_player"
+    },
+    "_3": [],
+    "TierCount": 2,
+    "_6": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cosmic_armour_flying_player",
+        "mtx_cosmic_armour_flying_player"
+      ]
+    },
+    "_7": [
+      0,
+      1
+    ],
+    "_8": [
+      1,
+      2
+    ],
+    "_9": false,
+    "_10": false,
+    "_12": true,
+    "_13": []
+  }
+]

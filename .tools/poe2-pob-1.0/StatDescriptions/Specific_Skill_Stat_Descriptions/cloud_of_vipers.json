@@ -1,0 +1,69 @@
+{
+  "cloud_of_vipers_apply_vipers_every_X_ms":1,
+  "cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack":2,
+  "cloud_of_vipers_maximum_number_of_vipers_allowed":3,
+  "cloud_of_vipers_movement_speed_+%_final_per_applied_stack":4,
+  "cloud_of_vipers_vine_duration_ms":5,
+  "parent":"skill_stat_descriptions",
+  "1":{
+    "stats":["cloud_of_vipers_apply_vipers_every_X_ms"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Vipers attach every second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Vipers attach every {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["cloud_of_vipers_base_movement_speed_+%_final_per_applied_stack"],
+    "1":[{
+        "limit":[["#",-1]],
+        "text":"Each attached Viper Slows enemy by {0}%",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  },
+  "3":{
+    "stats":["cloud_of_vipers_maximum_number_of_vipers_allowed"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Can attach {0} Viper to each enemy"
+      },{
+        "limit":[["#","#"]],
+        "text":"Can attach up to {0} Vipers to each enemy"
+      }]
+  },
+  "4":{
+    "stats":["cloud_of_vipers_movement_speed_+%_final_per_applied_stack"],
+    "1":[]
+  },
+  "5":{
+    "stats":["cloud_of_vipers_vine_duration_ms"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Vipers remain attached for up to {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Vipers remain attached for up to {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  }
+}

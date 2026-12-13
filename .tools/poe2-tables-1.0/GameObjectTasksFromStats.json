@@ -1,0 +1,1022 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_belt_blood_drones_during_flask_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 29
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "main_hand_mtx_weapon_trail_clone_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 30
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "off_hand_mtx_weapon_trail_clone_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 30
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 37
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "every_4_seconds_regenerate_%_of_armour_and_evasion_as_life_over_1_second"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 36
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "guardian_every_4_seconds_remove_curses_on_you"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 38
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "regenerate_energy_shield_equal_to_%_evasion_rating_over_1_second_every_4_seconds"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 47
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_vampiric_carnage_heart_bats"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 49
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_floating"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 82
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "chronomancer_every_10_seconds_+%_final_cast_speed_for_5_seconds"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 92
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_lute_flasks"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 95
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_consecrating_corpses"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 96
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_demon_form_stacks"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 98
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "buildup_jade_every_x_ms"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 99
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_step_tracking_microtransaction_equipped"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 86
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_currency_pet_pickup"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 112
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": true,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_nethermancer_soul_system"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 113
+    },
+    "_2": 0,
+    "_3": true,
+    "_4": true,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ancestral_slam_every_other_slam"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 108
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "reveal_weakness_for_%_of_max_health"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 118
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "player_flying_enabled"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 137
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_phrecian_magistrate_character_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 141
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_king_of_the_faridun_back"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 103
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_bloody_aura_character_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 146
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "lightning_coil_replace_damage_hit_effect_index"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 153
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_enable_blood_cloak"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 154
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ancestral_slam_strike_every_other_strike_or_slam_while_shapeshifted"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 108
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "num_cascade_aftershocks_every_third_slam"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 170
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_a_modifier_from_enemies_in_presence_when_shapeshifting_ms"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 171
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_afk_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 175
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_precursor_armour_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 177
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_time_freeze_level_up"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 179
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_incursion_limb"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 180
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_stormborn_armour"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 185
+    },
+    "_2": 1,
+    "_3": true,
+    "_4": true,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_sand_chronomancer_cooldown_effects"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 33
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_vaal_chrono_seer_back"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 187
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "manifest_a_fragment_of_divinity_in_your_presence_every_4_seconds"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 194
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_travelling_wisdom_back_attachment"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 208
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "enable_ancient_order_task"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 213
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": true,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "shrine_buffs_refresh_on_entering_boss_arena_chance_%"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 217
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ascendancy_hand_wraps"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 218
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_martial_artist_character_skin"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 232
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_azmeri_tattoo_skin_tier"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 233
+    },
+    "_2": 1,
+    "_3": true,
+    "_4": true,
+    "_5": true,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_chrono_level_up_effect"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 237
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_disease_back_attachment_spreads_plague_ground"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 238
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_remidus_back_attachment"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 239
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_wildwood_seer_armour_glow_on_cast"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 252
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "unique_has_ervigs_ruin_channeling_visual"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 253
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "can_stealth"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 254
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mana_flasks_gain_X_charges_per_power_charge_consumed_every_8_seconds"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 257
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_trap_skill"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 256
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": true
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_fae_leaf_wings"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 266
+    },
+    "_2": 1,
+    "_3": true,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "is_paralysed"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 267
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "player_should_use_floating_focus_animation"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 272
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": true,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_corruption_weapon_effect_track_killstreak"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 274
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_corruption_back_attachment_track_killstreaks"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 275
+    },
+    "_2": 0,
+    "_3": false,
+    "_4": true,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_enable_coating_visual_task"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 278
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "has_ascendancy_assassin_contracts"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 279
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_corrupted_blood_X_per_minute"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 280
+    },
+    "_2": 2,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "unique_vaal_werewolf_effects_visuals"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 283
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": false,
+    "_6": true,
+    "_7": false,
+    "_8": false
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "can_entrap_souls"
+    },
+    "GameObjectTask": {
+      "TableName": "GameObjectTasks",
+      "RowIndex": 290
+    },
+    "_2": 1,
+    "_3": false,
+    "_4": false,
+    "_5": true,
+    "_6": false,
+    "_7": false,
+    "_8": false
+  }
+]

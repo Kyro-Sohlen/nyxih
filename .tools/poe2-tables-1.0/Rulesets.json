@@ -1,0 +1,844 @@
+[
+  {
+    "Id": "StandardRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ArenaPVPRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MapRoomRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MapAreaRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MonstersRepeatedChargesRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "CTFPVPRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "FreeForAllRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MissionMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HideoutDemoRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BeyondRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "PlayersRepeatedCurseRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "RampageRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "FreeForAllTourneyRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BreachRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BreachMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "PathOfEnduranceRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "FirstAreaTutorialRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AbyssRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AbyssLichFightRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "InfluenceAmbushRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BestiaryTigerFightRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MenagerieRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "RoyaleRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "DelveAboveRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "DelveBelowRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MissionBeastCatcherRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MissionBeastCatcherBossRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MissionHideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "JobAssassinationRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "JobRaidRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "JobEscortRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "JobSiegeRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "JobSafehouseRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ProtoVaalMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BetrayalAreaRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BetrayalCatarinaRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "LegionRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BlightRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BlightEndGameRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AfflictionEncounterRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AfflictionEndGameRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AfflictionMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HarvestRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HeistHubRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HeistContractRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "HeistCoinRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "GrandHeistRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "RitualRules",
+    "_1": {
+      "TableName": "Rulesets",
+      "RowIndices": [
+        49
+      ]
+    },
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": "Metadata/Rulesets/RitualRules.geal"
+  },
+  {
+    "Id": "UltimatumRules",
+    "_1": {
+      "TableName": "Rulesets",
+      "RowIndices": [
+        48
+      ]
+    },
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": "Metadata/Rulesets/UltimatumRules.geal"
+  },
+  {
+    "Id": "HarvestBossRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ExpeditionRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SynthesisDecayRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SeethingHideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BreachMemoryLineRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ExcursionMemoryLineRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "PlayerHarbingerRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AbyssScourgeRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "UNUSED_PlayerTormentRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SanctumRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SanctumAirlockRules",
+    "_1": [],
+    "_2": false,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AfflictionHideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AtlasHideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "PolarityRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "FriendlyFireRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AncestralTrialRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "EinharHuntQuestRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SanctumHubRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "OuterWastesAmbushRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "WaterCartEscortRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "FirstAreaTutorialMobileRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "DPADTutorialMobileRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "CaravanRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "WaveSprayRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "PrisonWaterRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SailAwayRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "WobblePointRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BeastSquareRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "UltimatumAirlockRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AncestralOmenRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "VoodooKingFightRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "EssenceBossRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "AzmeriRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "CastawayMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "TempestRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "LakeMapRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "TormentPathingRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SentinelRandomEncounterRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "KillTrackingRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "IncursionRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "IncursionHubRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "IncursionTempleRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ExpandingBrequelEncounterRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "EstablishedBrequelEncounterRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BrequelBarrierRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "Expedition2Rules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MapUnionOfSoulsRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "UberBossRitualRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SeethingChymeRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "SpawnNearEntranceRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "BlackwoodFogRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "ConquerorsBattleRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": "Metadata/Rulesets/ConquerorsBattleRules.geal"
+  },
+  {
+    "Id": "ConquerorsManagementRules",
+    "_1": [],
+    "_2": true,
+    "_3": true,
+    "_4": [],
+    "_5": ""
+  },
+  {
+    "Id": "MazeHideoutRules",
+    "_1": [],
+    "_2": true,
+    "_3": false,
+    "_4": [],
+    "_5": ""
+  }
+]

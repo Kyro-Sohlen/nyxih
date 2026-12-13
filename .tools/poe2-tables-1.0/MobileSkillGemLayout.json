@@ -1,0 +1,137 @@
+[
+  {
+    "Id": "Weapon1",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 2
+    },
+    "_2": 2,
+    "_3": 0,
+    "_4": "IconMainHand",
+    "_5": "",
+    "_6": "Main Weapon 1",
+    "_7": "",
+    "_8": "GemSocketSymbolWeapon",
+    "_9": ""
+  },
+  {
+    "Id": "Weapon2",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 2
+    },
+    "_2": 2,
+    "_3": 1,
+    "_4": "IconMainHand",
+    "_5": "",
+    "_6": "Main Weapon 2",
+    "_7": "",
+    "_8": "GemSocketSymbolWeapon",
+    "_9": ""
+  },
+  {
+    "Id": "Weapon3",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 3
+    },
+    "_2": 3,
+    "_3": 0,
+    "_4": "IconOffHand",
+    "_5": "IconMainHand",
+    "_6": "Offhand 1",
+    "_7": "Main Weapon 3",
+    "_8": "GemSocketSymbolShield",
+    "_9": "GemSocketSymbolWeapon"
+  },
+  {
+    "Id": "Weapon4",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 3
+    },
+    "_2": 3,
+    "_3": 1,
+    "_4": "IconOffHand",
+    "_5": "IconMainHand",
+    "_6": "Offhand 2",
+    "_7": "Main Weapon 4",
+    "_8": "GemSocketSymbolShield",
+    "_9": "GemSocketSymbolWeapon"
+  },
+  {
+    "Id": "Helm1",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 4
+    },
+    "_2": 4,
+    "_3": 0,
+    "_4": "IconHelmet",
+    "_5": "",
+    "_6": "Helmet",
+    "_7": "",
+    "_8": "GemSocketSymbolHelmet",
+    "_9": ""
+  },
+  {
+    "Id": "Boots1",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 9
+    },
+    "_2": 9,
+    "_3": 0,
+    "_4": "IconBoots",
+    "_5": "",
+    "_6": "Boots",
+    "_7": "",
+    "_8": "GemSocketSymbolBoots",
+    "_9": ""
+  },
+  {
+    "Id": "BodyArmour1",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 1
+    },
+    "_2": 1,
+    "_3": 0,
+    "_4": "IconArmour",
+    "_5": "",
+    "_6": "Body Armour 1",
+    "_7": "",
+    "_8": "GemSocketSymbolArmour",
+    "_9": ""
+  },
+  {
+    "Id": "Gloves1",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 8
+    },
+    "_2": 8,
+    "_3": 0,
+    "_4": "IconGloves",
+    "_5": "",
+    "_6": "Gloves",
+    "_7": "",
+    "_8": "GemSocketSymbolGlove",
+    "_9": ""
+  },
+  {
+    "Id": "BodyArmour2",
+    "Inventory": {
+      "TableName": "Inventories",
+      "RowIndex": 1
+    },
+    "_2": 1,
+    "_3": 1,
+    "_4": "IconArmour",
+    "_5": "",
+    "_6": "Body Armour 2",
+    "_7": "",
+    "_8": "GemSocketSymbolArmour",
+    "_9": ""
+  }
+]

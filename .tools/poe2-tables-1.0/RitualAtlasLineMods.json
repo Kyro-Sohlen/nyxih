@@ -1,0 +1,535 @@
+[
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsIncreasedTribute"
+    },
+    "Weighting": 65000,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteIncreasedTribute"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsFreeRerolls"
+    },
+    "Weighting": 48750,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteFreeRerolls"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsRerollCost"
+    },
+    "Weighting": 65000,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteRerollCost"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsAdditionalRerolls"
+    },
+    "Weighting": 0,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteAdditionalRerolls"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsAdditionalPacks"
+    },
+    "Weighting": 65000,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteAdditionalPacks"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteOtherMapsRewardsAmount"
+    },
+    "Weighting": 65000,
+    "Mod2": {
+      "TableName": "Mods",
+      "Id": "RitualRiteIncreasedRewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsVeryRareUnique"
+    },
+    "Weighting": 1800
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsMageblood"
+    },
+    "Weighting": 30,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsHeadhunter"
+    },
+    "Weighting": 30,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsKalandrasTouch"
+    },
+    "Weighting": 30,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsQueenOfTheForest"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsAlphasHowl"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsDefianceOfDestiny"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsYokeOfSuffering"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsAstramentis"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsDreamFragments"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOriginalSin"
+    },
+    "Weighting": 120,
+    "ConditionStat": {
+      "TableName": "Stats",
+      "Id": "map_ritual_rite_enable_better_specific_item_rewards"
+    }
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenGreaterAnnulment"
+    },
+    "Weighting": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenAmelioration"
+    },
+    "Weighting": 18900
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenWhittling"
+    },
+    "Weighting": 3500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenSinistralErasure"
+    },
+    "Weighting": 700
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenDextralErasure"
+    },
+    "Weighting": 700
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenCorruption"
+    },
+    "Weighting": 0
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenSinistralExaltation"
+    },
+    "Weighting": 28350
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenDextralExaltation"
+    },
+    "Weighting": 28350
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenSinistralAnnulment"
+    },
+    "Weighting": 700
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenDextralAnnulment"
+    },
+    "Weighting": 700
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenBlessed"
+    },
+    "Weighting": 3500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenChance"
+    },
+    "Weighting": 140
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenSanctification"
+    },
+    "Weighting": 700
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenDextralCrystallisation"
+    },
+    "Weighting": 3500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOmenSinistralCrystallisation"
+    },
+    "Weighting": 3500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsDivineOrbs"
+    },
+    "Weighting": 10000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsDivineOrbs2"
+    },
+    "Weighting": 5000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsDivineOrbs5"
+    },
+    "Weighting": 2000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsChaosOrbs2"
+    },
+    "Weighting": 20833
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsChaosOrbs4"
+    },
+    "Weighting": 10417
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsChaosOrbs8"
+    },
+    "Weighting": 5208
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsExaltedOrbs2"
+    },
+    "Weighting": 100000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsExaltedOrbs4"
+    },
+    "Weighting": 50000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsExaltedOrbs8"
+    },
+    "Weighting": 25000
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOrbsOfAnnulment"
+    },
+    "Weighting": 2500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOrbsOfAnnulment2"
+    },
+    "Weighting": 1250
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOrbsOfChance"
+    },
+    "Weighting": 2500
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsOrbsOfChance2"
+    },
+    "Weighting": 1250
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterAugmentation2"
+    },
+    "Weighting": 20400
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterAugmentation4"
+    },
+    "Weighting": 10200
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterAugmentation8"
+    },
+    "Weighting": 5100
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterTransmutation2"
+    },
+    "Weighting": 11017
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterTransmutation4"
+    },
+    "Weighting": 5508
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterTransmutation8"
+    },
+    "Weighting": 2754
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterChaos"
+    },
+    "Weighting": 1792
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterChaos2"
+    },
+    "Weighting": 896
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterChaos5"
+    },
+    "Weighting": 358
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterRegal"
+    },
+    "Weighting": 5733
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterRegal2"
+    },
+    "Weighting": 2867
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterRegal5"
+    },
+    "Weighting": 1147
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterExalt"
+    },
+    "Weighting": 3480
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterExalt2"
+    },
+    "Weighting": 1740
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsGreaterExalt5"
+    },
+    "Weighting": 696
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectAugmentation"
+    },
+    "Weighting": 6100
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectAugmentation2"
+    },
+    "Weighting": 3050
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectTransmutation"
+    },
+    "Weighting": 3300
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectTransmutation2"
+    },
+    "Weighting": 1650
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectChaos"
+    },
+    "Weighting": 438
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectRegal"
+    },
+    "Weighting": 1400
+  },
+  {
+    "Mod": {
+      "TableName": "Mods",
+      "Id": "RitualRiteContainsPerfectExalt"
+    },
+    "Weighting": 420
+  }
+]

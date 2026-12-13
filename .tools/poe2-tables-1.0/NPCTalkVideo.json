@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "AbyssNPCUntranslated",
+    "Video": "Art/Videos/Abyss/AbyssNPCDialogue1Idle.bk2",
+    "_2": false,
+    "_3": true,
+    "_4": 0.0,
+    "_5": true
+  },
+  {
+    "Id": "AbyssNPCTranslationReveal",
+    "Video": "Art/Videos/Abyss/AbyssNPCDialogue1Disappear.bk2",
+    "_2": false,
+    "_3": false,
+    "_4": 0.5,
+    "_5": false
+  },
+  {
+    "Id": "AbyssDialogue1Idle",
+    "Video": "Art/Videos/Abyss/AbyssDialogue1Idle.bk2",
+    "_2": false,
+    "_3": true,
+    "_4": 0.0,
+    "_5": true
+  },
+  {
+    "Id": "AbyssDialogue2Idle",
+    "Video": "Art/Videos/Abyss/AbyssDialogue2Idle.bk2",
+    "_2": false,
+    "_3": true,
+    "_4": 0.0,
+    "_5": true
+  },
+  {
+    "Id": "AbyssDialogue3Disappear",
+    "Video": "Art/Videos/Abyss/AbyssDialogue3Disappear.bk2",
+    "_2": false,
+    "_3": false,
+    "_4": 0.5,
+    "_5": false
+  }
+]

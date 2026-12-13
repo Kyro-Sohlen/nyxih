@@ -1,0 +1,266 @@
+[
+  {
+    "Id": "CultistSpiritWeapon",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_cultist_spirit_weapon_effect"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "CultistSpiritWeaponApparition"
+    },
+    "_4": 40,
+    "_5": 80,
+    "_6": 0,
+    "_7": 0,
+    "_8": 1,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "MercenarySpiritWeapon",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_mercenary_spirit_weapon_effect"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "MercenarySpiritWeaponApparition"
+    },
+    "_4": 40,
+    "_5": 80,
+    "_6": 0,
+    "_7": 0,
+    "_8": 1,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "PyromaniacSpiritWeapon",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_pyromaniac_spirit_weapon_effect"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "PyromaniacSpiritWeaponApparition"
+    },
+    "_4": 40,
+    "_5": 80,
+    "_6": 0,
+    "_7": 0,
+    "_8": 1,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "TemplarZealotSpiritWeapon",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_templar_zealot_spirit_weapon_effect"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "TemplarZealotSpiritWeaponApparition"
+    },
+    "_4": 40,
+    "_5": 80,
+    "_6": 0,
+    "_7": 0,
+    "_8": 1,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "PredatoryFarrulsFurApparition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_predatory_farruls_fur_apparition"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "PredatoryFarrulsFurApparition"
+    },
+    "_4": 0,
+    "_5": 0,
+    "_6": 0,
+    "_7": 0,
+    "_8": 3,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "OshabisHeaddressStrApparition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_oshabi_headdress_str_apparition"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "OshabisHeaddressStrApparition"
+    },
+    "_4": 3,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 3,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "OshabisHeaddressDexApparition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_oshabi_headdress_dex_apparition"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "OshabisHeaddressDexApparition"
+    },
+    "_4": 3,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 3,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "OshabisHeaddressIntApparition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_oshabi_headdress_int_apparition"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "OshabisHeaddressIntApparition"
+    },
+    "_4": 3,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 3,
+    "_9": 1,
+    "_10": true,
+    "_11": false
+  },
+  {
+    "Id": "HateforgeAtziriApparition",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_hateforge_atziri_apparition"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "HateforgeAtziriApparition"
+    },
+    "_4": 4,
+    "_5": 4,
+    "_6": 0,
+    "_7": 0,
+    "_8": 2,
+    "_9": 1,
+    "_10": false,
+    "_11": false
+  },
+  {
+    "Id": "VentorsGambleBoxCars",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_ventors_gamble_dice_roll"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "VentorsGambleBoxCars"
+    },
+    "_4": 3,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 2,
+    "_9": 1,
+    "_10": true,
+    "_11": true
+  },
+  {
+    "Id": "VentorsGambleSnakeEyes",
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "mtx_ventors_gamble_dice_roll"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "PeriodicVariation": {
+      "TableName": "MicrotransactionPeriodicCharacterEffectVariations",
+      "Id": "VentorsGambleSnakeEyes"
+    },
+    "_4": 3,
+    "_5": 3,
+    "_6": 0,
+    "_7": 0,
+    "_8": 2,
+    "_9": 1,
+    "_10": true,
+    "_11": true
+  }
+]

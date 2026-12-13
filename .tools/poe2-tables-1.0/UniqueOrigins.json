@@ -1,0 +1,1372 @@
+[
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Olrovasara"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Eyes of the Runefather"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Unleashed"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Eventide Petals"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Waistgate"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Uhtred's Chalice"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Serle's Grit"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Twisted Empyrean"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Duality"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Svalinn"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Keeper of the Arc"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Olroth's Resolve"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Heroic Tragedy"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Mjölner"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Aegis Aurora"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 0
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Bramblejack"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Blackbraid"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Edyrn's Tusks"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Bristleboar"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Foxshade"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Ashrend"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Briskwrap"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Horns of Bynden"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Wings of Caelyn"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Ezomyte Peak"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Deidbell"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Elevore"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Starkonja's Head"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Crown of Thorns"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Greymake"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Erian's Cobble"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Smiling Knight"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Vile Knight"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Facebreaker"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Northpaw"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Candlemaker"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Deathblow"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Legionstride"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Trampletoe"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Briarpatch"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Bushwhack"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Wanderlust"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Knight-errant"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Obern's Bastion"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Dionadair"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Wulfsbane"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Chernobog's Pillar"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Merit of Service"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Alkem Eira"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Oaksworn"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Dunkelhalt"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rondel de Ezo"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Midnight Braid"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Goregirdle"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Redbeak"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Bluetongue"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Brynhand's Mark"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Wylund's Stake"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Trenchtimbre"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Hoghunt"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Hrimnor's Hymn"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Brain Rattler"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Tyranny's Grip"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Sentry"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Lifesprig"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Adonia's Ego"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Cursecarver"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Runeseeker's Call"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Dusk Vigil"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Blood Thorn"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Ervig's Cane"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Quill Rain"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Ironbound"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rhea's Rhythm"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Amor Mandragora"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Spiteful Floret"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Beira's Anguish"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Fall of the Axe"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rondel of Fragility"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Winter's Bite"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Nighthowl"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Dreadroar"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Fellflight"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Fallen Formation"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Seske's Spoon"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Gatecrasher"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 1
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Greed's Embrace"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Quatl's Molt"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Tetzlapokal's Desire"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Covenant"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Doryani's Prototype"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Soul Mantle"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Redflare Conduit"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Zerphi's Serape"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Splendour"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Corona of the Red Sun"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Constricting Command"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Mask of the Stitched Demon"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Disdain"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Vertex"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Acuity"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Idle Hands"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Snakebite"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Demon Stitcher"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Slavedriver's Hand"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Step"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Powertread"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Thousand Teeth Temu"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Tale of the Tempest"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rise of the Phoenix"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Mirror"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Apep's Supremacy"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rathpith Globe"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Rearguard"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Drillneck"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Dream Fragments"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Snakepit"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Soul Tether"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Coward's Legacy"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Goldshaper"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Quecholli"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Saitha's Spear"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Napuatzi's Bite"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Contempt"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Great Serpent's Bane"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Relic of the Pact"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Atziri's Rule"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Arakaali's Gift"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Glimpse of Chaos"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Zerphi's Genesis"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Mahuxotl's Machination"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Hateforge"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "The Adorned"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Flesh Crucible"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Zalatl's Ire"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Ligurium Talisman"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 2
+    }
+  },
+  {
+    "Unique": {
+      "TableName": "Words",
+      "Id": "Seven-League Step"
+    },
+    "Origin": {
+      "TableName": "Origin",
+      "RowIndex": 3
+    }
+  }
+]

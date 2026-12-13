@@ -1,0 +1,123 @@
+[
+  {
+    "Kills": 25,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "evasion_rating_and_energy_shield_+%_final_from_killstreak"
+      ]
+    },
+    "StatValues": [
+      15
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 60,
+    "Stats": [],
+    "StatValues": [],
+    "_5": {
+      "TableName": "BuffTemplates",
+      "Ids": [
+        "ReapersTouchKillstreak"
+      ]
+    }
+  },
+  {
+    "Kills": 100,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "recover_x_life_on_hit_with_opening_strike_against_target"
+      ]
+    },
+    "StatValues": [
+      10
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 150,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "enemies_in_presence_are_haunted"
+      ]
+    },
+    "StatValues": [
+      1
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 250,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "skill_speed_+%"
+      ]
+    },
+    "StatValues": [
+      8
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 400,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "chance_to_intimidate_enemies_in_presence_on_killing_blow_%"
+      ]
+    },
+    "StatValues": [
+      100
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 600,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "has_killstreak_inevitable_criticals",
+        "killstreak_inevitable_criticals_critical_strike_chance_+%_per_second",
+        "killstreak_inevitable_criticals_critical_strike_chance_+%_cap"
+      ]
+    },
+    "StatValues": [
+      1,
+      5,
+      40
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 800,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_opening_strike_threshold_+%"
+      ]
+    },
+    "StatValues": [
+      50
+    ],
+    "_5": []
+  },
+  {
+    "Kills": 1000,
+    "Stats": {
+      "TableName": "Stats",
+      "Ids": [
+        "base_culling_strike_vs_unique_enemy",
+        "culling_strike_threshold_+%_vs_unique_monsters"
+      ]
+    },
+    "StatValues": [
+      1,
+      100
+    ],
+    "_5": []
+  }
+]

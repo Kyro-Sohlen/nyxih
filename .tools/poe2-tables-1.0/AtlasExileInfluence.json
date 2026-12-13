@@ -1,0 +1,62 @@
+[
+  {
+    "Conqueror": {
+      "TableName": "AtlasExiles",
+      "RowIndex": 0
+    },
+    "Sets": {
+      "TableName": "AtlasInfluenceSets",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "Conqueror": {
+      "TableName": "AtlasExiles",
+      "RowIndex": 1
+    },
+    "Sets": {
+      "TableName": "AtlasInfluenceSets",
+      "RowIndices": [
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "Conqueror": {
+      "TableName": "AtlasExiles",
+      "RowIndex": 2
+    },
+    "Sets": {
+      "TableName": "AtlasInfluenceSets",
+      "RowIndices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "Conqueror": {
+      "TableName": "AtlasExiles",
+      "RowIndex": 3
+    },
+    "Sets": {
+      "TableName": "AtlasInfluenceSets",
+      "RowIndices": [
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  }
+]

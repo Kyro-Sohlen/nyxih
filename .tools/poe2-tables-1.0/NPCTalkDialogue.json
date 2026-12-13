@@ -1,0 +1,8161 @@
+[
+  {
+    "Id": "DelwynFirstIntroHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnSpiritsHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnSpiritsAfterHuntHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnWispTypeHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnWispEffectsHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnAzmeriHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnSacredFoxHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnSacredHareHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnSacredWispsHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Delwyn_OnIntroInMapsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_IntroAfterMakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnDoryaniConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_OnPiecesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Alva_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Alva_IntroConvo_AcceptQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_IntroConvo_AcceptQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_JE_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_KingsmarchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_KingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_KalguuransConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_ShopConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_GrandQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_LongStoryConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_Wife",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_Preacher",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_CurrencyExchange",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_TwilightOrder",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_ActEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnKingsmarchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnWeaponConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_OnSinConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FogQuestPostMakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FogQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FogQuestPostKedgeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FogQuestAccept",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_PearlQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_PearlQuestFinishConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FreyaQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_FreyaQuestConvoNotMet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_VerisiumQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroSorcConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroWitchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroWarriorConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroMercConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroRangerConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroHuntressConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroMonkConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroDruidConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_ExpeditionQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_ExpeditionQuestEndConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_KingsmarchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_KingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_ExpeditionGossConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_TriFlameConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_RunesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_GemsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_GodsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_KaruiConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_ChieftainConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_FogIslandClear",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_OnWeapon",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Dannig_OnActEndConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGDannig_TriFlameIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGDannig_FirstFragment",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGDannig_FiftyFragments",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGDannig_OlrothFought",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGDannig_OlrothDefeatedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rog_KingConvoSpecific",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGRog_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGRog_ChaliceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGRog_Uhtred",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGRog_UhtredStory",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGRog_OlrothDefeatConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "NavaliKaruiElderLoweringTheBarrier",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_FirstTimeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_FirstTimeAcceptConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_CreaturesOneConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_CreaturesTwoConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_AbyssCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_CreaturesThree",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_IntroPostQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_HardshipsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_ThanesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mort_EndAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_JENotMet_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_JE_FreyaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_JE_TheSonConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Freya_JE_FogConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Freya_JE_TotemPrisonConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Freya_JE_VerisiumConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Freya_JE_DannigConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Freya_JE_SonDeadConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_JEQuestEndConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KingsmarchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KalguurConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_MakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_MakoruSickConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_MakoruHealedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KanuConvo_NotMetChief",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KanuConvo_MetChief",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_KanuBetrayalConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TavakaiConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TavakaiWeaponConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TavakaiDefeatedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_RogConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_DannigConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_GwennenConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_GwennenRansomConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_BrinerotConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_GwennenSavedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_OnSearchConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TangmazuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TangmazuAgainConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Tujen_TheWayConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "EGTujen_FirstGreetConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGTujen_WhyHere",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGTujen_BlackScytheConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGTujen_VoranaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A3Alva_PostDoryFightConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A3Alva_OnCataclysmConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A3Alva_OnDoryPostFightConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A3Alva_TravelToKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_PresentStartConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_CorruptionConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_PillarConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_LabyrinthConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_StrangeVoiceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_FirstSplinterConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_FirstEmotionConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_SimuReady",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_FailSimuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_BeatSimuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_RuinsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_Dream1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_Dream2Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_Dream3Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EGAlva_Dream4Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_IntroStart",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_IntroListen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_IntroLeave",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_FightBackConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_UtopiaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_SaviourConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_TwilightConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_MariusSentMeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_SuccessConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_Pledge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_FirstOnesConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        6,
+        2
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_CovenGodConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        1
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_SoleraiLundaraConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        7
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_TheSpiritConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_TheSpiritLoreKnownConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_DreamerConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_ShiningCoinConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        9
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_SkothanDruidsConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_LifeInArenaConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        3
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_KalguuranKingConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        4
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_TemplarOrderConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_CultOfKitavaConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_KalguuransConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Lorandis_ChurchSceneConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_PledgeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_TitheConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_PlightFirst",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_PlightAgain",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_KaruiConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_OriathansConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        1
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_MarakethConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        7
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_EzomytesConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        2,
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_AzmeriConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_TrarthansConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        9
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_WarriorConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        6
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_DruidConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_DuelistConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        3
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_ShadowConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        4
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Marius_TemplarConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_FirstIntroFreedTangmazuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_GuestsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_EnslavedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_TheWayConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_MakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_KanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_TekaruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_DannigConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_IntroAfterFirstPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_YourMissionConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_FirstNgakanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_EOHinekoraConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_NgakanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_TribesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_NgakuramakoiConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_TheBeastConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_OrderConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_EndFightConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_EndActConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tavakai_IntroAfterTangmazuMetBeforeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_FirstPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_SecondPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_ThirdPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_TribeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_MakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_AuroraMayConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kanu_TheWayConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_WhereIsArastasConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_KrutogIntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_BoatIntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_BoatIntroMapOpen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_BoatIntroAfterMapOpenConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_EOHIntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_EOHIntroAfterDeadConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_MotherConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_HallsOfDeadConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_TrialsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_AncestorsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_TukohamaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_GreatWastingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_MetHinekoraConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_MetHinekoraNgakanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_BeingAnElderConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Matiki_KanuMakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_IntroWithFinConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_IntroFinRewardConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_StartFinQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_AcceptFinQuestConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_FinQuestReward",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_TavakaiConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_LearningConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_KnowingPlaceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_BloodFeverConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_KitavaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_NgamakanuiConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_EndOfTimeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_FeverHealedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_FeverNotHealedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Kaimana_EndActConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnWeaponCreatorConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnTukohamaTribeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnOrderPreWeaponConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnOrderPostOrianaConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnFirstPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnSecondPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnThirdPieceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnReforgedWeaponConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnEndActConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnTravelP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnTravelP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnTravelP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnEndInterludesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnTravelToOriathConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Sin_OnAfterTavakaiStealsWeapon",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_OnFindBodyConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_OnHallsOfDeadConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_OnHinekoraConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_OnCycleOfTimeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_EndOfTimeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_HerServiceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_HinekoraVisitConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_HinekoraVisitAfterReward",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_InvitationConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Navali_RefusingTrialsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Tujen_IntroBeforeCharterConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Yama_Introduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Yama_MotherConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Yama_NavaliConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Yama_ProphecyConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_MuralsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_EdictsConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_TheVaalConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_ForgeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Doryani_AbyssSpireConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_OnCuachic",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_OnLivingVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_OnSuspicion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_TwinDefeatConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeDoryani_BackInKM",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_IntroNoCharter",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_IntroCharter",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_CareerConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_KalguurConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_KingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_TheWayConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_CaptainChallengeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_FateOfWorldConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_FightConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InterludeMakoru_Oriath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Makoru_MapIsleKinConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapIsleKinCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapJEConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_JECompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapTropicalConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapTropicalCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapPrisonConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapPrisonCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapEyeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapEyeCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapShrikeConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapArastasConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapArastasCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapNgakanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapNgakanuCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapTreasureIslandConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapTreasureIslandCompleteConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "A4Makoru_MapPieceDialogue",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "AbyssLurking_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssSin_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssSin_AfterLanguageConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_AfterLanguageConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_Kulemak",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_WellConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_SourceConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_NecromancyConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_OnCavern",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_OnMasterBelow",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_ServingConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_DeathOfLich",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_Invitation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_AbyssalLich",
+    "SkillCrafting": [],
+    "_2": {
+      "RowIndices": [
+        15
+      ]
+    },
+    "_3": 1
+  },
+  {
+    "Id": "AbyssLurking_Vessel",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rhodri_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rhodri_KanuConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rhodri_MakoruConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rhodri_BestRecipesConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A4Rhodri_MakoruSavedConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_ClearIsland",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_OnWhakapanu",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_IntroInHideout",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_LearningFromRogConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_LearningFromFaustusConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_LearningFromTujenConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_EndWorldConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_ArriveEGConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP1_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP1_OnMemories",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP1_Finish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP2_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP2_OnKhariBazaar",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP2_OnZarokh",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP2_Finish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP3_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP3_OnDoryani",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MentorP3_Finish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_GiftingOfWater",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_SelKhari",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_Rashi",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_JadoConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_OnJado",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_OnFaridunPrince",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_TownPostAzmadi",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P2Asala_InKingsmarchEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_IntroAcceptQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_OnHolten",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_OnThaneLady",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_OnBloodletting",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_OnWarden",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_OnRebuilding",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_InterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Renly_Kingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_WaywardSpear",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_WaywardKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_OnDoryani",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_OnSnake",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Delwyn_OnInterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_WinterObserving",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_Hesitation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_PromisesOfSnake",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_MotherSoul",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_FirstChildren",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Madox_LastChildren",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_GiveYetiQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_AcceptYetiQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_YetiQuestComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_OnTheSpirit",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_OnCodswallop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_OnVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_OnYeti",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P3Hilda_OnInterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_AtFountain",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_AzmadiKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_OnMission",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_OnStrangePowers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_OnAzmadi",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_OnOrderOfDjinn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Jado_OnJun",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_ClearTheWayQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_ClearTheWayQuestComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_OnBetterConditions",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_OnZarka",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_OnAsala",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RisuP2_OnInterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_Blackwood",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_Darkness",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_StonesOfSerle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_StonesOfSerleInArea",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_StonesOfSerleSioraKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_TeachingRunes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_TrappedDraiocht",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_FeySpirits",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Una_InterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Finn_RenlysLeadership",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "P1Finn_Freythorn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "YoonP2_Introduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "YoonP2_OnService",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "YoonP2_OnRing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "YoonP2_OnAmulet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "YoonP2_OnJewel",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RangeenP2_Introduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RangeenP2_OnService",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RangeenP2_OnRing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RangeenP2_OnAmulet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RangeenP2_OnJewel",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnSelKhari",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_QuestComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnGiftingOfWater",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnConsequences",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnOrderOfTheDjinn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnRisusTraining",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnPoolsOfKhatal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZarkaP2_OnInterludeEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ruhaki_IntroNotElderFreed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ruhaki_IntroElderFreedNotMet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ruhaki_AfterElderFreed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ruhaki_OnTavakai",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ruhaki_OnSingleGirls",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_OnStrangePlace",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_OnOneManShop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_OnKhariCrossing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_OnTreasuredRhex",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Torbik_OnMerchantCart",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "FinP1_Introduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaIntroductionEndgame",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnRitual",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnKing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnFindingAudience",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnFailingCruxOfNothingness",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnRitualBossDefeated",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnRitualAltars",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnDemonOfAtzoatl",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnStudyingTheArchives",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnSurfaceCultures",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnDreams",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnTrialOfChaos",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnAlva",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnMaraketh",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnKarui",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnEzomyte",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnTrarthus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnAzmeri",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnOriathGeneric",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnPrimevals",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ZelinaOnPrecursors",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ange_OnEnterHostileShoreline",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RhodriMapPinArastas",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinEye",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinEteDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinIsle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinIsleDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinKedge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinKedgeDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinNgakanu",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinPlunders",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinPlundersDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinPrison",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinPrisonDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinShrike",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinTropical",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinTropicalDoneAnge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "RhodriMapPinTropicalDone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 10
+  },
+  {
+    "Id": "HoodedOneNewTravelEast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AsalaA2EndOfAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Exhausted",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Cataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Alva",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Rog",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Expeditions",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_Chaos",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Wounded_InjuryConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeGameplayWakeUp",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_FirstConfig",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_FirstPA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_PAOpenUI",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_PANoOpenPath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_EnterHubNoOpenPath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_EnterHubUnlockRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_EnterChaliceRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_EnterChaliceRoomNext",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_Machinarium",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_CorruptChamber",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_SolarNexus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_AlchemyLab",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_AfterAtziriFightFirst",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_Cataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_RedoEvents",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_GemlingDeath",
+    "SkillCrafting": [],
+    "_2": {
+      "RowIndices": [
+        24
+      ]
+    },
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnEztliPilli",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnXipocado",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnMedallions",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnAtziriBeauty",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnTemple",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnHighgate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnStudyingBeast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnGems",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnFateOfVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnRedCommunion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_OnDemonOfAtzoatl",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifePostKingInTheMists",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_CorruptionBeacon",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_FoundLiraVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_UniqueStorage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_KamasanGold",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_SocketableStorage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_CurrencyStorage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_LineageSupportStorage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_TabletStorage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_OnLiraVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_OnAtzirisTreasureVaults",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Alva_Inc_OnTheCataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_Inc_AccessChamberOpenPA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "FireDjinn_Ascendancy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "WaterDjinn_Ascendancy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "SandDjinn_Ascendancy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_BaryaOfKelari",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_BaryaOfNavira",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_BaryaofRuzhan",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_KelarisJudgement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_KelarisMalediction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_NavirasFracturing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varashta_Ascendancy_RuzhansFury",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_AfterRebornSequence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_ArchonConvo",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": {
+      "RowIndices": [
+        36
+      ]
+    },
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_XeshtDefeat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_XeshtDefeatAfterCrowd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnFirstInteraction",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnWhoAreYou",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnWhoIsTheEnemy",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnWantInReturn",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnTheMelding",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnXesht",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_FinalMove",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_WhatIsYourWill",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_WhyEnemyTireless",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_HowSaveTheWorld",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnMelding",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnXeshtMonkVer",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Chayula_OnAilithsMessage",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        10
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_BreachFirstInteract",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_AfterFirstFightP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_AfterFirstFightP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_AfterFirstFightP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_AfterFirstFightP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_FirstInteractIntroSkipped",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP1b",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_MonasteryFirstInteractP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnNextStepP6",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_VruunsHead",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_FirstGroundHiveP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_FirstGroundHiveP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_FirstEshTulHive",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_AfterXeshtDefeated",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnHiveborn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnMonastery",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnKeepersOfFlame",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnVisions",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        2,
+        8,
+        4,
+        1,
+        7,
+        0,
+        9,
+        11,
+        5,
+        3,
+        6
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnWombgifts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnEshAndTul",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnVruun",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_OnOwnDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_YouForgotThis",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_EndgameIntroduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_EndgameIntroductionP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_EndgameIntroductionP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_EndgameIntroductionP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_EndgameIntroductionP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstTower",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondTower",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondTowerP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_ReachingCitadelWall",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_InsideCitadelWall",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_InsideCitadelWallP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstBurningMonolith",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstBurningMonolithP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstBurningMonolithP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstBurningMonolithP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstBurningMonolithP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstInnerGate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstInnerGateP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstInnerGateP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstFragment",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondInnerGate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondInnerGateP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondInnerGateP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondFragment",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MechanismRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MechanismRoomP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MechanismRoomP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MechanismRoomP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstTopTower",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCentralTower",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCentralTowerP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCentralTowerP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCentralTowerP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCentralTowerP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstMysteriousLocation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_CentralTowerEggSeed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_CentralTowerEggSeedP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_PostArbiterOfDivinity",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MotherSoul",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_MotherSoulRevision",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCorruptedNexus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCorruptedNexusP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_FirstCorruptedNexusP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondCorruptedNexus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SecondCorruptedNexusP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_ThirdCorruptedNexus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_ThirdCorruptedNexusP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_SanctifiedBossMap",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatHappenedToWraeclast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatImmediateDanger",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatAreTheTowers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatAreLeylines",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatIsCitadel",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnMuralsLich",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnLichLord",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnThreatAbyssals",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_WhatIsBurningMonolith",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_WhatAreCrisisChambers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnArbiterOfAsh",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnFourthEdictPrecursors",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnFourthEdictStolen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnTheEdicts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatPrecursorMachineFor",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnWhatMachineMade",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnArbiterOfDivinity",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnFirstDivineOne",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnFirstDivineTwo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnPrototype",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_IsCorruptionExposureFatal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_WhyCorruptionThriving",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_IsWraeclastDoomed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnCorruptionAsEnergy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnSanctifiedCorruption",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_AfterTecrodSeq",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_AfterTecrodSeqP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_AfterTecrodSeqP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_AfterTecrodSeqP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_AfterTecrodSeqP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_IntroRemnantTut",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_IntroAfterRemnant",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_FirstRunestone",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_FirstRunestoneP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_SecondRuneArea",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_SecondRuneFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ThirdRuneArea",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ThirdRuneFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ThirdRuneFoundP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act2_UnlockLocation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act3_UnlockLocation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TreeOfSouls",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TreeOfSoulsP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_FirstTomeFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_SecondTomeFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ThirdTomeFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_FourthTomeFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act1CraftBench",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act1CraftBenchP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act1CraftBenchP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act1CraftBenchP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act2CraftBench",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act2CraftBenchP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act2CraftBenchP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act2CraftBenchP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act3CraftKnowledge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act3CraftKnowledgeP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act4CraftKnowledge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_Act4CraftKnowledgeP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnRunesOfAldur",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnFracturing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnTriskelion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnCadigan",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_MapPieceDialogue",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_RoA_CompleteMap",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rhodri_RoA_CompleteMap",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_PlundersPoint",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_PlundersPointStandard",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_PlundersPointComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_PlundersPointCompleteStandard",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_PostBlackKnight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_RebuildTriskelion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Dannig_RebuildTriskelionP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_BeforePinnacle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_AncientRemnants",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_EzomyteRunes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_CelestialShapes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_WhatLeftOfEzomyr",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_CountsAndThanes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnMarakethValues",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnVaalArtefacts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnRallyingAllies",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAldur",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnRunefathers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnUltimateDesign",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnUnlikelyKing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnTreeOfSoulsGossip",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnGreatForge",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnMystics",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_KingsmarchRuins",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnGwennenLost",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnGwennenFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnExpedition",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnComet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnRepairingTriskelion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnArachnid",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnRevolution",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnNewRuneshapes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnTool",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnBlackKnight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ComeToKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ComeToKingsmarchP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_DepletedManaRuneHeld",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ExchangeInfusedManaRune",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_IntroConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_IntroConvoHub",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_Saved",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_SavedP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AtWitheredHub",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AtWitheredHubP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AtWitheredHubP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AfterDeliBossDefeat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraft",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP6",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP7",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_DeliCraftP8",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AfterTwinBoss",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_AfterTwinBossP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_FruitEaten",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_FruitEatenP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_ReturnPinnacleKey",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_TangmazuDefeated",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_TangmazuDefeatedP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_RavenHareTale",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_TricksterKnownWide",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_OnWinterOwl",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_LeavingMountKriar",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_HowTangmazuBecame",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "ElderMadox_OnFirstDivine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Tujen_OnFarrow",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigEG_OnBrokenKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigEG_OnBrokenKingsmarchP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenEG_OnGwenReturns",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnFindVorana",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_AtVoranaLogbook",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_AfterVorana",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnGwenDisappearFirst",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnGwenDisappearAgain",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnGwenReturn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnVoranaLogbook",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnVorana",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnVoranasFate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnTriskelionPieces",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "TujenEG_OnReforgedTriskelion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_FarrowOne",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_FarrowTwo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_FarrowThree",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_CometFalls",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_FindOlroth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OlrothLogbookLocation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_AfterOlrothDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_AfterCometBoss",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnRuinedKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnGwennenDisappearance",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnGwennenReturn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnOlroth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnOlrothLogbook",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnOlrothFate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigExp2_OnTheKing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstAMEncounter",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstAMEncounterP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstAMEncounterP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstTrophyKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstTrophyKilledP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FirstTrophyKilledP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_SecondTrophyKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_SecondTrophyKilledP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_SecondTrophyKilledP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_ThirdTrophyKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_ThirdTrophyKilledP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_ThirdTrophyKilledP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FourthTrophyKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_FourthTrophyKilledP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_ProofInPudding",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_OnTrophyHunters",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_AM_OnTheSpirit",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Hilda_AM_OnCodswallop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_FindUhtredQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_UhtredLogbookLocation",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_AfterUhtredDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnMissingWife",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_MissingWifeGwenNotKnown",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnShop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnReunited",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnNewPlan",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnUhtred",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnUhtredLogbook",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnUhtredFate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnComet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnAncientMirror",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "RogExp2_OnReforgedTriskelion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rhodri_OnPlundersPointFirst",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rhodri_OnPlundersPointComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Matiki_IntroOnShipNoMakoru",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Matiki_IntroOnShipMapOpenNoMakoru",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Matiki_IntroOnShipAfterMapNoMakoru",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_StartLogbookQuest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_StartLogbookQuestP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_StartLogbookQuestP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_OnSurvivors",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_KingsmarchRuins",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_OnGwennen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Makoru_OnMiddengard",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "FleabagFinnegan_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "FleabagFinnegan_GossipSparedMoment",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_FirstInteract",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_AfterMedvedDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnMedved",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnTheKing",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnMedvedLogbook",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnRog",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnComet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnKingAfterCometFell",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnTriskelionReforged",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "GwennenExp2_OnWhatsNext",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "HoodedMentorEG_Asleep",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_IntroHub",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterFirstRitual",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterFirstRitualP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_FirstMeetCaerTarth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterTribute",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterTributeP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterTributeP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_ReturnBody",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_ReturnBodyAfterEffigy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_ReturnBodyAfterEffigyP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_AfterDefeatingBodach",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnCaerTarth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnGoddess",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnSpirit",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        8
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnNames",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnKingInMists",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnLamenting",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnLamentingContinued",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnVillage",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        11
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnNameless",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnChampion",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnDefeatingBodach",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AoifeEG_OnQueen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_IntroP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_SecondBoss",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_SecondBossP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_SecondBossP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_ThirdBoss",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_ThirdBossP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_ThirdBossP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_FinalBoss",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_FinalBossP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_OnForbiddenVaults",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_OnTwentyYearsAgo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_OnArtifactsOfPower",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_OnPersonalHistory",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "JadoEG_FinalComment",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_DirectToChimeral",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_OnOtherCamps",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_OnStateOfThings",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_OnYorick",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_OnYorickDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sebastian_OnGwen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Gwendolyn_AfterFight_Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Gwendolyn_OnOtherCamps_Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Gwendolyn_OnUntrustworthy_Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Gwendolyn_OnMonsters_Convo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PostArbiterOfDivinity_AtlasTowerTrigger",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_IntroP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_WellIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_WellIntroP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_NorthCrackIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterBlackblooded",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterBlackbloodedP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_SouthCrackIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterSouthCrack",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterSouthCrackP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_EastCrackIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterEastCrack",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_StartVesselFight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_AfterVessel",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_OnHelpingWraeclast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "LurkingEG_OnTecrod",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_BeyondEzomyr",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TheVastiriPlains",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TheCaravan",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TheSwamp",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TheZiggurat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_ReturningToOgham",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TheDesertSands",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_AzmeriRanges",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_EndgameFirst",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnVaalCataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_AllCraftsFound",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseMushrooms",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseBeasts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseEzomytes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseBones",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllThisSand",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllThisDeath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseApes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllThisTribalWarfare",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnAllTheseSnakes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Ailith_IfNotTalkedInMaps",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_PowerfulMapBossesP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_PowerfulMapBossesP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DoryaniEG_OnSophisticatedWaystones",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "DannigLoreweave",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_Introduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_HideoutIntroduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_HideoutIntroductionP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_Interrogate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_PlazaIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_PushingLuck",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnArena",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnCyclopsKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_TheWell",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnNobleborn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnVeronica",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnDenOfPleasure",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_FallenEstates",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnElwynian",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnTwilightOrder",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnTheBeast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnTemplars",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnTwilightOrder",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnHowSheSurvived",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnKitavaCultists",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_WellQuestTurnInKnown",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_WellQuestTurnInNotKnown",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnCedrus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnInnocence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnEnteringBlightedCrypt",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_HighTemplarsEstate",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnGemlings",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnTheOnceGoodBoy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_CradleTransfer",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_CradleMortal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_ArriveHarbour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnOriath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnBeastPresence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnInnocence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnCedrus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_MotherSarcophagus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnSharedHistory",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnBeastsReturn",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnGateToTheCity",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnDominus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnMother",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnInnocenceDivinity",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A5_OnFacingBeast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_Nexus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OnCataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OnWhoIsLeft",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OrianaDreamEntrance",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OnOriana",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OnPreviousCataclysms",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_AfterAsala",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_AfterDoryani",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_AfterTavakai",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OrianaDreamEntrance2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_BeastPostFight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PantheonCutseneStart",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PantheonAfterCutscene",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "CedrusA6MapOpen",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_BecomingGod",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_OnTemplars",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_OnFaith",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_OnGuilt",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        5
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_OnFoundingOriath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_CradleSequence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Innocence_CradleMortaled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InnocenceMortal_OnMortality",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InnocenceMortal_OnTwilightOrder",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_OnFirstMeeting",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_OnIntro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_BlightedCrypt_NoVisit",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_BlightedCrypt_NoVisitMAP",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_BlightedCryptComplete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_DenOfPleasure_NotVisited",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_DenOfPleasure_NotVisitedMAP",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_DenOfPleasure_Completed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_Cistern_NotVisited",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_Cistern_Complete",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Rafe_Cistern_MapSequence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Mentor_A6_OnNightmares",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Oriana_A6_FirstConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Oriana_A6_OnTheCataclysm",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Oriana_A6_OnTheBeast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Oriana_A6_OnLumerius",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Oriana_A6_OnTheGods",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Essie_LookingUponDeadClassmates",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MakoruRhodri_A5_ArrivingOriath",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "MakoruRhodri_A5_OnTheFleet",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "InnocenceMortal_OnSaviour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_SquareOfTheSaviour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_A4_ArrivingInKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_OnFarrowsTool",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TomeOne",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TomeTwo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TomeThree",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Farrow_TomeFour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnBlight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnBlightDestroyed",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_ReturnVeronica",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnWhatIsTheCradle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnTheNine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnLumerius",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_OnChoosingCeremony",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Asala_A4_AfterTavakaiDefeated",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Asala_A6_OnAsalasDream",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Asala_A6_OnBecomingDivine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Tavakai_A6_OnTavakaisDream",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Tavakai_A6_OnFreedom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_A5_OnFirstTalk",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_A6_OnDoryanisDream",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Doryani_A6_OnHumanity",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Sin_A6_FirstDreamEncountered",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnLimitedSupply",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Harbour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Slums",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Cisterns",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Plaza",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_GrandArena",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_EternalPantheon",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_HallowedTombs",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Gardens",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_FallenEstates",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_DenOfPleasure",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_EstateOfTheHighTemplar",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_Undercroft",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_CradleOfTheNine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_ProcessionHalls",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_NobleTerraces",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_LK_SquareOfTheSaviour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Elwynian_OnInnocenceGivingSpark",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Cedrus_HideoutIntroductionP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Navali_DivCardReaction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Navali_OnDivCards",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "CorruptionTraderMan_Gossip_OnIntroduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_IntroP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Intro_Replay",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Supplies",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Grelwood",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_FirstMission",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_FirstMission_OpenUI",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_FirstMission_OpenUI_IfNoRecruits",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_FirstMission_OpenUI_IfRecruits",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_BattleUITutorial_Start",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_BattleUITutorial_PickUpTroop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_BattleUITutorial_PlaceTroop",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_AfterFirstBattle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_ArcherTutorial_Start",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_ArcherTutorial_WrongPlacement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_ArcherTutorial_CorrectPlacement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CatapultTutorial_Start",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CatapultTutorial_WrongPlacement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CatapultTutorial_CorrectPlacement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CraftingMissionStart",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_AfterFindingHammer",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_AfterFindingHammerC",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_Mission2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_Mission3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_Mission4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_OptionalMissionA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_FinalMission",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act1_MissionEnd",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_AfterCountKilled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EndgameIntroduction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EndgameCastleReveal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CrimsonCemeteryQuestStart",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CrimsonCemeteryQuestOpenMap",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_CrimsonCemeteryQuestAccept",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varric_OnVanguard",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varric_OnClanless",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_LiberatedConvoy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_FiresOfOgham",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_ScatteredVanguard",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_RestoredGrave",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_FreythornCanopy",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_CalmAfterHunt",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_MeltedMadness",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_SilenceWolf",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_Guillotine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_TheVale",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_SkilledTrackers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_BloodthirstyFiends",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_DisbandedOutpost",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_GratefulResidents",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_ArmedVillagers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A1_ReleasedPrisoners",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_SandsOfChange",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_BladesForHire",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_InsurgentSerpents",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_InOgsWake",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_TheBonesRest",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_AimlessAbominations",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_DesharDefiled",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_TamedQuarryBeasts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_UnleashedFury",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_FellowDefectors",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_UneasyAllies",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_ResignedBandits",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_SurrendedSpears",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_RespectOfTheSnakes",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_WillOfTheDesert",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A2_WeightOfTime",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_UprootedMarsh",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_RescuedAdventurers",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_KnightsHonour",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_BoredExpeditioners",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_ManAndBeast",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_ServantsOfNaraq",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_StrengthAboveAll",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_Cultists",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_VaalColossus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_Azak",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_Karui",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_FreedomFighters",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_PathisClear",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_Quadrilla",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Recruit_A3_Picts",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_StartAct2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_MawdunMines",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Keth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EndAct2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act2_Mission1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act2_Mission2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act2_Mission3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act2_Mission4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act2_OptionalA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_StartAct3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act3_Mission1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act3_Mission2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act3_OptionalA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_Act3_OptionalB",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnRenly",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnWomanOfTheWood",
+    "SkillCrafting": {
+      "TableName": "SkillCraftingData",
+      "RowIndices": [
+        2
+      ]
+    },
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnCountsMessenger",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnMadWolf",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnMadWolfPostLeitis",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnAsala",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnFaridun",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnJamanra",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnExpeditions",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnVaal",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnDoryani",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnFirstTroopUnlock",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_OnFirstTroopUnlock_OnMap",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_ApexOfFilth",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_SolitaryConfinement",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_HallowedTombs",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_Intro",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_Intro_OpenAtlasP1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_Intro_OpenAtlasP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_Intro_OpenAtlasAfterQuestAccept",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Prospero_Secret",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PreEG_BeachScene",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PreEG_OutsideZiggurat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PreEG_OutsideZigguratP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PreEG_InsideZiggurat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_UnlockFirstRecruit",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_LastBastionTutorial",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_LastBastionTutorialP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_LastBastionTutorialP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_LastBastionTutorialP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_PostEzomyteCastle",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_PostEzomyteCastleP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_PostEzomyteCastleP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_EG_CommanderTutorial",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_EG_CommanderTutorialP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_EG_CommanderTutorialFinish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA3_ChimeralWetlands",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA3_EndAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_StartAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_AfterKrutog",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_AfterFirstPiece",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_EndOfAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Mission1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OptionalA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OptionalB",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OptionalC",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_GoblinTamedBeast1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_GoblinShaman1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_GoblinStabber1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiWarriorHorn1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_LivingMerc5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_ElephantRhino1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_LivingMerc6",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiSpearfisher2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiSoulcaster1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_Necromancer1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_LivingMerc7",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiTrawler2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_CountGuard6",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiMace1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiWarriorHorn2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KaruiMace2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_CountGuard7",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_KinfolkBestiary",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_LostMenRitualSite",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_RaiderVillage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_Recruit_EmbattledTribe",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_StartAct",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Gemling",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Undercroft",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Mission1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Mission2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_OptionalA",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_OptionalB",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteSoldier",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteCleaver",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_ChainedChimera",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_SkeletonSpriggan",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteKnight",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_Gemling1",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_KaruiWarrior",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteCleaver2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_IronThaumaturgist",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_Gemling2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteSoldier2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_Gemling3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_WyvernBat",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_Recruit_EzomyteSoldier3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA2_OnSin",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OnKingsmarch",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OnNewsOfOriana",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OnTavakai",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA4_OnTwilightOrder",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_OnCedrus",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_OnTheNine",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekA5_OnInnocence",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionAfterVillage",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionAfterVillageP2",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionAfterVillageP3",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionAfterVillageP4",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionAfterVillageP5",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_FirstTreasuryRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Vandros_SecondTreasuryRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Castrian_ThirdTreasuryRoom",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_SanguarSanctuary",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_SanguarSanctuary_PostConvo",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Althea_PostSevira",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_BastionPostSevira",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "VarekEG_Gossip_StillStanding",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AlvaEGRev_FirstInteraction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "AlvaEGRev_OnFortress",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "A3_Oswald_ReturnVaalColossusPiece",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EG_Oswald_FirstInteraction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EG_Oswald_OnAncientFortress",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EG_Sebastian_FirstInteraction",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EG_Sebastian_OnBurningMonolith",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "EG_Sebastian_OnBurningMonolithAfterArbiter",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_A2_FinalMissionFinish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_A3_FinalMissionFinish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_A4_FinalMissionFinish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_A5_FinalMissionFinish",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "Varek_EG_IntroGossip",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  },
+  {
+    "Id": "PantheonCutseneStartTC",
+    "SkillCrafting": [],
+    "_2": [],
+    "_3": 1
+  }
+]

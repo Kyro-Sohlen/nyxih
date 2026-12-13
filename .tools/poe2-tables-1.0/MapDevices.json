@@ -1,0 +1,1778 @@
+[
+  {
+    "Id": "EpilogueTown",
+    "_2": 30,
+    "_3": "Metadata/MiscellaneousObjects/MapDeviceSunTown",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "Hideout_Small",
+    "_2": 18,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/StrDexIntMappingDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/StrDexIntMappingDevice"
+    }
+  },
+  {
+    "Id": "Hideout_Large",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/StrDexIntMappingDevice",
+    "_4": "aux_potralbutton_attachment",
+    "_5": [
+      -24,
+      0
+    ],
+    "_6": true,
+    "_7": 20,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/HideoutInteractables/StrDexIntMappingDevice"
+    }
+  },
+  {
+    "Id": "DannigEndgameTown",
+    "_2": 36,
+    "_3": "Metadata/NPC/Four_Endgame/Expedition/Dannig",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "SynthesisBoss1",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Leagues/Synthesis/Objects/BossPortalGenerator_FinalBoss",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "SynthesisGuardian1",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Leagues/Synthesis/Objects/BossPortalGenerator_Guardian1",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "SynthesisGuardian2",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Leagues/Synthesis/Objects/BossPortalGenerator_Guardian2",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "SynthesisGuardian3",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Leagues/Synthesis/Objects/BossPortalGenerator_Guardian3",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "SynthesisGuardian4",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Leagues/Synthesis/Objects/BossPortalGenerator_Guardian4",
+    "_4": "",
+    "_5": [],
+    "_6": false,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "MiracleMapDevice",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/MiracleMapDevice",
+    "_4": "aux_potralbutton_attachment",
+    "_5": [
+      -14,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMiracleMapDevice"
+    }
+  },
+  {
+    "Id": "MiracleMapDevice1",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/MiracleMapDevice1",
+    "_4": "aux_potralbutton_attachment",
+    "_5": [
+      -14,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMiracleMapDevice1"
+    }
+  },
+  {
+    "Id": "MiracleMapDevice2",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/MiracleMapDevice2",
+    "_4": "aux_potralbutton_attachment",
+    "_5": [
+      -25,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMiracleMapDevice2"
+    }
+  },
+  {
+    "Id": "MiracleMapDevice3",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/MiracleMapDevice3",
+    "_4": "aux_potralbutton_attachment",
+    "_5": [
+      -25,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMiracleMapDevice3"
+    }
+  },
+  {
+    "Id": "AstrolabeMapDevice",
+    "_2": 18,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/AstrolabeMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAstrolabeMapDevice"
+    }
+  },
+  {
+    "Id": "SyntheticMapDevice",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/SyntheticMapDevice",
+    "_4": "aux_portalbutton_attachment",
+    "_5": [
+      -28,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSyntheticMapDevice"
+    }
+  },
+  {
+    "Id": "DemonicMapDevice",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/DemonicMapDevice",
+    "_4": "pyre_jntBnd",
+    "_5": [
+      -30,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDemonicMapDevice"
+    }
+  },
+  {
+    "Id": "EldritchReaperMapDeviceSmall",
+    "_2": 18,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ScaryMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "EldritchReaperMapDeviceLarge",
+    "_2": 36,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ScaryMapDevice",
+    "_4": "aux_brazier_attach",
+    "_5": [
+      -18,
+      2
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": []
+  },
+  {
+    "Id": "MagebloomMapDevice",
+    "_2": 24,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/PauaMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -17,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMagebloomMapDevice"
+    }
+  },
+  {
+    "Id": "SunMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionSunMapDeviceButton"
+    },
+    "_2": 30,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/SunMapDevice",
+    "_4": "aux_pedestal_attach",
+    "_5": [
+      -20,
+      0
+    ],
+    "_6": true,
+    "_7": 20,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSolarMapDevice"
+    }
+  },
+  {
+    "Id": "BloodlordMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBloodlordMapDeviceButton"
+    },
+    "_2": 31,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/PetBlenderMapDevice",
+    "_4": "aux_button_attach",
+    "_5": [
+      -31,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSacrificialMapDevice"
+    }
+  },
+  {
+    "Id": "CauldronMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "CauldronMapDevicButton"
+    },
+    "_2": 38,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/CauldronMapDevice",
+    "_4": "aux_receptacle",
+    "_5": [
+      -37,
+      2
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 4,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutCauldronMapDevice"
+    }
+  },
+  {
+    "Id": "ThroneoftheRulerMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ThroneoftheRulerMapDeviceButton"
+    },
+    "_2": 30,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ThroneoftheRulerMapDevice",
+    "_4": "pot_jntBnd",
+    "_5": [
+      0,
+      -19
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutThroneoftheRulerMapDevice"
+    }
+  },
+  {
+    "Id": "ZodiacDragonMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ZodiacDragonMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ZodiacDragonMapDevice",
+    "_4": "aux_flowerBase",
+    "_5": [
+      0,
+      -40
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutZodiacDragonMapDevice"
+    }
+  },
+  {
+    "Id": "StopwatchMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionStopwatchMapDeviceButton"
+    },
+    "_2": 26,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/StopwatchMapDevice",
+    "_4": "aux_bowl_attach",
+    "_5": [
+      -17,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutBronzeTimekeepersMapDevice"
+    }
+  },
+  {
+    "Id": "StopwatchMapDeviceSilver",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionStopwatchMapDeviceButtonSilver"
+    },
+    "_2": 26,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/StopwatchMapDeviceSilver",
+    "_4": "aux_bowl_attach",
+    "_5": [
+      -17,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSilverTimekeepersMapDevice"
+    }
+  },
+  {
+    "Id": "StopwatchMapDeviceGold",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionStopwatchMapDeviceButtonGold"
+    },
+    "_2": 26,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/StopwatchMapDeviceGold",
+    "_4": "aux_bowl_attach",
+    "_5": [
+      -17,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutGoldTimekeepersMapDevice"
+    }
+  },
+  {
+    "Id": "ZigguratMapDeviceSmall",
+    "_2": 20,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ZigguratMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/ZigguratMapDevice"
+    }
+  },
+  {
+    "Id": "ZigguratMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionZigguratMapDeviceButton"
+    },
+    "_2": 38,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/ZigguratMapDevice",
+    "_4": "interactable_jntBnd",
+    "_5": [
+      -25,
+      2
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/ZigguratMapDevice"
+    }
+  },
+  {
+    "Id": "VaalSerpentGodMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionVaalSerpentGodMapDeviceButton"
+    },
+    "_2": 24,
+    "_3": "Metadata/Terrain/Missions/Hideouts/Objects/MapDeviceVariants/VaalSerpentGodMapDevice",
+    "_4": "aux_bowl_attach",
+    "_5": [
+      -40,
+      -2
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 1,
+    "_11": 3500,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAtzoatlMapDevice"
+    }
+  },
+  {
+    "Id": "TreeMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButton"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -23,
+      -13
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    }
+  },
+  {
+    "Id": "TreeMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButton"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -15,
+      -8
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDevice"
+    }
+  },
+  {
+    "Id": "TreeMapDeviceBlood",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButtonBlood"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/blood/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -23,
+      -13
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    }
+  },
+  {
+    "Id": "TreeMapDeviceBloodSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButtonBlood"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/blood/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -15,
+      -8
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceBlood"
+    }
+  },
+  {
+    "Id": "TreeMapDeviceNightlotus",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButtonNightLotus"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/nightlotus/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -23,
+      -13
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    }
+  },
+  {
+    "Id": "TreeMapDeviceNightlotusSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeMapDeviceButtonNightLotus"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeMapDevice/nightlotus/TreeMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -15,
+      -8
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeMapDeviceNightlotus"
+    }
+  },
+  {
+    "Id": "TorGulMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TorGulMapDeviceButton"
+    },
+    "_2": 46,
+    "_3": "Metadata/MapDevices/TorGulMapDevice/TorGulMapDevice",
+    "_4": "aux_pedestal_jntBnd",
+    "_5": [
+      0,
+      -46
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 2,
+    "_10": 0,
+    "_11": 2700,
+    "_12": [
+      0,
+      250,
+      500,
+      750,
+      1000,
+      1250
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTorGulMapDevice"
+    }
+  },
+  {
+    "Id": "TreeofSoulsMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TreeofSoulsMapDeviceButton"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/TreeOfSoulsMapDevice/TreeOfSoulsMapDevice",
+    "_4": "aux_mapholder_ground",
+    "_5": [
+      -29,
+      -32
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 3,
+    "_10": 0,
+    "_11": 2500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofSoulsMapDevice"
+    }
+  },
+  {
+    "Id": "Metadata/Items/Hideout/HideoutAukunasAgonyMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DjinnMapDeviceButton1"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/DjinnMapDevice/DjinnMapDevice01/DjinnMapDevice01",
+    "_4": "aux_Pedestal",
+    "_5": [
+      -30,
+      3
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAukunasAgonyMapDevice"
+    }
+  },
+  {
+    "Id": "Metadata/Items/Hideout/HideoutAsalasAgonyMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DjinnMapDeviceButton2"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/DjinnMapDevice/DjinnMapDevice02/DjinnMapDevice02",
+    "_4": "aux_Pedestal",
+    "_5": [
+      -30,
+      3
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutAsalasAgonyMapDevice"
+    }
+  },
+  {
+    "Id": "Metadata/Items/Hideout/HideoutDeshretsDespairMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DjinnMapDeviceButton3"
+    },
+    "_2": 24,
+    "_3": "Metadata/MapDevices/DjinnMapDevice/DjinnMapDevice03/DjinnMapDevice03",
+    "_4": "aux_Pedestal",
+    "_5": [
+      -30,
+      3
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 1,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDeshretsDespairMapDevice"
+    }
+  },
+  {
+    "Id": "CrueltyMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "CrueltyMapDeviceButton"
+    },
+    "_2": 40,
+    "_3": "Metadata/MapDevices/WorldEaterMapDevice/WorldEaterMapDevice",
+    "_4": "aux_bowl_jntBnd",
+    "_5": [
+      0,
+      -50
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 5,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPulveriserMapDevice"
+    }
+  },
+  {
+    "Id": "HallowedLibraryMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "HallowedLibraryMapDeviceButton"
+    },
+    "_2": 20,
+    "_3": "Metadata/MapDevices/HallowedLibraryMapDevice/HallowedLibraryMapDevice",
+    "_4": "aux_receptacle_small_jntBnd",
+    "_5": [
+      -16,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    }
+  },
+  {
+    "Id": "HallowedLibraryMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "HallowedLibraryMapDeviceButton"
+    },
+    "_2": 46,
+    "_3": "Metadata/MapDevices/HallowedLibraryMapDevice/HallowedLibraryMapDevice",
+    "_4": "aux_receptacle_jntBnd",
+    "_5": [
+      -46,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHallowedCryptMapDevice"
+    }
+  },
+  {
+    "Id": "MetkulMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MektulMapDeviceButtom"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/MektulMapDevice/MektulMapDevice",
+    "_4": "aux_podium_base",
+    "_5": [
+      -46,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutMektulMapDevice"
+    }
+  },
+  {
+    "Id": "FountainHallwayMapDevice",
+    "_2": 32,
+    "_3": "Metadata/MapDevices/FountainHallwayMapDevice/FountainHallwayMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFountainHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "FountainHallwayMediumDevice",
+    "_2": 32,
+    "_3": "Metadata/MapDevices/FountainHallwayMapDevice/FountainHallwayMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFountainHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "FountainHallwayLargeDevice",
+    "_2": 32,
+    "_3": "Metadata/MapDevices/FountainHallwayMapDevice/FountainHallwayMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFountainHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "PrisonHallwayMapDeviceTiny",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PrisonHallwayMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/PrisonHallwayMapDevice/PrisonHallwayMapDevice",
+    "_4": "plinth_aux_1",
+    "_5": [
+      0,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 2,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrisonHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "PrisonHallwayMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PrisonHallwayMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/PrisonHallwayMapDevice/PrisonHallwayMapDevice",
+    "_4": "plinth_aux_1",
+    "_5": [
+      0,
+      -67
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 2,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrisonHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "PrisonHallwayMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PrisonHallwayMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/PrisonHallwayMapDevice/PrisonHallwayMapDevice",
+    "_4": "plinth_aux_1",
+    "_5": [
+      0,
+      -92
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 2,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrisonHallwayMapDevice"
+    }
+  },
+  {
+    "Id": "ChampionsPodiumMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ChampionsPodiumMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/MonarchOfTrarthusMapDevice/MonarchOfTrarthusMapDevice",
+    "_4": "aux_podium",
+    "_5": [
+      0,
+      -17
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutChampionsPodiumMapDevice"
+    }
+  },
+  {
+    "Id": "ChampionsPodiumMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ChampionsPodiumMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/MonarchOfTrarthusMapDevice/MonarchOfTrarthusMapDevice",
+    "_4": "aux_podium",
+    "_5": [
+      0,
+      -27
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutChampionsPodiumMapDevice"
+    }
+  },
+  {
+    "Id": "PrecursorMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursorMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/PrecursorMapDevice/PrecursorMapDevice",
+    "_4": "aux_podium_attach_jntBnd",
+    "_5": [
+      -9,
+      -22
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 4,
+    "_10": 1,
+    "_11": 3300,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    }
+  },
+  {
+    "Id": "PrecursorMapDeviceSmall2",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursorMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/PrecursorMapDevice/PrecursorMapDevice",
+    "_4": "aux_podium_attach_jntBnd",
+    "_5": [
+      -9,
+      -22
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 4,
+    "_10": 1,
+    "_11": 3300,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    }
+  },
+  {
+    "Id": "PrecursorMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursorMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/PrecursorMapDevice/PrecursorMapDevice",
+    "_4": "aux_podium_attach_jntBnd",
+    "_5": [
+      -12,
+      -46
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 4,
+    "_10": 1,
+    "_11": 3300,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    }
+  },
+  {
+    "Id": "PrecursorMapDeviceLarge2",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPrecursorMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/PrecursorMapDevice/PrecursorMapDevice",
+    "_4": "aux_podium_attach_jntBnd",
+    "_5": [
+      -12,
+      -46
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 4,
+    "_10": 1,
+    "_11": 3300,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPrecursorMapDevice"
+    }
+  },
+  {
+    "Id": "SanctumHourglassMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionHourglassMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/HourglassMapDevice/HourglassMapDevice",
+    "_4": "aux_poduim_jntBnd",
+    "_5": [
+      0,
+      -32
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 6,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSanctumHourglassMapDevice"
+    }
+  },
+  {
+    "Id": "PinkSanctumHourglassMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionPinkHourglassMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/HourglassMapDevice/PinkHourglassMapDevice",
+    "_4": "aux_poduim_jntBnd",
+    "_5": [
+      0,
+      -32
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 6,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutPinkSanctumHourglassMapDevice"
+    }
+  },
+  {
+    "Id": "BlackSanctumHourglassMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBlackHourglassMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/HourglassMapDevice/BlackHourglassMapDevice",
+    "_4": "aux_poduim_jntBnd",
+    "_5": [
+      0,
+      -32
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 6,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutBlackSanctumHourglassMapDevice"
+    }
+  },
+  {
+    "Id": "PrisonAltarMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PrisonAltarMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/PrisonerAltarMapDevice/PrisonAltarMapDevice",
+    "_4": "aux_pedestal",
+    "_5": [
+      0,
+      -24
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 7,
+    "_10": 1,
+    "_11": 2000,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutEternalIncarcerationMapDevice"
+    }
+  },
+  {
+    "Id": "PrisonAltarMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "PrisonAltarMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/PrisonerAltarMapDevice/PrisonAltarMapDevice",
+    "_4": "aux_pedestal",
+    "_5": [
+      0,
+      -24
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 7,
+    "_10": 1,
+    "_11": 1000,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutEternalIncarcerationMapDevice"
+    }
+  },
+  {
+    "Id": "RitualMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "RitualMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/RitualMapDevice/RitualMapDevice",
+    "_4": "aux_plinth_attachment",
+    "_5": [
+      0,
+      -26
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 9,
+    "_10": 0,
+    "_11": 750,
+    "_12": [
+      0,
+      500,
+      1000,
+      1500,
+      2000,
+      2500
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutRitualMapDevice"
+    }
+  },
+  {
+    "Id": "ExpeditionMapDeviceLarge",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionMapDeviceButton"
+    },
+    "_2": 36,
+    "_3": "Metadata/MapDevices/ExpeditionMapDevice/ExpeditionMapDevice",
+    "_4": "detonator_jntBnd",
+    "_5": [
+      -20,
+      -42
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 10,
+    "_10": 0,
+    "_11": 3500,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutExpeditionMapDevice"
+    }
+  },
+  {
+    "Id": "ExpeditionMapDeviceSmall",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ExpeditionMapDeviceButtonSmall"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/ExpeditionMapDevice/ExpeditionMapDevice",
+    "_4": "detonator_jntBnd",
+    "_5": [
+      -14,
+      -28
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 10,
+    "_10": 1,
+    "_11": 3500,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutExpeditionMapDevice"
+    }
+  },
+  {
+    "Id": "DeliriumMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "DeliriumMapDeviceButton"
+    },
+    "_2": 28,
+    "_3": "Metadata/MapDevices/DeliriumMapDevice/DeliriumMapDevice",
+    "_4": "aux_bowl_attachment",
+    "_5": [
+      0,
+      0
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 8,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDeliriumMapDevice"
+    }
+  },
+  {
+    "Id": "ArbiterOfDivinityMapDevice1",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ArbiterOfDivinityMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/DivinityMapDevice/DivinityMapDevice",
+    "_4": "controlPanelRight_jntBnd",
+    "_5": [
+      -20,
+      -42
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDivineGenesisMapDevice"
+    }
+  },
+  {
+    "Id": "ArbiterOfDivinityMapDevice2",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "ArbiterOfDivinityMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/DivinityMapDevice/DivinityMapDevice",
+    "_4": "controlPanelRight_jntBnd",
+    "_5": [
+      -16,
+      -44
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 0,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDivineGenesisMapDevice"
+    }
+  },
+  {
+    "Id": "DiseaseVectorMapDeviceLarge",
+    "_2": 18,
+    "_3": "Metadata/MapDevices/DiseaseVectorMapDevice/DiseaseVectorMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 7,
+    "_10": 1,
+    "_11": 1000,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDiseaseVectorMapDevice"
+    }
+  },
+  {
+    "Id": "DiseaseVectorMapDeviceSmall",
+    "_2": 18,
+    "_3": "Metadata/MapDevices/DiseaseVectorMapDevice/DiseaseVectorMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 7,
+    "_10": 1,
+    "_11": 1000,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutDiseaseVectorMapDevice"
+    }
+  },
+  {
+    "Id": "SchemersMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "SchemersMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/SchemersHandMapDevice/SchemersHandMapDevice",
+    "_4": "Console_jntBnd",
+    "_5": [
+      0,
+      -41
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": true,
+    "_9": 4,
+    "_10": 0,
+    "_11": 2800,
+    "_12": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutSchemersMapDevice"
+    }
+  },
+  {
+    "Id": "EdictOfRebithMapDeviceLarge",
+    "_2": 24,
+    "_3": "Metadata/MapDevices/EdictRebirthMapDevice/EdictRebirthMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 4050,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofEternityMapDevice"
+    }
+  },
+  {
+    "Id": "EdictOfRebithMapDeviceSmall",
+    "_2": 16,
+    "_3": "Metadata/MapDevices/EdictRebirthMapDevice/EdictRebirthMapDevice",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 4050,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutTreeofEternityMapDevice"
+    }
+  },
+  {
+    "Id": "DivineHideoutBuiltInMapDevice",
+    "_2": 18,
+    "_3": "Metadata/Terrain/Hideouts/Divine/Tiles/DivineMapDevice/Divive_Plinth_Map_Device",
+    "_4": "",
+    "_5": [],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/DivineHideout/BuiltInMapDevice"
+    },
+    "_14": {
+      "TableName": "MicrotransactionPortalVariations",
+      "Id": "Metadata/Items/Hideout/DivineHideout/BuiltInMapPortal"
+    }
+  },
+  {
+    "Id": "FrostLichWyvernMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionFrostlichWyvernMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/FrostLichWyvernMapDevice/FrostLichWyvernMapDevice",
+    "_4": "<root>",
+    "_5": [
+      -21,
+      -21
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutFrostlichWyvernMapDevice"
+    }
+  },
+  {
+    "Id": "BlightedWyvernMapDevice",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "MicrotransactionBlightedWyvernMapDeviceButton"
+    },
+    "_2": 18,
+    "_3": "Metadata/MapDevices/BlightedWyvernMapDevice/BlightedWyvernMapDevice",
+    "_4": "<root>",
+    "_5": [
+      -21,
+      -21
+    ],
+    "_6": true,
+    "_7": 0,
+    "_8": false,
+    "_9": 11,
+    "_10": 1,
+    "_11": 0,
+    "_12": [],
+    "HideoutDoodad": {
+      "TableName": "HideoutDoodads",
+      "Id": "Metadata/Items/Hideout/HideoutBlightedWyvernMapDevice"
+    }
+  }
+]

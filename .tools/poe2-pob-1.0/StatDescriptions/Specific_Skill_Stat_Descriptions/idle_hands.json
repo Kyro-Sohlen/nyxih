@@ -1,0 +1,68 @@
+{
+  "base_cooldown_modifiable_repeat_interval_ms":4,
+  "cooldown_recovery_modifiers_also_apply_to_repeat_interval":5,
+  "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone":8,
+  "parent":"skill_stat_descriptions",
+  "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone":8,
+  "spellflux_delay_between_fluxes_ms":6,
+  "spellflux_frequency_+%_final_per_socketed_valid_spell":7,
+  "1":{
+    "stats":["base_cooldown_modifiable_repeat_interval_ms"]
+  },
+  "2":{
+    "stats":["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]
+  },
+  "3":{
+    "stats":["spellflux_frequency_+%_final_per_socketed_valid_spell"]
+  },
+  "4":{
+    "stats":["base_cooldown_modifiable_repeat_interval_ms"],
+    "1":[{
+        "limit":[[1000,1000]],
+        "text":"Create a Puppet every {0} second",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      },{
+        "limit":[["#","#"]],
+        "text":"Create a Puppet every {0} seconds",
+        "1":{
+          "k":"milliseconds_to_seconds_2dp_if_required",
+          "v":1
+        }
+      }]
+  },
+  "5":{
+    "stats":["cooldown_recovery_modifiers_also_apply_to_repeat_interval"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Modifiers to Cooldown Recovery Rate also apply to\nPuppet frequency"
+      }]
+  },
+  "6":{
+    "stats":["spellflux_delay_between_fluxes_ms"],
+    "1":[]
+  },
+  "7":{
+    "stats":["spellflux_frequency_+%_final_per_socketed_valid_spell"],
+    "1":[{
+        "limit":[[1,"#"]],
+        "text":"{0}% more Puppet frequency per Spell Puppets could cast"
+      },{
+        "limit":[["#",-1]],
+        "text":"{0}% less Puppet frequency per Spell Puppets could cast",
+        "1":{
+          "k":"negate",
+          "v":1
+        }
+      }]
+  },
+  "8":{
+    "stats":["skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone","gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone"],
+    "1":[{
+        "limit":[["#","#"],["#","#"]],
+        "text":"You gain {0}% increased Skill Speed per different Spell your Puppets have cast in the past {1} seconds"
+      }]
+  }
+}

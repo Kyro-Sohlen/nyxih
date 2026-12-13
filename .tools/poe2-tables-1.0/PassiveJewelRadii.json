@@ -1,0 +1,82 @@
+[
+  {
+    "ID": "VerySmall",
+    "RingOuterRadius": 950,
+    "RingInnerRadius": 650,
+    "Radius": 800,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusVerySmall"
+    }
+  },
+  {
+    "ID": "Small",
+    "RingOuterRadius": 1100,
+    "RingInnerRadius": 800,
+    "Radius": 1000,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusSmall"
+    }
+  },
+  {
+    "ID": "MediumSmall",
+    "RingOuterRadius": 1250,
+    "RingInnerRadius": 950,
+    "Radius": 1075,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusMediumSmall"
+    }
+  },
+  {
+    "ID": "Medium",
+    "RingOuterRadius": 1400,
+    "RingInnerRadius": 1100,
+    "Radius": 1150,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusMedium"
+    }
+  },
+  {
+    "ID": "MediumLarge",
+    "RingOuterRadius": 1550,
+    "RingInnerRadius": 1250,
+    "Radius": 1225,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusMediumLarge"
+    }
+  },
+  {
+    "ID": "Large",
+    "RingOuterRadius": 1700,
+    "RingInnerRadius": 1400,
+    "Radius": 1300,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusLarge"
+    }
+  },
+  {
+    "ID": "VeryLarge",
+    "RingOuterRadius": 1950,
+    "RingInnerRadius": 1650,
+    "Radius": 1500,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusVeryLarge"
+    }
+  },
+  {
+    "ID": "Massive",
+    "RingOuterRadius": 2100,
+    "RingInnerRadius": 1800,
+    "Radius": 2400,
+    "_4": {
+      "TableName": "ClientStrings",
+      "Id": "JewelRadiusMassive"
+    }
+  }
+]

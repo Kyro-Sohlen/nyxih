@@ -1,0 +1,35 @@
+{
+  "base_knockback_distance":3,
+  "base_number_of_projectiles":4,
+  "number_of_chains":5,
+  "parent":"skill_stat_descriptions",
+  "projectiles_can_shotgun":2,
+  "quality_display_base_number_of_projectiles_is_gem":1,
+  "skill_can_fire_arrows":4,
+  "1":{
+    "stats":["quality_display_base_number_of_projectiles_is_gem"]
+  },
+  "2":{
+    "stats":["projectiles_can_shotgun"]
+  },
+  "3":{
+    "stats":["base_knockback_distance"]
+  },
+  "4":{
+    "stats":["base_number_of_projectiles","skill_can_fire_arrows"],
+    "1":[{
+        "limit":[[2,"#"],["#","#"]],
+        "text":"Fires {0} fragments per shot"
+      }]
+  },
+  "5":{
+    "stats":["number_of_chains"],
+    "1":[{
+        "limit":[[1,1]],
+        "text":"Beam Chains to {0} enemy"
+      },{
+        "limit":[[2,"#"]],
+        "text":"Beam Chains to {0} enemies"
+      }]
+  }
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "Id": "character",
+    "Slot": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Helmet Skin",
+        "Helmet Attachment",
+        "Helmet Attachment",
+        "Body Armour Skin",
+        "Back Attachment",
+        "Gloves Skin",
+        "Boots Skin",
+        "Amulet Skin",
+        "Ring Skin",
+        "Ring Skin",
+        "Belt Skin"
+      ]
+    },
+    "_2": "Character",
+    "_3": [],
+    "_4": "Art/2DArt/UIImages/InGame/Cosmetics/CosmeticsBgCharacter",
+    "_5": []
+  },
+  {
+    "Id": "extra",
+    "Slot": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Pet",
+        "Pet",
+        "Portal",
+        "Character Skin",
+        "Character Effect",
+        "Apparition",
+        "Hip Attachment",
+        "Alternate Charge Skin",
+        "Footprints",
+        "Social Frame",
+        "Cursor",
+        "Flask Skin",
+        "Flask Skin",
+        "Charm Effect",
+        "Charm Effect",
+        "Charm Effect",
+        "Extra Effect",
+        "Passive Jewel Skin",
+        "Merchant Page Tab"
+      ]
+    },
+    "_2": "Extras",
+    "_3": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Extra Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Charm Effect"
+      ]
+    },
+    "_4": "Art/2DArt/UIImages/InGame/Cosmetics/CosmeticsBgExtras",
+    "_5": []
+  },
+  {
+    "Id": "skill",
+    "Slot": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Skill Gem Effect"
+      ]
+    },
+    "_2": "Skills",
+    "_3": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Weapon Added Effect",
+        "Weapon Skin",
+        "Weapon Effect",
+        "Weapon Added Effect",
+        "Charm Effect",
+        "Charm Effect",
+        "Charm Effect"
+      ]
+    },
+    "_4": "",
+    "_5": []
+  },
+  {
+    "Id": "consumable",
+    "Slot": [],
+    "_2": "Consumables",
+    "_3": {
+      "TableName": "MicrotransactionSlot",
+      "Ids": [
+        "Portal",
+        "HUD"
+      ]
+    },
+    "_4": "",
+    "_5": []
+  }
+]

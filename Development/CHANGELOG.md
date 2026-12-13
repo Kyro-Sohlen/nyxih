@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.92.6 - 2026-12-13 - reliable lens and panel movement
+
+- The S lens now uses the polling-backed drag path, so dragging works even when hook mouse-move events are missed.
+- The whole Companion header is draggable again, not just a narrow strip.
+- The S and i button take priority over an overlapping area guide and are drawn above the panels.
+
 ## 0.92.5 - 2026-12-13 - panel input reliability
 
 - Game-blur no longer forces the overlay click-through while a Sarn panel is open.
@@ -1989,6 +1995,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

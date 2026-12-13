@@ -1,0 +1,32 @@
+[
+  {
+    "Id": "Interrogate",
+    "Text": "Interrogate",
+    "_2": 15,
+    "Achievements": []
+  },
+  {
+    "Id": "Execute",
+    "Text": "Execute",
+    "_2": 10,
+    "Achievements": []
+  },
+  {
+    "Id": "Betray",
+    "Text": "Betray",
+    "_2": 6,
+    "Achievements": []
+  },
+  {
+    "Id": "Bargain",
+    "Text": "Bargain",
+    "_2": 8,
+    "Achievements": []
+  },
+  {
+    "Id": "Release",
+    "Text": "Release",
+    "_2": 15,
+    "Achievements": []
+  }
+]

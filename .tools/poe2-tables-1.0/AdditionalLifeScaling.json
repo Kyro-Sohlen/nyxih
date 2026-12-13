@@ -1,0 +1,72 @@
+[
+  {
+    "IntId": 0,
+    "ID": "AdditionalLifeScalingPerLevel",
+    "DatFile": "Data/Balance/AdditionalLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 1,
+    "ID": "ArchitectLifeScalingPerLevel",
+    "DatFile": "Data/Balance/ArchitectLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 2,
+    "ID": "BetrayalTargetLifeScalingPerLevel",
+    "DatFile": "Data/Balance/BetrayalTargetLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 3,
+    "ID": "BetrayalWallLifeScalingPerLevel",
+    "DatFile": "Data/Balance/BetrayalWallLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 4,
+    "ID": "BreachBossLifeScalingPerLevel",
+    "DatFile": "Data/Balance/BreachBossLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 6,
+    "ID": "BossLifeScalingPerLevel",
+    "DatFile": "Data/Balance/BossLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 7,
+    "ID": "HellscapeLifeScalingPerLevel",
+    "DatFile": "Data/Balance/HellscapeLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 8,
+    "ID": "PrimordialBossLifeScalingPerLevel",
+    "DatFile": "Data/Balance/PrimordialBossLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 9,
+    "ID": "HarvestLifeScalingPerLevel",
+    "DatFile": "Data/Balance/HarvestLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 10,
+    "ID": "RogueExileLifeScalingPerLevel",
+    "DatFile": "Data/Balance/RogueExileLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 11,
+    "ID": "LakeBossLifeScalingPerLevel",
+    "DatFile": "Data/Balance/LakeBossLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 12,
+    "ID": "SanctumLifeScalingPerLevel",
+    "DatFile": "Data/Balance/SanctumLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 13,
+    "ID": "SanctumFodderLifeScalingPerLevel",
+    "DatFile": "Data/Balance/SanctumFodderLifeScalingPerLevel.dat"
+  },
+  {
+    "IntId": 15,
+    "ID": "AbyssBossLifeScalingPerLevel",
+    "DatFile": "Data/Balance/AbyssBossLifeScalingPerLevel.dat"
+  }
+]

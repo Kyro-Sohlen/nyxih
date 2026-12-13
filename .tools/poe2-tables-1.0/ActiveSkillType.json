@@ -1,0 +1,1350 @@
+[
+  {
+    "Id": "Attack",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_attack"
+    }
+  },
+  {
+    "Id": "Spell",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "casting_spell"
+    }
+  },
+  {
+    "Id": "Projectile",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_projectile_skill"
+    }
+  },
+  {
+    "Id": "DualWieldOnly"
+  },
+  {
+    "Id": "Buff",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_buff_skill"
+    }
+  },
+  {
+    "Id": "Minion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_minion_skill"
+    }
+  },
+  {
+    "Id": "Hit"
+  },
+  {
+    "Id": "Area",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_area_skill"
+    }
+  },
+  {
+    "Id": "Duration"
+  },
+  {
+    "Id": "ShieldSkill",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_shield_skill"
+    }
+  },
+  {
+    "Id": "ProjectileSpeed"
+  },
+  {
+    "Id": "HasReservation"
+  },
+  {
+    "Id": "Totemable"
+  },
+  {
+    "Id": "ElementalStatus"
+  },
+  {
+    "Id": "MinionsCanExplode"
+  },
+  {
+    "Id": "Chains",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_chaining_skill"
+    }
+  },
+  {
+    "Id": "Melee",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_melee_skill"
+    }
+  },
+  {
+    "Id": "Strike",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_strike_skill"
+    }
+  },
+  {
+    "Id": "Multicastable"
+  },
+  {
+    "Id": "TotemCastsAlone"
+  },
+  {
+    "Id": "CausesBurning"
+  },
+  {
+    "Id": "SummonsTotem"
+  },
+  {
+    "Id": "TotemCastsWhenNotDetached"
+  },
+  {
+    "Id": "Physical",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_physical_skill"
+    }
+  },
+  {
+    "Id": "Fire",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_fire_skill"
+    }
+  },
+  {
+    "Id": "Cold",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_cold_skill"
+    }
+  },
+  {
+    "Id": "Lightning",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_lightning_skill"
+    }
+  },
+  {
+    "Id": "Triggerable",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_triggerable"
+    }
+  },
+  {
+    "Id": "TriggersOtherSkill"
+  },
+  {
+    "Id": "TriggeredByTrap",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_triggered_by_trap"
+    }
+  },
+  {
+    "Id": "ThrowsTrap",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_throws_trap"
+    }
+  },
+  {
+    "Id": "Movement",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_movement_skill"
+    }
+  },
+  {
+    "Id": "DamageOverTime"
+  },
+  {
+    "Id": "Triggered"
+  },
+  {
+    "Id": "Vaal",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_vaal_skill"
+    }
+  },
+  {
+    "Id": "Aura",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_is_aura_skill"
+    }
+  },
+  {
+    "Id": "CanTargetUnusableCorpse"
+  },
+  {
+    "Id": "RangedAttack"
+  },
+  {
+    "Id": "Chaos",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_chaos_skill"
+    }
+  },
+  {
+    "Id": "FixedSpeedProjectile"
+  },
+  {
+    "Id": "ThresholdJewelArea"
+  },
+  {
+    "Id": "ThresholdJewelProjectile"
+  },
+  {
+    "Id": "ThresholdJewelDuration"
+  },
+  {
+    "Id": "ThresholdJewelRangedAttack"
+  },
+  {
+    "Id": "Channel",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_channelled"
+    }
+  },
+  {
+    "Id": "DegenOnlySpellDamage"
+  },
+  {
+    "Id": "InbuiltTrigger"
+  },
+  {
+    "Id": "Golem"
+  },
+  {
+    "Id": "Herald",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_herald_skill"
+    }
+  },
+  {
+    "Id": "AuraAffectsEnemies"
+  },
+  {
+    "Id": "NoRuthless"
+  },
+  {
+    "Id": "ThresholdJewelSpellDamage"
+  },
+  {
+    "Id": "Cascadable"
+  },
+  {
+    "Id": "ProjectilesFromUser"
+  },
+  {
+    "Id": "MirageArcherCanUse"
+  },
+  {
+    "Id": "ProjectileSpiral"
+  },
+  {
+    "Id": "SingleMainProjectile"
+  },
+  {
+    "Id": "MinionsPersistWhenSkillRemoved"
+  },
+  {
+    "Id": "ProjectileNumber",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_projectile_skill"
+    }
+  },
+  {
+    "Id": "Warcry",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "is_warcry"
+    }
+  },
+  {
+    "Id": "Instant",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_is_instant"
+    }
+  },
+  {
+    "Id": "Brand",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_brand_skill"
+    }
+  },
+  {
+    "Id": "TargetsDestructibleCorpses"
+  },
+  {
+    "Id": "NonHitChill"
+  },
+  {
+    "Id": "ChillingArea"
+  },
+  {
+    "Id": "AppliesCurse",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_curse"
+    }
+  },
+  {
+    "Id": "Barrageable"
+  },
+  {
+    "Id": "AuraDuration"
+  },
+  {
+    "Id": "AreaSpell"
+  },
+  {
+    "Id": "OR"
+  },
+  {
+    "Id": "AND"
+  },
+  {
+    "Id": "NOT"
+  },
+  {
+    "Id": "AppliesMaim"
+  },
+  {
+    "Id": "CreatesMinion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_creates_minions"
+    }
+  },
+  {
+    "Id": "Guard",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_guard_skill"
+    }
+  },
+  {
+    "Id": "Travel",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_travel_skill"
+    }
+  },
+  {
+    "Id": "Blink"
+  },
+  {
+    "Id": "CanHaveBlessing"
+  },
+  {
+    "Id": "ProjectilesNotFromUser"
+  },
+  {
+    "Id": "AttackInPlace"
+  },
+  {
+    "Id": "AttackInPlaceIsDefault"
+  },
+  {
+    "Id": "Nova",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_nova_skill"
+    }
+  },
+  {
+    "Id": "InstantNoRepeatWhenHeld"
+  },
+  {
+    "Id": "InstantShiftAttackForLeftMouse"
+  },
+  {
+    "Id": "AuraNotOnCaster",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_aura_not_applied_on_caster"
+    }
+  },
+  {
+    "Id": "Banner",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_banner_skill"
+    }
+  },
+  {
+    "Id": "Rain",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_rain_skill"
+    }
+  },
+  {
+    "Id": "Cooldown"
+  },
+  {
+    "Id": "ThresholdJewelChaining"
+  },
+  {
+    "Id": "Slam",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_slam_skill"
+    }
+  },
+  {
+    "Id": "NonRepeatable"
+  },
+  {
+    "Id": "UsedByTotem"
+  },
+  {
+    "Id": "Steel",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_steel_skill"
+    }
+  },
+  {
+    "Id": "Hex",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_hex_skill"
+    }
+  },
+  {
+    "Id": "Mark",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_mark_skill"
+    }
+  },
+  {
+    "Id": "Aegis",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_aegis_skill"
+    }
+  },
+  {
+    "Id": "Orb",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_orb"
+    }
+  },
+  {
+    "Id": "KillNoDamageModifiers"
+  },
+  {
+    "Id": "RandomElement",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_random_element_skill"
+    }
+  },
+  {
+    "Id": "Arcane"
+  },
+  {
+    "Id": "FixedCastTime"
+  },
+  {
+    "Id": "RequiresOffHandNotWeapon"
+  },
+  {
+    "Id": "Link",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_link_skill"
+    }
+  },
+  {
+    "Id": "Blessing",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_blessing_skill"
+    }
+  },
+  {
+    "Id": "DynamicCooldown"
+  },
+  {
+    "Id": "Microtransaction"
+  },
+  {
+    "Id": "OwnerCannotUse"
+  },
+  {
+    "Id": "ProjectilesNumberModifiersNotApplied"
+  },
+  {
+    "Id": "TotemsAreBallistae"
+  },
+  {
+    "Id": "SkillGrantedBySupport",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_granted_by_support"
+    }
+  },
+  {
+    "Id": "CrossbowSkill",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_crossbow_skill"
+    }
+  },
+  {
+    "Id": "CrossbowAmmoSkill",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_crossbow_ammo_skill"
+    }
+  },
+  {
+    "Id": "UseGlobalStats"
+  },
+  {
+    "Id": "OngoingSkill"
+  },
+  {
+    "Id": "UsableWhileShapeshifted",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "usable_while_shapeshifted"
+    }
+  },
+  {
+    "Id": "Meta",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_meta"
+    }
+  },
+  {
+    "Id": "Bear",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_bear_skill"
+    }
+  },
+  {
+    "Id": "Wolf",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_wolf_skill"
+    }
+  },
+  {
+    "Id": "Invokable",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_invokable"
+    }
+  },
+  {
+    "Id": "CreatesSkeletonMinion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_creates_skeleton_minions"
+    }
+  },
+  {
+    "Id": "CreatesUndeadMinion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_creates_undead_minions"
+    }
+  },
+  {
+    "Id": "CreatesDemonMinion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_creates_demon_minions"
+    }
+  },
+  {
+    "Id": "CommandsMinions"
+  },
+  {
+    "Id": "ReservesManually"
+  },
+  {
+    "Id": "ConsumesCharges",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_consumes_charges"
+    }
+  },
+  {
+    "Id": "SupportedByHourglass"
+  },
+  {
+    "Id": "SupportedByBreachlordsAmalgam"
+  },
+  {
+    "Id": "ConsumesFullyBrokenArmour"
+  },
+  {
+    "Id": "SkillConsumesFreeze"
+  },
+  {
+    "Id": "SkillConsumesIgnite"
+  },
+  {
+    "Id": "SkillConsumesShock"
+  },
+  {
+    "Id": "Wall"
+  },
+  {
+    "Id": "Persistent",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_persistent"
+    }
+  },
+  {
+    "Id": "UsableWhileMoving"
+  },
+  {
+    "Id": "CanBecomeArrowRain"
+  },
+  {
+    "Id": "MultipleReservation"
+  },
+  {
+    "Id": "SupportedByElementalDischarge"
+  },
+  {
+    "Id": "Limit"
+  },
+  {
+    "Id": "Singlular"
+  },
+  {
+    "Id": "GeneratesCharges"
+  },
+  {
+    "Id": "EmpowersOtherSkill",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_empowers_other_skills"
+    }
+  },
+  {
+    "Id": "PerformsFinalStrike",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_final_strike_skill"
+    }
+  },
+  {
+    "Id": "PerfectTiming",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_perfect_timing_skill"
+    }
+  },
+  {
+    "Id": "Sustained"
+  },
+  {
+    "Id": "ComboStacking",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_combo_stacking"
+    }
+  },
+  {
+    "Id": "SupportedByComboFinisher"
+  },
+  {
+    "Id": "Offering",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_offering_skill"
+    }
+  },
+  {
+    "Id": "Retaliation"
+  },
+  {
+    "Id": "Shapeshift",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_shapeshift_skill"
+    }
+  },
+  {
+    "Id": "Invocation",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_invocation_skill"
+    }
+  },
+  {
+    "Id": "Grenade",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_grenade_skill"
+    }
+  },
+  {
+    "Id": "NoDualWield"
+  },
+  {
+    "Id": "Jumping"
+  },
+  {
+    "Id": "CannotChain"
+  },
+  {
+    "Id": "CreatesGroundRune"
+  },
+  {
+    "Id": "CreatesFissure",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_fissure_skill"
+    }
+  },
+  {
+    "Id": "NonWeaponAttack",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_non_weapon_attack_skill"
+    }
+  },
+  {
+    "Id": "CreatesGroundEffect"
+  },
+  {
+    "Id": "SupportedByComboMastery"
+  },
+  {
+    "Id": "IceCrystal"
+  },
+  {
+    "Id": "SkillConsumesPowerChargesOnUse"
+  },
+  {
+    "Id": "SkillConsumesFrenzyChargesOnUse"
+  },
+  {
+    "Id": "SkillConsumesEnduranceChargesOnUse"
+  },
+  {
+    "Id": "SupportedByFerocity"
+  },
+  {
+    "Id": "SupportedByPotential"
+  },
+  {
+    "Id": "ProjectileNoCollision"
+  },
+  {
+    "Id": "SupportedByExcise"
+  },
+  {
+    "Id": "SupportedByExpanse"
+  },
+  {
+    "Id": "SupportedByExecrate"
+  },
+  {
+    "Id": "IsBlasphemy"
+  },
+  {
+    "Id": "PersistentShowsCastTime"
+  },
+  {
+    "Id": "GeneratesEnergy"
+  },
+  {
+    "Id": "GeneratesRemnants",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_remnant_skill"
+    }
+  },
+  {
+    "Id": "CommandableMinion"
+  },
+  {
+    "Id": "Bow",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_bow_skill"
+    }
+  },
+  {
+    "Id": "AffectsPresence"
+  },
+  {
+    "Id": "GainsStages"
+  },
+  {
+    "Id": "HasSeals",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_skill_is_sealed_skill"
+    }
+  },
+  {
+    "Id": "SupportedByExpand"
+  },
+  {
+    "Id": "SupportedByUnleash"
+  },
+  {
+    "Id": "SupportedBySalvo"
+  },
+  {
+    "Id": "Spear",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_spear_skill"
+    }
+  },
+  {
+    "Id": "GroundTargetedProjectile"
+  },
+  {
+    "Id": "SupportedByFusillade"
+  },
+  {
+    "Id": "HasUsageCondition"
+  },
+  {
+    "Id": "SupportedByMobileAssault"
+  },
+  {
+    "Id": "UsableWhileMounted",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "base_can_perform_skill_while_mounted"
+    }
+  },
+  {
+    "Id": "Companion"
+  },
+  {
+    "Id": "ConsumesInstillment"
+  },
+  {
+    "Id": "CanCancelActions"
+  },
+  {
+    "Id": "SupportedByUnmoving"
+  },
+  {
+    "Id": "SupportedByCleanse"
+  },
+  {
+    "Id": "Hazard",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_hazard_skill"
+    }
+  },
+  {
+    "Id": "SupportedByRally"
+  },
+  {
+    "Id": "SupportedByFlamepierce"
+  },
+  {
+    "Id": "SupportedByStormchain"
+  },
+  {
+    "Id": "SupportedByFreezefork"
+  },
+  {
+    "Id": "Palm",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_palm_skill"
+    }
+  },
+  {
+    "Id": "CannotSpiritStrike"
+  },
+  {
+    "Id": "SkillConsumesBleeding"
+  },
+  {
+    "Id": "SkillConsumesPoison"
+  },
+  {
+    "Id": "TargetsDestructibleRareCorpses"
+  },
+  {
+    "Id": "SupportedByAncestralAid"
+  },
+  {
+    "Id": "MinionsAreUndamagable"
+  },
+  {
+    "Id": "GeneratesInfusion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_infusion_skill"
+    }
+  },
+  {
+    "Id": "SkillConsumesParried"
+  },
+  {
+    "Id": "DetonatesAfterTime"
+  },
+  {
+    "Id": "NoAttackOrCastTime"
+  },
+  {
+    "Id": "CreatesCompanion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_creates_companions"
+    }
+  },
+  {
+    "Id": "CannotTerrainChain"
+  },
+  {
+    "Id": "SupportedByTumult"
+  },
+  {
+    "Id": "RequiresCharges"
+  },
+  {
+    "Id": "CannotConsumeCharges"
+  },
+  {
+    "Id": "ConsumesRage"
+  },
+  {
+    "Id": "NonDamageArmourBreak"
+  },
+  {
+    "Id": "Necrotic"
+  },
+  {
+    "Id": "Nature"
+  },
+  {
+    "Id": "NoAttackInPlace"
+  },
+  {
+    "Id": "DodgeReplacement"
+  },
+  {
+    "Id": "SupportedByDurationThree"
+  },
+  {
+    "Id": "ToggleSpawnedObjectTargetable_DefaultOn"
+  },
+  {
+    "Id": "ToggleSpawnedObjectTargetable_DefaultOff"
+  },
+  {
+    "Id": "ReserveInAllSets",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_must_reserve_in_all_weapon_sets"
+    }
+  },
+  {
+    "Id": "Unleashable"
+  },
+  {
+    "Id": "CannotCreateJaggedGround"
+  },
+  {
+    "Id": "SingleLevelSkill"
+  },
+  {
+    "Id": "SupportedByZarokh"
+  },
+  {
+    "Id": "ObjectDurability"
+  },
+  {
+    "Id": "Detonator",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_detonator_skill"
+    }
+  },
+  {
+    "Id": "UnlimitedTotems",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "totems_not_limited"
+    }
+  },
+  {
+    "Id": "SupportedByHaemoCrystals"
+  },
+  {
+    "Id": "SupportedByFlamePillar"
+  },
+  {
+    "Id": "CanCreateStoneElementals"
+  },
+  {
+    "Id": "RemnantCannotBeShared"
+  },
+  {
+    "Id": "GamepadDoNotForceSkillAtLocation"
+  },
+  {
+    "Id": "GamepadDeflectable"
+  },
+  {
+    "Id": "GamepadForceAllowInteraction"
+  },
+  {
+    "Id": "Wyvern",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_wyvern_skill"
+    }
+  },
+  {
+    "Id": "Plant",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_plant_skill"
+    }
+  },
+  {
+    "Id": "Wind",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_wind_skill"
+    }
+  },
+  {
+    "Id": "SupportedByHayoxi"
+  },
+  {
+    "Id": "Storm",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_storm_skill"
+    }
+  },
+  {
+    "Id": "DisableUpdateActionLocationAfterRelease",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_disable_update_action_location_after_release"
+    }
+  },
+  {
+    "Id": "InteractsWithElementalGround"
+  },
+  {
+    "Id": "SupportedByNovaProjectiles"
+  },
+  {
+    "Id": "UsedByProxy"
+  },
+  {
+    "Id": "SupportedByEchoingCry"
+  },
+  {
+    "Id": "RequiresBothHands"
+  },
+  {
+    "Id": "SpecialAncestralBoost"
+  },
+  {
+    "Id": "Runic"
+  },
+  {
+    "Id": "AppliesCoating",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_applies_coating"
+    }
+  },
+  {
+    "Id": "ConsumesCoating",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_consumes_coating"
+    }
+  },
+  {
+    "Id": "ReadiedSkill"
+  },
+  {
+    "Id": "RequiresReadiedStance"
+  },
+  {
+    "Id": "ActiveBlock",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_actively_blocks"
+    }
+  },
+  {
+    "Id": "EntersReadiedStance"
+  },
+  {
+    "Id": "ReadiedStance"
+  },
+  {
+    "Id": "SupportedByVruunsInevitablity"
+  },
+  {
+    "Id": "SupportedByTulsAvalanche"
+  },
+  {
+    "Id": "IndeterminateEmpowermentAmount"
+  },
+  {
+    "Id": "GamepadDoNotChannelSkillAtLocation"
+  },
+  {
+    "Id": "AffectedByCooldownRate"
+  },
+  {
+    "Id": "AffectedByMinionDuration"
+  },
+  {
+    "Id": "UsedByClone"
+  },
+  {
+    "Id": "SupportedByAncestralWarriorTotem"
+  },
+  {
+    "Id": "SupportedBySpellTotem"
+  },
+  {
+    "Id": "SupportedByBallistaTotem"
+  },
+  {
+    "Id": "SupportedByMortarTotem"
+  },
+  {
+    "Id": "SupportedByFeralInvocation"
+  },
+  {
+    "Id": "SupportedByDarkInvocation"
+  },
+  {
+    "Id": "SupportedByMirageArcher"
+  },
+  {
+    "Id": "SupportedByMirageDeadeye"
+  },
+  {
+    "Id": "SupportedByHollowForm"
+  },
+  {
+    "Id": "SupportedByAnimusSplinters"
+  },
+  {
+    "Id": "HasNoCost"
+  },
+  {
+    "Id": "SupportedByBattershout"
+  },
+  {
+    "Id": "SupportedByRuneforgedBlades"
+  },
+  {
+    "Id": "SupportedByExploitWeakness"
+  },
+  {
+    "Id": "SupportedByDrainedAilment"
+  },
+  {
+    "Id": "SkillConsumesDazed"
+  },
+  {
+    "Id": "SupportedByDazzle"
+  },
+  {
+    "Id": "SupportedByFrostfire"
+  },
+  {
+    "Id": "SupportedByBitingFrost"
+  },
+  {
+    "Id": "SupportedByJaggedGround"
+  },
+  {
+    "Id": "SupportedByAbidingHex"
+  },
+  {
+    "Id": "SupportedByFrenziedRiposte"
+  },
+  {
+    "Id": "SupportedByCreepingChill"
+  },
+  {
+    "Id": "SupportedByDemonMagus"
+  },
+  {
+    "Id": "CannotHaveCooldown"
+  },
+  {
+    "Id": "CannotHaveUsageCondition"
+  },
+  {
+    "Id": "OnlyGrantedFromOffhand"
+  },
+  {
+    "Id": "CreatesSandDisk"
+  },
+  {
+    "Id": "KillingBlowsSliceEnemies"
+  },
+  {
+    "Id": "AppliesWindBlades"
+  },
+  {
+    "Id": "AppliesParried"
+  },
+  {
+    "Id": "AppliesDecay"
+  },
+  {
+    "Id": "CanGainGlory"
+  },
+  {
+    "Id": "CreatesBuriedBlades"
+  },
+  {
+    "Id": "BuriedBlade",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "is_buried_blade_skill"
+    }
+  },
+  {
+    "Id": "Fragment",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_fragment_skill"
+    }
+  },
+  {
+    "Id": "IceFragment",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_ice_fragment_skill"
+    }
+  },
+  {
+    "Id": "OverchannelSkill"
+  },
+  {
+    "Id": "GrantsStealth",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_grants_stealth"
+    }
+  },
+  {
+    "Id": "DoesNotBreakStealth",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_does_not_break_stealth"
+    }
+  },
+  {
+    "Id": "TicksCooldownInStealth",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_ticks_cooldown_in_stealth"
+    }
+  },
+  {
+    "Id": "Bone",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_bone_skill"
+    }
+  },
+  {
+    "Id": "ChannelSkillCanRequeue"
+  },
+  {
+    "Id": "CreatesShades",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_creates_shades"
+    }
+  },
+  {
+    "Id": "CreatesPackCompanion",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_creates_pack_companions"
+    }
+  },
+  {
+    "Id": "UsedByDemonShade"
+  },
+  {
+    "Id": "SupportedByMeginordLineage"
+  },
+  {
+    "Id": "SupportedByArmourImplosion"
+  },
+  {
+    "Id": "NotUsedByDuplicants"
+  },
+  {
+    "Id": "SupportedByDeadRinger"
+  },
+  {
+    "Id": "SupportedBySoleraisSpite"
+  },
+  {
+    "Id": "SupportedByBrutusBrain"
+  },
+  {
+    "Id": "ConsumesInfusion"
+  },
+  {
+    "Id": "CreatesGasCloud"
+  },
+  {
+    "Id": "IsTempestBell"
+  },
+  {
+    "Id": "Merging",
+    "FlagStat": {
+      "TableName": "Stats",
+      "Id": "skill_is_merging"
+    }
+  }
+]

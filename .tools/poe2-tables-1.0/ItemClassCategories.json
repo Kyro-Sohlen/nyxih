@@ -1,0 +1,314 @@
+[
+  {
+    "Id": "Flask",
+    "Text": "[Flask]"
+  },
+  {
+    "Id": "One Hand Mace",
+    "Text": "[Mace|One Hand Mace]"
+  },
+  {
+    "Id": "One Hand Sword",
+    "Text": "[Sword|One Hand Sword]"
+  },
+  {
+    "Id": "Dagger",
+    "Text": "[Dagger]"
+  },
+  {
+    "Id": "Staff",
+    "Text": "[Staff]"
+  },
+  {
+    "Id": "Warstaff",
+    "Text": "[Quarterstaff]"
+  },
+  {
+    "Id": "Currency",
+    "Text": "Currency"
+  },
+  {
+    "Id": "Amulet",
+    "Text": "Amulet"
+  },
+  {
+    "Id": "Ring",
+    "Text": "Ring"
+  },
+  {
+    "Id": "Claw",
+    "Text": "[Claw]"
+  },
+  {
+    "Id": "Wand",
+    "Text": "[Wand]"
+  },
+  {
+    "Id": "One Hand Axe",
+    "Text": "[Axe|One Hand Axe]"
+  },
+  {
+    "Id": "Bow",
+    "Text": "[Bow]"
+  },
+  {
+    "Id": "Two Hand Sword",
+    "Text": "[Sword|Two Hand Sword]"
+  },
+  {
+    "Id": "Two Hand Axe",
+    "Text": "[Axe|Two Hand Axe]"
+  },
+  {
+    "Id": "Two Hand Mace",
+    "Text": "[Mace|Two Hand Mace]"
+  },
+  {
+    "Id": "Active Skill Gem",
+    "Text": "Skill Gem"
+  },
+  {
+    "Id": "Support Skill Gem",
+    "Text": "Support Gem"
+  },
+  {
+    "Id": "Quiver",
+    "Text": "[Quiver]"
+  },
+  {
+    "Id": "Belt",
+    "Text": "Belt"
+  },
+  {
+    "Id": "Gloves",
+    "Text": "Gloves"
+  },
+  {
+    "Id": "Boots",
+    "Text": "Boots"
+  },
+  {
+    "Id": "Body Armour",
+    "Text": "Body Armour"
+  },
+  {
+    "Id": "Helmet",
+    "Text": "Helmet"
+  },
+  {
+    "Id": "Shield",
+    "Text": "[TowerShield|Tower Shield]"
+  },
+  {
+    "Id": "Targe",
+    "Text": "[Targe]"
+  },
+  {
+    "Id": "CrestShield",
+    "Text": "[CrestShield|Crest Shield]"
+  },
+  {
+    "Id": "QuestItem",
+    "Text": "[QuestItem|Quest Item]"
+  },
+  {
+    "Id": "Map",
+    "Text": "Waystone"
+  },
+  {
+    "Id": "FishingRod",
+    "Text": "Fishing Rod"
+  },
+  {
+    "Id": "MapFragment",
+    "Text": "Map Fragment"
+  },
+  {
+    "Id": "Jewel",
+    "Text": "[Jewel]"
+  },
+  {
+    "Id": "DivinationCard",
+    "Text": "Divination Card"
+  },
+  {
+    "Id": "LabyrinthItem",
+    "Text": "Labyrinth Key"
+  },
+  {
+    "Id": "LabyrinthTrinket",
+    "Text": "Labyrinth Trinket"
+  },
+  {
+    "Id": "MiscMapItem",
+    "Text": ""
+  },
+  {
+    "Id": "Leaguestone",
+    "Text": "Leaguestone"
+  },
+  {
+    "Id": "PantheonSoul",
+    "Text": "Captured Soul"
+  },
+  {
+    "Id": "UniqueFragment",
+    "Text": "Unique Piece"
+  },
+  {
+    "Id": "AbyssJewel",
+    "Text": "Abyss Jewel"
+  },
+  {
+    "Id": "IncursionItem",
+    "Text": "Incursion Item"
+  },
+  {
+    "Id": "DelveSocketableCurrency",
+    "Text": "Resonator"
+  },
+  {
+    "Id": "Incubator",
+    "Text": "Incubator"
+  },
+  {
+    "Id": "AtlasUpgradeItem",
+    "Text": "Watchstone"
+  },
+  {
+    "Id": "HeistContract",
+    "Text": "Contract"
+  },
+  {
+    "Id": "HeistEquipmentWeapon",
+    "Text": "Heist Gear"
+  },
+  {
+    "Id": "HeistEquipmentTool",
+    "Text": "Heist Tool"
+  },
+  {
+    "Id": "HeistEquipmentUtility",
+    "Text": "Heist Cloak"
+  },
+  {
+    "Id": "HeistEquipmentReward",
+    "Text": "Heist Brooch"
+  },
+  {
+    "Id": "HeistBlueprint",
+    "Text": "Blueprint"
+  },
+  {
+    "Id": "Trinket",
+    "Text": "Trinket"
+  },
+  {
+    "Id": "HeistObjective",
+    "Text": "Heist Target"
+  },
+  {
+    "Id": "ExpeditionLogbook",
+    "Text": "Expedition Logbook"
+  },
+  {
+    "Id": "InstanceLocalItem",
+    "Text": "Instance Local Item"
+  },
+  {
+    "Id": "SentinelDrone",
+    "Text": "Sentinel Drone"
+  },
+  {
+    "Id": "Relic",
+    "Text": "Relic"
+  },
+  {
+    "Id": "MemoryLine",
+    "Text": "Memory"
+  },
+  {
+    "Id": "Breachstone",
+    "Text": "Breachstone"
+  },
+  {
+    "Id": "VaultKey",
+    "Text": "Vault Key"
+  },
+  {
+    "Id": "Spear",
+    "Text": "[Spear]"
+  },
+  {
+    "Id": "Crossbow",
+    "Text": "[Crossbow]"
+  },
+  {
+    "Id": "Focus",
+    "Text": "[Focus]"
+  },
+  {
+    "Id": "Flail",
+    "Text": "[Flail]"
+  },
+  {
+    "Id": "Sceptre",
+    "Text": "[Sceptre]"
+  },
+  {
+    "Id": "Buckler",
+    "Text": "[Buckler]"
+  },
+  {
+    "Id": "TrapTool",
+    "Text": "[Trap]"
+  },
+  {
+    "Id": "MetaSkillGem",
+    "Text": ""
+  },
+  {
+    "Id": "UncutSkillGem",
+    "Text": ""
+  },
+  {
+    "Id": "Unarmed",
+    "Text": "[Unarmed]"
+  },
+  {
+    "Id": "SoulCore",
+    "Text": "[Augment]"
+  },
+  {
+    "Id": "TowerAugment",
+    "Text": "Tablet"
+  },
+  {
+    "Id": "Charm",
+    "Text": "Charm"
+  },
+  {
+    "Id": "Omen",
+    "Text": "Omen"
+  },
+  {
+    "Id": "PinnacleKey",
+    "Text": "Pinnacle Key"
+  },
+  {
+    "Id": "Talisman",
+    "Text": "[Talisman]"
+  },
+  {
+    "Id": "IncursionLimb",
+    "Text": "Transcendent Limb"
+  },
+  {
+    "Id": "BrequelFruit",
+    "Text": "Wombgift"
+  },
+  {
+    "Id": "AssassinCoin",
+    "Text": "[AssassinCoin|Coin]"
+  }
+]

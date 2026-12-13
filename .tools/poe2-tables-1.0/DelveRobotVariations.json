@@ -1,0 +1,32 @@
+[
+  {
+    "Id": "Default",
+    "AOFile": "Metadata/Terrain/Leagues/Delve/Objects/DelveRobot.ao",
+    "Joint": [
+      "rear_axle_jntBnd"
+    ],
+    "Pet": {
+      "TableName": "Pet",
+      "Id": "Metadata/Pet/XiaoTianHoundPet/XiaoTianHoundPet"
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "GhostCrawler"
+    }
+  },
+  {
+    "Id": "DelveBear",
+    "AOFile": "Metadata/Pet/Bear/DelveBear.ao",
+    "Joint": [
+      "rope_attachment"
+    ],
+    "Pet": {
+      "TableName": "Pet",
+      "Id": "Metadata/Pet/Bear/DelveBear"
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Id": "GhostBear"
+    }
+  }
+]

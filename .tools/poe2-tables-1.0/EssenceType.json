@@ -1,0 +1,227 @@
+[
+  {
+    "Id": "Hatred",
+    "EssenceType": 1,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Hatred"
+    }
+  },
+  {
+    "Id": "Woe",
+    "EssenceType": 1,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Woe"
+    }
+  },
+  {
+    "Id": "Greed",
+    "EssenceType": 1,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Greed"
+    }
+  },
+  {
+    "Id": "Contempt",
+    "EssenceType": 1,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Contempt"
+    }
+  },
+  {
+    "Id": "Sorrow",
+    "EssenceType": 2,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Sorrow"
+    }
+  },
+  {
+    "Id": "Anger",
+    "EssenceType": 2,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Anger"
+    }
+  },
+  {
+    "Id": "Torment",
+    "EssenceType": 2,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Torment"
+    }
+  },
+  {
+    "Id": "Fear",
+    "EssenceType": 2,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Fear"
+    }
+  },
+  {
+    "Id": "Suffering",
+    "EssenceType": 3,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Suffering"
+    }
+  },
+  {
+    "Id": "Rage",
+    "EssenceType": 3,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Rage"
+    }
+  },
+  {
+    "Id": "Wrath",
+    "EssenceType": 3,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Wrath"
+    }
+  },
+  {
+    "Id": "Doubt",
+    "EssenceType": 3,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Doubt"
+    }
+  },
+  {
+    "Id": "Anguish",
+    "EssenceType": 4,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Anguish"
+    }
+  },
+  {
+    "Id": "Loathing",
+    "EssenceType": 4,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Loathing"
+    }
+  },
+  {
+    "Id": "Spite",
+    "EssenceType": 4,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Spite"
+    }
+  },
+  {
+    "Id": "Zeal",
+    "EssenceType": 4,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Zeal"
+    }
+  },
+  {
+    "Id": "Misery",
+    "EssenceType": 5,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Misery"
+    }
+  },
+  {
+    "Id": "Dread",
+    "EssenceType": 5,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Dread"
+    }
+  },
+  {
+    "Id": "Scorn",
+    "EssenceType": 5,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Scorn"
+    }
+  },
+  {
+    "Id": "Envy",
+    "EssenceType": 5,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Envy"
+    }
+  },
+  {
+    "Id": "Hysteria",
+    "EssenceType": 6,
+    "IsCorruptedEssence": true,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Hysteria"
+    }
+  },
+  {
+    "Id": "Insanity",
+    "EssenceType": 6,
+    "IsCorruptedEssence": true,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Insanity"
+    }
+  },
+  {
+    "Id": "Horror",
+    "EssenceType": 6,
+    "IsCorruptedEssence": true,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Horror"
+    }
+  },
+  {
+    "Id": "Delirium",
+    "EssenceType": 6,
+    "IsCorruptedEssence": true,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Essence of Delerium"
+    }
+  },
+  {
+    "Id": "NotEssence",
+    "EssenceType": 0,
+    "IsCorruptedEssence": false,
+    "WordsKey": {
+      "TableName": "Words",
+      "Id": "Remnant of Corruption"
+    }
+  }
+]

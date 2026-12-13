@@ -1,0 +1,79 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyAfflictionFragment"
+    },
+    "_1": 2
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyRitualBossFragment"
+    },
+    "_1": 1
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/BreachAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/ExpeditionAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/DeliriumAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/RitualAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/GenericAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/MapBossAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragment"
+    },
+    "_1": 0
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/AbyssAugment"
+    },
+    "_1": 3
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/IncursionAugment"
+    },
+    "_1": 3
+  }
+]

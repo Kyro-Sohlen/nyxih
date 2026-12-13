@@ -1,0 +1,65 @@
+[
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTestCharacterPortrait"
+    },
+    "_1": 1
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTestCharacterPortrait2"
+    },
+    "_1": 2
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait1"
+    },
+    "_1": 3
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait2"
+    },
+    "_1": 4
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait3"
+    },
+    "_1": 5
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait4"
+    },
+    "_1": 6
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait5"
+    },
+    "_1": 7
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait6"
+    },
+    "_1": 8
+  },
+  {
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTencentCharacterPortrait7"
+    },
+    "_1": 9
+  }
+]

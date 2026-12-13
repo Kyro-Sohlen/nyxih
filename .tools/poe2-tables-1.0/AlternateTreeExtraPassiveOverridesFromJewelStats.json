@@ -1,0 +1,302 @@
+[
+  {
+    "Id": "abyss_notable_override_1",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_1"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_2",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_2"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_3",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_3"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_4",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_4"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_5",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_5"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_6",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_6"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_7",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_7"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_8",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_8"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_9",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_9"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_10",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_10"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_11",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_11"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_12",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_12"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_13",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_13"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_14",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_14"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_15",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_15"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_16",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_16"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_17",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_17"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_18",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_18"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_19",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_19"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_20",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_20"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_21",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_21"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_22",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_22"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_23",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_23"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_24",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_24"
+    }
+  },
+  {
+    "Id": "abyss_notable_override_25",
+    "RadiusArt": {
+      "TableName": "PassiveJewelRadiiArt",
+      "Id": "Abyss"
+    },
+    "_2": 3,
+    "PassiveSkill": {
+      "TableName": "PassiveSkills",
+      "Id": "AbyssJewelHistoricOverrideNotable_T_T_25"
+    }
+  }
+]

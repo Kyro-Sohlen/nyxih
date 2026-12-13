@@ -1,0 +1,2207 @@
+[
+  {
+    "Id": "MicrotransactionBreachHandOnKill",
+    "_1": "",
+    "Script1": "Delay( 1.75,\r\n{\r\n    AddEffectPack( \"Metadata/Effects/Microtransactions/Misc/rare_unique_kill/breach/epks/corpse_dragged_down.epk\" );\r\n} );",
+    "Script2": "Delay( 1.0,\r\n{\r\n  PlayEffect( \"Metadata/Effects/Microtransactions/Misc/rare_unique_kill/breach/breachhole.ao\", scale:0.65 );\r\n} );",
+    "EffectPack": [],
+    "MiscObject": [],
+    "CorpseSinkVariation": {
+      "TableName": "CorpseSinkVariations",
+      "Id": "MtxBreachHandOnKill"
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionSkySwordOnKill",
+    "_1": "Delay(0.3, {PauseAnimation();}); Delay(2.3, {ResumeAnimation();});",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXSkywardSwordStun"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "SkywardSwordOnKill"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionBirdsOnRareKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXBirdsOnRareMonsterKill"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "BirdDispersionOnKill"
+      ]
+    },
+    "CorpseSinkVariation": {
+      "TableName": "CorpseSinkVariations",
+      "Id": "MtxUndertakerAmulet"
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionMoltenLiquifyOnKill",
+    "_1": "",
+    "Script1": "SetCurrentAnimationSpeed(0.02);",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXMoltenLiquifyOnKill"
+      ]
+    },
+    "MiscObject": [],
+    "CorpseSinkVariation": {
+      "TableName": "CorpseSinkVariations",
+      "Id": "MtxMagmaSlag"
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXMagmaSlagPool"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionBloodAndGoreOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXBloodAndGoreOnKill"
+      ]
+    },
+    "MiscObject": [],
+    "CorpseSinkVariation": {
+      "TableName": "CorpseSinkVariations",
+      "Id": "MtxBloodAndGore"
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXBloodAndGoreHole"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "RaijuScourgeLightningOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXRaijuScourgeLightningStrike",
+        "MTXRaijuScourgeLightningStrike",
+        "MTXRaijuScourgeLightningStrike",
+        "MTXRaijuScourgeLightningStrike",
+        "MTXRaijuScourgeLightningStrike"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 1,
+    "_12": 7,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionCordycepBowOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxCordycepBowOnKill",
+        "MtxCordycepBowOnBigKill"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 2,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2000,
+    "_19": false
+  },
+  {
+    "Id": "MtxIonCannonOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MtxIonCannonOnKill"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 2000,
+    "_19": false
+  },
+  {
+    "Id": "MtxExplodingHeart",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MtxExplodingHeart"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 1000,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionHokoRareFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionHokoRareFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MTXCrabArmourCrabsOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MTXCrabArmourCrabsOnKillNimble",
+        "MTXCrabArmourCrabsOnKillKelp",
+        "MTXCrabArmourCrabsOnKillKelpBleached",
+        "MTXCrabArmourCrabsOnKillCoconut"
+      ]
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXCrabSplashOnKill"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionChaosOrbFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionChaosOrbFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionExaltedOrbFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionExaltedOrbFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionVaalOrbFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionVaalOrbFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionMirrorFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionMirrorFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "DivineArtilleryStrikeRareOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxDivineArtilleryFadeOut"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDivineArtilleryStrike"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 3.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "LocustOnKillEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxLocustOnKillFadeOut"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDragonFireOnKill",
+    "_1": "",
+    "Script1": "Delay( 2.15,\r\n{\r\n    AddEffectPack( \"Metadata/Effects/Microtransactions/on_kill/Dragon_Fire/epk/disintegrate_down.epk\", 1.5 );\r\n\tDelay( 1.5,\r\n\t{\r\n\t\tHideAllMeshSegments();\r\n\t} );\r\n} );",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionDragonObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 600,
+    "_19": true
+  },
+  {
+    "Id": "MicrotransactionGuillotineExecutioner",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionGuillotineExecutioner"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionBreachClap",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxBreachClapCorpseFade"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionBreachClap"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.2,
+    "_16": false,
+    "_17": 1100,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionEmpoweredBreachlordMantraofDestruction",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionEmpoweredBreachlordMantraofDestruction"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionHusbandWife",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxHusbandWifeFinisher"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionHusbandWifeFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.5,
+    "_16": false,
+    "_17": 2100,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionQueenofFilth",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxQueenofFilthFinisher"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionQueenofFilthDrop"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.5,
+    "_16": false,
+    "_17": 1500,
+    "_18": 400,
+    "_19": true
+  },
+  {
+    "Id": "MicrotransactionBrambleGhastTentacle",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxBrambleGhastTentacleFinisher"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionBrambleghastSlamFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.25,
+    "_16": false,
+    "_17": 1450,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionKetzuli",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "KetzuliFinisherScorch"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionKetzuli"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 1650,
+    "_18": 400,
+    "_19": true
+  },
+  {
+    "Id": "MicrotransactionCrueltyFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "CorpseSinkVariation": {
+      "TableName": "CorpseSinkVariations",
+      "Id": "MicrotransactionCrueltyFinisher"
+    },
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionCrueltyRareFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 0.75,
+    "_16": false,
+    "_17": 0,
+    "_18": 0,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionIceShatterFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxIceShatterOnKill"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXIceShatterSpike"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionPillarOfFlameOnKill",
+    "_1": "",
+    "Script1": "Delay( 2.00,\r\n{\r\n    AddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/PillarOfFlame/epk/body_burnt_burst.epk', 4.0 );\r\n} );\r\nDelay( 4.00,\r\n{\r\n    AddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/PillarOfFlame/epk/disintegrate_down.epk' );\r\n    AddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/PillarOfFlame/epk/disintegrate_down_idle.epk' );\r\n} );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MtxPillarOfFlameOnKill"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionPillarOfFlameOnKill"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 1000,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDeathSoulstealerFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MicrotransactionDeathSoulstealerFinisher"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionDeathSoulstealerFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 0.9,
+    "_16": false,
+    "_17": 2950,
+    "_18": 400,
+    "_19": true
+  },
+  {
+    "Id": "MicrotransactionBlackHoleOnKill",
+    "_1": "",
+    "Script1": "Delay(0.1, {this.black_hole = FindClosestObject( 'Metadata/Effects/Microtransactions/Misc/uniques/BlackHole/blackhole' ); this.black_hole_position = black_hole.GetPositionValues(  );\r\n\t\tthis.position = this.GetPositionValues(  );\r\n\t\tthis.sopx = black_hole_position[0] - position[0];\r\n\t\tthis.on_kill_black_hole_position += sopx;\r\n\t\tthis.sopy = black_hole_position[1] - position[1];\r\n\t\tthis.on_kill_black_hole_position += sopy;\r\n\t\tthis.sopz = black_hole_position[2] - position[2];\r\n\t\tthis.on_kill_black_hole_position += sopz; });",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MicrotransactionBlackHoleOnKillCollapse"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionBlackholeObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionAnchorOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MicrotransactionAnchorDropMonster"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MTXAnchorDropOnKill"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 0.28,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionSharkAttackOnKill",
+    "_1": "",
+    "Script1": "Delay( 1.13,\r\n{\r\n    AddEffectPack( \"Metadata/Effects/Microtransactions/Misc/rare_unique_kill/shark/epk/chomped_down.epk\", 1.5 );\r\n} );",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionSharkAttackOnKill"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionTentacleConsumeOnKill",
+    "_1": "",
+    "Script1": "Delay( 1.9,\r\n{\r\n    AddEffectPack( \"Metadata/Effects/Microtransactions/Misc/rare_unique_kill/tentacle/epk/chomped_down.epk\", 1.5 );\r\n} );",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionTentacleConsumeOnKill",
+        "MicrotransactionTentacleConsumeOnKill02",
+        "MicrotransactionTentacleConsumeOnKill03",
+        "MicrotransactionTentacleConsumeOnKill04",
+        "MicrotransactionTentacleConsumeOnKill05"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "root"
+    ],
+    "_15": 1.0,
+    "_16": true,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionBlackstarMeteorOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXBlackstarFlatten"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionBlackstarFinisherObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": true
+  },
+  {
+    "Id": "MicrotransactionSulphiteShatterOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXSulphiteFinisher"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionSulphiteFinsherObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionNecroticFlamesOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXNecroticFlamesOnKill"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionNecroticFinisherObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 500,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionAesirZeusLightningOnKill",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXAesirZeusLightningOnKill"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionAesirZeusLightningObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 1600,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionCelestialEmperorOnKill",
+    "_1": "",
+    "Script1": "Delay( 1.7, \r\n    {\r\n  RemoveEffectPack( 'Metadata/Effects/Spells/hit_and_blood/EPKs/corpseState_Blood.epk' );\r\n    } );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXCelestialEmperorOnKill"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionCelestialEmperorFinisherObject"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 1750,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionSandwraithPlayerGEAL",
+    "_1": "",
+    "Script1": "this.bone_storm = GetAttachedAOByType( 'Metadata/Effects/Microtransactions/BodyArmours/CoreMarakethAssassin/bone_tornado.ao' );\r\nthis.bone_storm.controller.SetStateTo( bones, 0 );",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionSandwraithMastodon",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MtxSandwraithMastodonOnKill"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionSoulCoaster",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXSoulCoasterOnKill"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionSoulCoaster"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 1.25,
+    "_16": false,
+    "_17": 1000,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionGhostlyCannons",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionGhostlyCannons"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDoryaniCrashLanding",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MTXDoryanisCrashLanding"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDoryaniCrashLanding"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 1.5,
+    "_16": false,
+    "_17": 1200,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionPhrecianMagistrate",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MicrotransactionPhrecianMagistrate"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionJusticeUniqueFinisher",
+    "_1": "",
+    "Script1": "Delay( 0.1, \r\n    {\r\n        this.finisher = FindClosestObject( 'Metadata/Effects/Microtransactions/on_kill/GoddessOfJustice/GoddessJustice' );\r\n        If( this.finisher.CurrentAnimationIndex() == 0,\r\n        {\r\n\t\t\tDelay( 4.075,\r\n\t\t\t\t{\r\n\t\t\t\t\tRemoveEffectPack( 'Metadata/Effects/Spells/hit_and_blood/EPKs/corpseState_Blood.epk' );\r\n\t\t\t\t\tAddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/GoddessOfJustice/epk/disintegrate_down.epk' );\r\n\t\t\t\t} );\r\n        },\r\n        {\r\n\t\t\tDelay( 3.9,\r\n\t\t\t\t{\r\n\t\t\t\t\tAddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/GoddessOfJustice/epk/corpse_soul.epk' );\r\n\t\t\t\t} );\r\n        } );\r\n    } );",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MtxJusticeFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDoryaniClampFinisher",
+    "_1": "",
+    "Script1": "Delay( 2.5, \r\n    {\r\n\t\tRemoveEffectPack( 'Metadata/Effects/Spells/hit_and_blood/EPKs/corpseState_Blood.epk' );\r\n    } );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DoryaniClampRareFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDoryaniClampFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDoryaniDeviceFinisher",
+    "_1": "",
+    "Script1": "Delay( 1.985, \r\n    {\r\n\t\tRemoveEffectPack( 'Metadata/Effects/Spells/hit_and_blood/EPKs/corpseState_Blood.epk' );\r\n    } );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DoryaniDeviceRareFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDoryaniDeviceFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 1500,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDoryaniFlamethrowerFinisher",
+    "_1": "",
+    "Script1": "Delay( 0.5, \r\n    {\r\n\t\tRemoveEffectPack( 'Metadata/Effects/Spells/hit_and_blood/EPKs/corpseState_Blood.epk' );\r\n    } );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DoryaniFlamethrowerRareFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDoryaniFlamethrowerFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 500,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionDoryaniLaserFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DoryaniLaserRareFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionDoryaniLaserFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "MicrotransactionZodiacDragon",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionZodiacDragon"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 1500,
+    "_19": false
+  },
+  {
+    "Id": "MonarchOfTrathusLionFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "MicrotransactionMonarchOfTrathusLionFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "HandOfXeshtFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "HandOfXeshtFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "PhoenixFireFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "PhoenixFireFinisher"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "PhoenixFireFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 2100,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "PlummetingChandelierFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "PlummetingChandelierFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "GiantCentipedeFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "GiantCentipedeFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "BackttheScrollFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionBacktotheScrollFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "StygianFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "StygianFinisher"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": true
+  },
+  {
+    "Id": "BlackholeFreezeFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "BlackholeFreezeFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "NightLotusFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "NightLotusFinisherEffect"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "NightLotusFinisherEffect"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 400,
+    "_19": false
+  },
+  {
+    "Id": "TheEndFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "MicrotransactionTheEndFinisherEffect"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 1000,
+    "_19": false
+  },
+  {
+    "Id": "PustuleExplodeFinisherEffect",
+    "_1": "",
+    "Script1": "this.AddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/PustuleExplode/epk/corpse_fx.epk' );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "PustuleExplodeFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "PustuleExplodeFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "KaruiDeepwaterFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "KaruiDeepwaterFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 750,
+    "_19": false
+  },
+  {
+    "Id": "TimeRewindFinisherEffect",
+    "_1": "",
+    "Script1": "this.AddEffectPack( 'Metadata/Effects/Microtransactions/on_kill/TimeRewind/epk/Monster_fade.epk' );",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "TimeRewindFinisherEffect"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "TimeRewindFinisherEffect"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "SwordSlashFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "SwordSlashFinisherEffect"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 1000,
+    "_19": false
+  },
+  {
+    "Id": "SharkAttackFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SharkAttackFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 210,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "AbyssalCrystalFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "AbyssalCrystalFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 0,
+    "_19": false
+  },
+  {
+    "Id": "ViridyFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "ViridyFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "BugSwarmFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "BugSwarmFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "EdictOfAshFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "EdictOfAshFinisherEffect"
+      ]
+    },
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Ids": [
+        "EdictOfAshFinisher"
+      ]
+    },
+    "MiscAnimated": [],
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 800,
+    "_19": false
+  },
+  {
+    "Id": "EdictOfTheSpearFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "EdictOfTheSpearFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "CollossalTentacleFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "CollossalTentacleFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "WitchCorpseSlamFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": [],
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "WitchCorpseSlamFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "grp_chest"
+    ],
+    "_15": 1.0,
+    "_16": false,
+    "_17": 0,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "SpiderFinisherEffect",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "SpiderFinisherEffect"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "SpiderFinisherEffect"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [],
+    "_15": 0.0,
+    "_16": false,
+    "_17": 1150,
+    "_18": 500,
+    "_19": false
+  },
+  {
+    "Id": "FrostlichWyvernFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "FrostlichWyvernFinisher"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "FrostlichWyvernFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 2500,
+    "_18": 500,
+    "_19": true
+  },
+  {
+    "Id": "BlightedWyvernFinisher",
+    "_1": "",
+    "Script1": "",
+    "Script2": "",
+    "EffectPack": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "BlightedWyvernFinisher"
+      ]
+    },
+    "MiscObject": [],
+    "MiscAnimated": {
+      "TableName": "MiscAnimated",
+      "Ids": [
+        "BlightedWyvernFinisher"
+      ]
+    },
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": 0,
+    "_12": 0,
+    "_13": 0,
+    "_14": [
+      "frameupper"
+    ],
+    "_15": 2.0,
+    "_16": false,
+    "_17": 2500,
+    "_18": 500,
+    "_19": true
+  }
+]

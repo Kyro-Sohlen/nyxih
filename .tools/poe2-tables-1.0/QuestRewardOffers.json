@@ -1,0 +1,2426 @@
+[
+  {
+    "Id": "TheMiller",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "TheMiller"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2936
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "MudBurrower",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "MudBurrower"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2929
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 100,
+    "_15": 0
+  },
+  {
+    "Id": "TreeOfSouls",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "TreeOfSouls"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "UnaLute",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "UnaLute"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "GraveyardFight",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "GraveyardFight"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3129
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "TheOutcast",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "TheOutcast"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4791
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "TheExecutioner",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "TheExecutioner"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 2994
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "TheIronCount",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "TheIronCount"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3132
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "FindTheSuicideNote",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "FindTheSuicideNote"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "AscentToPower",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "AscentToPower"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4885
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "AscentToPower2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "AscentToPower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "CaravanRescue",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "CaravanRescue"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3704
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 200,
+    "_15": 0
+  },
+  {
+    "Id": "OpenTheDesertGates",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "OpenTheDesertGates"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4778
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "PryTheFlameRuby",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "PryTheFlameRuby"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4568
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 400,
+    "_15": 0
+  },
+  {
+    "Id": "BurnTheWaterGoddess",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "BurnTheWaterGoddess"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4571
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 400,
+    "_15": 0
+  },
+  {
+    "Id": "StealTheMastodonTusks",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "StealTheMastodonTusks"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4573
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 400,
+    "_15": 0
+  },
+  {
+    "Id": "HornOfTheVastiri",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "OpenTheDesertGates"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4KillGoblinBeast",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillGoblinBeast"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4ScourgeSkies",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4ScourgeSkies"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4073
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4KillSiren",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillSiren"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4125
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4KillPrisoner",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillPrisoner"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4131
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4RescueMedicineWoman",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4RescueMedicineWoman"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4DeliriumUnlock",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4DeliriumUnlock"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4DeliriumUnlockEmotions",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4DeliriumUnlockEmotions"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4DeliriumUnlockEmotions2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4DeliriumUnlockEmotions"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 320
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 7500,
+    "_15": 0
+  },
+  {
+    "Id": "JungleDepthsLandmark",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "JungleDepthsLandmark"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4869
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "CleanseTheSnakePit",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "CleanseTheSnakePit"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "CleanseTheSnakePit2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "CleanseTheSnakePit"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 137
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "RaidTheTreasureVault",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "RaidTheTreasureVault"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4864
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 1000,
+    "_15": 0
+  },
+  {
+    "Id": "RaidTheTreasureVault2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "RaidTheTreasureVault"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 139
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "KillTheBogWitch",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "KillTheBogWitch"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3778
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "UltimatumQuestKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Ultimatum"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "SearchForTheVaalRepository",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "SearchForTheVaalRepository"
+    },
+    "_3": 224,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "FindTheSpearPiecesBoatCharter",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "FindTheSpearPieces"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4GenericGemReward1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillGoblinBeast"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4317
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4GenericGemReward2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4ScourgeSkies"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4317
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4GenericGemReward3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillSiren"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4317
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4GenericGemReward4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KillPrisoner"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4317
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act5EstatesRescueTibbsAndTullina",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act5EstatesRescueTibbsAndTullina"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4476
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act5IceCistern",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act5WaterWheel"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act5GladiatorArena",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act5TrarthanGladiator"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act5BlightedCore",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act5BlightedGraveyard"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6328
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act5DenOfPleasure",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act5DenOfPleasure"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4478
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier5",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier6",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier7",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier8",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier9",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier10",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier11",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier12",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier13",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier14",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestlineTier15",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestline"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameUniqueMaps1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameUniqueMaps"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameUniqueMaps2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameUniqueMaps"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameUniqueMaps3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameUniqueMaps"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameUniqueMaps4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameUniqueMaps"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameUniqueMaps5",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameUniqueMaps"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameQuestInvestigateTower",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueDelirium1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium1"
+    },
+    "_3": 4129,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueDelirium2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium1"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitual1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual1"
+    },
+    "_3": 4136,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitual2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual1"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpedition1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition1"
+    },
+    "_3": 4144,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpedition2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition1"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgamePrecursorTower",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgamePrecursorTower"
+    },
+    "_3": 91,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBreachAtlasSkillBooks2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameBreachAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBreachAtlasSkillBooks3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameBreachAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBreachAtlasSkillBooks4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameBreachAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameRitualAtlasSkillBooks2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameRitualAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameRitualAtlasSkillBooks3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameRitualAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameRitualAtlasSkillBooks4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameRitualAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameExpeditionAtlasSkillBooks2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameExpeditionAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameExpeditionAtlasSkillBooks3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameExpeditionAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameExpeditionAtlasSkillBooks4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameExpeditionAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameDeliriumAtlasSkillBooks2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameDeliriumAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameDeliriumAtlasSkillBooks3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameDeliriumAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameDeliriumAtlasSkillBooks4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameDeliriumAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMapBossAtlasSkillBooks1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameMapBossAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMapBossAtlasSkillBooks2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameMapBossAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMapBossAtlasSkillBooks3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameMapBossAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMapBossAtlasSkillBooks4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameMapBossAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMapBossAtlasSkillBooks5",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameMapBossAtlasSkillBooks"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "BlankRuneQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "BlankRuneQuest"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 131
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "GreaterBlankRuneQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "GreaterBlankRuneQuest"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 873
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "BlankRuneQuestConquerors",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "BlankRuneQuestConquerors"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6716
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "HallsOfTheDeadBlankTattoo1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "HallsOfTheDeadBlankTattoo1"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "HallsOfTheDeadBlankTattoo2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "HallsOfTheDeadBlankTattoo2"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "HallsOfTheDeadBlankTattoo3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "HallsOfTheDeadBlankTattoo3"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4SirenPearl",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4SirenPearl"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 283
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Act4KaruiElder",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4KaruiElder"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "AbyssQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "AbyssQuest"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 365
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 100,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueBreach",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueBreach"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueBreachSplinters",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueBreach"
+    },
+    "_3": 4372,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueBreachTablet",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueBreach"
+    },
+    "_3": 4304,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueBreachWombgift",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueBreach"
+    },
+    "_3": 170,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueBreachPinnacleKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueBreach"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "DeliriumEndgameSplinters",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium"
+    },
+    "_3": 4332,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "DeliriumEndgameTablet",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium"
+    },
+    "_3": 643,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "DeliriumEndgameQuestEmotions",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium"
+    },
+    "_3": 647,
+    "_5": true,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "DeliriumEndgameQuestAmulet",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium"
+    },
+    "_3": 648,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "DeliriumEndgameQuestPinnacleKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueDelirium"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Expedition2Act1Verisium",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Expedition2Act1"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 1365
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "Expedition2Act4Verisium",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "Act4TreasureMapExpedition"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 1365
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualEffigy1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualEffigy2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualEffigy3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualEffigy4",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualEffigy5",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionFirstLogbook",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionSecondLogbook",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionThirdLogbook",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionFourthLogbook",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionPinnacleKeyShard",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueExpeditionPinnacleKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueExpedition"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualKingInTheMistsHead",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBurningMonolithKey1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBurningMonolithKey2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameBurningMonolithKey3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMothersoulEggQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameMothersoulEmbryoQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "FarrowGivenInfusedManaRune",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameRuneseekersPursuit"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 5586
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueRitualAudienceWithTheKing",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueRitual"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "EndgameLeagueAbyssPinnacleKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueAbyss"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "A6BeastQuest",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameQuestInvestigateTower"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsAct1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "ConquerorsAct1a"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6541
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsCrimsonIron",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "ConquerorsCrafting"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 6662
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsCraftingWeapon",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "ConquerorsCrafting"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 7128
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 1
+  },
+  {
+    "Id": "ConquerorsPinnacleQuestKey1",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueConquerors"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsPinnacleQuestKey2",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueConquerors"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsPinnacleQuestKey3",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueConquerors"
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsCommanderTutorialMapKey",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueConquerors"
+    },
+    "_3": 5002,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ShadowProsperoOffer",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "ShadowProsperoOffer"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 7101
+    },
+    "_3": 5029,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "ConquerorsPinnacleQuestReward",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "EndgameLeagueConquerors"
+    },
+    "_3": 4853,
+    "_5": false,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 0
+  },
+  {
+    "Id": "A5LumeriusLoot",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "A5LumeriusLoot"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 7185
+    },
+    "_3": 5029,
+    "_5": true,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 1
+  },
+  {
+    "Id": "A6BeastLoot",
+    "QuestKey": {
+      "TableName": "Quest",
+      "Id": "A6BeastLoot"
+    },
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 7186
+    },
+    "_3": 5029,
+    "_5": true,
+    "_6": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_14": 0,
+    "_15": 1
+  }
+]

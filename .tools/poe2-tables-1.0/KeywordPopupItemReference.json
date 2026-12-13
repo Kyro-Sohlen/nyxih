@@ -1,0 +1,2170 @@
+[
+  {
+    "Id": "FracturingOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyFractureRare"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "ExaltedOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare"
+    },
+    "ItemLevel": 5,
+    "_7": false
+  },
+  {
+    "Id": "DivineOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyModValues"
+    },
+    "ItemLevel": 35,
+    "_7": false
+  },
+  {
+    "Id": "ChaosOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare"
+    },
+    "ItemLevel": 12,
+    "_7": false
+  },
+  {
+    "Id": "AnnulmentOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRemoveMod"
+    },
+    "ItemLevel": 35,
+    "_7": false
+  },
+  {
+    "Id": "OrbofChance",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeRandomly"
+    },
+    "ItemLevel": 12,
+    "_7": false
+  },
+  {
+    "Id": "VaalOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorrupt"
+    },
+    "ItemLevel": 35,
+    "_7": false
+  },
+  {
+    "Id": "RegalOrb",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+    },
+    "ItemLevel": 5,
+    "_7": false
+  },
+  {
+    "Id": "GemcuttersPrism",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGemQuality"
+    },
+    "ItemLevel": 12,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfTransmutation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfAugmentation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfAugmentationGreater",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic2"
+    },
+    "ItemLevel": 46,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfTransmutationGreater",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic2"
+    },
+    "ItemLevel": 46,
+    "_7": false
+  },
+  {
+    "Id": "ChaosOrbGreater",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare2"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "RegalOrbGreater",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "ExaltedOrbGreater",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare2"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfAugmentationPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToMagic3"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfTransmutationPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToMagic3"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "ChaosOrbPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRare3"
+    },
+    "ItemLevel": 79,
+    "_7": false
+  },
+  {
+    "Id": "RegalOrbPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare3"
+    },
+    "ItemLevel": 79,
+    "_7": false
+  },
+  {
+    "Id": "ExaltedOrbPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddModToRare3"
+    },
+    "ItemLevel": 79,
+    "_7": false
+  },
+  {
+    "Id": "JewellersOrbPerfect",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAddSkillGemSocket5"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier1"
+    },
+    "ItemLevel": 58,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier2"
+    },
+    "ItemLevel": 66,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier3"
+    },
+    "ItemLevel": 67,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier4",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier4"
+    },
+    "ItemLevel": 68,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier5",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier5"
+    },
+    "ItemLevel": 69,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier6",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier6"
+    },
+    "ItemLevel": 70,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier7",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier7"
+    },
+    "ItemLevel": 71,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier8",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier8"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier9",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier9"
+    },
+    "ItemLevel": 73,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier10",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier10"
+    },
+    "ItemLevel": 74,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier11",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier11"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier12",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier12"
+    },
+    "ItemLevel": 76,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier13",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier13"
+    },
+    "ItemLevel": 77,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier14",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier14"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier15",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier15"
+    },
+    "ItemLevel": 79,
+    "_7": false
+  },
+  {
+    "Id": "MapKeyTier16",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Maps/MapKeyTier16"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "GenericAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/GenericAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "MapBossAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/MapBossAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "MegalomaniacUnique",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelDiamond"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Megalomaniac"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueJewel4"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueJewel4"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 20,
+    "_7": false
+  },
+  {
+    "Id": "DeliriumSplinter",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyAfflictionShard"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "UniqueMageblood",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBelt10"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Mageblood"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueBelt24"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueBelt24"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 54,
+    "_7": false
+  },
+  {
+    "Id": "EndgameDistilledEmotion1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "EndgameDistilledEmotion2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "EndgameDistilledEmotion3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "BreachFruitCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Brequel/FruitCurrency"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachFruitAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Brequel/FruitAmulet"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachFruitBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Brequel/FruitBelt"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachFruitRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Brequel/FruitRing"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachFruitBreachstone",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Brequel/FruitBreachstone"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "BreachVruunHead",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/BreachVruunHead"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourRingLake1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingLake1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourRingLake2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingLake2"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourRingLake3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingLake3"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourRingLake4",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingLake4"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourAmuletLake1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletLake1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourAmuletLake2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletLake2"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourAmuletLake3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletLake3"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourAmuletLake4",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletLake4"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "CurrencyCorruptedEssenceBreach",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PinnacleKey1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Pinnacle/PinnacleKey1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PinnacleKey2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Pinnacle/PinnacleKey2"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PinnacleKey3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Pinnacle/PinnacleKey3"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "RitualPinnacleEffigyPiece",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OmenGreaterAnnulment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "OmenAmelioration",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OmenWhittling",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "OmenSinistralErasure",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosPrefix"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenDextralErasure",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChaosSuffix"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenCorruption",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OmenSinistralExaltation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OmenDextralExaltation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OmenSinistralAnnulment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenDextralAnnulment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenBlessed",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenChance",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnChanceNotDestroy"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "OmenSanctification",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnDivineSanctify"
+    },
+    "ItemLevel": 80,
+    "_7": false
+  },
+  {
+    "Id": "OmenDextralCrystallisation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "OmenSinistralCrystallisation",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix"
+    },
+    "ItemLevel": 75,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueJewel12",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Jewels/JewelDiamond"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Heart of the Well"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueJewel12_"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueJewel12"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 20,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueBelt24",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBelt10"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Mageblood"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueBelt24"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueBelt24"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 54,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueBelt18",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBelt9"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Headhunter"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueBelt18__"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueBelt18_"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 50,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueRing32",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingBase"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Kalandra's Touch"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueRing32_"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueRing32"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueBodyDex10",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyDex10"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Queen of the Forest"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueBodyDex10"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueBodyDex10"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 51,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueHelmetDex11",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Helmets/FourHelmetDex11"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Alpha's Howl"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueHelmetDex11"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueHelmetDex11"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 61,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueAmulet8",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet4"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Defiance of Destiny"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueAmulet8"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueAmulet8"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 8,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueAmulet14",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet7"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Yoke of Suffering"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueAmulet14"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueAmulet14"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 18,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueAmulet15",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet8"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Astramentis"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueAmulet15"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueAmulet15_"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 25,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueRing11",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRing4"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Dream Fragments"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueRing11"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueRing11"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 12,
+    "_7": false
+  },
+  {
+    "Id": "FourUniqueRing18",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRing6"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Original Sin"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueRing18"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueRing18"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 20,
+    "_7": false
+  },
+  {
+    "Id": "BreachAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/BreachAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/ExpeditionAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "DeliriumAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/DeliriumAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "RitualAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/RitualAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "AbyssAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/AbyssAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "IncursionAugment",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/TowerAugment/IncursionAugment"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "Quarterstaff1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "Quarterstaff2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Weapons/TwoHandWeapons/Staves/FourQuarterstaff2"
+    },
+    "ItemLevel": 4,
+    "_7": false
+  },
+  {
+    "Id": "GlovesStr1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesStr1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GlovesDexInt2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesDexInt2"
+    },
+    "ItemLevel": 16,
+    "_7": false
+  },
+  {
+    "Id": "FlaskMana1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "FlaskMana3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourFlaskMana3"
+    },
+    "ItemLevel": 10,
+    "_7": false
+  },
+  {
+    "Id": "HandWraps",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/Gloves/FourGlovesDexIntAscendancy"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachstoneQuest",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/Breachstone"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "RitualBossFragmentQuest",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/RitualBossFragment"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookQuest1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/ExpeditionQuestLogbook1"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookQuest2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/ExpeditionQuestLogbook2"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookQuest3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/ExpeditionQuestLogbook3"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookQuest4",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/ExpeditionQuestLogbook4"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "LoreweaveRecipeBook",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/QuestItems/Gallows/Endgame/OneHundredWaysToWeaveALore"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "BreachstoneCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyBreachFragment"
+    },
+    "ItemLevel": 68,
+    "_7": false
+  },
+  {
+    "Id": "RitualBossFragmentCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/CurrencyRitualBossFragment"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2Logbook"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookSpecialCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookSpecial"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookOlrothCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookOlroth"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookUhtredCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookUhtred"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookMedvedCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookMedved"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "ExpeditionLogbookVoranaCurrency",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Expedition/Expedition2LogbookVorana"
+    },
+    "ItemLevel": 78,
+    "_7": false
+  },
+  {
+    "Id": "RiteOfPassage",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Flasks/FourCharm12"
+    },
+    "UniqueName": {
+      "TableName": "Words",
+      "Id": "Rite of Passage"
+    },
+    "ItemVisualIdentity": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourUniqueSpirit1"
+    },
+    "FlavourText": {
+      "TableName": "FlavourText",
+      "Id": "FourUniqueSpirit1"
+    },
+    "ItemFrameType": {
+      "TableName": "ItemFrameType",
+      "RowIndex": 3
+    },
+    "ItemLevel": 50,
+    "_7": false
+  },
+  {
+    "Id": "IdolCorrupted1",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted1"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "IdolCorrupted2",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted2"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "IdolCorrupted3",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/SoulCores/IdolCorrupted3"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "BreachSplinter",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyBreachShard"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "UltimatumKey",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Ultimatum/UltimatumKeyNew"
+    },
+    "ItemLevel": 0,
+    "_7": true
+  },
+  {
+    "Id": "SanctumKey",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Sanctum/SanctumKey"
+    },
+    "ItemLevel": 0,
+    "_7": true
+  },
+  {
+    "Id": "PerfectEssenceLife",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLife"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceMana",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceMana"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceDefences",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceDefences"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssencePhysical",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssencePhysical"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceFire",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFire"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceCold",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCold"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceLightning",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightning"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceChaos",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceChaos"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceAttack",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttack"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceCaster",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCaster"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceSpeed",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceAttribute",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceCritical",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceCritical"
+    },
+    "ItemLevel": 72,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceFireResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceFireResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceColdResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceLightningResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightningResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceSpeedCaster",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeedCaster"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceRarity",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceRarity"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "PerfectEssenceAlly",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyPerfectEssenceAlly"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceLife",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLife"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceMana",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceMana"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceDefences",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceDefences"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssencePhysical",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssencePhysical"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceFire",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFire"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceCold",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCold"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceLightning",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightning"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceChaos",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceChaos"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceAttack",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttack"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceCaster",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCaster"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceSpeed",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceAttribute",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceCritical",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceCritical"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceFireResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceFireResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceColdResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceColdResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceLightningResist",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightningResist"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceSpeedCaster",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeedCaster"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceRarity",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceRarity"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "GreaterEssenceAlly",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyGreaterEssenceAlly"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "OrbOfAlchemy",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+    },
+    "ItemLevel": 5,
+    "_7": false
+  },
+  {
+    "Id": "StrongboxKey",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/StrongboxKey"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "SacrificialRegalia",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Armours/BodyArmours/FourBodyStrDexInt2"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityLife",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityLife"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityMana",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityMana"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityDefences",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityDefences"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityPhysical",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityFire",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityFire"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityCold",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityCold"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityLightning",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityLightning"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityChaos",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityChaos"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityAttack",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttack"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityCaster",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityCaster"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualitySpeed",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityAttribute",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "JewelleryQualityMinion",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyJewelleryQualityMinion"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "CrimsonAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet1"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "AzureAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet2"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "AmberAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet3"
+    },
+    "ItemLevel": 8,
+    "_7": false
+  },
+  {
+    "Id": "JadeAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet4"
+    },
+    "ItemLevel": 8,
+    "_7": false
+  },
+  {
+    "Id": "LapisAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet5"
+    },
+    "ItemLevel": 8,
+    "_7": false
+  },
+  {
+    "Id": "LunarAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet6"
+    },
+    "ItemLevel": 14,
+    "_7": false
+  },
+  {
+    "Id": "BloodstoneAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet7"
+    },
+    "ItemLevel": 18,
+    "_7": false
+  },
+  {
+    "Id": "StellarAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet8"
+    },
+    "ItemLevel": 25,
+    "_7": false
+  },
+  {
+    "Id": "SolarAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet9"
+    },
+    "ItemLevel": 30,
+    "_7": false
+  },
+  {
+    "Id": "GoldAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmulet10"
+    },
+    "ItemLevel": 35,
+    "_7": false
+  },
+  {
+    "Id": "BiostaticRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB1"
+    },
+    "ItemLevel": 52,
+    "_7": false
+  },
+  {
+    "Id": "VitalicRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB2"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "MnemonicRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB3"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "KineticRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB4"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "OneiricRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB5"
+    },
+    "ItemLevel": 47,
+    "_7": false
+  },
+  {
+    "Id": "GraspingRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingB6"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "LamentAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletB1a"
+    },
+    "ItemLevel": 42,
+    "_7": false
+  },
+  {
+    "Id": "PortentAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletB1b"
+    },
+    "ItemLevel": 42,
+    "_7": false
+  },
+  {
+    "Id": "AbsentAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletB1c"
+    },
+    "ItemLevel": 50,
+    "_7": false
+  },
+  {
+    "Id": "CoronaAmulet",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Amulets/FourAmuletB2"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "UtilityBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBelt10"
+    },
+    "ItemLevel": 54,
+    "_7": false
+  },
+  {
+    "Id": "FineBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBelt11"
+    },
+    "ItemLevel": 61,
+    "_7": false
+  },
+  {
+    "Id": "LoadedBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltUnique1"
+    },
+    "ItemLevel": 60,
+    "_7": false
+  },
+  {
+    "Id": "StalkingBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltB1"
+    },
+    "ItemLevel": 50,
+    "_7": false
+  },
+  {
+    "Id": "InvokingBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltB2"
+    },
+    "ItemLevel": 32,
+    "_7": false
+  },
+  {
+    "Id": "SinewBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltB3"
+    },
+    "ItemLevel": 32,
+    "_7": false
+  },
+  {
+    "Id": "ForkingBelt",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Belts/FourBeltB4"
+    },
+    "ItemLevel": 32,
+    "_7": false
+  },
+  {
+    "Id": "BreachlordSac",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/Breach/BreachPinnacleKey"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "BreachRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingBreach"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "RefinedBreachRing",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Rings/FourRingBreach2"
+    },
+    "ItemLevel": 40,
+    "_7": false
+  },
+  {
+    "Id": "EssenceOfTheBreach",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "AlteredCollarbone",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/AbyssalBenchTicketBreach"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "VaultKeyWorldDrop",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/MapFragments/VaultKeyWorldDrop"
+    },
+    "ItemLevel": 65,
+    "_7": false
+  },
+  {
+    "Id": "CurrencyRerollRemnant",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyRerollRemnant"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  },
+  {
+    "Id": "Verisium",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Currency/CurrencyVerisiumMetal1"
+    },
+    "ItemLevel": 13,
+    "_7": false
+  },
+  {
+    "Id": "SwordParry",
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Gem/SkillGemParrySword"
+    },
+    "ItemLevel": 1,
+    "_7": false
+  }
+]

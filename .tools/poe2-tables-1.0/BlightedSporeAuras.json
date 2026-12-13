@@ -1,0 +1,131 @@
+[
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_speed"
+    },
+    "BuffStatValues": [
+      35,
+      35,
+      75
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_medium_physical_damage"
+    },
+    "BuffStatValues": [
+      30
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_large_physical_damage"
+    },
+    "BuffStatValues": [
+      50
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_life_regen"
+    },
+    "BuffStatValues": [
+      60
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_resists"
+    },
+    "BuffStatValues": [
+      35
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_energy_shield"
+    },
+    "BuffStatValues": [
+      30
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_accuracy_and_crits"
+    },
+    "BuffStatValues": [
+      45,
+      75
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 4
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_cannot_die"
+    },
+    "BuffStatValues": [
+      1
+    ],
+    "_2": 60,
+    "_3": [
+      2
+    ],
+    "_4": 1
+  },
+  {
+    "BuffDefinitionsKey": {
+      "TableName": "BuffDefinitions",
+      "Id": "monster_aura_slow"
+    },
+    "BuffStatValues": [
+      -25
+    ],
+    "_2": 60,
+    "_3": [
+      3
+    ],
+    "_4": 4
+  }
+]

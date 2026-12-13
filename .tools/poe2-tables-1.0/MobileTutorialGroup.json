@@ -1,0 +1,137 @@
+[
+  {
+    "Id": "AllTutorials",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 368
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Move",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3412
+    },
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "FirstWeapon",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3365
+    },
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "FirstSkillGem",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3364
+    },
+    "_2": true,
+    "_3": true
+  },
+  {
+    "Id": "FirstSupportGem",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3373
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "UseFlask",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3371
+    },
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "Attacking",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3377
+    },
+    "_2": true,
+    "_3": false
+  },
+  {
+    "Id": "AtlasTouchControls",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4020
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PassiveTreeTouchControls",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4021
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "PortalScroll",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 3391
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Minimap",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4045
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "SkillGemCrafting",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4109
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "WeaponSets",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4136
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "Identify",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4325
+    },
+    "_2": false,
+    "_3": false
+  },
+  {
+    "Id": "FlaskWell",
+    "QuestFlag": {
+      "TableName": "QuestFlags",
+      "RowIndex": 4326
+    },
+    "_2": true,
+    "_3": false
+  }
+]

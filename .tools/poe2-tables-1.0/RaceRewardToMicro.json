@@ -1,0 +1,68 @@
+[
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodHelmet1"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodHelmet1"
+    },
+    "HASH32": 2851628300
+  },
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodGloves1"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodGloves1"
+    },
+    "HASH32": 3762625495
+  },
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodBoots1___"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodBoots1"
+    },
+    "HASH32": 3600167740
+  },
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodBody1_"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodBody1"
+    },
+    "HASH32": 1470843121
+  },
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodShield1_"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodShield1"
+    },
+    "HASH32": 3593443586
+  },
+  {
+    "Id": {
+      "TableName": "ItemVisualIdentity",
+      "Id": "FourDemigodSword1"
+    },
+    "MtxTypeGameSpecific": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/FourDemigodSword1"
+    },
+    "HASH32": 65825903
+  }
+]

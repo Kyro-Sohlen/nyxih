@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "Rivals",
+    "Text": "Rivals"
+  },
+  {
+    "Id": "Neutral",
+    "Text": "Neutral"
+  },
+  {
+    "Id": "Trusted",
+    "Text": "Trusted"
+  }
+]

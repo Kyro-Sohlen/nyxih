@@ -1,0 +1,3377 @@
+[
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 768,
+    "Level": 3
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 9702,
+    "Level": 6
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 67178,
+    "Level": 10
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 243700,
+    "Level": 14
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 824190,
+    "Level": 18
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 2104945,
+    "Level": 22
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 5520325,
+    "Level": 26
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 14891562,
+    "Level": 31
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 36390616,
+    "Level": 36
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 72329816,
+    "Level": 41
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 140079525,
+    "Level": 46
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 265807499,
+    "Level": 52
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 488536627,
+    "Level": 58
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 774300949,
+    "Level": 64
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 1028313681,
+    "Level": 66
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 1282326412,
+    "Level": 72
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 1536339143,
+    "Level": 78
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 1790351874,
+    "Level": 84
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionRegular"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 2044364605,
+    "Level": 90
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 16154,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 647270,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 6361711,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 39949255,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionTruncated"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 529166003,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 226854909,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 1666045137,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionPlus"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionPlus"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 413882498,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionPlus"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 869153245,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionPlus"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1369951067,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionPlus"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1920828672,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 226854909,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 1666045137,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "PoE2GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 2086927923,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 70,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 378,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1932,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 8599,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 34646,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 84371,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 180085,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 349680,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 633439,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 1087435,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 1790563,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 2851786,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 4917656,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 7424766,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 13223702,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 28307621,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 56100356,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 99970095,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression1"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 342051651,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 841,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 3940,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 11373,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 34268,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 83993,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 179707,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 349302,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 633061,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 1087057,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 1790185,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 2851408,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 4917278,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 7424388,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 9998119,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 17609470,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 31047378,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 56099525,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 99968961,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression4"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 342050139,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 3231,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 12800,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 40989,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 100135,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 211327,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 405127,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 725407,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 1233246,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 1787625,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 2542674,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 3559207,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 5457809,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 7421828,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 9995559,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 17606398,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 31043282,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 56093893,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 99961281,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression8"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 342039899,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 9569,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 37758,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 96904,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 208096,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 401896,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 722176,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 1081266,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 1579774,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 2261831,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 3183608,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 4911487,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 6703256,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 9056935,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 12127847,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 21223313,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 37263203,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 67080320,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 129975376,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression10"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 342026975,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 15249,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 56766,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 138749,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 286717,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 537274,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 942360,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 1390078,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 2005396,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 2840035,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 4410795,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 6044782,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 8195812,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 11008001,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 16107361,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 25508092,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 40781458,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 67068040,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 129958630,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression12"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 342004647,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 49725,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 145439,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 315034,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 514379,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 800194,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 1201538,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 1755917,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 2510966,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 3527499,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 5426101,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 7390120,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 9963851,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 14640290,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 17657617,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 25480618,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 40744826,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 67017671,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 129889945,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression16"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 341913067,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 69833,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 198382,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 352935,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 578309,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 898981,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 1346699,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 1962017,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 2796656,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 4367416,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 6001403,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 8152433,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 10964622,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 14619806,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 17637133,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 25456038,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 40712051,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 66972606,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 129828493,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression18"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 341831131,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 118383,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 294199,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 548260,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 907350,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 1405858,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 2087915,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 3009692,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 4737571,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 5876448,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 7244681,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 8883019,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 10839667,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 14494851,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 17512178,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 25306092,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 40512123,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 66697705,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 129453628,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression24"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 341331311,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 199345,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 485160,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 886504,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1440883,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 1918320,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 2502106,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 3212465,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 4567976,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 5706853,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 7075086,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 8713424,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 10670072,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 14325256,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 17342583,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 25102578,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 40240771,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 66324596,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 128944843,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression28"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 340652931,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 285815,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 538410,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 852804,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1241538,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 1718975,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 2302761,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 3013120,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 4368631,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 5507508,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 6875741,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 8514079,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 10470727,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 14125911,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 17143238,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 24863364,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 39921819,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 65886037,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 128346808,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression31"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 339855551,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 252595,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 566989,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 955723,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1433160,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 2016946,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 2727305,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 4082816,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 5221693,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 6589926,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 8228264,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 10184912,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 13840096,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 16857423,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 20433655,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 29598386,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 47459814,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 93492200,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 180740239,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression34"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 338712291,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 388734,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 866171,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1449957,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 2160316,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 3515827,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 4654704,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 6022937,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 7661275,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 9617923,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 13273107,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 16290434,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 19866666,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 24098333,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 26493411,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 16,
+    "Experience": 34914474,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 17,
+    "Experience": 51074457,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 18,
+    "Experience": 92244824,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 19,
+    "Experience": 179039272,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgression38"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 336444335,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionSingleLevel"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 226854909,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptional"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 1666045137,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 514379,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 2510966,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 9963851,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 40744826,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBrandRecall"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 341913067,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 16154,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 647270,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 6361711,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 39949255,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionBloodAndSand"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 529166003,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus1"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus1"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 413882498,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus1"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 869153245,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus1"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1369951067,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus1"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1920828672,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus2"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus2"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 413880668,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus2"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 869149403,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus2"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1369945012,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus2"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1920820181,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus3"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus3"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 407097645,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus3"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 854905055,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus3"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1347493206,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus3"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1889340172,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus4"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus4"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 411225217,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus4"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 863572955,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus4"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1361155467,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus4"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1908496231,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus5"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus5"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 341831131,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus5"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 683662262,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus5"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1025493393,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus5"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1367324524,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus6"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus6"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 413615669,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus6"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 868592904,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus6"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1369067863,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus6"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1919590318,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus7"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus7"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 413868278,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus7"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 869123383,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus7"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1369903999,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionPlus7"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 1920762677,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 226854909,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 1666045137,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionExceptionalPlus"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 2086927923,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 70,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 378,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 1932,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 8599,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 34646,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 84371,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 180085,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 349680,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale1"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 633439,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 841,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 3940,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 11373,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 34268,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 83993,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 179707,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 349302,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 633061,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgressionRoyale4"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 1087057,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel1"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel2"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 0,
+    "Level": 3
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel3"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 0,
+    "Level": 6
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel4"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 0,
+    "Level": 10
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel5"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 0,
+    "Level": 14
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel6"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 0,
+    "Level": 18
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel7"
+    },
+    "ItemCurrentLevel": 7,
+    "Experience": 0,
+    "Level": 22
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel8"
+    },
+    "ItemCurrentLevel": 8,
+    "Experience": 0,
+    "Level": 26
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel9"
+    },
+    "ItemCurrentLevel": 9,
+    "Experience": 0,
+    "Level": 31
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel10"
+    },
+    "ItemCurrentLevel": 10,
+    "Experience": 0,
+    "Level": 36
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel11"
+    },
+    "ItemCurrentLevel": 11,
+    "Experience": 0,
+    "Level": 41
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel12"
+    },
+    "ItemCurrentLevel": 12,
+    "Experience": 0,
+    "Level": 46
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel13"
+    },
+    "ItemCurrentLevel": 13,
+    "Experience": 0,
+    "Level": 52
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel14"
+    },
+    "ItemCurrentLevel": 14,
+    "Experience": 0,
+    "Level": 58
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel15"
+    },
+    "ItemCurrentLevel": 15,
+    "Experience": 0,
+    "Level": 64
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "FixedLevel20"
+    },
+    "ItemCurrentLevel": 20,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 1,
+    "Experience": 0,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 2,
+    "Experience": 1,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 3,
+    "Experience": 2,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 4,
+    "Experience": 3,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 5,
+    "Experience": 4,
+    "Level": 0
+  },
+  {
+    "ItemExperienceType": {
+      "TableName": "ItemExperienceTypes",
+      "Id": "GemProgresssionPlaytest"
+    },
+    "ItemCurrentLevel": 6,
+    "Experience": 5,
+    "Level": 0
+  }
+]

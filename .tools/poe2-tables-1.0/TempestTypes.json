@@ -1,0 +1,64 @@
+[
+  {
+    "Id": "0",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TempestCorrupted"
+    },
+    "_3": 0,
+    "_4": true,
+    "BuffTemplatePlayer": {
+      "TableName": "BuffTemplates",
+      "Id": "TempestCorruptedPlayer"
+    },
+    "BuffTemplateMonster": {
+      "TableName": "BuffTemplates",
+      "Id": "TempestCorruptedMonster"
+    },
+    "_7": false,
+    "_8": {
+      "TableName": "Stats",
+      "Id": "map_tempest_corruption_weight"
+    },
+    "_9": 15000,
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "TempestCorruptedBuffBeam"
+    },
+    "_12": "beam_bone",
+    "_13": "grp_chest",
+    "_14": "frameupper",
+    "_15": 2000
+  },
+  {
+    "Id": "1",
+    "MiscObject": {
+      "TableName": "MiscObjects",
+      "Id": "TempestRadiant"
+    },
+    "_3": 0,
+    "_4": true,
+    "BuffTemplatePlayer": {
+      "TableName": "BuffTemplates",
+      "Id": "TempestRadiantPlayer"
+    },
+    "BuffTemplateMonster": {
+      "TableName": "BuffTemplates",
+      "Id": "TempestRadiantMonster"
+    },
+    "_7": false,
+    "_8": {
+      "TableName": "Stats",
+      "Id": "map_tempest_radiant_weight"
+    },
+    "_9": 15000,
+    "MiscBeam": {
+      "TableName": "MiscBeams",
+      "Id": "TempestRadiantBuffBeam"
+    },
+    "_12": "beam_bone",
+    "_13": "grp_chest",
+    "_14": "frameupper",
+    "_15": 3000
+  }
+]

@@ -1,0 +1,536 @@
+[
+  {
+    "Id": "MtxCoinFlipInnocencePlayer",
+    "GrantedEffectsKey": {
+      "TableName": "GrantedEffects",
+      "Id": "MtxCoinFlipInnocencePlayer"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "BaseIceArrow"
+    },
+    "_4": "R_Weapon",
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": true,
+    "_10": false,
+    "_11": true,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": true,
+    "_16": false,
+    "_17": [],
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "MtxPolymorphLunarHare1Player",
+    "GrantedEffectsKey": {
+      "TableName": "GrantedEffects",
+      "Id": "MtxPolymorphLunarHare1Player"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "BasePhysArrow"
+    },
+    "_4": "R_Weapon",
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": true,
+    "_10": false,
+    "_11": true,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": true,
+    "_16": false,
+    "_17": [],
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "gain_demon_form_stacks",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "gain_demon_form_stacks"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "DemonFormSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "archmage_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "archmage_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "ArchmageSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "pyromantic_pact_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "pyromantic_pact_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "PyromanticPactSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "blood_mage_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "blood_mage_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "BloodMageSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.1,
+    "_21": false
+  },
+  {
+    "Id": "rathpith_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "rathpith_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "RathpithSurge"
+    },
+    "_4": "L_Weapon",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": false,
+    "_12": false,
+    "_13": false,
+    "_14": false,
+    "_15": true,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "active_skill_consumes_cold_infusion",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_consumes_cold_infusion"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "active_skill_consumes_fire_infusion",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_consumes_fire_infusion"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "active_skill_consumes_lightning_infusion",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_consumes_lightning_infusion"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "ArbiterOfDivinitySurge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_arbiter_of_divinity_effect"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "ArbiterOfDivinitySurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        0,
+        1,
+        59
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "ArbiterOfDivinityEmpoweredSurge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_arbiter_of_divinity_empowered_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "ArbiterOfDivinityEmpoweredSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        0,
+        1,
+        59
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "VerisiumSurge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "mtx_verisium_surge_effect"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "VerisiumSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        1,
+        16
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "ArbiterOfDivinityBossFightDivinity",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "arbiter_of_divinity_player_divinity"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "ArbiterOfDivinityBossFightDivinity"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": [],
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "divine_opportunity_flask_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "divine_opportunity_flask_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "DivineOpportunityFlaskSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        0,
+        1
+      ]
+    },
+    "_18": 0.0,
+    "_21": false
+  },
+  {
+    "Id": "blood_price_surge",
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "blood_price_surge"
+    },
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "BloodPriceSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": true,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": {
+      "RowIndices": [
+        0
+      ]
+    },
+    "_18": 0.0,
+    "_19": {
+      "RowIndex": 1631
+    },
+    "_20": {
+      "RowIndex": 1630
+    },
+    "_21": false
+  },
+  {
+    "Id": "vampirically_boosted_surge",
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "VampiricallyBoostedSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": [],
+    "_18": 0.0,
+    "_21": true
+  },
+  {
+    "Id": "lunaris_boosted_surge",
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "LunarisBoostedSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": [],
+    "_18": 0.0,
+    "_21": true
+  },
+  {
+    "Id": "holyflame_boosted_surge",
+    "SurgeType": {
+      "TableName": "SurgeTypes",
+      "Id": "HolyflameBoostedSurge"
+    },
+    "_4": "",
+    "_6": true,
+    "_7": false,
+    "_8": false,
+    "_9": false,
+    "_10": false,
+    "_11": true,
+    "_12": true,
+    "_13": false,
+    "_14": false,
+    "_15": false,
+    "_16": true,
+    "_17": [],
+    "_18": 0.0,
+    "_21": true
+  }
+]

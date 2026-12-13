@@ -1,0 +1,44 @@
+[
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_atlas_difficulty_+"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_delirium_elite_packs_upgrade"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_delirium_boss_always_spawns_giga_mirror"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_delirium_rares_gain_additional_deli_mod"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "map_pinnacle_quest_version"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "simulacrum_additional_elite_spawns"
+    }
+  },
+  {
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "simulacrum_additional_boss_spawns"
+    }
+  }
+]

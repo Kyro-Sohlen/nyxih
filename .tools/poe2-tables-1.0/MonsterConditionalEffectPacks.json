@@ -1,0 +1,236 @@
+[
+  {
+    "Id": "HeistRedBloodEPK",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRedBloodEPK"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRedBloodEPK"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "HeistRobotNoEmissive",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRobotNoEmissive"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRobotNoEmissive"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "HeistCultistNoEmissive",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistCultistNoEmissive"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistCultistNoEmissive"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "HeistRedBloodAndCultistNoEmissive",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRedBloodEPK",
+        "HeistCultistNoEmissive"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "HeistRedBloodEPK",
+        "HeistCultistNoEmissive"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "IceSaplingBosses",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "IceSaplingBossDeath"
+      ]
+    },
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "IceSaplingBoss"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "BeheehiveBehemothAlive",
+    "MiscEffectPack1": [],
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "BeehiveBehemothBossAlive"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "TormentedSpiritFadeIn",
+    "MiscEffectPack1": [],
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "TormentedSpiritFadeIn"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "RitualAtziri",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "RitualAtziriFadeOut"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "RitualAtziriFadeOut"
+      ]
+    },
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "RitualAtziriFadeIn"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "MutewindDeathBlood",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MutewindDeathBlood"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MutewindDeathBlood"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "SandGolemSand",
+    "MiscEffectPack1": [],
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "SandGolemSand"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "RedSkeletonCaster",
+    "MiscEffectPack1": [],
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "RedSkeletonCaster"
+      ]
+    },
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "DesertPhantasmDeath",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "DesertPhantasmDeath"
+      ]
+    },
+    "MiscEffectPack2": [],
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "MonsterRedBloodDeath",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MonsterOnDeathBlood"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MonsterOnDeathBlood"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  },
+  {
+    "Id": "MonsterNoEmissive",
+    "MiscEffectPack1": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MonsterNoEmissiveFadeOut"
+      ]
+    },
+    "MiscEffectPack2": {
+      "TableName": "MiscEffectPacks",
+      "Ids": [
+        "MonsterNoEmissiveOff"
+      ]
+    },
+    "MiscEffectPack3": [],
+    "MiscEffectPack4": [],
+    "_5": 0
+  }
+]

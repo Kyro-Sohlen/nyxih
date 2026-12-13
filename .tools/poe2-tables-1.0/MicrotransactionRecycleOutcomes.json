@@ -1,0 +1,2956 @@
+[
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseCloak"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseFootprintsEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseHelmetAttachment"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypsePortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionApocalypseWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceCloak"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceHorns"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIcePortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceShield"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireandIceWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathWeapon"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathCloak"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathFootprintsEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathHelmetAttachment"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/OriathPet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathPortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathShield"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionOriathWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceCloak"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceFootprintsEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceHelmetAttachment"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceLongsword"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocencePortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceShield"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceShortsword"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/SinandInnocenceWeapon"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinandInnocenceWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionSpectreCharacterEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreCloak"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreFootprintsEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreHood"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectrePortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreStaff"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSpectreWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceBodyArmour"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceBoots"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceBackAttachment"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceDagger"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceFootprintsEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceGloves"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceHelmet"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceHood"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendencePortalEffect"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTranscendenceWings"
+    },
+    "_1": 3
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphBodyAlabaster"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicLightningBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneSeraphWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionAutomatonCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonSword"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBatteryBackpack"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedDemonKingBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardAxe"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionBloodGuardCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicPurplePortal"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionCorsairCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairPortal"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairStaff"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardBow"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFaithGuardCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionFireCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFirePortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireShield"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGloomBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionLunarisWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGorePortal"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGoreRavenWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionHuntsmanCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanDagger"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionIceCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIcePortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceShield"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionInnocenceCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocencePortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceShortsword"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIvoryArcOfCourage"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMadcapCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapDagger"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionMysticCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticPortal"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticStaff"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphBodyObsidian"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionPureLightCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/ScorpionAcidClassic"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicNecroticBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionSinCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinShortsword"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormcallerBody"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionUltimateChaosCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosSword"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionVampiricWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandBodyArmour"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionWastelandCharacterEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandCloak"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandPortalEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandSword"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandWeaponEffect"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandWings"
+    },
+    "_1": 2
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphBootsAlabaster"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphGlovesAlabaster"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphHelmetAlabaster"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionArcaneCharacterEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicLightningBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicLightningGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicLightningHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionArcaneTomeTotem"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcticHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionArcticIceGolem"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FrostLynx"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAutomatonHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionAutomatonLightningWarpEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/AutomatonCopterPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/AutomatonScorpionPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphWeaponBlue"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedDemonKingBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedDemonKingGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedDemonKingHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedDemonKingHorns"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionBloodGuardHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionBloodGuardLightningWarpEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/BloodGuardRavenPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionBoneAuraCharacterEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageShield"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCarnageWeapon"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionCorsairAuraEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionCorsairFlameDashEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairHat"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/CorsairPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionDarkCycloneEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionWhiteBlinkandMirrorArrowEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionDivineHerald"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineSkull"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionDragonFlameDash"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FaithGuardEaglePet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionFaithGuardHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionFaithGuardWhirlingBladesEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FireLion"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGloomBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGloomGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionGloomHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionGloomHerald"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionGoreHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/GraspingHandsSwarm"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionHuntsmanAuraEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/HuntsmanLargePet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionHuntsmanImmortalCallEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/IceTiger"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionIceWhirlingBladesEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionFireGolemSkin"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInfernalHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/InnocenceCherub"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionInnocenceHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionInnocenceLightningWarpEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionMadcapAuraEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/MadcapLargePet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionMadcapPhaseRunEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionMysticAuraEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionMysticBlinkMirrorArrowEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/TaniwhaPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphBootsObsidian"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphGlovesObsidian"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphHelmetObsidian"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionPurpleArc"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionPurpleHerald"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicLightningWeapon"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicNecroticBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicNecroticGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicNecroticHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicPurpleSkull"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantSword"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionRadiantShield"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/Raven"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionEbonySpectralThrow"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSeraphDagger"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/SinCherub"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionSinHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionSinLeapSlamEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/SpectralGlassToad"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormcallerBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionCharacterEffects/MicrotransactionStormcallerCharacterEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormcallerGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStormcallerHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandBoots"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionWastelandFlameDashEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandGloves"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandHelmet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionSkillEffects/MicrotransactionWastelandHeraldEffect"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/WastelandRaptorPet"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/WhiteDove"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/WhiteWolf"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/Wolf"
+    },
+    "_1": 1
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutArcaneFlame"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneHalo"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicMarkOfThePhoenix"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneVictoriousWings"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionArcaneVisage"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutAutomatonBeam"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutAutomatonDecor"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionAutomatonHaloAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutAutomatonLightning"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBearHoodHelmet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutBeastEgg"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBleachedSkull"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutBloodAndBone"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBloodGuardHelmetAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/BloodGuardPigeonPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutBloodRain"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionBoarHoodHelmet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/BrineKingMinionPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutBurningCorpsePile"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutCorsairHideoutDecor1"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionCorsairHood"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutOriathMedallionDefaced"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutDarkOriathStatue"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/DarkSwarm"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDivineIceCrown"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFaithGuardHelmetAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FaithGuardPigeonPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutFireBricks"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FireFrog"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWindyFire"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionFireHorns"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutFrozenCorpsePile"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionDarkEyes"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHolyEyes"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanBodyArmour"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutHuntsmanHideoutDecor1"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionHuntsmanHood"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/HuntsmanChromaFrogPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutHuntsmanHideoutDecor3"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutHuntsmanHideoutDecor2"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutIceBricks"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/IceFrog"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWindySnow"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionIceHorns"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutInnocenceStainedGlass"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionInnocenceHelmetAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/InnocenceWeapon"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutInnocenceSymbol"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutOriathMedallion"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutLightOriathStatue"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/LightSwarm"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutLightningCoil"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/FlySwarmLightning"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapBodyArmour"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMadcapHideoutDecor1"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMadcapHood"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/MadcapLargePet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMadcapHideoutDecor3"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMadcapHideoutDecor2"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutCorsairHideoutDecor2"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMysticHideoutDecor1"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMysticHideoutDecor2"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutMysticHideoutDecor3"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionMysticHood"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/MysticPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/OrangeCat"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutCitizenofOriath"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutOrathianCorpse"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutOriathFence"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutOriathWall"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutCorsairHideoutDecor3"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionPureLightFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionClassicDivineSign"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutSinStainedGlass"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/SinWeapon"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutSinSymbol"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionSinHelmetAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutSolarisThrone"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionStagHoodHelmet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionTwistedBoneHorns"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionUltimateChaosFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWastelandBarricade"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWastelandCampsite"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandFootprintsEffect"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/MicrotransactionItemEffects/MicrotransactionWastelandHornsAttachment"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWastelandSandstorm"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Pets/WastelandTumbleweedPet"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWhiteCrystal"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutWhiteGrass"
+    },
+    "_1": 0
+  },
+  {
+    "Id": {
+      "TableName": "MtxTypeGameSpecific",
+      "Id": "Metadata/Items/Hideout/HideoutCremEmbersWhite"
+    },
+    "_1": 0
+  }
+]

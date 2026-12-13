@@ -1,0 +1,642 @@
+[
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective1"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Bazira"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective2"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Tsvet Matvei"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective3"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Bazira"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective4"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Count Geonor"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective5"
+    },
+    "ValueMulti": 0.85,
+    "Client": "The Crimson Scribe"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective6"
+    },
+    "ValueMulti": 0.85,
+    "Client": "The Midnight Tinkerer"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective7"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Aline Koltz"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective8"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Tsvet Matvei"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective9"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Administrator Qotra"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective10"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Count Geonor"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective11"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Nishem"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective12"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Aline Koltz"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective13"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Count Geonor"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective14"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Marcine Clavus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective15"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Marcine Clavus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective16"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Marcine Clavus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective17"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Marcine Clavus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective18"
+    },
+    "ValueMulti": 0.85,
+    "Client": "Marcine Clavus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective19"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Selwyn Eddard"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective20"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Kondor Larcius"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective21"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Grond Ironeye"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective22"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Bazira"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective23"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Bazira"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective24"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Kondor Larcius"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective25"
+    },
+    "ValueMulti": 1.2,
+    "Client": "The Crimson Scribe"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective26"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Administrator Qotra"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective27"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Administrator Qotra"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective28"
+    },
+    "ValueMulti": 1.2,
+    "Client": "The Crimson Scribe"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective29"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Remus Hestor"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective30"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Nishem"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective31"
+    },
+    "ValueMulti": 1.2,
+    "Client": "The Crimson Scribe"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective32"
+    },
+    "ValueMulti": 1.2,
+    "Client": "Anton Laffrey"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective33"
+    },
+    "ValueMulti": 1.5,
+    "Client": "Tsvet Matvei"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective34"
+    },
+    "ValueMulti": 1.5,
+    "Client": "Kondor Larcius"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective35"
+    },
+    "ValueMulti": 1.5,
+    "Client": "The Midnight Tinkerer"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective36"
+    },
+    "ValueMulti": 1.5,
+    "Client": "Bazira"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective37"
+    },
+    "ValueMulti": 1.5,
+    "Client": "Kondor Larcius"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective38"
+    },
+    "ValueMulti": 1.5,
+    "Client": "The Crimson Scribe"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective39"
+    },
+    "ValueMulti": 3.0,
+    "Client": "Administrator Qotra"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective40"
+    },
+    "ValueMulti": 3.0,
+    "Client": "Cardinal Uthelius"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective41"
+    },
+    "ValueMulti": 3.0,
+    "Client": "Castor Pollinius III"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective42"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective43"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective44"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective45"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective46"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/HeistFinalObjective47"
+    },
+    "ValueMulti": 0.3,
+    "Client": ""
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKarst1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Karst"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKarst2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Karst"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKarst3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Karst"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestTibbs1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Tibbs"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestTibbs2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Tibbs"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestHuck1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Huck"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestHuck2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Huck"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestVinderi1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Vinderi"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestVinderi2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Vinderi"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestGianna1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Gianna"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestGianna2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Gianna"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestTullina1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Tullina"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestTullina2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Tullina"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestNiles1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Niles"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestNiles2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Niles"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestNenet1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Nenet"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestNenet2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Nenet"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestIsla1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Isla"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestIsla2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Isla"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestIsla3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Isla"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestAdiyah1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Adiyah"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestAdiyah2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Adiyah"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestAdiyah3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Adiyah"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestWhakano1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Whakano"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestWhakano2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Whakano"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestWhakano3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Whakano"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestFaustus1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Faustus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestFaustus2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Faustus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestFaustus3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Faustus"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKurai1"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Kurai"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKurai2"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Kurai"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKurai3"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Kurai"
+  },
+  {
+    "BaseItemType": {
+      "TableName": "BaseItemTypes",
+      "Id": "Metadata/Items/Heist/QuestItems/HeistFinalObjectiveQuestKurai4"
+    },
+    "ValueMulti": 0.0,
+    "Client": "Kurai"
+  }
+]

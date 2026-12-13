@@ -1,0 +1,327 @@
+[
+  {
+    "Id": "NormalStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "NORMAL"
+    },
+    "Id2": "NormalStash",
+    "_3": 12,
+    "_4": 12,
+    "_5": 76,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/BlankTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleRegularTabIcon"
+  },
+  {
+    "Id": "PremiumStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "PREMIUM"
+    },
+    "Id2": "PremiumStash",
+    "_3": 12,
+    "_4": 12,
+    "_5": 76,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/PremiumTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsolePremiumTabIcon"
+  },
+  {
+    "Id": "TradeStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "TRADE"
+    },
+    "Id2": "TradeStash",
+    "_3": 12,
+    "_4": 12,
+    "_5": 64,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/BlankTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "CurrencyStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "CURRENCY"
+    },
+    "Id2": "CurrencyStash",
+    "_3": 53,
+    "_4": 4,
+    "_5": 18,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/CurrencyTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleCurrencyTabIcon"
+  },
+  {
+    "Id": "UniqueStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "UNIQUE"
+    },
+    "Id2": "UniqueStash",
+    "_3": 154,
+    "_4": 4,
+    "_5": 24,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/UniqueTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleUniqueTabIcon"
+  },
+  {
+    "Id": "MapStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "MAP"
+    },
+    "Id2": "MapStash",
+    "_3": 12,
+    "_4": 8,
+    "_5": 23,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/MapTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleMapTabIcon"
+  },
+  {
+    "Id": "DivinationCardStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "DIVINATION_CARD"
+    },
+    "Id2": "DivinationCardStash",
+    "_3": 0,
+    "_4": 1,
+    "_5": 20,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/DivinationTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "QuadStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "QUAD"
+    },
+    "Id2": "QuadStash",
+    "_3": 24,
+    "_4": 24,
+    "_5": 76,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/QuadTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleQuadTabIcon"
+  },
+  {
+    "Id": "EssenceStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "ESSENCE"
+    },
+    "Id2": "EssenceStash",
+    "_3": 88,
+    "_4": 4,
+    "_5": 21,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/EssenceTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleEssenceTabIcon"
+  },
+  {
+    "Id": "FragmentStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "FRAGMENT"
+    },
+    "Id2": "FragmentStash",
+    "_3": 18,
+    "_4": 6,
+    "_5": 22,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/FragmentTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleFragmentTabIcon"
+  },
+  {
+    "Id": "PCBangPremiumStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "PC_BANG_PREMIUM"
+    },
+    "Id2": "PCBangPremiumStash",
+    "_3": 12,
+    "_4": 12,
+    "_5": 76,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/PremiumTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsolePremiumTabIcon"
+  },
+  {
+    "Id": "PCBangEssenceStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "PC_BANG_ESSENCE"
+    },
+    "Id2": "PCBangEssenceStash",
+    "_3": 88,
+    "_4": 4,
+    "_5": 21,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/EssenceTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleEssenceTabIcon"
+  },
+  {
+    "Id": "DelveStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "DELVE"
+    },
+    "Id2": "DelveStash",
+    "_3": 41,
+    "_4": 4,
+    "_5": 27,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/DelveTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "BlightStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "BLIGHT"
+    },
+    "Id2": "BlightStash",
+    "_3": 66,
+    "_4": 4,
+    "_5": 31,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/BlightTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "UltimatumStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "ULTIMATUM"
+    },
+    "Id2": "UltimatumStash",
+    "_3": 0,
+    "_4": 1,
+    "_5": 33,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/MetamorphTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "DeliriumStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "DELIRIUM"
+    },
+    "Id2": "DeliriumStash",
+    "_3": 60,
+    "_4": 1,
+    "_5": 30,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/DeliriumTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleDeliriumTabIcon"
+  },
+  {
+    "Id": "Folder",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "FOLDER"
+    },
+    "Id2": "Folder",
+    "_3": 0,
+    "_4": 0,
+    "_5": 76,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/StashFolderTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleStashFolderTabIcon"
+  },
+  {
+    "Id": "FlaskStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "FLASK"
+    },
+    "Id2": "FlaskStash",
+    "_3": 250,
+    "_4": 4,
+    "_5": 46,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/FlaskStash",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleFlaskStash"
+  },
+  {
+    "Id": "GemStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "GEM"
+    },
+    "Id2": "GemStash",
+    "_3": 250,
+    "_4": 2,
+    "_5": 47,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/GemStash",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleGemStash"
+  },
+  {
+    "Id": "SocketableStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "SOCKETABLE"
+    },
+    "Id2": "SocketableStash",
+    "_3": 236,
+    "_4": 1,
+    "_5": 60,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/SocketableTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleSocketableTabIcon"
+  },
+  {
+    "Id": "ExpeditionStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "EXPEDITION"
+    },
+    "Id2": "ExpeditionStash",
+    "_3": 24,
+    "_4": 4,
+    "_5": 61,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/ExpeditionTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleExpeditionTabIcon"
+  },
+  {
+    "Id": "RitualStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "RITUAL"
+    },
+    "Id2": "RitualStash",
+    "_3": 42,
+    "_4": 1,
+    "_5": 62,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/RitualTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleRitualTabIcon"
+  },
+  {
+    "Id": "BreachStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "BREACH"
+    },
+    "Id2": "BreachStash",
+    "_3": 13,
+    "_4": 5,
+    "_5": 69,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/BreachTabIcon",
+    "ConsoleIcon": ""
+  },
+  {
+    "Id": "AbyssStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "ABYSS"
+    },
+    "Id2": "AbyssStash",
+    "_3": 12,
+    "_4": 3,
+    "_5": 71,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/AbyssTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleAbyssTabIcon"
+  },
+  {
+    "Id": "RelicStash",
+    "StashId": {
+      "TableName": "StashId",
+      "Id": "RELIC"
+    },
+    "Id2": "RelicStash",
+    "_3": 12,
+    "_4": 12,
+    "_5": 72,
+    "Icon": "Art/2DArt/UIImages/InGame/MTX/RelicStash/RelicTabIcon",
+    "ConsoleIcon": "Art/2DArt/UIImages/InGame/ConsoleNew/Stash/Icons/ConsoleRelicTabIcon"
+  }
+]

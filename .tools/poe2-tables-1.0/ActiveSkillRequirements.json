@@ -1,0 +1,322 @@
+[
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "UnboundAvatarPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "ailment_bearer_activation_buff"
+    },
+    "_2": 2,
+    "_3": 3,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ailment_bearer_required_stacks_to_use"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "ChargedStaffPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "power_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_power_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "WindSerpentsFuryPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "frenzy_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_frenzy_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SupportAncestralAidPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "support_ancestral_aid_number_of_times_blocked"
+    },
+    "_2": 2,
+    "_3": 1,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "ancestral_aid_required_count_of_recent_blocks"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SupportCatharsisPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "instability_fuse"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "skill_conditional_requires_X_volatility"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SupportHitAndRunPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "skill_instance_unusable_until_moved_X_distance"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "skill_unusable_until_moved_X_distance"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SupportDauntlessPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "support_unmoving"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "skill_cannot_be_used_unless_stationary_for_X_ms"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "PinnacleOfPowerPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "power_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "virtual_maximum_power_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "CrossbowRequiemAmmoPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "requiem_stages"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "rapidshot_requiem_base_buff_count_requirement"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": true
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "AncestralWarriorTotemPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "endurance_charge"
+    },
+    "_2": 3,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_endurance_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "TheFlawedEdictPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "edict_declaration"
+    },
+    "_2": 3,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "the_flawed_edict_required_declaration"
+    },
+    "_7": false,
+    "_8": true,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SupportEchoingCryPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "skill_instance_unusable_until_moved_X_distance"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "skill_unusable_until_moved_X_distance"
+    },
+    "_7": true,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "SlicingWindsPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "frenzy_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_frenzy_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "ViridisWrathPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "frenzy_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_frenzy_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "EvisceratePlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "frenzy_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_frenzy_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  },
+  {
+    "GrantedEffect": {
+      "TableName": "GrantedEffects",
+      "Id": "EchoingStrikesPlayer"
+    },
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "frenzy_charge"
+    },
+    "_2": 1,
+    "_3": 0,
+    "Stat": {
+      "TableName": "Stats",
+      "Id": "active_skill_requires_X_frenzy_charges"
+    },
+    "_7": false,
+    "_8": false,
+    "_9": 0,
+    "_10": false
+  }
+]

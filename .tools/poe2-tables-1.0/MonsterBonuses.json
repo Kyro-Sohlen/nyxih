@@ -1,0 +1,1349 @@
+[
+  {
+    "Id": "InnerTreasure",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterNemesisUniqueDrop"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "DropVaalItem",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterAdditionalVaalItemDrop"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "AlwaysIgnite",
+    "BonusMods": [],
+    "BuffStatValues": [],
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_can_ignite",
+        "base_chance_to_ignite_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      100
+    ]
+  },
+  {
+    "Id": "RandomCurseOnMeleeHit",
+    "BonusMods": [],
+    "BuffStatValues": [],
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_on_melee_hit_%_random_curse"
+      ]
+    },
+    "StatValues": [
+      100
+    ]
+  },
+  {
+    "Id": "Maimed",
+    "BonusMods": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "maim"
+    },
+    "BuffStatValues": [
+      -30,
+      1
+    ],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "AlwaysShock",
+    "BonusMods": [],
+    "BuffStatValues": [],
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "all_damage_can_shock",
+        "base_chance_to_shock_%"
+      ]
+    },
+    "StatValues": [
+      1,
+      100
+    ]
+  },
+  {
+    "Id": "TormentedExperimenterPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterExperimenter",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedBlasphemerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterBlasphemer",
+        "TormentHauntedMonsterDrops",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedNecromancerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterNecromancer",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedArsonistPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterArsonistSpirit",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedThiefPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterThief",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedMutilatorPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterMutilator",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedCharlatanPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterCharlatan",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedCannibalPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterCannibal",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedPoisonerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterPoisoner",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedCorrupterPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterCorrupter",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedThugPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterThug",
+        "TormentHauntedMonsterDrops",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedRoguePossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterRogue",
+        "TormentHauntedMonsterDrops",
+        "TormentHauntedMonsterRogue2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedFishermanPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterFisherman",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedLibrarianPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterLibrarian",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedCutthroatPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterCutthroat",
+        "TormentHauntedMonsterDrops",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedSpyPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterSpy",
+        "TormentHauntedMonsterDrops",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedMartyrPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterMartyr",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedEmbezzlerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterEmbezzler",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedCounterfeiterPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterCounterfeiter",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedWarlordPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterWarlord",
+        "TormentHauntedMonsterDrops",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedFreezerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterFreezer",
+        "TormentHauntedMonsterDrops2",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TormentedSmugglerPossess",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "TormentHauntedMonsterSmuggler",
+        "TormentHauntedSmuggler",
+        "TormentHauntedMonsterDrops3",
+        "TormentPossessed",
+        "TormentPossessedEffect"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "OnslaughtInvisible",
+    "BonusMods": [],
+    "BuffDefinition": {
+      "TableName": "BuffDefinitions",
+      "Id": "onslaught_invisible"
+    },
+    "BuffStatValues": [
+      20,
+      20,
+      10
+    ],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "MonstersProximalIntangibility",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterProximalTangibilityHidden1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TouchedByOwl",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheOwlTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TouchedBySnake",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheSnakeTouched",
+        "SpiritTouchedInt"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TouchedByBear",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheBearTouched",
+        "SpiritTouchedStr"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "TouchedByWolf",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "SpiritOfTheWolfTouched",
+        "SpiritTouchedDex"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterStunResilience1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterStunResilience1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterImmuneToSlow1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterImmuneToSlow1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterModReducedCritMulti1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterModReducedCritMulti1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterChaosResistance1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterChaosResistance1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterExtraArmour1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterExtraArmour1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterExtraEvasion1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterExtraEvasion1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterExtraEnergyShield1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterExtraEnergyShield1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFireResistance1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFireResistance1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterColdResistance1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterColdResistance1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLightningResistance1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLightningResistance1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLifeRegenerationRatePercentage1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLifeRegenerationRatePercentage1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterIncreasedSpeed1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterIncreasedSpeed1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterCriticalStrikeChance1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCriticalStrikeChance1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterStunDamageIncrease1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterStunDamageIncrease1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterArmourPenetration1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterArmourPenetration1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterIncreasedAccuracy1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterIncreasedAccuracy1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterAdditionalProjectiles1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterAdditionalProjectiles1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterAreaOfEffect1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterAreaOfEffect1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterBurningGroundOnDeath1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterBurningGroundOnDeath1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterChilledGroundOnDeath1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterChilledGroundOnDeath1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterShockedGroundOnDeath1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterShockedGroundOnDeath1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterBurningGroundTrail1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterBurningGroundTrail1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterChilledGroundTrail1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterChilledGroundTrail1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterShockedGroundTrail1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterShockedGroundTrail1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterAlwaysPoison1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterAlwaysPoison1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterAlwaysBleed1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterAlwaysBleed1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterIgniteChanceIncrease1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterIgniteChanceIncrease1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFreezeDamageIncrease1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFreezeDamageIncrease1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterShockChanceIncrease1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterShockChanceIncrease1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterDamageGainedAsFire1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterDamageGainedAsFire1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterDamageGainedAsCold1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterDamageGainedAsCold1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterDamageGainedAsLightning1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterDamageGainedAsLightning1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterDamageGainedAsChaos1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterDamageGainedAsChaos1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "HildaBeastMapBoss",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterTagHildaBeastMapBoss"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFlameBeacons1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFlameBeacons1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFrostBeacons1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFrostBeacons1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLightningBeacons1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLightningBeacons1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterStrongerMinions1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterStrongerMinions1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterPhysicalDamageAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPhysicalDamageAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterIncreasedSpeedAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterIncreasedSpeedAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterEnergyShieldAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterEnergyShieldAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterResistanceAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterResistanceAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterTemporalAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterTemporalAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterHinderAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterHinderAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterPreventRecoveryAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPreventRecoveryAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterImmuneAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterImmuneAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterImmuneAura2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterImmuneAura2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterManaSiphonAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterManaSiphonAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterManaSiphonAura2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterManaSiphonAura2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterHealingNova1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterHealingNova1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFlaskRemovalAura1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFlaskRemovalAura1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterRevivesMinions1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterRevivesMinions1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterMinionsTakeLifeInstead1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterMinionsTakeLifeInstead1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterShroudWalker1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterShroudWalker1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterShroudWalker2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterShroudWalker2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterPeriodicEnrage1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPeriodicEnrage1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterPeriodicEnrage2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterPeriodicEnrage2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterCorpseExploder1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterCorpseExploder1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLightningMirage1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLightningMirage1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLightningMirage2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLightningMirage2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterMagmaBarrier1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterMagmaBarrier1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterGlacialPrison1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterGlacialPrison1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterFlamewaller1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterFlamewaller1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLightningStorms1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLightningStorms1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterLivingCrystals1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterLivingCrystals1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterVolatilePlants1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterVolatilePlants1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterVolatilePlants2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterVolatilePlants2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterVolatileRocks1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterVolatileRocks1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterVolatileRocks2",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterVolatileRocks2"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterProximalTangibility1",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterProximalTangibility1"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  },
+  {
+    "Id": "GrantMod_MonsterSpecialBloodbound",
+    "BonusMods": {
+      "TableName": "Mods",
+      "Ids": [
+        "MonsterSpecialBloodbound"
+      ]
+    },
+    "BuffStatValues": [],
+    "StatsKeys": [],
+    "StatValues": []
+  }
+]

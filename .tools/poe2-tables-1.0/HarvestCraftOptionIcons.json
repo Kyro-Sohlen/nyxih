@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "Exalted",
+    "DDSFile": "Art/2DItems/Currency/CurrencyAddModToRare.dds"
+  },
+  {
+    "Id": "Regal",
+    "DDSFile": "Art/2DItems/Currency/CurrencyUpgradeMagicToRare.dds"
+  },
+  {
+    "Id": "Alchemy",
+    "DDSFile": "Art/2DItems/Currency/CurrencyUpgradeToRare.dds"
+  },
+  {
+    "Id": "Chaos",
+    "DDSFile": "Art/2DItems/Currency/CurrencyRerollRare.dds"
+  },
+  {
+    "Id": "Chance",
+    "DDSFile": "Art/2DItems/Currency/CurrencyUpgradeRandomly.dds"
+  },
+  {
+    "Id": "Chromatic",
+    "DDSFile": "Art/2DItems/Currency/CurrencyRerollSocketColours.dds"
+  },
+  {
+    "Id": "Jewelers",
+    "DDSFile": "Art/2DItems/Currency/CurrencyRerollSocketNumbers.dds"
+  },
+  {
+    "Id": "Fusing",
+    "DDSFile": "Art/2DItems/Currency/CurrencyRerollSocketLinks.dds"
+  },
+  {
+    "Id": "Annul",
+    "DDSFile": "Art/2DItems/Currency/AnnullOrb.dds"
+  },
+  {
+    "Id": "Divine",
+    "DDSFile": "Art/2DItems/Currency/CurrencyModValues.dds"
+  },
+  {
+    "Id": "Glassblowers",
+    "DDSFile": "Art/2DItems/Currency/CurrencyFlaskQuality.dds"
+  },
+  {
+    "Id": "Gemcutters",
+    "DDSFile": "Art/2DItems/Currency/CurrencyGemQuality.dds"
+  },
+  {
+    "Id": "Transmutation",
+    "DDSFile": "Art/2DItems/Currency/CurrencyUpgradeToMagic.dds"
+  },
+  {
+    "Id": "Vaal",
+    "DDSFile": "Art/2DItems/Currency/CurrencyVaal.dds"
+  },
+  {
+    "Id": "Ancient",
+    "DDSFile": "Art/2DItems/Currency/AncientOrb.dds"
+  }
+]

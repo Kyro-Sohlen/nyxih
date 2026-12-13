@@ -1,0 +1,162 @@
+[
+  {
+    "Id": "PathOfExile",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TW.dds"
+  },
+  {
+    "Id": "Ascendancy",
+    "LogoIntl": "Art/2DArt/Logos/POELogoAscendancy.dds",
+    "LogoTW": ""
+  },
+  {
+    "Id": "AtlasOfWorlds",
+    "LogoIntl": "Art/2DArt/Logos/POELogoAtlas.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoAtlasTW.dds"
+  },
+  {
+    "Id": "Awakening",
+    "LogoIntl": "Art/2DArt/Logos/POELogoAwakening.dds",
+    "LogoTW": ""
+  },
+  {
+    "Id": "Betrayal",
+    "LogoIntl": "Art/2DArt/Logos/POELogoBetrayal.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoBetrayal_TW.dds"
+  },
+  {
+    "Id": "Blight",
+    "LogoIntl": "Art/2DArt/Logos/POELogoBlight.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoBlightTW.dds"
+  },
+  {
+    "Id": "ConquerorsOfTheAtlas",
+    "LogoIntl": "Art/2DArt/Logos/POELogoConquerorsOfTheAtlas.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoConquerorsOfTheAtlasTW.dds"
+  },
+  {
+    "Id": "Crucible",
+    "LogoIntl": "Art/2DArt/Logos/POELogoCrucible.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoCrucibleTW.dds"
+  },
+  {
+    "Id": "Delirium",
+    "LogoIntl": "Art/2DArt/Logos/POELogoDelirium.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoDeliriumTW.dds"
+  },
+  {
+    "Id": "Delve",
+    "LogoIntl": "Art/2DArt/Logos/POELogoDelve.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoDelve_TW.dds"
+  },
+  {
+    "Id": "EchoesoOfTheAtlas",
+    "LogoIntl": "Art/2DArt/Logos/POELogoEchoesoOfTheAtlas.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoEchoesoOfTheAtlasTW.dds"
+  },
+  {
+    "Id": "Expedition",
+    "LogoIntl": "Art/2DArt/Logos/POELogoExpedition.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoExpeditionTW.dds"
+  },
+  {
+    "Id": "Harvest",
+    "LogoIntl": "Art/2DArt/Logos/POELogoHarvest.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoHarvestTW.dds"
+  },
+  {
+    "Id": "Heist",
+    "LogoIntl": "Art/2DArt/Logos/POELogoHeist.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoHeistTW.dds"
+  },
+  {
+    "Id": "LakeOfKalandra",
+    "LogoIntl": "Art/2DArt/Logos/POELogoLakeOfKalandra.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoLakeOfKalandraTW.dds"
+  },
+  {
+    "Id": "Legion",
+    "LogoIntl": "Art/2DArt/Logos/POELogoLegion.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoLegionTW.dds"
+  },
+  {
+    "Id": "Oriath",
+    "LogoIntl": "Art/2DArt/Logos/POELogoOriath.dds",
+    "LogoTW": ""
+  },
+  {
+    "Id": "Sanctum",
+    "LogoIntl": "Art/2DArt/Logos/POELogoSanctum.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoSanctumTW.dds"
+  },
+  {
+    "Id": "SiegeOfTheAtlas",
+    "LogoIntl": "Art/2DArt/Logos/POELogoScarsOfTheAtlas.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoScarsOfTheAtlasTW.dds"
+  },
+  {
+    "Id": "Scourge",
+    "LogoIntl": "Art/2DArt/Logos/POELogoScourge.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoScourgeTW.dds"
+  },
+  {
+    "Id": "Sentinel",
+    "LogoIntl": "Art/2DArt/Logos/POELogoSentinel.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoSentinelTW.dds"
+  },
+  {
+    "Id": "Synthesis",
+    "LogoIntl": "Art/2DArt/Logos/POELogoSynthesis.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoSynthesisTW.dds"
+  },
+  {
+    "Id": "TheFallOfOriath",
+    "LogoIntl": "Art/2DArt/Logos/POELOGOTheFallOfOriath.dds",
+    "LogoTW": "Art/2DArt/Logos/POELOGOTheFallOfOriath_TW.dds"
+  },
+  {
+    "Id": "Ultimatum",
+    "LogoIntl": "Art/2DArt/Logos/POELogoUltimatum.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoUltimatumTW.dds"
+  },
+  {
+    "Id": "WarForTheAtlas",
+    "LogoIntl": "Art/2DArt/Logos/POELogoWarForTheAtlas.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogoWarForTheAtlas_TW.dds"
+  },
+  {
+    "Id": "Tencent",
+    "LogoIntl": "Art/2DArt/Logos/POELogoTencent.dds",
+    "LogoTW": ""
+  },
+  {
+    "Id": "DawnOfTheHunt",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2DawnoftheHunt.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TWDawnoftheHunt.dds"
+  },
+  {
+    "Id": "RiseOfTheAbyssal",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2TheThirdEdict.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TWTheThirdEdict.dds"
+  },
+  {
+    "Id": "TheLastOfTheDruids",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2TheLastoftheDruids.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TWTheLastoftheDruids.dds"
+  },
+  {
+    "Id": "RunesOfAldur",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2ReturnoftheAncients.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TWReturnoftheAncients.dds"
+  },
+  {
+    "Id": "ForbiddenRites",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2ReturnoftheAncients.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TWReturnoftheAncients.dds"
+  },
+  {
+    "Id": "ConquerorsOfWraeclast",
+    "LogoIntl": "Art/2DArt/Logos/POELogo2.dds",
+    "LogoTW": "Art/2DArt/Logos/POELogo2TW.dds"
+  }
+]

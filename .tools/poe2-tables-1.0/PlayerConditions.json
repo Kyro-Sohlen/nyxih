@@ -1,0 +1,1080 @@
+[
+  {
+    "Id": "HasFority",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "fortification"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsBurning",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_burning"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsCoveredInSpiders",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "covered_in_spiders"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasWebbedX5",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "spider_god_spiders"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 5,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsWebbed",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "spider_god_spiders"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasGoddessBeam",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "goddess_beam"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsFirebombed",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "phoenix_firebomb"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasGraspingVinesX10",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "grasping_vines_buff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 10,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasCorruptedBloodX5",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "current_corrupted_blood_stacks"
+      ]
+    },
+    "_6": false,
+    "StatValue": 5,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasPietysRage",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "piety_fire_form_stacking_damage_taken"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsJudged",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "offering_of_judgement_fire",
+        "offering_of_judgement_chaos"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasEffluentX10",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "doedre2_red_aura",
+        "doedre2_green_aura",
+        "doedre2_purple_aura"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 10,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasRampage",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "current_rampage_stacks"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasShrineBuff",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "has_shrine_effect"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsCursed",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_count"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsNotCursed",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "curse_count"
+      ]
+    },
+    "_6": false,
+    "StatValue": 0,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsVulnerable",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "curse_vulnerability"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "InSeaWitchBeam",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "seawitch_lightning_beam"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasTempleTempestBuff",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "massive_storm",
+        "tiny_storm",
+        "diamond_storm",
+        "replenishing_storm",
+        "status_immunity_storm",
+        "corrupted_drops_storm",
+        "uber_rarity_storm"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasTempleExposure",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "omnitect_cone_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByHereticalFlare",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "invisible_kitava_fire_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByDarkVortex",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "ground_maelstrom_chill_lunaris"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByMonsterConsecratedGround",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "ground_consecration_enemy"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "Rampage300",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "rampage_stack"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 299,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsBleeding",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_bleeding"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasQuicksandX10",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "quicksand_display_buff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 10,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasMortalCall",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "mortal_call"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasSapphireRingEquipped",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasTopazRingEquipped",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasSapphireRingAndTopazRingEquipped",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": true
+  },
+  {
+    "Id": "IsBlinded",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "blinded"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsTaunted",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_taunted"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasEmberstorm",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "heist_danai_volatile_attraction"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasBoneRoil",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "talisman_degen"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDoedresTorment",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "doedre_pillar_red_aura"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 5,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDoedresWithering",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "doedre_pillar_green_aura"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 5,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDoedresSuffering",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "doedre_pillar_purple_aura"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 5,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDivineShrine",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "shrine_godmode"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasCovetousShrine",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "shrine_greed"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasTemporalChains",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "curse_temporal_chains"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasConductivity",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "curse_lightning_weakness"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasMoltenShell",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "molten_shell_damage_absorption"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasTrialmasterTether",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "trialmaster_tether_debuff_display"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByBearTrap",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "beartrap_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByToxicSwamp",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "behemoth_swamp_gas"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByScreechX4",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "sea_witch_screech_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasRighteousFire",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "righteous_fire_aura"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasGlimpseOfInfinity",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "expedition_uhtred_reduced_action_speed"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasIndifferenceOfTheCosmos",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "expedition_uhtred_reduced_maximum_cold_resistance"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoisoned",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_poisoned"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByTheBlackReaping",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "expedition_vorana_storm"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "AffectedByEnervation",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "olroth_ground_sap"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "ActivatedEldritchAltarsWithWrathOfTheCosmosAllocatedX6",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "cleansing_fire_altar_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 6,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsChilled",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "is_chilled"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasAnnihilatingLightX30",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "blackstar_sunlight"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 30,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasCrushingDarknessX30",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "blackstar_moonlight"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 30,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasMavensPunishment",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "maven_rotating_beam_debuff",
+        "maven_cutter_beam_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasSearingRune",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "cleansing_fire_snake_debuff"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDesolationoftheAwakener",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "atlas_orion_meteor_ground"
+      ]
+    },
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasDecayandVortex",
+    "BuffDefinitionsKeys": {
+      "TableName": "BuffDefinitions",
+      "Ids": [
+        "vortex",
+        "elder_ground_spores"
+      ]
+    },
+    "_2": true,
+    "BuffStacks": 1,
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "PlayerinBreach",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "player_in_breach"
+      ]
+    },
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "HasShrineBuffX4",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "StatsKeys": {
+      "TableName": "Stats",
+      "Ids": [
+        "has_shrine_effect"
+      ]
+    },
+    "_6": false,
+    "StatValue": 4,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Witch",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Int/IntFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Ranger",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Dex/DexFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Marauder",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/Str/StrFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Templar",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrInt/StrIntFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Gladiator",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/StrDex/StrDexFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  },
+  {
+    "Id": "IsPoe2Assassin",
+    "BuffDefinitionsKeys": [],
+    "_2": false,
+    "BuffStacks": 1,
+    "CharactersKey": {
+      "TableName": "Characters",
+      "Id": "Metadata/Characters/DexInt/DexIntFour"
+    },
+    "StatsKeys": [],
+    "_6": false,
+    "StatValue": 1,
+    "BaseItemType": [],
+    "_9": false
+  }
+]

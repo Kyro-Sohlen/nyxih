@@ -1,0 +1,50 @@
+[
+  {
+    "Id": "Rune",
+    "EffectStat": {
+      "TableName": "Stats",
+      "Id": "local_rune_effect_+%"
+    },
+    "Name": "[Rune|Rune]",
+    "SocketedStat": {
+      "TableName": "Stats",
+      "Id": "num_socketed_runes"
+    }
+  },
+  {
+    "Id": "SoulCore",
+    "EffectStat": {
+      "TableName": "Stats",
+      "Id": "local_soul_core_effect_+%"
+    },
+    "Name": "[SoulCore|Soul Core]",
+    "SocketedStat": {
+      "TableName": "Stats",
+      "Id": "num_socketed_soul_cores"
+    }
+  },
+  {
+    "Id": "Idol",
+    "Name": "[Idol]",
+    "SocketedStat": {
+      "TableName": "Stats",
+      "Id": "num_socketed_idols"
+    }
+  },
+  {
+    "Id": "AbyssalEye",
+    "Name": "[AbyssalEye|Abyssal Eye]",
+    "SocketedStat": {
+      "TableName": "Stats",
+      "Id": "num_socketed_abyssal_eyes"
+    }
+  },
+  {
+    "Id": "CongealedMist",
+    "Name": "[CongealedMist|Congealed Mist]",
+    "SocketedStat": {
+      "TableName": "Stats",
+      "Id": "num_socketed_congealed_mist"
+    }
+  }
+]

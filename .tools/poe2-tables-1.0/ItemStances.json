@@ -1,0 +1,94 @@
+[
+  {
+    "Id": "Claw",
+    "_1": false
+  },
+  {
+    "Id": "Dagger",
+    "_1": false
+  },
+  {
+    "Id": "Wand",
+    "_1": false
+  },
+  {
+    "Id": "OneHandSword",
+    "_1": false
+  },
+  {
+    "Id": "Bow",
+    "_1": false
+  },
+  {
+    "Id": "Staff",
+    "_1": false
+  },
+  {
+    "Id": "TwoHandSword",
+    "_1": false,
+    "_2": {
+      "TableName": "ItemStances",
+      "Id": "OneHandSword"
+    }
+  },
+  {
+    "Id": "TwoHandMace",
+    "_1": false,
+    "_2": {
+      "TableName": "ItemStances",
+      "Id": "OneHandSword"
+    }
+  },
+  {
+    "Id": "Quiver",
+    "_1": false
+  },
+  {
+    "Id": "Shield",
+    "_1": true
+  },
+  {
+    "Id": "Spear",
+    "_1": false
+  },
+  {
+    "Id": "SpiritShield",
+    "_1": true
+  },
+  {
+    "Id": "Crossbow",
+    "_1": false
+  },
+  {
+    "Id": "Sceptre",
+    "_1": false
+  },
+  {
+    "Id": "Flail",
+    "_1": false
+  },
+  {
+    "Id": "Buckler",
+    "_1": true
+  },
+  {
+    "Id": "ThrownOneHandAxe",
+    "_1": false
+  },
+  {
+    "Id": "ThrownTwoHandAxe",
+    "_1": false
+  },
+  {
+    "Id": "ThrownShield",
+    "_1": true
+  },
+  {
+    "Id": "Talisman",
+    "_1": false
+  },
+  {
+    "Id": "Trap",
+    "_1": false
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "active_skill_damage_tick_interval_ms":1,
+  "parent":"skill_stat_descriptions",
+  "spells_can_extract_impale":2,
+  "1":{
+    "stats":["active_skill_damage_tick_interval_ms"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Hits affected enemies every {0} seconds until the affected Pin expires",
+        "1":{
+          "k":"milliseconds_to_seconds_1dp",
+          "v":1
+        }
+      }]
+  },
+  "2":{
+    "stats":["spells_can_extract_impale"],
+    "1":[{
+        "limit":[["#","#"]],
+        "text":"Can Extract Impale"
+      }]
+  }
+}

@@ -1,0 +1,737 @@
+[
+  {
+    "Id": "MapCompleted",
+    "Title": "Map Completed",
+    "Description": "{0}",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "CorruptedMapCompleted",
+    "Title": "Map Completed",
+    "Description": "{0}",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMapCorruption",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "NexusofCorruptionMapCompleted",
+    "Title": "Nexus of Corruption\nCleansed",
+    "Description": "{0}",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupNexus",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      236,
+      60,
+      365,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "SanctumRoomCompleted",
+    "Title": "Room Completed",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupSanctum",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupSanctum"
+    },
+    "Video": "Art/Videos/Completion_SANCTUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "UltimatumRoomCompleted",
+    "Title": "Room Completed",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupUltimatumOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupUltimatum"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "UltimatumTrialCompleted",
+    "Title": "Trial Completed",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupUltimatumOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupUltimatum"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "BossAvailable",
+    "Title": "Map Boss Available",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AbyssOverrun",
+    "Title": "Abyssal Overrun",
+    "Description": "A nearby map has been overrun",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupAbyss",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_KARUI.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AbyssOverrunAdjacent",
+    "Title": "Abyssal Overrun",
+    "Description": "An adjacent map has been overrun",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupAbyss",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_KARUI.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "Incursion2RoomCompleted",
+    "Title": "Room Completed",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/QuestMessageBackgroundIncursion",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionRoomComplete"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      325,
+      34,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "Incursion2TempleCompleted",
+    "Title": "Temple Complete",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/QuestMessageBackgroundIncursion",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "FourIncursionRoomComplete"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      325,
+      34,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "DeliriumGigaMirrorPlaced",
+    "Title": "Grand Mirror Revealed",
+    "Description": "The Raven Trickster's curse spreads",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupDelirium",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 50,
+    "_12": 0
+  },
+  {
+    "Id": "AscendancyPointsGained",
+    "Title": "2 Ascendancy Points Gained",
+    "Description": "Open the passive skill tree to spend them",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupDefault",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 50,
+    "_12": 0
+  },
+  {
+    "Id": "ExpeditionComplete",
+    "Title": "Expedition Complete",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupExpeditionOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_ATLAS.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "LogbookComplete",
+    "Title": "Logbook Complete",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupExpeditionOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_ATLAS.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AtlasMasterDoryaniPointGained",
+    "Title": "Doryani's Science Point Gained",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupAtlasDoryaniOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AtlasMasterHildaPointGained",
+    "Title": "Hilda's Hunting Point Gained",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupAtlasHildaOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AtlasMasterJadoPointGained",
+    "Title": "Jado's Spycraft Point Gained",
+    "Description": "",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupAtlasJudoOneLine",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "BreachHive",
+    "Title": "Breach Hive",
+    "Description": "Established in a nearby map",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupBreach",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_CELESTIAL.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "SimulacrumUnlocked",
+    "Title": "Simulacrum Unlocked",
+    "Description": "His madness flows through you - Seek the Raven Trickster",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupDelirium",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_WHITE.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 40,
+    "_11": 48,
+    "_12": 0
+  },
+  {
+    "Id": "HiddenMapRevealed",
+    "Title": "Hidden Map Revealed",
+    "Description": "View on the World Map",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupDefault",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "CitadelMapRevealed",
+    "Title": "Citadel Map Revealed",
+    "Description": "View on the World Map",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "RandomContentAdded",
+    "Title": "Ancient Modifier Discovered",
+    "Description": "View on the World Map",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "MegalithMapRevealed",
+    "Title": "The Ezomyte Megaliths Revealed",
+    "Description": "View on the World Map",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 64,
+    "_12": 0
+  },
+  {
+    "Id": "AtlasPassivePointsGained",
+    "Title": "Atlas Progressed",
+    "Description": "{0}",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 40,
+    "_12": 0
+  },
+  {
+    "Id": "DivinityCompletionUnlocksFortress",
+    "Title": "Precursor Fortress Complete",
+    "Description": "All Atlas Skill Points Granted",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 40,
+    "_12": 0
+  },
+  {
+    "Id": "BattleComplete",
+    "Title": "Battle Complete",
+    "Description": "Enemy Army Defeated. Take your spoils",
+    "_3": 3.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupCoW",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerTransition"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 2
+  },
+  {
+    "Id": "ArmyDefeated",
+    "Title": "Army Defeated",
+    "Description": "Enemy Army Defeated. Breach their defences",
+    "_3": 3.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupCoW",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerTransition"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 2
+  },
+  {
+    "Id": "CommanderDefeated",
+    "Title": "Battle Complete",
+    "Description": "Enemy Commander Defeated. Take your spoils",
+    "_3": 3.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupCoW",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerComplete"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 2
+  },
+  {
+    "Id": "ThroneSat",
+    "Title": "Castle Claimed",
+    "Description": "The Castle is yours. Take your spoils",
+    "_3": 3.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupDefault",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerComplete"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 0
+  },
+  {
+    "Id": "CitadelMapImproved",
+    "Title": "Citadel Map Improved",
+    "Description": "Citadel Boss approaching their Pinnacle of Power",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 48,
+    "_12": 0
+  },
+  {
+    "Id": "ConqerorsPvECastleReset",
+    "Title": "Warlord Beckoned",
+    "Description": "Defeat the Warlord in their Castle",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupCoW",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerTransition"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 0
+  },
+  {
+    "Id": "CitadelMapSpreadLeagueModAdditional",
+    "Title": "Citadel Map Improved",
+    "Description": "Citadel Boss gathering Fragments of Precursor Power",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 48,
+    "_12": 0
+  },
+  {
+    "Id": "CitadelMapSpreadLeagueMod",
+    "Title": "Surrounding Maps Improved",
+    "Description": "Fragments of Precursor Power modifiers applied",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupMap",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CompletionPopupMap"
+    },
+    "Video": "Art/Videos/Completion_DEFAULT.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 50,
+    "_11": 48,
+    "_12": 0
+  },
+  {
+    "Id": "ConqerorsHuntingGroundUnlocked",
+    "Title": "Warlord Defeated",
+    "Description": "Surrounding Hunting Grounds unlocked",
+    "_3": 6.0,
+    "UIArt": "Art/2DArt/UIImages/InGame/CompletionPopup/CompletionPopupCoW",
+    "SoundEffect": {
+      "TableName": "SoundEffects",
+      "Id": "CoWBannerTransition"
+    },
+    "Video": "Art/Videos/Completion_ULTIMATUM.bk2",
+    "_7": [
+      180,
+      56,
+      480,
+      50
+    ],
+    "_10": 48,
+    "_11": 32,
+    "_12": 0
+  }
+]
