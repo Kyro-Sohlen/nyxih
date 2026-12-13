@@ -1,0 +1,657 @@
+'use strict';
+
+/**
+ * Native trade search: official GGG filter/stat schema, native query execution,
+ * and locally saved searches. No page scraping and no embedded website.
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { request, HttpError } = require('./http');
+const { gameConfig, normalizeGame } = require('./game');
+const { tradeUrl } = require('./query');
+const { mapListing } = require('./client');
+const { loadItems, loadCurrencyIcons } = require('./items-data');
+
+const SCHEMA_TTL = 24 * 60 * 60 * 1000;
+let metaCache = null;
+let metaCacheAt = 0;
+const leagueCache = new Map();
+const searchSessions = new Map();
+
+function cacheDir(userDataDir) {
+  return path.join(userDataDir, 'cache');
+}
+
+function savedFile(userDataDir) {
+  return path.join(userDataDir, 'trade-searches-native.json');
+}
+
+function readSaved(userDataDir) {
+  try {
+    const items = JSON.parse(fs.readFileSync(savedFile(userDataDir), 'utf8'));
+    return Array.isArray(items)
+      ? items.filter((item) => item && item.id && item.name && item.state)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSaved(userDataDir, items) {
+  try {
+    fs.writeFileSync(savedFile(userDataDir), JSON.stringify(items.slice(0, 300), null, 2), 'utf8');
+  } catch {
+    /* saved searches are best effort */
+  }
+}
+
+async function loadMeta(game = 'poe2') {
+  const normalized = normalizeGame(game);
+  if (metaCache && metaCache.game === normalized && Date.now() - metaCacheAt < SCHEMA_TTL) {
+    return metaCache;
+  }
+  const config = gameConfig(normalized);
+  const [filters, stats] = await Promise.all([
+    request(`${config.data}/filters`, { policy: 'data' }),
+    request(`${config.data}/stats`, { policy: 'data' })
+  ]);
+  metaCache = {
+    game: normalized,
+    filters: filters.json.result || [],
+    stats: stats.json.result || []
+  };
+  metaCacheAt = Date.now();
+  return metaCache;
+}
+
+function cleanValue(field, value) {
+  if (!value || typeof value !== 'object') return null;
+  if (field.option && typeof value.option === 'string' && value.option) {
+    const out = { option: value.option };
+    if (Number.isFinite(Number(value.min))) out.min = Number(value.min);
+    if (Number.isFinite(Number(value.max))) out.max = Number(value.max);
+    return out;
+  }
+  if (field.minMax) {
+    const out = {};
+    if (Number.isFinite(Number(value.min)) && value.min !== '') out.min = Number(value.min);
+    if (Number.isFinite(Number(value.max)) && value.max !== '') out.max = Number(value.max);
+    return Object.keys(out).length ? out : null;
+  }
+  if (field.input && typeof value.input === 'string' && value.input.trim()) return { input: value.input.trim() };
+  return null;
+}
+
+function buildBody(payload, meta) {
+  const fields = new Map();  for (const group of meta.filters) {
+    for (const field of group.filters || []) fields.set(`${group.id}|${field.id}`, { group, field });
+  }
+  const query = {
+    status: { option: payload.status || 'available' },
+    stats: [{ type: 'and', filters: [] }],
+    filters: {}
+  };
+  if (String(payload.name || '').trim()) query.name = String(payload.name).trim();
+  if (String(payload.type || '').trim()) query.type = String(payload.type).trim();
+
+  for (const stat of Array.isArray(payload.stats) ? payload.stats : []) {
+    if (!stat || typeof stat.id !== 'string') continue;
+    const value = {};
+    if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
+    if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
+    query.stats[0].filters.push({ id: stat.id, value, disabled: false, hide: false });
+  }
+  for (const stat of Array.isArray(payload.rawStats) ? payload.rawStats : []) {
+    if (!stat || typeof stat.id !== 'string') continue;
+    const value = {};
+    if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
+    if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
+    query.stats[0].filters.push({ id: stat.id, value, disabled: false, hide: false });
+  }
+  if (!query.stats[0].filters.length) delete query.stats;
+
+  for (const [key, value] of Object.entries(payload.filters || {})) {
+    const [groupId, fieldId] = key.split('|');
+    const entry = fields.get(`${groupId}|${fieldId}`);
+    if (!entry) continue;
+    const cleaned = cleanValue(entry.field, value);
+    if (!cleaned) continue;
+    if (groupId === 'status_filters' && fieldId === 'status') {
+      query.status = { option: cleaned.option };
+      continue;
+    }
+    query.filters[groupId] = query.filters[groupId] || { filters: {} };
+    query.filters[groupId].filters[fieldId] = cleaned;
+  }
+  // Deep-sort probes inject raw trade filters (armour_filters.ev, etc.) that are
+  // not represented by the generic filter pane.
+  if (payload.rawFilters && typeof payload.rawFilters === 'object') {
+    for (const [groupId, group] of Object.entries(payload.rawFilters)) {
+      if (!group || typeof group !== 'object') continue;
+      query.filters[groupId] = query.filters[groupId] || { filters: {} };
+      query.filters[groupId].filters = {
+        ...(query.filters[groupId].filters || {}),
+        ...(group.filters || {})
+      };
+    }
+  }
+  if (!Object.keys(query.filters).length) delete query.filters;
+  const weightStats = Array.isArray(payload.weightStats)
+    ? payload.weightStats.filter((id) => typeof id === 'string' && id)
+    : [];
+  if (weightStats.length) {
+    query.stats = query.stats || [];
+    query.stats.unshift({
+      type: 'weight',
+      filters: weightStats.map((id) => ({ id, value: { weight: 1 } }))
+    });
+  } else if (query.stats && !query.stats.length) {
+    delete query.stats;
+  }
+  const body = { query, sort: { price: 'asc' } };
+  if (payload.sortKey) {
+    body.sort = {
+      [String(payload.sortKey)]: payload.sortDirection === 'asc' ? 'asc' : 'desc'
+    };
+  }
+  if (weightStats.length) {
+    body.sort = { 'statgroup.0': 'desc' };
+    body.engine = 'new';
+  }
+  return body;
+}
+
+/**
+ * POESESSID exists for anonymous visitors too, so cookie presence is not a
+ * login check. /api/profile is 401 until the session belongs to an account.
+ */
+async function loginProfile() {
+  const debugFile = path.join(process.env.APPDATA || '', 'Sarn', 'trade-auth-debug.log');
+  const record = (entry) => {
+    try {
+      fs.appendFileSync(debugFile, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');
+      const lines = fs.readFileSync(debugFile, 'utf8').trim().split('\n');
+      if (lines.length > 60) fs.writeFileSync(debugFile, `${lines.slice(-60).join('\n')}\n`, 'utf8');
+    } catch {
+      /* diagnostics only */
+    }
+  };
+  try {
+    const { json } = await request('https://www.pathofexile.com/api/profile', {
+      policy: 'data',
+      headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' }
+    });
+    const account = json?.name || json?.account?.name || '';
+    record({ ok: true, account, keys: Object.keys(json || {}), kind: 'profile' });
+    return { loggedIn: Boolean(account), account };
+  } catch (error) {
+    record({ ok: false, status: error?.status || null, code: error?.code || null, message: error?.message, kind: 'profile' });
+    if (error && (error.status === 401 || error.status === 403)) return { loggedIn: false, account: '' };
+    throw error;
+  }
+}
+
+async function isLoggedIn() {
+  return (await loginProfile()).loggedIn;
+}
+
+async function iconChoices({ game = 'poe2', cacheDir }) {
+  try {
+    const icons = await loadCurrencyIcons({ cacheDir, game: normalizeGame(game) });
+    return Object.entries(icons)
+      .filter(([, url]) => url)
+      .map(([id, url]) => ({ id, url }))
+      .slice(0, 40);
+  } catch {
+    return [];
+  }
+}
+
+async function leagues(game = 'poe2') {  const normalized = normalizeGame(game);
+  const config = gameConfig(normalized);
+  const cached = leagueCache.get(normalized);
+  if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached.result;
+  const { json } = await request(`${config.data}/leagues`, { policy: 'data' });
+  const result = (json.result || [])
+    .filter((entry) => entry && entry.id)
+    .map((entry) => ({ id: entry.id, text: entry.text || entry.id, realm: entry.realm || '' }));
+  leagueCache.set(normalized, { at: Date.now(), result });
+  return result;
+}
+
+async function travel({ game = 'poe2', token }) {
+  if (!token) throw new Error('This listing has no hideout token.');
+  const normalized = normalizeGame(game);
+  const config = gameConfig(normalized);
+  const debugFile = path.join(process.env.APPDATA || '', 'Sarn', 'trade-travel-debug.log');
+  const record = (entry) => {
+    try {
+      fs.appendFileSync(debugFile, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');
+      const lines = fs.readFileSync(debugFile, 'utf8').trim().split('\n');
+      if (lines.length > 40) fs.writeFileSync(debugFile, `${lines.slice(-40).join('\n')}\n`, 'utf8');
+    } catch {
+      /* diagnostics only */
+    }
+  };
+  const tokenTail = String(token).slice(-10);
+  try {
+    const { json, status } = await request(`${config.api}/whisper`, {
+      method: 'POST',
+      body: { token },
+      policy: 'whisper'
+    });
+    record({ ok: true, status: status || 200, tokenTail, response: json });
+    return { ok: true, result: json };
+  } catch (error) {
+    record({ ok: false, status: error?.status || null, tokenTail, message: error?.message });
+    throw error;
+  }
+}
+
+const CURRENCY_LABEL = {
+  alch: 'alch',
+  chaos: 'chaos',
+  divine: 'divine',
+  exalted: 'exalted',
+  mirror: 'mirror',
+  vaal: 'vaal',
+  regal: 'regal',
+  aug: 'aug',
+  transmute: 'transmute',
+  alteration: 'alteration',
+  scroll: 'scroll',
+  gold: 'gold'
+};
+
+function currencyLabel(id) {
+  return CURRENCY_LABEL[id] || id || '?';
+}
+
+function cleanTradeTokens(text) {
+  return String(text || '').replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_match, base, alias) => alias || base);
+}
+
+function propertySortKey(name) {
+  return cleanTradeTokens(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function propertyNumberValue(values) {
+  const text = values.join(' ');
+  const range = text.match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/);
+  if (range) return (Number(range[1]) + Number(range[2])) / 2;
+  const numbers = [...text.matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+  return numbers.length ? numbers[0] : null;
+}
+
+function buildPreview(item = {}) {
+  const values = (entry) =>
+    (entry.values || [])
+      .map((value) => (Array.isArray(value) ? value[0] : value))
+      .filter((value) => value !== null && value !== undefined && value !== '')
+      .map((value) => cleanTradeTokens(value));
+  const properties = [];
+  let itemClass = '';
+  for (const property of item.properties || []) {
+    const name = cleanTradeTokens(property.name);
+    const propertyValues = values(property);
+    if (!propertyValues.length) {
+      if (!itemClass && name) itemClass = name;
+      continue;
+    }
+    properties.push({
+      name,
+      values: propertyValues,
+      key: propertySortKey(name),
+      value: propertyNumberValue(propertyValues)
+    });
+  }
+  return {
+    itemClass,
+    properties,
+    requirements: (item.requirements || [])
+      .map((requirement) => ({ name: cleanTradeTokens(requirement.name), values: values(requirement) }))
+      .filter((requirement) => requirement.name && requirement.values.length)
+  };
+}
+
+function extractItemStats(item = {}) {
+  const stats = {};
+  const properties = Array.isArray(item.properties) ? item.properties : [];
+  const propertyNumber = (pattern) => {
+    const property = properties.find((entry) => pattern.test(String(entry.name || '')));
+    if (!property) return null;
+    const text = String(property.values?.[0]?.[0] || '');
+    const match = /-?\d+(?:\.\d+)?/.exec(text.replace(/,/g, ''));
+    return match ? Number(match[0]) : null;
+  };
+  const extended = item.extended || {};
+  const set = (key, value) => {
+    const number = Number(value);
+    if (Number.isFinite(number) && number > 0) stats[key] = number;
+  };
+  set('dps', extended.dps);
+  set('pdps', extended.pdps);
+  set('edps', extended.edps);
+  set('aps', propertyNumber(/Attacks per Second/i) ?? extended.aps);
+  if (!stats.pdps) {
+    const physical = properties.find((entry) => /Physical Damage/i.test(String(entry.name || '')));
+    const range = physical ? String(physical.values?.[0]?.[0] || '').match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/) : null;
+    if (range && stats.aps) stats.pdps = Number((((Number(range[1]) + Number(range[2])) / 2) * stats.aps).toFixed(1));
+  }
+  if (!stats.edps) {
+    const elemental = properties.find((entry) => /Elemental Damage/i.test(String(entry.name || '')));
+    const range = elemental ? String(elemental.values?.[0]?.[0] || '').match(/(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/) : null;
+    if (range && stats.aps) stats.edps = Number((((Number(range[1]) + Number(range[2])) / 2) * stats.aps).toFixed(1));
+  }
+  if (!stats.dps && (stats.pdps || stats.edps)) {
+    stats.dps = Number(((stats.pdps || 0) + (stats.edps || 0)).toFixed(1));
+  }
+  set('crit', propertyNumber(/Critical Hit Chance/i) ?? extended.crit);
+  set('block', propertyNumber(/Block Chance|^Block$/i) ?? extended.block);
+  set('armour', propertyNumber(/^Armour$|Armour Rating/i) ?? extended.armour);
+  set('evasion', propertyNumber(/Evasion Rating/i) ?? extended.evasion);
+  set('energyShield', propertyNumber(/Energy Shield/i) ?? extended.energyShield);
+  set('ward', propertyNumber(/Runic Ward|Ward/i) ?? extended.ward);
+  set('spirit', propertyNumber(/^Spirit$/i) ?? extended.spirit);
+  return stats;
+}
+
+/** PoE2 fetch returns hideout_token but no ready-made whisper; build the official text. */
+function buildWhisper(listing, raw, league) {
+  if (raw?.whisper) return raw.whisper;
+  const account = listing.account || raw?.account?.name || '';
+  const itemName = listing.name || listing.typeLine || listing.baseType || 'item';
+  const amount = listing.price?.amount;
+  const currency = currencyLabel(listing.price?.currency);
+  const stash = raw?.stash || {};
+  let message = `@${account} Hi, I would like to buy your ${itemName} listed for ${amount} ${currency} in ${league}`;
+  if (stash.name) {
+    message += ` (stash tab "${stash.name}"`;
+    if (Number.isFinite(Number(stash.x)) && Number.isFinite(Number(stash.y))) {
+      message += `; position: left ${stash.x}, top ${stash.y}`;
+    }
+    message += ')';
+  }
+  return `${message}.`;
+}
+
+async function mapFetchedListings(fetched, { normalized, league, cacheDir }) {
+  const listings = (fetched.result || [])
+    .map((entry) => {
+      const listing = mapListing(entry, new Map(), null, normalized);
+      return listing
+        ? {
+            ...listing,
+            raw: entry.listing || {},
+            rawItem: entry.item || {},
+            goldFee: Number.isFinite(Number(entry.listing?.fee)) ? Number(entry.listing.fee) : null,
+            whisper: buildWhisper(listing, entry.listing, league),
+            // Only hideout_token can actually travel to the seller's hideout.
+            hideoutToken: entry.listing?.hideout_token || ''
+          }
+        : null;
+    })
+    .filter(Boolean)
+    .map((listing) => ({
+      id: listing.id,
+      price: listing.price,
+      goldFee: listing.goldFee,
+      account: listing.account,
+      indexed: listing.indexed,
+      rarity: listing.rarity,
+      name: listing.name,
+      typeLine: listing.typeLine,
+      baseType: listing.baseType,
+      icon: listing.icon,
+      ilvl: listing.ilvl,
+      stats: extractItemStats(listing.rawItem),
+      preview: buildPreview(listing.rawItem),
+      corrupted: listing.corrupted,
+      quality: listing.quality,
+      sockets: listing.sockets,
+      whisper: listing.whisper,
+      hideoutToken: listing.hideoutToken,
+      stash: listing.raw?.stash || null,
+      mods: (listing.mods || []).slice(0, 8).map((mod) => ({
+        text: cleanTradeTokens(mod.text || ''),
+        key: cleanTradeTokens(mod.text || '').replace(/\d+(?:\.\d+)?/g, '#'),
+        label: mod.label || mod.type || 'explicit',
+        type: mod.type || 'explicit',
+        delta: mod.delta ?? null
+      }))
+    }));
+  try {
+    const icons = await loadCurrencyIcons({ cacheDir, game: normalized });
+    for (const listing of listings) {
+      listing.price.icon = icons[listing.price.currency] || null;
+    }
+  } catch {
+    /* text-only prices are fine */
+  }
+  return listings;
+}
+
+const SEARCH_PAGE_SIZE = 100;
+
+async function search({ game = 'poe2', league, body, cacheDir, page = 1, batch = 10, fetch = true }) {
+  const normalized = normalizeGame(game);
+  const config = gameConfig(normalized);
+  if (!body || !body.query) throw new Error('Nothing to search.');
+  const { json } = await request(
+    `${config.search}/${encodeURIComponent(league)}?page=${Math.max(1, Number(page) || 1)}`,
+    {
+    method: 'POST',
+    body,
+    policy: 'search'
+    }
+  );
+  const allIds = json.result || [];
+  const initialCount = Math.max(10, Math.min(20, Number(batch) || 10));
+  const ids = allIds.slice(0, initialCount);
+  rememberSearchSession(json.id, allIds, {
+    game: normalized,
+    league,
+    body,
+    page: Math.max(1, Number(page) || 1),
+    total: json.total
+  });
+  const result = {
+    id: json.id,
+    total: typeof json.total === 'number' ? json.total : allIds.length,
+    idsTotal: typeof json.total === 'number' ? json.total : allIds.length,
+    nextOffset: ids.length,
+    url: tradeUrl(league, json.id, normalized),
+    listings: []
+  };
+  if (!ids.length || fetch === false) {
+    result.probe = fetch === false;
+    return result;
+  }
+  const fetchedEntries = [];
+  for (let index = 0; index < ids.length; index += 10) {
+    const chunk = ids.slice(index, index + 10);
+    const { json: fetchedChunk } = await request(
+      `${config.fetch}/${chunk.join(',')}?query=${encodeURIComponent(json.id)}${normalized === 'poe2' ? '&realm=poe2' : ''}`,
+      { policy: 'fetch' }
+    );
+    fetchedEntries.push(...(fetchedChunk.result || []));
+  }
+  try {
+    if (cacheDir) {
+      const debugFile = path.join(path.dirname(cacheDir), 'trade-fetch-debug.log');
+      const entries = fetchedEntries.map((entry) => ({
+        keys: Object.keys(entry.listing || {}),
+        whisper: Boolean(entry.listing?.whisper),
+        token: Boolean(entry.listing?.whisper_token)
+      }));
+      fs.appendFileSync(
+        debugFile,
+        `${JSON.stringify({ at: new Date().toISOString(), game: normalized, ids: ids.length, entries })}\n`,
+        'utf8'
+      );
+      const lines = fs.readFileSync(debugFile, 'utf8').trim().split('\n');
+      if (lines.length > 40) fs.writeFileSync(debugFile, `${lines.slice(-40).join('\n')}\n`, 'utf8');
+    }
+  } catch {
+    /* diagnostics must not break search */
+  }
+  result.listings = await mapFetchedListings({ result: fetchedEntries }, { normalized, league, cacheDir });
+  result.whisperReady = result.listings.filter((listing) => listing.whisper).length;
+  result.travelReady = result.listings.filter((listing) => listing.hideoutToken).length;
+  return result;
+}
+
+function rememberSearchSession(id, ids, meta) {
+  if (!id || !Array.isArray(ids) || !ids.length) return;
+  searchSessions.set(id, { ids, at: Date.now(), page: 1, ...meta });
+  if (searchSessions.size > 20) {
+    const oldest = [...searchSessions.entries()].sort((a, b) => a[1].at - b[1].at)[0];
+    if (oldest) searchSessions.delete(oldest[0]);
+  }
+}
+
+async function searchMore({ id, offset = 10, batch = 10, cacheDir, league, game = 'poe2' }) {
+  const session = searchSessions.get(String(id || ''));
+  if (!session) throw new Error('This search expired — run it again.');
+  const normalized = normalizeGame(game || session.game);
+  const config = gameConfig(normalized);
+  const start = Math.max(0, Number(offset) || 0);
+  const count = Math.max(1, Math.min(10, Number(batch) || 10));
+  const total = Number(session.total) || session.ids.length;
+  // The trade search endpoint pages by 100. Pull the next page of result IDs
+  // only when the requested fetch range actually crosses that boundary.
+  while (session.ids.length < start + count && session.page * SEARCH_PAGE_SIZE < total) {
+    const nextPage = session.page + 1;
+    const { json: pageJson } = await request(
+      `${config.search}/${encodeURIComponent(league || session.league)}?page=${nextPage}`,
+      { method: 'POST', body: session.body, policy: 'search' }
+    );
+    const pageIds = pageJson.result || [];
+    if (!pageIds.length) break;
+    const seen = new Set(session.ids);
+    for (const resultId of pageIds) {
+      if (!seen.has(resultId)) {
+        seen.add(resultId);
+        session.ids.push(resultId);
+      }
+    }
+    session.page = nextPage;
+    if (pageIds.length < SEARCH_PAGE_SIZE) break;
+  }
+  const ids = session.ids.slice(start, start + count);
+  if (!ids.length) {
+    return { ok: true, listings: [], nextOffset: start, idsTotal: total, done: true };
+  }
+  const { json: fetched } = await request(
+    `${config.fetch}/${ids.join(',')}?query=${encodeURIComponent(id)}${normalized === 'poe2' ? '&realm=poe2' : ''}`,
+    { policy: 'fetch' }
+  );
+  const listings = await mapFetchedListings(fetched, {
+    normalized,
+    league: league || session.league,
+    cacheDir
+  });
+  return {
+    ok: true,
+    listings,
+    nextOffset: start + ids.length,
+    idsTotal: total,
+    done: start + ids.length >= total
+  };
+}
+
+function listSaved(userDataDir) {
+  return readSaved(userDataDir);
+}
+
+async function suggestItems({ game = 'poe2', cacheDir, userDataDir, term }) {
+  const query = String(term || '').trim().toLowerCase();
+  if (query.length < 2) return [];
+  const data = await loadItems({ cacheDir: cacheDir || (userDataDir ? path.join(userDataDir, 'cache') : undefined), game });
+  const out = [];
+  for (const name of data.uniques || []) {
+    if (name.toLowerCase().includes(query)) out.push({ name, kind: 'unique', group: 'Unique' });
+  }
+  for (const name of data.bases || []) {
+    if (name.toLowerCase().includes(query)) {
+      const meta = data.meta?.get(name.toLowerCase());
+      out.push({ name, kind: 'base', group: meta?.label || 'Base' });
+    }
+  }
+  out.sort((a, b) => {
+    const aStarts = a.name.toLowerCase().startsWith(query) ? 0 : 1;
+    const bStarts = b.name.toLowerCase().startsWith(query) ? 0 : 1;
+    return aStarts - bStarts || a.name.length - b.name.length;
+  });
+  const seen = new Set();
+  return out.filter((entry) => {
+    const key = `${entry.kind}|${entry.name}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 24);
+}
+
+function saveSearch(userDataDir, payload = {}) {
+  const name = String(payload.name || '').trim().slice(0, 100);
+  if (!name) return { ok: false, reason: 'name' };
+  const queryState = payload.state;
+  if (!queryState || typeof queryState !== 'object') return { ok: false, reason: 'state' };
+  const items = readSaved(userDataDir);
+  if (items.some((item) => item.name.toLowerCase() === name.toLowerCase())) {
+    return { ok: false, reason: 'duplicate' };
+  }
+  const item = {
+    id: `search-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    name,
+    game: normalizeGame(queryState.game),
+    league: String(queryState.league || 'Standard'),
+    state: queryState,
+    icon: String(payload.icon || ''),
+    color: /^#[0-9a-f]{6}$/i.test(String(payload.color || '')) ? String(payload.color) : '#c9ccd1',
+    category: String(payload.category || '').trim().slice(0, 60),
+    createdAt: new Date().toISOString()
+  };
+  items.unshift(item);
+  writeSaved(userDataDir, items);
+  return { ok: true, item };
+}
+
+function deleteSearch(userDataDir, id) {
+  writeSaved(userDataDir, readSaved(userDataDir).filter((item) => item.id !== id));
+  return true;
+}
+
+/** Rename a category across all saved searches (to='' = Uncategorized). */
+function setCategory(userDataDir, payload = {}) {
+  const from = String(payload.from || '').trim();
+  const to = String(payload.to || '').trim().slice(0, 60);
+  if (from === to) return { ok: true, items: readSaved(userDataDir) };
+  const items = readSaved(userDataDir).map((item) =>
+    String(item.category || '').trim() === from ? { ...item, category: to } : item
+  );
+  writeSaved(userDataDir, items);
+  return { ok: true, items };
+}
+
+module.exports = {
+  loadMeta,
+  isLoggedIn,
+  loginProfile,
+  iconChoices,
+  leagues,
+  travel,
+  buildBody,
+  search,
+  searchMore,
+  suggestItems,
+  listSaved,
+  saveSearch,
+  deleteSearch,
+  setCategory,
+  HttpError
+};

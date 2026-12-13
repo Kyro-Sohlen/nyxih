@@ -63,10 +63,20 @@ function rememberLeague(ctx, settings, league) {
   });
 }
 
-const SETTING_KEYS = new Set(['gameProfile', 'clientLogPath', 'libraryPath', 'hotkeys', 'companion', 'ui', 'window', 'icon', 'progress', 'trade', 'tasks']);
+const SETTING_KEYS = new Set(['gameProfile', 'clientLogPath', 'libraryPath', 'hotkeys', 'customHotkeys', 'companion', 'ui', 'window', 'icon', 'progress', 'trade', 'tasks']);
 
 function registerIpc(ctx) {
   const { getWindow, getState, setClickThrough, onSettingsChanged, onRendererError } = ctx;
+  const priceDebug = (stage, extra = {}) => {
+    try {
+      const file = path.join(app.getPath('userData'), 'price-debug.log');
+      fs.appendFileSync(file, `${JSON.stringify({ at: new Date().toISOString(), stage, ...extra })}\n`, 'utf8');
+      const lines = fs.readFileSync(file, 'utf8').trim().split('\n');
+      if (lines.length > 120) fs.writeFileSync(file, `${lines.slice(-120).join('\n')}\n`, 'utf8');
+    } catch {
+      /* diagnostics only */
+    }
+  };
   const initialSettings = ctx.settings.get();
   library.configure(initialSettings.libraryPath, {
     migrateLegacy: !initialSettings.libraryPath
@@ -126,6 +136,12 @@ function registerIpc(ctx) {
   ipcMain.handle('sarn:campaign:delete', (_event, id) => campaign()?.deleteCharacter(id) || { ok: false });
   ipcMain.handle('sarn:campaign:toggle', (_event, payload) => campaign()?.toggle(payload || {}) || { ok: false });
   ipcMain.handle('sarn:campaign:complete-before', () => campaign()?.completeBefore() || { ok: false });
+  ipcMain.handle('sarn:campaign:dismiss-reminder', (_event, zone) => {
+    const state = campaign()?.dismissReminder(String(zone || '')) || { ok: false };
+    if (state && typeof state === 'object' && state.endgameSeen) state.reviewUnlocked = true;
+    ctx.afterCampaignReminder?.();
+    return state;
+  });
   ipcMain.handle('sarn:campaign:refresh', () => campaign()?.refresh() || { ok: false });
 
   // Pinned mini task panel.
@@ -134,6 +150,10 @@ function registerIpc(ctx) {
   ipcMain.handle('sarn:tasks:refresh', () => ctx.tasksRefresh?.() || { ok: false });
   ipcMain.handle('sarn:tasks:expand', () => ctx.tasksExpand?.() || { ok: false });
   ipcMain.on('sarn:tasks:fit', (_event, height) => ctx.fitTasks?.(height));
+  ipcMain.handle('sarn:compare:close', () => {
+    ctx.closeCompare?.();
+    return true;
+  });
 
   ipcMain.handle('sarn:clipboard:read', async () => {
     const text = await readClipboardText();
@@ -165,6 +185,43 @@ function registerIpc(ctx) {
   ipcMain.handle('sarn:mini:command', (_event, payload) => ctx.miniCommand?.(payload) || null);
   ipcMain.handle('sarn:mini:open', () => {
     ctx.openMini?.();
+    return true;
+  });
+
+  ipcMain.handle('sarn:window:control', (_event, action) => {
+    ctx.windowControl?.(String(action || ''));
+    return true;
+  });
+  ipcMain.handle('sarn:trade-search:meta', () => ctx.tradeSearchMeta?.() || null);
+  ipcMain.handle('sarn:trade-search:leagues', () => ctx.tradeSearchLeagues?.() || []);
+  ipcMain.handle('sarn:trade-search:travel', (_event, payload) => ctx.tradeSearchTravel?.(payload || {}) || { ok: false });
+  ipcMain.handle('sarn:trade-search:login', () => {
+    ctx.tradeSearchLogin?.();
+    return true;
+  });
+  ipcMain.handle('sarn:trade-search:login-status', () => ctx.tradeSearchLoginStatus?.() || { loggedIn: false, account: '' });
+  ipcMain.handle('sarn:trade-search:logout', () => ctx.tradeSearchLogout?.() || { loggedIn: false });
+  ipcMain.handle('sarn:market:data', (_event, payload) => ctx.marketData?.(payload) || null);
+  ipcMain.handle('sarn:market:open', () => { ctx.openMarket?.(); return true; });
+  ipcMain.handle('sarn:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
+  ipcMain.handle('sarn:market:close', () => { ctx.closeMarket?.(); return true; });
+  ipcMain.handle('sarn:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
+  ipcMain.handle('sarn:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
+  ipcMain.handle('sarn:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
+  ipcMain.handle('sarn:trader:open', () => {
+    ctx.openTrader?.();
+    return true;
+  });
+  ipcMain.handle('sarn:trade-search:run', (_event, payload) => ctx.tradeSearchRun?.(payload) || null);
+  ipcMain.handle('sarn:trade-search:more', (_event, payload) => ctx.tradeSearchMore?.(payload) || null);
+  ipcMain.handle('sarn:trade-search:saved', () => ctx.tradeSearchSaved?.() || []);
+  ipcMain.handle('sarn:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
+  ipcMain.handle('sarn:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
+  ipcMain.handle('sarn:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
+  ipcMain.handle('sarn:trade-search:suggest', (_event, term) => ctx.tradeSearchSuggest?.(String(term || '')) || []);
+  ipcMain.handle('sarn:trade-search:icons', () => ctx.tradeSearchIcons?.() || []);
+  ipcMain.handle('sarn:trade-search:close', () => {
+    ctx.tradeSearchClose?.();
     return true;
   });
 
@@ -246,7 +303,9 @@ function registerIpc(ctx) {
     const settings = ctx.settings.get();
     ctx.beginExternalFocus?.();
     try {
-      const result = await dialog.showOpenDialog(getWindow(), {
+      // In overlay mode getWindow() is a DomSurface, not a BrowserWindow; passing
+      // it to showOpenDialog throws. Let the OS parent the picker instead.
+      const result = await dialog.showOpenDialog({
         title: 'Choose the Sarn notes and regex folder',
         defaultPath: settings.libraryPath || library.root(),
         properties: ['openDirectory', 'createDirectory']
@@ -309,6 +368,11 @@ function registerIpc(ctx) {
   ipcMain.handle('sarn:trade:price-check', async (_event, payload = {}) => {
     const settings = ctx.settings.get();
     const itemText = typeof payload.itemText === 'string' ? payload.itemText : await readClipboardText();
+    priceDebug('start', {
+      chars: itemText.length,
+      previewOnly: payload.previewOnly === true,
+      game: settings.gameProfile
+    });
     const enabledIds = Array.isArray(payload.enabledIds)
       ? payload.enabledIds.filter((id) => typeof id === 'string').slice(0, 30)
       : undefined;
@@ -327,6 +391,7 @@ function registerIpc(ctx) {
       const requestedLeague =
         typeof payload.league === 'string' && payload.league.length <= 64 ? payload.league : null;
       const league = await resolveLeague(requestedLeague || savedLeague(settings), settings.gameProfile);
+      priceDebug('league', { league });
       rememberLeague(ctx, settings, league);
       const cacheDir = path.join(app.getPath('userData'), 'cache');
       const widenLevel = Math.max(0, Math.min(4, Number(payload.widenLevel) || 0));
@@ -358,31 +423,40 @@ function registerIpc(ctx) {
       for (const id of Object.keys(maxs)) {
         if (Number.isFinite(mins[id]) && maxs[id] < mins[id]) delete maxs[id];
       }
-      return await priceCheck({
-        itemText,
-        league,
-        game: settings.gameProfile,
-        cacheDir,
-        fromOcr: payload.fromOcr === true,
-        enabledIds,
-        widenLevel,
-        mins,
-        maxs,
-        listingLimit,
-        exactBase,
-        fracturedOnly,
-        corruptedOnly,
-        nonCorruptedOnly,
-        socketEnabled,
-        skillEnabled,
-        previewOnly,
-        onParsed: (preview) => {
-          if (event.sender && !event.sender.isDestroyed()) {
-            event.sender.send('sarn:price:parsed', { ...preview, requestId: payload.requestId });
+      priceDebug('search-start', { league });
+      const result = await Promise.race([
+        priceCheck({
+          itemText,
+          league,
+          game: settings.gameProfile,
+          cacheDir,
+          fromOcr: payload.fromOcr === true,
+          enabledIds,
+          widenLevel,
+          mins,
+          maxs,
+          listingLimit,
+          exactBase,
+          fracturedOnly,
+          corruptedOnly,
+          nonCorruptedOnly,
+          socketEnabled,
+          skillEnabled,
+          previewOnly,
+          onParsed: (preview) => {
+            if (event.sender && !event.sender.isDestroyed()) {
+              event.sender.send('sarn:price:parsed', { ...preview, requestId: payload.requestId });
+            }
           }
-        }
-      });
+        }),
+        new Promise((_resolve, reject) => {
+          setTimeout(() => reject(new Error('The price check timed out. Try again.')), 30_000);
+        })
+      ]);
+      priceDebug('search-done', { ok: result?.ok, listings: result?.listings?.length ?? null });
+      return result;
     } catch (error) {
+      priceDebug('error', { message: error.message, code: error.code || null });
       return {
         ok: false,
         reason: error.code || 'error',

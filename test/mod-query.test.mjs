@@ -94,15 +94,15 @@ test('unidentified items only search unidentified listings', () => {
   assert.equal(unique.query.filters.type_filters.filters.rarity.option, 'unique');
 });
 
-test('DPS filters are integers while attack speed and crit keep decimals', () => {
+test('weapon property filters keep exact decimals', () => {
   const rows = propertyFilterRows({
     itemClass: 'Wands',
     weapon: { dps: 159.5, aps: 1.39, crit: 6.93 },
     affixes: { maxPrefixes: 3, emptyPrefixes: 1, emptySuffixes: 2 }
   });
   const byId = Object.fromEntries(rows.map((row) => [row.id, row]));
-  assert.equal(byId['weapon.dps'].step, 1);
-  assert.equal(byId['weapon.pdps']?.step ?? 1, 1);
+  assert.equal(byId['weapon.dps'].step, 0.01);
+  assert.equal(byId['weapon.pdps']?.step ?? 0.01, 0.01);
   assert.equal(byId['weapon.aps'].step, 0.01);
   assert.equal(byId['weapon.crit'].step, 0.01);
   assert.equal(byId['pseudo.pseudo_number_of_empty_prefix_mods'].minOnly, true);
@@ -291,4 +291,3 @@ test('influence listing labels only use exclusive stat ids', () => {
   assert.equal(labels.get('implicit.stat_1880071428'), undefined);
   assert.ok(labels.size > 0);
 });
-

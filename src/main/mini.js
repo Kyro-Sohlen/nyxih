@@ -14,8 +14,11 @@ const path = require('node:path');
 
 const DEFAULTS = {
   version: 1,
-  guideOn: false,
+  guideOn: true,
   timerOn: false,
+  mapTimer: true,
+  mapTimerAutoStart: true,
+  tasksClickThrough: false,
   status: 'idle',
   accumulatedMs: 0,
   startedAt: null,
@@ -49,6 +52,9 @@ function clampState(raw) {
   state.version = 1;
   state.guideOn = Boolean(state.guideOn);
   state.timerOn = Boolean(state.timerOn);
+  state.mapTimer = state.mapTimer !== false;
+  state.mapTimerAutoStart = state.mapTimerAutoStart !== false;
+  state.tasksClickThrough = Boolean(state.tasksClickThrough);
   state.status = ['running', 'paused'].includes(state.status) ? state.status : 'idle';
   state.accumulatedMs = Math.max(0, number(state.accumulatedMs));
   state.startedAt = state.status === 'running' ? number(state.startedAt, null) : null;
@@ -117,6 +123,13 @@ class MiniStore extends EventEmitter {
     try {
       const raw = JSON.parse(fs.readFileSync(this.file, 'utf8'));
       this.data = clampState(raw);
+      // Early map-timer builds could save phantom sub-second "Map Run" entries
+      // when a campaign-profile restart briefly looked like a map entry.
+      const beforeRuns = this.data.runs.length;
+      this.data.runs = this.data.runs.filter(
+        (run) => !(run.elapsedMs < 1000 && /^Map Run /i.test(run.name))
+      );
+      if (this.data.runs.length !== beforeRuns) this.write();
       if (this.data.status === 'running') {
         // The app was closed while running. Do not count offline time.
         this.data.status = 'paused';
@@ -177,6 +190,9 @@ class MiniStore extends EventEmitter {
       runPresetName: runPreset ? runPreset.name : '',
       activePresetId: preset ? preset.id : null,
       activePresetName: preset ? preset.name : '',
+      mapTimer: this.data.mapTimer,
+      mapTimerAutoStart: this.data.mapTimerAutoStart,
+      tasksClickThrough: this.data.tasksClickThrough,
       presets: this.data.presets.map((item) => ({ ...item })),
       runs: this.data.runs.map((run) => ({ ...run }))
     };
@@ -216,6 +232,21 @@ class MiniStore extends EventEmitter {
     return this.changed();
   }
 
+  setMapTimer(value) {
+    this.data.mapTimer = Boolean(value);
+    return this.changed();
+  }
+
+  setMapTimerAutoStart(value) {
+    this.data.mapTimerAutoStart = Boolean(value);
+    return this.changed();
+  }
+
+  setTasksClickThrough(value) {
+    this.data.tasksClickThrough = Boolean(value);
+    return this.changed();
+  }
+
   start() {
     if (this.data.status === 'paused') return this.resume();
     if (this.data.status === 'running') return this.state();
@@ -230,6 +261,12 @@ class MiniStore extends EventEmitter {
 
   startNew({ name, presetId, panel = false } = {}) {
     const preset = this.data.presets.find((item) => item.id === presetId) || this.currentPreset();
+    this.data.status = 'idle';
+    this.data.accumulatedMs = 0;
+    this.data.startedAt = null;
+    this.data.runName = '';
+    this.data.runPresetId = null;
+    this.lastTickSecond = -1;
     this.data.runName = String(name || '').trim().slice(0, 120) ||
       `${preset ? preset.name : 'Run'} ${new Date().toLocaleString()}`;
     this.data.runPresetId = preset ? preset.id : null;
@@ -347,6 +384,12 @@ class MiniStore extends EventEmitter {
         return { ok: true, state: this.setGuide(payload.value) };
       case 'timer':
         return { ok: true, state: this.setTimer(payload.value) };
+      case 'map-timer':
+        return { ok: true, state: this.setMapTimer(payload.value) };
+      case 'map-timer-autostart':
+        return { ok: true, state: this.setMapTimerAutoStart(payload.value) };
+      case 'tasks-click-through':
+        return { ok: true, state: this.setTasksClickThrough(payload.value) };
       case 'start':
         return { ok: true, state: this.start() };
       case 'start-new':

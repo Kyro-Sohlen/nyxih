@@ -8,6 +8,23 @@
   --glass: rgba(16, 18, 23, 0.86);
   --glass-2: rgba(26, 29, 36, 0.55);
   --glass-3: rgba(32, 36, 44, 0.42);
+  --surface-input: #090b0e;
+  --surface-panel: #0d1015;
+  --surface-solid: #0a0c0f;
+  --surface-top: #10141a;
+  --surface-bottom: #080a0d;
+  --surface-well: #06080a;
+  --surface-panel-2: #11141a;
+  --surface-panel-3: #141920;
+  --surface-deep: #0b0f14;
+  --surface-brand-well: #202329;
+  --surface-glow: rgba(135, 155, 185, 0.07);
+  --surface-glow-2: rgba(90, 105, 130, 0.06);
+  --surface-head-rgb: 24 28 35;
+  --surface-tail-rgb: 12 15 20;
+  --surface-side-rgb: 18 21 27;
+  --surface-side-tail-rgb: 8 10 13;
+  --surface-toast-rgb: 14 16 20;
   --stroke: rgba(255, 255, 255, 0.075);
   --stroke-strong: rgba(255, 255, 255, 0.145);
 
@@ -17,10 +34,10 @@
   --faint: #6f7681;
 
   /* accent: brass, not gold. Gold reads as a game UI, brass reads as a tool. */
-  --brass: #c9a96a;
-  --brass-bright: #e0c48d;
-  --brass-soft: rgba(201, 169, 106, 0.13);
-  --brass-line: rgba(201, 169, 106, 0.32);
+  --brass: #b79a68;
+  --brass-bright: #cbb184;
+  --brass-soft: rgba(178, 150, 104, 0.13);
+  --brass-line: rgba(178, 150, 104, 0.32);
 
   --good: #86b892;
   --warn: #d8b26a;
@@ -39,4 +56,32 @@
   /* depth */
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Optional warm palette. Blue (the values above) stays the default. */
+.theme-brass {
+  --bg: #080706;
+  --glass: rgba(22, 20, 16, 0.86);
+  --glass-2: rgba(32, 28, 23, 0.55);
+  --glass-3: rgba(38, 33, 27, 0.42);
+  --surface-input: #0a0907;
+  --surface-panel: #100e0b;
+  --surface-solid: #0b0a08;
+  --surface-top: #14110c;
+  --surface-bottom: #080706;
+  --surface-well: #070605;
+  --surface-panel-2: #15120e;
+  --surface-panel-3: #1b1712;
+  --surface-deep: #0e0c09;
+  --surface-brand-well: #2a251e;
+  --surface-glow: rgba(178, 150, 104, 0.07);
+  --surface-glow-2: rgba(90, 105, 130, 0.06);
+  --surface-head-rgb: 30 27 22;
+  --surface-tail-rgb: 14 12 9;
+  --surface-side-rgb: 28 24 19;
+  --surface-side-tail-rgb: 9 8 6;
+  --surface-toast-rgb: 20 18 14;
+  --text: #ddd7cd;
+  --muted: #a7a099;
+  --faint: #7d766d;
 }

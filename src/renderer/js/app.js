@@ -1,6 +1,8 @@
 import { esc, toast, debounce } from './lib.js';
 import * as feedView from './views/feed.js';
 import * as settingsView from './views/settings.js';
+import * as customHotkeysView from './views/custom-hotkeys.js';
+import * as marketView from './views/market.js';
 import { regexView, notesView } from './views/library.js';
 import {
   render as renderMini,
@@ -18,6 +20,8 @@ const VIEWS = {
   mini: { render: renderMini, bind: bindMini },
   'mini-categories': { render: renderMiniCategories, bind: bindMiniCategories },
   'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
+  market: marketView,
+  'custom-hotkeys': customHotkeysView,
   settings: settingsView
 };
 const TITLES = {
@@ -27,6 +31,8 @@ const TITLES = {
   mini: 'Sarn Mini',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
+  market: 'Market',
+  'custom-hotkeys': 'Custom hotkeys',
   settings: 'Settings'
 };
 const HOTKEY_NAMES = {
@@ -45,6 +51,8 @@ const panels = {
   mini: document.getElementById('view-mini'),
   'mini-categories': document.getElementById('view-mini-categories'),
   'mini-runs': document.getElementById('view-mini-runs'),
+  market: document.getElementById('view-market'),
+  'custom-hotkeys': document.getElementById('view-custom-hotkeys'),
   settings: document.getElementById('view-settings')
 };
 
@@ -54,7 +62,7 @@ const ctx = {
   campaign: null,
   tracker: null,
   log: null,
-  view: 'feed',
+  view: 'mini',
   campaignNew: false,
   campaignDraft: '',
   campaignDeleteArm: false,
@@ -75,6 +83,8 @@ const ctx = {
   openExternal,
   capturing: null,
   startCapture,
+  customCapturing: null,
+  startCustomCapture,
   onNotesChanged,
   debouncedSaveNotes
 };
@@ -144,6 +154,8 @@ function applyState(next, { renderView = false } = {}) {
 }
 
 function setView(name, { persist = true } = {}) {
+  if (ctx.capturing) stopCapture();
+  if (ctx.customCapturing) stopCustomCapture();
   if (!panels[name]) name = 'feed';
   ctx.view = name;
   ctx.campaignDeleteArm = false;
@@ -343,30 +355,96 @@ function acceleratorFromEvent(event) {
 
 function startCapture(action) {
   ctx.capturing = action;
+  ctx.customCapturing = null;
+  // Capture on the global input hook, not DOM focus. The overlay is deliberately
+  // non-activating, so it cannot be relied on to receive keydown events.
+  window.sarn.beginHotkeyCapture?.({ kind: 'builtin', action });
   renderActive();
-  // The overlay is non-activating. Hotkey capture is a keyboard mode, so request
-  // OS focus explicitly; otherwise "press keys..." never receives keydown.
-  window.sarn.requestTextFocus?.();
-  // renderActive() replaces the button. Focus an element inside the capture row
-  // after the native host focus lands, otherwise the document body owns no
-  // keyboard target and keydown never bubbles to the document listener.
-  const focusCapture = () => {
-    if (ctx.capturing !== action) return;
-    const button = document.querySelector(`[data-rebind="${action}"]`);
-    if (button) button.focus({ preventScroll: true });
-  };
-  requestAnimationFrame(focusCapture);
-  setTimeout(focusCapture, 120);
   toast('Press the new key combination');
 }
 
 function stopCapture() {
   ctx.capturing = null;
-  window.sarn.releaseTextFocus?.();
+  window.sarn.endHotkeyCapture?.();
+  renderActive();
+}
+
+function startCustomCapture(id) {
+  ctx.customCapturing = id;
+  ctx.capturing = null;
+  window.sarn.beginHotkeyCapture?.({ kind: 'custom', id });
+  renderActive();
+  toast('Press the custom hotkey combination');
+}
+
+function stopCustomCapture() {
+  ctx.customCapturing = null;
+  window.sarn.endHotkeyCapture?.();
   renderActive();
 }
 
 document.addEventListener('keydown', async (event) => {
+  // Main-process capture via uiohook owns the recording; ignore DOM key events
+  // so one keypress cannot be handled twice.
+  if (ctx.capturing || ctx.customCapturing) return;
+  if (ctx.customCapturing) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      stopCustomCapture();
+      return;
+    }
+    const accelerator = acceleratorFromEvent(event);
+    if (!accelerator) return;
+    if (!event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
+      toast('Use at least one modifier key.', 'error');
+      return;
+    }
+    if (
+      event.shiftKey &&
+      !event.ctrlKey &&
+      !event.altKey &&
+      !event.metaKey &&
+      (event.key.length === 1 || event.key === ' ')
+    ) {
+      toast('Shift + a letter/number is a typing shortcut — add Ctrl or Alt.', 'error');
+      return;
+    }
+    const entries = ctx.state.settings.customHotkeys || [];
+    const entry = entries.find((item) => item.id === ctx.customCapturing);
+    if (!entry) {
+      stopCustomCapture();
+      return;
+    }
+    const builtInConflict = Object.entries(ctx.state.settings.hotkeys || {}).find(
+      ([name, value]) => value === accelerator
+    );
+    const customConflict = entries.find(
+      (item) => item.id !== entry.id && item.accelerator === accelerator
+    );
+    if (builtInConflict || customConflict) {
+      stopCustomCapture();
+      toast(
+        `${accelerator} is already used by ${
+          builtInConflict ? HOTKEY_NAMES[builtInConflict[0]] || builtInConflict[0] : customConflict.name
+        }.`,
+        'error'
+      );
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    ctx.customCapturing = null;
+    renderActive();
+    const next = entries.map((item) =>
+      item.id === entry.id ? { ...item, accelerator } : item
+    );
+    await save({ customHotkeys: next });
+    window.sarn.endHotkeyCapture?.();
+    window.sarn.releaseTextFocus?.();
+    toast(`${accelerator} saved for ${entry.name}`);
+    renderActive();
+    return;
+  }
   if (!ctx.capturing) return;
 
   if (event.key === 'Escape') {
@@ -398,9 +476,17 @@ document.addEventListener('keydown', async (event) => {
   const conflict = Object.entries(ctx.state.settings.hotkeys || {}).find(
     ([name, value]) => name !== action && value === accelerator
   );
-  if (conflict) {
+  const customConflict = (ctx.state.settings.customHotkeys || []).find(
+    (entry) => entry.accelerator === accelerator
+  );
+  if (conflict || customConflict) {
     stopCapture();
-    toast(`${accelerator} is already used by ${HOTKEY_NAMES[conflict[0]] || conflict[0]}.`, 'error');
+    toast(
+      `${accelerator} is already used by ${
+        conflict ? HOTKEY_NAMES[conflict[0]] || conflict[0] : customConflict.name
+      }.`,
+      'error'
+    );
     return;
   }
 
@@ -412,6 +498,7 @@ document.addEventListener('keydown', async (event) => {
   // left the row stuck on "press keys…" even after the setting was saved.
   renderActive();
   await save({ hotkeys: { [action]: accelerator } });
+  window.sarn.endHotkeyCapture?.();
   window.sarn.releaseTextFocus?.();
 
   const failure = (ctx.state.hotkeyFailures || []).find((item) => item.action === action);
@@ -464,12 +551,12 @@ async function boot() {
   await loadTracker();
 
   bindChrome();
-  setView('feed', { persist: false });
+  setView('mini', { persist: false });
   renderChrome();
 
-  if (ctx.state.hotkeyFailures && ctx.state.hotkeyFailures.length) {
-    toast(`Hotkey conflict: ${ctx.state.hotkeyFailures[0].accelerator}`, 'error');
-  }
+  // Do not toast startup hotkey conflicts: the previous Sarn instance can still
+  // own a shortcut for a moment and the retry clears it. Persistent conflicts
+  // are shown next to the offending hotkey in Settings.
 }
 
 window.addEventListener('error', (event) => {
@@ -499,6 +586,22 @@ window.sarn.onState((next) => {
   }
 });
 
+window.sarn.onHotkeyCaptured((result) => {
+  if (!result) return;
+  const wasCapturing = Boolean(ctx.capturing || ctx.customCapturing);
+  ctx.capturing = null;
+  ctx.customCapturing = null;
+  if (!wasCapturing) return;
+  renderActive();
+  if (result.canceled) {
+    toast('Hotkey capture canceled');
+  } else if (!result.ok) {
+    toast(result.message || 'Could not set that hotkey.', 'error');
+  } else {
+    toast(`${result.accelerator} saved`, 'good');
+  }
+});
+
 window.sarn.onMiniState((next) => {
   ctx.mini = next;
   // Do not rebuild the Start-new dialog under the player's cursor.
@@ -519,7 +622,7 @@ window.sarn.onLibraryChanged(({ kind } = {}) => {
 
 // Opening the lens always lands on the Companion, even if another tab was left open.
 window.sarn.onHome(() => {
-  if (ctx.view !== 'feed') setView('feed');
+  if (ctx.view !== 'mini') setView('mini');
 });
 
 window.sarn.onCampaign((next) => {

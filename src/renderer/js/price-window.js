@@ -54,6 +54,7 @@ const ctx = {
   toggleFilter,
   toggleSocketFilter,
   toggleIlvlFilter,
+  toggleExactBase,
   toggleLinksFilter,
   toggleSkillFilter,
   toggleListing,
@@ -709,7 +710,8 @@ async function manualUse() {
     return;
   }
   try {
-    const result = await window.sarn.priceCheck({
+    const result = await Promise.race([
+      window.sarn.priceCheck({
       requestId: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       previewOnly: true,
       itemText: text,
@@ -717,7 +719,11 @@ async function manualUse() {
       mins: {},
       maxs: {},
       listingLimit: ctx.listingLimit || 20
-    });
+      }),
+      new Promise((_resolve, reject) => {
+        setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
+      })
+    ]);
     if (!result || !result.ok) {
       ctx.manual.error = (result && result.message) || 'Could not build the item preview.';
       draw();
@@ -833,6 +839,7 @@ document.addEventListener('click', (event) => {
 // final selection. That is the difference between one request and a dozen.
 
 let checkInFlight = false;
+let checkGeneration = 0;
 
 function applyOptions(opts) {
   if ('enabledIds' in opts) {
@@ -880,8 +887,9 @@ async function waitForBudget() {
   }
 }
 
-async function runCheck() {
-  if (checkInFlight) return;
+async function runCheck({ force = false } = {}) {
+  if (checkInFlight && !force) return;
+  const generation = ++checkGeneration;
   checkInFlight = true;
 
   const background = Boolean(ctx.trade && ctx.trade.ok);
@@ -896,26 +904,42 @@ async function runCheck() {
     await waitForBudget();
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     ctx.requestId = requestId;
-    const result = await window.sarn.priceCheck({
-      requestId,
-      enabledIds: ctx.enabledIds,
-      widenLevel: ctx.widenLevel || 0,
-      itemText: ctx.lastItemText || undefined,
-      league: ctx.league || undefined,
-      fromOcr: ctx.fromOcr === true,
-      mins: ctx.mins,
-      maxs: ctx.maxs,
-      listingLimit: ctx.listingLimit || 20,
-      exactBase: ctx.exactBase,
-      fracturedOnly: ctx.fracturedOnly,
-      corruptedOnly: ctx.corruptedOnly,
-      nonCorruptedOnly: ctx.nonCorruptedOnly === true,
-      socketEnabled: ctx.socketEnabled,
-      skillEnabled: ctx.skillEnabled
-    });
+    const result = await Promise.race([
+      window.sarn.priceCheck({
+        requestId,
+        enabledIds: ctx.enabledIds,
+        widenLevel: ctx.widenLevel || 0,
+        itemText: ctx.lastItemText || undefined,
+        league: ctx.league || undefined,
+        fromOcr: ctx.fromOcr === true,
+        mins: ctx.mins,
+        maxs: ctx.maxs,
+        listingLimit: ctx.listingLimit || 20,
+        exactBase: ctx.exactBase,
+        fracturedOnly: ctx.fracturedOnly,
+        corruptedOnly: ctx.corruptedOnly,
+        nonCorruptedOnly: ctx.nonCorruptedOnly === true,
+        socketEnabled: ctx.socketEnabled,
+        skillEnabled: ctx.skillEnabled
+      }),
+      new Promise((_resolve, reject) => {
+        setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
+      })
+    ]);
 
-    ctx.trade = result;
-    ctx.tradeStatus = 'idle';
+    if (generation !== checkGeneration) return;
+    const preview = ctx.trade && ctx.trade.item ? ctx.trade : null;
+    if (!result.ok && !result.item && preview) {
+      // The local preview already rendered the item and filters. A fast network
+      // error must not replace it with a blank error card.
+      ctx.trade = preview;
+      ctx.tradeError = result.message || 'Trade search failed.';
+      ctx.tradeStatus = 'idle';
+    } else {
+      ctx.trade = result;
+      ctx.tradeStatus = 'idle';
+      ctx.tradeError = result.ok ? null : result.message || 'Trade search failed.';
+    }
     ctx.openListings.clear();
     ctx.dirty = false;
     if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
@@ -954,19 +978,28 @@ async function runCheck() {
     else if (result.reason === 'not-an-item') toast('Clipboard is not an item.', 'error');
     else if (result.reason === 'rate-limited') toast('GGG rate limit — waiting.', 'error');
   } catch (error) {
-    ctx.tradeStatus = 'error';
+    if (generation !== checkGeneration) return;
     ctx.tradeError = error.message;
+    // Recognition is local and usually finished long before the trade request
+    // times out. Keep the parsed item + filters on screen; the error belongs
+    // under the preview, not instead of it.
+    ctx.tradeStatus = ctx.trade && ctx.trade.item ? 'idle' : 'error';
   } finally {
-    checkInFlight = false;
-    ctx.busy = null;
-    draw();
+    if (generation === checkGeneration) {
+      checkInFlight = false;
+      ctx.busy = null;
+      draw();
+    }
   }
 }
 
 function priceCheck(overrides = {}) {
   applyOptions(overrides);
   if (overrides.immediate) {
-    void runCheck();
+    // A new item supersedes whatever check is still running. The old result is
+    // ignored via checkGeneration, so a stuck/old request can never leave the
+    // popup permanently on "reading the new item".
+    void runCheck({ force: true });
     return;
   }
   markDirty();
@@ -1014,6 +1047,26 @@ function toggleIlvlFilter() {
   if (Number.isFinite(mins['misc.ilvl'])) delete mins['misc.ilvl'];
   else mins['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 85;
   ctx.mins = mins;
+  markDirty();
+  void runCheck();
+}
+
+function toggleExactBase() {
+  const current =
+    ctx.exactBase === true || (ctx.exactBase === undefined && ctx.trade?.exactBase === true);
+  if (!current) {
+    ctx.exactBase = true;
+  } else if (ctx.mode === 'base') {
+    // Leaving exact-base inside base mode returns to normal stat pricing.
+    ctx.mode = 'stats';
+    ctx.enabledIds = Array.isArray(ctx.savedStats) ? ctx.savedStats : undefined;
+    ctx.mins = {};
+    ctx.maxs = {};
+    ctx.parts = {};
+    ctx.exactBase = false;
+  } else {
+    ctx.exactBase = false;
+  }
   markDirty();
   void runCheck();
 }
@@ -1140,7 +1193,9 @@ document.getElementById('btn-open-trade').addEventListener('click', () => {
 
 document.getElementById('btn-widen').addEventListener('click', () => widen());
 
-window.addEventListener('keydown', (event) => {
+// In overlay mode every surface shares the host window. Bind on the scoped
+// document instead, so Enter/Escape only act while the price surface owns focus.
+document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') close();
   if (event.key === 'Enter' && !event.repeat) {
     event.preventDefault();
@@ -1236,6 +1291,14 @@ window.sarn.onPriceBegin((payload) => {
   }
   ctx.state = state;
   draw();
+});
+
+window.sarn.onPriceReset?.(() => {
+  // The popup is closing; release the parsed item and listing objects. The next
+  // price check rebuilds everything from its begin event.
+  ctx.trade = null;
+  ctx.lastItemText = '';
+  ctx.openListings.clear();
 });
 
 window.sarn

@@ -91,19 +91,19 @@
 
 .btn-ghost.is-on {
   color: var(--brass-bright);
-  border-color: rgba(201, 169, 106, 0.45);
-  background: rgba(201, 169, 106, 0.12);
+  border-color: rgba(178, 150, 104, 0.45);
+  background: rgba(178, 150, 104, 0.12);
 }
 
 .btn-primary {
   border-color: var(--brass-line);
-  background: linear-gradient(180deg, rgba(201, 169, 106, 0.22), rgba(201, 169, 106, 0.12));
+  background: linear-gradient(180deg, rgba(178, 150, 104, 0.22), rgba(178, 150, 104, 0.12));
   color: var(--brass-bright);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, rgba(201, 169, 106, 0.32), rgba(201, 169, 106, 0.16));
-  border-color: rgba(201, 169, 106, 0.5);
+  background: linear-gradient(180deg, rgba(178, 150, 104, 0.32), rgba(178, 150, 104, 0.16));
+  border-color: rgba(178, 150, 104, 0.5);
 }
 
 .btn[disabled] {
@@ -230,7 +230,7 @@ kbd {
 .check.is-perfect {
   border-color: var(--brass);
   background: var(--brass-soft);
-  box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.18), 0 0 10px rgba(201, 169, 106, 0.2);
+  box-shadow: 0 0 0 1px rgba(178, 150, 104, 0.18), 0 0 10px rgba(178, 150, 104, 0.2);
 }
 
 .check-item.is-done .check-name {
@@ -398,7 +398,7 @@ kbd {
 }
 
 .seg[aria-selected="true"] {
-  background: linear-gradient(180deg, rgba(201, 169, 106, 0.2), rgba(201, 169, 106, 0.1));
+  background: linear-gradient(180deg, rgba(178, 150, 104, 0.2), rgba(178, 150, 104, 0.1));
   color: var(--brass-bright);
   box-shadow: var(--inset-hi);
 }
@@ -423,7 +423,7 @@ kbd {
   padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid var(--stroke-strong);
-  background: rgba(14, 16, 20, 0.96);
+  background: rgb(var(--surface-toast-rgb) / .96);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   color: var(--text);
   font-size: 11.5px;
@@ -541,7 +541,7 @@ kbd {
 
 /* Companion home */
 .campaign-hero {
-  background: linear-gradient(158deg, rgba(201, 169, 106, 0.14), rgba(255, 255, 255, 0.025) 48%);
+  background: linear-gradient(158deg, rgba(178, 150, 104, 0.14), rgba(255, 255, 255, 0.025) 48%);
   border-color: var(--brass-line);
   padding: 13px 14px 14px;
 }
@@ -644,7 +644,7 @@ button.hero-status {
 }
 
 .campaign-next {
-  border-color: rgba(201, 169, 106, 0.26);
+  border-color: rgba(178, 150, 104, 0.26);
 }
 
 .hero-catchup {
@@ -798,7 +798,7 @@ button.hero-status {
 
 .guide-next-area {
   color: var(--text);
-  font-family: var(--display);
+  font-family: var(--font-display);
   font-size: 15px;
   letter-spacing: 0.01em;
 }
@@ -810,5 +810,76 @@ button.hero-status {
 }
 
 .guide-checklist-card {
-  border-color: rgba(201, 169, 106, 0.24);
+  border-color: rgba(178, 150, 104, 0.24);
+}
+
+/* Campaign guide imported from PoE Overlay II */
+.guide-optional, .tasks-optional {
+  display: inline-block; margin-left: 6px; padding: 0 4px;
+  border: 1px solid var(--stroke); border-radius: 3px;
+  color: var(--faint); font: 9px var(--mono); letter-spacing: .04em;
+  text-transform: uppercase; vertical-align: 1px;
+}
+.guide-objective.is-optional .guide-objective-text { color: var(--muted); }
+.guide-divider, .tasks-divider {
+  display: flex; align-items: center; gap: 8px; margin: 3px 0;
+  color: var(--faint); font-size: 10.5px;
+}
+.guide-divider span, .tasks-divider span { flex: 1; height: 1px; background: var(--stroke); }
+.guide-divider em, .tasks-divider em { font-style: italic; white-space: nowrap; }
+
+/* Companion campaign guide typography / reward chips */
+.guide-area { font-size: 17px; }
+.guide-heading .eyebrow { font-size: 13px; }
+.guide-list { gap: 9px; }
+.guide-objective-text { font-size: 14px; line-height: 1.4; color: var(--text); }
+.guide-objective.is-optional .guide-objective-text { color: var(--muted); }
+.guide-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 1px; }
+.guide-reward {
+  padding: 0 5px; border: 1px solid rgba(126, 184, 122, .3); border-radius: 3px;
+  background: rgba(126, 184, 122, .08); color: #9fd19a; font: 10.5px var(--mono);
+}
+.guide-reward.is-passive { border-color: rgba(176, 148, 96, .5); background: rgba(176, 148, 96, .1); color: var(--brass-bright); }
+.guide-direction { color: var(--faint); font-size: 11px; font-style: italic; }
+.guide-divider { margin: 5px 0; font-size: 11.5px; }
+
+/* Guide reward text is neutral; only OPTIONAL is a status badge. */
+.guide-reward,
+.guide-reward.is-passive {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+}
+
+.mini-map-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--stroke);
+}
+.mini-map-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.mini-map-row .switch { flex: none; }
+
+/* Permanent reward emphasis: passive = gold, spirit = blue. */
+.guide-reward.is-passive {
+  color: #ffd166;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 199, 80, .42);
+}
+.guide-reward.is-spirit {
+  color: #63b8ff;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(80, 160, 255, .4);
 }

@@ -37,13 +37,22 @@ function objectiveLine(objective, { showZone = false } = {}) {
 }
 
 function guideStep(step) {
-  const meta = [step.direction, step.rewardText].filter(Boolean).join(' · ');
+  if (step.divider) {
+    return `<li class="guide-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
+  }
+  const tags = [];
+  if (step.optional) tags.push('<span class="guide-optional">optional</span>');
+  if (step.direction) tags.push(`<span class="guide-direction">${esc(step.direction)}</span>`);
+  for (const reward of String(step.rewardText || '').split('·').map((value) => value.trim()).filter(Boolean)) {
+    const kind = /passive/i.test(reward) ? 'is-passive' : /spirit/i.test(reward) ? 'is-spirit' : '';
+    tags.push(`<span class="guide-reward ${kind}">${esc(reward)}</span>`);
+  }
   return `
-    <li class="guide-objective">
+    <li class="guide-objective ${step.optional ? 'is-optional' : ''}">
       <span class="guide-dot" aria-hidden="true"></span>
       <div class="guide-objective-body">
         <span class="guide-objective-text">${esc(step.title || 'Continue through the area')}</span>
-        ${meta ? `<span class="guide-objective-meta">${esc(meta)}</span>` : ''}
+        ${tags.length ? `<span class="guide-tags">${tags.join('')}</span>` : ''}
         ${step.bossTip ? `<span class="guide-objective-meta">${esc(step.bossTip)}</span>` : ''}
       </div>
     </li>`;

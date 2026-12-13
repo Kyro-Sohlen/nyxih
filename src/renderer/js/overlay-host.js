@@ -53,13 +53,16 @@ function makeDocument(container, body) {
 
 const resizeStyle = document.createElement('style');
 resizeStyle.textContent =
-  '.sarn-resize{position:absolute;z-index:10001;background:transparent;}' +
+  '.sarn-resize{display:none!important;position:absolute;z-index:10001;background:transparent;}' +
   '.sarn-resize[data-edge="r"],.sarn-resize[data-edge="l"]{width:6px;top:8px;bottom:8px;cursor:ew-resize;}' +
   '.sarn-resize[data-edge="t"],.sarn-resize[data-edge="b"]{height:6px;left:8px;right:8px;cursor:ns-resize;}' +
   '.sarn-resize[data-edge="r"]{right:0}.sarn-resize[data-edge="l"]{left:0}' +
   '.sarn-resize[data-edge="t"]{top:0}.sarn-resize[data-edge="b"]{bottom:0}' +
-  '.sarn-resize[data-edge="br"]{width:12px;height:12px;right:0;bottom:0;cursor:nwse-resize;}' +
-  '.sarn-resize[data-edge="bl"]{width:12px;height:12px;left:0;bottom:0;cursor:nesw-resize;}';
+  '.sarn-resize[data-edge="br"]{width:16px;height:16px;right:0;bottom:0;cursor:nwse-resize;}' +
+  '.sarn-resize[data-edge="bl"]{width:16px;height:16px;left:0;bottom:0;cursor:nesw-resize;}' +
+  '.sarn-resize[data-edge="tr"]{width:16px;height:16px;right:0;top:0;cursor:nesw-resize;}' +
+  '.sarn-resize[data-edge="tl"]{width:16px;height:16px;left:0;top:0;cursor:nwse-resize;}' +
+  '.sarn-resize[data-edge="br"]:hover,.sarn-resize[data-edge="bl"]:hover,.sarn-resize[data-edge="tr"]:hover,.sarn-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}';
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {
@@ -116,6 +119,16 @@ for (const [name, bundle] of Object.entries(bundles)) {
   surfaces.set(name, host);
 }
 
+function applyTheme(state) {
+  const brass = state?.settings?.ui?.theme === 'brass';
+  for (const host of surfaces.values()) {
+    host.querySelector('.sarn-body')?.classList.toggle('theme-brass', brass);
+  }
+}
+
+window.sarn.getState?.().then(applyTheme).catch(() => {});
+window.sarn.onState?.(applyTheme);
+
 window.sarn.onOverlaySurface((payload) => {
   if (!payload || !payload.name) return;
   const host = surfaces.get(payload.name);
@@ -134,11 +147,13 @@ window.sarn.onOverlaySurface((payload) => {
 });
 
 function attachSurfaceControls(host, name, body) {
-  if (name === 'icon') return;
+  // The lens and its little guide toggle are driven by the global mouse hook in
+  // the main process. They must never get resize handles or a drag strip.
+  if (name === 'icon' || name === 'guide-toggle') return;
   const handle =
     name === 'regex'
       ? body
-      : body.querySelector('.popup-head, .note-head, .tasks-head, .timer-head, .topbar, .palette-title');
+      : body.querySelector('.popup-head, .note-head, .tasks-head, .timer-head, .topbar, .palette-title, .search-top, .market-top, .rb-top');
 
   function beginMove(event) {
     if (event.button !== 0) return;
@@ -168,15 +183,17 @@ function attachSurfaceControls(host, name, body) {
 
   if (handle) {
     handle.style.cursor = 'move';
-    handle.addEventListener('mousedown', beginMove);
   }
 
-  for (const edge of ['r', 'l', 't', 'b', 'br', 'bl']) {
+  for (const edge of ['r', 'l', 't', 'b', 'br', 'bl', 'tr', 'tl']) {
     const grip = document.createElement('div');
     grip.className = 'sarn-resize';
     grip.dataset.edge = edge;
+    // Visual resize grips only; the main process global hook owns the gesture so
+    // it cannot be lost when Chromium misses mousedown in the non-activating host.
     grip.addEventListener('mousedown', (event) => {
       if (event.button !== 0) return;
+      return;
       event.preventDefault();
       event.stopPropagation();
       window.sarn.setSurfaceDragging(true);
@@ -223,6 +240,28 @@ function attachSurfaceControls(host, name, body) {
 
 window.sarn.overlayReady();
 
+window.addEventListener('mousedown', () => {
+  window.sarn.overlayDomMouse?.();
+}, true);
+
+// While click-through is on, Chromium forwards mousemove into this document.
+// Activate as soon as the pointer is over a Sarn surface, before the first click.
+let hoverSurface = null;
+window.addEventListener(
+  'mousemove',
+  (event) => {
+    const node = document.elementFromPoint(event.clientX, event.clientY);
+    const surface = node && node.closest ? node.closest('.sarn-surface') : null;
+    if (surface && surface !== hoverSurface) {
+      hoverSurface = surface;
+      window.sarn.overlayHover?.();
+    } else if (!surface) {
+      hoverSurface = null;
+    }
+  },
+  true
+);
+
 // Text fields need real OS keyboard focus; every other interaction stays in the
 // non-activating host so PoE remains foreground at 120 FPS.
 document.addEventListener(
@@ -250,4 +289,3 @@ document.addEventListener('focusout', (event) => {
     window.sarn.releaseTextFocus();
   }, 0);
 });
-

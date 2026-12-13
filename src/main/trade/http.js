@@ -19,6 +19,27 @@ const path = require('node:path');
 const { URL } = require('node:url');
 const { RateLimiter } = require('./limiter');
 
+function electronModule() {
+  try {
+    return require('electron');
+  } catch {
+    return null;
+  }
+}
+
+async function sessionCookieHeader(url) {
+  const electron = electronModule();
+  if (!electron || !electron.session) return '';
+  try {
+    const cookies = await electron.session.defaultSession.cookies.get({ url });
+    return cookies
+      .map((cookie) => `${cookie.name}=${cookie.value}`)
+      .join('; ');
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Inside Electron, use net.request: it runs on Chromium's network service, which
  * has its own threads and proxy/cert handling. Node's https in the Electron main
@@ -137,14 +158,48 @@ function readRateHeaders(headers) {
 }
 
 /** One HTTPS round trip. Resolves with status, headers and decoded text. */
-function send(url, { method, headers, body }) {
+async function send(url, options) {
   const net = electronNet();
-  return net ? netSend(net, url, { method, headers, body }) : nodeSend(url, { method, headers, body });
+  if (!net) return nodeSend(url, options);
+  if (typeof net.fetch === 'function') return netFetchSend(net, url, options);
+  const cookie = await sessionCookieHeader(url);
+  if (cookie) {
+    options.headers = { ...(options.headers || {}), Cookie: cookie };
+  }
+  return netSend(net, url, options);
+}
+
+async function netFetchSend(net, url, { method, headers, body }) {
+  const electron = electronModule();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await net.fetch(url, {
+      method,
+      headers,
+      body: body || undefined,
+      redirect: 'follow',
+      credentials: 'include',
+      session: electron?.session?.defaultSession,
+      signal: controller.signal
+    });
+    const responseHeaders = {};
+    response.headers.forEach((value, key) => {
+      responseHeaders[String(key).toLowerCase()] = value;
+    });
+    return {
+      status: response.status,
+      headers: responseHeaders,
+      text: await response.text()
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function netSend(net, url, { method, headers, body }) {
   return new Promise((resolve, reject) => {
-    const request = net.request({ method, url, redirect: 'follow' });
+    const request = net.request({ method, url, redirect: 'follow', useSessionCookies: true });
     for (const [name, value] of Object.entries(headers)) {
       try {
         request.setHeader(name, value);
@@ -248,7 +303,13 @@ function requestOnce(url, { method = 'GET', body = null, policy = 'data' } = {})
     }
     if (wait > 0) await sleep(wait);
 
-    const headers = { 'User-Agent': USER_AGENT, Accept: 'application/json' };
+    const headers = {
+      'User-Agent': USER_AGENT,
+      Accept: 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+      Origin: 'https://www.pathofexile.com',
+      Referer: 'https://www.pathofexile.com/'
+    };
     const payload = body ? JSON.stringify(body) : null;
     if (payload) headers['Content-Type'] = 'application/json';
 

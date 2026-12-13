@@ -178,6 +178,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
         <span class="eyebrow">${esc(title)}</span>
         <span class="chip">${state.items.length} saved</span>
         <div class="library-head-actions">
+          ${kind === 'regex' ? '<button class="btn btn-ghost btn-small" data-action="regex-builder" title="Open the Regex Builder">Builder</button>' : ''}
           <button class="library-add" data-action="library-new" title="Add ${esc(singular)}" aria-label="Add ${esc(singular)}">+</button>
           <button class="btn btn-ghost btn-small" data-action="library-folder" title="Open ${esc(folderLabel)}">Folder</button>
         </div>
@@ -198,6 +199,9 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
       if (externalEditor) return;
       ctx.render();
       panel.querySelector('#library-modal-name')?.focus();
+    });
+    panel.querySelector('[data-action="regex-builder"]')?.addEventListener('click', () => {
+      window.sarn.openRegexBuilder();
     });
     panel.querySelector('[data-action="library-folder"]')?.addEventListener('click', async () => {
       const result = await window.sarn.libraryFolder(kind);

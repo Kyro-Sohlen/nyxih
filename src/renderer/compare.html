@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Sarn — Compare</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/compare.css" />
+  </head>
+  <body>
+    <div class="compare-shell">
+      <header class="compare-head">
+        <div>
+          <span class="eyebrow">Item compare</span>
+          <p class="compare-hint">Alt+E captures into A, then B. Clear a slot to reuse it.</p>
+        </div>
+        <div class="compare-tools">
+          <button class="btn small" id="compare-swap" type="button">Swap</button>
+          <button class="btn small" id="compare-clear" type="button">Clear both</button>
+          <button class="popup-close" id="compare-close" type="button" title="Close" aria-label="Close compare">✕</button>
+        </div>
+      </header>
+
+      <main class="compare-grid">
+        <section class="compare-slot" id="slot-left" data-side="left">
+          <div class="compare-slot-head">
+            <span class="slot-label">A</span>
+            <button class="btn small" type="button" data-clear="left">Clear</button>
+          </div>
+          <div class="slot-body empty">No item captured.</div>
+        </section>
+
+        <section class="compare-slot" id="slot-right" data-side="right">
+          <div class="compare-slot-head">
+            <span class="slot-label">B</span>
+            <button class="btn small" type="button" data-clear="right">Clear</button>
+          </div>
+          <div class="slot-body empty">No item captured.</div>
+        </section>
+      </main>
+
+      <section class="compare-diff" id="compare-diff">
+        <p class="empty">Capture both items to see the differences.</p>
+      </section>
+
+      <footer class="compare-foot">
+        <span>Parsed locally from the item clipboard. Higher values are green, lower red.</span>
+      </footer>
+    </div>
+    <script src="./js/compare.js"></script>
+  </body>
+</html>

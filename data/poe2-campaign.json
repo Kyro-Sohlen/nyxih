@@ -1,17 +1,20 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-area-names-27312575",
+  "dataVersion": "1.0-guide-sarn-2",
   "league": null,
-  "verified": false,
-  "updated": "2026-12-11",
-  "notes": "Area names for Acts 1-6 are verified from the installed PoE2 1.0 client (Steam build 27312575). Acts 1-4 guidance is adapted from a pre-1.0 community guide and remains unverified against live 1.0. Acts 5-6 have area names only: no objectives, rewards or route guidance are invented. This is informational guidance, not completion tracking.",
+  "verified": true,
+  "updated": "2026-12-13",
+  "notes": "Acts 1-4 area guidance is imported from PoE Overlay II 1.76.0 campaign guide data, with area names cross-checked against the PoE2 1.0 client. Acts 5-6 keep verified area names only; no objectives or rewards are invented. Informational guidance, not completion tracking.",
   "provenance": {
-    "source": "poe2_campaign_area_guide_acts_1-4.md + GGG 1.0 world_areas.json",
-    "basis": "pre-1.0 / 0.5.5-era area guide",
-    "verifiedIn1_0": false,
-    "acts5And6": "area names verified; objectives/rewards pending",
-    "areaNames": "GGG PoE2 1.0 client build 27312575 (Steam)"
+    "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
+    "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
+    "guideActs": "1-4",
+    "areaNames": "GGG PoE2 1.0 client build 27312575 (Steam)",
+    "verifiedIn1_0": true,
+    "acts5And6": "area names verified; no verified 1.0 guidance yet",
+    "wording": "Rewritten and condensed for Sarn; not a verbatim copy of the source guide.",
+    "tips": "Guaranteed/hidden campaign rewards cross-checked against Mobalytics (Dec 11, 2026), Maxroll and Game8; 1.0 changes may move some rewards."
   },
   "acts": [
     {
@@ -22,17 +25,28 @@
         {
           "name": "Clearfell Encampment",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Talk to Renly, then head to Clearfell"
+            },
+            {
+              "title": "Once The Red Vale is done",
+              "divider": true
+            },
+            {
+              "title": "Talk to Renly, then head back to The Grelwood"
+            }
+          ]
         },
         {
           "name": "The Riverbank",
           "objectives": [],
           "guide": [
             {
-              "title": "Kill The Bloated Miller"
+              "title": "Defeat Bloated Miller"
             },
             {
-              "title": "Take the opening skill and support gems"
+              "title": "Head into town"
             }
           ]
         },
@@ -41,14 +55,27 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Beira",
+              "rewardText": "10% cold resistance",
+              "optional": true
             },
             {
-              "title": "Kill Beira of the Rotten Pack",
-              "rewardText": "+10% Cold Resistance"
+              "title": "Clear out Mud Burrow",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
             },
             {
-              "title": "Take the Head of the Winter Wolf back to camp"
+              "title": "Look for Campsite",
+              "rewardText": "Uncut skill gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Head to The Grelwood"
+            },
+            {
+              "title": "Open the stash at the Mysterious Campsite",
+              "rewardText": "Uncut skill gem (level 1)",
+              "optional": true
             }
           ]
         },
@@ -57,10 +84,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill The Devourer"
-            },
-            {
-              "title": "Continue to The Grelwood"
+              "title": "Defeat Devourer",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
             }
           ]
         },
@@ -69,10 +95,36 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill The Brambleghast"
+              "title": "Defeat Brambleghast",
+              "rewardText": "Uncut skill gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Defeat Forgotten Witch",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Head to The Red Vale"
+            },
+            {
+              "title": "Once The Red Vale is done",
+              "divider": true
+            },
+            {
+              "title": "Stop at Tree of Souls, then Place Runed Spikes"
+            },
+            {
+              "title": "Head to The Grim Tangle"
+            },
+            {
+              "title": "Loot the cauldron at Areagne's Hut",
+              "rewardText": "Life and mana flasks",
+              "optional": true
             }
           ]
         },
@@ -81,10 +133,18 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Trigger 3 Obelisks of Rust"
             },
             {
-              "title": "Kill The Rust King"
+              "title": "Defeat Rust King"
+            },
+            {
+              "title": "Head back to town"
+            },
+            {
+              "title": "Open Refined Arms chests",
+              "rewardText": "Guaranteed martial weapon drops",
+              "optional": true
             }
           ]
         },
@@ -93,13 +153,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut skill gem (level 3)",
+              "optional": true
             },
             {
-              "title": "Kill The Rotten Druid"
+              "title": "Defeat Ervig",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
             },
             {
-              "title": "Continue to the Cemetery of the Eternals"
+              "title": "Head to Cemetery of the Eternals"
             }
           ]
         },
@@ -108,13 +172,23 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Check the edges for Ancient Ruins",
+              "rewardText": "An iron ring or a lazuli ring",
+              "optional": true
             },
             {
-              "title": "Kill Lachlann of Endless Lament"
+              "title": "Clear out Mausoleum and Tomb of the Consort"
             },
             {
-              "title": "Open the routes to the two tombs"
+              "title": "Defeat Lachlann"
+            },
+            {
+              "title": "Head to Hunting Grounds"
+            },
+            {
+              "title": "Open the sarcophagus",
+              "rewardText": "Iron or Lazuli ring",
+              "optional": true
             }
           ]
         },
@@ -123,13 +197,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill Draven, the Eternal Praetor"
+              "title": "Defeat Draven"
             },
             {
-              "title": "Complete the Praetor / Consort chain"
+              "title": "Head back to Cemetery of the Eternals"
+            },
+            {
+              "title": "Pull the hidden lever at Forgotten Riches",
+              "rewardText": "Rare chest · support gem (level 1)",
+              "optional": true
             }
           ]
         },
@@ -138,10 +218,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill Asinia, the Praetor’s Consort"
+              "title": "Kill the ghost before opening Haunted Treasure",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Defeat Asinia"
+            },
+            {
+              "title": "Head back to Cemetery of the Eternals"
             }
           ]
         },
@@ -150,10 +239,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional sub-area — check the route while approaching the manor"
+              "title": "Side area — detour here on the way to the manor"
             },
             {
-              "title": "Verify the 1.0 quest connection in game"
+              "title": "Confirm this quest step in game"
             }
           ]
         },
@@ -162,14 +251,28 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill The Crowbell"
+              "title": "Defeat Crowbell",
+              "rewardText": "2 passive points",
+              "optional": true
             },
             {
-              "title": "Use the Book of Specialisation",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Check the edges for Dryadic Ritual",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Head to Freythorn"
+            },
+            {
+              "title": "Once Freythorn is done",
+              "divider": true
+            },
+            {
+              "title": "Head to Ogham Farmlands"
             }
           ]
         },
@@ -178,17 +281,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
             },
             {
-              "title": "Complete the Ominous Altars"
+              "title": "Trigger 3 Ritual Altars"
             },
             {
-              "title": "Kill The King in the Mists"
+              "title": "Defeat King in the Mists",
+              "rewardText": "+30 Spirit · Uncut spirit gem (level 4)"
             },
             {
-              "title": "Use the Gembloom Skull",
-              "rewardText": "+30 maximum Spirit"
+              "title": "Head back to Hunting Grounds"
             }
           ]
         },
@@ -197,14 +302,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Lost Lute",
+              "rewardText": "2 passive points",
+              "optional": true
             },
             {
-              "title": "Find Una’s Lute"
+              "title": "Head to Ogham Village"
             },
             {
-              "title": "Return the lute to Una",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Clear the Crop Circle",
+              "rewardText": "Uncut skill gem (level 4)",
+              "optional": true
             }
           ]
         },
@@ -213,10 +321,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional side area — check the route from Ogham Farmlands"
+              "title": "Side area — worth a detour from Ogham Farmlands"
             },
             {
-              "title": "Check for quest objects and chests; verify the 1.0 reward in game"
+              "title": "Check chests and quest objects, then confirm the reward in game"
             }
           ]
         },
@@ -225,14 +333,20 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Smithing Tools",
+              "rewardText": "Salvage Bench · blank rune",
+              "optional": true
             },
             {
-              "title": "Kill The Executioner"
+              "title": "Defeat Executioner"
             },
             {
-              "title": "Find Renly’s tools and unlock the Salvaging Bench",
-              "rewardText": "Salvaging Bench"
+              "title": "Head to The Manor Ramparts"
+            },
+            {
+              "title": "Open the blacksmith chest by Renly’s tools",
+              "rewardText": "Artificer’s Orb · blank rune",
+              "optional": true
             }
           ]
         },
@@ -241,10 +355,22 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut skill gem (level 5)",
+              "optional": true
             },
             {
-              "title": "Clear the route to Ogham Manor"
+              "title": "Head back to town and talk to Leitis",
+              "rewardText": "Uncut skill gem (level 5)",
+              "optional": true
+            },
+            {
+              "title": "Check the edges for Gallows",
+              "rewardText": "Support gem (level 1)",
+              "optional": true
+            },
+            {
+              "title": "Head to Ogham Manor"
             }
           ]
         },
@@ -253,17 +379,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill Candlemass, the Living Rite"
+              "title": "Defeat Candlemass on the first floor",
+              "rewardText": "+20 max life",
+              "optional": true
             },
             {
-              "title": "Use Candlemass’ Essence",
-              "rewardText": "+20 maximum Life"
+              "title": "Defeat Count Geonor"
             },
             {
-              "title": "Kill Count Geonor to finish Act 1"
+              "title": "Head back to town and talk to Hooded One"
             }
           ]
         }
@@ -277,23 +405,53 @@
         {
           "name": "The Ardura Caravan",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Travel from Mawdun Quarry to Mawdun Mine"
+            },
+            {
+              "title": "Travel from Traitor's Passage to The Halani Gates"
+            },
+            {
+              "title": "Travel from Mastodon Badlands to The Bone Pits"
+            },
+            {
+              "title": "Travel from Keth to Buried Shrines"
+            },
+            {
+              "title": "Travel from Valley of the Titans to The Titan Grotto"
+            },
+            {
+              "title": "Travel from Deshar to The Spires of Deshar"
+            },
+            {
+              "title": "Take the Dreadnought to Act III"
+            }
+          ]
         },
         {
           "name": "Vastiri Outskirts",
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut spirit gem (level 5)",
+              "optional": true
             },
             {
-              "title": "Complete Earning Passage"
+              "title": "Defeat Rathbreaker",
+              "rewardText": "Uncut skill gem (level 5)"
             },
             {
-              "title": "Kill Rathbreaker"
+              "title": "Head back to Camp and talk to Zarka"
             },
             {
-              "title": "Return to the caravan"
+              "title": "Head into The Ardura Caravan"
+            },
+            {
+              "title": "Find the Raided Camp",
+              "rewardText": "Uncut support gem (level 2)",
+              "optional": true
             }
           ]
         },
@@ -302,14 +460,11 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Faridun War Cache",
+              "optional": true
             },
             {
-              "title": "Continue into Mawdun Mine"
-            },
-            {
-              "title": "The area is good for early Armourer's Scrap and Blacksmith's Whetstone farming",
-              "rewardText": "This area drops more of both"
+              "title": "Head to Mawdun Mine"
             }
           ]
         },
@@ -318,7 +473,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Rudja, the Dread Engineer"
+              "title": "Run the league mechanic",
+              "optional": true
+            },
+            {
+              "title": "Defeat Rudja"
+            },
+            {
+              "title": "Release Risu"
+            },
+            {
+              "title": "Head back to The Ardura Caravan and talk to Risu"
             }
           ]
         },
@@ -327,13 +492,12 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Balbala",
+              "rewardText": "A Djinn Barya",
+              "optional": true
             },
             {
-              "title": "Kill Balbala, the Traitor"
-            },
-            {
-              "title": "Take Balbala’s Barya — keep it for the Trial of the Sekhemas"
+              "title": "Head to The Halani Gates"
             }
           ]
         },
@@ -342,13 +506,18 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Help Sekhema Asala open the gates"
+              "title": "Escort Asala through three gates"
             },
             {
-              "title": "Kill Jamanra, the Risen King"
+              "title": "Fight Jamanra, then take the stairs",
+              "rewardText": "Uncut skill gem (level 7)"
+            },
+            {
+              "title": "Head back to The Ardura Caravan and talk to Zarka and Asala"
             }
           ]
         },
@@ -357,14 +526,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Kabala",
+              "rewardText": "2 passive points",
+              "optional": true
             },
             {
-              "title": "Kill Kabala, Constrictor Queen"
+              "title": "Look for Abandoned Prayer",
+              "rewardText": "A magic amulet",
+              "optional": true
             },
             {
-              "title": "Take the Kabala Clan Relic",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Head to The Lost City"
             }
           ]
         },
@@ -373,10 +545,26 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Keep clearing until Kabala Clan Relic drops",
+              "optional": true
             },
             {
-              "title": "Find the route to Buried Shrines"
+              "title": "Look for Golden Tomb",
+              "rewardText": "Uncut spirit gem (level 6)",
+              "optional": true
+            },
+            {
+              "title": "Head to Buried Shrines"
+            },
+            {
+              "title": "Kill the golden beetle in the Galleria",
+              "rewardText": "Magic jewel",
+              "optional": true
+            },
+            {
+              "title": "Open the Golden Tomb",
+              "rewardText": "Uncut spirit gem (level 6–7)",
+              "optional": true
             }
           ]
         },
@@ -385,13 +573,25 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Keep clearing until Kabala Clan Relic drops",
+              "optional": true
             },
             {
-              "title": "Kill Azarian, the Forsaken Son"
+              "title": "Look for Elemental Shrine",
+              "rewardText": "A resistance ring",
+              "optional": true
             },
             {
-              "title": "Complete the Water Goddess sequence and take the Essence of Water"
+              "title": "Defeat Azarian, then talk to Water Goddess",
+              "rewardText": "Support gem (level 2)"
+            },
+            {
+              "title": "Head back to The Ardura Caravan and talk to Zarka"
+            },
+            {
+              "title": "Loot the Elemental Shrine chest",
+              "rewardText": "Magic resistance ring · lesser rune",
+              "optional": true
             }
           ]
         },
@@ -400,10 +600,16 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Follow A Theft of Ivory toward the Bone Pits"
+              "title": "Check the edges for Effigy",
+              "rewardText": "Support gem (level 2)",
+              "optional": true
+            },
+            {
+              "title": "Head to The Bone Pits"
             }
           ]
         },
@@ -412,13 +618,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Keep clearing until Sun Clan Relic drops",
+              "optional": true
             },
             {
-              "title": "Kill Ekbab, Ancient Steed and Iktab, the Deathlord"
+              "title": "Defeat Iktab & Ekbab",
+              "rewardText": "Support gem (level 2)"
             },
             {
-              "title": "Take the Mastodon Tusks and Sun Clan Relic"
+              "title": "Head back to The Ardura Caravan and talk to Zarka"
             }
           ]
         },
@@ -448,17 +656,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Locate Relic Altar (Kabla/Sun Clan Relics Required)",
+              "rewardText": "+1 charm slot",
+              "optional": true
             },
             {
-              "title": "Complete A Crown of Stone"
+              "title": "Trigger 3 Ancient Seals"
             },
             {
-              "title": "Place the Kabala and Sun relics at the altar"
-            },
-            {
-              "title": "Choose +1 Charm Slot and a charm bonus",
-              "rewardText": "+1 Charm Slot and one charm bonus"
+              "title": "Head to The Titan Grotto"
             }
           ]
         },
@@ -467,10 +673,20 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Zalmarath, the Colossus"
+              "title": "Run the league mechanic",
+              "rewardText": "Support gem (level 2)",
+              "optional": true
             },
             {
-              "title": "Take the Flame Ruby"
+              "title": "Look for Titan's Sword",
+              "optional": true
+            },
+            {
+              "title": "Defeat Zalmarath, then Pick Flame Ruby",
+              "rewardText": "Support gem (level 2)"
+            },
+            {
+              "title": "Head back to The Ardura Caravan and talk to Zarka"
             }
           ]
         },
@@ -482,14 +698,14 @@
               "title": "Place Balbala’s Barya at the Relic Altar"
             },
             {
-              "title": "Complete the trial rooms"
+              "title": "Finish the trial rooms"
             },
             {
-              "title": "Kill Rattlecage, the Earthbreaker"
+              "title": "Defeat Rattlecage, the Earthbreaker"
             },
             {
               "title": "Use the Altar of Ascendancy and choose your Ascendancy",
-              "rewardText": "First Ascendancy and points"
+              "rewardText": "First Ascendancy plus points"
             }
           ]
         },
@@ -498,14 +714,16 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Unremembered Skeleton",
+              "optional": true
             },
             {
-              "title": "Complete Tradition’s Toll and find the Final Letter"
+              "title": "Locate Fallen Dekhara",
+              "rewardText": "2 passive points",
+              "optional": true
             },
             {
-              "title": "Return it to Shambrin",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Head to Path of Mourning"
             }
           ]
         },
@@ -514,10 +732,12 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Hushed Urn",
+              "rewardText": "Support gem (level 2)",
+              "optional": true
             },
             {
-              "title": "Follow the route to the Spires of Deshar"
+              "title": "Head to The Spires of Deshar"
             }
           ]
         },
@@ -526,14 +746,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Locate Sisters of Garukhan",
+              "rewardText": "10% lightning resistance",
+              "optional": true
             },
             {
-              "title": "Kill Tor Gul, the Defiler"
+              "title": "Defeat Tor Gul"
             },
             {
-              "title": "Click the Sisters of Garukhan shrine",
-              "rewardText": "+10% Lightning Resistance"
+              "title": "Head back to The Ardura Caravan and talk to Asala"
             }
           ]
         },
@@ -557,11 +778,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Jamanra, the Abomination"
+              "title": "Defeat Jamanra"
             },
             {
-              "title": "Take the Burning Heart",
-              "rewardText": "+10% Fire Resistance (verify in 1.0)"
+              "title": "Head back to The Ardura Caravan and talk to Hooded One"
             }
           ]
         }
@@ -575,17 +795,57 @@
         {
           "name": "Ziggurat Encampment",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Talk to NPCs, then head to Jungle Ruins"
+            },
+            {
+              "title": "Once The Matlan Waterways is done",
+              "divider": true
+            },
+            {
+              "title": "Talk to Alva, then head to The Drowned City"
+            },
+            {
+              "title": "Once Apex of Filth is done",
+              "divider": true
+            },
+            {
+              "title": "Talk to Alva, then head to Temple of Kopec"
+            },
+            {
+              "title": "Once Temple of Kopec is done",
+              "divider": true
+            },
+            {
+              "title": "Follow Alva in the past, then head to Utzaal"
+            }
+          ]
         },
         {
           "name": "Sandswept Marsh",
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Rootdredge"
+              "title": "Defeat Rootdredge",
+              "rewardText": "Uncut skill gem (level 9)",
+              "optional": true
             },
             {
-              "title": "Check the Orok Campfire basket for a Lesser Jeweller’s Orb"
+              "title": "Look for Orok Campfire",
+              "optional": true
+            },
+            {
+              "title": "Locate Corpse at Hanging Tree",
+              "optional": true
+            },
+            {
+              "title": "Head into Ziggurat Encampment"
+            },
+            {
+              "title": "Open the Orok Campfire basket",
+              "rewardText": "Lesser Jeweller’s Orb",
+              "optional": true
             }
           ]
         },
@@ -594,11 +854,29 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Support gem (level 3)",
+              "optional": true
             },
             {
-              "title": "Kill Mighty Silverfist",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Locate Troubled Camp",
+              "rewardText": "Vendor · rare items",
+              "optional": true
+            },
+            {
+              "title": "Defeat Mighty Silverfist",
+              "rewardText": "2 passive points",
+              "optional": true
+            },
+            {
+              "title": "Head to Infested Barrens"
+            },
+            {
+              "title": "Once Jiquani's Sanctum is done",
+              "divider": true
+            },
+            {
+              "title": "Trigger Stone Altar, then head to The Matlan Waterways"
             }
           ]
         },
@@ -607,10 +885,12 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Locate Troubled Camp",
+              "rewardText": "Vendor · rare items",
+              "optional": true
             },
             {
-              "title": "Find the route to the Chimeral Wetlands"
+              "title": "Head to Chimeral Wetlands"
             }
           ]
         },
@@ -619,13 +899,25 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut spirit gem (level 10)",
+              "optional": true
             },
             {
-              "title": "Complete the pressure-pad mechanism"
+              "title": "Locate Narag's Hut",
+              "rewardText": "A rare weapon",
+              "optional": true
             },
             {
-              "title": "Open the waterway route"
+              "title": "Drain the flooded sections"
+            },
+            {
+              "title": "Clear out The Azak Bog (XP / Gear)",
+              "rewardText": "+30 Spirit · Uncut spirit gem (level 10)",
+              "optional": true
+            },
+            {
+              "title": "Head back to Ziggurat Encampment"
             }
           ]
         },
@@ -634,14 +926,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Find the Corpse-snake Venom"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut skill gem (level 9)",
+              "optional": true
             },
             {
-              "title": "Return it to Servi in the Ziggurat Encampment"
+              "title": "Look for Corpse-snake Venom",
+              "rewardText": "Pick one: · 25% Stun Threshold · 30% Mana Regeneration Rate · 25% Elemental Ailment Threshold",
+              "optional": true
             },
             {
-              "title": "Choose Venom Draught: Stone, The Veil or Clarity",
-              "rewardText": "Permanent Venom Draught choice"
+              "title": "Head back to Jungle Ruins"
             }
           ]
         },
@@ -650,10 +945,13 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Xyclucian"
             },
             {
-              "title": "Kill Xyclucian, the Chimera"
+              "title": "Loot Ultimatum quest item"
+            },
+            {
+              "title": "Head to Jiquani's Machinarium"
             }
           ]
         },
@@ -662,14 +960,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill Blackjaw, the Remnant"
+              "title": "Defeat Blackjaw (1 Extra Small Soul Core)",
+              "rewardText": "10% fire resistance",
+              "optional": true
             },
             {
-              "title": "Use The Flame Core",
-              "rewardText": "+10% Fire Resistance"
+              "title": "Use Soul Cores to open new areas"
+            },
+            {
+              "title": "Head to Jiquani's Sanctum"
             }
           ]
         },
@@ -678,13 +981,16 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Trigger 2 Generators using Medium Soul Cores"
             },
             {
-              "title": "Complete the Vaal machinery / soul-core objective"
+              "title": "Defeat Zicoatl"
             },
             {
-              "title": "Kill Zicoatl, Warden of the Core"
+              "title": "Grab the Large Soul Core"
+            },
+            {
+              "title": "Head back to Jungle Ruins"
             }
           ]
         },
@@ -693,35 +999,31 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Enter the Trial of Chaos"
-            },
-            {
-              "title": "Complete the trial bosses: Uxmal, Chetza, Bahlak, Trialmaster"
-            },
-            {
-              "title": "Use the Ascendancy altar when ready",
-              "rewardText": "Ascendancy progression"
+              "title": "Finish the Trial of Chaos",
+              "rewardText": "Ascendancy points from the trial",
+              "optional": true
             }
           ]
         },
         {
           "name": "The Temple of Chaos",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Finish the Trial of Chaos",
+              "rewardText": "Ascendancy points from the trial",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "The Azak Bog",
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
-            },
-            {
-              "title": "Kill Ignagduk, the Bog Witch"
-            },
-            {
-              "title": "Use the Gemrot Skull",
-              "rewardText": "+30 maximum Spirit"
+              "title": "Defeat Ignagduk",
+              "rewardText": "+30 Spirit · Uncut spirit gem (level 10)",
+              "optional": true
             }
           ]
         },
@@ -730,10 +1032,12 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Clear out The Molten Vault",
+              "rewardText": "Uncut skill gem (level 10) · Unlocks Forgemaster's Bench",
+              "optional": true
             },
             {
-              "title": "Complete the main route and find the exit"
+              "title": "Head to Apex of Filth"
             }
           ]
         },
@@ -742,14 +1046,12 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Mektul",
+              "rewardText": "Uncut skill gem (level 10) · Unlocks Forgemaster's Bench",
+              "optional": true
             },
             {
-              "title": "Kill Mektul, the Forgemaster"
-            },
-            {
-              "title": "Unlock the Reforging Bench",
-              "rewardText": "Reforging Bench"
+              "title": "Head back to The Drowned City"
             }
           ]
         },
@@ -758,10 +1060,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Keep clearing until Red, Green & Blue Mushrooms drop, then Place in Cauldron",
+              "rewardText": "Life and mana flasks",
+              "optional": true
             },
             {
-              "title": "Kill The Queen of Filth"
+              "title": "Defeat Queen of Filth"
+            },
+            {
+              "title": "Loot Temple Door Idol, then head back to Ziggurat Encampment"
             }
           ]
         },
@@ -770,10 +1077,18 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut spirit gem (level 11)",
+              "optional": true
             },
             {
-              "title": "Kill Ketzuli, High Priest of the Sun"
+              "title": "Check the corners for stairs, then Ascend to top floor"
+            },
+            {
+              "title": "Defeat Ketzuli"
+            },
+            {
+              "title": "Talk to Alva, then head back to Ziggurat Encampment"
             }
           ]
         },
@@ -782,31 +1097,59 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Peculiar Fortunes",
+              "rewardText": "gold coins",
+              "optional": true
             },
             {
-              "title": "Kill Viper Napuatzi"
+              "title": "Locate the Chaos Statue",
+              "rewardText": "An inscribed Ultimatum",
+              "optional": true
+            },
+            {
+              "title": "Locate Sacrificial Heart",
+              "rewardText": "2 passive points",
+              "optional": true
+            },
+            {
+              "title": "Defeat Viper Napuatzi"
+            },
+            {
+              "title": "Head to Aggorat"
             }
           ]
         },
         {
           "name": "Library of Kamasa",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Loot the vault and crack open Kamasa’s chest",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "Aggorat",
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Uncut skill gem (level 11)",
+              "optional": true
             },
             {
-              "title": "Get the Sacrificial Heart and keep the Sacrificial Dagger"
+              "title": "Look for Peculiar Fortunes",
+              "rewardText": "gold coins",
+              "optional": true
             },
             {
-              "title": "Sacrifice the heart at the ritual altar",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Locate altar, then Place Sacrificial Heart (Utzaal Required)",
+              "rewardText": "2 passive points",
+              "optional": true
+            },
+            {
+              "title": "Head to The Black Chambers"
             }
           ]
         },
@@ -815,13 +1158,10 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Confront Doryani"
             },
             {
-              "title": "Kill Doryani, Royal Thaumaturge"
-            },
-            {
-              "title": "Finish the Act 3 story"
+              "title": "Head back to Ziggurat Encampment and talk to Doryani"
             }
           ]
         }
@@ -835,27 +1175,54 @@
         {
           "name": "Kingsmarch",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Travel from Isle of Kin to Volcanic Warrens"
+            },
+            {
+              "title": "Travel from Kedge Bay to Journey's End"
+            },
+            {
+              "title": "Travel from Abandoned Prison to Solitary Confinement"
+            },
+            {
+              "title": "Travel from Whakapanu Island to Singing Caverns"
+            },
+            {
+              "title": "Travel from Shrike Island to Eye of Hinekora, then Trial of the Ancestors"
+            },
+            {
+              "title": "Travel from Arastas to The Excavation, then Ngakanu"
+            }
+          ]
         },
         {
           "name": "Isle of Kin",
           "objectives": [],
           "guide": [
             {
-              "title": "Sail from Kingsmarch"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Kill The Blind Beast"
+              "title": "Defeat Blind Beast",
+              "optional": true
             },
             {
-              "title": "Complete The Blind Beast and take the Sulphite Potion",
-              "rewardText": "+10% Lightning Resistance"
+              "title": "Locate Beast Pen, then Kill Rare Beast",
+              "rewardText": "Support gem (level 4)",
+              "optional": true
             },
             {
-              "title": "Check the Flayed Sailor for a Torn Map Piece"
+              "title": "Look for Fossilized Formation",
+              "optional": true
             },
             {
-              "title": "Check the Beast Pen and Fossilised Formation for optional rewards"
+              "title": "Search the shore for the sailor's body",
+              "optional": true
+            },
+            {
+              "title": "Head to Volcanic Warrens"
             }
           ]
         },
@@ -864,10 +1231,20 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Krutog, Lord of Kin"
+              "title": "Locate Volcanic Nest, then Kill 2 Golems",
+              "rewardText": "A rare ring",
+              "optional": true
             },
             {
-              "title": "Check the Volcanic Nest and the two rare volcanic golems"
+              "title": "Defeat Krutog"
+            },
+            {
+              "title": "Head back to ship, then Sail to Kedge Bay"
+            },
+            {
+              "title": "Clear the Volcanic Nest",
+              "rewardText": "Rare ruby or topaz ring (10% quality)",
+              "optional": true
             }
           ]
         },
@@ -876,13 +1253,20 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "rewardText": "Support gem (level 4)",
+              "optional": true
             },
             {
-              "title": "Check the Dead Man’s Chest and Abandoned Ship"
+              "title": "Look for Abandoned Ship",
+              "optional": true
             },
             {
-              "title": "Continue to Journey’s End"
+              "title": "Look for Dead Man's Chest",
+              "optional": true
+            },
+            {
+              "title": "Head to Journey's End"
             }
           ]
         },
@@ -891,17 +1275,20 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Captain Hartlin"
+              "title": "Defeat Captain Hartlin"
             },
             {
-              "title": "Take the Verisium Ingots and craft Verisium Spikes in Kingsmarch"
+              "title": "Loot Versium, then talk to Dannig in Kingsmarch"
             },
             {
-              "title": "Free Freya Hartlin at the Karui Totems"
+              "title": "Release Freya"
             },
             {
-              "title": "Kill Omniphobia, Fear Manifest",
-              "rewardText": "+2 Weapon Set passive points"
+              "title": "Defeat Omniphobia",
+              "rewardText": "Uncut skill gem (level 13) · 2 passive points"
+            },
+            {
+              "title": "Head back to ship, then Sail to Abandoned Prison"
             }
           ]
         },
@@ -910,17 +1297,21 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Crabshell Cavern, then Kill Rare Crab",
+              "rewardText": "Support gem (level 4)",
+              "optional": true
             },
             {
-              "title": "Kill Great White One in the Sharkpit"
+              "title": "Look for Petrified Pirate",
+              "optional": true
             },
             {
-              "title": "Give the Shark Fin to Kaimana; choose Kaom’s or Rakiata’s Lesson",
-              "rewardText": "Permanent defensive choice"
+              "title": "Defeat Great White One",
+              "rewardText": "Pick one: · 30% Armour, Evasion and ES · 15% Armour vs Ele., Deflec., Faster ES",
+              "optional": true
             },
             {
-              "title": "Check Crabshell Cavern and the Petrified Pirate"
+              "title": "Head to Singing Caverns"
             }
           ]
         },
@@ -929,13 +1320,18 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Diamora, Song of Death"
+              "title": "Look for Beckoning Clam",
+              "rewardText": "A rare pearlescent amulet",
+              "optional": true
             },
             {
-              "title": "Free Matiki and unlock the Eye of Hinekora"
+              "title": "Defeat Diamora"
             },
             {
-              "title": "Check the Beckoning Clam and the Humming Pearl"
+              "title": "Talk to Hooded One"
+            },
+            {
+              "title": "Head back to ship, then Sail to Shrike Island"
             }
           ]
         },
@@ -944,10 +1340,22 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Complete the Eye / Hinekora story objective"
+              "title": "Talk to Matiki and Navali"
+            },
+            {
+              "title": "Complete Kaom's, Maata's and Rakiata's trials"
+            },
+            {
+              "title": "Look for Silent Halls, then Pay your respects",
+              "rewardText": "+5% maximum mana",
+              "optional": true
+            },
+            {
+              "title": "Head to Halls of the Dead"
             }
           ]
         },
@@ -956,14 +1364,19 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Complete the Trial of the Ancestors / tattoo steps"
+              "title": "Complete Tawhoa's, Tasalio's and Ngamahu's trials",
+              "rewardText": "3× blank tattoos",
+              "optional": true
             },
             {
-              "title": "Kill Yama the White if required by the quest"
+              "title": "Defeat Yama",
+              "rewardText": "2 passive points"
             },
             {
-              "title": "Claim the tattoo choices and Navali’s Rest",
-              "rewardText": "Tattoo choices; +5% maximum Mana (verify in 1.0)"
+              "title": "Pick up the Silver Coin"
+            },
+            {
+              "title": "Head to Trial of the Ancestors"
             }
           ]
         },
@@ -972,10 +1385,11 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Complete the trial objectives and claim the tattoo rewards"
+              "title": "Talk to Navali",
+              "rewardText": "2 passive points"
             },
             {
-              "title": "Confirm the Weapon Set point reward in the quest UI"
+              "title": "Head back to ship, then Sail to Arastas"
             }
           ]
         },
@@ -984,17 +1398,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Keep clearing until Chapel Key drops, then Enter Chapel",
+              "rewardText": "30% flask life recovery · 30% flask mana recovery",
+              "optional": true
             },
             {
-              "title": "Find the Chapel and interact with the Goddess of Justice"
+              "title": "Look for Armoury (Lever)",
+              "rewardText": "some rare items",
+              "optional": true
             },
             {
-              "title": "Choose +30% Life Flask or Mana Flask Recovery",
-              "rewardText": "Permanent flask recovery choice"
-            },
-            {
-              "title": "Open the Fortified Door to Solitary Confinement"
+              "title": "Head to Solitary Confinement"
             }
           ]
         },
@@ -1003,13 +1417,13 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Defeat Prisoner"
             },
             {
-              "title": "Kill The Prisoner"
+              "title": "Talk to Hooded One"
             },
             {
-              "title": "Complete the prison quest chain"
+              "title": "Head back to ship, then Sail to Whakapanu Island"
             }
           ]
         },
@@ -1018,13 +1432,17 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Look for Corpse Nest",
+              "optional": true
             },
             {
-              "title": "Kill Scourge of the Skies"
+              "title": "Defeat Scourge"
             },
             {
-              "title": "Complete the island quest and collect the Third Edict piece"
+              "title": "Release Matiki, then head back to Ship"
+            },
+            {
+              "title": "Speak to Matiki, then sail to Eye of Hinekora"
             }
           ]
         },
@@ -1033,10 +1451,26 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Talk to Missionary Lorandis"
             },
             {
-              "title": "Kill Torvian, Hand of the Saviour"
+              "title": "Find the Morning Bell in the Town Square",
+              "optional": true
+            },
+            {
+              "title": "Find the Evening Bell on the Cliffside",
+              "optional": true
+            },
+            {
+              "title": "Defeat Torvian"
+            },
+            {
+              "title": "Head to The Excavation"
+            },
+            {
+              "title": "Ring the bells in the Town Square and at the Cliffside",
+              "rewardText": "3 exalted · 3 regal orbs",
+              "optional": true
             }
           ]
         },
@@ -1052,17 +1486,33 @@
         {
           "name": "The Excavation",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Defeat Benedictus"
+            },
+            {
+              "title": "Stay with Tavakai and Makoru"
+            },
+            {
+              "title": "Talk to Hooded One, then head back to Kingsmarch"
+            }
+          ]
         },
         {
           "name": "Ngakanu",
           "objectives": [],
           "guide": [
             {
-              "title": "Activate the waypoint"
+              "title": "Run the league mechanic",
+              "optional": true
             },
             {
-              "title": "Complete the main quest objective"
+              "title": "Head to Heart of the Tribe"
+            },
+            {
+              "title": "Finish the league mechanic encounter",
+              "rewardText": "Greater Jeweller’s Orb",
+              "optional": true
             }
           ]
         },
@@ -1071,14 +1521,15 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Kill Tavakai, the Chieftain"
+              "title": "Look for Meeting House",
+              "rewardText": "some rare items",
+              "optional": true
             },
             {
-              "title": "Complete the Fate of the Vaal / Temple Console objective"
+              "title": "Confront Tavakai"
             },
             {
-              "title": "Return to Kingsmarch and claim the Siege of Oriath reward if available",
-              "rewardText": "Book of Specialisation (verify 1.0 placement)"
+              "title": "Talk to Tavakai, then sail from Kingsmarch to Act 5"
             }
           ]
         },

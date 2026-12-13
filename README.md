@@ -1,8 +1,8 @@
 # Sarn
 
-**Campaign companion & price lens for Path of Exile 1 & 2.** A frameless, always-on-top
-overlay built from three small windows instead of one big one — so the part you always
-need is always there, and the part you only need for a second gets out of the way.
+**Campaign companion & price lens for Path of Exile 1 & 2.** A frameless overlay pinned
+above the game in normal window order — so it stays visible on the game monitor without
+covering your browser or other apps.
 
 **Repo:** https://github.com/Kyro-Sohlen/sarn · **Licence:** GPL-3.0
 
@@ -27,7 +27,8 @@ Download the latest `Sarn-x.y.z-setup.exe` from
 | --- | --- | --- | --- |
 | **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the S to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
 | **Tray** | always | — | Tray icon with **Open Sarn** and **Exit Sarn**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 420×780 | Current area/act, campaign guidance, notes, regex and settings. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position and size. |
+| **Companion** | on demand | 443×682 | Opens on **Sarn Mini** (stopwatch, map timer and always-on guide options); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Mini guide** | while a campaign is tracked | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. Click-through is controlled from Sarn Mini; it only passes clicks to the game while enabled. |
 | **Price check** | on `Alt+Q` | 460 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters, summary and listings. Closes when you click away or press `Esc`. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 300×390 | Small list of saved regex names. Click one to copy it and paste it into the game's focused search field. |
@@ -40,7 +41,7 @@ Installed builds check the GitHub releases feed on startup. **Settings → Updat
 whether a newer version exists, downloads it in the background, and offers
 **Restart & update** when it is ready.
 
-## Current architecture (0.80.52)
+## Current architecture (0.92.0)
 
 - **Two completely separate databases:** `data/poe1/db/sarn-poe1.sqlite` and
   `data/poe2/db/sarn-poe2.sqlite`, each with its own engine key, caches and catalogs.
@@ -56,9 +57,21 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.79.38
+## Status: 0.92.0
 
-- Lens, companion and price popup as separate always-on-top windows, positions persisted
+- Sarn Mini is the first Companion page and the default view: always-on area guide,
+  optional map timer, stopwatch, timer categories and saved timers.
+- The overlay is **owned by the game window in normal z-order**, not globally topmost:
+  it stays visible over the game on its monitor, while browsers and other apps cover it
+  normally.
+- The campaign mini guide has a persistent **click-through** setting in Sarn Mini; when
+  enabled the whole guide, including its title and header, passes clicks to the game.
+- Campaign guide text is larger and readable in motion, with optional steps, gold passive
+  rewards and blue spirit rewards called out.
+- Item compare, market watch, regex builder and the search window are integrated into the
+  same overlay.
+
+- Lens, companion and price popup as separate overlay surfaces, positions persisted
   per display. **The lens only shows while a PoE client is running**; drag the S itself to
   move it (position remembered), click it to open the panel, opacity slider in Settings.
   A tray icon provides **Open Sarn** / **Exit Sarn** when the lens is hidden.
@@ -159,4 +172,3 @@ replace files in `%APPDATA%\Sarn\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-

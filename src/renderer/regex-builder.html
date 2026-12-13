@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'" />
+    <title>Sarn — Regex Builder</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/regex-builder.css" />
+  </head>
+  <body>
+    <div class="rb-shell">
+      <header class="rb-top">
+        <div class="rb-brand"><span class="rb-brand-mark">.*</span><div><strong>Regex Builder</strong><span>PATH OF EXILE 2</span></div></div>
+        <div class="rb-top-actions"><button class="rb-close" id="rb-close" type="button" title="Close">×</button></div>
+      </header>
+      <div class="rb-body">
+        <aside class="rb-nav" id="rb-nav"></aside>
+        <main class="rb-main" id="rb-main"></main>
+      </div>
+    </div>
+    <script type="module" src="./js/regex-builder-window.js"></script>
+  </body>
+</html>

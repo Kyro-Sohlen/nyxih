@@ -24,7 +24,7 @@
   place-items: center;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(224, 196, 141, 0.8);
+  border: 1px solid rgba(198, 174, 132, 0.8);
   background:
     radial-gradient(120% 120% at 30% 18%, rgba(255, 255, 255, 0.14), transparent 55%),
     radial-gradient(140% 140% at 50% 120%, #33291a, #100e0a 72%);
@@ -40,7 +40,7 @@
   border-color: #f0d9a6;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 0 1px rgba(224, 196, 141, 0.35);
+    inset 0 0 0 1px rgba(198, 174, 132, 0.35);
 }
 
 .lens:active {
@@ -55,12 +55,12 @@
   display: block;
   line-height: 1;
   transform: translateY(-1px);
-  text-shadow: 0 1px 8px rgba(201, 169, 106, 0.55);
+  text-shadow: 0 1px 8px rgba(178, 150, 104, 0.55);
 }
 
 .lens.is-open {
   border-color: var(--brass);
-  box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.4), 0 8px 26px rgba(201, 169, 106, 0.35);
+  box-shadow: 0 0 0 1px rgba(178, 150, 104, 0.4), 0 8px 26px rgba(178, 150, 104, 0.35);
 }
 
 .lens.is-open .lens-mark {
@@ -192,7 +192,7 @@
 
 .popup-foot .btn.is-dirty {
   border-color: var(--brass);
-  box-shadow: 0 0 0 1px rgba(200, 168, 96, 0.35) inset;
+  box-shadow: 0 0 0 1px rgba(176, 148, 96, 0.35) inset;
 }
 
 .popup-foot .btn:disabled {
@@ -238,7 +238,7 @@
   padding: 4px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--stroke);
-  background: #11131a;
+  background: var(--surface-panel-2);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: translateY(-4px) scale(0.98);
@@ -273,7 +273,7 @@
 
 .league-item.is-current {
   color: var(--brass-bright);
-  background: rgba(200, 168, 96, 0.12);
+  background: rgba(176, 148, 96, 0.12);
 }
 
 .league-empty {
@@ -292,7 +292,7 @@
 
 .stat-actions .btn.is-dirty {
   border-color: var(--brass);
-  box-shadow: 0 0 0 1px rgba(200, 168, 96, 0.35) inset;
+  box-shadow: 0 0 0 1px rgba(176, 148, 96, 0.35) inset;
 }
 
 /* Footer actions sit on the right; the Search button is compact and centred. */
@@ -486,8 +486,8 @@
   width: calc(50% - 2px);
   height: 21px;
   border-radius: 999px;
-  border: 1px solid rgba(200, 168, 96, 0.45);
-  background: rgba(200, 168, 96, 0.22);
+  border: 1px solid rgba(176, 148, 96, 0.45);
+  background: rgba(176, 148, 96, 0.22);
   transition: transform 140ms ease;
 }
 
@@ -845,3 +845,7 @@
   font: 12px/1 var(--mono);
 }
 
+
+/* Currency icons in price listings/header */
+.price .coin { width: 22px; height: 22px; }
+.price-amount { font-size: 16px; }

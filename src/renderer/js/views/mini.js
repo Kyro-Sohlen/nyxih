@@ -97,6 +97,29 @@ export function render(ctx) {
       <p class="muted small" style="margin:8px 0 0">
         Pin the old Mini Guide area checklist while you play. It hides outside the game with S.
       </p>
+      <div class="mini-map-options">
+        <label class="mini-map-row">
+          <span>Show map timer instead of guide in maps</span>
+          <span class="switch">
+            <input type="checkbox" id="mini-map-timer" ${state.mapTimer !== false ? 'checked' : ''} />
+            <span class="track"></span>
+          </span>
+        </label>
+        <label class="mini-map-row">
+          <span>Start the map timer automatically on entry</span>
+          <span class="switch">
+            <input type="checkbox" id="mini-map-timer-auto" ${state.mapTimerAutoStart !== false ? 'checked' : ''} />
+            <span class="track"></span>
+          </span>
+        </label>
+        <label class="mini-map-row">
+          <span>Click-through guide</span>
+          <span class="switch">
+            <input type="checkbox" id="mini-click-through" ${state.tasksClickThrough ? 'checked' : ''} />
+            <span class="track"></span>
+          </span>
+        </label>
+      </div>
     </section>
 
     <section class="card" style="margin-top:10px">
@@ -148,6 +171,15 @@ export function render(ctx) {
 export function bind(panel, ctx) {
   panel.querySelector('#mini-guide-toggle')?.addEventListener('change', (event) => {
     command(ctx, 'guide', { value: event.target.checked });
+  });
+  panel.querySelector('#mini-map-timer')?.addEventListener('change', (event) => {
+    command(ctx, 'map-timer', { value: event.target.checked });
+  });
+  panel.querySelector('#mini-map-timer-auto')?.addEventListener('change', (event) => {
+    command(ctx, 'map-timer-autostart', { value: event.target.checked });
+  });
+  panel.querySelector('#mini-click-through')?.addEventListener('change', (event) => {
+    command(ctx, 'tasks-click-through', { value: event.target.checked });
   });
   panel.querySelectorAll('[data-mini-action]').forEach((button) => {
     button.addEventListener('click', () => {

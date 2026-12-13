@@ -10,8 +10,10 @@ const HOTKEY_LABELS = {
   toggleVisibility: 'Show / hide overlay',
   refresh: 'Refresh log',
   priceCheck: 'Price check item',
+  compareItems: 'Compare two items',
   screenCheck: 'Screen check (select area)',
-  regexSearch: 'Regex palette'
+  regexSearch: 'Regex palette',
+  tradeSearch: 'Trade search'
 };
 
 let updateUnsubscribe = null;
@@ -70,6 +72,15 @@ export function render(ctx) {
         <p class="muted small" style="margin:8px 0 0">
           Profile switches campaign data and the trade endpoint (PoE 2 uses <span class="mono">/api/trade2</span>).
         </p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="eyebrow">Appearance</span></div>
+        <div class="segmented" role="group" aria-label="Window theme" style="margin-top:10px">
+          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Sarn blue (default)</button>
+          <button class="seg" type="button" data-theme="brass" aria-selected="${settings.ui?.theme === 'brass'}">Warm brass</button>
+        </div>
+        <p class="muted small" style="margin:8px 0 0">Sarn blue is the default look. Warm brass is an alternate palette.</p>
       </section>
 
       <section class="card">
@@ -195,6 +206,17 @@ export function bind(panel, ctx) {
     button.addEventListener('click', () => ctx.setGame(button.dataset.game));
   });
 
+  panel.querySelectorAll('[data-theme]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const theme = button.dataset.theme === 'brass' ? 'brass' : 'blue';
+      const next = await ctx.save({ ui: { theme } });
+      const applied = next?.settings?.ui?.theme === 'brass' ? 'brass' : 'blue';
+      panel.querySelectorAll('[data-theme]').forEach((option) => {
+        option.setAttribute('aria-selected', option.dataset.theme === applied);
+      });
+    });
+  });
+
   panel.querySelectorAll('[data-action="open-link"]').forEach((link) => {
     link.addEventListener('click', () => ctx.openExternal(link.dataset.url));
   });
@@ -203,8 +225,7 @@ export function bind(panel, ctx) {
     button.addEventListener('click', () => ctx.startCapture(button.dataset.rebind));
   });
 
-  const restoreClipboard = panel.querySelector('#restore-clipboard');
-  if (restoreClipboard) {
+  const restoreClipboard = panel.querySelector('#restore-clipboard');  if (restoreClipboard) {
     restoreClipboard.addEventListener('change', () =>
       ctx.save({ trade: { restoreClipboard: restoreClipboard.checked } })
     );

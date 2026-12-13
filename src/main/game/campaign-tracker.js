@@ -67,6 +67,17 @@ function normalizeDialogue(value) {
     .toLowerCase();
 }
 
+/** Permanent campaign rewards worth checking after the campaign. */
+function permanentRewardKind(text) {
+  const value = String(text || '');
+  if (/passive/i.test(value)) return 'passive';
+  if (/spirit/i.test(value)) return 'spirit';
+  if (/maximum life|to maximum life/i.test(value)) return 'life';
+  if (/resistance/i.test(value)) return 'resistance';
+  if (/skill point/i.test(value)) return 'skill';
+  return null;
+}
+
 function parseLogLine(line) {
   if (!line) return null;
   const zone = AREA_RE.exec(line) || SCENE_RE.exec(line);
@@ -215,6 +226,10 @@ function sanitize(store) {
       updatedAt: Number(value.updatedAt) || Date.now(),
       currentZone: typeof value.currentZone === 'string' ? value.currentZone : null,
       currentActId: typeof value.currentActId === 'string' ? value.currentActId : null,
+      reminderDismissed: Boolean(value.reminderDismissed),
+      reminderDone: Array.isArray(value.reminderDone)
+        ? value.reminderDone.filter((item) => typeof item === 'string').slice(-300)
+        : [],
       actCursor: Number.isFinite(value.actCursor) ? value.actCursor : 0,
       position:
         value.position && Number.isFinite(value.position.actIndex) && Number.isFinite(value.position.zoneIndex)
@@ -349,6 +364,8 @@ class CampaignTracker {
         updatedAt: Date.now(),
         currentZone: null,
         currentActId: null,
+        reminderDismissed: false,
+        reminderDone: [],
         actCursor: 0,
         position: null,
         visits: [],
@@ -762,6 +779,67 @@ class CampaignTracker {
     return { ok: true, done: Boolean(done) };
   }
 
+  /** Has this character ever entered an area that is not part of the campaign? */
+  hasEndgameVisit() {
+    const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
+    if (!active) return false;
+    const level = Number(active.level);
+    // Campaign characters visit plenty of hideouts/side areas that are not in
+    // the campaign zone index. Only a map-level character can be post-campaign.
+    if (!Number.isFinite(level) || level < 60) return false;
+    return (active.visits || []).some(
+      (visit) =>
+        visit &&
+        visit.zone &&
+        !/hideout|atlas|realmgate|sanctum|trial of|arena/i.test(visit.zone) &&
+        !this.index.byName.has(normalizeZone(visit.zone))
+    );
+  }
+
+  /** Campaign zones with permanent rewards that this character never entered. */
+  permanentMisses() {
+    const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
+    if (!active || active.reminderDismissed) return [];
+    const visited = new Set(
+      (active.visits || []).map((visit) => normalizeZone(visit && visit.zone)).filter(Boolean)
+    );
+    const acknowledged = new Set(active.reminderDone || []);
+    const seen = new Set();
+    const misses = [];
+    for (const entry of this.index.entries) {
+      const key = normalizeZone(entry.name);
+      if (!key || visited.has(key) || acknowledged.has(key) || seen.has(key)) continue;
+      const rewards = [];
+      for (const step of entry.guide || []) {
+        for (const reward of String(step.rewardText || '').split('·')) {
+          const text = reward.trim();
+          const kind = permanentRewardKind(text);
+          if (!kind || rewards.some((item) => item.text === text)) continue;
+          rewards.push({ text, kind });
+        }
+      }
+      if (!rewards.length) continue;
+      seen.add(key);
+      misses.push({ zone: entry.name, actName: entry.actName, rewards });
+    }
+    return misses;
+  }
+
+  dismissReminder(zoneName = '') {
+    const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
+    if (!active) return this.state();
+    const key = normalizeZone(zoneName);
+    if (key) {
+      active.reminderDone = Array.isArray(active.reminderDone) ? active.reminderDone : [];
+      if (!active.reminderDone.includes(key)) active.reminderDone.push(key);
+    } else {
+      active.reminderDismissed = true;
+    }
+    this.#write();
+    this.#notify();
+    return this.state();
+  }
+
   state() {
     const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
     const done = new Set(active ? active.done : []);
@@ -937,6 +1015,9 @@ class CampaignTracker {
           : null,
       here,
       guide: zoneEntry ? zoneEntry.guide : [],
+      endgameSeen: this.hasEndgameVisit(),
+      permanentMisses: this.permanentMisses(),
+      reminderDismissed: Boolean(active && active.reminderDismissed),
       forgotten: missed,
       earlierUndone,
       next,

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.92.0 — 2026-12-13 — Sarn Mini, pinned guide, game-owned overlay
+
+- Sarn Mini is now the first Companion navigation item and the default page: stopwatch,
+  map timer, timer categories, saved timers and always-on guide options.
+- The campaign mini guide is a pinned, content-sized panel with larger optional/reward
+  text and per-zone campaign review check-offs.
+- Click-through is a persistent Sarn Mini setting and covers the **whole** guide,
+  including its title and header; it is no longer a duplicate header button.
+- The overlay is owned by the game window in normal z-order. It stays visible over the
+  game monitor while other apps keep their normal z-order, and returns to non-topmost
+  after every game focus transition.
+- Guide position is persisted, and dragging the S lens no longer pushes the guide.
+- Item compare, market watch, regex builder and search windows are part of the same
+  overlay.
+
 ## 0.69.0 — 2026-12-09 — Awakened-style affix boxes
 
 - Reverted the two-handle range experiment. Affix rows now use **min** and **MAX**

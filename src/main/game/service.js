@@ -16,6 +16,7 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
   let watcher = null;
   let loaded = null;
   let key = '';
+  let primed = false;
 
   function status() {
     return watcher ? watcher.status() : { watching: false, path: null, size: 0, error: null };
@@ -30,6 +31,7 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
       logPath: s.clientLogPath || null,
       logError: status().error,
       logSize: status().size,
+      primed,
       dataPath: loaded ? loaded.path : null,
       dataError: loaded && !loaded.ok ? loaded.reason : null
     };
@@ -49,6 +51,7 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
 
   function start() {
     stop();
+    primed = false;
     const s = settings.get();
     key = `${s.gameProfile}|${s.clientLogPath || ''}`;
     loaded = campaigns.load(s.gameProfile);
@@ -68,6 +71,7 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
     watcher = new ClientLogWatcher();
     watcher.on('line', (line) => tracker.applyLine(line));
     watcher.on('prime', (lines) => {
+      primed = true;
       tracker.prime(lines);
       notify();
     });
@@ -116,6 +120,12 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
     return state();
   }
 
+  function dismissReminder(zoneName = '') {
+    if (tracker) tracker.dismissReminder(zoneName);
+    notify();
+    return state();
+  }
+
   function refresh() {
     if (watcher) watcher.stop();
     start();
@@ -131,6 +141,7 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
     deleteCharacter,
     completeBefore,
     toggle,
+    dismissReminder,
     refresh,
     restartIfNeeded
   };

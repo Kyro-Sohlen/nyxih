@@ -29,21 +29,25 @@ const { getCachedUniqueLayout, getUniqueLayout, applyLayout } = require('./uniqu
 const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/engine');
 const { gameConfig, normalizeGame } = require('./game');
 
-let bundledIconManifest = null;
-function bundledIcons() {
-  if (bundledIconManifest) return bundledIconManifest;
+const bundledIconManifests = new Map();
+function bundledIcons(game = 'poe1') {
+  const normalized = normalizeGame(game);
+  if (normalized !== 'poe2') return { base: {}, unique: {} };
+  if (bundledIconManifests.has(normalized)) return bundledIconManifests.get(normalized);
+  let manifest = { base: {}, unique: {} };
   try {
     const file = path.join(__dirname, '..', '..', '..', 'data', 'poe2', 'base-icons.json');
-    bundledIconManifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+    manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch {
-    bundledIconManifest = { base: {}, unique: {} };
+    /* no bundled art */
   }
-  return bundledIconManifest;
+  bundledIconManifests.set(normalized, manifest);
+  return manifest;
 }
-function bundledIcon(kind, name) {
+function bundledIcon(kind, name, game = 'poe1') {
   const key = String(name || '').trim().toLowerCase();
   if (!key) return null;
-  const file = bundledIcons()[kind]?.[key];
+  const file = bundledIcons(game)[kind]?.[key];
   return file ? `sarn-icon://base/${encodeURIComponent(file)}` : null;
 }
 
@@ -159,16 +163,16 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
 
   const weapon = item.weapon || {};
   const weaponDefault = !ocr;
-  add('weapon.dps', 'Total DPS', weapon.dps, weaponDefault, { factor: 0.97, step: 1 });
-  add('weapon.pdps', 'Phys. DPS', weapon.pdps, false, { factor: 0.97, step: 1 });
-  add('weapon.edps', 'Ele. DPS', weapon.edps, false, { factor: 0.97, step: 1 });
+  add('weapon.dps', 'Total DPS', weapon.dps, weaponDefault, { factor: 1, step: 0.01 });
+  add('weapon.pdps', 'Phys. DPS', weapon.pdps, false, { factor: 1, step: 0.01 });
+  add('weapon.edps', 'Ele. DPS', weapon.edps, false, { factor: 1, step: 0.01 });
   add('weapon.aps', 'Atk. Speed', weapon.aps, weaponDefault, {
-    factor: 0.99,
+    factor: 1,
     step: 0.01,
     format: (v) => String(v)
   });
   add('weapon.crit', 'Crit. Chance', weapon.crit, weaponDefault, {
-    factor: 0.99,
+    factor: 1,
     step: 0.01,
     format: (v) => `${v}%`
   });
@@ -552,7 +556,7 @@ async function resolveUniqueIcon(item, { league, cacheDir, game = 'poe1' } = {})
   if (!name || String(item.rarity || '').toLowerCase() !== 'unique') return null;
 
   // Bundled local icon first; no API/cache dependency.
-  const local = bundledIcon('unique', name);
+  const local = bundledIcon('unique', name, game);
   if (local) return local;
 
   const key = `${game}|${league}|unique|${name.toLowerCase()}|${base.toLowerCase()}`;
@@ -597,9 +601,10 @@ async function resolveUniqueIcon(item, { league, cacheDir, game = 'poe1' } = {})
 
 async function resolveResultIcon(item, presentation, options = {}) {
   // Bundled local art always wins; no per-user cache is required.
+  const iconGame = normalizeGame(options.game || item.game);
   const local =
-    bundledIcon('base', item.baseType || item.tradeBase) ||
-    bundledIcon('unique', item.tradeName || item.name);
+    bundledIcon('base', item.baseType || item.tradeBase, iconGame) ||
+    bundledIcon('unique', item.tradeName || item.name, iconGame);
   if (local) return local;
 
   if (presentation?.icon) {
@@ -638,7 +643,7 @@ async function resolveBaseIcon(item, { league, cacheDir, game = 'poe1' } = {}) {
   if (!base || rarity === 'unique') return null;
 
   // Bundled local icon first; no API search and no dependency on user cache.
-  const local = bundledIcon('base', base);
+  const local = bundledIcon('base', base, game);
   if (local) return local;
 
   const key = `${game}|${league}|${base.toLowerCase()}`;
@@ -1518,9 +1523,12 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
     group.implicitOnly = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'implicit');
     const labels = [...new Set(group.mods.map((mod) => mod.label).filter(Boolean))];
     const types = new Set(group.mods.map((mod) => mod.type));
+    const hasCrafted = group.mods.some(
+      (mod) => mod.type === 'crafted' || mod.sourceType === 'crafted' || mod.label === 'crafted'
+    );
     group.label = group.rune
       ? 'rune'
-      : types.has('crafted')
+      : hasCrafted
         ? 'crafted'
         : labels.length === 1
           ? labels[0]
@@ -2475,6 +2483,32 @@ async function priceMap(item, { league, cacheDir, onProgress = () => {}, listing
 
 /* ---------------- price check ---------------- */
 
+/**
+ * Bases whose identity cannot be replaced by "any item of this class": jewellery
+ * bases carry different implicits/mod pools, flasks and charms carry their own
+ * effect, jewels are entirely base-driven, and high-tier normal/magic bases are
+ * the crafting item itself.
+ */
+function isImportantBase(item, game) {
+  const itemClass = String(item.itemClass || '');
+  if (/jewel/i.test(itemClass) || /flask|charm|tincture/i.test(itemClass)) return true;
+  if (game !== 'poe2') return false;
+  try {
+    const base = getMatrixEngine('poe2').base(item.baseType || item.typeLine);
+    if (!base) return false;
+    const baseClass = String(base.class_name || itemClass);
+    const implicit = String(base.implicit || '');
+    if (/jewel|flask|charm|tincture/i.test(baseClass)) return true;
+    if (/^(ring|amulet|belt)$/i.test(baseClass)) return true;
+    if (/grants skill|charm slot/i.test(implicit)) return true;
+    if (/expert/i.test(item.baseType || '')) return true;
+    if (/^(normal|magic)$/i.test(item.rarity) && Number(base.req_level) >= 60) return true;
+  } catch {
+    /* no matrix database */
+  }
+  return false;
+}
+
 async function priceCheck({
   itemText,
   league,
@@ -3056,17 +3090,12 @@ async function priceCheck({
   const attempt = steps[level];
   const canWiden = level < steps.length - 1;
 
-  // Magic items are identified by their base type on the trade site: the base is
-  // the item. Rares are compared across their category.
-  // Magic and normal items are identified by their base; a Simplex Amulet is not
-  // comparable to a random rare amulet of the same category.
+  const importantBase = isImportantBase(item, game);
   const useExactBase = isMap
     ? false
     : exactBase === undefined
-      ? item.rarity === 'magic' ||
-        item.rarity === 'normal' ||
+      ? importantBase ||
         specialBase ||
-        /jewel/i.test(item.itemClass || '') ||
         // A granted skill is part of the base identity, but only constrain to
         // the exact base when the user explicitly enables that search.
         (game === 'poe2' && skillEnabled && Array.isArray(item.grantedSkills) && item.grantedSkills.length > 0)
@@ -3432,6 +3461,7 @@ async function priceCheck({
     statusOption: 'available',
     offlineFallback,
     exactBase: useExactBase,
+    importantBase,
     fractured: Boolean(item.fractured),
     fracturedOnly: Boolean(fracturedOnly),
     filters,

@@ -5,12 +5,18 @@ import * as esbuild from 'esbuild';
 const root = path.resolve('src/renderer');
 const surfaces = [
   ['icon', 'icon.html'],
+  ['guide-toggle', 'guide-toggle.html'],
   ['regex', 'regex-palette.html'],
   ['tasks', 'tasks.html'],
   ['timer', 'timer.html'],
   ['note', 'note.html'],
   ['companion', 'index.html'],
-  ['price', 'price.html']
+  ['price', 'price.html'],
+  ['compare', 'compare.html'],
+  ['search', 'search.html'],
+  ['market', 'market.html'],
+  ['market-favorites', 'market-favorites.html'],
+  ['regex-builder', 'regex-builder.html']
 ];
 
 function read(file) {
@@ -100,7 +106,8 @@ function extract(html, name) {
     css.push(match[1]);
   }
   for (const match of html.matchAll(/<link[^>]+href="([^"]+\.css)"[^>]*>/gi)) {
-    css.push(read(match[1].replace(/^\.\//, '')));
+    const href = match[1].replace(/^\.\//, '');
+    css.push(read(href));
   }
   const scriptMatch = html.match(/<script[^>]+src="([^"]+\.js)"[^>]*>/i);
   if (!scriptMatch) throw new Error(`no script in ${name}`);
@@ -127,7 +134,12 @@ for (const [name, file] of surfaces) {
     .replace(/100vh/g, '100%')
     .replace(/100dvh/g, '100%')
     .replace(/100vw/g, '100%')
-    .replace(/100dvw/g, '100%');
+    .replace(/100dvw/g, '100%')
+    // Fixed positioning resolves to the full-screen host viewport, not the
+    // surface. Absolute positioning is relative to the positioned surface host.
+    .replace(/position:\s*fixed/g, 'position: absolute')
+    .replace(/(\d+(?:\.\d+)?)vh/g, '$1%')
+    .replace(/(\d+(?:\.\d+)?)vw/g, '$1%');
   output[name] = {
     body: page.body,
     bodyClass: page.bodyClass,
@@ -143,4 +155,3 @@ fs.writeFileSync(
   `${banner}self.__SARN_BUNDLES = ${JSON.stringify(output)};\n`
 );
 console.log(`wrote ${target} (${(fs.statSync(target).size / 1024).toFixed(0)} KiB)`);
-

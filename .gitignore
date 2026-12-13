@@ -5,3 +5,5 @@ dist-*/
 .smoke/
 .price.css
 *.log
+
+test/.cache/

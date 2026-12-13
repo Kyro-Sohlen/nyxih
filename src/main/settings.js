@@ -22,15 +22,30 @@ const DEFAULTS = {
     toggleVisibility: 'Control+Shift+H',
     refresh: 'Control+Shift+R',
     priceCheck: 'Alt+Q',
+    compareItems: 'Alt+E',
     screenCheck: 'Alt+S',
-    regexSearch: 'Alt+G'
+    regexSearch: 'Alt+G',
+    tradeSearch: 'Control+Shift+F'
   },
+  // User-defined global hotkeys that send a chat command to the game.
+  // Seeded examples: users can edit or remove them, and add their own.
+  customHotkeys: [
+    { id: 'default-hideout', name: 'Hideout', command: '/hideout', accelerator: 'Alt+H' },
+    { id: 'default-remaining', name: 'Remaining monsters', command: '/remaining', accelerator: 'Alt+R' },
+    { id: 'default-played', name: 'Time played', command: '/played', accelerator: 'Alt+P' }
+  ],
   // Companion panel behaviour. closeOnClickAway: clicking in the game hides it.
   companion: { closeOnClickAway: true, tasksPinned: false },
   // Pinned mini task panel position (per machine).
   tasks: { x: null, y: null },
   // Standalone Sarn Mini timer window position.
   miniTimer: { x: null, y: null },
+  // Native trade-search window position.
+  searchWindow: { x: null, y: null, width: 1400, height: 900 },
+  marketWindow: { x: null, y: null, width: 1060, height: 760 },
+  marketFavorites: { x: null, y: null, width: 250, height: 260 },
+  regexBuilder: { x: null, y: null, width: 980, height: 700 },
+  compare: { x: null, y: null, width: 940, height: 760 },
   // Price popup, note editor and regex palette remember their last screen position.
   price: { x: null, y: null },
   regexPalette: { x: null, y: null, width: 300, height: 390 },
@@ -38,7 +53,7 @@ const DEFAULTS = {
   window: { width: 420, height: 780, x: null, y: null },
   // Where the always-visible lens button sits. Per-machine, per-user.
   icon: { x: null, y: null },
-  ui: { notes: '', lastView: 'feed' },
+  ui: { notes: '', lastView: 'mini', theme: 'blue' },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
   trade: {
@@ -123,6 +138,24 @@ function sanitize(patch) {
     if (Object.keys(hotkeys).length) clean.hotkeys = hotkeys;
   }
 
+  if (Array.isArray(patch.customHotkeys)) {
+    const entries = [];
+    for (const source of patch.customHotkeys.slice(0, 20)) {
+      if (!source || typeof source !== 'object') continue;
+      const id = typeof source.id === 'string' && /^[A-Za-z0-9_-]{1,48}$/.test(source.id) ? source.id : '';
+      const name = typeof source.name === 'string' ? source.name.trim().slice(0, 40) : '';
+      const command = typeof source.command === 'string'
+        ? source.command.replace(/[\r\n]+/g, ' ').trim().slice(0, 240)
+        : '';
+      const accelerator = typeof source.accelerator === 'string' && /^[A-Za-z0-9+]{1,64}$/.test(source.accelerator)
+        ? source.accelerator
+        : '';
+      if (!id || !name || !command) continue;
+      entries.push({ id, name, command, accelerator });
+    }
+    clean.customHotkeys = entries;
+  }
+
   if (patch.companion && typeof patch.companion === 'object') {
     const companion = {};
     if (typeof patch.companion.closeOnClickAway === 'boolean') {
@@ -173,7 +206,10 @@ function sanitize(patch) {
   if (patch.ui && typeof patch.ui === 'object') {
     const ui = {};
     if (typeof patch.ui.notes === 'string') ui.notes = patch.ui.notes.slice(0, 200_000);
-    if (['feed', 'price', 'settings'].includes(patch.ui.lastView)) ui.lastView = patch.ui.lastView;
+    if (['feed', 'regex', 'notes', 'mini', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
+      ui.lastView = patch.ui.lastView;
+    }
+    if (['blue', 'brass'].includes(patch.ui.theme)) ui.theme = patch.ui.theme;
     if (Object.keys(ui).length) clean.ui = ui;
   }
 
@@ -224,6 +260,25 @@ function sanitize(patch) {
       if (typeof value === 'number' && Number.isFinite(value)) icon[key] = Math.round(value);
     }
     if (Object.keys(icon).length) clean.icon = icon;
+  }
+
+  // These windows persist bounds too; without explicit branches the values are
+  // written by main.js but silently discarded here.
+  for (const [section, fields] of Object.entries({
+    miniTimer: ['x', 'y'],
+    searchWindow: ['x', 'y', 'width', 'height'],
+    marketWindow: ['x', 'y', 'width', 'height'],
+    marketFavorites: ['x', 'y', 'width', 'height'],
+    compare: ['x', 'y', 'width', 'height'],
+    regexBuilder: ['x', 'y', 'width', 'height']
+  })) {
+    if (!patch[section] || typeof patch[section] !== 'object') continue;
+    const bounds = {};
+    for (const key of fields) {
+      const value = patch[section][key];
+      if (typeof value === 'number' && Number.isFinite(value)) bounds[key] = Math.round(value);
+    }
+    if (Object.keys(bounds).length) clean[section] = bounds;
   }
 
   return clean;

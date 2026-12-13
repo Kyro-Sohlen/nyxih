@@ -455,19 +455,21 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       delve: ['D', 'Delve']
     };
     const labelInfo = labelNames[labelClass] || null;
-    const badgeBits = [];
-    if (labelInfo) badgeBits.push(labelInfo[0]);
-    else if (filter.fractured) badgeBits.push('F');
-    else if (filter.implicit) badgeBits.push('I');
-    if (filter.tier) badgeBits.push(`T${filter.tier}`);
     const badgeTitle = [
       labelInfo ? labelInfo[1] : filter.fractured ? 'Fractured' : filter.implicit ? 'Implicit' : null,
       filter.tier ? `Tier ${filter.tier}` : null
     ]
       .filter(Boolean)
       .join(', ');
-    const hoverMeta = badgeBits.length
-      ? `<span class="stat-hover-meta stat-tier-${esc(labelClass || (filter.fractured ? 'fractured' : 'implicit'))}" title="${esc(badgeTitle)}">(${badgeBits.join('·')})</span>`
+    const tierLetter = labelInfo ? labelInfo[0] : filter.fractured ? 'F' : filter.implicit ? 'I' : 'T';
+    const tierCode = filter.tier
+      ? String(filter.tier)
+          .split(/\s*\+\s*/)
+          .map((part) => `${tierLetter}${part}`)
+          .join(' + ')
+      : '';
+    const tierBadge = tierCode
+      ? `<span class="stat-tier-badge tier-${esc(labelClass || (filter.fractured ? 'fractured' : filter.implicit ? 'implicit' : 'explicit'))} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
       : '';
     const badges = [
       filter.mercenary === 'skill' ? '<span class="stat-tier" title="Skill">skill</span>' : '',
@@ -520,19 +522,17 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           <svg class="icon"><use href="#i-check" /></svg>
         </button>
         <div class="stat-body ${uniqueSlider ? 'is-multipart' : ''}">
-          <div class="stat-label"><span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span><span class="stat-overlay">${hoverMeta}${badges}</span></span></div>
+          <div class="stat-label">${tierBadge}<span class="stat-name"><span class="stat-text" data-full-text="${esc(labelText)}">${esc(labelText)}</span><span class="stat-overlay">${badges}</span></span></div>
           <div class="stat-controls">${perfectMark}${numberInput}${spinner}</div>
         </div>
       </div>`;
   };
 
-  // Base properties (defences/DPS) are not affixes; keep them visually separate.
-  const shownFilters = baseItemMode
-    ? result.filters.filter(
-        (filter) =>
-          filter.baseIdentity || (filter.property && !filter.footer) || filter.fractured
-      )
-    : result.filters;
+  // Base mode exposes the same filter set as stats mode. Stat filters start
+  // unchecked unless they are fractured; only properties keep their defaults.
+  const shownFilters = result.filters.map((filter) =>
+    baseItemMode && !filter.property ? { ...filter, enabled: Boolean(filter.fractured) } : filter
+  );
   const propertyFilters = shownFilters.filter(
     (filter) =>
       filter.property &&
@@ -717,6 +717,14 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const kind = named ? item.baseType : item.itemClass;
   const ilvlValue = Number.isFinite(ctx.mins?.['misc.ilvl']) ? ctx.mins['misc.ilvl'] : item.itemLevel;
   const ilvlOn = Number.isFinite(ctx.mins?.['misc.ilvl']);
+  const baseOn =
+    ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
+  const baseEditor = `<span class="inline-ilvl ${baseOn ? 'is-on' : ''}" title="Search only this exact base type">
+       <button class="socket-check" data-action="exact-base" aria-pressed="${baseOn}" title="${baseOn ? 'Searching this base only' : 'Searching all bases in this class'}">
+         <svg class="icon"><use href="#i-check" /></svg>
+       </button>
+       <span>Base${result.importantBase && ctx.exactBase === undefined ? ' •' : ''}</span>
+     </span>`;
   const ilvlEditor = Number.isFinite(ilvlValue)
     ? `<span class="inline-ilvl ${ilvlOn ? 'is-on' : ''}">
          <button class="socket-check" data-action="ilvl-filter" aria-pressed="${ilvlOn}" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">
@@ -753,7 +761,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
-  const subtitle = [ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
+  const subtitle = [baseEditor, ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
@@ -852,7 +860,7 @@ export function render(ctx) {
       <span class="muted small">${esc(ctx.tradeStep || 'reading clipboard')}…</span></div></section>`);
   }
 
-  if (status === 'error') {
+  if (status === 'error' && !(result && result.item)) {
     return layout(``, `${head}
       <section class="card">
         <div class="card-head"><span class="eyebrow">Could not check</span><span class="chip chip-warn">error</span></div>
@@ -883,8 +891,12 @@ export function render(ctx) {
 
     // A rate-limited check still parsed the item — pin it and its stats so filters can
     // be inspected (and adjusted) while the limit runs out.
-    const fixed = result.item ? summaryHtml(result, Boolean(ctx.compact), ctx) : '';
-    const preview = result.filters && result.filters.length ? filtersHtml(result, ctx) : '';
+    const hasFilters = Boolean(result.filters && result.filters.length);
+    const embeddedSummary = result.item
+      ? summaryHtml(result, Boolean(ctx.compact), ctx, hasFilters)
+      : '';
+    const preview = hasFilters ? filtersHtml(result, ctx, embeddedSummary) : '';
+    const fixed = hasFilters ? '' : embeddedSummary;
 
     return layout(
       fixed,
@@ -898,6 +910,13 @@ export function render(ctx) {
 
   const summary = summaryHtml(result, Boolean(ctx.compact), ctx, Boolean(result.item) && !result.currency);
   const filters = filtersHtml(result, ctx, Boolean(result.item) && !result.currency ? summary : '');
+  const searchError = ctx.tradeError
+    ? `<section class="card">
+        <div class="card-head"><span class="eyebrow">Trade search failed</span><span class="chip chip-warn">error</span></div>
+        <p class="muted small" style="margin:0">${esc(ctx.tradeError)}</p>
+        <p class="muted small" style="margin:6px 0 0">The item and its stat filters are local and still usable.</p>
+      </section>`
+    : '';
 
   // A currency check has no item stat filters; the bulk card carries the summary.
   if (result.currency) {
@@ -913,7 +932,7 @@ export function render(ctx) {
           <div class="listing-list">${currencyListings}</div>
         </section>`
       : '';
-    return layout(summary, `${listingCard}${filters}`);
+    return layout(summary, `${searchError}${listingCard}${filters}`);
   }
 
   const listings = result.listings
@@ -924,7 +943,8 @@ export function render(ctx) {
   // only the listings scroll.
   return layout(
     Boolean(result.item) && !result.currency ? filters : `${summary}${filters}`,
-    `<section class="card">
+    `${searchError}
+    <section class="card">
       <div class="card-head">
         <span class="eyebrow">Listings</span>
         <span class="chip" title="${
@@ -1041,6 +1061,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="ilvl-filter"]').forEach((button) => {
     button.addEventListener('click', () => ctx.toggleIlvlFilter && ctx.toggleIlvlFilter());
+  });
+
+  panel.querySelectorAll('[data-action="exact-base"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.toggleExactBase && ctx.toggleExactBase());
   });
 
   panel.querySelectorAll('[data-action="links-filter"]').forEach((button) => {

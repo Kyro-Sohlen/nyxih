@@ -12,8 +12,7 @@
  * A request counts against every scope at once, so the limiter keeps one bucket per
  * (policy, rule) and waits for the strictest one. Sarn uses the shared IP scope.
  *
- * Pure logic, injectable clock — no I/O, no Electron. Tested by
- * scripts/rate-limit-test.mjs.
+ * Pure logic, injectable clock — no I/O, no Electron.
  */
 
 /** Conservative seeds for the first request, before headers have been seen. */
@@ -98,17 +97,24 @@ class RateLimiter {
    */
   adopt(policy, rate = {}) {
     const scopes = rate.rules && rate.rules.length ? rate.rules : ['Ip'];
+    let restrictedSeconds = 0;
 
     for (const scope of scopes) {
       const bucket = this.bucket(policy, scope);
       const limits = parseLimit((rate.limits || {})[scope]);
       if (limits.length) bucket.rules = limits.map(({ hits, period }) => ({ hits, period }));
 
-      const restricted = parseState((rate.states || {})[scope]).reduce(
+      const states = parseState((rate.states || {})[scope]);
+      const restricted = states.reduce(
         (max, state) => Math.max(max, state.restricted),
         0
       );
-      if (restricted > 0) this.block(policy, restricted * 1000);
+      restrictedSeconds = Math.max(restrictedSeconds, restricted);
+    }
+    if (restrictedSeconds > 0) {
+      // Apply after all scope buckets exist; a block created before a later
+      // scope's bucket would not cover that bucket.
+      this.block(policy, restrictedSeconds * 1000);
     }
   }
 
@@ -184,7 +190,24 @@ class RateLimiter {
       if (Number.isFinite(until) && until > now) this.block(policy, until - now);
     }
 
-    if (state.history && typeof state.history === 'object') {
+    if (state.limits && typeof state.limits === 'object') {
+      for (const [policy, scopes] of Object.entries(state.limits)) {
+        if (!scopes || typeof scopes !== 'object') continue;
+        for (const [scope, rules] of Object.entries(scopes)) {
+          if (!Array.isArray(rules)) continue;
+          const bucket = this.bucket(policy, scope);
+          const parsed = rules
+            .filter((rule) => Number.isFinite(Number(rule?.hits)) && Number.isFinite(Number(rule?.period)))
+            .map((rule) => ({ hits: Number(rule.hits), period: Number(rule.period) }));
+          if (parsed.length) bucket.rules = parsed;
+        }
+      }
+    }
+
+    // Restore after limits so every policy/scope bucket exists. Version 1
+    // history could contain synthetic hits from old state-seeding; ignore it
+    // rather than inheriting a false multi-hour block.
+    if (state.version === 2 && state.history && typeof state.history === 'object') {
       for (const [policy, times] of Object.entries(state.history)) {
         if (!Array.isArray(times)) continue;
         const recent = times.filter((timestamp) => Number.isFinite(timestamp) && timestamp <= now);
@@ -216,7 +239,20 @@ class RateLimiter {
   }
 
   snapshotState() {
-    return { blocks: this.snapshotBlocks(), history: this.snapshotHistory() };
+    const limits = {};
+    for (const [policy, byRule] of this.buckets) {
+      for (const [scope, bucket] of byRule) {
+        if (!bucket.rules.length) continue;
+        limits[policy] = limits[policy] || {};
+        limits[policy][scope] = bucket.rules.map((rule) => ({ ...rule }));
+      }
+    }
+    return {
+      version: 2,
+      blocks: this.snapshotBlocks(),
+      history: this.snapshotHistory(),
+      limits
+    };
   }
 }
 

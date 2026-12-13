@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Sarn — Trade Search</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/search.css" />
+  </head>
+  <body>
+    <div class="shell search-shell">
+    <header class="search-top">
+      <div class="search-brand">
+        <span class="search-brand-mark">S</span>
+        <div><strong>Trade Search</strong><span>Path of Exile</span></div>
+      </div>
+      <div class="search-fields">
+        <div class="live-search">
+          <input id="query-name" placeholder="Search items…" maxlength="120" autocomplete="off" />
+          <div class="item-suggestions" id="item-suggestions" hidden></div>
+        </div>
+        <button class="btn primary" id="run-search" type="button">Search</button>
+        <button class="btn" id="clear-filters" type="button">Clear</button>
+        <select id="query-status" title="Listing status">
+          <option value="available">Instant Buyout and In Person</option>
+          <option value="securable">Instant Buyout</option>
+          <option value="onlineleague">In Person (Online in League)</option>
+          <option value="online">In Person (Online)</option>
+          <option value="any">Any</option>
+        </select>
+        <select id="query-league" title="League"><option value="Standard">Standard</option></select>
+      </div>
+      <div class="window-btns">
+        <button id="trade-login" title="Log in to pathofexile.com" type="button">Login</button>
+        <button id="trade-logout" title="Clear the saved PoE session" type="button" hidden>Log out</button>
+        <button id="win-max" title="Maximize" type="button">□</button>
+        <button id="win-close" title="Close" type="button">×</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="saved-pane">
+        <div class="saved-pane-head">
+          <span class="eyebrow">Saved searches</span>
+          <button class="icon-btn" id="manage-categories" type="button" title="New category" aria-label="New category">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div class="saved-new-category" id="saved-new-category" hidden>
+          <input id="saved-new-category-name" maxlength="60" placeholder="New category" />
+          <button class="btn small primary" id="saved-new-category-add" type="button">Add</button>
+          <button class="btn small" id="saved-new-category-cancel" type="button">Cancel</button>
+        </div>
+        <div class="saved-list" id="saved-list"></div>
+        <input id="save-name" placeholder="Name this search" maxlength="100" />
+        <div class="saved-actions">
+          <button class="btn" id="save-search" type="button">Save</button>
+          <button class="btn" id="delete-search" type="button">Delete</button>
+        </div>
+        <span class="search-note" id="search-note"></span>
+      </aside>
+
+      <main class="search-main">
+        <aside class="filters-pane" id="filters-pane">
+          <div class="pane-empty">Loading official filters…</div>
+        </aside>
+        <section class="stats-pane">
+          <div class="stats-head">
+            <span class="eyebrow">Stat Filters</span>
+            <button class="btn small" id="add-stat-group" type="button" disabled>+ Add Stat Group</button>
+          </div>
+          <div class="stat-search">
+            <input id="stat-query" placeholder="Search stats, e.g. maximum Life" autocomplete="off" />
+            <div class="stat-suggestions" id="stat-suggestions" hidden></div>
+          </div>
+          <div class="selected-stats" id="selected-stats"></div>
+          <div class="results-head">
+            <span class="eyebrow">Listings</span>
+            <span class="chip" id="results-count">No search yet</span>
+            <button class="btn small" id="clear-ignored" type="button" hidden>Ignored: 0</button>
+            <button class="btn small" id="open-trade" type="button" disabled>Open on site</button>
+          </div>
+          <div class="results" id="results">
+            <p class="muted small">Choose filters and press Search.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    </div>
+
+    <div class="modal-backdrop" id="save-dialog" hidden>
+      <div class="save-dialog" role="dialog" aria-modal="true" aria-labelledby="save-dialog-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="save-dialog-title">Save search</span>
+          <button class="dialog-close" id="save-dialog-close" type="button" title="Close">×</button>
+        </div>
+        <label class="save-field">
+          <span>Name</span>
+          <input id="save-dialog-name" maxlength="100" placeholder="Search name" />
+        </label>
+        <div class="save-field">
+          <span>Category</span>
+          <div class="save-category-row">
+            <select id="save-dialog-category">
+              <option value="">Uncategorized</option>
+            </select>
+            <button class="btn small" id="save-new-category" type="button">+ New</button>
+          </div>
+          <div class="save-category-new" id="save-category-new" hidden>
+            <input id="save-new-category-name" maxlength="60" placeholder="New category name" />
+            <button class="btn small primary" id="save-new-category-add" type="button">Add</button>
+            <button class="btn small" id="save-new-category-cancel" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="save-field">
+          <span>Icon</span>
+          <div class="icon-picker" id="save-icon-picker"></div>
+        </div>
+        <div class="save-field">
+          <span>Color</span>
+          <div class="color-row">
+            <div class="color-presets" id="save-color-presets"></div>
+            <label class="custom-color" title="Custom color">
+              <input type="color" id="save-color-custom" value="#c9ccd1" />
+              <span></span>
+            </label>
+          </div>
+        </div>
+        <div class="save-dialog-actions">
+          <button class="btn" id="save-dialog-cancel" type="button">Cancel</button>
+          <button class="btn primary" id="save-dialog-confirm" type="button">Save search</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="category-dialog" hidden>
+      <div class="save-dialog category-dialog" role="dialog" aria-modal="true" aria-labelledby="category-dialog-title">
+        <div class="save-dialog-head">
+          <span class="eyebrow" id="category-dialog-title">Manage categories</span>
+          <button class="dialog-close" id="category-dialog-close" type="button" title="Close">×</button>
+        </div>
+        <div class="category-dialog-list" id="category-dialog-list"></div>
+        <div class="save-category-new category-add-row">
+          <input id="category-dialog-new-name" maxlength="60" placeholder="New category name" />
+          <button class="btn small primary" id="category-dialog-add" type="button">Add</button>
+        </div>
+        <p class="muted small" style="margin:10px 14px 14px">Renaming a category updates all its saved searches. Deleting it moves those searches to Uncategorized.</p>
+      </div>
+    </div>
+    <script src="./js/search.js"></script>
+  </body>
+</html>

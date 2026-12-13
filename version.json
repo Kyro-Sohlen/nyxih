@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.69.0",
+  "latestAppVersion": "0.92.0",
   "dataVersion": "0.1.0-sample",
-  "released": "2026-12-07",
+  "released": "2026-12-13",
   "minSupportedVersion": "0.1.0",
-  "notes": "M0 shell, PoE 1 price checker, lens + companion + price popup window model.",
+  "notes": "Sarn 0.92.0: Sarn Mini, pinned area guide with click-through, game-owned overlay order, item compare and market watch.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

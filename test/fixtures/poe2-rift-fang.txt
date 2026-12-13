@@ -1,0 +1,25 @@
+Item Class: Daggers
+Rarity: Rare
+Rift Fang
+Simple Dagger
+--------
+Physical Damage: 7-17 (augmented)
+Fire Damage: 6-9 (fire)
+Critical Hit Chance: 16.80% (augmented)
+Attacks per Second: 1.90
+--------
+Requires: Level 10, 15 Dex, 11 Int
+--------
+Item Level: 10
+--------
+{ Prefix Modifier "Smouldering" (Tier: 9) — Damage, Elemental, Fire, Attack }
+Adds 6(4-6) to 9(7-10) Fire Damage
+{ Prefix Modifier "Squire's" (Tier: 8) — Damage, Physical, Attack }
+19(15-19)% increased Physical Damage
++20(16-20) to Accuracy Rating
+{ Suffix Modifier "of Ire" (Tier: 6) — Damage, Attack, Critical }
++11(10-11)% to Critical Damage Bonus
+{ Suffix Modifier "of Menace" (Tier: 6) — Attack, Critical }
+12(10-16)% increased Critical Hit Chance
+{ Suffix Modifier "of the Pupil" (Tier: 8) — Attribute }
++8(5-8) to Intelligence

@@ -21,7 +21,9 @@ let overlayEnabled = false;
 let overlayAttached = false;
 
 function initOverlay(preloadPath) {
-  if (process.argv.includes('--smoke') || process.env.SARN_OVERLAY === '0') return false;
+  // One transparent host window, like Awakened/PoE Overlay. Separate top-level
+  // panel windows caused every window to composite independently (flicker).
+  if (process.argv.includes('--smoke') || process.argv.includes('--no-overlay')) return false;
   overlayEnabled = true;
   overlay.createHost(preloadPath);
   return true;
@@ -43,8 +45,12 @@ function surface(html, preloadPath, bounds, name, interactive = true) {
 
 const COMPANION = { width: 420, height: 780, minWidth: 360, minHeight: 460 };
 const ICON_SIZE = 56;
+const GUIDE_TOGGLE_SIZE = 26;
+// First-run mini layout: guide sits bottom-left above the PoE chat, lens above it.
+const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 460, height: 840, minHeight: 560 };
 const REGEX_PALETTE = { width: 300, height: 390, minWidth: 210, minHeight: 150 };
+const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -64,16 +70,26 @@ function webPreferences(preloadPath) {
  * primary display's work area.
  */
 function placeOnDisplay({ x, y, width, height, fallback }) {
+  const cursorDisplay = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   if (!Number.isFinite(x) || !Number.isFinite(y)) {
-    const { workArea } = screen.getPrimaryDisplay();
+    const { workArea } = cursorDisplay;
     return {
       x: Math.round(workArea.x + (fallback ? fallback(workArea).x : 24)),
       y: Math.round(workArea.y + (fallback ? fallback(workArea).y : 48))
     };
   }
 
-  const display = screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) });
-  const { workArea } = display;
+  const savedDisplay = screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) });
+  if (savedDisplay.id !== cursorDisplay.id) {
+    // Old coordinates from another monitor must not throw the panel across the
+    // desktop. Treat them as a hint only; the Sarn window follows the game/cursor.
+    const area = cursorDisplay.workArea;
+    return {
+      x: Math.round(area.x + (fallback ? fallback(area).x : (area.width - width) / 2)),
+      y: Math.round(area.y + (fallback ? fallback(area).y : (area.height - height) / 2))
+    };
+  }
+  const { workArea } = cursorDisplay;
   return {
     x: clamp(Math.round(x), workArea.x, workArea.x + workArea.width - width),
     y: clamp(Math.round(y), workArea.y, workArea.y + workArea.height - height)
@@ -123,8 +139,10 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     minWidth: COMPANION.minWidth,
     minHeight: COMPANION.minHeight,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    // An opaque window cannot flash while being shown. The panel itself has a
+    // solid glass background; only the rounded outer corners lose transparency.
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: false,
     resizable: true,
     maximizable: false,
@@ -179,7 +197,10 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     y: stored.y,
     width: ICON_SIZE,
     height: ICON_SIZE,
-    fallback: (area) => ({ x: 18, y: Math.round(area.height / 2 - ICON_SIZE / 2) })
+    fallback: (area) => ({
+      x: MINI_DEFAULT.x + 6,
+      y: Math.max(8, area.height - MINI_DEFAULT.guideHeight - MINI_DEFAULT.chatReserve - ICON_SIZE - MINI_DEFAULT.gap)
+    })
   });
   if (overlayEnabled) {
     const win = surface('icon.html', preloadPath, { ...position, width: ICON_SIZE, height: ICON_SIZE }, 'icon', false);
@@ -192,8 +213,8 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     width: ICON_SIZE,
     height: ICON_SIZE,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: false,
     resizable: false,
     movable: true,
@@ -238,9 +259,47 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
   return win;
 }
 
+function createGuideToggleWindow({ preloadPath, bounds }) {
+  if (overlayEnabled) {
+    return surface(
+      'guide-toggle.html',
+      preloadPath,
+      { x: bounds.x, y: bounds.y, width: GUIDE_TOGGLE_SIZE, height: GUIDE_TOGGLE_SIZE },
+      'guide-toggle',
+      false
+    );
+  }
+  const win = new BrowserWindow({
+    x: bounds.x,
+    y: bounds.y,
+    width: GUIDE_TOGGLE_SIZE,
+    height: GUIDE_TOGGLE_SIZE,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    hasShadow: false,
+    resizable: false,
+    movable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    focusable: false,
+    show: false,
+    title: 'Sarn Guide Toggle',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'guide-toggle.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  return win;
+}
+
 /* ---------------- price popup ---------------- */
 
-const TASKS = { width: 312, height: 214 };
+const TASKS = { width: 376, height: 240 };
 
 /**
  * The pinned task panel: a small, always-on-top window that survives click-away and
@@ -275,23 +334,17 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     y: stored.y,
     width,
     height,
-    fallback: (area) => {
-      // Sit next to the lens by default, not in a random screen corner.
-      if (anchor) {
-        let x = anchor.x - width - 12;
-        if (x < area.x + 8) x = anchor.x + (anchor.width || 56) + 12;
-        if (x + width > area.x + area.width - 8) x = area.x + area.width - width - 8;
-        let y = anchor.y + Math.round(((anchor.height || 56) - height) / 2);
-        y = Math.max(area.y + 8, Math.min(y, area.y + area.height - height - 8));
-        return { x, y };
-      }
-      return { x: area.x + area.width - width - 24, y: area.y + 64 };
-    }
+    fallback: (area) => ({
+      x: MINI_DEFAULT.x,
+      y: Math.max(8, area.height - MINI_DEFAULT.guideHeight - MINI_DEFAULT.chatReserve)
+    })
   });
 
   const panelPosition = position;
   if (overlayEnabled) {
-    return surface('tasks.html', preloadPath, { ...panelPosition, width, height }, 'tasks');
+    const win = surface('tasks.html', preloadPath, { ...panelPosition, width, height }, 'tasks');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
   }
 
   const panel = new BrowserWindow({
@@ -299,8 +352,8 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     width,
     height,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: false,
     resizable: false,
     minimizable: false,
@@ -365,8 +418,8 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     width,
     height,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: false,
     resizable: false,
     minimizable: false,
@@ -461,8 +514,8 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
     height: PRICE.height,
     ...position,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: false,
     resizable: false,
     minimizable: false,
@@ -523,8 +576,8 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
     height,
     ...position,
     frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
+    transparent: false,
+    backgroundColor: '#0b0e13',
     hasShadow: true,
     resizable: true,
     minWidth: REGEX_PALETTE.minWidth,
@@ -557,6 +610,8 @@ function revealWindow(win, { focus = false } = {}) {
   if (!win || win.isDestroyed()) return;
   if (!win.isVisible()) {
     if (focus) win.show();
+    // One show transition. Toggling focusable around showInactive makes a
+    // transparent window flash on Windows.
     else win.showInactive();
   } else if (focus) {
     win.focus();
@@ -608,14 +663,236 @@ function fitPriceWindow(win, compact = false) {
   if (currentWidth !== width || currentHeight !== height) win.setSize(width, height);
 }
 
+/* ---------------- native trade search ---------------- */
+const SEARCH = { width: 1400, height: 900, minWidth: 1000, minHeight: 650 };
+
+function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const stored = settings.searchWindow || {};
+  const width = clamp(Math.round(stored.width || SEARCH.width), SEARCH.minWidth, 2600);
+  const height = clamp(Math.round(stored.height || SEARCH.height), SEARCH.minHeight, 1700);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round(area.x + (area.width - width) / 2),
+      y: Math.round(area.y + (area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('search.html', preloadPath, { ...position, width, height }, 'search');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    minWidth: SEARCH.minWidth,
+    minHeight: SEARCH.minHeight,
+    frame: false,
+    fullscreenable: false,
+    alwaysOnTop: true,
+    backgroundColor: '#090b0e',
+    show: false,
+    skipTaskbar: true,
+    resizable: true,
+    title: 'Sarn — Trade Search',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'search.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+/* ---------------- market windows ---------------- */
+
+function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const stored = settings.marketWindow || {};
+  const width = clamp(Math.round(stored.width || 1060), 800, 2200);
+  const height = clamp(Math.round(stored.height || 760), 520, 1500);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round(area.x + (area.width - width) / 2),
+      y: Math.round(area.y + (area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('market.html', preloadPath, { ...position, width, height }, 'market');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Sarn — Market',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'market.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChange = null }) {  const stored = settings.marketFavorites || {};
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width: stored.width || 250,
+    height: stored.height || 260,
+    fallback: (area) => ({ x: area.x + area.width - 280, y: area.y + 80 })
+  });
+  if (overlayEnabled) {
+    const win = surface(
+      'market-favorites.html',
+      preloadPath,
+      { ...position, width: stored.width || 250, height: stored.height || 260 },
+      'market-favorites'
+    );
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const width = clamp(Math.round(stored.width || 250), 200, 500);
+  const height = clamp(Math.round(stored.height || 260), 180, 700);
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Sarn — Favourites',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'market-favorites.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+/* ---------------- regex builder ---------------- */
+
+function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange = null }) {  const stored = settings.regexBuilder || {};
+  const width = clamp(Math.round(stored.width || 980), 820, 1600);
+  const height = clamp(Math.round(stored.height || 700), 560, 1200);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round(area.x + (area.width - width) / 2),
+      y: Math.round(area.y + (area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('regex-builder.html', preloadPath, { ...position, width, height }, 'regex-builder');
+    if (onBoundsChange) rememberPosition(win, onBoundsChange);
+    return win;
+  }
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Sarn — Regex Builder',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-builder.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) rememberPosition(win, onBoundsChange);
+  return win;
+}
+
+function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const stored = settings.compare || {};
+  const width = clamp(Math.round(stored.width || COMPARE.width), COMPARE.minWidth, 1600);
+  const height = clamp(Math.round(stored.height || COMPARE.height), COMPARE.minHeight, 1200);
+  const position = placeOnDisplay({
+    x: stored.x,
+    y: stored.y,
+    width,
+    height,
+    fallback: (area) => ({
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
+    })
+  });
+  if (overlayEnabled) {
+    const win = surface('compare.html', preloadPath, { ...position, width, height }, 'compare');
+    if (onBoundsChange) {
+      onBoundsChange({ ...position, width, height });
+      rememberPosition(win, onBoundsChange);
+    }
+    return win;
+  }
+  const win = new BrowserWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    show: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    fullscreenable: false,
+    backgroundColor: '#0b0f14',
+    title: 'Sarn — Compare',
+    webPreferences: webPreferences(preloadPath)
+  });
+  win.setAlwaysOnTop(true, 'screen-saver');
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'compare.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  if (onBoundsChange) {
+    onBoundsChange({ ...position, width, height });
+    rememberPosition(win, onBoundsChange);
+  }
+  return win;
+}
+
 module.exports = {
   initOverlay,
   attachOverlay,
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
+  createGuideToggleWindow,
   createTimerWindow,
   createNoteWindow,
+  createSearchWindow,
+  createMarketWindow,
+  createMarketFavoritesWindow,
+  createRegexBuilderWindow,
+  createCompareWindow,
   createPriceWindow,
   createRegexPaletteWindow,
   createTasksWindow,

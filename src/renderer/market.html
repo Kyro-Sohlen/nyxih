@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: sarn-icon:; font-src 'self'; connect-src 'none'" />
+    <title>Sarn — Market</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/market.css" />
+  </head>
+  <body>
+    <div class="shell market-shell">
+      <header class="market-top">
+        <div class="market-brand"><span class="market-brand-mark">S</span><div><strong>Market</strong><span>Path of Exile</span></div></div>
+        <div class="market-head-fields">
+          <span class="market-league" id="market-league">—</span>
+          <button class="btn" id="market-refresh" type="button">Refresh</button>
+          <button class="btn" id="market-trader" type="button">Trader</button>
+        </div>
+        <div class="window-btns"><button id="market-close" type="button" title="Close">×</button></div>
+      </header>
+      <div class="market-body">
+        <aside class="market-side">
+          <span class="eyebrow">Currencies &amp; bulk</span>
+          <input id="market-filter" placeholder="Filter items…" />
+          <div class="market-fav-section">
+            <span class="eyebrow">Favourites</span>
+            <div class="market-fav-list" id="market-fav-list"></div>
+          </div>
+          <div class="market-items" id="market-items"></div>
+        </aside>
+        <main class="market-main">
+          <div class="market-pair-setup">
+            <span class="eyebrow">Pair</span>
+            <label>Have
+              <span class="market-combo">
+                <input id="market-have-input" placeholder="Any" autocomplete="off" />
+                <div class="market-combo-menu" id="market-have-menu" hidden></div>
+              </span>
+            </label>
+            <button class="btn pair-swap" id="market-swap" type="button" title="Swap currencies">⇄</button>
+            <label>Want
+              <span class="market-combo">
+                <input id="market-want-input" placeholder="Any" autocomplete="off" />
+                <div class="market-combo-menu" id="market-want-menu" hidden></div>
+              </span>
+            </label>
+            <button class="btn" id="market-active" type="button" title="Show pairs with the most trades in the latest hour">Most Active</button>
+            <button class="btn" id="market-clear-pair" type="button">All pairs</button>
+          </div>
+          <div class="market-range-row">
+            <span class="eyebrow">History</span>
+            <div class="market-ranges" id="market-ranges">
+              <button type="button" data-range="1h">1H</button>
+              <button type="button" data-range="6h">6H</button>
+              <button type="button" data-range="12h" class="is-active">12H</button>
+              <button type="button" data-range="24h">24H</button>
+              <button type="button" data-range="3d">3D</button>
+              <button type="button" data-range="1w">1W</button>
+            </div>
+            <span class="market-range-note" id="market-range-note">hourly</span>
+          </div>
+          <div class="market-results-head"><span class="eyebrow">Exchange pairs</span><span class="chip" id="market-count">Loading…</span></div>
+          <div class="market-list" id="market-list"></div>
+        </main>
+      </div>
+    </div>
+    <script src="./js/market-window.js"></script>
+  </body>
+</html>

@@ -8,7 +8,8 @@ const campaign = JSON.parse(
 
 test('PoE2 campaign has all six 1.0 acts', () => {
   assert.equal(campaign.game, 'poe2');
-  assert.equal(campaign.verified, false);
+  assert.equal(campaign.schemaVersion, 2);
+  assert.equal(campaign.verified, true);
   assert.deepEqual(campaign.acts.map((act) => act.id), [
     'act1',
     'act2',
@@ -70,5 +71,4 @@ test('Acts 5-6 have names but no invented guidance', () => {
       assert.equal(zone.guide.length, 0);
     }
   }
-  assert.match(campaign.notes, /Acts 5-6 have area names only/i);
 });

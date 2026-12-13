@@ -241,3 +241,55 @@ CREATE INDEX IF NOT EXISTS idx_base_pools_base ON base_mod_pools(base_id);
 CREATE INDEX IF NOT EXISTS idx_unique_items_base ON unique_items(base_id);
 CREATE INDEX IF NOT EXISTS idx_item_bases_name_nocase ON item_bases(name COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_unique_items_name_nocase ON unique_items(name COLLATE NOCASE);
+
+-- Tables added by the 1.0 game-id/provenance import. These live in the shipped
+-- databases and are queried by market.js/trade code, but were missing from this
+-- shared schema snapshot.
+CREATE TABLE IF NOT EXISTS poe1_game_ids (
+  kind TEXT NOT NULL,
+  game_key TEXT NOT NULL,
+  name TEXT,
+  data_json TEXT NOT NULL,
+  PRIMARY KEY (kind, game_key)
+);
+
+CREATE TABLE IF NOT EXISTS poe2_game_ids (
+  kind TEXT NOT NULL,
+  game_key TEXT NOT NULL,
+  name TEXT,
+  data_json TEXT NOT NULL,
+  PRIMARY KEY (kind, game_key)
+);
+
+CREATE TABLE IF NOT EXISTS poe2_gems (
+  game_id TEXT NOT NULL,
+  gem_key TEXT NOT NULL,
+  name TEXT NOT NULL,
+  base_type TEXT,
+  gem_type TEXT,
+  tier INTEGER,
+  game_item_id TEXT,
+  data_json TEXT NOT NULL,
+  PRIMARY KEY (game_id, gem_key)
+);
+
+CREATE TABLE IF NOT EXISTS ggg_provenance (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ggg_unique_identities (
+  game_key TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  item_class TEXT,
+  data_json TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ggg_unique_mod_definitions (
+  key TEXT PRIMARY KEY,
+  generation_type TEXT,
+  domain TEXT,
+  text TEXT,
+  stats_json TEXT,
+  data_json TEXT NOT NULL
+);

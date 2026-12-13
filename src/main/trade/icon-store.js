@@ -57,23 +57,31 @@ function saveManifest(cacheDir) {
   }, 400);
 }
 
-function fileFor(cacheDir, id) {
-  return path.join(iconsDir(cacheDir), `${id}.png`);
+function gameKey(game) {
+  return game === 'poe2' ? 'poe2' : 'poe1';
 }
 
-function isCached(cacheDir, id) {
-  const entry = manifestFor(cacheDir).icons[id];
+function iconKey(id, { game } = {}) {
+  return `${gameKey(game)}-${id}`;
+}
+
+function fileFor(cacheDir, key) {
+  return path.join(iconsDir(cacheDir), `${key}.png`);
+}
+
+function isCached(cacheDir, key) {
+  const entry = manifestFor(cacheDir).icons[key];
   if (!entry) return false;
   if (Date.now() - entry.at > TTL_MS) return false;
   try {
-    return fs.existsSync(fileFor(cacheDir, id));
+    return fs.existsSync(fileFor(cacheDir, key));
   } catch {
     return false;
   }
 }
 
-function localUrl(id) {
-  return `sarn-icon://icons/${encodeURIComponent(id)}.png`;
+function localUrl(key) {
+  return `sarn-icon://icons/${encodeURIComponent(key)}.png`;
 }
 
 function download(url, destination) {
@@ -103,21 +111,22 @@ function download(url, destination) {
   });
 }
 
-async function ensureIcon(id, image, { cacheDir } = {}) {
+async function ensureIcon(id, image, { cacheDir, game } = {}) {
   if (!cacheDir || !id || !image) return false;
-  if (isCached(cacheDir, id)) return true;
-  if (inFlight.has(`${cacheDir}|${id}`)) return false;
+  const key = iconKey(id, { game });
+  if (isCached(cacheDir, key)) return true;
+  if (inFlight.has(`${cacheDir}|${key}`)) return false;
 
-  inFlight.add(`${cacheDir}|${id}`);
+  inFlight.add(`${cacheDir}|${key}`);
   try {
-    await download(`${REMOTE}${image}`, fileFor(cacheDir, id));
-    manifestFor(cacheDir).icons[id] = { at: Date.now() };
+    await download(`${REMOTE}${image}`, fileFor(cacheDir, key));
+    manifestFor(cacheDir).icons[key] = { at: Date.now() };
     saveManifest(cacheDir);
     return true;
   } catch {
     return false;
   } finally {
-    inFlight.delete(`${cacheDir}|${id}`);
+    inFlight.delete(`${cacheDir}|${key}`);
   }
 }
 
@@ -127,21 +136,24 @@ async function ensureIcon(id, image, { cacheDir } = {}) {
  */
 function resolveIcon(id, image, options = {}) {
   if (!image) return null;
-  if (isCached(options.cacheDir, id)) return localUrl(id);
+  const key = iconKey(id, options);
+  if (isCached(options.cacheDir, key)) return localUrl(key);
   ensureIcon(id, image, options).catch(() => {});
   return `${REMOTE}${image}`;
 }
 
 /** Download every icon in the background, three at a time, skipping cached ones. */
-async function warmIcons(entries, { cacheDir, concurrency = 3 } = {}) {
+async function warmIcons(entries, { cacheDir, concurrency = 3, game } = {}) {
   if (!cacheDir) return 0;
-  const queue = entries.filter((entry) => entry.id && entry.image && !isCached(cacheDir, entry.id));
+  const queue = entries.filter(
+    (entry) => entry.id && entry.image && !isCached(cacheDir, iconKey(entry.id, { game }))
+  );
   let done = 0;
 
   const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
     while (queue.length) {
       const entry = queue.shift();
-      if (await ensureIcon(entry.id, entry.image, { cacheDir })) done += 1;
+      if (await ensureIcon(entry.id, entry.image, { cacheDir, game })) done += 1;
     }
   });
   await Promise.all(workers);

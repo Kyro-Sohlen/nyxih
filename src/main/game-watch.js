@@ -19,15 +19,17 @@ function SarnGame($proc) {
   $path = ''
   try { $path = [string]$proc.Path } catch { }
   $title = [string]$proc.MainWindowTitle
-  if ($path -match 'Path of Exile 2' -or $title -match 'Path of Exile 2' -or $name -match '^PathOfExile2') { return 'poe2' }
-  if ($path -match 'Path of Exile' -or $title -match 'Path of Exile' -or $name -match '^PathOfExile') { return 'poe1' }
+  # Titles are not enough: a browser tab saying "PoE2 Trade - Path of Exile"
+  # used to be mistaken for the game. Require the executable/process identity.
+  if ($name -match '^PathOfExile2' -or $path -match 'Path of Exile 2') { return 'poe2' }
+  if ($name -match '^PathOfExile' -or $path -match 'Path of Exile') { return 'poe1' }
   return ''
 }
 function SarnCapture($proc) {
   if (-not $proc) { return 0 }
   $name = [string]$proc.ProcessName
   $title = [string]$proc.MainWindowTitle
-  if ($name -match 'SnippingTool|ScreenClipping|ScreenSketch|GameBar') { return 1 }
+  if ($name -match 'SnippingTool|ScreenClipping|ScreenSketch|ScreenClippingHost|GameBar') { return 1 }
   if ($title -match 'Snipping Tool|Screen Snip|Snip & Sketch') { return 1 }
   return 0
 }
@@ -45,7 +47,14 @@ while ($true) {
   $game = if ($running) { $focusGame } else { '' }
   if (-not $game -and $runningGames.Count -eq 1) { $game = $runningGames[0] }
   $capture = SarnCapture $focusProc
-  Write-Output ("{0}|{1}|{2}|{3}" -f [int]$running, [int]$focused, $game, [int]$capture)
+  $gameHandle = 0
+  if ($focusGame) {
+    $gameHandle = $handle.ToInt64()
+  } elseif ($running) {
+    $windowProc = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    if ($windowProc) { $gameHandle = $windowProc.MainWindowHandle.ToInt64() }
+  }
+  Write-Output ("{0}|{1}|{2}|{3}|{4}" -f [int]$running, [int]$focused, $game, [int]$capture, $gameHandle)
   Start-Sleep -Milliseconds 800
 }
 `;
@@ -57,10 +66,10 @@ while ($true) {
 function gameForProcess(processName, { path = '', title = '' } = {}) {
   const name = String(processName || '');
   if (/Launcher|CrashHandler/i.test(name)) return '';
-  if (/Path of Exile 2/i.test(path) || /Path of Exile 2/i.test(title) || /^PathOfExile2/i.test(name)) {
+  if (/^PathOfExile2/i.test(name) || /Path of Exile 2/i.test(path)) {
     return 'poe2';
   }
-  if (/Path of Exile/i.test(path) || /Path of Exile/i.test(title) || /^PathOfExile/i.test(name)) {
+  if (/^PathOfExile/i.test(name) || /Path of Exile/i.test(path)) {
     return 'poe1';
   }
   return '';
@@ -69,7 +78,7 @@ function gameForProcess(processName, { path = '', title = '' } = {}) {
 /** Windows screen-capture front ends whose overlay must own the mouse. */
 function captureForProcess(processName, title = '') {
   const name = String(processName || '');
-  if (/SnippingTool|ScreenClipping|ScreenSketch|GameBar/i.test(name)) return true;
+  if (/SnippingTool|ScreenClipping|ScreenSketch|ScreenClippingHost|GameBar/i.test(name)) return true;
   return /Snipping Tool|Screen Snip|Snip & Sketch/i.test(String(title || ''));
 }
 
@@ -101,15 +110,16 @@ function startGameWatch(onChange) {
 
     lines = readline.createInterface({ input: child.stdout });
     lines.on('line', (line) => {
-      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])$/.exec(line.trim());
+      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])\|(\d*)$/.exec(line.trim());
       if (!match) return;
-      const state = {
-        running: match[1] === '1',
-        focused: match[2] === '1',
-        game: match[3] || '',
-        capture: match[4] === '1'
-      };
-      const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}`;
+    const state = {
+      running: match[1] === '1',
+      focused: match[2] === '1',
+      game: match[3] || '',
+      capture: match[4] === '1',
+      hwnd: match[5] || ''
+    };
+    const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}${state.hwnd}`;
       if (key === last) return;
       last = key;
       onChange(state);

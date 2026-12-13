@@ -20,6 +20,7 @@ let altHeld = false;
 const mouseHandlers = new Set();
 const mouseUpHandlers = new Set();
 const mouseMoveHandlers = new Set();
+const keyHandlers = new Set();
 const ALT_KEYS = new Set(['Alt', 'AltRight']);
 
 function hook() {
@@ -46,6 +47,13 @@ function ensureStarted() {
     const isAlt = (event) => event.keycode === UiohookKey.Alt || event.keycode === UiohookKey.AltRight;
     uIOhook.on('keydown', (event) => {
       if (isAlt(event)) altHeld = true;
+      for (const handler of keyHandlers) {
+        try {
+          handler(event);
+        } catch {
+          /* a bad listener must not kill the hook */
+        }
+      }
     });
     uIOhook.on('keyup', (event) => {
       if (isAlt(event)) altHeld = false;
@@ -157,6 +165,38 @@ function sendCtrlV() {
 }
 
 /**
+ * Send one line to the game chat: open chat, paste the text, press Enter.
+ * Used by user-defined "custom hotkey" commands such as /hideout or /exit.
+ */
+async function sendChatCommand(text) {
+  const command = String(text || '').replace(/[\r\n]+/g, ' ').trim();
+  if (!command) return { ok: false, reason: 'empty' };
+  if (!ensureStarted()) return { ok: false, reason: 'no-input' };
+
+  // A hotkey may still have Alt held; Enter/Ctrl+V must reach the game cleanly.
+  await waitForAltRelease(600);
+  const before = await readClipboardText();
+  const { uIOhook, UiohookKey } = hook();
+  try {
+    uIOhook.keyTap(UiohookKey.Enter);
+    await sleep(110);
+    await writeClipboardText(command);
+    if (!sendCtrlV()) return { ok: false, reason: 'no-input' };
+    await sleep(140);
+    uIOhook.keyTap(UiohookKey.Enter);
+    await sleep(90);
+    return { ok: true };
+  } finally {
+    // Never leave a user command sitting on the clipboard.
+    try {
+      await writeClipboardText(before);
+    } catch {
+      /* clipboard race */
+    }
+  }
+}
+
+/**
  * With an Alt+… hotkey the Alt key is still physically down right after the
  * press, and the game then sees Ctrl+Alt+C and copies nothing. Wait for the user
  * to let go, never longer than the timeout. Only used before a retry, so the
@@ -197,6 +237,11 @@ async function copyHoveredItem({ pollMs = 40, timeoutMs = 900, restore = true, s
   const before = await readClipboardText();
   const hadItem = looksLikeItem(before);
 
+  // The hotkey fires on Alt+Q keydown, while Alt is still physically held. If
+  // Ctrl+C is synthesised now the game sees Ctrl+Alt+C and copies nothing. Wait
+  // for the user to release Alt before touching the clipboard.
+  await waitForAltRelease(600);
+
   // Clear a stale item so the poll cannot mistake it for a fresh copy.
   if (hadItem) await writeClipboardText('');
   await sleep(settleMs);
@@ -228,7 +273,7 @@ async function copyHoveredItem({ pollMs = 40, timeoutMs = 900, restore = true, s
     }
   }
 
-  if (restore && before) await writeClipboardText(before);
+  if (restore) await writeClipboardText(before);
   if (!captured) return { ok: false, reason: 'nothing-copied', attempts: methods.length };
   return { ok: true, text: captured, attempts: methods.length, method: usedMethod };
 }
@@ -255,17 +300,72 @@ function onMouseMove(handler) {
   return () => mouseMoveHandlers.delete(handler);
 }
 
+function onPrintScreen(handler) {
+  if (typeof handler !== 'function') return () => {};
+  keyHandlers.add(handler);
+  ensureStarted();
+  return () => keyHandlers.delete(handler);
+}
+
+/** Register a key-down listener for every key. Returns an unsubscribe function. */
+function onKeyDown(handler) {
+  if (typeof handler !== 'function') return () => {};
+  keyHandlers.add(handler);
+  ensureStarted();
+  return () => keyHandlers.delete(handler);
+}
+
+const MODIFIER_KEY_NAMES = new Set([
+  'Ctrl', 'CtrlRight', 'Alt', 'AltRight', 'Shift', 'ShiftRight', 'Meta', 'MetaRight'
+]);
+
+/**
+ * Convert a uiohook key event to an Electron accelerator string. Only keys that
+ * Electron can register are returned; unsupported punctuation is ignored.
+ */
+function acceleratorFromUiohook(event) {
+  if (!event) return null;
+  const { UiohookKey } = hook();
+  const name = Object.entries(UiohookKey).find(([, code]) => code === event.keycode)?.[0];
+  if (!name || MODIFIER_KEY_NAMES.has(name)) return null;
+
+  const key = /^[A-Z]$/.test(name)
+    ? name
+    : /^[0-9]$/.test(name)
+      ? name
+      : /^F[0-9]+$/.test(name)
+        ? name
+        : name === 'NumpadEnter'
+          ? 'Enter'
+          : ['Space', 'Enter', 'Tab', 'Escape', 'Backspace', 'Delete', 'Home', 'End', 'PageUp', 'PageDown', 'Insert', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(name)
+            ? name
+            : null;
+  if (!key) return null;
+
+  const parts = [];
+  if (event.ctrlKey) parts.push('Control');
+  if (event.altKey) parts.push('Alt');
+  if (event.shiftKey) parts.push('Shift');
+  if (event.metaKey) parts.push('Super');
+  parts.push(key);
+  return parts.join('+');
+}
+
 module.exports = {
   available,
   prepare,
   sendCtrlC,
   sendCtrlF,
   sendCtrlV,
+  sendChatCommand,
   copyHoveredItem,
   looksLikeItem,
   readClipboardText,
   onMouseDown,
   onMouseUp,
   onMouseMove,
+  onPrintScreen,
+  onKeyDown,
+  acceleratorFromUiohook,
   stop
 };

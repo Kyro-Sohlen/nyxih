@@ -9,8 +9,6 @@
  */
 
 const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, screen, session } = require('electron');
-const fs = require('node:fs');
-const path = require('node:path');
 const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
@@ -44,17 +42,36 @@ const settingsStore = require('./settings');
 const mini = require('./mini');
 const library = require('./library');
 const tradeHttp = require('./trade/http');
-const { copyHoveredItem, sendCtrlF, sendCtrlV, stop: stopInput, available: inputAvailable, prepare: prepareInput, onMouseDown, onMouseUp, onMouseMove } = require('./input');
+const {
+  copyHoveredItem,
+  readClipboardText,
+  sendCtrlF,
+  sendCtrlV,
+  sendChatCommand,
+  stop: stopInput,
+  available: inputAvailable,
+  prepare: prepareInput,
+  onMouseDown,
+  onMouseUp,
+  onMouseMove,
+  onKeyDown,
+  acceleratorFromUiohook
+} = require('./input');
 const {
   initOverlay,
   attachOverlay,
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
+  createGuideToggleWindow,
   createTasksWindow,
   createTimerWindow,
   createNoteWindow,
-  createPriceWindow,
+  createSearchWindow,
+  createMarketWindow,
+  createMarketFavoritesWindow,
+  createRegexBuilderWindow,  createPriceWindow,
+  createCompareWindow,
   createRegexPaletteWindow,
   positionNearCursor,
   fitPriceWindow,
@@ -63,6 +80,11 @@ const {
   ICON_SIZE
 } = require('./window');
 const { registerIpc } = require('./ipc');
+const searchService = require('./trade/search-service');
+const { parseItem } = require('./trade/item-parser');
+const { getMarketData } = require('./market');
+const fs = require('node:fs');
+const path = require('node:path');
 const { createCampaignService } = require('./game/service');
 
 const SMOKE = process.argv.includes('--smoke');
@@ -107,22 +129,45 @@ const POE2_MATRIX = readPoe2MatrixManifest();
 
 let companionWindow = null;
 let iconWindow = null;
+let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
 let timerWindow = null;
+let searchWindow = null;
+let tradeLoginWindow = null;
+let tradeLoginPoll = null;
+let marketWindow = null;
+let marketFavoritesWindow = null;
+let regexBuilderWindow = null;
+let compareWindow = null;
 let noteWindow = null;
 let tasksPinned = false;
+let lastTasksStateJson = null;
+let lastMapActive = false;
+let lastMapZone = null;
+let mapTimerRun = false;
+let mapTimerWasAutoShown = false;
+let mapTimerDismissed = false;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
 
 let clickThrough = false;
 let lensDrag = null;
+let guideTogglePress = false;
+let surfaceDrag = null;
 let hotkeyFailures = [];
 let lastHotkeySignature = null;
+let hotkeyRetryPending = false;
+let hotkeyCaptureActive = false;
+let hotkeyCaptureTimer = null;
+let cursorPollTimer = null;
+let overlayDebugTimer = null;
+let lastPollHit = null;
+let guidePassthroughActive = false;
 const rendererErrors = [];
 
 /* ---------------- state ---------------- */
@@ -143,13 +188,22 @@ function snapshot() {
 }
 
 function liveWindows() {
-  return [companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow].filter(
-    (win) => win && !win.isDestroyed()
-  );
+  return [
+    companionWindow, iconWindow, guideToggleWindow, priceWindow, tasksWindow, timerWindow,
+    noteWindow, searchWindow, marketWindow, marketFavoritesWindow,
+    regexBuilderWindow, compareWindow, regexPaletteWindow
+  ].filter((win) => win && !win.isDestroyed());
 }
 
 function broadcast() {
   const state = snapshot();
+  // In overlay mode every surface shares one host webContents. Sending once is
+  // enough and avoids five identical state renders per change.
+  if (overlay.isAttached()) {
+    const first = liveWindows()[0];
+    if (first) first.webContents.send('sarn:state', state);
+    return;
+  }
   for (const win of liveWindows()) {
     win.webContents.send('sarn:state', state);
   }
@@ -174,7 +228,16 @@ function adoptDetectedGame(game) {
 function reportRendererError(payload) {
   const entry = { at: new Date().toISOString(), ...payload };
   rendererErrors.push(entry);
+  if (rendererErrors.length > 100) rendererErrors.splice(0, rendererErrors.length - 100);
   console.error('[sarn] renderer error:', JSON.stringify(entry));
+  try {
+    const file = path.join(app.getPath('userData'), 'renderer-errors.log');
+    fs.appendFileSync(file, `${JSON.stringify(entry)}\n`, 'utf8');
+    const lines = fs.readFileSync(file, 'utf8').trim().split('\n');
+    if (lines.length > 200) fs.writeFileSync(file, `${lines.slice(-200).join('\n')}\n`, 'utf8');
+  } catch {
+    /* diagnostics must never break the app */
+  }
 }
 
 /* ---------------- companion ---------------- */
@@ -240,6 +303,9 @@ function watchDisplays() {
 
 function setClickThrough(value, { focus = true } = {}) {
   clickThrough = Boolean(value);
+  if (overlay.isAttached()) {
+    if (clickThrough) overlay.setPassive();
+  }
   if (!companionWindow || companionWindow.isDestroyed()) return clickThrough;
 
   // forward:true keeps mouse move events flowing while click-through is on.
@@ -266,6 +332,9 @@ function beginExternalFocus() {
   // A browser/file picker now owns the foreground. Keep this latched until Sarn
   // or the game is deliberately activated, so closing Sarn cannot reclaim focus.
   externalFocusHold = 1;
+  // The full-screen overlay host must never stay mouse-interactive while another
+  // app owns the foreground, or it blocks the desktop with an invisible sheet.
+  overlay.setPassive();
 }
 
 function endExternalFocus() {
@@ -277,18 +346,13 @@ function presentCompanion() {
   if (!companionWindow || companionWindow.isDestroyed()) return;
   if (!companionWindow.isVisible()) {
     revealWindow(companionWindow, { focus: false });
-    if (!companionWindow.isVisible()) {
-      companionWindow.setFocusable(false);
-      revealWindow(companionWindow, { focus: false });
-      companionWindow.setFocusable(true);
-    }
   }
   // The window is created screen-saver-top; do not moveTop() again here. That
   // extra native call makes Windows replay the show transition.
 }
 
 function overlayVisible() {
-  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow].some(
+  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow, guideToggleWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -305,6 +369,109 @@ function pointInWindow(win, event, pad = 0) {
   );
 }
 
+function setGuidePassthrough(value) {
+  if (value === guidePassthroughActive) return;
+  guidePassthroughActive = Boolean(value);
+  overlay.setMousePassthrough(guidePassthroughActive);
+}
+
+function guideClickThroughAt(cursor, hit = null) {
+  if (!mini.state().tasksClickThrough) return false;
+  const surface = hit || overlay.surfaceAtPoint(cursor.x, cursor.y, true);
+  if (surface) return surface.name === 'tasks';
+  // Shaped hit-testing can briefly miss while the pointer is still inside the
+  // guide rectangle. Fall back to its window bounds so a click never leaks
+  // through to the host during that gap.
+  if (tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible()) {
+    return pointInWindow(tasksWindow, cursor);
+  }
+  return false;
+}
+
+/**
+ * Find a main-process drag target for overlay surfaces. Moving is allowed from
+ * the top strip (the visual header), resizing from the outer 8px edges/corners.
+ * This bypasses DOM mouse capture entirely.
+ */
+function surfaceDragTargetAt(cursor) {
+  if (!overlay.isAttached()) return null;
+  const surface = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
+  if (!surface || surface.name === 'icon') return null;
+  const bounds = surface.getBounds();
+  const edge = 8;
+  const nearLeft = cursor.x <= bounds.x + edge;
+  const nearRight = cursor.x >= bounds.x + bounds.width - edge;
+  const nearTop = cursor.y <= bounds.y + edge;
+  const nearBottom = cursor.y >= bounds.y + bounds.height - edge;
+  if (nearTop || nearBottom || nearLeft || nearRight) {
+    let direction = '';
+    if (nearTop) direction += 't';
+    if (nearBottom) direction += 'b';
+    if (nearLeft) direction += 'l';
+    if (nearRight) direction += 'r';
+    return { surface, bounds, mode: 'resize', edge: direction || 'r' };
+  }
+  // The guide drags from its header/grip; exclude only the minimize button.
+  if (
+    surface.name === 'tasks' &&
+    cursor.y <= bounds.y + 36 &&
+    cursor.x <= bounds.x + bounds.width - 38
+  ) {
+    return { surface, bounds, mode: 'move', edge: '' };
+  }
+  // Drag only from the empty middle of the header, never from the title or the
+  // controls. Clicking the title must not start moving the panel.
+  const leftGuard = Math.min(150, Math.round(bounds.width * 0.45));
+  const rightGuard = Math.min(90, Math.round(bounds.width * 0.25));
+  if (
+    cursor.y <= bounds.y + 36 &&
+    cursor.x >= bounds.x + leftGuard &&
+    cursor.x <= bounds.x + bounds.width - rightGuard
+  ) {
+    return { surface, bounds, mode: 'move', edge: '' };
+  }
+  return null;
+}
+
+function updateSurfaceDrag(cursor) {
+  if (!surfaceDrag) return false;
+  const dx = cursor.x - surfaceDrag.startX;
+  const dy = cursor.y - surfaceDrag.startY;
+  if (!surfaceDrag.moved && Math.hypot(dx, dy) < 4) return false;
+  surfaceDrag.moved = true;
+  const bounds = surfaceDrag.bounds;
+  if (surfaceDrag.mode === 'move') {
+    try {
+      overlay.setSurfaceScreenBounds(surfaceDrag.name, {
+        x: bounds.x + dx,
+        y: bounds.y + dy,
+        width: bounds.width,
+        height: bounds.height
+      });
+    } catch (error) {
+      writeOverlayDebug({ event: 'surface-drag-error', message: error.message });
+    }
+  } else {
+    const edge = surfaceDrag.edge;
+    let x = bounds.x;
+    let y = bounds.y;
+    let width = bounds.width;
+    let height = bounds.height;
+    if (edge.includes('r')) width = Math.max(160, bounds.width + dx);
+    if (edge.includes('l')) {
+      width = Math.max(160, bounds.width - dx);
+      x = bounds.x + (bounds.width - width);
+    }
+    if (edge.includes('b')) height = Math.max(120, bounds.height + dy);
+    if (edge.includes('t')) {
+      height = Math.max(120, bounds.height - dy);
+      y = bounds.y + (bounds.height - height);
+    }
+    overlay.setSurfaceScreenBounds(surfaceDrag.name, { x, y, width, height });
+  }
+  return true;
+}
+
 let lensHideTimer = null;
 let gameBlurTimer = null;
 
@@ -312,7 +479,7 @@ function sarnWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -325,30 +492,16 @@ function clearGameBlurTimer() {
 }
 
 function hideSurfacesForGameBlur() {
-  // Active Sarn windows stay open. They are closed only by an outside click or
-  // their own X button. Mini guide/regex are explicitly exempt from click-away.
-  return;
-  // The regex palette is a deliberate, explicitly-closed surface. A game focus
-  // blip after Ctrl+F/Ctrl+V used to hide the whole overlay, including the S;
-  // the next click then looked like a reload/animation. Keep it visible until
-  // the user closes it or switches away intentionally.
-  if (
-    regexPaletteWindow &&
-    !regexPaletteWindow.isDestroyed() &&
-    regexPaletteWindow.isVisible()
-  ) {
-    return;
-  }
-  if (gameRunning && !gameFocused && !sarnWindowFocused()) {
-    for (const win of [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow]) {
-      if (!win || win.isDestroyed() || !win.isVisible()) continue;
-      // Mini surfaces are managed by applyMiniSurfaces(), not by this legacy flag.
-      win.hide();
-    }
-    // The S lens is permanent only while the game is focused or a Sarn panel
-    // is open. Alt-tabbing away with no panel must hide it.
-    if (!tasksPinned) hideLensNow();
-  }
+  if (!overlay.isKeyboardActive()) overlay.setPassive();
+  // Another application owns the foreground: drop the always-on-top host so it
+  // does not sit over the browser/desktop. Surface visibility is preserved, so
+  // the existing game-focus path can showHost() again without rebuilding panels.
+  // Keep it while the user is actively using a Sarn surface.
+  if (!overlay.isAttached()) return;
+  if (overlay.isKeyboardActive() || sarnWindowFocused()) return;
+  setGuidePassthrough(false);
+  // The host is owned by the game window in normal (non-topmost) z-order, so
+  // other apps already cover it when appropriate. Nothing to hide here.
 }
 
 function scheduleGameBlurHide() {
@@ -356,7 +509,6 @@ function scheduleGameBlurHide() {
   gameBlurTimer = setTimeout(() => {
     gameBlurTimer = null;
     hideSurfacesForGameBlur();
-    applyMiniSurfaces();
   }, 350);
 }
 
@@ -366,50 +518,31 @@ function hideLensNow() {
     lensHideTimer = null;
   }
   if (iconWindow && !iconWindow.isDestroyed() && iconWindow.isVisible()) iconWindow.hide();
+  hideGuideToggle();
 }
 
 // Windows' snipping overlay must own the mouse. While a capture front end is
 // foreground, suspend every Sarn surface so neither the lens nor the companion
 // can eat the click that starts the snip.
 let captureSuspended = null;
+let captureFrontActive = false;
+let printScreenResumeTimer = null;
 
 function suspendForCapture() {
   if (captureSuspended) return;
   captureSuspended = {};
-  const surfaces = [
-    ['companion', companionWindow],
-    ['tasks', tasksWindow],
-    ['price', priceWindow],
-    ['note', noteWindow],
-    ['regex', regexPaletteWindow],
-    ['icon', iconWindow],
-    ['timer', timerWindow]
-  ];
-  for (const [name, win] of surfaces) {
-    if (!win || win.isDestroyed() || !win.isVisible()) continue;
-    captureSuspended[name] = true;
-    win.hide();
-  }
+  overlay.setCaptureMode(true);
+  // A screenshot must contain Sarn exactly as it looks. Do not hide, reshape,
+  // fade or re-order any window here. Only global input handling is gated.
 }
 
 function resumeAfterCapture() {
   if (!captureSuspended) return;
-  const previous = captureSuspended;
   captureSuspended = null;
-  const restore = [
-    ['companion', companionWindow],
-    ['tasks', tasksWindow],
-    ['price', priceWindow],
-    ['note', noteWindow],
-    ['regex', regexPaletteWindow],
-    ['timer', timerWindow]
-  ];
-  for (const [name, win] of restore) {
-    if (!previous[name] || !win || win.isDestroyed()) continue;
-    revealWindow(win, { focus: false });
-    if (name !== 'note') win.setAlwaysOnTop(true, 'screen-saver');
-  }
-  if (previous.icon || gameFocused || overlayVisible()) revealLens();
+  overlay.setCaptureMode(false);
+  // Do not show/reveal anything here. Sarn was never hidden or reshaped for
+  // capture mode; forcing a show/repaint here is what looked like a reload on
+  // every Print Screen press and release.
 }
 
 /**
@@ -432,9 +565,57 @@ function repaintLens() {
   }
 }
 
+const GUIDE_TOGGLE_SIZE = 26;
+const GUIDE_TOGGLE_GAP = 6;
+
+function placeGuideToggle() {
+  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
+  if (!iconWindow || iconWindow.isDestroyed()) return;
+  const [x, y] = iconWindow.getPosition();
+  const next = {
+    x: x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
+    y: y + ICON_SIZE + GUIDE_TOGGLE_GAP,
+    width: GUIDE_TOGGLE_SIZE,
+    height: GUIDE_TOGGLE_SIZE
+  };
+  const current = guideToggleWindow.getBounds();
+  if (
+    current.x === next.x &&
+    current.y === next.y &&
+    current.width === next.width &&
+    current.height === next.height
+  ) {
+    return;
+  }
+  guideToggleWindow.setBounds(next);
+}
+
+function showGuideToggle() {
+  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
+  if (!gameRunning && !overlayVisible()) return;
+  placeGuideToggle();
+  if (!guideToggleWindow.isVisible()) guideToggleWindow.showInactive();
+}
+
+function hideGuideToggle() {
+  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
+  if (guideToggleWindow.isVisible()) guideToggleWindow.hide();
+}
+
+function toggleMiniGuide() {
+  if (lastMapActive && mini.state().mapTimer) {
+    mapTimerDismissed = !mapTimerDismissed;
+    applyMiniSurfaces();
+    return;
+  }
+  mini.setGuide(!mini.state().guideOn);
+  applyMiniSurfaces();
+}
+
 function revealLens(force = false) {
   if (captureSuspended) return;
   if (!force && (!gameRunning || !gameFocused) && !overlayVisible()) return;
+  if (!overlay.debugState().hostVisible) overlay.showHost();
   if (!iconWindow || iconWindow.isDestroyed()) return;
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
@@ -442,7 +623,10 @@ function revealLens(force = false) {
   }
   // Companion open/close and game-focus changes call this repeatedly. Repainting
   // an already-visible lens makes it visibly vibrate for one frame.
-  if (iconWindow.isVisible()) return;
+  if (iconWindow.isVisible()) {
+    showGuideToggle();
+    return;
+  }
   iconWindow.showInactive();
   // Force a fresh frame after showInactive; Windows can otherwise present the
   // transparent lens as an empty white circle until the next paint.
@@ -455,6 +639,7 @@ function revealLens(force = false) {
     /* not fatal */
   }
   keepLensOnTop();
+  showGuideToggle();
 }
 
 /**
@@ -463,21 +648,23 @@ function revealLens(force = false) {
  */
 function syncLensVisibility({ delayHide = 0 } = {}) {
   if (captureSuspended) {
-    hideLensNow();
     return;
   }
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
   }
-  if ((gameRunning && gameFocused) || overlayVisible()) {
+  // While a game session is running the lens is the persistent way back in.
+  // Closing a panel moves focus to Sarn for a moment; that must never hide the
+  // lens (and with it the shaped host) just because the game is not foreground.
+  if (gameRunning || overlayVisible()) {
     revealLens();
     return;
   }
   if (delayHide > 0) {
     lensHideTimer = setTimeout(() => {
       lensHideTimer = null;
-      if ((!gameRunning || !gameFocused) && !overlayVisible()) hideLensNow();
+      if (!gameRunning && !overlayVisible()) hideLensNow();
     }, delayHide);
   } else {
     hideLensNow();
@@ -513,6 +700,7 @@ function showCompanion() {
 /** Show the lens if something hid it; never destroys the only way back in. */
 function hideCompanion({ refocusGame = true } = {}) {
   if (!companionWindow || companionWindow.isDestroyed()) return;
+  if (hotkeyCaptureActive) setHotkeyCapture(false);
   // The game-focus watcher may have queued a hide when the companion took focus.
   // That timer must not fire after we deliberately close the panel.
   clearGameBlurTimer();
@@ -561,6 +749,9 @@ function openNoteWindow(payload = {}) {
     settings: settingsStore.get(),
     onBoundsChange: (bounds) => settingsStore.update({ note: bounds })
   });
+  // The first click must open visibly, not wait for a later ready-to-show tick.
+  revealWindow(noteWindow, { focus: false });
+  overlay.reactivate();
   watchRenderer(noteWindow, 'note');
   // The companion is intentionally screen-saver-top above the game. While a
   // note is focused, temporarily demote it so the note (and its resize edge)
@@ -603,13 +794,139 @@ function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) r
   for (const event of ['move', 'focus', 'show']) tasksWindow.on(event, keepLensOnTop);
   tasksWindow.on('closed', () => {
     tasksWindow = null;
+    lastTasksStateJson = null;
   });
   return tasksWindow;
 }
 
+function ensureCompareWindow() {
+  if (compareWindow && !compareWindow.isDestroyed()) return compareWindow;
+  compareWindow = createCompareWindow({
+    preloadPath: PRELOAD,
+    settings: settingsStore.get(),
+    onBoundsChange: (bounds) => settingsStore.update({ compare: bounds })
+  });
+  watchRenderer(compareWindow, 'compare');
+  compareWindow.on('closed', () => {
+    compareWindow = null;
+  });
+  return compareWindow;
+}
+
+function closeCompareWindow() {
+  if (!compareWindow || compareWindow.isDestroyed()) return;
+  // Drop the captured items while hidden: no need to keep two parsed items and
+  // their DOM cards resident between comparisons.
+  try {
+    compareWindow.webContents.send('sarn:compare:reset');
+  } catch {
+    /* surface */
+  }
+  compareWindow.hide();
+  overlay.setPassive();
+  syncLensVisibility();
+}
+
+async function captureCompareItem({ forceGameFocus = true } = {}) {
+  const game = settingsStore.get().gameProfile || 'poe1';
+  try {
+    let text = '';
+    if (gameRunning) {
+      // The compare window is focused when the button is clicked. Hand the game
+      // focus back before synthesising Ctrl+C or nothing gets copied.
+      if (forceGameFocus || !gameFocused) {
+        await focusGame(game).catch(() => {});
+        await new Promise((resolve) => setTimeout(resolve, 120));
+      }
+      const copied = await copyHoveredItem({
+        restore: true,
+        timeoutMs: 750,
+        attempts: 2,
+        settleMs: 60
+      });
+      if (!copied.ok) {
+        return {
+          ok: false,
+          message:
+            copied.reason === 'no-input'
+              ? 'Input hook unavailable.'
+              : 'Hover an item in game and try again.'
+        };
+      }
+      text = copied.text;
+    } else {
+      text = await readClipboardText();
+    }
+    const parsed = parseItem(text, { game });
+    if (!parsed.ok) {
+      return {
+        ok: false,
+        message:
+          parsed.reason === 'no-mods'
+            ? 'That item has no mods.'
+            : 'Clipboard is not an item.'
+      };
+    }
+    return { ok: true, item: parsed.item };
+  } catch (error) {
+    return { ok: false, message: error.message };
+  }
+}
+
+/**
+ * Alt+E: first press opens compare and captures A, second press captures B.
+ * The window is shown inactive, so the game keeps hover/focus.
+ */
+let compareCaptureInFlight = false;
+
+async function openCompareAndCapture() {
+  if (compareCaptureInFlight) {
+    const busy = compareWindow && !compareWindow.isDestroyed() ? compareWindow : ensureCompareWindow();
+    busy?.webContents.send('sarn:compare:error', {
+      message: 'Still capturing the previous item…'
+    });
+    return;
+  }
+  compareCaptureInFlight = true;
+  try {
+    const wasVisible = Boolean(
+      compareWindow && !compareWindow.isDestroyed() && compareWindow.isVisible()
+    );
+    const win = ensureCompareWindow();
+    if (!win || win.isDestroyed()) return;
+    if (!overlay.isAttached() && typeof win.webContents.isLoading === 'function' && win.webContents.isLoading()) {
+      // Standalone windows load compare.js asynchronously; wait before sending
+      // the reset/item events or the first Alt+E can be lost.
+      await new Promise((resolve) => win.webContents.once('did-finish-load', resolve));
+    }
+    if (!wasVisible) {
+      win.webContents.send('sarn:compare:reset');
+      revealWindow(win, { focus: false });
+      overlay.reactivate();
+    }
+    const result = await captureCompareItem({ forceGameFocus: true });
+    win.webContents.send(
+      result.ok ? 'sarn:compare:item' : 'sarn:compare:error',
+      result.ok ? { item: result.item } : { message: result.message }
+    );
+  } finally {
+    compareCaptureInFlight = false;
+  }
+}
+
 function pushTasksState() {
   if (!tasksWindow || tasksWindow.isDestroyed()) return;
-  tasksWindow.webContents.send('sarn:campaign:changed', campaignService ? campaignService.state() : null);
+  const state = campaignService ? campaignService.state() : null;
+  if (state) {
+    state.reviewUnlocked = Boolean(state.endgameSeen);
+  }
+  const serialized = JSON.stringify(state);
+  // Focus transitions call applyMiniSurfaces() repeatedly. Pushing identical
+  // campaign state re-rendered the guide (and refit the window) on every
+  // alt-tab/second-monitor click, which looked like a refresh flash.
+  if (serialized === lastTasksStateJson) return;
+  lastTasksStateJson = serialized;
+  tasksWindow.webContents.send('sarn:campaign:changed', state);
 }
 
 function showTasks() {
@@ -617,6 +934,9 @@ function showTasks() {
   const win = ensureTasksWindow();
   if (!win || win.isDestroyed()) return;
   pushTasksState();
+  // Already pinned: only refresh the content. Re-revealing/reactivating on
+  // every focus blip made the guide look like it reloaded when clicking away.
+  if (win.isVisible()) return;
   revealWindow(win, { focus: false });
   overlay.reactivate();
   try {
@@ -646,13 +966,14 @@ function showTimer() {
       timerWindow = null;
     });
   }
-  revealWindow(timerWindow, { focus: false });
-  overlay.reactivate();
   try {
     timerWindow.webContents.send('sarn:mini:state', mini.state());
   } catch {
     /* surface */
   }
+  if (timerWindow.isVisible()) return;
+  revealWindow(timerWindow, { focus: false });
+  overlay.reactivate();
 }
 
 function hideTimer() {
@@ -660,25 +981,100 @@ function hideTimer() {
 }
 
 function miniPanelActive() {
-  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow].some(
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, compareWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
+}
+
+function isMapZone(campaignState) {
+  const zone = campaignState?.zone;
+  if (!zone || zone.known !== false || !zone.name) return false;
+  if (/hideout|atlas|realmgate|sanctum|trial of|arena/i.test(zone.name)) return false;
+  const level = Number(campaignState?.character?.level);
+  return !Number.isFinite(level) || level >= 60;
+}
+
+function endMapRun() {
+  if (mapTimerRun && mini.state().status === 'running') mini.saveRun();
+  mapTimerRun = false;
+  if (mapTimerWasAutoShown && mini.state().timerOn) mini.setTimer(false);
+  mapTimerWasAutoShown = false;
+}
+
+/** Switch the pinned guide to a map timer and start/save runs with map entry. */
+function applyCampaignMapMode(campaignState) {
+  // The campaign service has not primed this profile's log yet. Its state can
+  // still describe the previous session; never start a map run from that.
+  if (!campaignState?.ok || campaignState.primed === false) {
+    if (lastMapActive || mapTimerRun || mapTimerWasAutoShown) {
+      endMapRun();
+      lastMapActive = false;
+      lastMapZone = null;
+      mapTimerDismissed = false;
+      applyMiniSurfaces();
+    }
+    return;
+  }
+
+  const nowMap = Boolean(gameRunning && isMapZone(campaignState));
+  const zoneName = nowMap ? String(campaignState?.zone?.name || '') : '';
+  const previous = lastMapActive;
+  const previousZone = lastMapZone;
+  const newMap = nowMap && (!previous || zoneName !== previousZone);
+  if (!nowMap && !previous) return;
+  lastMapActive = nowMap;
+  lastMapZone = nowMap ? zoneName : null;
+  const state = mini.state();
+  if (!state.mapTimer) {
+    endMapRun();
+    applyMiniSurfaces();
+    return;
+  }
+  if (nowMap) {
+    if (!newMap) return;
+    mapTimerDismissed = false;
+    if (!state.timerOn) mapTimerWasAutoShown = true;
+    if (state.mapTimerAutoStart) {
+      if (state.status === 'running' || state.status === 'paused') endMapRun();
+      mini.startNew({ presetId: 'maps', panel: true });
+      mapTimerRun = true;
+    } else {
+      if (!state.timerOn) mini.setTimer(true);
+      if (state.status === 'running') mapTimerRun = true;
+    }
+  } else if (previous) {
+    endMapRun();
+    mapTimerDismissed = false;
+  }
+  applyMiniSurfaces();
 }
 
 /** Apply the two independent Mini surfaces without touching the lens. */
 function applyMiniSurfaces() {
   const state = mini.state();
-  const active = gameRunning && (gameFocused || miniPanelActive());
-  if (state.guideOn && active) showTasks();
+  // Pinned guide/timer surfaces belong to the game session, not to a single
+  // foreground transition. Once enabled they stay until the user closes them,
+  // even while the game briefly loses focus (alt-tab, stash, loading blips).
+  const active = gameRunning;
+  const mapMode = lastMapActive && state.mapTimer && !mapTimerDismissed;
+  const review = campaignService?.state?.();
+  const reviewPending = Boolean(
+    review?.ok &&
+      review.endgameSeen &&
+      !review.reminderDismissed &&
+      Array.isArray(review.permanentMisses) &&
+      review.permanentMisses.length
+  );
+  if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
   else hideTasks();
-  if (state.timerOn && active) showTimer();
+  if ((mapMode || state.timerOn) && active) showTimer();
   else hideTimer();
   pushMiniState();
 }
 
 function pushMiniState() {
   const state = mini.state();
-  for (const win of [companionWindow, timerWindow]) {
+  for (const win of [companionWindow, timerWindow, tasksWindow]) {
     if (!win || win.isDestroyed()) continue;
     try {
       win.webContents.send('sarn:mini:state', state);
@@ -702,7 +1098,7 @@ function fitTasksWindow(height) {
   if (!Number.isFinite(value)) return;
   const [width] = tasksWindow.getSize();
   const [x, y] = tasksWindow.getPosition();
-  const next = Math.max(140, Math.min(540, value));
+  const next = Math.max(140, Math.min(640, value));
   const bounds = tasksWindow.getBounds();
   if (bounds.height === next) return;
   tasksWindow.setBounds({ x, y, width, height: next });
@@ -719,6 +1115,7 @@ function moveIcon(position) {
   const nextX = Math.max(area.x, Math.min(x, area.x + area.width - ICON_SIZE));
   const nextY = Math.max(area.y, Math.min(y, area.y + area.height - ICON_SIZE));
   iconWindow.setPosition(nextX, nextY);
+  placeGuideToggle();
 }
 
 function toggleCompanion() {
@@ -742,10 +1139,8 @@ function ensurePriceWindow() {
   for (const event of ['move', 'focus', 'show']) priceWindow.on(event, keepLensOnTop);
 
   priceWindow.on('blur', () => {
-    // Smoke runs keep it open so screenshots are deterministic.
-    if (SMOKE) return;
-    const { hideOnBlur } = settingsStore.get().trade || {};
-    if (hideOnBlur !== false) closePrice();
+    // Price popups stay pinned until their own X. Clicking the game/desktop
+    // must not destroy a price the user is still reading.
   });
   priceWindow.on('closed', () => {
     priceWindow = null;
@@ -805,11 +1200,14 @@ async function openPriceCheck(options = {}) {
       captured = await Promise.race([
         copyHoveredItem({
           restore: settings.trade.restoreClipboard !== false,
-          timeoutMs: 250,
-          attempts: 1,
+          timeoutMs: 350,
+          attempts: 2,
           settleMs: 40
         }),
-        new Promise((resolve) => setTimeout(() => resolve({ ok: false, reason: 'timeout', attempts: 0 }), 700))
+        // Must exceed copyHoveredItem's worst case: Alt-release wait + settle +
+        // two copy attempts + retry wait. Otherwise the manual popup opens while
+        // the copy is still running and later rewrites the clipboard.
+        new Promise((resolve) => setTimeout(() => resolve({ ok: false, reason: 'timeout', attempts: 0 }), 2600))
       ]);
     } catch (error) {
       captured = { ok: false, reason: error.message || 'copy-error', attempts: 0 };
@@ -907,6 +1305,11 @@ async function openSnipCheck() {
 function closePrice() {
   if (!priceWindow || priceWindow.isDestroyed()) return;
   clearGameBlurTimer();
+  try {
+    priceWindow.webContents.send('sarn:price:reset');
+  } catch {
+    /* surface */
+  }
   priceWindow.hide();
   overlay.setPassive();
   if (gameRunning && !gameFocused && externalFocusHold === 0) {
@@ -989,6 +1392,285 @@ async function pasteRegex(id) {
   return { ok: sent, name: entry.name };
 }
 
+/* ---------------- native trade search ---------------- */
+
+async function hasPoesessid() {
+  try {
+    return (await searchService.loginProfile()).loggedIn;
+  } catch {
+    return false;
+  }
+}
+
+async function logoutTradeAccount() {
+  try {
+    const cookies = await session.defaultSession.cookies.get({});
+    for (const cookie of cookies) {
+      if (!/pathofexile\.com$/i.test(cookie.domain || '')) continue;
+      const url = `https://${String(cookie.domain || 'www.pathofexile.com').replace(/^\./, '')}${cookie.path || '/'}`;
+      await session.defaultSession.cookies.remove(url, cookie.name);
+    }
+    await session.defaultSession.clearStorageData({
+      origin: 'https://www.pathofexile.com',
+      storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage']
+    });
+  } catch {
+    /* logout is best effort */
+  }
+  return { loggedIn: false, account: '' };
+}
+
+function closeTradeLogin() {
+  if (tradeLoginPoll) {
+    clearInterval(tradeLoginPoll);
+    tradeLoginPoll = null;
+  }
+  if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) tradeLoginWindow.close();
+  tradeLoginWindow = null;
+}
+
+function restoreAfterTradeLogin() {
+  overlay.showHost();
+  if (gameRunning) {
+    overlay.releaseToGame();
+    gameFocused = true;
+  }
+  if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
+    searchWindow.showInactive();
+  }
+  syncLensVisibility();
+  applyMiniSurfaces();
+}
+
+function openTradeLogin() {
+  if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
+    tradeLoginWindow.show();
+    tradeLoginWindow.focus();
+    return;
+  }
+  tradeLoginWindow = new BrowserWindow({
+    width: 980,
+    height: 760,
+    minWidth: 700,
+    minHeight: 500,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    title: 'Sarn — Path of Exile login',
+    webPreferences: {
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false
+    }
+  });
+  tradeLoginWindow.setAlwaysOnTop(true, 'screen-saver');
+  const loginHostAllowed = (url) => {
+    try {
+      const host = new URL(url).hostname;
+      return host === 'pathofexile.com' || host.endsWith('.pathofexile.com')
+        || host === 'cloudflare.com' || host.endsWith('.cloudflare.com');
+    } catch {
+      return false;
+    }
+  };
+  tradeLoginWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  tradeLoginWindow.webContents.on('will-navigate', (event, url) => {
+    if (!loginHostAllowed(url)) event.preventDefault();
+  });
+  tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
+  // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
+  // rejects a plain-Chrome UA that ships no matching client hints.
+  tradeLoginWindow.loadURL('https://www.pathofexile.com/login');
+  tradeLoginWindow.webContents.on('did-navigate', async (_event, url) => {
+    writeHotkeyDebug({ event: 'login-navigate', url: String(url).slice(0, 160) });
+    if (!/pathofexile\.com\/(?:account\/view-profile|my-account)/i.test(url)) return;
+    if (await hasPoesessid()) {
+      noteTradeLogin();
+      closeTradeLogin();
+    }
+  });
+  tradeLoginWindow.once('ready-to-show', () => {
+    if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) return;
+    tradeLoginWindow.show();
+    tradeLoginWindow.focus();
+  });
+  tradeLoginWindow.on('closed', () => {
+    if (tradeLoginPoll) clearInterval(tradeLoginPoll);
+    tradeLoginPoll = null;
+    tradeLoginWindow = null;
+    restoreAfterTradeLogin();
+  });
+  tradeLoginPoll = setInterval(async () => {
+    if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) return;
+    if (!(await hasPoesessid())) return;
+    try {
+      await session.defaultSession.cookies.flushStore();
+    } catch {
+      /* persistence is best effort */
+    }
+    closeTradeLogin();
+    noteTradeLogin();
+  }, 2000);
+  tradeLoginPoll.unref?.();
+}
+
+function noteTradeLogin() {
+  if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
+    searchWindow.webContents.send('sarn:trade-search:login-ok');
+  }
+}
+
+function sendWhenReady(win, channel, payload) {
+  if (!win || win.isDestroyed()) return;
+  const send = () => {
+    if (!win.isDestroyed()) win.webContents.send(channel, payload);
+  };
+  if (typeof win.webContents.isLoadingMainFrame === 'function' && win.webContents.isLoadingMainFrame()) {
+    win.webContents.once('did-finish-load', send);
+  } else {
+    send();
+  }
+}
+
+function openSearchWindow() {
+  if (!searchWindow || searchWindow.isDestroyed()) {
+    searchWindow = createSearchWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ searchWindow: bounds })
+    });
+    searchWindow.showInactive();
+    searchWindow.on('closed', () => {
+      searchWindow = null;
+    });
+  } else {
+    searchWindow.showInactive();
+  }
+  // Ask the surface to initialize only when it is first shown.
+  sendWhenReady(searchWindow, 'sarn:trade-search:open');
+}
+
+function openMarketWindow() {
+  if (!marketWindow || marketWindow.isDestroyed()) {
+    marketWindow = createMarketWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ marketWindow: bounds })
+    });
+    marketWindow.showInactive();
+    marketWindow.on('closed', () => {
+      marketWindow = null;
+    });
+  } else {
+    marketWindow.showInactive();
+  }
+  sendWhenReady(marketWindow, 'sarn:market:open');
+  overlay.armActivationClick();
+}
+
+function closeMarketWindow() {
+  if (!marketWindow || marketWindow.isDestroyed()) return;
+  marketWindow.hide();
+  overlay.releaseHostFocus();
+  if (gameRunning) {
+    overlay.releaseToGame();
+    gameFocused = true;
+  }
+  syncLensVisibility();
+}
+
+function openMarketFavorites() {
+  if (!marketFavoritesWindow || marketFavoritesWindow.isDestroyed()) {
+    marketFavoritesWindow = createMarketFavoritesWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ marketFavorites: bounds })
+    });
+    marketFavoritesWindow.showInactive();
+    marketFavoritesWindow.on('closed', () => {
+      marketFavoritesWindow = null;
+    });
+  } else {
+    marketFavoritesWindow.showInactive();
+  }
+  sendWhenReady(marketFavoritesWindow, 'sarn:market:favorites-open');
+}
+
+function closeMarketFavorites() {
+  if (marketFavoritesWindow && !marketFavoritesWindow.isDestroyed()) marketFavoritesWindow.hide();
+}
+
+function openRegexBuilderWindow() {
+  if (!regexBuilderWindow || regexBuilderWindow.isDestroyed()) {
+    regexBuilderWindow = createRegexBuilderWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ regexBuilder: bounds })
+    });
+    regexBuilderWindow.showInactive();
+    regexBuilderWindow.on('closed', () => {
+      regexBuilderWindow = null;
+    });
+  } else {
+    regexBuilderWindow.showInactive();
+  }
+}
+
+function closeRegexBuilderWindow() {
+  if (regexBuilderWindow && !regexBuilderWindow.isDestroyed()) regexBuilderWindow.hide();
+}
+
+function closeSearchWindow({ focusGame = true } = {}) {  if (!searchWindow || searchWindow.isDestroyed()) return;
+  // A login window is a deliberate external foreground window. Do not pull
+  // focus back to the game while the user is logging in.
+  if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) focusGame = false;
+  searchWindow.hide();
+  overlay.releaseHostFocus();
+  if (focusGame && gameRunning) {
+    overlay.releaseToGame();
+    gameFocused = true;
+  }
+  syncLensVisibility();
+  applyMiniSurfaces();
+}
+
+function windowControl(action) {
+  if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
+    if (action === 'close' || action === 'minimize') {
+      closeSearchWindow();
+      return true;
+    }
+    if (action === 'maximize') {
+      const current = searchWindow.getBounds();
+      if (current.width >= 1800) {
+        const stored = settingsStore.get().searchWindow || {};
+        searchWindow.setBounds({
+          width: stored.width || 1400,
+          height: stored.height || 900
+        });
+      } else {
+        const area = screen.getPrimaryDisplay().workArea;
+        searchWindow.setBounds({
+          x: area.x + 20,
+          y: area.y + 20,
+          width: area.width - 40,
+          height: area.height - 40
+        });
+      }
+      return true;
+    }
+  }
+  const win = BrowserWindow.getFocusedWindow() || null;
+  if (!win || win.isDestroyed()) return false;
+  if (action === 'minimize') win.minimize();
+  else if (action === 'maximize') {
+    if (win.isMaximized()) win.unmaximize();
+    else win.maximize();
+  } else if (action === 'close') {
+    win.hide();
+  }
+  return true;
+}
+
 /* ---------------- hotkeys ---------------- */
 
 /**
@@ -996,8 +1678,33 @@ async function pasteRegex(id) {
  * never registered, it fired but the window failed, or it fired and the window opened
  * without being visible — and this file tells them apart.
  */
-function writeHotkeyDebug(entry) {
+function writeOverlayDebug(entry) {
   if (SMOKE) return;
+  try {
+    const cursor = screen.getCursorScreenPoint();
+    const hit = overlay.isAttached() ? overlay.surfaceAtPoint(cursor.x, cursor.y, true) : null;
+    const file = path.join(app.getPath('userData'), 'overlay-debug.log');
+    fs.appendFileSync(
+      file,
+      `${JSON.stringify({
+        at: new Date().toISOString(),
+        gameRunning,
+        gameFocused,
+        cursor,
+        hit: hit ? hit.name : null,
+        ...overlay.debugState(),
+        ...entry
+      })}\n`,
+      'utf8'
+    );
+    const lines = fs.readFileSync(file, 'utf8').trim().split('\n');
+    if (lines.length > 400) fs.writeFileSync(file, `${lines.slice(-400).join('\n')}\n`, 'utf8');
+  } catch {
+    /* diagnostics must never break the app */
+  }
+}
+
+function writeHotkeyDebug(entry) {  if (SMOKE) return;
   try {
     const file = path.join(app.getPath('userData'), 'hotkey-debug.log');
     fs.appendFileSync(file, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');
@@ -1033,9 +1740,38 @@ function migrateUnsafeHotkeys() {
   return changed;
 }
 
+async function runCustomHotkey(entry) {
+  if (!entry || !entry.command) return;
+  writeHotkeyDebug({ event: 'custom-hotkey', name: entry.name, chars: entry.command.length });
+  try {
+    const settings = settingsStore.get();
+    const restored = await focusGame(settings.gameProfile).catch(() => ({ ok: false }));
+    writeHotkeyDebug({ event: 'custom-focus', name: entry.name, restored: Boolean(restored?.ok) });
+    // Let the game settle after focus before opening chat.
+    await new Promise((resolve) => setTimeout(resolve, 140));
+    const result = await sendChatCommand(entry.command);
+    writeHotkeyDebug({
+      event: 'custom-sent',
+      name: entry.name,
+      ok: Boolean(result?.ok),
+      reason: result?.reason || null
+    });
+  } catch (error) {
+    writeHotkeyDebug({ event: 'custom-error', name: entry.name, error: error.message });
+  }
+}
+
 function registerHotkeys() {
-  const hotkeys = settingsStore.get().hotkeys;
-  const signature = JSON.stringify(hotkeys);
+  if (hotkeyCaptureActive) {
+    // The renderer is recording a new combination. Do not let existing global
+    // shortcuts swallow that keypress or fire their actions.
+    lastHotkeySignature = null;
+    return;
+  }
+  const settings = settingsStore.get();
+  const hotkeys = settings.hotkeys;
+  const customHotkeys = Array.isArray(settings.customHotkeys) ? settings.customHotkeys : [];
+  const signature = JSON.stringify({ hotkeys, customHotkeys });
 
   if (signature === lastHotkeySignature && hotkeyFailures.length === 0) {
     broadcast();
@@ -1054,8 +1790,18 @@ function registerHotkeys() {
       writeHotkeyDebug({ event: 'fired', action: 'priceCheck' });
       openPriceCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
     },
+    compareItems: () => {
+      writeHotkeyDebug({ event: 'fired', action: 'compareItems' });
+      openCompareAndCapture().catch((error) =>
+        writeHotkeyDebug({ event: 'fired-error', error: error.message })
+      );
+    },
     screenCheck: () => {
       openSnipCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
+    },
+    tradeSearch: () => {
+      if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) closeSearchWindow();
+      else openSearchWindow();
     },
     regexSearch: () => openRegexPalette()
   };
@@ -1080,9 +1826,159 @@ function registerHotkeys() {
     }
   }
 
+  for (const entry of customHotkeys) {
+    if (!entry?.accelerator || !entry?.command) continue;
+    const action = `custom:${entry.id}`;
+    try {
+      const ok = globalShortcut.register(entry.accelerator, () => {
+        runCustomHotkey(entry).catch(() => {});
+      });
+      writeHotkeyDebug({
+        event: 'register',
+        action,
+        accelerator: entry.accelerator,
+        ok,
+        custom: true
+      });
+      if (!ok) {
+        hotkeyFailures.push({ action, accelerator: entry.accelerator, error: 'already in use' });
+      }
+    } catch (error) {
+      writeHotkeyDebug({
+        event: 'register',
+        action,
+        accelerator: entry.accelerator,
+        ok: false,
+        custom: true,
+        error: error.message
+      });
+      hotkeyFailures.push({ action, accelerator: entry.accelerator, error: error.message });
+    }
+  }
+
   if (hotkeyFailures.length) console.warn('[sarn] hotkey conflicts:', hotkeyFailures);
+  if (hotkeyFailures.length && !hotkeyRetryPending) {
+    // A previous Sarn instance can still own the OS registration for a moment
+    // during restart. Retry once after it has exited.
+    hotkeyRetryPending = true;
+    setTimeout(() => {
+      hotkeyRetryPending = false;
+      if (!hotkeyFailures.length) return;
+      lastHotkeySignature = null;
+      registerHotkeys();
+    }, 1800).unref?.();
+  }
   broadcast();
 }
+
+let hotkeyCaptureTarget = null;
+let hotkeyCaptureUnsubscribe = null;
+
+function emitHotkeyCapture(result) {
+  try {
+    companionWindow?.webContents.send('sarn:hotkeys:captured', result);
+  } catch {
+    /* renderer gone */
+  }
+}
+
+function endHotkeyCapture(result = null) {
+  if (!hotkeyCaptureActive) return;
+  hotkeyCaptureActive = false;
+  hotkeyCaptureTarget = null;
+  if (hotkeyCaptureTimer) clearTimeout(hotkeyCaptureTimer);
+  hotkeyCaptureTimer = null;
+  if (hotkeyCaptureUnsubscribe) hotkeyCaptureUnsubscribe();
+  hotkeyCaptureUnsubscribe = null;
+  lastHotkeySignature = null;
+  registerHotkeys();
+  if (result) emitHotkeyCapture(result);
+}
+
+function handleCapturedKey(event) {
+  if (!hotkeyCaptureActive || !hotkeyCaptureTarget) return;
+  const { UiohookKey } = require('uiohook-napi');
+  if (event.keycode === UiohookKey.Escape && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
+    endHotkeyCapture({ ok: false, canceled: true, target: hotkeyCaptureTarget });
+    return;
+  }
+  const accelerator = acceleratorFromUiohook(event);
+  if (!accelerator) return;
+  if (!event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
+    emitHotkeyCapture({ ok: false, message: 'Use at least one modifier key.', target: hotkeyCaptureTarget });
+    return;
+  }
+
+  const settings = settingsStore.get();
+  const target = hotkeyCaptureTarget;
+  const builtIns = settings.hotkeys || {};
+  const custom = Array.isArray(settings.customHotkeys) ? settings.customHotkeys : [];
+  let conflict = null;
+  if (target.kind === 'builtin') {
+    conflict = Object.entries(builtIns).find(([action, value]) => action !== target.action && value === accelerator);
+    if (!conflict) {
+      const hit = custom.find((entry) => entry.accelerator === accelerator);
+      if (hit) conflict = [hit.name, accelerator];
+    }
+  } else {
+    conflict = Object.entries(builtIns).find(([, value]) => value === accelerator);
+    if (!conflict) {
+      const hit = custom.find((entry) => entry.id !== target.id && entry.accelerator === accelerator);
+      if (hit) conflict = [hit.name, accelerator];
+    }
+  }
+  if (conflict) {
+    endHotkeyCapture({
+      ok: false,
+      message: `${accelerator} is already used by ${conflict[0]}.`,
+      target
+    });
+    return;
+  }
+
+  try {
+    if (target.kind === 'builtin') {
+      settingsStore.update({ hotkeys: { [target.action]: accelerator } });
+    } else {
+      const next = custom.map((entry) =>
+        entry.id === target.id ? { ...entry, accelerator } : entry
+      );
+      settingsStore.update({ customHotkeys: next });
+    }
+  } catch (error) {
+    endHotkeyCapture({ ok: false, message: error.message, target });
+    return;
+  }
+  // Keep capture active through the settings update so registerHotkeys() does
+  // not fire on the old combination; endHotkeyCapture re-registers the new one.
+  endHotkeyCapture({ ok: true, accelerator, target });
+}
+
+function setHotkeyCapture(active, target = null) {
+  if (active) {
+    if (!target || (target.kind !== 'builtin' && target.kind !== 'custom')) return;
+    hotkeyCaptureTarget = target;
+    hotkeyCaptureActive = true;
+    globalShortcut.unregisterAll();
+    if (!hotkeyCaptureUnsubscribe) hotkeyCaptureUnsubscribe = onKeyDown(handleCapturedKey);
+    if (hotkeyCaptureTimer) clearTimeout(hotkeyCaptureTimer);
+    hotkeyCaptureTimer = setTimeout(() => {
+      hotkeyCaptureTimer = null;
+      endHotkeyCapture({ ok: false, canceled: true, target });
+    }, 30_000);
+    hotkeyCaptureTimer.unref?.();
+  } else if (hotkeyCaptureActive) {
+    endHotkeyCapture({ ok: false, canceled: true, target: hotkeyCaptureTarget });
+  }
+}
+
+ipcMain.on('sarn:hotkeys:capture', (_event, payload) => {
+  if (payload && typeof payload === 'object' && payload.active) {
+    setHotkeyCapture(true, payload.target);
+  } else {
+    setHotkeyCapture(false);
+  }
+});
 
 /* ---------------- boot ---------------- */
 
@@ -1108,6 +2004,11 @@ function watchRenderer(win, label) {
 }
 
 function shutdownCleanly() {
+  if (cursorPollTimer) clearInterval(cursorPollTimer);
+  if (overlayDebugTimer) clearInterval(overlayDebugTimer);
+  cursorPollTimer = null;
+  overlayDebugTimer = null;
+  overlay.stopNativeHitTest();
   mini.shutdown();
   try {
     if (tasksWindow && !tasksWindow.isDestroyed()) tasksWindow.destroy();
@@ -1136,8 +2037,7 @@ function shutdownCleanly() {
   }
 }
 
-function registerIconProtocol() {
-  const { iconsDir } = require('./trade/icon-store');
+function registerIconProtocol() {  const { iconsDir } = require('./trade/icon-store');
   protocol.handle('sarn-icon', async (request) => {
     try {
       const parsed = new URL(request.url);
@@ -1160,9 +2060,94 @@ function registerIconProtocol() {
 
 app.on('before-quit', shutdownCleanly);
 
+function startCursorPoll() {
+  if (cursorPollTimer) return;
+  // Windows can silently drop low-level mouse-hook events while a fullscreen
+  // game is rendering. This is the independent fallback that keeps the DOM
+  // surface hit-testing alive: poll the real cursor and reassert the correct
+  // click-through state even if the global hook goes stale.
+  cursorPollTimer = setInterval(() => {
+    if (!overlay.isAttached() || overlay.isDomDragging()) return;
+    if (captureSuspended || captureFrontActive) return;
+    if (surfaceDrag) {
+      updateSurfaceDrag(screen.getCursorScreenPoint());
+      return;
+    }
+    // Another app / file picker owns the foreground. Keep the host transparent;
+    // do not let a stale interactive state block the desktop.
+    if (externalFocusHold > 0) {
+      overlay.setPassive();
+      return;
+    }
+    const cursor = screen.getCursorScreenPoint();
+    const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
+    // Arm body passthrough before any focus self-heal returns, otherwise a
+    // focused overlay can leave the guide interactive indefinitely.
+    if (guideClickThroughAt(cursor, hit)) {
+      setGuidePassthrough(true);
+      if (overlay.isOverlayFocused() && !overlay.isTextFocusActive()) {
+        overlay.setPassive({ focusGame: true });
+      }
+      return;
+    }
+    // Last-resort focus self-heal: the host must only own foreground while a
+    // text field is being edited. If focus is left behind after a blur/missed
+    // IPC, release it and give the game foreground back.
+    if (overlay.isOverlayFocused() && !overlay.isTextFocusActive()) {
+      overlay.setPassive({ focusGame: true });
+      return;
+    }
+    if (!gameRunning && !overlayVisible()) return;
+    // Self-heal a host that Windows/library focus transitions hid while the
+    // game is in fact foreground. Without this the S and every panel can stay
+    // invisible until some unrelated event happens to reveal them.
+    if (gameFocused && !overlay.debugState().hostVisible) overlay.showHost();
+      if (gameFocused && iconWindow && !iconWindow.isDestroyed() && iconWindow.isVisible()) {
+        showGuideToggle();
+      }
+    setGuidePassthrough(false);
+    if (hit) overlay.hoverInteractive(true);
+    else if (overlay.isInteractive()) overlay.setPassive();
+    const hitName = hit ? hit.name : null;
+    if (hitName !== lastPollHit) {
+      lastPollHit = hitName;
+      writeOverlayDebug({ event: 'poll-transition', hit: hitName });
+    }
+  }, 40);
+  cursorPollTimer.unref?.();
+  overlayDebugTimer = setInterval(() => {
+    if (overlay.isAttached() && (gameRunning || overlayVisible())) {
+      writeOverlayDebug({ event: 'heartbeat' });
+    }
+  }, 2000);
+  overlayDebugTimer.unref?.();
+}
+
 async function start() {
   app.setAppUserModelId('net.sarn.overlay');
   mini.on('change', () => {
+    const state = mini.state();
+    if (lastMapActive && state.mapTimer) {
+      // Closing the timer during a map hides it until the next map, instead
+      // of applyMiniSurfaces() instantly forcing it back on.
+      if (!state.timerOn && !mapTimerDismissed) mapTimerDismissed = true;
+      else if (state.timerOn && mapTimerDismissed) mapTimerDismissed = false;
+      if (state.status === 'running' && !mapTimerRun) mapTimerRun = true;
+    } else if (!state.mapTimer && lastMapActive && (mapTimerRun || mapTimerWasAutoShown)) {
+      endMapRun();
+    }
+    if (
+      state.mapTimer &&
+      lastMapActive &&
+      !mapTimerRun &&
+      state.mapTimerAutoStart &&
+      state.status !== 'running' &&
+      !mapTimerDismissed
+    ) {
+      if (!state.timerOn) mapTimerWasAutoShown = true;
+      mapTimerRun = true;
+      mini.startNew({ presetId: 'maps', panel: true });
+    }
     applyMiniSurfaces();
     broadcast();
   });
@@ -1203,6 +2188,25 @@ async function start() {
   // synthetic keystroke is lost while the hook thread spins up.
   writeHotkeyDebug({ event: 'input-init', ready: prepareInput() });
 
+  // Print Screen can open the Windows snipping front end without a detectable
+  // process in time. Suspend Sarn immediately; the watcher extends the suspension
+  // while the snipping UI is actually foreground.
+  onKeyDown((event) => {
+    try {
+      const { UiohookKey } = require('uiohook-napi');
+      if (event.keycode !== UiohookKey.PrintScreen) return;
+      suspendForCapture();
+      if (printScreenResumeTimer) clearTimeout(printScreenResumeTimer);
+      printScreenResumeTimer = setTimeout(() => {
+        printScreenResumeTimer = null;
+        if (!captureFrontActive) resumeAfterCapture();
+      }, 2500);
+      printScreenResumeTimer.unref?.();
+    } catch {
+      /* input hook unavailable */
+    }
+  });
+
   // Record display reconfigurations so a "monitors blink" report has evidence.
   watchDisplays();
 
@@ -1211,10 +2215,21 @@ async function start() {
   // outside its bounds dismisses it, exactly like clicking away from a tooltip.
   onMouseDown((event) => {
     if (SMOKE) return;
+    // Windows snipping/recording UI owns the screen and mouse. Any Sarn
+    // click-away logic here would cancel the capture.
+    if (captureSuspended || captureFrontActive) return;
     // The game can hold the mouse capture while focused, so Chromium sees hover
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = screen.getCursorScreenPoint();
+    if (guideClickThroughAt(cursor)) {
+      setGuidePassthrough(true);
+      return;
+    }
+    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
+      guideTogglePress = true;
+      return;
+    }
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
@@ -1225,6 +2240,20 @@ async function start() {
         moved: false
       };
       return;
+    }
+    if (event.button === 0 || event.button === 1) {
+      const target = surfaceDragTargetAt(cursor);
+      if (target) {
+        surfaceDrag = {
+          name: target.surface.name,
+          mode: target.mode,
+          edge: target.edge,
+          bounds: target.bounds,
+          startX: cursor.x,
+          startY: cursor.y,
+          moved: false
+        };
+      }
     }
     const insideWindow = (win, pad = 0) => pointInWindow(win, cursor, pad);
 
@@ -1239,32 +2268,55 @@ async function start() {
       insideWindow(regexPaletteWindow, 2) ||
       insideWindow(tasksWindow, 2) ||
       insideWindow(timerWindow, 2) ||
+      insideWindow(compareWindow, 2) ||
+      insideWindow(searchWindow, 2) ||
+      insideWindow(marketWindow, 2) ||
+      insideWindow(regexBuilderWindow, 2) ||
       insideWindow(iconWindow, 2);
     if (insideSarn) {
+      const wasInteractive = overlay.isInteractive();
+      const wasFocused = overlay.isOverlayFocused();
+      const isLeftClick = event.button === 0 || event.button === 1;
+      writeOverlayDebug({ event: 'mousedown-inside', wasInteractive, wasFocused, button: event.button });
       externalFocusHold = 0;
-      if (!overlay.isOverlayFocused()) overlay.reactivate();
+      // Hover normally already makes the host mouse-interactive. Assert it
+      // without activating the overlay, because activateOverlay can steal the
+      // game's foreground.
+      if (!wasInteractive) overlay.hoverInteractive(true);
+      if (isLeftClick) {
+        // Never guess whether the click was swallowed: wait one beat and ask
+        // the DOM whether it actually saw a mousedown. Replay only if it did
+        // not. This repairs missed activation clicks without double-clicking.
+        const before = overlay.domMouseCount();
+        setTimeout(() => {
+          if (surfaceDrag && surfaceDrag.moved) return;
+          if (overlay.domMouseCount() !== before) return;
+          const replayed = overlay.replayClickAtScreen(cursor.x, cursor.y);
+          writeOverlayDebug({ event: 'click-replay', replayed, reason: 'dom-missed-click' });
+        }, 110);
+      }
       return;
     }
-    const activeWindows = [companionWindow, priceWindow, noteWindow, regexPaletteWindow].filter(
-      (win) => win && !win.isDestroyed() && win.isVisible()
-    );
-    if (activeWindows.length) {
-      const sarnOwnedMouse = overlay.isOverlayFocused();
-      if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-        hideCompanion({ refocusGame: false });
-      }
-      if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) closePrice();
-      if (noteWindow && !noteWindow.isDestroyed() && noteWindow.isVisible()) noteWindow.hide();
-      if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
-        closeRegexPalette();
-      }
-      overlay.setPassive();
-      // The click was outside Sarn. If Sarn owned the mouse, that click was aimed
-      // at the game and must focus it once. If Sarn was passive, Chrome/desktop
-      // already owns the click; never steal it back.
-      if (externalFocusHold === 0) overlay.releaseToGame();
-      return;
+    if (event.button === 0 || event.button === 1) writeOverlayDebug({ event: 'mousedown-outside' });
+    // A click outside every Sarn surface must immediately make the full-screen
+    // host click-through, even if no window is currently marked visible. This is
+    // the last line of defence against an invisible overlay blocking the desktop.
+    overlay.setPassive();
+    // Outside clicks never close Sarn windows. Panels stay where the user put
+    // them until their own X is pressed; the click is still handed to whatever
+    // is underneath (game/desktop) by making the shaped host passive.
+    const sarnOwnedMouse = overlay.isOverlayFocused() || overlay.isKeyboardActive();
+    if (sarnOwnedMouse && externalFocusHold === 0) {
+      setTimeout(() => {
+        if (overlay.isOverlayFocused() || overlay.isKeyboardActive()) {
+          overlay.releaseHostFocus();
+          overlay.releaseToGame();
+          gameFocused = gameRunning;
+          syncLensVisibility();
+        }
+      }, 120);
     }
+    return;
 
     // Awakened/EE2 WidgetAreaTracker: pointer inside a surface activates the
     // overlay before the click is dispatched.
@@ -1323,6 +2375,12 @@ async function start() {
   });
 
   onMouseMove(() => {
+    if (captureSuspended || captureFrontActive) return;
+    if (surfaceDrag) {
+      const cursor = screen.getCursorScreenPoint();
+      updateSurfaceDrag(cursor);
+      return;
+    }
     const cursor = screen.getCursorScreenPoint();
     if (overlay.isDomDragging()) return;
     // Chrome, a folder picker or another external dialog owns the foreground.
@@ -1330,8 +2388,13 @@ async function start() {
     if (externalFocusHold > 0) return;
     if (overlay.isAttached()) {
       const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
-      if (hit) overlay.reactivate();
-      else if (overlay.isInteractive()) overlay.setPassive();
+      if (guideClickThroughAt(cursor, hit)) {
+        setGuidePassthrough(true);
+      } else {
+        setGuidePassthrough(false);
+        if (hit) overlay.hoverInteractive(true);
+        else if (overlay.isInteractive()) overlay.setPassive();
+      }
     }
     if (!lensDrag) return;
     const dx = cursor.x - lensDrag.startX;
@@ -1342,6 +2405,20 @@ async function start() {
   });
 
   onMouseUp((event) => {
+    if (captureSuspended || captureFrontActive) return;
+    if (surfaceDrag) {
+      const wasMoved = surfaceDrag.moved;
+      surfaceDrag = null;
+      if (wasMoved) return;
+    }
+    // The renderer normally sends this too, but a drag can end over the game
+    // after the shaped host moved; restore the surface-only shape regardless.
+    if (event.button === 0 || event.button === 1) overlay.endDomDrag();
+    if (guideTogglePress) {
+      guideTogglePress = false;
+      if (event.button === 0 || event.button === 1) toggleMiniGuide();
+      return;
+    }
     if (!lensDrag) return;
     if (event.button !== 0 && event.button !== 1) return;
     const moved = lensDrag.moved;
@@ -1378,15 +2455,122 @@ async function start() {
       showCompanion();
     },
     tasksUnpin: () => setTasksPinned(false),
+    afterCampaignReminder: () => {
+      applyMiniSurfaces();
+      broadcast();
+    },
     fitTasks: fitTasksWindow,
+    closeCompare: closeCompareWindow,
     miniState: () => mini.state(),
-    miniCommand: (payload) => mini.command(payload),
+    miniCommand: (payload) => {
+      const result = mini.command(payload);
+      if (payload?.action === 'tasks-click-through') {
+        // Clicking the header gave the overlay host focus. Release it so the
+        // cursor poll can arm body passthrough on the next move.
+        setImmediate(() => overlay.setPassive());
+      }
+      return result;
+    },
     openMini: () => {
       showCompanion();
       if (companionWindow && !companionWindow.isDestroyed()) {
         companionWindow.webContents.send('sarn:mini:open');
       }
     },
+    tradeSearchMeta: async () => {
+      const game = settingsStore.get().gameProfile || 'poe2';
+      const meta = await searchService.loadMeta(game);
+      return { ...meta, league: settingsStore.get().trade?.league || 'Standard' };
+    },
+    tradeSearchLeagues: async () => searchService.leagues(settingsStore.get().gameProfile || 'poe2'),
+    tradeSearchTravel: async ({ token }) => {
+      try {
+        if (!(await hasPoesessid())) {
+          return { ok: false, login: true, message: 'Log in to pathofexile.com first.' };
+        }
+        const result = await searchService.travel({
+          game: settingsStore.get().gameProfile || 'poe2',
+          token
+        });
+        return result;
+      } catch (error) {
+        return { ok: false, message: error.message };
+      }
+    },
+    tradeSearchLogin: () => openTradeLogin(),
+    tradeSearchLogout: () => logoutTradeAccount(),
+    tradeSearchLoginStatus: () => searchService.loginProfile(),
+    marketData: (payload = {}) => getMarketData(app, {
+      game: settingsStore.get().gameProfile || 'poe2',
+      league: settingsStore.get().trade?.league || '',
+      range: payload.range || '12h'
+    }),
+    openMarket: () => openMarketWindow(),
+    openMarketFavorites: () => openMarketFavorites(),
+    closeMarket: () => closeMarketWindow(),
+    closeMarketFavorites: () => closeMarketFavorites(),
+    openRegexBuilder: () => openRegexBuilderWindow(),
+    closeRegexBuilder: () => closeRegexBuilderWindow(),
+    openTrader: () => openSearchWindow(),
+    tradeSearchRun: async (payload = {}) => {
+      try {
+        const game = payload.game || settingsStore.get().gameProfile || 'poe2';
+        const meta = await searchService.loadMeta(game);
+        const body = searchService.buildBody(payload, meta);
+        const result = await searchService.search({
+          game,
+          league: payload.league || settingsStore.get().trade?.league || 'Standard',
+          body,
+          batch: payload.batch,
+          fetch: payload.fetch,
+          cacheDir: path.join(app.getPath('userData'), 'cache')
+        });
+        if (payload.rawFilters || payload.weightStats) {
+          try {
+            fs.appendFileSync(
+              path.join(process.env.APPDATA || '', 'Sarn', 'trade-deep-debug.log'),
+              `${JSON.stringify({
+                at: new Date().toISOString(),
+                game,
+                rawFilters: payload.rawFilters || null,
+                weightStats: payload.weightStats || null,
+                ok: true,
+                total: result.total,
+                listings: result.listings.length
+              })}\n`,
+              'utf8'
+            );
+          } catch {
+            /* diagnostics only */
+          }
+        }
+        return { ok: true, ...result };
+      } catch (error) {
+        return { ok: false, message: error.message };
+      }
+    },
+    tradeSearchMore: (payload = {}) => searchService.searchMore({
+      ...payload,
+      game: payload.game || settingsStore.get().gameProfile || 'poe2',
+      league: payload.league || settingsStore.get().trade?.league || 'Standard',
+      cacheDir: path.join(app.getPath('userData'), 'cache')
+    }),
+    tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),
+    tradeSearchSave: (payload) => searchService.saveSearch(app.getPath('userData'), payload),
+    tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
+    tradeSearchSetCategory: (payload) => searchService.setCategory(app.getPath('userData'), payload),
+    tradeSearchClose: () => closeSearchWindow(),
+    tradeSearchSuggest: (term) => searchService.suggestItems({
+      game: settingsStore.get().gameProfile || 'poe2',
+      userDataDir: app.getPath('userData'),
+      cacheDir: path.join(app.getPath('userData'), 'cache'),
+      term
+    }),
+    tradeSearchIcons: () => searchService.iconChoices({
+      game: settingsStore.get().gameProfile || 'poe2',
+      cacheDir: path.join(app.getPath('userData'), 'cache')
+    }),
+    windowControl,
     regexPaste: (id) => pasteRegex(String(id || '')),
     regexHide: () => closeRegexPalette(),
     onSettingsChanged: () => {
@@ -1425,12 +2609,11 @@ async function start() {
     userDataDir: app.getPath('userData'),
     tail: !SMOKE,
     onChanged: (state) => {
+      applyCampaignMapMode(state);
       if (companionWindow && !companionWindow.isDestroyed()) {
         companionWindow.webContents.send('sarn:campaign:changed', state);
       }
-      if (tasksWindow && !tasksWindow.isDestroyed()) {
-        tasksWindow.webContents.send('sarn:campaign:changed', state);
-      }
+      pushTasksState();
     }
   });
   campaignService.start();
@@ -1448,12 +2631,51 @@ async function start() {
   iconWindow.on('closed', () => {
     iconWindow = null;
   });
+  const iconPos = iconWindow.getBounds();
+  guideToggleWindow = createGuideToggleWindow({
+    preloadPath: PRELOAD,
+    bounds: {
+      x: iconPos.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
+      y: iconPos.y + ICON_SIZE + GUIDE_TOGGLE_GAP
+    }
+  });
+  watchRenderer(guideToggleWindow, 'guide-toggle');
+  guideToggleWindow.on('closed', () => {
+    guideToggleWindow = null;
+  });
+  if (gameRunning) {
+    placeGuideToggle();
+    if (iconWindow.isVisible()) showGuideToggle();
+  }
 
   if (!SMOKE) {
     stopGameWatch = startGameWatch((status) => {
       gameRunning = status.running;
       gameFocused = status.focused;
+      captureFrontActive = Boolean(status.capture);
+      if (status.hwnd) overlay.setGameOwner(status.hwnd);
+      if (status.focused) overlay.reassertGameOwner();
+      // A screenshot/snipping front end deliberately owns the foreground. Do
+      // not treat that as leaving the game and close the search.
+      if (status.capture) {
+        suspendForCapture();
+        return;
+      }
+      if (captureSuspended) resumeAfterCapture();
+      // A search window is pinned: alt-tabbing, clicking the desktop or the game
+      // must not destroy the query/results the user is working with. Close it
+      // with its own X or the trade-search hotkey.
       if (status.focused) externalFocusHold = 0;
+      if (status.focused && !overlay.debugState().hostVisible) overlay.showHost();
+      if (status.focused) {
+        if (guideToggleWindow && !guideToggleWindow.isDestroyed()) {
+          if (iconWindow && iconWindow.isVisible()) showGuideToggle();
+        }
+      }
+      // Another app owns the foreground: immediately stop the fullscreen host
+      // from intercepting desktop/taskbar clicks. Text editing is the one time
+      // Sarn intentionally needs focus.
+      if (!status.focused && !overlay.isKeyboardActive()) overlay.setPassive();
       applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
@@ -1468,12 +2690,8 @@ async function start() {
         capture: Boolean(status.capture),
         profile: settingsStore.get().gameProfile
       });
-      if (status.capture) {
-        suspendForCapture();
-        return;
-      }
-      if (captureSuspended) resumeAfterCapture();
       updateTray(status, { onOpen: showCompanion, onExit: () => app.quit() });
+      if (campaignService) applyCampaignMapMode(campaignService.state());
 
       if (gameRunning && !gameFocused) {
         scheduleGameBlurHide();
@@ -1487,6 +2705,14 @@ async function start() {
           companionWindow.hide();
         }
         if (tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible()) tasksWindow.hide();
+        if (compareWindow && !compareWindow.isDestroyed() && compareWindow.isVisible()) {
+          try {
+            compareWindow.webContents.send('sarn:compare:reset');
+          } catch {
+            /* surface */
+          }
+          compareWindow.hide();
+        }
         if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) priceWindow.hide();
         if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
           regexPaletteWindow.hide();
@@ -1506,6 +2732,7 @@ async function start() {
   }
 
   migrateUnsafeHotkeys();
+  startCursorPoll();
   registerHotkeys();
 
   if (SMOKE) {
@@ -1608,10 +2835,17 @@ async function runSmoke() {
     // A rebind must replace the live global shortcut, not only the saved text.
     const originalHotkey = settingsStore.get().hotkeys.refresh;
     await click(companionWindow, '[data-rebind="refresh"]');
-    await wait(150);
-    await companionWindow.webContents.executeJavaScript(
-      "document.dispatchEvent(new KeyboardEvent('keydown', { key: 'F9', code: 'F9', ctrlKey: true, shiftKey: true, bubbles: true }))"
-    );
+    await wait(250);
+    // Inject through the same global-hook capture handler the real keyboard uses;
+    // a synthetic DOM KeyboardEvent never reaches the uiohook capture path.
+    const { UiohookKey } = require('uiohook-napi');
+    handleCapturedKey({
+      keycode: UiohookKey.F9,
+      ctrlKey: true,
+      shiftKey: true,
+      altKey: false,
+      metaKey: false
+    });
     await wait(500);
     const hotkeyStored = settingsStore.get().hotkeys.refresh === 'Control+Shift+F9';
     const hotkeyRegistered = globalShortcut.isRegistered('Control+Shift+F9');
@@ -1846,4 +3080,3 @@ if (!app.requestSingleInstanceLock()) {
     app.exit(1);
   });
 }
-

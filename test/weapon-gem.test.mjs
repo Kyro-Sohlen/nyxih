@@ -12,10 +12,10 @@ const { uniqueDust } = require('../src/main/trade/dust.js');
 const rebuke = parseItem(fs.readFileSync(path.join(process.cwd(), 'test/fixtures/rebuke-vaal.txt'), 'utf8')).item;
 
 test('trade total DPS excludes chaos; dust counts corruption', () => {
-  assert.equal(rebuke.weapon.dps, 844.7);
-  assert.equal(rebuke.weapon.pdps, 329.2);
-  assert.equal(rebuke.weapon.edps, 515.6);
-  assert.equal(rebuke.weapon.cdps, 161.5);
+  assert.equal(rebuke.weapon.dps, 844.74);
+  assert.equal(rebuke.weapon.pdps, 329.16);
+  assert.equal(rebuke.weapon.edps, 515.58);
+  assert.equal(rebuke.weapon.cdps, 161.46);
   assert.equal(uniqueDust(rebuke).value, 61180);
 });
 

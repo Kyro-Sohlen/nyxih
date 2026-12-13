@@ -2,6 +2,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  height: 100%;
   background: transparent;
   overflow: hidden;
   font-family: var(--font);
@@ -11,11 +12,15 @@ body {
 
 .tasks-shell {
   box-sizing: border-box;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   margin: 0;
   padding: 10px 12px 11px;
   border: none;
   border-radius: 12px;
-  background: #0a0c0f;
+  background: var(--surface-solid);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -52,9 +57,24 @@ body {
 
 .tasks-tools {
   display: flex;
+  align-items: center;
   gap: 1px;
   -webkit-app-region: no-drag;
 }
+
+.tasks-drag {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: move;
+  user-select: none;
+}
+
+.tasks-drag:hover { color: var(--text); }
 
 .tasks-btn {
   width: 22px;
@@ -74,6 +94,12 @@ body {
   border-color: var(--stroke);
 }
 
+.tasks-btn.is-on {
+  color: var(--brass-bright);
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+}
+
 .tasks-list {
   list-style: none;
   margin: 0;
@@ -81,6 +107,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .tasks-item {
@@ -142,3 +170,207 @@ body {
   border-radius: 50%;
   background: var(--brass);
 }
+
+/* Readable pinned guide — closer to PoE Overlay's campaign HUD */
+.tasks-shell {
+  padding: 12px 14px 13px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 38%),
+    var(--surface-solid);
+}
+.tasks-head { align-items: flex-start; gap: 8px; }
+.tasks-title { gap: 2px; }
+#tasks-zone { font-size: 16px; font-weight: 650; line-height: 1.2; }
+#tasks-zone:empty { display: none; }
+.tasks-act { color: var(--muted); font-size: 11px; line-height: 1.2; }
+.tasks-act:empty { display: none; }
+.tasks-title-label { font-size: 9.5px; }
+.tasks-count {
+  margin-left: auto; margin-top: 3px; padding: 2px 6px;
+  border: 1px solid rgba(126, 184, 122, .4); border-radius: 9px;
+  background: rgba(126, 184, 122, .12); color: #9fd19a;
+  font: 600 10.5px var(--mono);
+}
+.tasks-tools { margin-left: 2px; }
+.tasks-list { gap: 9px; padding-top: 3px; }
+.tasks-item {
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.tasks-dot { width: 6px; height: 6px; margin-top: 6px; }
+.tasks-item.is-optional .tasks-dot { opacity: .55; }
+.tasks-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tasks-text { color: var(--text); }
+.tasks-item.is-optional .tasks-text { color: var(--muted); }
+.tasks-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tasks-optional {
+  padding: 0 4px; border: 1px solid var(--stroke); border-radius: 3px;
+  color: var(--faint); font: 9.5px var(--mono); letter-spacing: .05em; text-transform: uppercase;
+}
+.tasks-reward {
+  padding: 0 4px; border: 1px solid rgba(126, 184, 122, .28); border-radius: 3px;
+  background: rgba(126, 184, 122, .08); color: #9fd19a;
+  font: 10px var(--mono);
+}
+.tasks-reward.is-passive { border-color: rgba(176, 148, 96, .45); background: rgba(176, 148, 96, .1); color: var(--brass-bright); }
+.tasks-direction { color: var(--faint); font-size: 10.5px; font-style: italic; }
+.tasks-divider { margin: 5px 0; font-size: 11.5px; }
+.tasks-empty { font-size: 12.5px; }
+
+/* Translucent pinned guide: the shaped host is transparent, so alpha lets the
+   game show through. (No backdrop blur: Chromium cannot blur the game behind a
+   transparent Electron surface; only in-page backdrops.) */
+.tasks-shell {
+  background:
+    radial-gradient(120% 100% at 20% -20%, rgba(255,255,255,.055), transparent 55%),
+    rgba(9, 11, 15, .80);
+  border: 1px solid rgba(255, 255, 255, .075);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* Reward text is informational, not a priority signal. Keep every reward the
+   same neutral style; the OPTIONAL badge remains the only status marker. */
+.tasks-reward,
+.tasks-reward.is-passive {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+}
+.guide-reward,
+.guide-reward.is-passive {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 10.5px/1.4 var(--mono);
+}
+
+.tasks-count { display: none !important; }
+
+/* Permanent reward emphasis: passive = gold, spirit = blue. */
+.tasks-reward.is-passive {
+  color: #ffd166;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 199, 80, .42);
+}
+.tasks-reward.is-spirit {
+  color: #63b8ff;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(80, 160, 255, .4);
+}
+
+/* Post-campaign missed permanent rewards. */
+.tasks-reminder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 209, 102, .34);
+  border-radius: 8px;
+  background: rgba(255, 196, 70, .055);
+}
+.tasks-reminder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffd166;
+  font: 600 10px var(--font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.tasks-reminder p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.tasks-reminder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tasks-reminder-zone {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.tasks-reminder-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.tasks-reminder-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(255, 209, 102, .4);
+  border-radius: 50%;
+  background: rgba(255, 209, 102, .06);
+  color: #ffd166;
+  font: 700 11px/1 var(--font);
+  cursor: pointer;
+}
+.tasks-reminder-check:hover {
+  border-color: #ffd166;
+  background: rgba(255, 209, 102, .16);
+}
+.tasks-reminder-zone-name {
+  color: var(--text);
+  font-weight: 600;
+}
+.tasks-reminder-zone-name em {
+  margin-left: 6px;
+  color: var(--faint);
+  font: 400 9.5px var(--mono);
+  font-style: normal;
+}
+.tasks-reminder-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tasks-reminder-more {
+  color: var(--faint) !important;
+  font-size: 10px !important;
+}
+
+/* Readability pass: the pinned guide is read in motion, so keep it legible. */
+.tasks-title-label { font-size: 10.5px; letter-spacing: .13em; }
+#tasks-zone { font-size: 18px; }
+.tasks-act { font-size: 12px; }
+.tasks-item { font-size: 15px; line-height: 1.45; }
+.tasks-list { gap: 11px; }
+.tasks-optional {
+  padding: 1px 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.tasks-reward,
+.tasks-reward.is-passive,
+.tasks-reward.is-spirit {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.tasks-direction { font-size: 12px; }
+.tasks-divider { font-size: 13px; }
+.tasks-empty { font-size: 13.5px; }
+.tasks-tags { gap: 6px; }
+.tasks-btn { width: 24px; height: 24px; font-size: 13px; }
+.tasks-shell { padding: 13px 15px 14px; }
+.tasks-reminder p,
+.tasks-reminder-zone { font-size: 12px; }
+.tasks-reminder-zone-name em { font-size: 10.5px; }

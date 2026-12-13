@@ -16,6 +16,7 @@ const { OverlayController, OVERLAY_WINDOW_OPTS } = require('electron-overlay-win
 const { EventEmitter } = require('node:events');
 const { disableWindowAnimations } = require('./dwm');
 const { focusOverlay } = require('./focus');
+const clickthrough = require('./clickthrough');
 
 let host = null;
 let hostReady = null;
@@ -24,12 +25,120 @@ let attachedTitle = null;
 let attached = false;
 let interactive = false;
 let hostIgnoringMouse = true;
+let keyboardActive = false;
+let gameOwnerHwnd = '';
+let mousePassthrough = false;
 let focusRestore = null;
 let suppressFocusRestore = false;
 let eventsWired = false;
 const surfaces = new Set();
+let activationClickArmed = false;
+let domMouseCount = 0;
+
+function armActivationClick() {
+  activationClickArmed = true;
+}
+
+function consumeActivationClick() {
+  if (!activationClickArmed) return false;
+  activationClickArmed = false;
+  return true;
+}
 let zCounter = 10;
 let domDragging = false;
+let textFocusActive = false;
+let dragShapeTimer = null;
+let captureGuard = false;
+
+function hostHwndString() {
+  if (!host || host.isDestroyed()) return '';
+  try {
+    return host.getNativeWindowHandle().readBigUInt64LE(0).toString();
+  } catch {
+    return '';
+  }
+}
+
+function applyNativeIgnore(ignore) {
+  const hwnd = hostHwndString();
+  if (hwnd) clickthrough.setIgnore(hwnd, ignore).catch(() => {});
+}
+
+function applyNativeToolWindow() {
+  const hwnd = hostHwndString();
+  if (hwnd) clickthrough.setToolWindow(hwnd).catch(() => {});
+}
+
+function applyGameOwner() {
+  if (!host || host.isDestroyed() || !gameOwnerHwnd) return;
+  const hwnd = hostHwndString();
+  if (!hwnd) return;
+  try {
+    // Normal window layer, owned by the game: above the game, below other apps.
+    host.setAlwaysOnTop(false);
+  } catch {
+    /* host closing */
+  }
+  clickthrough.setOwner(hwnd, gameOwnerHwnd).catch(() => {});
+}
+
+function setGameOwner(hwnd) {
+  const value = String(hwnd || '');
+  if (!value || value === gameOwnerHwnd) return;
+  gameOwnerHwnd = value;
+  applyGameOwner();
+}
+
+function reassertGameOwner() {
+  applyGameOwner();
+}
+
+/**
+ * Native window shape = only visible Sarn surfaces are part of the window.
+ * This is the hard guarantee that the game keeps every pixel outside a panel,
+ * independent of WS_EX_TRANSPARENT quirks after focus transitions.
+ */
+function applyHostShape() {
+  if (!host || host.isDestroyed()) return;
+  // Do not change the shape during a drag/resize. Changing the native window
+  // region mid-gesture drops Chromium's mouse capture; the panel then follows
+  // the pointer for one frame and stops. Normal mouse capture already keeps
+  // delivering move events while the pointer leaves the shaped area.
+  const visible = [...surfaces].filter((surface) => surface.visible && !surface.closed);
+  if (!visible.length) {
+    try {
+      host.hide();
+    } catch {
+      /* host closing */
+    }
+    return;
+  }
+  const rects = visible.map((surface) => {
+    const bounds = toLocal(surface.screenBounds);
+    return {
+      x: Math.max(0, Math.round(bounds.x)),
+      y: Math.max(0, Math.round(bounds.y)),
+      width: Math.max(1, Math.round(bounds.width)),
+      height: Math.max(1, Math.round(bounds.height))
+    };
+  });
+  try {
+    host.setShape(rects);
+    // The shape is the hit-test boundary. Keep the host interactive inside it;
+    // do not toggle click-through per hover/focus transition.
+    hostIgnoringMouse = false;
+    if (mousePassthrough) {
+      host.setIgnoreMouseEvents(true);
+      applyNativeIgnore(true);
+    } else {
+      host.setIgnoreMouseEvents(false);
+      applyNativeIgnore(false);
+    }
+    if (!host.isVisible()) host.showInactive();
+  } catch {
+    /* shape is a safety net; transparent hit-test remains the fallback */
+  }
+}
 
 const TITLE_SCRIPT = `[Console]::OutputEncoding=[Text.Encoding]::UTF8
 $procs = @(Get-Process -Name 'PathOfExile*' -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -notmatch 'Launcher|CrashHandler' })
@@ -110,6 +219,7 @@ function createHost(preloadPath) {
     host = new BrowserWindow({
       ...OVERLAY_WINDOW_OPTS,
       show: false,
+      skipTaskbar: true,
       // Never become the OS foreground; PoE drops to 30 FPS when it loses
       // foreground. Mouse interaction still works; explicit close returns game.
       focusable: false,
@@ -126,11 +236,19 @@ function createHost(preloadPath) {
       }
     });
     host.setSkipTaskbar(true);
+    // electron-overlay-window hides the host on game blur. During Windows
+    // screenshot mode that is exactly a visible reload; suppress only that hide.
+    const nativeHide = host.hide.bind(host);
+    host.hide = () => {
+      if (captureGuard) return;
+      nativeHide();
+    };
     disableWindowAnimations(host.getNativeWindowHandle());
     host.on('closed', () => {
       host = null;
       attached = false;
       hostPageReady = false;
+      mousePassthrough = false;
     });
     host.webContents.on('did-finish-load', () => resolve(host));
     host.loadFile(path.join(__dirname, '..', 'renderer', 'overlay-host.html'));
@@ -140,6 +258,7 @@ function createHost(preloadPath) {
 
 ipcMain.on('sarn:overlay:host-ready', () => {
   hostPageReady = true;
+  host.setSkipTaskbar(true);
   flushSurfaces();
   // The first iframe/parent script can still be settling when the host-ready
   // IPC lands. Replaying surface state is idempotent.
@@ -163,13 +282,40 @@ ipcMain.on('sarn:overlay:surface-bounds', (_event, payload) => {
 
 ipcMain.on('sarn:overlay:dragging', (_event, active) => {
   domDragging = Boolean(active);
+  if (dragShapeTimer) clearTimeout(dragShapeTimer);
+  dragShapeTimer = null;
+  if (domDragging) {
+    // Safety: a missed mouse-up must not leave the full-screen shape active.
+    dragShapeTimer = setTimeout(() => {
+      domDragging = false;
+      dragShapeTimer = null;
+      applyHostShape();
+    }, 10_000);
+    dragShapeTimer.unref?.();
+  }
+  applyHostShape();
 });
 
-ipcMain.on('sarn:overlay:text-focus', () => focusHostForText());
+ipcMain.on('sarn:overlay:text-focus', () => {
+  textFocusActive = true;
+  focusHostForText();
+});
 ipcMain.on('sarn:overlay:text-blur', () => releaseHostFocus());
+ipcMain.on('sarn:overlay:hover', () => hoverInteractive(true));
+ipcMain.on('sarn:overlay:dom-mouse', () => {
+  domMouseCount += 1;
+});
 
 function isDomDragging() {
   return domDragging;
+}
+
+function endDomDrag() {
+  if (!domDragging) return;
+  domDragging = false;
+  if (dragShapeTimer) clearTimeout(dragShapeTimer);
+  dragShapeTimer = null;
+  applyHostShape();
 }
 
 function syncHostBounds() {
@@ -186,6 +332,7 @@ function syncHostBounds() {
   } catch {
     /* host closing */
   }
+  applyHostShape();
 }
 
 function wireEvents() {
@@ -198,10 +345,16 @@ function wireEvents() {
     host.setIgnoreMouseEvents(true);
     host.showInactive();
     flushSurfaces();
+    applyGameOwner();
+    setTimeout(applyGameOwner, 120);
   });
   OverlayController.events.on('focus', () => {
     interactive = false;
     setHostIgnoreMouse(true);
+    // The library re-applies topmost when the game gains focus. Return the host
+    // to normal owned z-order so other apps can cover it again.
+    applyGameOwner();
+    setTimeout(applyGameOwner, 120);
     // Focusing the game demotes a topmost tool window on Windows. The overlay
     // must remain above the game, otherwise its DOM is visible but painted
     // behind the game (the "disappears until I click game" bug).
@@ -218,16 +371,33 @@ function attachToTitle(title) {
   wireEvents();
   try {
     OverlayController.attachByTitle(host, title);
+    // electron-overlay-window hides the whole overlay window on the game's blur
+    // event. That makes every Sarn surface disappear/reappear whenever the user
+    // clicks another monitor or app. Keep the library's focus bookkeeping but
+    // drop its hide handler: Sarn surfaces stay pinned until their own X.
+    OverlayController.events.removeAllListeners('blur');
+    OverlayController.events.on('blur', () => {
+      OverlayController.targetHasFocus = false;
+    });
     // The library hides the whole host when focus leaves. Sarn windows must stay
     // open until an outside click, so replace that handler with a passive state.
     host.removeAllListeners('blur');
     host.on('blur', () => {
       interactive = false;
       setHostIgnoreMouse(true);
+      // Text focus state must not survive the host losing foreground, otherwise
+      // the "outside click" fallback can mistake an Alt-Tab to Explorer for a
+      // swallowed game click and steal focus back to the game.
+      setTimeout(() => {
+        if (host && !host.isDestroyed() && !host.isFocused()) {
+          keyboardActive = false;
+        }
+      }, 80);
     });
     attachedTitle = title;
     attached = true;
     host.setSkipTaskbar(true);
+    applyGameOwner();
     return true;
   } catch (error) {
     console.error('[sarn] overlay attach failed:', error.message);
@@ -241,6 +411,33 @@ function isAttached() {
 
 function isInteractive() {
   return interactive;
+}
+
+function isKeyboardActive() {
+  return keyboardActive;
+}
+
+function isTextFocusActive() {
+  return textFocusActive;
+}
+
+function debugState() {
+  return {
+    attached,
+    surfaces: [...surfaces]
+      .filter((surface) => !surface.closed)
+      .map((surface) => ({
+        name: surface.name,
+        visible: surface.visible,
+        bounds: surface.getBounds()
+      })),
+    interactive,
+    hostIgnoringMouse,
+    keyboardActive,
+    hostFocusable: Boolean(host && !host.isDestroyed() && host.isFocusable()),
+    hostFocused: Boolean(host && !host.isDestroyed() && host.isFocused()),
+    hostVisible: Boolean(host && !host.isDestroyed() && host.isVisible())
+  };
 }
 
 function isOverlayFocused() {
@@ -270,10 +467,36 @@ function repaintHost(delay = 30) {
 
 function setHostIgnoreMouse(ignore, force = false) {
   if (!host || host.isDestroyed()) return;
-  if (!force && hostIgnoringMouse === ignore) return;
-  hostIgnoringMouse = ignore;
+  if (mousePassthrough) {
+    host.setIgnoreMouseEvents(true);
+    applyNativeIgnore(true);
+    return;
+  }
+  // Shape is the authority: inside a visible panel rectangle the host always
+  // accepts the mouse; outside the shape the OS routes to the game.
+  hostIgnoringMouse = false;
   try {
-    host.setIgnoreMouseEvents(ignore);
+    host.setIgnoreMouseEvents(false);
+  } catch {
+    /* host closing */
+  }
+  applyNativeIgnore(false);
+}
+
+/**
+ * True OS-level mouse passthrough, used only for a panel's click-through body.
+ * Normal mode keeps the shaped host interactive; this override lets the game
+ * receive clicks under the panel. The cursor poll restores it when the pointer
+ * leaves the click-through region.
+ */
+function setMousePassthrough(value) {
+  if (!host || host.isDestroyed()) return;
+  mousePassthrough = Boolean(value);
+  try {
+    // forward:false is important: forward:true keeps mouse messages flowing to
+    // Chromium and can swallow the click instead of sending it to the game.
+    host.setIgnoreMouseEvents(Boolean(value));
+    applyNativeIgnore(Boolean(value));
   } catch {
     /* host closing */
   }
@@ -286,19 +509,20 @@ function activateInteractive(force = false) {
   // from a real click/panel open always re-asserts mouse input.
   interactive = true;
   setHostIgnoreMouse(false, force);
-  // Awakened/EE2: assertOverlayActive does work only on the transition. Doing
-  // moveTop/repaint on every mousemove made the regex palette visibly flicker.
-  if (host && !host.isDestroyed() && !host.isFocused()) {
-    OverlayController.activateOverlay();
-  }
+  // Do not activate the overlay here. Mouse interactivity works while the host
+  // stays inactive; calling activateOverlay() steals foreground from PoE.
+  // Keyboard focus is requested separately via focusHostForText().
 }
 
-function hoverInteractive() {
-  if (!attached) return;
-  if (!interactive) {
-    interactive = true;
-    setHostIgnoreMouse(false);
-  }
+function hoverInteractive(force = false) {
+  if (!attached || !host || host.isDestroyed()) return;
+  // The library can hide the host on a focus transition. Showing it while the
+  // cursor is over a real surface makes the first hover restore the UI instead
+  // of leaving invisible-but-present surfaces behind.
+  if (!host.isVisible()) host.showInactive();
+  applyGameOwner();
+  interactive = true;
+  setHostIgnoreMouse(false, force);
 }
 
 function releaseInteractive() {
@@ -318,7 +542,9 @@ function setSuppressFocusRestore(value) {
 
 function focusHostForText() {
   if (!host || host.isDestroyed()) return;
+  keyboardActive = true;
   host.setFocusable(true);
+  host.setSkipTaskbar(true);
   host.show();
   host.moveTop();
   OverlayController.activateOverlay();
@@ -344,27 +570,64 @@ function restoreHostFocusability() {
 
 function releaseHostFocus() {
   if (!host || host.isDestroyed()) return;
+  const hostHadFocus = host.isFocused();
+  const wasKeyboard = keyboardActive;
+  textFocusActive = false;
+  keyboardActive = false;
   interactive = false;
   setHostIgnoreMouse(true);
-  restoreHostFocusability();
+  // A text field made the host focusable and took foreground. When that field
+  // blurs, give foreground back to the game — but only if Sarn still owns it.
+  // If the user clicked another app, hostHadFocus is false and we leave it alone.
+  if (wasKeyboard && hostHadFocus && attached) {
+    try {
+      OverlayController.focusTarget();
+    } catch {
+      /* target closing */
+    }
+  }
 }
 
 function setPassive({ focusGame = false } = {}) {
   if (!attached) return;
+  textFocusActive = false;
+  const hostHadFocus = host && !host.isDestroyed() && host.isFocused();
+  keyboardActive = false;
   interactive = false;
-  setHostIgnoreMouse(true);
-  restoreHostFocusability();
-  if (focusGame) OverlayController.focusTarget();
+  activationClickArmed = true;
+  setHostIgnoreMouse(false);
+  if (focusGame || hostHadFocus) OverlayController.focusTarget();
 }
 
 function releaseToGame() {
   if (!attached) return;
+  keyboardActive = false;
   interactive = false;
-  setHostIgnoreMouse(true);
+  setHostIgnoreMouse(false);
   // This is Awakened's assertGameActive(). Calling Sarn's separate Win32 focus
   // helper here causes the overlay library to treat the host blur as a hide.
   OverlayController.focusTarget();
   restoreHostFocusability();
+}
+
+/**
+ * A click that landed while the host was click-through belongs to the game, not
+ * the DOM. Once a global-hook click proves it was inside Sarn, replay that click
+ * into the host so the first press actually hits the panel button/field.
+ */
+function replayClickAtScreen(screenX, screenY) {
+  if (!host || host.isDestroyed()) return false;
+  try {
+    const bounds = host.getContentBounds();
+    const x = Math.round(screenX - bounds.x);
+    const y = Math.round(screenY - bounds.y);
+    if (x < 0 || y < 0 || x >= bounds.width || y >= bounds.height) return false;
+    host.webContents.sendInputEvent({ type: 'mouseDown', x, y, button: 'left', clickCount: 1 });
+    host.webContents.sendInputEvent({ type: 'mouseUp', x, y, button: 'left', clickCount: 1 });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function reactivate() {
@@ -376,10 +639,20 @@ function hideHost() {
   if (host && !host.isDestroyed()) host.hide();
 }
 
+function setCaptureMode(active) {
+  if (!host || host.isDestroyed()) return;
+  captureGuard = Boolean(active);
+}
+
 function showHost() {
   if (!host || host.isDestroyed()) return;
   host.showInactive();
+  // Shape after showing: applying it while hidden and then showing again could
+  // restore the full-screen window for a frame.
+  applyHostShape();
   host.setSkipTaskbar(true);
+  applyNativeToolWindow();
+  applyGameOwner();
   setHostIgnoreMouse(true);
   hostIgnoringMouse = true;
   repaintHost(20);
@@ -402,6 +675,17 @@ function surfaceAtPoint(x, y, includeIcon = false) {
     }
   }
   return found;
+}
+
+function surfaceByName(name) {
+  return [...surfaces].find((surface) => surface.name === name) || null;
+}
+
+function setSurfaceScreenBounds(name, bounds) {
+  const surface = surfaceByName(name);
+  if (!surface || surface.closed) return null;
+  surface.setBounds(bounds);
+  return surface.getBounds();
 }
 
 function hostWebContentsProxy() {
@@ -478,6 +762,7 @@ class DomSurface extends EventEmitter {
     this.screenBounds.x = next.x;
     this.screenBounds.y = next.y;
     this.send();
+    applyHostShape();
     this.emit('move');
   }
 
@@ -486,12 +771,14 @@ class DomSurface extends EventEmitter {
     this.screenBounds.width = next.width;
     this.screenBounds.height = next.height;
     this.send();
+    applyHostShape();
     this.emit('resized');
   }
 
   setBounds(bounds) {
     this.screenBounds = clampToTarget({ ...this.screenBounds, ...bounds });
     this.send();
+    applyHostShape();
     this.emit('move');
     this.emit('resized');
   }
@@ -504,6 +791,7 @@ class DomSurface extends EventEmitter {
     this.visible = true;
     this.z = ++zCounter;
     this.send();
+    applyHostShape();
     // The host page can still be wiring its listener when the first surface is
     // shown. Replaying visibility is idempotent and prevents a populated iframe
     // from staying display:none.
@@ -522,6 +810,7 @@ class DomSurface extends EventEmitter {
     this.visible = true;
     this.z = ++zCounter;
     this.send();
+    applyHostShape();
     setTimeout(() => {
       if (this.visible && !this.closed) this.send();
     }, 120).unref?.();
@@ -542,6 +831,7 @@ class DomSurface extends EventEmitter {
         /* host gone */
       }
     }
+    applyHostShape();
     releaseInteractive();
     this.emit('hide');
   }
@@ -609,21 +899,34 @@ module.exports = {
   focusHostForText,
   releaseHostFocus,
   isDomDragging,
+  endDomDrag,
   findTargetTitle,
   isAttached,
   isInteractive,
+  isKeyboardActive,
+  isTextFocusActive,
+  debugState,
   isOverlayFocused,
   setPassive,
+  setMousePassthrough,
   releaseToGame,
+  replayClickAtScreen,
   reactivate,
+  hoverInteractive,
   hideHost,
   showHost,
+  setGameOwner,
+  reassertGameOwner,
+  setCaptureMode,
+  stopNativeHitTest: () => clickthrough.stop(),
   setFocusRestore,
   setSuppressFocusRestore,
+  armActivationClick,
+  consumeActivationClick,
+  domMouseCount: () => domMouseCount,
   createSurface,
   surfaceAtPoint,
+  surfaceByName,
+  setSurfaceScreenBounds,
   targetBounds
 };
-
-
-
