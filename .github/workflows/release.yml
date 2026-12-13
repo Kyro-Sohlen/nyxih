@@ -37,4 +37,6 @@ jobs:
           files: |
             dist/Sarn-*-portable.exe
             dist/Sarn-*-setup.exe
+            dist/Sarn-*-setup.exe.blockmap
+            dist/latest.yml
           generate_release_notes: true
