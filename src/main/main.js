@@ -357,6 +357,12 @@ function overlayVisible() {
   );
 }
 
+function sarnPanelsOpen() {
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow].some(
+    (win) => win && !win.isDestroyed() && win.isVisible()
+  );
+}
+
 function pointInWindow(win, event, pad = 0) {
   if (!win || win.isDestroyed() || !win.isVisible()) return false;
   const [x, y] = win.getPosition();
@@ -492,13 +498,16 @@ function clearGameBlurTimer() {
 }
 
 function hideSurfacesForGameBlur() {
-  if (!overlay.isKeyboardActive()) overlay.setPassive();
+  // Keep the host mouse-interactive while a Sarn panel is open. Otherwise the
+  // game-blur event makes the whole DOM overlay click-through for a moment and
+  // Sarn appears to ignore clicks.
+  if (!overlay.isKeyboardActive() && !sarnPanelsOpen()) overlay.setPassive();
   // Another application owns the foreground: drop the always-on-top host so it
   // does not sit over the browser/desktop. Surface visibility is preserved, so
   // the existing game-focus path can showHost() again without rebuilding panels.
   // Keep it while the user is actively using a Sarn surface.
   if (!overlay.isAttached()) return;
-  if (overlay.isKeyboardActive() || sarnWindowFocused()) return;
+  if (overlay.isKeyboardActive() || sarnPanelsOpen() || sarnWindowFocused()) return;
   setGuidePassthrough(false);
   // The host is owned by the game window in normal (non-topmost) z-order, so
   // other apps already cover it when appropriate. Nothing to hide here.
