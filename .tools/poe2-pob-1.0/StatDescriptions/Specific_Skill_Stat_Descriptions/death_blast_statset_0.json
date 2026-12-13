@@ -1,7 +1,0 @@
-{
-  "base_knockback_distance":1,
-  "parent":"skill_stat_descriptions",
-  "1":{
-    "stats":["base_knockback_distance"]
-  }
-}
