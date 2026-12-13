@@ -45,6 +45,18 @@ check(
   'hoverInteractive lacks the interactive fast path'
 );
 check(
+  'drag does not reshape the native window per frame',
+  overlay.includes('shapeSuppressed') &&
+    main.includes('overlay.setShapeSuppressed(true)') &&
+    main.includes('overlay.setShapeSuppressed(false)'),
+  'surface dragging must defer native shape writes until mouse-up'
+);
+check(
+  'normal hover uses the non-forced path',
+  (main.match(/hoverInteractive\(true\)/g) || []).length <= 1,
+  'hover/poll must not force native reasserts on every move'
+);
+check(
   'dialog activation helper exists',
   overlay.includes('function activateHost') && overlay.includes('focusOverlay(hwnd)'),
   'activateHost() must focus the host through the foreground-lock helper'

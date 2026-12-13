@@ -2113,6 +2113,7 @@ function startCursorPoll() {
         lensDrag = null;
         surfaceDrag = null;
         guideTogglePress = false;
+        overlay.setShapeSuppressed(false);
       }).catch(() => {});
     }
     if (!overlay.isAttached() || overlay.isDomDragging()) return;
@@ -2154,7 +2155,7 @@ function startCursorPoll() {
         showGuideToggle();
       }
     setGuidePassthrough(false);
-    if (hit) overlay.hoverInteractive(true);
+    if (hit) overlay.hoverInteractive();
     else if (overlay.isInteractive()) overlay.setPassive();
     const hitName = hit ? hit.name : null;
     if (hitName !== lastPollHit) {
@@ -2290,6 +2291,7 @@ async function start() {
           startY: cursor.y,
           moved: false
         };
+        overlay.setShapeSuppressed(true);
       }
       return;
     }
@@ -2313,6 +2315,7 @@ async function start() {
           startY: cursor.y,
           moved: false
         };
+        overlay.setShapeSuppressed(true);
       }
     }
     const insideWindow = (win, pad = 0) => pointInWindow(win, cursor, pad);
@@ -2365,6 +2368,7 @@ async function start() {
     lensDrag = null;
     surfaceDrag = null;
     guideTogglePress = false;
+    overlay.setShapeSuppressed(false);
     // A click outside every Sarn surface must immediately make the full-screen
     // host click-through, even if no window is currently marked visible. This is
     // the last line of defence against an invisible overlay blocking the desktop.
@@ -2459,7 +2463,7 @@ async function start() {
         setGuidePassthrough(true);
       } else {
         setGuidePassthrough(false);
-        if (hit) overlay.hoverInteractive(true);
+        if (hit) overlay.hoverInteractive();
         else if (overlay.isInteractive()) overlay.setPassive();
       }
     }
@@ -2476,6 +2480,7 @@ async function start() {
     if (surfaceDrag) {
       const wasMoved = surfaceDrag.moved;
       surfaceDrag = null;
+      overlay.setShapeSuppressed(false);
       if (wasMoved) {
         lensDrag = null;
         return;

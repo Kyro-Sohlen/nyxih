@@ -28,6 +28,7 @@ let hostIgnoringMouse = true;
 let keyboardActive = false;
 let gameOwnerHwnd = '';
 let mousePassthrough = false;
+let shapeSuppressed = false;
 let focusRestore = null;
 let suppressFocusRestore = false;
 let eventsWired = false;
@@ -100,6 +101,9 @@ function reassertGameOwner() {
  */
 function applyHostShape() {
   if (!host || host.isDestroyed()) return;
+  // Rewriting the native window region on every drag frame is expensive and
+  // makes dragging visibly lag. Keep the previous region until the gesture ends.
+  if (shapeSuppressed) return;
   // Do not change the shape during a drag/resize. Changing the native window
   // region mid-gesture drops Chromium's mouse capture; the panel then follows
   // the pointer for one frame and stops. Normal mouse capture already keeps
@@ -138,6 +142,13 @@ function applyHostShape() {
   } catch {
     /* shape is a safety net; transparent hit-test remains the fallback */
   }
+}
+
+function setShapeSuppressed(value) {
+  const next = Boolean(value);
+  if (shapeSuppressed === next) return;
+  shapeSuppressed = next;
+  if (!shapeSuppressed) applyHostShape();
 }
 
 const TITLE_SCRIPT = `[Console]::OutputEncoding=[Text.Encoding]::UTF8
@@ -979,6 +990,7 @@ module.exports = {
   showHost,
   setGameOwner,
   reassertGameOwner,
+  setShapeSuppressed,
   setCaptureMode,
   stopNativeHitTest: () => clickthrough.stop(),
   setFocusRestore,

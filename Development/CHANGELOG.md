@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.93.1 - 2026-12-14 - fast dragging
+
+- Surface drags suppress native window-region rewrites until mouse-up instead of reshaping every frame.
+- Normal hover no longer forces native style reasserts.
+- Guarded the native helper call to prevent a fatal dialog if the helper is unavailable.
+
 ## 0.93.0 - 2026-12-14 - overlay input architecture audit
 
 - Researched Awakened PoE Trade and PoE Overlay input/window architecture; documented in docs/OVERLAY-INPUT-AUDIT.md.
@@ -2021,6 +2027,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
