@@ -21,6 +21,7 @@ public class SarnHitTest {
   [DllImport("user32.dll")] public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
   [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+  [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
 }
 "@
 $TRANSPARENT = 0x20
@@ -32,6 +33,11 @@ while ($true) {
   if ($null -eq $line -or $line -eq 'exit') { break }
   $parts = $line.Split(' ')
   if ($parts.Count -lt 3) { continue }
+  if ($parts[0] -eq 'lbutton') {
+    $down = ([SarnHitTest]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0
+    Write-Output ("state " + $(if ($down) { '1' } else { '0' }))
+    continue
+  }
   $hwnd = [IntPtr]([long]$parts[1])
   $ex = [SarnHitTest]::GetWindowLong($hwnd, -20)
   if ($parts[0] -eq 'ignore') {
@@ -76,7 +82,9 @@ function ensureStarted() {
   }
   const lines = readline.createInterface({ input: child.stdout });
   lines.on('line', (line) => {
-    if (line.trim() === 'ok') finish(true);
+    const value = line.trim();
+    if (value === 'ok') finish(true);
+    else if (value.startsWith('state ')) finish(value === 'state 1');
   });
   child.on('error', () => {
     starting = false;
@@ -131,6 +139,10 @@ function setOwner(hwnd, ownerHwnd) {
   return run(`owner ${hwnd} ${ownerHwnd}`);
 }
 
+function leftButtonDown() {
+  return run('lbutton 0 0');
+}
+
 function stop() {
   try {
     if (child && !child.killed) child.stdin.write('exit\n');
@@ -146,4 +158,4 @@ function stop() {
   while (pending.length) finish(false);
 }
 
-module.exports = { setIgnore, setToolWindow, setOwner, stop };
+module.exports = { setIgnore, setToolWindow, setOwner, leftButtonDown, stop };

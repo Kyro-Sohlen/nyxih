@@ -1,0 +1,85 @@
+# Overlay input architecture audit
+
+Audit loop comparing Sarn with the proven overlay models in Awakened PoE Trade
+and PoE Overlay. Each round: research the external implementation, audit Sarn
+against it, fix concrete findings, re-run the mechanical audit.
+
+## External reference models
+
+### Awakened PoE Trade
+
+- One transparent, frameless BrowserWindow attached to the game client rect.
+- Whole-window `setIgnoreMouseEvents` toggle; no per-region native
+  `WS_EX_TRANSPARENT` tricks.
+- Click-through while the game has focus. A global `uiohook-napi` observer sees
+  the press, then the app explicitly enters an **active/interactable** state:
+  mouse input enabled + window focused. Escape/close hands foreground back to
+  the game.
+- No `{ forward: true }`.
+- Window hides whenever the game is not foreground.
+- No global hook in the click path after activation.
+
+### PoE Overlay (Electron community fork)
+
+- One full-desktop transparent frameless BrowserWindow, `focusable:false`,
+  permanently click-through with forwarded mouse moves.
+- Per-element hit testing: `html { pointer-events:none }` plus explicit
+  `.clickable/.interactable` elements; forwarded `mousemove` +
+  `elementFromPoint()` flips `setIgnoreMouseEvents`.
+- Dialogs explicitly call `enableInput(focusable)` / `disableInput()`; closing a
+  dialog focuses the game.
+- Topmost only while the game is active; hidden otherwise.
+- Global hook only for wheel hotkeys, not normal clicks.
+
+## Findings and fixes
+
+### Round 1 — host input state
+
+| Finding | Fix |
+| --- | --- |
+| Every forwarded mousemove re-applied game-window ownership and native ignore styles through the PowerShell helper. Hundreds of native style writes per second raced click hit-testing. | `hoverInteractive()` is transition-gated and no longer re-applies ownership. |
+| Forwarded hover only re-activated when the surface **changed**. After a focus transition passivated the host with the cursor already inside the panel, the panel stayed click-dead. | `overlay-host.js` reasserts `overlayHover()` on every forwarded move (throttled to 40 ms). |
+| Game-focus watcher passivated the host even while a panel was open. | `sarnPanelsOpen()` gates the watcher; added missing `marketWindow` and `regexBuilderWindow`. |
+| Hook gestures classified with the live cursor instead of the event's own coordinates; fast move-to-S clicks were evaluated after the pointer had already left the lens. | Added `hookPointer(event)` using `uiohook` event coordinates converted to DIP. |
+| `targetBounds`/`syncHostBounds` mixed the library's physical-pixel target rect with DIP surface coordinates. | Convert with `screen.screenToDipRect()` exactly like electron-overlay-window. |
+| Guide click-through override survived `setPassive()`, leaving the whole host click-through. | `setPassive()` clears `mousePassthrough`. |
+| The `i` toggle could be clamped on top of the S and was checked before the lens. | Lens is checked first; `i` flips above the lens when there is no room below. |
+| Stale gestures after a dropped mouse-up ate the next click. | Poll watchdog reads the real left-button state through the native helper and clears stale lens/surface/i gestures; outside clicks clear them too. |
+
+### Round 2 — Companion/DOM responsiveness
+
+| Finding | Fix |
+| --- | --- |
+| Mini view rebuilt the whole panel once per second while the timer ran; buttons under the pointer detached before mouseup. | Structural signature comparison + direct `.mini-clock` text patch; no DOM rebuild on clock ticks. |
+| Re-clicking the active nav tab re-rendered the entire view (including duplicate/replayed clicks). | `setView()` is idempotent for the current tab. |
+| Boot awaited `getCampaign()` + `campaignState()` before binding the nav. | Navigation binds and paints first; campaign/tracker load asynchronously. |
+| Library tabs re-rendered unconditionally after an IPC listing refresh. | Only re-render when the listing actually changed. |
+| Dialogs never entered a real interactive state; Sarn relied on synthetic clicks into an unfocused window. | Companion opens with `activateHost()` (focus + foreground-lock helper), and returns foreground to the game on close. |
+
+## Repeatable audit
+
+```powershell
+npm run audit:overlay
+node scripts/audit-source-health.cjs
+npm run test:matrix
+npm run smoke
+```
+
+Current status:
+
+- `npm run audit:overlay` — 17/17 checks pass.
+- Source health — pass.
+- Unit suite — 98/98 pass.
+- Smoke — `SMOKE_OK`, no renderer errors.
+
+## Known remaining limitations
+
+- The area guide's click-through mode still toggles the whole host's native hit
+  test. It is off by default; a future iteration should move the guide to its own
+  always-click-through surface/window.
+- The 110 ms click-replay repair still exists for the case where Path of Exile
+  holds mouse capture while a panel is clicked before activation. Dialog
+  activation now makes this path uncommon.
+- While a dialog is focused for interaction the game is in the background, so
+  Path of Exile applies its background FPS cap. This is the explicit tradeoff
+  used by Awakened/PoE Overlay for reliable dialog input.

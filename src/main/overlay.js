@@ -165,7 +165,17 @@ function findTargetTitle(game) {
 
 function targetBounds() {
   const bounds = OverlayController.targetBounds;
-  if (bounds && bounds.width > 0 && bounds.height > 0) return bounds;
+  if (bounds && bounds.width > 0 && bounds.height > 0) {
+    // electron-overlay-window exposes this as physical pixels on Windows.
+    // Convert to DIP so DOM surface coordinates and Electron's cursor point
+    // share one coordinate space (critical on scaled/secondary monitors).
+    try {
+      if (host && !host.isDestroyed()) return screen.screenToDipRect(host, bounds);
+    } catch {
+      /* fall through to raw bounds */
+    }
+    return bounds;
+  }
   return screen.getPrimaryDisplay().bounds;
 }
 
@@ -220,9 +230,9 @@ function createHost(preloadPath) {
       ...OVERLAY_WINDOW_OPTS,
       show: false,
       skipTaskbar: true,
-      // Never become the OS foreground; PoE drops to 30 FPS when it loses
-      // foreground. Mouse interaction still works; explicit close returns game.
-      focusable: false,
+      // Dialogs need a real interactive state (like Awakened/PoE Overlay) or
+      // Windows keeps routing clicks through the game's mouse capture.
+      focusable: true,
       width: 1280,
       height: 720,
       backgroundColor: '#00000000',
@@ -320,14 +330,24 @@ function endDomDrag() {
 
 function syncHostBounds() {
   if (!host || host.isDestroyed()) return;
-  const bounds = OverlayController.targetBounds;
-  if (!bounds || bounds.width <= 0 || bounds.height <= 0) return;
+  const physical = OverlayController.targetBounds;
+  if (!physical || physical.width <= 0 || physical.height <= 0) return;
   try {
+    // Match the overlay library: convert player-rect physical pixels to DIP, and
+    // do it a second time because focus can move the host to a different DPI.
+    let dip = screen.screenToDipRect(host, physical);
     host.setBounds({
-      x: Math.round(bounds.x),
-      y: Math.round(bounds.y),
-      width: Math.round(bounds.width),
-      height: Math.round(bounds.height)
+      x: Math.round(dip.x),
+      y: Math.round(dip.y),
+      width: Math.round(dip.width),
+      height: Math.round(dip.height)
+    });
+    dip = screen.screenToDipRect(host, physical);
+    host.setBounds({
+      x: Math.round(dip.x),
+      y: Math.round(dip.y),
+      width: Math.round(dip.width),
+      height: Math.round(dip.height)
     });
   } catch {
     /* host closing */
@@ -340,6 +360,7 @@ function wireEvents() {
   eventsWired = true;
   OverlayController.events.on('attach', () => {
     if (!host) return;
+    interactive = false;
     syncHostBounds();
     host.setSkipTaskbar(true);
     host.setIgnoreMouseEvents(true);
@@ -516,13 +537,45 @@ function activateInteractive(force = false) {
 
 function hoverInteractive(force = false) {
   if (!attached || !host || host.isDestroyed()) return;
+  // Called from every forwarded mousemove. Once the host is interactive there
+  // is nothing to re-apply; doing native style/owner writes here queued hundreds
+  // of PowerShell commands per second and made clicks race with hit-test changes.
+  if (!force && interactive && host.isVisible() && !mousePassthrough) return;
   // The library can hide the host on a focus transition. Showing it while the
   // cursor is over a real surface makes the first hover restore the UI instead
   // of leaving invisible-but-present surfaces behind.
   if (!host.isVisible()) host.showInactive();
-  applyGameOwner();
   interactive = true;
   setHostIgnoreMouse(false, force);
+}
+
+/**
+ * Explicitly make the overlay interactive and foreground for a dialog. This is
+ * the proven Awakened/PoE Overlay model: while a dialog is open the game is in
+ * the background and normal DOM mouse events work; closing the dialog returns
+ * foreground to the game.
+ */
+function activateHost() {
+  if (!attached || !host || host.isDestroyed()) return;
+  try {
+    host.setFocusable(true);
+    host.setSkipTaskbar(true);
+    host.show();
+    OverlayController.activateOverlay();
+    const hwnd = hostHwndString();
+    // BrowserWindow.focus() from a background process is rejected by the
+    // Windows foreground lock; use the AttachThreadInput helper as well.
+    if (hwnd) focusOverlay(hwnd).catch(() => {});
+  } catch {
+    /* target/game closing */
+  }
+  interactive = true;
+  setHostIgnoreMouse(false, true);
+  try {
+    host.webContents.focus();
+  } catch {
+    /* host closing */
+  }
 }
 
 function releaseInteractive() {
@@ -595,6 +648,9 @@ function setPassive({ focusGame = false } = {}) {
   keyboardActive = false;
   interactive = false;
   activationClickArmed = true;
+  // An outside click must also cancel a guide click-through override; otherwise
+  // the next click can still fall through the host.
+  mousePassthrough = false;
   setHostIgnoreMouse(false);
   if (focusGame || hostHadFocus) OverlayController.focusTarget();
 }
@@ -675,6 +731,11 @@ function surfaceAtPoint(x, y, includeIcon = false) {
     }
   }
   return found;
+}
+
+function isLeftButtonDown() {
+  if (typeof clickthrough.leftButtonDown !== 'function') return Promise.resolve(false);
+  return clickthrough.leftButtonDown();
 }
 
 function surfaceByName(name) {
@@ -913,6 +974,7 @@ module.exports = {
   replayClickAtScreen,
   reactivate,
   hoverInteractive,
+  activateHost,
   hideHost,
   showHost,
   setGameOwner,
@@ -924,6 +986,7 @@ module.exports = {
   armActivationClick,
   consumeActivationClick,
   domMouseCount: () => domMouseCount,
+  isLeftButtonDown,
   createSurface,
   surfaceAtPoint,
   surfaceByName,

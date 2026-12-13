@@ -8,6 +8,11 @@ function format(ms) {
   return `${hours}:${minutes}:${seconds}`;
 }
 
+export function patchClock(ctx) {
+  const clock = document.getElementById('view-mini')?.querySelector('.mini-clock');
+  if (clock && ctx.mini) clock.textContent = format(ctx.mini.elapsedMs);
+}
+
 function formatDate(value) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleString();

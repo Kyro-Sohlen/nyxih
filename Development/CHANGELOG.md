@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.93.0 - 2026-12-14 - overlay input architecture audit
+
+- Researched Awakened PoE Trade and PoE Overlay input/window architecture; documented in docs/OVERLAY-INPUT-AUDIT.md.
+- Removed per-mousemove native style/ownership churn.
+- Hover reasserts interactivity on the same surface; dialogs enter a real focused interactive state.
+- Hook gestures use low-level event coordinates converted to DIP; DPI target bounds are converted correctly.
+- Mini clock ticks patch text instead of rebuilding the panel; nav view switches are idempotent and boot no longer blocks on campaign data.
+- Added npm run audit:overlay, wired into the release workflow.
+
 ## 0.92.9 - 2026-12-13 - responsive panel clicks
 
 - The game-focus watcher no longer passives the overlay host while a Sarn panel is open.
@@ -2012,6 +2021,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

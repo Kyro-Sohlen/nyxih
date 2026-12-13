@@ -249,14 +249,26 @@ window.addEventListener('mousedown', () => {
 // While click-through is on, Chromium forwards mousemove into this document.
 // Activate as soon as the pointer is over a Sarn surface, before the first click.
 let hoverSurface = null;
+let lastHoverAssert = 0;
+let lastHoverProbe = 0;
 window.addEventListener(
   'mousemove',
   (event) => {
+    const now = performance.now();
+    if (now - lastHoverProbe < 20) return;
+    lastHoverProbe = now;
     const node = document.elementFromPoint(event.clientX, event.clientY);
     const surface = node && node.closest ? node.closest('.sarn-surface') : null;
-    if (surface && surface !== hoverSurface) {
+    if (surface) {
       hoverSurface = surface;
-      window.sarn.overlayHover?.();
+      // Re-assert on every move, not only when the surface changes. A focus
+      // transition can make the host passive while the pointer is already over
+      // the same panel; without this the panel stays click-dead until the
+      // pointer leaves and re-enters.
+      if (now - lastHoverAssert > 40) {
+        lastHoverAssert = now;
+        window.sarn.overlayHover?.();
+      }
     } else if (!surface) {
       hoverSurface = null;
     }

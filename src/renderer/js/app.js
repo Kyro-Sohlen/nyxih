@@ -10,7 +10,8 @@ import {
   renderRuns as renderMiniRuns,
   bindRuns as bindMiniRuns,
   renderCategories as renderMiniCategories,
-  bindCategories as bindMiniCategories
+  bindCategories as bindMiniCategories,
+  patchClock as patchMiniClock
 } from './views/mini.js';
 
 const VIEWS = {
@@ -153,14 +154,20 @@ function applyState(next, { renderView = false } = {}) {
   if (renderView || previousGame !== next.settings.gameProfile) renderActive();
 }
 
-function setView(name, { persist = true } = {}) {
+function setView(name, { persist = true, force = false } = {}) {
   if (ctx.capturing) stopCapture();
   if (ctx.customCapturing) stopCustomCapture();
   if (!panels[name]) name = 'feed';
+  if (!force && ctx.view === name && panels[name].innerHTML.trim()) {
+    // Duplicate click/replay of the current tab: refresh data, don't rebuild DOM.
+    VIEWS[name]?.refresh?.(ctx);
+    return;
+  }
   ctx.view = name;
   ctx.campaignDeleteArm = false;
   renderChrome();
   renderActive();
+  if (name === 'mini') miniLastSignature = miniSignature(ctx.mini || {});
 
   if (persist && ctx.state && ctx.state.settings.ui.lastView !== name) {
     window.sarn.updateSettings({ ui: { lastView: name } }).catch(() => {});
@@ -547,12 +554,19 @@ async function boot() {
   ctx.renderActive = renderActive;
   ctx.miniRunId = null;
   ctx.miniRunPreset = 'all';
-  ctx.campaign = await window.sarn.getCampaign(ctx.state.settings.gameProfile);
-  await loadTracker();
 
   bindChrome();
-  setView('mini', { persist: false });
+  setView('mini', { persist: false, force: true });
   renderChrome();
+
+  // Campaign data is only needed by the feed. Never block navigation on it.
+  Promise.allSettled([
+    window.sarn.getCampaign(ctx.state.settings.gameProfile),
+    loadTracker()
+  ]).then(([campaign]) => {
+    if (campaign.status === 'fulfilled') ctx.campaign = campaign.value;
+    if (ctx.view === 'feed') renderActive();
+  });
 
   // Do not toast startup hotkey conflicts: the previous Sarn instance can still
   // own a shortcut for a moment and the retry clears it. Persistent conflicts
@@ -602,11 +616,47 @@ window.sarn.onHotkeyCaptured((result) => {
   }
 });
 
+let miniLastSignature = null;
+function miniSignature(state) {
+  return JSON.stringify({
+    status: state.status,
+    startedAt: state.startedAt,
+    runName: state.runName,
+    activePresetId: state.activePresetId,
+    runPresetId: state.runPresetId,
+    presets: (state.presets || []).map((item) => item.id),
+    runs: (state.runs || []).map((item) => item.id),
+    guideOn: state.guideOn,
+    timerOn: state.timerOn,
+    mapTimer: state.mapTimer,
+    mapTimerAutoStart: state.mapTimerAutoStart,
+    tasksClickThrough: state.tasksClickThrough,
+    miniError: state.miniError || ''
+  });
+}
+
 window.sarn.onMiniState((next) => {
   ctx.mini = next;
   // Do not rebuild the Start-new dialog under the player's cursor.
   if (ctx.view === 'mini' && ctx.miniDialogOpen) return;
-  if (ctx.view === 'mini' || ctx.view === 'mini-runs') renderActive();
+  if (ctx.view === 'mini') {
+    const signature = miniSignature(next);
+    // The running clock ticks once a second. Patch only the digits; replacing
+    // the whole panel detaches buttons under the pointer and loses clicks.
+    if (signature === miniLastSignature) {
+      patchMiniClock(ctx);
+      return;
+    }
+    miniLastSignature = signature;
+    renderActive();
+    return;
+  }
+  if (ctx.view === 'mini-runs') {
+    const signature = miniSignature(next);
+    if (signature === miniLastSignature) return;
+    miniLastSignature = signature;
+    renderActive();
+  }
 });
 
 window.sarn.onMiniOpen(() => setView('mini'));

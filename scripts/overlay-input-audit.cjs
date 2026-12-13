@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * Static contract audit for Sarn's overlay input/window model.
+ *
+ * These checks encode the failures found while comparing Sarn with Awakened PoE
+ * Trade and PoE Overlay: native state churn on every mouse move, live-cursor
+ * gesture classification, missing dialog interactive state, stale click-through
+ * overrides, and renderer rebuilds that detach buttons mid-click.
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.dirname(__dirname);
+const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8');
+
+const failures = [];
+const checks = [];
+function check(name, condition, detail) {
+  checks.push({ name, ok: Boolean(condition), detail });
+  if (!condition) failures.push(`${name}: ${detail}`);
+}
+
+const overlay = read('src/main/overlay.js');
+const main = read('src/main/main.js');
+const host = read('src/renderer/js/overlay-host.js');
+const app = read('src/renderer/js/app.js');
+const mini = read('src/renderer/js/views/mini.js');
+
+// 1. Native window styles/ownership must not be rewritten from every mousemove.
+const hoverBody = overlay.slice(
+  overlay.indexOf('function hoverInteractive'),
+  overlay.indexOf('function activateHost')
+);
+check(
+  'hover does not reapply native ownership',
+  hoverBody.length > 0 && !hoverBody.includes('applyGameOwner'),
+  'hoverInteractive still calls applyGameOwner()'
+);
+check(
+  'hover is transition-gated',
+  hoverBody.includes('interactive && host.isVisible()'),
+  'hoverInteractive lacks the interactive fast path'
+);
+check(
+  'dialog activation helper exists',
+  overlay.includes('function activateHost') && overlay.includes('focusOverlay(hwnd)'),
+  'activateHost() must focus the host through the foreground-lock helper'
+);
+check(
+  'host is focusable for dialogs',
+  /focusable:\s*true/.test(overlay),
+  'overlay host must be focusable again (see overlay.js createHost)'
+);
+
+// 2. Gestures must be classified from the hook event position.
+check(
+  'hookPointer helper exists',
+  main.includes('function hookPointer'),
+  'missing hookPointer()'
+);
+check(
+  'mousedown uses hook event coordinates',
+  /onMouseDown\(\(event\)[\s\S]{0,900}?const cursor = hookPointer\(event\)/.test(main),
+  'onMouseDown still uses the live cursor'
+);
+check(
+  'mousemove uses hook event coordinates',
+  /onMouseMove\(\(event\)[\s\S]{0,500}?hookPointer\(event\)/.test(main),
+  'onMouseMove still uses the live cursor'
+);
+
+// 3. Click-through override must be cleared when the host is passivated.
+check(
+  'setPassive clears guide passthrough',
+  /function setPassive[\s\S]{0,500}?mousePassthrough = false/.test(overlay),
+  'setPassive() leaves mousePassthrough armed'
+);
+
+// 4. Every full overlay panel must keep the host interactive on game blur.
+const panels = main.slice(main.indexOf('function sarnPanelsOpen'), main.indexOf('function pointInWindow'));
+for (const name of ['marketWindow', 'regexBuilderWindow', 'searchWindow', 'compareWindow']) {
+  check(`sarnPanelsOpen includes ${name}`, panels.includes(name), `${name} missing from sarnPanelsOpen()`);
+}
+
+// 5. Forwarded moves must reassert hover, not only on surface change.
+check(
+  'forwarded mousemove reasserts hover',
+  host.includes('now - lastHoverAssert > 40') && host.includes('window.sarn.overlayHover?.()'),
+  'overlay-host must reassert overlayHover while over a surface'
+);
+
+// 6. Renderer must not rebuild the whole view on timer ticks / duplicate nav.
+check(
+  'mini ticks patch the clock',
+  mini.includes('export function patchClock') && app.includes('patchMiniClock(ctx)'),
+  'Mini timer ticks still rebuild the panel'
+);
+check(
+  'setView is idempotent',
+  /function setView\([^)]*force = false[^)]*\)[\s\S]{0,500}?ctx\.view === name/.test(app),
+  'setView lacks the same-view early-out'
+);
+check(
+  'boot does not block navigation on campaign data',
+  /bindChrome\(\);[\s\S]{0,300}?setView\('mini'/.test(app) &&
+    app.includes('Promise.allSettled'),
+  'boot still awaits campaign/tracker before binding navigation'
+);
+
+// 7. The lens must always beat the little i toggle.
+const lensIndex = main.indexOf('pointInWindow(iconWindow, cursor)');
+const toggleIndex = main.indexOf('pointInWindow(guideToggleWindow, cursor)');
+check(
+  'lens click is checked before the i toggle',
+  lensIndex !== -1 && toggleIndex !== -1 && lensIndex < toggleIndex,
+  'guide toggle is still checked before the lens'
+);
+
+for (const entry of checks) {
+  console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
+}
+if (failures.length) {
+  console.error(`\n${failures.length} overlay input audit failure(s):`);
+  for (const failure of failures) console.error(`- ${failure}`);
+  process.exit(1);
+}
+console.log(`\nOverlay input audit passed (${checks.length} checks).`);

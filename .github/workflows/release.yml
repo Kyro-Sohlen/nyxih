@@ -26,6 +26,9 @@ jobs:
       - name: Validate campaign data
         run: npm run validate:data
 
+      - name: Audit overlay input contract
+        run: npm run audit:overlay
+
       - name: Build portable and installer
         run: npx electron-builder --win portable nsis --publish never
         env:

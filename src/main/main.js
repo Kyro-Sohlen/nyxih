@@ -160,6 +160,7 @@ let lensDrag = null;
 let lastCompanionToggleAt = 0;
 let guideTogglePress = false;
 let surfaceDrag = null;
+let lastButtonProbeAt = 0;
 let hotkeyFailures = [];
 let lastHotkeySignature = null;
 let hotkeyRetryPending = false;
@@ -359,7 +360,7 @@ function overlayVisible() {
 }
 
 function sarnPanelsOpen() {
-  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow].some(
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow, marketWindow, regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -374,6 +375,22 @@ function pointInWindow(win, event, pad = 0) {
     event.y >= y - pad &&
     event.y <= y + height + pad
   );
+}
+
+/**
+ * Use the coordinates from the low-level hook event itself. Querying the live
+ * cursor inside the handler can run after a fast flick has already left the
+ * lens/panel, so the click is classified against the wrong pixel.
+ */
+function hookPointer(event) {
+  if (event && Number.isFinite(event.x) && Number.isFinite(event.y)) {
+    try {
+      return screen.screenToDipPoint({ x: event.x, y: event.y });
+    } catch {
+      return { x: event.x, y: event.y };
+    }
+  }
+  return screen.getCursorScreenPoint();
 }
 
 function setGuidePassthrough(value) {
@@ -480,7 +497,7 @@ function sarnWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, regexBuilderWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -576,9 +593,19 @@ function placeGuideToggle() {
   if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
   if (!iconWindow || iconWindow.isDestroyed()) return;
   const [x, y] = iconWindow.getPosition();
+  const area = screen.getDisplayNearestPoint({ x: x + ICON_SIZE / 2, y: y + ICON_SIZE / 2 }).workArea;
+  let toggleY = y + ICON_SIZE + GUIDE_TOGGLE_GAP;
+  if (toggleY + GUIDE_TOGGLE_SIZE > area.y + area.height - 4) {
+    // Near the bottom of the display, put the i above the S instead of letting
+    // it clamp down onto the lens and steal its clicks.
+    toggleY = y - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE;
+  }
   const next = {
-    x: x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
-    y: y + ICON_SIZE + GUIDE_TOGGLE_GAP,
+    x: Math.max(area.x, Math.min(
+      x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
+      area.x + area.width - GUIDE_TOGGLE_SIZE
+    )),
+    y: Math.max(area.y, Math.min(toggleY, area.y + area.height - GUIDE_TOGGLE_SIZE)),
     width: GUIDE_TOGGLE_SIZE,
     height: GUIDE_TOGGLE_SIZE
   };
@@ -684,7 +711,10 @@ function showCompanion() {
   if (clickThrough) setClickThrough(false, { focus: false });
   externalFocusHold = 0;
   presentCompanion();
-  overlay.reactivate();
+  // Enter the real interactive state for the dialog. Keeping the host
+  // non-focused makes Windows deliver clicks to the game, which is exactly the
+  // delay/swallowed-click class of bugs.
+  overlay.activateHost();
   if (companionWindow && !companionWindow.isDestroyed()) {
     writeHotkeyDebug({
       event: 'companion-show',
@@ -723,7 +753,7 @@ function hideCompanion({ refocusGame = true } = {}) {
   // Click-away used to pass refocusGame:false, but the click can be consumed before
   // Windows gives the game focus, leaving an invisible Sarn window as foreground
   // and the lens hidden forever.
-  if (refocusGame && !SMOKE && gameRunning && !gameFocused) {
+  if (refocusGame && !SMOKE && gameRunning) {
     overlay.releaseToGame();
     gameFocused = true;
     syncLensVisibility();
@@ -2074,6 +2104,17 @@ function startCursorPoll() {
   // surface hit-testing alive: poll the real cursor and reassert the correct
   // click-through state even if the global hook goes stale.
   cursorPollTimer = setInterval(() => {
+    // Low-level mouse-up events can be dropped while a fullscreen game renders.
+    // A stale gesture then eats the next click or keeps dragging a surface.
+    if ((lensDrag || surfaceDrag || guideTogglePress) && Date.now() - lastButtonProbeAt > 200) {
+      lastButtonProbeAt = Date.now();
+      overlay.isLeftButtonDown().then((down) => {
+        if (down) return;
+        lensDrag = null;
+        surfaceDrag = null;
+        guideTogglePress = false;
+      }).catch(() => {});
+    }
     if (!overlay.isAttached() || overlay.isDomDragging()) return;
     if (captureSuspended || captureFrontActive) return;
     if (surfaceDrag) {
@@ -2100,7 +2141,7 @@ function startCursorPoll() {
     // Last-resort focus self-heal: the host must only own foreground while a
     // text field is being edited. If focus is left behind after a blur/missed
     // IPC, release it and give the game foreground back.
-    if (overlay.isOverlayFocused() && !overlay.isTextFocusActive()) {
+    if (overlay.isOverlayFocused() && !overlay.isTextFocusActive() && !sarnPanelsOpen()) {
       overlay.setPassive({ focusGame: true });
       return;
     }
@@ -2228,11 +2269,7 @@ async function start() {
     // The game can hold the mouse capture while focused, so Chromium sees hover
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
-    const cursor = screen.getCursorScreenPoint();
-    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
-      guideTogglePress = true;
-      return;
-    }
+    const cursor = hookPointer(event);
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
@@ -2254,6 +2291,10 @@ async function start() {
           moved: false
         };
       }
+      return;
+    }
+    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
+      guideTogglePress = true;
       return;
     }
     if (guideClickThroughAt(cursor)) {
@@ -2298,6 +2339,9 @@ async function start() {
       const isLeftClick = event.button === 0 || event.button === 1;
       writeOverlayDebug({ event: 'mousedown-inside', wasInteractive, wasFocused, button: event.button });
       externalFocusHold = 0;
+      // A dialog is visible: make Sarn the real interactive window before this
+      // click is dispatched. Otherwise every click starts a game-focus round-trip.
+      if (sarnPanelsOpen() && !overlay.isOverlayFocused()) overlay.activateHost();
       // Hover normally already makes the host mouse-interactive. Assert it
       // without activating the overlay, because activateOverlay can steal the
       // game's foreground.
@@ -2317,6 +2361,10 @@ async function start() {
       return;
     }
     if (event.button === 0 || event.button === 1) writeOverlayDebug({ event: 'mousedown-outside' });
+    // A missed mouse-up from a previous gesture must not eat this click.
+    lensDrag = null;
+    surfaceDrag = null;
+    guideTogglePress = false;
     // A click outside every Sarn surface must immediately make the full-screen
     // host click-through, even if no window is currently marked visible. This is
     // the last line of defence against an invisible overlay blocking the desktop.
@@ -2393,14 +2441,14 @@ async function start() {
     }
   });
 
-  onMouseMove(() => {
+  onMouseMove((event) => {
     if (captureSuspended || captureFrontActive) return;
     if (surfaceDrag) {
-      const cursor = screen.getCursorScreenPoint();
+      const cursor = hookPointer(event);
       updateSurfaceDrag(cursor);
       return;
     }
-    const cursor = screen.getCursorScreenPoint();
+    const cursor = hookPointer(event);
     if (overlay.isDomDragging()) return;
     // Chrome, a folder picker or another external dialog owns the foreground.
     // Do not yank focus back to the game while the user is interacting there.

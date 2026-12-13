@@ -34,8 +34,9 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
   async function refresh(ctx) {
     if (state.items === null || state.busy) return;
     try {
+      const before = JSON.stringify(state.items);
       await reload();
-      if (ctx.view === kind) ctx.render();
+      if (ctx.view === kind && JSON.stringify(state.items) !== before) ctx.render();
     } catch {
       /* keep the last good list */
     }

@@ -1,7 +1,7 @@
 {
   "name": "sarn",
   "productName": "Sarn",
-  "version": "0.92.9",
+  "version": "0.93.0",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
@@ -35,7 +35,8 @@
     "audit:uniques": "node scripts/audit-unique-catalog.mjs",
     "data:update": "node scripts/update-poe-data.mjs",
     "build:installer": "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1",
-    "build:overlay": "node scripts/build-overlay-bundles.mjs"
+    "build:overlay": "node scripts/build-overlay-bundles.mjs",
+    "audit:overlay": "node scripts/overlay-input-audit.cjs"
   },
   "build": {
     "appId": "net.sarn.overlay",
