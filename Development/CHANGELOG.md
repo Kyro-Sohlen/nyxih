@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.92.9 - 2026-12-13 - responsive panel clicks
+
+- The game-focus watcher no longer passives the overlay host while a Sarn panel is open.
+- This removes the multi-second dead time before Companion/menu clicks are delivered.
+
 ## 0.92.8 - 2026-12-13 - forgiving S clicks
 
 - S clicks tolerate up to 12px of movement, so fast clicks and small hand jitter no longer turn into failed drags.
@@ -2007,6 +2012,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

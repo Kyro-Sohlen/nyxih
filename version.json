@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.92.8",
+  "latestAppVersion": "0.92.9",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-13",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.92.8: forgiving S clicks with slight mouse movement and DOM click fallback.",
+  "notes": "Sarn 0.92.9: panel stays mouse-interactive when the game loses foreground, fixing menu click delays.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

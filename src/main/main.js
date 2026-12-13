@@ -2697,7 +2697,9 @@ async function start() {
       // Another app owns the foreground: immediately stop the fullscreen host
       // from intercepting desktop/taskbar clicks. Text editing is the one time
       // Sarn intentionally needs focus.
-      if (!status.focused && !overlay.isKeyboardActive()) overlay.setPassive();
+      if (!status.focused && !overlay.isKeyboardActive() && !sarnPanelsOpen()) {
+        overlay.setPassive();
+      }
       applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
