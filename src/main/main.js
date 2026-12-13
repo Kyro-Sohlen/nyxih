@@ -132,7 +132,6 @@ let iconWindow = null;
 let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
-let lastGameWindowTitle = '';
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
@@ -158,7 +157,6 @@ let regexPaletteWindow = null;
 
 let clickThrough = false;
 let lensDrag = null;
-let lastCompanionToggleAt = 0;
 let guideTogglePress = false;
 let surfaceDrag = null;
 let hotkeyFailures = [];
@@ -359,17 +357,6 @@ function overlayVisible() {
   );
 }
 
-/**
- * Panels that are their own reason to keep the lens around when the game loses
- * foreground. The area guide does not qualify: it should stay over the game, but
- * the S must not float over the desktop/Start menu.
- */
-function panelKeepsLens() {
-  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow].some(
-    (win) => win && !win.isDestroyed() && win.isVisible()
-  );
-}
-
 function pointInWindow(win, event, pad = 0) {
   if (!win || win.isDestroyed() || !win.isVisible()) return false;
   const [x, y] = win.getPosition();
@@ -390,11 +377,6 @@ function setGuidePassthrough(value) {
 
 function guideClickThroughAt(cursor, hit = null) {
   if (!mini.state().tasksClickThrough) return false;
-  // The S and the little i button must always stay clickable, even if the
-  // content-sized guide happens to overlap them.
-  if (pointInWindow(iconWindow, cursor) || pointInWindow(guideToggleWindow, cursor)) {
-    return false;
-  }
   const surface = hit || overlay.surfaceAtPoint(cursor.x, cursor.y, true);
   if (surface) return surface.name === 'tasks';
   // Shaped hit-testing can briefly miss while the pointer is still inside the
@@ -491,7 +473,6 @@ function updateSurfaceDrag(cursor) {
 }
 
 let lensHideTimer = null;
-let overlayAttachTimer = null;
 let gameBlurTimer = null;
 
 function sarnWindowFocused() {
@@ -633,25 +614,12 @@ function toggleMiniGuide() {
 
 function revealLens(force = false) {
   if (captureSuspended) return;
-  if (!force && !gameFocused && !panelKeepsLens()) return;
+  if (!force && (!gameRunning || !gameFocused) && !overlayVisible()) return;
   if (!overlay.debugState().hostVisible) overlay.showHost();
   if (!iconWindow || iconWindow.isDestroyed()) return;
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
-  }
-  // The S is a game control, not a desktop widget. Hiding it when the game
-  // loses foreground also prevents a click-through S over the Start button.
-  if (!gameFocused && !panelKeepsLens() && !SMOKE) {
-    if (delayHide > 0) {
-      lensHideTimer = setTimeout(() => {
-        lensHideTimer = null;
-        if (!gameFocused && !panelKeepsLens()) hideLensNow();
-      }, delayHide);
-    } else {
-      hideLensNow();
-    }
-    return;
   }
   // Companion open/close and game-focus changes call this repeatedly. Repainting
   // an already-visible lens makes it visibly vibrate for one frame.
@@ -674,37 +642,6 @@ function revealLens(force = false) {
   showGuideToggle();
 }
 
-function tryAttachOverlayNow() {
-  if (SMOKE || !gameRunning || overlay.isAttached()) return false;
-  const game = settingsStore.get().gameProfile || 'poe2';
-  const title = lastGameWindowTitle || findOverlayTitle(game);
-  if (!title) {
-    writeHotkeyDebug({ event: 'overlay-attach', ok: false, reason: 'no-title', game });
-    return false;
-  }
-  const ok = attachOverlay(title);
-  writeHotkeyDebug({ event: 'overlay-attach', ok, title, game });
-  if (ok) {
-    syncLensVisibility();
-    applyMiniSurfaces();
-  }
-  return ok;
-}
-
-/**
- * The game's window title can be missing while it launches, and PowerShell title
- * lookup can fail transiently. Retry until the host is actually attached; without
- * this the lens can remain a click-through S over the desktop indefinitely.
- */
-function startOverlayAttachRetry() {
-  if (overlayAttachTimer) return;
-  overlayAttachTimer = setInterval(() => {
-    if (SMOKE || !gameRunning || overlay.isAttached()) return;
-    tryAttachOverlayNow();
-  }, 1000);
-  overlayAttachTimer.unref?.();
-}
-
 /**
  * Hide only when the game is not active and no Sarn surface is open. The short
  * delay absorbs stash/loading focus blips without leaving the S on the desktop.
@@ -716,17 +653,6 @@ function syncLensVisibility({ delayHide = 0 } = {}) {
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
-  }
-  // Never show a click-through S over the desktop. Until the host is attached
-  // to the game, clicks would fall through to whatever is underneath (often the
-  // Windows Start button).
-  if (gameRunning && !overlay.isAttached() && !SMOKE) {
-    hideLensNow();
-    return;
-  }
-  if (!gameFocused && !panelKeepsLens() && !SMOKE) {
-    hideLensNow();
-    return;
   }
   // While a game session is running the lens is the persistent way back in.
   // Closing a panel moves focus to Sarn for a moment; that must never hide the
@@ -1193,9 +1119,6 @@ function moveIcon(position) {
 }
 
 function toggleCompanion() {
-  const now = Date.now();
-  if (now - lastCompanionToggleAt < 350) return;
-  lastCompanionToggleAt = now;
   if (!companionWindow || companionWindow.isDestroyed()) return;
   // With the task panel pinned, the lens toggles between the full panel and the mini.
   if (companionWindow.isVisible()) hideCompanion();
@@ -2299,12 +2222,15 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = screen.getCursorScreenPoint();
+    if (guideClickThroughAt(cursor)) {
+      setGuidePassthrough(true);
+      return;
+    }
     if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
       guideTogglePress = true;
       return;
     }
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
-      writeHotkeyDebug({ event: 'lens-down', cursor });
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
         startX: cursor.x,
@@ -2313,10 +2239,6 @@ async function start() {
         winY,
         moved: false
       };
-      return;
-    }
-    if (guideClickThroughAt(cursor)) {
-      setGuidePassthrough(true);
       return;
     }
     if (event.button === 0 || event.button === 1) {
@@ -2501,7 +2423,6 @@ async function start() {
     if (event.button !== 0 && event.button !== 1) return;
     const moved = lensDrag.moved;
     lensDrag = null;
-    writeHotkeyDebug({ event: 'lens-up', moved });
     if (!moved) toggleCompanion();
   });
 
@@ -2731,7 +2652,6 @@ async function start() {
     stopGameWatch = startGameWatch((status) => {
       gameRunning = status.running;
       gameFocused = status.focused;
-      lastGameWindowTitle = status.title || '';
       captureFrontActive = Boolean(status.capture);
       if (status.hwnd) overlay.setGameOwner(status.hwnd);
       if (status.focused) overlay.reassertGameOwner();
@@ -2759,7 +2679,8 @@ async function start() {
       applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
-        tryAttachOverlayNow();
+        const title = findOverlayTitle(status.game);
+        if (title) attachOverlay(title);
       }
       writeHotkeyDebug({
         event: 'game-focus',
@@ -2812,7 +2733,6 @@ async function start() {
 
   migrateUnsafeHotkeys();
   startCursorPoll();
-  startOverlayAttachRetry();
   registerHotkeys();
 
   if (SMOKE) {

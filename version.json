@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.92.3",
+  "latestAppVersion": "0.92.4",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-13",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.92.3: lens click fallback, lens hides with the game instead of floating over the desktop.",
+  "notes": "Sarn 0.92.4: shipped as loose app files, matching the tested local build.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"
