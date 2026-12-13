@@ -48,13 +48,18 @@ while ($true) {
   if (-not $game -and $runningGames.Count -eq 1) { $game = $runningGames[0] }
   $capture = SarnCapture $focusProc
   $gameHandle = 0
+  $gameTitle = ''
   if ($focusGame) {
     $gameHandle = $handle.ToInt64()
+    $gameTitle = [string]$focusProc.MainWindowTitle
   } elseif ($running) {
     $windowProc = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-    if ($windowProc) { $gameHandle = $windowProc.MainWindowHandle.ToInt64() }
+    if ($windowProc) {
+      $gameHandle = $windowProc.MainWindowHandle.ToInt64()
+      $gameTitle = [string]$windowProc.MainWindowTitle
+    }
   }
-  Write-Output ("{0}|{1}|{2}|{3}|{4}" -f [int]$running, [int]$focused, $game, [int]$capture, $gameHandle)
+  Write-Output ("{0}|{1}|{2}|{3}|{4}|{5}" -f [int]$running, [int]$focused, $game, [int]$capture, $gameHandle, $gameTitle)
   Start-Sleep -Milliseconds 800
 }
 `;
@@ -110,16 +115,17 @@ function startGameWatch(onChange) {
 
     lines = readline.createInterface({ input: child.stdout });
     lines.on('line', (line) => {
-      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])\|(\d*)$/.exec(line.trim());
+      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])\|(\d*)\|(.*)$/.exec(line.trim());
       if (!match) return;
     const state = {
       running: match[1] === '1',
       focused: match[2] === '1',
       game: match[3] || '',
       capture: match[4] === '1',
-      hwnd: match[5] || ''
+      hwnd: match[5] || '',
+      title: match[6] || ''
     };
-    const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}${state.hwnd}`;
+    const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}${state.hwnd}${state.title}`;
       if (key === last) return;
       last = key;
       onChange(state);

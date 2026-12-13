@@ -132,6 +132,7 @@ let iconWindow = null;
 let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
+let lastGameWindowTitle = '';
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
@@ -473,6 +474,7 @@ function updateSurfaceDrag(cursor) {
 }
 
 let lensHideTimer = null;
+let overlayAttachTimer = null;
 let gameBlurTimer = null;
 
 function sarnWindowFocused() {
@@ -642,6 +644,37 @@ function revealLens(force = false) {
   showGuideToggle();
 }
 
+function tryAttachOverlayNow() {
+  if (SMOKE || !gameRunning || overlay.isAttached()) return false;
+  const game = settingsStore.get().gameProfile || 'poe2';
+  const title = lastGameWindowTitle || findOverlayTitle(game);
+  if (!title) {
+    writeHotkeyDebug({ event: 'overlay-attach', ok: false, reason: 'no-title', game });
+    return false;
+  }
+  const ok = attachOverlay(title);
+  writeHotkeyDebug({ event: 'overlay-attach', ok, title, game });
+  if (ok) {
+    syncLensVisibility();
+    applyMiniSurfaces();
+  }
+  return ok;
+}
+
+/**
+ * The game's window title can be missing while it launches, and PowerShell title
+ * lookup can fail transiently. Retry until the host is actually attached; without
+ * this the lens can remain a click-through S over the desktop indefinitely.
+ */
+function startOverlayAttachRetry() {
+  if (overlayAttachTimer) return;
+  overlayAttachTimer = setInterval(() => {
+    if (SMOKE || !gameRunning || overlay.isAttached()) return;
+    tryAttachOverlayNow();
+  }, 1000);
+  overlayAttachTimer.unref?.();
+}
+
 /**
  * Hide only when the game is not active and no Sarn surface is open. The short
  * delay absorbs stash/loading focus blips without leaving the S on the desktop.
@@ -653,6 +686,13 @@ function syncLensVisibility({ delayHide = 0 } = {}) {
   if (lensHideTimer) {
     clearTimeout(lensHideTimer);
     lensHideTimer = null;
+  }
+  // Never show a click-through S over the desktop. Until the host is attached
+  // to the game, clicks would fall through to whatever is underneath (often the
+  // Windows Start button).
+  if (gameRunning && !overlay.isAttached() && !SMOKE) {
+    hideLensNow();
+    return;
   }
   // While a game session is running the lens is the persistent way back in.
   // Closing a panel moves focus to Sarn for a moment; that must never hide the
@@ -2652,6 +2692,7 @@ async function start() {
     stopGameWatch = startGameWatch((status) => {
       gameRunning = status.running;
       gameFocused = status.focused;
+      lastGameWindowTitle = status.title || '';
       captureFrontActive = Boolean(status.capture);
       if (status.hwnd) overlay.setGameOwner(status.hwnd);
       if (status.focused) overlay.reassertGameOwner();
@@ -2679,8 +2720,7 @@ async function start() {
       applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
       if (!overlay.isAttached()) {
-        const title = findOverlayTitle(status.game);
-        if (title) attachOverlay(title);
+        tryAttachOverlayNow();
       }
       writeHotkeyDebug({
         event: 'game-focus',
@@ -2733,6 +2773,7 @@ async function start() {
 
   migrateUnsafeHotkeys();
   startCursorPoll();
+  startOverlayAttachRetry();
   registerHotkeys();
 
   if (SMOKE) {

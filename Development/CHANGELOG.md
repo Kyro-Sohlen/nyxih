@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.92.1 - 2026-12-13 - reliable overlay attach
+
+- Retry attaching the overlay when the game window title is not ready yet (common during game launch).
+- Use the game-watcher's window title directly instead of depending on a separate PowerShell lookup.
+- Hide the S while the overlay is not attached, so it can never sit click-through over the Windows desktop.
+
 ## 0.92.0 — 2026-12-13 — Sarn Mini, pinned guide, game-owned overlay
 
 - Sarn Mini is now the first Companion navigation item and the default page: stopwatch,
@@ -1967,3 +1973,4 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
