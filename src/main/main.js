@@ -378,6 +378,11 @@ function setGuidePassthrough(value) {
 
 function guideClickThroughAt(cursor, hit = null) {
   if (!mini.state().tasksClickThrough) return false;
+  // The S and the little i button must always stay clickable, even if the
+  // content-sized guide happens to overlap them.
+  if (pointInWindow(iconWindow, cursor) || pointInWindow(guideToggleWindow, cursor)) {
+    return false;
+  }
   const surface = hit || overlay.surfaceAtPoint(cursor.x, cursor.y, true);
   if (surface) return surface.name === 'tasks';
   // Shaped hit-testing can briefly miss while the pointer is still inside the
@@ -2262,15 +2267,12 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = screen.getCursorScreenPoint();
-    if (guideClickThroughAt(cursor)) {
-      setGuidePassthrough(true);
-      return;
-    }
     if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
       guideTogglePress = true;
       return;
     }
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
+      writeHotkeyDebug({ event: 'lens-down', cursor });
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
         startX: cursor.x,
@@ -2279,6 +2281,10 @@ async function start() {
         winY,
         moved: false
       };
+      return;
+    }
+    if (guideClickThroughAt(cursor)) {
+      setGuidePassthrough(true);
       return;
     }
     if (event.button === 0 || event.button === 1) {
@@ -2463,6 +2469,7 @@ async function start() {
     if (event.button !== 0 && event.button !== 1) return;
     const moved = lensDrag.moved;
     lensDrag = null;
+    writeHotkeyDebug({ event: 'lens-up', moved });
     if (!moved) toggleCompanion();
   });
 

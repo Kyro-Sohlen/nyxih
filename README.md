@@ -41,7 +41,7 @@ Installed builds check the GitHub releases feed on startup. **Settings → Updat
 whether a newer version exists, downloads it in the background, and offers
 **Restart & update** when it is ready.
 
-## Current architecture (0.92.1)
+## Current architecture (0.92.2)
 
 - **Two completely separate databases:** `data/poe1/db/sarn-poe1.sqlite` and
   `data/poe2/db/sarn-poe2.sqlite`, each with its own engine key, caches and catalogs.
@@ -57,7 +57,7 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.92.1
+## Status: 0.92.2
 
 - Sarn Mini is the first Companion page and the default view: always-on area guide,
   optional map timer, stopwatch, timer categories and saved timers.
@@ -172,4 +172,5 @@ replace files in `%APPDATA%\Sarn\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
 
