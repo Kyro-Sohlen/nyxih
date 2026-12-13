@@ -21,9 +21,11 @@ let overlayEnabled = false;
 let overlayAttached = false;
 
 function initOverlay(preloadPath) {
-  // One transparent host window, like Awakened/PoE Overlay. Separate top-level
-  // panel windows caused every window to composite independently (flicker).
+  // Stable UI path: one normal frameless window per panel, directly hit-tested
+  // by Windows (same model as PoE Overlay II's declared ingame-* windows). The
+  // single full-screen DOM host is retained only as an explicit experiment.
   if (process.argv.includes('--smoke') || process.argv.includes('--no-overlay')) return false;
+  if (!process.argv.includes('--one-dom')) return false;
   overlayEnabled = true;
   overlay.createHost(preloadPath);
   return true;

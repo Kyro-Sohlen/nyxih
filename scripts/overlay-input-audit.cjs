@@ -28,6 +28,16 @@ const main = read('src/main/main.js');
 const host = read('src/renderer/js/overlay-host.js');
 const app = read('src/renderer/js/app.js');
 const mini = read('src/renderer/js/views/mini.js');
+const windowSource = read('src/main/window.js');
+
+// 0. The stable path is one native window per panel. The full-screen DOM host
+//    must stay an explicit experiment.
+check(
+  'native panel windows are the default',
+  windowSource.includes("process.argv.includes('--one-dom')") &&
+    /if \(!process\.argv\.includes\('--one-dom'\)\) return false;/.test(windowSource),
+  'initOverlay must only create the DOM host behind --one-dom'
+);
 
 // 1. Native window styles/ownership must not be rewritten from every mousemove.
 const hoverBody = overlay.slice(

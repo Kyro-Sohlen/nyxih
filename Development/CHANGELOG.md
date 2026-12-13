@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.94.0 - 2026-12-14 - native windows are the stable UI
+
+- Restored one native frameless window per panel as the default (Companion, lens, area guide, timer, trade, market). This matches the working PoE Overlay II model and removes full-screen host hit-testing from normal use.
+- Native Companion and lens dragging verified; guide click-through is applied to the native guide window.
+- The single-DOM host remains available only with --one-dom for experiments.
+
 ## 0.93.1 - 2026-12-14 - fast dragging
 
 - Surface drags suppress native window-region rewrites until mouse-up instead of reshaping every frame.
@@ -2027,6 +2033,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

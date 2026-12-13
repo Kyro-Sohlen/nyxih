@@ -56,6 +56,22 @@ against it, fix concrete findings, re-run the mechanical audit.
 | Library tabs re-rendered unconditionally after an IPC listing refresh. | Only re-render when the listing actually changed. |
 | Dialogs never entered a real interactive state; Sarn relied on synthetic clicks into an unfocused window. | Companion opens with `activateHost()` (focus + foreground-lock helper), and returns foreground to the game on close. |
 
+## Audit rounds
+
+### Round 3 — live PoE Overlay II inspection
+
+The installed `PoE Overlay II Standalone` `app.asar` was unpacked and its live
+windows inspected. Its UIs are **separate declared windows**: `ingame-guide`,
+`ingame-market`, `ingame-trade`, `ingame-evaluate`, `ingame-inspect`, etc. Each
+has its own transparent/click-through/keyboard-focus configuration and is mixed
+into the game by Overwolf's overlay runtime. It is not one full-screen DOM host.
+
+Consequence for Sarn: the stable path is one frameless native BrowserWindow per
+panel (Companion, lens, area guide, timer, trade, market, notes), exactly what
+Sarn already had before the single-DOM experiment. `initOverlay()` now only
+creates the DOM host when `--one-dom` is passed explicitly; the native window
+path is the default.
+
 ## Repeatable audit
 
 ```powershell
@@ -74,12 +90,7 @@ Current status:
 
 ## Known remaining limitations
 
-- The area guide's click-through mode still toggles the whole host's native hit
-  test. It is off by default; a future iteration should move the guide to its own
-  always-click-through surface/window.
-- The 110 ms click-replay repair still exists for the case where Path of Exile
-  holds mouse capture while a panel is clicked before activation. Dialog
-  activation now makes this path uncommon.
-- While a dialog is focused for interaction the game is in the background, so
-  Path of Exile applies its background FPS cap. This is the explicit tradeoff
-  used by Awakened/PoE Overlay for reliable dialog input.
+- Native windows are always-on-top (`screen-saver`); the next iteration should
+  owner them to the game window so normal apps can cover them where they overlap.
+- The single-DOM host code remains for `--one-dom` experiments and is covered by
+  the overlay input audit, but it is not the shipped UI path.

@@ -1101,6 +1101,13 @@ function applyMiniSurfaces() {
   );
   if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
   else hideTasks();
+  if (tasksWindow && !tasksWindow.isDestroyed()) {
+    try {
+      tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough), { forward: true });
+    } catch {
+      /* window closing */
+    }
+  }
   if ((mapMode || state.timerOn) && active) showTimer();
   else hideTimer();
   pushMiniState();
@@ -2115,6 +2122,15 @@ function startCursorPoll() {
         guideTogglePress = false;
         overlay.setShapeSuppressed(false);
       }).catch(() => {});
+    }
+    if (lensDrag && !surfaceDrag) {
+      const cursor = screen.getCursorScreenPoint();
+      const dx = cursor.x - lensDrag.startX;
+      const dy = cursor.y - lensDrag.startY;
+      if (lensDrag.moved || Math.hypot(dx, dy) >= 12) {
+        lensDrag.moved = true;
+        moveIcon({ x: Math.round(lensDrag.winX + dx), y: Math.round(lensDrag.winY + dy) });
+      }
     }
     if (!overlay.isAttached() || overlay.isDomDragging()) return;
     if (captureSuspended || captureFrontActive) return;
