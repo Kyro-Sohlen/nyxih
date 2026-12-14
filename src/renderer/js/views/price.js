@@ -17,6 +17,20 @@ function currency(id) {
   return CURRENCY_LABEL[id] || id || '?';
 }
 
+/** Matrix domains use long labels; map them onto the row badge/colour names. */
+function displayLabel(raw) {
+  const label = String(raw || '').toLowerCase();
+  if (/^corrupted/.test(label)) return 'corrupted';
+  if (label === 'base_implicit') return 'implicit';
+  if (label === 'synthesised_implicit') return 'synthesised';
+  if (label === 'delve_implicit') return 'delve';
+  if (label === 'explicit_prefix') return 'prefix';
+  if (label === 'explicit_suffix') return 'suffix';
+  if (label === 'unique_explicit') return 'unique';
+  if (label === 'socketed_gem_or_rune') return 'support';
+  return label;
+}
+
 function commerceHtml(result, ctx = {}) {
   const found = Number.isFinite(result.total)
     ? `${result.total >= 10000 ? '10,000+' : esc(result.total)} buyable now${result.cached ? ' · cached' : ''}`
@@ -399,8 +413,8 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
            </span>`
       : '';
 
-    const label = String(filter.label || '');
-    const labelClass = /^corrupted/i.test(label) ? 'corrupted' : label;
+    const label = displayLabel(filter.label);
+    const labelClass = label;
     const labelNames = {
       prefix: ['P', 'Prefix'],
       suffix: ['S', 'Suffix'],
@@ -447,14 +461,22 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           .map((part) => `${tierLetter}${part}`)
           .join(' + ')
       : '';
+    const fallbackBadgeClass = labelClass || (filter.fractured ? 'fractured' : filter.implicit ? 'implicit' : 'explicit');
     const tierBadge = tierCode
-      ? `<span class="stat-tier-badge tier-${esc(labelClass || (filter.fractured ? 'fractured' : filter.implicit ? 'implicit' : 'explicit'))} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
-      : '';
+      ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
+      : labelInfo && !['prefix', 'suffix', 'explicit'].includes(labelClass)
+        ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)}" title="${esc(badgeTitle)}">${esc(labelInfo[0])}</span>`
+        : !label && filter.implicit && !filter.property && !filter.pseudo
+          ? `<span class="stat-tier-badge tier-implicit" title="Implicit">I</span>`
+          : '';
     const badges = [
       filter.mercenary === 'skill' ? '<span class="stat-tier" title="Skill">skill</span>' : '',
       filter.mercenary === 'support' ? '<span class="stat-tier" title="Support">support</span>' : '',
       filter.fuzzy
         ? '<span class="stat-tier stat-tier-warn" title="OCR text was fuzzy-matched to this stat. Check the roll.">fuzzy OCR</span>'
+        : '',
+      filter.choice
+        ? '<span class="stat-tier stat-tier-choice" title="Random choice/pool modifier — it can differ between copies and changes the price. Kept ticked by default.">choice</span>'
         : '',
       filter.pseudo
         ? `<span class="stat-tier stat-tier-pseudo" title="Pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} modifiers` : 'not a single affix roll'}. The individual rolls are hidden.">pseudo${filter.pseudoCount > 1 ? ` ×${filter.pseudoCount}` : ''}</span>`
@@ -482,9 +504,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       Number.isFinite(b.max) &&
       b.max > b.min &&
       b.roll >= b.max - Math.max(0.5, Math.abs(b.max) * 0.1);
-    const rowLabel = /^corrupted/i.test(label)
-      ? 'corrupted'
-      : label ||
+    const rowLabel = label ||
         (filter.fractured
           ? 'fractured'
           : filter.implicit
@@ -531,7 +551,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     : '';
   const modifierRows = mainFilters.map(rowHtml).join('');
   const corruptedRows = corruptedFilters.length
-    ? `<div class="stat-list corrupted-mod-list">${corruptedFilters.map(rowHtml).join('')}</div>`
+    ? `<div class="stat-section-label corrupted-section-label">Corrupted implicit</div><div class="stat-list corrupted-mod-list">${corruptedFilters.map(rowHtml).join('')}</div>`
     : '';
   const footerRows = footerFilters.length
     ? `<div class="stat-divider"></div><div class="affix-footer">${footerFilters.map(rowHtml).join('')}</div>`
@@ -561,6 +581,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : '',
     result.reducedFrom
       ? `<span class="chip chip-warn" title="GGG rejects queries with this many filters; the search kept the first ${result.filters.filter((filter) => filter.enabled).length} of ${result.reducedFrom}">reduced</span>`
+      : '',
+    result.uniqueStatsRelaxed
+      ? '<span class="chip chip-warn" title="No listing matched every unique modifier; the search widened to the closest comparable market (dropped rows are unchecked)">stats relaxed</span>'
       : ''
   ]
     .filter(Boolean)
@@ -685,7 +708,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     item.growsInto ? `grows ${item.growsInto}` : '',
     item.mapArea ? `area ${item.mapArea}` : '',
     item.reward ? `reward ${item.reward}` : '',
-    item.corrupted ? 'corrupted' : ''
+    item.twiceCorrupted ? 'twice corrupted' : item.corrupted ? 'corrupted' : ''
   ].filter(Boolean);
 
   // A rare's or magic's name is randomly generated; the base type is the item.

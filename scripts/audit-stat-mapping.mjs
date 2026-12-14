@@ -22,6 +22,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { buildIndex, resolveMod, normalizeText } = require('../src/main/trade/stats.js');
 const { preferLocalStat } = require('../src/main/trade/client.js');
+const { getEngine } = require('../src/main/data/matrix/engine.js');
 const { DatabaseSync } = require('node:sqlite');
 
 const cacheDir = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');
@@ -196,9 +197,63 @@ function auditMatrixDb() {
   }
 }
 
+function auditUniqueVariants() {
+  console.log('\n== PoE1 unique variant metadata ==');
+  const dbFile = path.join(process.cwd(), 'data', 'poe1', 'db', 'nyxih-poe1.sqlite');
+  if (!fs.existsSync(dbFile)) {
+    console.log('SKIP  no PoE1 matrix database');
+    return;
+  }
+  const db = new DatabaseSync(dbFile, { readOnly: true });
+  const ids = db.prepare('SELECT id FROM unique_items ORDER BY id').all().map((row) => row.id);
+  db.close();
+  const engine = getEngine('poe1');
+  let choiceRows = 0;
+  let variableRows = 0;
+  let fixedRows = 0;
+  let multiVariant = 0;
+  let choiceUniques = 0;
+  const bad = [];
+  for (const id of ids) {
+    const details = engine.uniqueDetails(id);
+    if (!details || !details.rows.length) continue;
+    if ((details.rows[0]?.variantCount || 1) > 1) multiVariant += 1;
+    let hasChoice = false;
+    for (const row of details.rows) {
+      if (!Number.isFinite(row.variantCount) || typeof row.choice !== 'boolean' || typeof row.alwaysFixed !== 'boolean') {
+        bad.push(`${details.name}: missing metadata on ${row.text}`);
+        continue;
+      }
+      if (!row.appearsInAll && !row.choice) bad.push(`${details.name}: partial row not marked choice`);
+      if (row.choice) {
+        choiceRows += 1;
+        hasChoice = true;
+      } else if (row.variable) variableRows += 1;
+      else if (row.alwaysFixed) fixedRows += 1;
+    }
+    if (hasChoice) choiceUniques += 1;
+  }
+  check(
+    'every multi-variant unique row is classified as choice vs always-present',
+    bad.length === 0,
+    `${ids.length} uniques · ${multiVariant} multi-variant · ${choiceUniques} with choice rows · ${choiceRows} choice rows · ${variableRows} variable rows · ${fixedRows} fixed rows`
+  );
+  for (const line of bad.slice(0, 8)) note(line);
+  const zana = engine.uniqueDetails(1087);
+  const choiceTexts = new Set((zana?.rows || []).filter((row) => row.choice).map((row) => row.text));
+  check(
+    "Zana's Ingenuity random pool lines are marked as choices",
+    choiceTexts.has('Elemental Resistances cannot be Penetrated') &&
+      choiceTexts.has('Unaffected by Burning Ground') &&
+      choiceTexts.has('20% increased maximum Energy Shield'),
+    `${choiceTexts.size} distinct choice lines`
+  );
+}
+
 auditTradeStats('poe1');
 auditTradeStats('poe2');
 auditMatrixDb();
+auditUniqueVariants();
 
 console.log(`\n${failures ? 'FAIL' : 'PASS'}  stat-handling audit (${failures} failed check${failures === 1 ? '' : 's'})`);
 process.exit(failures ? 1 : 0);

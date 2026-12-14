@@ -1608,6 +1608,9 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
   for (const group of list) {
     group.fractured = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'fractured');
     group.implicitOnly = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'implicit');
+    group.choice = group.mods.some((mod) => Boolean(mod.unique?.choice));
+    group.alwaysFixed = group.mods.length > 0 && group.mods.every((mod) => Boolean(mod.unique?.alwaysFixed));
+    group.variable = group.mods.some((mod) => Boolean(mod.unique?.variable));
     const labels = [...new Set(group.mods.map((mod) => mod.label).filter(Boolean))];
     const types = new Set(group.mods.map((mod) => mod.type));
     const hasCrafted = group.mods.some(
@@ -1723,6 +1726,50 @@ function widenSteps(item, active) {
     if (active.length > 2) steps.push({ margin: 0.7, mods: active.slice(0, -1), rangeMin: false });
   }
   return steps;
+}
+
+/**
+ * Filter-drop ladder for a unique whose full stat query has no listings.
+ * The first fallback keeps every presence/numberless line and every stable
+ * numeric roll, only dropping random choice-pool rolls and relaxing rolls to
+ * their affix bands. The second drops numeric rolls entirely (presence-only)
+ * or, for uniques without presence lines, falls back to the name/base market.
+ * At most two fallback searches are issued.
+ */
+function uniqueRelaxationGroups(groups) {
+  const isPresence = (group) => Boolean(group.presence) || (!group.roll && !group.bounds);
+  const presence = groups.filter(isPresence);
+  const numeric = groups.filter((group) => !isPresence(group));
+  if (!numeric.length) return [];
+  const choiceNumeric = numeric.filter((group) => Boolean(group.choice));
+  const stableNumeric = numeric.filter((group) => !group.choice);
+  const candidates = [];
+  const seen = new Set();
+  const add = (list) => {
+    const ids = new Set(list.map((group) => group.id));
+    // Preserve the item's original reading order in the query.
+    const ordered = groups.filter((group) => ids.has(group.id));
+    const key = ordered.map((group) => group.id).join(',');
+    if (seen.has(key)) return;
+    seen.add(key);
+    candidates.push(ordered);
+  };
+  if (presence.length) {
+    // Keep all presence/choice-pool lines; keep always-present rolls; drop
+    // choice-pool numeric lines (they can totally change between copies).
+    add([...presence, ...stableNumeric]);
+    add(presence);
+  } else if (choiceNumeric.length) {
+    // Numeric-choice unique: relax bands while keeping the choices; if that
+    // fails, keep only the stable rolls.
+    add(numeric);
+    add(stableNumeric.length ? stableNumeric : []);
+  } else {
+    // No choice/pool metadata: relax rolls first, then name/base.
+    add(numeric);
+    add([]);
+  }
+  return candidates;
 }
 
 /* ---------------- search ---------------- */
@@ -2804,6 +2851,29 @@ async function priceCheck({
     if (/^Vestigial\s/i.test(item.baseType || '')) item.variant = 'vestigial';
     else if (/^Foulborn\s/i.test(item.baseType || '')) item.variant = 'foulborn';
   }
+  // Per-mod unique metadata: whether this row is a random choice/pool option,
+  // an always-present fixed line, or a roll that varies on every copy. The
+  // matrix knows all variants of a unique, so a 0-variable row like Zana's
+  // "20% increased maximum Energy Shield" is still marked as a choice.
+  const uniqueRowMeta = new Map();
+  if (item.rarity === 'unique' && Array.isArray(matrixRecognition?.unique?.rows)) {
+    for (const row of matrixRecognition.unique.rows) {
+      const key = normalizeStat(row.text);
+      if (!key) continue;
+      const entry = uniqueRowMeta.get(key) || {
+        choice: false,
+        alwaysFixed: true,
+        variable: false,
+        appearsInAll: true,
+        variantCount: row.variantCount || 1
+      };
+      entry.choice = entry.choice || Boolean(row.choice);
+      entry.alwaysFixed = entry.alwaysFixed && Boolean(row.alwaysFixed);
+      entry.variable = entry.variable || Boolean(row.variable);
+      entry.appearsInAll = entry.appearsInAll && Boolean(row.appearsInAll);
+      uniqueRowMeta.set(key, entry);
+    }
+  }
   for (const mod of item.mods || []) {
     const domains = game === 'poe1' ? poeDb.classifyText(mod.text) : [];
     if (domains.length) mod.domains = domains;
@@ -2847,6 +2917,18 @@ async function priceCheck({
       domains[0] !== 'unique_explicit'
     ) {
       mod.label = domains[0];
+    }
+    const meta = uniqueRowMeta.get(normalizeStat(mod.text));
+    if (meta) mod.unique = meta;
+  }
+  // Corrupted items replace their base implicit with corruption outcomes. When
+  // the clipboard has no advanced headers, the parser cannot tell those apart;
+  // any PoE1 implicit that is not the base implicit is a corruption implicit.
+  if (game === 'poe1' && item.corrupted) {
+    for (const mod of item.mods || []) {
+      if (mod.type !== 'implicit' || /^corrupted/i.test(String(mod.label || ''))) continue;
+      if (baseImplicitText && baseImplicitKey(mod.text) === baseImplicitText) continue;
+      mod.label = 'corrupted';
     }
   }
   const dust = game === 'poe1' && item.rarity === 'unique' ? uniqueDust(item) : null;
@@ -2935,29 +3017,11 @@ async function priceCheck({
   // only meaningful lines, so skip the affix pipeline entirely for it.
   const fixedConditionalUnique =
     game === 'poe1' &&
-    ((matrixRecognition?.selectedUnique && matrixRecognition.unique?.fixed === true) ||
-      (item.rarity === 'unique' &&
-        item.mods.length > 0 &&
-        item.mods.some((mod) => mod.condition) &&
-        item.mods.every((mod) => !mod.bounds && !(Array.isArray(mod.parts) && mod.parts.length > 1))));
+    item.rarity === 'unique' &&
+    item.mods.length > 0 &&
+    item.mods.some((mod) => mod.condition) &&
+    item.mods.every((mod) => !mod.bounds && !(Array.isArray(mod.parts) && mod.parts.length > 1));
   if (fixedConditionalUnique) item.fixedMods = true;
-
-  // A unique mod that never varies is always present on every copy. Keep it
-  // visible as a read-only line instead of pretending it is a selectable filter.
-  const fixedUnique = new Set();
-  if (item.rarity === 'unique' && Array.isArray(matrixRecognition?.unique?.rows)) {
-    const states = new Map();
-    for (const row of matrixRecognition.unique.rows) {
-      const key = normalizeStat(row.text);
-      if (!key) continue;
-      const list = states.get(key) || [];
-      list.push(Boolean(row.variable));
-      states.set(key, list);
-    }
-    for (const [key, list] of states) {
-      if (list.every((variable) => variable === false)) fixedUnique.add(key);
-    }
-  }
 
   // OCR-only fuzzy matching is restricted to templates that can actually spawn
   // on this base. Clipboard items never use the fuzzy fallback.
@@ -3153,34 +3217,16 @@ async function priceCheck({
   // Wombgift, for example); its explicit rolls are what the market prices.
   const grownBase = item.rarity === 'normal' && item.mods.some((mod) => mod.type === 'explicit');
   const rolledMap = isMap && item.mods.some((mod) => mod.type === 'explicit');
-  const defaultIds =
+  let defaultIds =
     enabledIds === undefined
       ? item.rarity === 'unique'
-        ? (() => {
-            // Every resolved unique modifier is a real GGG stat, but only
-            // variable or well-rolled ones are worth filtering by default.
-            const auto = (group) => {
-              if (/\bstun\b/i.test(String(group.text || ''))) return false;
-              if (group.bounds) {
-                const max = Number(group.bounds.max);
-                const roll = Number(group.roll);
-                if (Number.isFinite(max) && Number.isFinite(roll) && max !== 0) {
-                  return roll >= Math.abs(max) * 0.7;
-                }
-                return true;
-              }
-              // Range-less stats include choice variables (a granted skill,
-              // an aura, a mode). Fixed unique lines stay unchecked.
-              return !fixedUnique.has(normalizeStat(group.text));
-            };
-            const ids = grouped.filter(auto).map((group) => group.id);
-            for (const group of grouped) {
-              if (group.mods.some((mod) => mod.label === 'corrupted') && !ids.includes(group.id)) {
-                ids.unshift(group.id);
-              }
-            }
-            return [...new Set(ids)];
-          })()
+        ? // Every resolved unique modifier is searchable and can define the
+          // price: numberless presence lines ("Elemental Resistances cannot be
+          // Penetrated"), choice-pool lines (Zana's Ingenuity), fixed lines and
+          // corruption implicits all matter. Marking all of them by default is
+          // safer than guessing which fixed row is actually a random variant;
+          // users can untick rows they don't care about.
+          grouped.map((group) => group.id)
         : item.rarity === 'rare' || viscera || grownBase || rolledMap
           ? (() => {
               const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
@@ -3209,6 +3255,14 @@ async function priceCheck({
             })()
           : []
       : enabledIds;
+  // Corruption implicits are part of the item's identity even on magic/rare/map
+  // items; keep them ticked regardless of the normal rarity defaults.
+  if (enabledIds === undefined) {
+    const corruptedIds = grouped
+      .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
+      .map((group) => group.id);
+    defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
+  }
   // Support gems follow their skill in the clipboard when it prints links, but the
   // order is not guaranteed; never drop a support from the query because its skill
   // is unticked — the user's ticks are the truth.
@@ -3239,8 +3293,35 @@ async function priceCheck({
         (game === 'poe2' && skillEnabled && Array.isArray(item.grantedSkills) && item.grantedSkills.length > 0)
       : Boolean(exactBase);
   const category = item.rarity === 'unique' ? null : categoryFor(item.itemClass, item.visceraSlot, game);
-  const searchOptions = { exactBase: useExactBase, fracturedOnly, corruptedOnly, nonCorruptedOnly, game };
+  const corruptImplicitGroups = grouped.filter((group) =>
+    group.mods.some((mod) => /^corrupted/i.test(String(mod.label || '')))
+  );
+  // Only require Twice Corrupted when every corruption implicit is being
+  // filtered; ticking one implicit should still find single-corrupted copies
+  // (and double-corrupted copies that carry that same implicit).
+  const twiceCorruptedOnly =
+    item.twiceCorrupted &&
+    corruptImplicitGroups.length > 0 &&
+    corruptImplicitGroups.every((group) => defaultIds.includes(group.id));
+  const searchOptions = {
+    exactBase: useExactBase,
+    fracturedOnly,
+    corruptedOnly,
+    nonCorruptedOnly,
+    twiceCorruptedOnly,
+    game
+  };
   const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
+  const groupSpecsFor = (groups, { margin = attempt.margin, rangeMin = attempt.rangeMin } = {}) =>
+    groups.map((group) => {
+      const min = groupMin(group, item, mins, margin, rangeMin);
+      const max = Number.isFinite(maxs[group.id]) ? Math.round(maxs[group.id]) : null;
+      // Timeless jewels are identified by their seed; a range would mix outcomes.
+      if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
+        return { id: group.id, min: group.roll, max: group.roll };
+      }
+      return { id: group.id, min, max, negated: Boolean(group.negated) };
+    });
   const specs = [
     ...(Number.isFinite(mins['misc.ilvl'])
       ? [{ id: 'misc.ilvl', min: Math.round(mins['misc.ilvl']), max: Number.isFinite(maxs['misc.ilvl']) ? Math.round(maxs['misc.ilvl']) : null }]
@@ -3266,15 +3347,7 @@ async function priceCheck({
     ...propertyRows
       .filter((row) => row.enabled)
       .map((row) => ({ id: row.id, min: row.min, max: row.max })),
-    ...attempt.mods.map((group) => {
-      const min = groupMin(group, item, mins, attempt.margin, attempt.rangeMin);
-      const max = Number.isFinite(maxs[group.id]) ? Math.round(maxs[group.id]) : null;
-      // Timeless jewels are identified by their seed; a range would mix outcomes.
-      if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
-        return { id: group.id, min: group.roll, max: group.roll };
-      }
-      return { id: group.id, min, max, negated: Boolean(group.negated) };
-    })
+    ...groupSpecsFor(attempt.mods)
   ];
 
   // Built before the search so a rate-limited check still shows the item and its
@@ -3306,6 +3379,9 @@ async function priceCheck({
         negated: Boolean(group.negated),
         fuzzy: Boolean(group.fuzzy),
         presence: Boolean(group.presence),
+        choice: Boolean(group.choice),
+        alwaysFixed: Boolean(group.alwaysFixed),
+        variable: Boolean(group.variable),
         pseudo: group.pseudo,
         pseudoCount: group.pseudo ? group.mods.length : 0,
         implicit: group.heist ? false : group.mods.every((mod) => mod.type === 'implicit'),
@@ -3419,6 +3495,8 @@ async function priceCheck({
     game === 'poe1' && (item.variant === 'foulborn' || item.variant === 'vestigial')
       ? []
       : specs;
+  let uniqueStatsRelaxed = false;
+  let complexityReducedFrom = null;
   let search;
   try {
     search = await runSearch(item, appliedSpecs, league, category, searchOptions);
@@ -3445,6 +3523,7 @@ async function priceCheck({
         }
       }
       if (!search) throw error;
+      complexityReducedFrom = specs.length;
     } else if (item.rarity === 'unique') {
       // A bad/unknown stat filter can make GGG return 502, and the same happens
       // transiently while GGG restarts a realm. Retry the authoritative
@@ -3453,6 +3532,7 @@ async function priceCheck({
         try {
           search = await runSearch(item, [], league, category, searchOptions);
           appliedSpecs = [];
+          uniqueStatsRelaxed = true;
         } catch (retryError) {
           if (retryError.code === 'rate-limited') return rateLimitPreview(retryError);
           if (attempt === 1) throw error;
@@ -3503,18 +3583,32 @@ async function priceCheck({
   }
 
   // A unique's printed rolls can resolve to filters that exclude every current
-  // listing (bad local/global mapping, new mods, or a rare variant). The name is
-  // still authoritative, so fall back to the name/base market rather than zero.
+  // listing (a rare choice-pool combination, bad local/global mapping, new mods,
+  // or an unusually high roll). The matrix tells us which rows are random
+  // choice-pool options (they can change completely between copies) versus
+  // always-present rolls. Keep every presence line and stable roll (at affix
+  // band minimums), drop choice-pool numeric rows, and issue at most two
+  // fallback searches; never silently jump to a cheap name/base market while a
+  // price-defining presence line exists.
   if ((search.total || 0) === 0 && item.rarity === 'unique' && appliedSpecs.length) {
-    try {
-      const withoutStats = await runSearch(item, [], league, category, searchOptions);
-      if ((withoutStats.total || 0) > 0) {
-        search = withoutStats;
-        appliedSpecs = [];
+    for (const groups of uniqueRelaxationGroups(attempt.mods)) {
+      const altSpecs = groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
+      try {
+        onProgress('unique-relax', { kept: groups.map((group) => group.id), dropped: attempt.mods.length - groups.length });
+        const alt = await runSearch(item, altSpecs, league, category, searchOptions);
+        onProgress('unique-relax-result', { kept: groups.map((group) => group.id), total: alt.total ?? null });
+        if ((alt.total || 0) > 0) {
+          search = alt;
+          appliedSpecs = altSpecs;
+          uniqueStatsRelaxed = true;
+          complexityReducedFrom = null;
+          break;
+        }
+      } catch (error) {
+        if (error.code === 'rate-limited') return rateLimitPreview(error);
+        // A single bad stat id must not stop the ladder from reaching the base
+        // market; keep trying the next candidate.
       }
-    } catch (error) {
-      if (error.code === 'rate-limited') return rateLimitPreview(error);
-      throw error;
     }
   }
 
@@ -3595,7 +3689,7 @@ async function priceCheck({
     listingLimit: limit,
     canLoadMore: (search.result || []).length > limit && limit < LISTING_MAX,
     nextListingCount: Math.min(FETCH_BATCH, LISTING_MAX - limit),
-    reducedFrom: appliedSpecs.length < specs.length ? specs.length : null,
+    reducedFrom: complexityReducedFrom,
     statusOption: 'available',
     offlineFallback,
     exactBase: useExactBase,
@@ -3611,6 +3705,7 @@ async function priceCheck({
     relaxed: chosen.margin < 0.9,
     mapRelaxed,
     mapRollsRelaxed,
+    uniqueStatsRelaxed,
     widenLevel: level,
     canWiden,
     statsCount: stats.count
@@ -3748,6 +3843,7 @@ module.exports = {
   propertyFilterRows,
   mapListing,
   widenSteps,
+  uniqueRelaxationGroups,
   probeScopes,
   groupFilters,
   groupMin,

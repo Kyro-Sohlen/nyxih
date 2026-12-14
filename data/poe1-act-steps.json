@@ -247,6 +247,19 @@
     ]
   },
   {
+    "act": 1,
+    "zone": "The Fetid Pool",
+    "steps": [
+      {
+        "title": "Clear the Fetid Pool for the Dripping Dead (optional side area)",
+        "direction": "Side path off The Coast — follow the shoreline west and enter the Fetid Pool",
+        "rewardText": "2 respec points",
+        "bossTip": "Dripping Dead — slow melee undead; keep moving and avoid its slam",
+        "essential": false
+      }
+    ]
+  },
+  {
     "act": 2,
     "zone": "The Southern Forest",
     "steps": [
@@ -520,6 +533,32 @@
     ]
   },
   {
+    "act": 2,
+    "zone": "The Crypt Level 2",
+    "steps": [
+      {
+        "title": "Find the Golden Hand for Yeena (Through Sacred Ground)",
+        "direction": "Descend through The Crypt Level 1 to the Level 2 exit",
+        "rewardText": "1 skill point · 2 respec points",
+        "bossTip": "Archbishop Geofri the Abashed — cold/lightning caster; close the gap or break line of sight",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 2,
+    "zone": "The Dread Thicket",
+    "steps": [
+      {
+        "title": "Optional side area — explore for waypoint progress and loot",
+        "direction": "Side exit from The Riverways",
+        "rewardText": "",
+        "bossTip": "",
+        "essential": false
+      }
+    ]
+  },
+  {
     "act": 3,
     "zone": "The City of Sarn",
     "steps": [
@@ -780,6 +819,32 @@
     ]
   },
   {
+    "act": 3,
+    "zone": "The Archives",
+    "steps": [
+      {
+        "title": "Find the four Golden Pages for Siosa",
+        "direction": "From The Library, search the Archives side rooms for the Golden Pages",
+        "rewardText": "Siosa quest progress and gem rewards",
+        "bossTip": "",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 3,
+    "zone": "The Aspirants' Plaza",
+    "steps": [
+      {
+        "title": "Complete the Labyrinth trials in the Plaza",
+        "direction": "Enter from The Sarn Encampment — the Plaza connects to the trials and the Labyrinth",
+        "rewardText": "Lord's Labyrinth access (Normal, Cruel, Merciless)",
+        "bossTip": "Finish all three trials; Izaro waits inside the Labyrinth",
+        "essential": true
+      }
+    ]
+  },
+  {
     "act": 4,
     "zone": "The Aqueduct",
     "steps": [
@@ -970,6 +1035,19 @@
         "direction": "Follow the path upward to Highgate",
         "rewardText": "Proceed to Act 5",
         "bossTip": "",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 4,
+    "zone": "The Black Core",
+    "steps": [
+      {
+        "title": "Defeat Malachai (The Eternal Nightmare)",
+        "direction": "Through The Belly of the Beast Level 2",
+        "rewardText": "Act 5 access",
+        "bossTip": "Malachai — avoid blood projectiles and slams; bring a movement skill and portals",
         "essential": true
       }
     ]
@@ -1797,6 +1875,58 @@
     ]
   },
   {
+    "act": 8,
+    "zone": "The Hidden Underbelly",
+    "steps": [
+      {
+        "title": "Optional side area — explore for waypoint progress and loot",
+        "direction": "Side entrance off The Bath House",
+        "rewardText": "",
+        "bossTip": "",
+        "essential": false
+      }
+    ]
+  },
+  {
+    "act": 8,
+    "zone": "The Solaris Concourse",
+    "steps": [
+      {
+        "title": "Cross the Solaris Concourse toward the Solaris Temple",
+        "direction": "Follow the concourse east; grab the waypoint",
+        "rewardText": "Waypoint",
+        "bossTip": "",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 8,
+    "zone": "The Grand Promenade",
+    "steps": [
+      {
+        "title": "Cross the Grand Promenade to the Lunaris Concourse",
+        "direction": "Follow the promenade; pick up the waypoint on the way",
+        "rewardText": "Waypoint",
+        "bossTip": "",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 8,
+    "zone": "The Lunaris Concourse",
+    "steps": [
+      {
+        "title": "Enter the Lunaris Temple",
+        "direction": "Follow the concourse to the temple entrance",
+        "rewardText": "Waypoint",
+        "bossTip": "",
+        "essential": true
+      }
+    ]
+  },
+  {
     "act": 9,
     "zone": "The Blood Aqueduct",
     "steps": [
@@ -1948,6 +2078,19 @@
         "direction": "",
         "rewardText": "Proceed to Act 10",
         "bossTip": "Depraved Trinity - fight each separately then together. Each uses their signature abilities. Focus one at a time.",
+        "essential": true
+      }
+    ]
+  },
+  {
+    "act": 9,
+    "zone": "The Boiling Lake",
+    "steps": [
+      {
+        "title": "Collect Basilisk Acid for the Recurring Nightmare quest",
+        "direction": "Reach the Boiling Lake from The Refinery and defeat the Basilisk",
+        "rewardText": "Basilisk Acid",
+        "bossTip": "Basilisk — poison and chaos damage; keep chaos resistance up and dodge the breath",
         "essential": true
       }
     ]

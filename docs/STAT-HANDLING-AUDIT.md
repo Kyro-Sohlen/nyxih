@@ -126,6 +126,21 @@ expects `{id: "explicit.stat_123", value: {option: 2}}`; price queries sent the
 - `mapListing()` + real API response: mapped the live Charged Dirk listing with
   all seven mods and derived the same local/global filters as the manual query.
 
+### 8. Unique mods, choice-pool stats and corruption (0.98.0 follow-up)
+
+The PoE1 testing pass exposed two gaps that the local/global audit did not
+cover: unique filters were skipping numberless/fixed rows (including
+price-defining random-pool lines like Zana's Ingenuity's "Elemental Resistances
+cannot be Penetrated"), and corruption metadata was not reflected in default
+selection or twice-corrupted queries. Unique items now tick every resolved mod,
+and the matrix's variant metadata classifies random choice/pool rows for the
+price-aware fallback (keep presence + stable rolls, drop choice numeric rows,
+at most two fallback searches). Corruption implicits get an explicit `C`
+badge/section and single/double-corrupt queries use `corrupted` +
+`twice_corrupted` correctly. A live Covens check of Zana's Ingenuity with both
+presence mods found 5 listings (30–85 div). Details, sources and live checks are
+in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md).
+
 ## Tests
 
 `test/listing-trade.test.mjs` (12 tests) covers:
@@ -138,8 +153,9 @@ expects `{id: "explicit.stat_123", value: {option: 2}}`; price queries sent the
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (112 tests), `npm run audit:overlay`
-(60 checks), overlay smoke (source + installed).
+Regression suites: `npm run test:matrix` (132 tests; unique/corrupt and PoE1
+companion/regex coverage added), `npm run audit:overlay` (65 checks), overlay
+smoke (source + installed).
 
 ## Residual limits
 
@@ -163,3 +179,4 @@ Regression suites: `npm run test:matrix` (112 tests), `npm run audit:overlay`
   [forum thread](https://www.pathofexile.com/forum/view-thread/3721495),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3926562).
 - Official trade search request format: [PoEDB API notes](https://poedb.tw/us/API:Trade).
+

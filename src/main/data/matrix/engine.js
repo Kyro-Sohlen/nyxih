@@ -711,17 +711,43 @@ class MatrixEngine {
       )
       .get(uniqueId);
     if (!unique) return null;
-    const rows = this.db
+    const variantCount =
+      this.db.prepare('SELECT COUNT(*) AS c FROM unique_variants WHERE unique_id = ?').get(uniqueId)?.c || 1;
+    const rawRows = this.db
       .prepare(
-        `SELECT text, normalized, implicit, condition, min_value, max_value, variable
+        `SELECT text, normalized, implicit, condition, min_value, max_value, variable,
+                variant_id, variant_tag, parts_json
          FROM unique_mods WHERE unique_id = ? ORDER BY id`
       )
       .all(uniqueId);
+    // A row is a random choice/pool modifier when it is only present on some
+    // variants of the unique (e.g. Zana's Ingenuity's 20 random pool lines).
+    // Such a row can be `variable = 0` within its own variant yet still be a
+    // price-defining difference between copies.
+    const variantSets = new Map();
+    for (const row of rawRows) {
+      const key = `${row.normalized || ''}|${row.condition || ''}|${row.parts_json || ''}`;
+      const set = variantSets.get(key) || new Set();
+      set.add(row.variant_id ?? 0);
+      variantSets.set(key, set);
+    }
+    const rows = rawRows.map((row) => {
+      const key = `${row.normalized || ''}|${row.condition || ''}|${row.parts_json || ''}`;
+      const appearsInAll = (variantSets.get(key)?.size || 0) >= variantCount;
+      return {
+        ...row,
+        variantCount,
+        appearsInAll,
+        choice: variantCount > 1 && !appearsInAll,
+        alwaysFixed: appearsInAll && !row.variable,
+        variable: Boolean(row.variable)
+      };
+    });
     return {
       id: unique.id,
       name: unique.name,
       base: unique.base_name,
-      fixed: rows.length > 0 && rows.every((row) => !row.variable),
+      fixed: rows.length > 0 && rows.every((row) => row.alwaysFixed),
       rows: rows.map((row) => ({ ...row }))
     };
   }

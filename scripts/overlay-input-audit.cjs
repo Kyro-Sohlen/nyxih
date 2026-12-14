@@ -425,6 +425,89 @@ check(
     read('src/renderer/regex-palette.html').includes('./styles/tokens.css'),
   'settings save must broadcast state; mini regex palette must use theme tokens'
 );
+check(
+  'uniques mark all resolved stats and widen price-aware when a combo is absent',
+  read('src/main/trade/client.js').includes('grouped.map((group) => group.id)') &&
+    !read('src/main/trade/client.js').includes('fixedUnique') &&
+    read('src/main/trade/client.js').includes('function uniqueRelaxationGroups') &&
+    read('src/main/trade/client.js').includes('uniqueStatsRelaxed = true') &&
+    read('src/main/trade/client.js').includes('stableNumeric') &&
+    read('src/main/data/matrix/engine.js').includes('choice: variantCount > 1') &&
+    read('src/main/trade/item-parser.js').includes('unaffected') &&
+    read('src/renderer/js/views/price.js').includes('stats relaxed') &&
+    read('src/renderer/js/views/price.js').includes('stat-tier-choice'),
+  'unique filters must include numberless/choice-pool lines, classify variants and preserve them when widening'
+);
+check(
+  'corruption states are labelled, auto-ticked and queried correctly',
+  read('src/main/trade/client.js').includes("mod.label = 'corrupted'") &&
+    read('src/main/trade/client.js').includes('twiceCorruptedOnly') &&
+    read('src/main/trade/query.js').includes('twice_corrupted = { option: \'false\' }') &&
+    read('src/renderer/js/views/price.js').includes('Corrupted implicit') &&
+    read('src/renderer/js/views/price.js').includes('function displayLabel') &&
+    read('src/renderer/js/views/price.js').includes('twice corrupted'),
+  'corrupt implicits need C/I badges, a section, default ticks and single/twice query semantics'
+);
+check(
+  'PoE1 map regex uses current Map (Tier N), correct thresholds and Atlas Drops',
+  read('src/renderer/js/regex-core.js').includes("base: 'Map \\\\(Tier'") &&
+    read('src/renderer/js/regex-core.js').includes('Monster Pack Size: \\\\+') &&
+    read('src/renderer/js/regex-core.js').includes('Item Rarity: \\\\+') &&
+    read('src/renderer/js/regex-core.js').includes('Atlas Drops|Item Quantity') &&
+    read('src/renderer/js/regex-core.js').includes('rarity: ${') &&
+    read('src/renderer/js/regex-builder-window.js').includes('POE1_CATEGORIES') &&
+    read('src/renderer/js/regex-builder-window.js').includes('id="rb-game-label"') === false &&
+    read('src/renderer/regex-builder.html').includes('id="rb-game-label"') &&
+    read('test/poe1-regex.test.mjs').includes('100%+ rolls'),
+  'PoE1 maps must not use Waystone/old two-digit thresholds or bare Map'
+);
+check(
+  'PoE1 companion has per-game progress, live log discovery and map timer detection',
+  read('src/main/game/campaign-store.js').includes('migrateLegacyStore') &&
+    read('src/main/game/service.js').includes('migrateLegacyStore(') &&
+    read('src/main/game/service.js').includes('campaign-progress-') === false &&
+    read('src/main/game/campaign-store.js').includes('campaign-progress-') &&
+    read('src/main/main.js').includes('ensureGameLogPath') &&
+    read('src/main/settings.js').includes('pickNewestFile') &&
+    read('src/main/game-watch.js').includes('gamePath') &&
+    read('src/main/game/map-zone.js').includes('UNIQUE_MAP_NAMES') &&
+    read('src/main/main.js').includes("name: zoneName") &&
+    read('src/main/data/campaigns.js').includes("['poe1-act-steps.json', 'poe1-area-guide.json']"),
+  'PoE1 guide/timer must not share PoE2 characters, tail a stale log or miss map entry'
+);
+check(
+  'PoE1 guide covers all zones with directions, rewards and boss tips',
+  (() => {
+    const campaign = JSON.parse(read('data/poe1-campaign.json'));
+    const guide = JSON.parse(read('data/poe1-act-steps.json'));
+    const norm = (value) =>
+      String(value || '')
+        .toLowerCase()
+        .replace(/\((?:town|return)\)/gi, ' ')
+        .replace(/^return to\s+/, '')
+        .replace(/^the\s+/, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    const by = new Map();
+    for (const entry of guide) {
+      const key = `${entry.act}|${norm(entry.zone)}`;
+      if (!by.has(key)) by.set(key, []);
+      by.get(key).push(...entry.steps);
+    }
+    let missing = 0;
+    for (const [index, act] of campaign.acts.entries()) {
+      const n = Number(String(act.id || '').replace(/^act/i, '')) || index + 1;
+      for (const zone of act.zones) if (!by.get(`${n}|${norm(zone.name)}`)?.length) missing += 1;
+    }
+    const steps = guide.flatMap((entry) => entry.steps);
+    return (
+      missing === 0 &&
+      steps.filter((step) => step.bossTip).length >= 40 &&
+      steps.filter((step) => step.rewardText).length >= 100
+    );
+  })(),
+  'every PoE1 zone needs a guide step and the rich tip data must be the used guide'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

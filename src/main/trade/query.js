@@ -35,6 +35,7 @@ function buildQuery(
     fracturedOnly = false,
     corruptedOnly = false,
     nonCorruptedOnly = false,
+    twiceCorruptedOnly = null,
     mapBonuses = true,
     game = 'poe1'
   } = {}
@@ -177,7 +178,14 @@ function buildQuery(
       misc.corrupted = { option: 'false' };
     } else if (corruptedOnly) {
       misc.corrupted = { option: 'true' };
-      if (item.twiceCorrupted) misc.twice_corrupted = { option: 'true' };
+      // Twice-corrupted is a consequence of selecting both corruption implicits,
+      // not a blanket requirement. Requiring it when only one implicit is ticked
+      // (or none) hides every single-corrupted copy that matches the selected
+      // implicit; callers pass twiceCorruptedOnly only when every corruption
+      // implicit is actually being filtered.
+      const requireTwice = twiceCorruptedOnly === null ? Boolean(item.twiceCorrupted) : Boolean(twiceCorruptedOnly);
+      if (requireTwice) misc.twice_corrupted = { option: 'true' };
+      else if (!item.twiceCorrupted) misc.twice_corrupted = { option: 'false' };
     }
   }
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.98.0 - 2026-12-14 - PoE1 companion, map regex and unique pricing
+
+### PoE1 companion guide + map timer
+- Campaign progress is now stored per game (`campaign-progress-poe1/2.json`), with a one-time migration from the shared legacy store; a PoE2 character can no longer drive the PoE1 guide.
+- Client.txt resolution prefers the running game's own install path, probes the newest existing log across Steam/standalone installs, and re-checks when the game is detected — no more tailing a stale log.
+- Map entry switches to the timer by area name even when the tracked character level is stale; the timer shows and saves the **map name**. Unknown unique maps and endgame areas are covered.
+- The guide now uses the rich PoE1 step data (51 boss tips, 140 rewards, 132 directions) and covers all 159 zones (11 missing side zones added). After-campaign checklist and map hints include 3.30 advice (Atlas Drops, Thorns/no-regen, resistance/spell suppression).
+- Fixed a PoE1 map-tab detection gap where map headers could highlight while maps stayed dim; Regex Builder hints to click the map class sub-tab again or use a regular dump tab.
+
+### Unique and corruption pricing
+- **All resolved unique mods are ticked by default**, including numberless random-pool lines such as Zana's Ingenuity's "Elemental Resistances cannot be Penetrated" and "Unaffected by Burning Ground". The parser no longer drops `unaffected`/`avoid`/`thorns` style lines.
+- Unique mods are classified from every variant in the matrix: random **choice/pool** rows (which can change completely between copies), always-present rolls, and fixed lines. Choice rows get a `choice` badge and stay ticked.
+- Offline unique audit covers 1,326 PoE1 uniques (772 multi-variant, 694 with random choice rows); every variant-mod row is classified choice/variable/fixed.
+- When a unique's exact query returns nothing, Nyxih issues **at most two** fallback searches: first keeps every presence line and always-present roll at affix-band minimums while dropping choice-pool numeric rows; second narrows to presence-only. It never silently falls back to the cheap name/base market while a price-defining presence line exists. Dropped rows show unchecked with a `stats relaxed` chip.
+- Corruption implicits are auto-ticked, labelled with a `C` badge in a dedicated **Corrupted implicit** section, and the header marks **twice corrupted**.
+- **Twice Corrupted** is only required when both corruption implicits are selected; ticking one searches all corrupted copies carrying that implicit. Single-corrupted items exclude double-corrupted copies (`corrupted=true` + `twice_corrupted=false`).
+
+### PoE1 map regex
+- Regex Builder now follows the game profile. PoE1 gets a **Maps** category using current `Map (Tier N)` base matching (not bare "Map" or PoE2 "Waystone"), `\ +`-escaped whole-value thresholds (100%+ rolls handled), `rarity: rare`, and **Atlas Drops** (legacy Item Quantity still matches).
+- PoE1-specific hint covers current map format, the Map Stash lazy/stale quirk and hiding mods with `!` in Extra text (e.g. `!thorns|cannot regen`).
+- Research/write-up: `docs/POE1-OVERLAY-AUDIT.md`.
+
+### Tests
+- 20 new tests (`test/poe1-companion`, `test/poe1-pricing`, `test/poe1-regex`); suite 132/132. Overlay audit 65/65.
 ## 0.97.3 - 2026-12-14 - stat handling audit
 
 - **Open in trade** now resolves weapon Accuracy/Attack Speed as `(Local)` stats and leaves numberless implicits without min/max 0. Live check: the Charged Dirk query returns the exact listing (`PantyPastrami#6568`); the old query returned 0.
@@ -2208,8 +2232,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 

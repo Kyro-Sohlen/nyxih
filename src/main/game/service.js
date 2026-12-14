@@ -6,10 +6,10 @@
  * path changes.
  */
 
-const path = require('node:path');
 const campaigns = require('../data/campaigns');
 const { CampaignTracker } = require('./campaign-tracker');
 const { ClientLogWatcher } = require('./log-watcher');
+const { migrateLegacyStore } = require('./campaign-store');
 
 function createCampaignService({ settings, userDataDir, onChanged, tail = true }) {
   let tracker = null;
@@ -62,8 +62,18 @@ function createCampaignService({ settings, userDataDir, onChanged, tail = true }
       return;
     }
 
+    // Each game has its own progress store: a PoE2 character must never become
+    // the active character of the PoE1 guide (and vice versa).
+    const otherGame = s.gameProfile === 'poe2' ? 'poe1' : 'poe2';
+    const otherCampaign = campaigns.load(otherGame);
+    const migrated = migrateLegacyStore({
+      userDataDir,
+      game: s.gameProfile,
+      campaign: loaded.data,
+      campaignOther: otherCampaign?.ok ? otherCampaign.data : null
+    });
     tracker = new CampaignTracker({
-      storePath: path.join(userDataDir, 'campaign-progress.json'),
+      storePath: migrated.path,
       campaign: loaded.data
     });
     tracker.onChange = notify;

@@ -15,6 +15,7 @@ const { loadStats } = require('./trade/stats');
 const { loadItems } = require('./trade/items-data');
 const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
+const { isMapZone } = require('./game/map-zone');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
 const clickthrough = require('./clickthrough');
@@ -371,6 +372,31 @@ function adoptDetectedGame(game) {
   if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) closePrice();
   broadcast();
   writeHotkeyDebug({ event: 'game-profile-auto', game });
+}
+
+/**
+ * The running game's own install folder is the authoritative Client.txt
+ * location. Probing known paths can tail a stale log from a second install;
+ * when the process path is available, prefer its logs/Client.txt.
+ */
+function ensureGameLogPath(game, gamePath) {
+  if (!gamePath) return false;
+  let candidate = '';
+  try {
+    candidate = path.join(path.dirname(String(gamePath)), 'logs', 'Client.txt');
+    if (!fs.existsSync(candidate)) return false;
+  } catch {
+    return false;
+  }
+  const current = settingsStore.get();
+  if (current.gameProfile !== game) return false;
+  if (current.clientLogPath && path.resolve(current.clientLogPath).toLowerCase() === path.resolve(candidate).toLowerCase()) {
+    return false;
+  }
+  settingsStore.update({ clientLogPath: candidate });
+  campaignService?.restartIfNeeded();
+  writeHotkeyDebug({ event: 'game-log-auto', game, path: candidate });
+  return true;
 }
 
 function reportRendererError(payload) {
@@ -1418,14 +1444,6 @@ function miniPanelActive() {
   );
 }
 
-function isMapZone(campaignState) {
-  const zone = campaignState?.zone;
-  if (!zone || zone.known !== false || !zone.name) return false;
-  if (/hideout|atlas|realmgate|sanctum|trial of|arena/i.test(zone.name)) return false;
-  const level = Number(campaignState?.character?.level);
-  return !Number.isFinite(level) || level >= 60;
-}
-
 function endMapRun() {
   if (mapTimerRun && mini.state().status === 'running') mini.saveRun();
   mapTimerRun = false;
@@ -1468,7 +1486,7 @@ function applyCampaignMapMode(campaignState) {
     if (!state.timerOn) mapTimerWasAutoShown = true;
     if (state.mapTimerAutoStart) {
       if (state.status === 'running' || state.status === 'paused') endMapRun();
-      mini.startNew({ presetId: 'maps', panel: true });
+      mini.startNew({ presetId: 'maps', panel: true, name: zoneName });
       mapTimerRun = true;
     } else {
       if (!state.timerOn) mini.setTimer(true);
@@ -2679,7 +2697,7 @@ async function start() {
     ) {
       if (!state.timerOn) mapTimerWasAutoShown = true;
       mapTimerRun = true;
-      mini.startNew({ presetId: 'maps', panel: true });
+      mini.startNew({ presetId: 'maps', panel: true, name: lastMapZone || undefined });
     }
     applyMiniSurfaces();
     broadcast();
@@ -3205,7 +3223,10 @@ async function start() {
         overlay.setPassive();
       }
       applyMiniSurfaces();
-      if (status.game) adoptDetectedGame(status.game);
+      if (status.game) {
+        adoptDetectedGame(status.game);
+        ensureGameLogPath(status.game, status.gamePath);
+      }
       if (overlayHostEnabled && !overlay.isAttached()) {
         const title = findOverlayTitle(status.game);
         if (title) attachOverlay(title);

@@ -1488,6 +1488,11 @@
   border-color: rgba(224, 164, 76, 0.4);
 }
 
+.stat-tier-choice {
+  color: #e5c07b;
+  border-color: rgba(229, 192, 123, 0.42);
+}
+
 .stat-tier-eldritch {
   color: #e28a6d;
   border-color: rgba(226, 138, 109, 0.45);
@@ -3153,3 +3158,6 @@
   margin: 0 0 8px;
   object-fit: contain;
 }
+
+/* Corrupted implicit group is separated and explicitly labelled. */
+.corrupted-section-label { color: #b0d8e8; }

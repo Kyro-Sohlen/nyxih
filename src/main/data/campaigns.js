@@ -21,7 +21,9 @@ const GAME_FILES = {
 };
 
 const GUIDE_FILES = {
-  poe1: ['poe1-area-guide.json', 'poe1-act-steps.json']
+  // act-steps carries directions, rewards and boss tips; area-guide is the
+  // fallback prose set. Prefer the richer guide (it used to be shadowed).
+  poe1: ['poe1-act-steps.json', 'poe1-area-guide.json']
 };
 
 function normalizeZone(value) {

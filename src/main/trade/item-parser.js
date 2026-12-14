@@ -25,7 +25,7 @@ const poeDb = require('../data/poe-db');
 // Benevolence flask line). Flavour text is excluded by requiring modifier-ish
 // words rather than a digit.
 const NUMBERLESS_MOD =
-  /\b(cannot|can not|immune|ignores?|apply|applies|linked|non-unique|utility|you use|reach|always|never|grants?|counts as|treated as|instead|no |all |enemies|enemy|skills?|attacks?|spells?|projectiles?|movement|aura|curse|charges?|flasks?|totems?|minions?|trigger|maximum|minimum)\b/i;
+  /\b(cannot|can not|unaffected|avoid|avoids|immune|ignores?|apply|applies|linked|non-unique|utility|you use|reach|always|never|grants?|counts as|treated as|instead|no |all |enemies|enemy|monsters?|skills?|attacks?|spells?|projectiles?|chained|reflects?|suppress\w*|steals?|leech\w*|penetrat\w*|block\w*|movement|aura|curse|charges?|flasks?|totems?|minions?|trigger|maximum|minimum|resistances?)\b/i;
 
 const METADATA = [
   /^Item Class:/i,

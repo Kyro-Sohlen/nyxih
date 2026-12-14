@@ -48,13 +48,18 @@ while ($true) {
   if (-not $game -and $runningGames.Count -eq 1) { $game = $runningGames[0] }
   $capture = NyxihCapture $focusProc
   $gameHandle = 0
+  $gamePath = ''
   if ($focusGame) {
     $gameHandle = $handle.ToInt64()
+    try { $gamePath = [string]$focusProc.Path } catch { }
   } elseif ($running) {
     $windowProc = $procs | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
-    if ($windowProc) { $gameHandle = $windowProc.MainWindowHandle.ToInt64() }
+    if ($windowProc) {
+      $gameHandle = $windowProc.MainWindowHandle.ToInt64()
+      try { $gamePath = [string]$windowProc.Path } catch { }
+    }
   }
-  Write-Output ("{0}|{1}|{2}|{3}|{4}" -f [int]$running, [int]$focused, $game, [int]$capture, $gameHandle)
+  Write-Output ("{0}|{1}|{2}|{3}|{4}|{5}" -f [int]$running, [int]$focused, $game, [int]$capture, $gameHandle, $gamePath)
   Start-Sleep -Milliseconds 800
 }
 `;
@@ -110,16 +115,17 @@ function startGameWatch(onChange) {
 
     lines = readline.createInterface({ input: child.stdout });
     lines.on('line', (line) => {
-      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])\|(\d*)$/.exec(line.trim());
+      const match = /^([01])\|([01])\|(poe1|poe2)?\|([01])\|(\d*)\|?(.*)$/.exec(line.trim());
       if (!match) return;
-    const state = {
-      running: match[1] === '1',
-      focused: match[2] === '1',
-      game: match[3] || '',
-      capture: match[4] === '1',
-      hwnd: match[5] || ''
-    };
-    const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}${state.hwnd}`;
+      const state = {
+        running: match[1] === '1',
+        focused: match[2] === '1',
+        game: match[3] || '',
+        capture: match[4] === '1',
+        hwnd: match[5] || '',
+        gamePath: match[6] || ''
+      };
+      const key = `${Number(state.running)}${Number(state.focused)}${state.game}${Number(state.capture)}${state.hwnd}${state.gamePath}`;
       if (key === last) return;
       last = key;
       onChange(state);

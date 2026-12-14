@@ -70,7 +70,7 @@ function nextAreaBlock(nextZone) {
     </div>`;
 }
 
-function areaCard(tracker) {
+function areaCard(tracker, gameProfile) {
   const active = tracker.character;
   const zone = tracker.zone;
   const areaName = (zone && zone.name) || tracker.pendingZone || 'Waiting for an area…';
@@ -104,7 +104,11 @@ function areaCard(tracker) {
   } else if (hideout) {
     body = `<p class="guide-hint">Home sweet home. Stash, vendors and portals are all here.</p>`;
   } else if (map) {
-    body = `<p class="guide-hint">You are mapping. Campaign guidance is hidden here.</p>`;
+    body = `<p class="guide-hint">${
+      gameProfile === 'poe1'
+        ? 'You are mapping. Campaign guidance is hidden here. Check mods before opening — Thorns, cannot regenerate and reduced aura effect can brick a run. Use Regex Builder → Maps to filter stash maps by Atlas Drops, pack size and rarity.'
+        : 'You are mapping. Campaign guidance is hidden here.'
+    }</p>`;
   } else {
     body = `<p class="guide-hint">Follow the exits and pick up the waypoint. No detailed guide is stored for this area yet.</p>`;
   }
@@ -130,9 +134,19 @@ function campaignChecklist(tracker, gameProfile) {
   // useful. It is a reminder, not a claim that Nyxih knows what the character is
   // missing.
   if (tracker.zone && tracker.zone.known !== false) return '';
-  if (!tracker.character || Number(tracker.character.level || 0) < 60) return '';
+  if (!tracker.character) return '';
   const name = (tracker.zone && tracker.zone.name) || '';
-  if (!(/(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name))) return '';
+  const hideout = /Hideout$/i.test(name);
+  const mapZone = /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
+  if (Number(tracker.character.level || 0) < 60 && !mapZone) return '';
+  if (
+    !(
+      mapZone ||
+      (hideout && tracker.endgameSeen)
+    )
+  ) {
+    return '';
+  }
 
   const game = gameProfile || 'poe1';
   const items =
@@ -148,7 +162,9 @@ function campaignChecklist(tracker, gameProfile) {
           'Ascendancy points from the labs you need',
           'Pantheon upgrades picked up',
           'Respec points checked',
-          'Bandit quest reward chosen (or respec points taken)'
+          'Bandit quest reward chosen (or respec points taken)',
+          'Elemental resistances capped; chaos resistance and spell suppression/armour checked',
+          'Map regex ready (Regex Builder → Maps): Atlas Drops, pack size, rarity and dangerous mods'
         ];
 
   return `
@@ -188,7 +204,7 @@ export function render(ctx) {
     </section>`;
   }
 
-  return [areaCard(tracker), campaignChecklist(tracker, ctx.state && ctx.state.settings.gameProfile)]
+  return [areaCard(tracker, ctx.state && ctx.state.settings.gameProfile), campaignChecklist(tracker, ctx.state && ctx.state.settings.gameProfile)]
     .filter(Boolean)
     .join('');
 }

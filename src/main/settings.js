@@ -73,12 +73,14 @@ const LOG_CANDIDATES = {
   poe2: [
     'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt',
     'C:\\Program Files (x86)\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt',
+    'C:\\Program Files\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt',
     'D:\\SteamLibrary\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt',
     'E:\\SteamLibrary\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt'
   ],
   poe1: [
     'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile\\logs\\Client.txt',
     'C:\\Program Files (x86)\\Grinding Gear Games\\Path of Exile\\logs\\Client.txt',
+    'C:\\Program Files\\Grinding Gear Games\\Path of Exile\\logs\\Client.txt',
     'D:\\SteamLibrary\\steamapps\\common\\Path of Exile\\logs\\Client.txt',
     'E:\\SteamLibrary\\steamapps\\common\\Path of Exile\\logs\\Client.txt'
   ]
@@ -287,15 +289,46 @@ function sanitize(patch) {
   return clean;
 }
 
-function probeLogPaths(game = 'poe1') {
-  for (const candidate of LOG_CANDIDATES[game] || []) {
+/** Pick the newest existing file from candidates; the active install writes logs. */
+function pickNewestFile(candidates) {
+  let newest = '';
+  let newestAt = -1;
+  for (const candidate of candidates) {
     try {
-      if (fs.existsSync(candidate)) return candidate;
+      const stat = fs.statSync(candidate);
+      if (!stat.isFile()) continue;
+      const at = stat.mtimeMs || 0;
+      if (at > newestAt) {
+        newestAt = at;
+        newest = candidate;
+      }
     } catch {
       /* unreadable drive, keep probing */
     }
   }
-  return '';
+  return newest;
+}
+
+function probeLogPaths(game = 'poe1') {
+  const folder = game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile';
+  const candidates = new Set(LOG_CANDIDATES[game] || []);
+  // Steam can keep games in libraries outside the default folder. Read them so
+  // a second drive/install is found too.
+  for (const steamRoot of ['C:\\Program Files (x86)\\Steam', 'C:\\Program Files\\Steam']) {
+    try {
+      const vdf = fs.readFileSync(path.join(steamRoot, 'steamapps', 'libraryfolders.vdf'), 'utf8');
+      for (const match of vdf.matchAll(/"path"\s+"([^"]+)"/gi)) {
+        const library = String(match[1] || '').replace(/\\\\/g, '\\');
+        if (library) candidates.add(path.join(library, 'steamapps', 'common', folder, 'logs', 'Client.txt'));
+      }
+    } catch {
+      /* Steam may not be installed; other candidates still cover the usual paths */
+    }
+  }
+  // Multiple installs can exist (Steam + standalone). The active install writes
+  // the newest Client.txt; the old "first existing path" rule could silently
+  // tail a stale log from an unused install.
+  return pickNewestFile(candidates);
 }
 
 /**
@@ -381,5 +414,6 @@ module.exports = {
   sanitize,
   settingsPath,
   probeLogPaths,
+  pickNewestFile,
   gameOfPath
 };
