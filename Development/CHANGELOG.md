@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.98.7 - 2026-12-14 - remove item-based game switching; Aegis/corruption fallback
+
+- **Reverted the 0.98.6 cross-game routing.** PoE1 and PoE2 remain two fully
+  separate pools; the active game/profile comes only from the running game
+  (game-watch) or the user's Settings profile, never from an item's base,
+  unique name or mod text. Removed `item-game.js` / `detectItemGame`, the
+  profile switch inside the price-check IPC handler, the price-popup
+  "Switched to PoE 1/2" toast and the guide's PoE1/PoE2 switch button.
+- **Aegis Aurora corruption rules kept intact.** The 0.98.1 corruption parser
+  and Twice Corrupted query rules were not changed in 0.98.6 and are unchanged
+  here: numberless corruption outcomes such as `Glancing Blows` stay implicits,
+  both Aegis corruption rows are labelled corrupted and shown in the Corrupted
+  implicit section, and Twice Corrupted is required only when every corruption
+  implicit is being searched.
+- **Fixed an auto-fallback inconsistency that could recreate the old Aegis
+  symptom.** The 0.98.6 fallback ladder could drop a corruption implicit while
+  the query still sent `twice_corrupted=true`, and the removed "not applied"
+  badge made that silent. Every fallback search now recomputes
+  `twiceCorruptedOnly` from the specs actually sent (new
+  `twiceCorruptedForSpecs`); the full-error, zero-result, complexity-reduction
+  and without-base paths all use it. A presence-only rung is tried before any
+  mod is dropped.
+- **Live PoE1 Aegis check:** with the PoE1 profile the full query returns 0
+  (no available Aegis currently carries both the 4% Life corruption implicit
+  and Glancing Blows); the fallback that drops the 4% Life row now searches
+  `Glancing Blows + unique mods + defence properties` with `corrupted=true`
+  only — 7 listings, no forced `twice_corrupted=true`.
+- All other 0.98.6 changes remain: PoE2 1.0 data rebuild, wand/staff/focus
+  duplicate-stat resolution, guide live-zone/map-hint tracking and area tips,
+  mini timer clickability, removal of the yellow widen note/not-applied badges,
+  and property-preserving unique fallback.
+- Tests: 173/173 (two Aegis corruption/fallback tests added; cross-game detector
+  test removed); overlay audit 76/76.
+
 ## 0.98.6 - 2026-12-14 - PoE2 1.0 pool, cross-game price routing, live guide/timer
 
 - **Path of Exile 2 1.0 data.** Rebuilt the PoE2 matrix from the 1.0.0 client
@@ -26,7 +60,7 @@
   text resolution is context-aware and collapses item roll ranges; unique
   exceptions Dusk Vigil (586295982), Ashcaller (1727490735) and The Searing
   Touch (2819922232) are covered. Root causes in `docs/POE2-PRICE-AUDIT.md`.
-- **Cross-game price routing.** `detectItemGame()` compares base/unique identity
+- **Cross-game price routing (removed in 0.98.7 — item text must never choose the pool).** `detectItemGame()` compares base/unique identity
   and mod templates across both pools; a PoE1 Aegis Aurora under the PoE2
   profile switches profile, campaign log, hotkeys and league before searching
   (and the reverse for a PoE2 Aegis under PoE1). The price window keeps the
@@ -49,7 +83,7 @@
   Mapping/leveling tips also render in the feed's map card. The mini timer is
   focusable with explicit mouse events so pause/stop/save receive clicks.
 - Tests: 171/171 (new `poe2-stats` and `guide-timer` suites; fixtures for the
-  1.0 Volatile Wand and PoE1/PoE2 Aegis); overlay audit 74/74; PoE2 matrix audit
+  1.0 Volatile Wand and PoE1 Aegis); overlay audit 74/74; PoE2 matrix audit
   and source health green. Docs: `POE2-DATA-AUDIT.md`, `POE2-PRICE-AUDIT.md`,
   `POE1-OVERLAY-AUDIT.md` (new §7), `GUIDE-RESEARCH.md`, `data/poe2/README.md`.
 
@@ -2329,8 +2363,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 

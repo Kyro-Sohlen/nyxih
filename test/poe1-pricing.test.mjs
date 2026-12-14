@@ -11,6 +11,7 @@ const {
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
   twiceCorruptedQueryFlag,
+  twiceCorruptedForSpecs,
   buildGemQuery
 } = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
@@ -120,6 +121,41 @@ test('Twice Corrupted is only forced when every corruption implicit is ticked', 
   assert.equal(twiceCorruptedQueryFlag(item, groups, ['corrupt-a', 'corrupt-b']), true);
   assert.equal(twiceCorruptedQueryFlag(item, groups, []), false);
   assert.equal(twiceCorruptedQueryFlag({ rarity: 'unique', twiceCorrupted: false }, groups, ['corrupt-a', 'corrupt-b']), false);
+});
+
+test('Aegis Aurora corruption rows stay corrupt and a fallback without one does not force Twice Corrupted', () => {
+  const raw = fs
+    .readFileSync(new URL('./fixtures/poe1-aegis-aurora.txt', import.meta.url), 'utf8')
+    .replace(/ \(implicit\)/g, '');
+  const parsed = parseItem(raw);
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.corrupted, true);
+  assert.equal(parsed.item.twiceCorrupted, true);
+  const implicits = parsed.item.mods.filter((mod) => mod.type === 'implicit');
+  assert.deepEqual(
+    implicits.map((mod) => mod.text),
+    ['4% increased maximum Life', 'Glancing Blows']
+  );
+  assert.equal(implicits.length, 2, 'both corruption outcomes survive as implicits, not explicit mods');
+
+  const corruptionGroups = [
+    { id: 'implicit.stat_983749596' },
+    { id: 'implicit.stat_4266776872' }
+  ];
+  // The fallback ladder can drop the numeric corruption roll (4% life).
+  // When it does, Twice Corrupted must not stay forced while the UI still
+  // shows both corruption implicits ticked.
+  assert.equal(
+    twiceCorruptedForSpecs(parsed.item, corruptionGroups, [{ id: 'implicit.stat_4266776872' }]),
+    false
+  );
+  assert.equal(
+    twiceCorruptedForSpecs(parsed.item, corruptionGroups, [
+      { id: 'implicit.stat_983749596' },
+      { id: 'implicit.stat_4266776872' }
+    ]),
+    true
+  );
 });
 
 test('corrupted gems default to corrupted-only and rares default to any corruption state', () => {
@@ -534,5 +570,30 @@ test(
     const baseImplicit = boots.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance');
     assert.ok(baseImplicit);
     assert.doesNotMatch(String(baseImplicit.label || ''), /^corrupted/i);
+  }
+);
+
+test(
+  'Aegis Aurora preview keeps both corruption outcomes in the Corrupted implicit section',
+  { skip: !canPreview },
+  async () => {
+    const raw = fs
+      .readFileSync(new URL('./fixtures/poe1-aegis-aurora.txt', import.meta.url), 'utf8')
+      .replace(/ \(implicit\)/g, '');
+    const result = await priceCheck({
+      itemText: raw,
+      league: 'Standard',
+      game: 'poe1',
+      cacheDir,
+      previewOnly: true
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.item.twiceCorrupted, true);
+    const corrupted = result.filters.filter((filter) => /^corrupted/i.test(String(filter.label || '')));
+    assert.deepEqual(
+      corrupted.map((filter) => filter.id).sort(),
+      ['implicit.stat_4266776872', 'implicit.stat_983749596']
+    );
+    assert.ok(corrupted.every((filter) => filter.enabled), 'corruption outcomes start ticked');
   }
 );

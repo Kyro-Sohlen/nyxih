@@ -560,11 +560,12 @@ check(
     read('src/main/trade/client.js').includes('baseSpecs') &&
     read('src/main/trade/client.js').includes('const usedMins = new Map(appliedSpecs') &&
     read('src/main/trade/client.js').includes('uniqueFallbackCandidates') &&
+    read('src/main/trade/client.js').includes('twiceCorruptedForSpecs') &&
+    read('src/main/trade/client.js').includes('searchOptionsForSpecs') &&
     read('src/main/trade/stats.js').includes('contextualStatHash') &&
     read('src/main/data/matrix/engine.js').includes('textMatchedStats') &&
-    read('src/main/trade/item-game.js').includes('detectItemGame') &&
-    read('src/main/ipc.js').includes('detectItemGame(itemText') &&
-    read('src/main/ipc.js').includes('switchGame') &&
+    read('src/main/ipc.js').includes('detectItemGame') === false &&
+    read('src/main/ipc.js').includes('switchGame') === false &&
     read('src/main/ipc.js').includes('payload.exactSelection') &&
     read('src/renderer/js/price-window.js').includes('exactSelection: exactSelection === true') &&
     read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true })') &&
@@ -574,8 +575,36 @@ check(
     read('src/renderer/js/views/price.js').includes('relax-note') === false &&
     read('src/renderer/js/views/price.js').includes('not applied') === false &&
     read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
+    read('test/poe1-pricing.test.mjs').includes('fallback without one does not force Twice Corrupted') &&
     read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"'),
-  'explicit Search must supersede auto-checks; item context must pick duplicate stats; no warning paragraph/badges'
+  'explicit Search must supersede auto-checks; duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
+);
+check(
+  'game databases are selected from the running game profile, never inferred from item text',
+  read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
+    read('src/main/ipc.js').includes('detectItemGame') === false &&
+    read('src/main/main.js').includes('adoptDetectedGame(status.game)') &&
+    read('src/main/main.js').includes('switchGameProfile') === false &&
+    read('src/main/game-watch.js').includes('gameForProcess') &&
+    read('src/main/trade/client.js').includes('two databases') === false &&
+    read('src/main/trade/client.js').includes('normalizeGame(options.game') &&
+    read('src/renderer/js/tasks.js').includes('switchGame') === false &&
+    read('src/renderer/tasks.html').includes('tasks-game') === false &&
+    read('src/preload/preload.js').includes('switchGame') === false &&
+    read('src/renderer/js/price-window.js').includes('gameSwitched') === false,
+  'PoE1 and PoE2 databases stay separate: profile comes from the running game, price checks never switch games from item text'
+);
+check(
+  'Aegis-style corruption implicits keep the 0.98.1 corrupt-outcome and Twice Corrupted rules',
+  read('src/main/trade/item-parser.js').includes('corruptedImplicitBlock') &&
+    read('src/main/trade/item-parser.js').includes("(item.corrupted && implicitSection && !advanced)") &&
+    read('src/main/trade/client.js').includes("if (game === 'poe1' && item.corrupted)") &&
+    read('src/main/trade/client.js').includes('twiceCorruptedForSpecs') &&
+    read('src/main/trade/client.js').includes('const corruptImplicitGroups = grouped.filter') &&
+    read('test/poe1-pricing.test.mjs').includes('Aegis Aurora corruption rows stay corrupt') &&
+    read('test/poe1-pricing.test.mjs').includes('Aegis Aurora preview keeps both corruption outcomes') &&
+    read('test/poe1-pricing.test.mjs').includes('Twice Corrupted is only forced when every corruption implicit is ticked'),
+  'numberless corruption outcomes must stay implicit/corrupt and Twice Corrupted must follow the applied corruption rows'
 );
 check(
   'leveling zones always show guidance and maps always trigger the timer',
@@ -601,19 +630,17 @@ check(
   'campaign/unknown/map areas must show tips regardless of level/character; map entry must start the timer'
 );
 check(
-  'pinned guide and mini timer stay usable in maps and can switch the game profile',
+  'pinned guide and mini timer stay usable in maps',
   read('src/renderer/js/tasks.js').includes('state.isMap') &&
     read('src/renderer/js/tasks.js').includes('Mapping tips') &&
     read('src/renderer/js/tasks.js').includes('Area tips') &&
-    read('src/renderer/js/tasks.js').includes("switchGame(next)") &&
     read('src/renderer/tasks.html').includes('./js/tasks-tips.js') &&
-    read('src/renderer/tasks.html').includes('id="tasks-game"') &&
     read('src/main/window.js').includes("title: 'Nyxih — Timer'") &&
     read('src/main/window.js').includes('focusable: true') &&
     read('src/main/window.js').includes('setIgnoreMouseEvents(false)') &&
     read('scripts/build-overlay-bundles.mjs').includes('page.scripts.length > 1') &&
     read('test/guide-timer.test.mjs').includes('guide tips cover every area'),
-  'tasks must show area/mapping tips in every area, stay visible in maps, and allow mini timer clicks/profile switch'
+  'tasks must show area/mapping tips in every area, stay visible in maps, and allow mini timer clicks'
 );
 check(
   'PoE2 1.0 item pool, unique coverage and trade mapping are rebuilt from 1.0 data',

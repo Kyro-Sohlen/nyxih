@@ -1,7 +1,7 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "0.98.6",
+  "version": "0.98.7",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",

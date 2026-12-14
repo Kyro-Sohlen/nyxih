@@ -134,7 +134,6 @@ contextBridge.exposeInMainWorld('nyxih', {
   fitPrice: (height, compact = false) => ipcRenderer.invoke('nyxih:price:fit', height, compact === true),
   appInfo: () => ipcRenderer.invoke('nyxih:app:info'),
   priceCheck: (payload) => ipcRenderer.invoke('nyxih:trade:price-check', payload || {}),
-  switchGame: (game) => ipcRenderer.invoke('nyxih:game:switch', { game: String(game || '') }),
   compareClose: () => ipcRenderer.invoke('nyxih:compare:close'),
   onCompareItem: listen('nyxih:compare:item'),
   onCompareReset: listen('nyxih:compare:reset'),

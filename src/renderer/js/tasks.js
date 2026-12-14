@@ -72,12 +72,6 @@ function updateHeader(zone, game = gameOf()) {
   const act = (zone && zone.actName) || '';
   if (zoneEl) zoneEl.textContent = name || 'Waiting for an area…';
   if (actEl) actEl.textContent = [act, gameLabel(game)].filter(Boolean).join(' · ');
-  const gameButton = document.getElementById('tasks-game');
-  if (gameButton) {
-    gameButton.textContent = gameLabel(game);
-    gameButton.title = `Current game profile: ${gameLabel(game)} — click to switch`;
-    gameButton.classList.toggle('is-poe2', game === 'poe2');
-  }
 }
 
 function rewardTags(step) {
@@ -237,15 +231,6 @@ function render() {
 
 document.querySelector('[data-action="minimize"]').addEventListener('click', () => {
   window.nyxih.tasksUnpin();
-});
-
-document.getElementById('tasks-game')?.addEventListener('click', async () => {
-  const next = gameOf() === 'poe2' ? 'poe1' : 'poe2';
-  try {
-    await window.nyxih.switchGame(next);
-  } catch {
-    /* the main process owns the profile */
-  }
 });
 
 document.getElementById('tasks-list').addEventListener('click', async (event) => {

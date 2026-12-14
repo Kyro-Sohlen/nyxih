@@ -334,7 +334,7 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   rendered notice/row; the anchor "Search keeps user-marked stats" is part of
   the overlay audit.
 
-## 7. Guide/timer, profile routing and mini timer (0.98.6)
+## 7. Guide/timer, game pool selection and mini timer (0.98.6–0.98.7)
 
 ### What was wrong
 
@@ -347,12 +347,19 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   level-up lines predate the install had `state.zone = null`, so neither the
   guide nor the automatic map timer could work; and `isMapZone` only saw map
   names ending in "Map" or unique-map names.
-- A PoE1 Aegis Aurora (Champion Kite Shield, 300-400% armour/ES, Attack Skills,
-  instant ES-on-block, PoE1 corrupted implicits) was priced while the profile
-  was PoE2. The Aegis price screen's league chip read "Conquerors of
-  Wraeclast", the PoE2 1.0 league; every PoE1 mod was unapplied except the
-  shared `Glancing Blows`. The same profile mismatch leaves the PoE2 campaign
-  index/log wired up for a PoE1 player, so the PoE1 guide and timer look dead.
+- **Aegis Aurora corruption handling** was fixed in 0.98.1 (numberless
+  corruption outcomes stay implicits, both rows are labelled corrupted, and
+  Twice Corrupted is required only when every corruption implicit is searched).
+  A 0.98.6 audit found the new unique auto-fallback could drop a corruption
+  implicit while still sending `twice_corrupted=true`, recreating the old
+  "corrupted row + double corrupt" mismatch; the removed "not applied" badge
+  made it silent. This was a fallback consistency bug, not a cross-game item
+  pool issue.
+- 0.98.6 briefly added **item-based game routing** (`detectItemGame` auto-switch
+  and a guide PoE1/PoE2 button) after misreading an Aegis screenshot's PoE2
+  league chip as a profile mismatch. That violated the rule that PoE1 and PoE2
+  pools stay separate and the active pool comes from the running game. It was
+  removed in 0.98.7.
 - The native mini timer was created with `focusable: false`; it displayed but
   its pause/stop/save buttons did not reliably accept clicks.
 - The price popup showed a long yellow "This check was widened…" note and
@@ -370,8 +377,8 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
 - **Pinned guide (`tasks.js`):** uses `state.isMap`, shows mapping tips in map
   areas, act quick tips in unguided campaign areas, town/hideout guidance, and
   a collapsed "Area tips" section with the leveling tips for the current game.
-  It no longer depends on `...Map$`, stays visible in maps alongside the
-  timer, and has a **PoE1/PoE2 switch button** showing the current profile.
+  It no longer depends on `...Map$` and stays visible in maps alongside the
+  timer. The header shows the active game profile for orientation only.
 - **Guide in the main window:** the map card now renders mapping tips for both
   games (instead of "Campaign guidance is hidden here"), and the Leveling tips
   card also renders in maps. `guide-tips.js` gained `POE1_MAP_TIPS`,
@@ -380,12 +387,20 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   needing a character; the pinned guide is no longer hidden when the timer
   shows. The timer window is focusable and explicitly accepts mouse events so
   its buttons work; `showInactive()` still avoids stealing focus on auto-open.
-- **Profile routing:** `detectItemGame()` compares base/unique identity and mod
-  templates against both games; the price-check IPC handler switches profile,
-  campaign log, hotkeys and league before pricing when the item proves the
-  profile is wrong. A PoE1 Aegis switches to PoE1, while a PoE2 Aegis (Deified
-  Crest Shield) stays PoE2. `ensureGameLogPath` probes standard install folders
-  when the process path is unreadable.
+- **Game pool selection (0.98.7):** the active profile is set only by the
+  running game (`game-watch` → `adoptDetectedGame`) or the user's Settings;
+  `ipc.js` prices with `settings.gameProfile` and its league. No item base,
+  unique name or mod template can switch the database. `ensureGameLogPath`
+  probes standard install folders when the process path is unreadable.
+- **Aegis/corruption fallback (0.98.7):** the 0.98.1 parser and query rules are
+  unchanged. Every fallback search (error, zero result, complexity reduction,
+  without-base) recomputes `twiceCorruptedOnly` from the specs it actually
+  sends via `twiceCorruptedForSpecs`, and a presence-only rung is tried before
+  dropping any mod. Live PoE1 check: full Aegis query returned 0 (no available
+  listing carried both the 4% Life corruption implicit and Glancing Blows);
+  dropping the 4% Life row now searches `corrupted=true` without forcing
+  `twice_corrupted=true` (7 listings), instead of the previous 3 forced
+  twice-corrupted listings.
 - **Price UI:** the yellow `relax-note` and per-row `not applied` badges are
   removed; explicit Search/Widen now force-supersede an in-flight auto check,
   and fallback minima come from the specs actually sent. Unique fallback keeps
@@ -426,9 +441,9 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (74 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (76 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (171 tests), overlay smoke.
+  `npm run test:matrix` (173 tests), overlay smoke.
 
 ## Sources
 

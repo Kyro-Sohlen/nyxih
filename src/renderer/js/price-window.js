@@ -953,10 +953,6 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     ctx.openListings.clear();
     ctx.dirty = false;
-    if (result.gameSwitched) {
-      ctx.league = result.league || '';
-      toast(`Switched to ${result.game === 'poe2' ? 'PoE 2' : 'PoE 1'} for this item.`, 'good');
-    }
     if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
@@ -1308,17 +1304,12 @@ window.nyxih.onPriceBegin((payload) => {
   if (previousGame && nextGame && previousGame !== nextGame) {
     leagueListPromise = null;
     ctx.league = '';
-    // The main process can switch profiles mid-check when the item belongs to
-    // the other game. Keep the item while that check is in flight; a manual
-    // switch outside a check still clears the old result.
-    if (!checkInFlight) {
-      ctx.manualOpen = false;
-      ctx.manualFallback = false;
-      ctx.manual = null;
-      ctx.trade = null;
-      ctx.tradeStatus = 'idle';
-      ctx.lastItemText = '';
-    }
+    ctx.manualOpen = false;
+    ctx.manualFallback = false;
+    ctx.manual = null;
+    ctx.trade = null;
+    ctx.tradeStatus = 'idle';
+    ctx.lastItemText = '';
   }
   ctx.state = state;
   draw();

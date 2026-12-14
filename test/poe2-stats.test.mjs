@@ -3,27 +3,24 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
-import { detectItemGame } from '../src/main/trade/item-game.js';
 
 const require = createRequire(import.meta.url);
 const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
 const { getEngine, POE2_DB } = require('../src/main/data/matrix/engine.js');
+const { parseItem } = require('../src/main/trade/item-parser.js');
 
 function fixture(name) {
   return fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 }
 
-test('item game detection catches PoE1 items priced under the PoE2 profile and vice versa', () => {
+test('the Volatile Wand fixture maps only the wand stat, never the staff or focus twin', () => {
   const wand = fixture('poe2-volatile-wand.txt');
-  const poe1Aegis = fixture('poe1-aegis-aurora.txt');
-  const poe2Aegis = fixture('poe2-aegis-aurora.txt');
-
-  assert.equal(detectItemGame(wand, 'poe1').game, 'poe2');
-  assert.equal(detectItemGame(wand, 'poe2'), null);
-  assert.equal(detectItemGame(poe1Aegis, 'poe2').game, 'poe1');
-  assert.equal(detectItemGame(poe1Aegis, 'poe1'), null);
-  assert.equal(detectItemGame(poe2Aegis, 'poe1').game, 'poe2');
-  assert.equal(detectItemGame(poe2Aegis, 'poe2'), null);
+  const item = parseItem(wand, { game: 'poe2' }).item;
+  const engine = getEngine('poe2');
+  const recognition = engine.recognize(item);
+  const spell = recognition.stats.find((stat) => /more spell damage/i.test(stat.text));
+  assert.ok(spell, 'the wand has a more Spell Damage row');
+  assert.equal(spell.classification?.tradeStat?.stat_id, 'explicit.stat_586295982');
 });
 
 test('PoE2 trade hashes choose the right duplicate "#% more Spell Damage" stat', () => {

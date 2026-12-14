@@ -93,22 +93,24 @@ Sources:
   Any/All and linked-socket colour orders, plus all map thresholds. Details
   and remaining online categories: [REGEX-BUILDER-PARITY.md](REGEX-BUILDER-PARITY.md).
 
-## 0.98.6 follow-up (PoE2 1.0, Live guide/timer, price routing)
+## 0.98.6–0.98.7 follow-up (PoE2 1.0, live guide/timer, price fixes)
 
 - **PoE2 1.0 data:** rebuilt from the 1.0 client/PoB exports; 5,067 bases,
   12,363 modifiers, 858 unique identities, 67/67 tradable 1.0 additions
   base-mapped (56 with local unique mods). The old 0.5.5 pool could not
   recognize 1.0 wand prefixes or the new Aegis Aurora; see
   [POE2-DATA-AUDIT.md](POE2-DATA-AUDIT.md).
-- **Price-check routing:** a PoE1 Aegis Aurora was being priced against the
-  PoE2 1.0 league (its chip showed Conquerors of Wraeclast), which also
-  explained the "all stats unapplied" note. `detectItemGame()` now switches to
-  the item's game before choosing the market/league; duplicate
-  `#% more Spell Damage` IDs resolve to wand `586295982` / staff `2886964002`
-  / focus `3217704906` via PoB hashes + base context. See
+- **Price-check fixes:** duplicate `#% more Spell Damage` IDs resolve to wand
+  `586295982` / staff `2886964002` / focus `3217704906` via PoB hashes + base
+  context. Aegis corruption handling from 0.98.1 stays intact (corrupt
+  implicits labelled corrupted; Twice Corrupted only when all corruption
+  implicits are searched); the 0.98.7 fallback fix recomputes that flag from
+  the specs each fallback actually sends. The 0.98.6 item-based cross-game
+  auto-switch was a wrong turn and was removed: PoE1 and PoE2 pools remain
+  separate and the active pool follows the running game/profile. See
   [POE2-PRICE-AUDIT.md](POE2-PRICE-AUDIT.md).
 - **Live guide/timer:** the pinned guide now uses the live zone/map hint from
   the log (even with no character), shows mapping/leveling/act tips in every
-  area including maps, stays visible in maps, and has a PoE1/PoE2 switch.
-  The mini timer is focusable so its buttons work; the yellow widen note and
-  "not applied" badges were removed.
+  area including maps, and stays visible in maps. The mini timer is focusable
+  so its buttons work; the yellow widen note and "not applied" badges were
+  removed.

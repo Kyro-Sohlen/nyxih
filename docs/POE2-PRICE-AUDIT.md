@@ -1026,10 +1026,16 @@ These are remediation notes, not evidence against the baseline findings above.
 
 ---
 
-## Appendix B — remediation landed in 0.98.6
+## Appendix B — remediation landed in 0.98.6–0.98.7
 
 The P0/P1 findings above were fixed after the audit snapshot; this appendix
 records the final state so the report is not read as current behaviour.
+**Correction (0.98.7):** the audit's suggestion to route items between games by
+inspecting the item was rejected by the user and removed. The PoE1 and PoE2
+pools are separate and the active pool comes only from the running game/profile;
+an item's base or mod text must never switch databases. The Aegis screenshot is
+PoE1 text, and the corruption-labelling/twice-corrupted rules from 0.98.1 are
+the fix that must remain intact.
 
 - **Wand duplicate stat:** the matrix engine now prefers the chosen modifier's
   own PoB trade hash whose stat text matches the printed line, with base tags
@@ -1039,16 +1045,22 @@ records the final state so the report is not read as current behaviour.
   `explicit.stat_586295982`; staff → `2886964002`; focus → `3217704906`.
   The build's text→trade backfill is guarded by `NOT EXISTS` so PoB hashes are
   never overwritten. Covered by `test/poe2-stats.test.mjs`.
-- **PoE1 Aegis under the PoE2 profile:** `detectItemGame` checks base/unique
-  identity and mod-template matches; `nyxih:trade:price-check` switches the
-  profile before choosing game/league, then reprices. PoE1 Aegis →
-  `poe1`; PoE2 Aegis (Deified Crest Shield) stays `poe2`. The 1.0 Recover ES
-  wording maps to `1574714713` (over 4 seconds); instant `3681057026` is PoE1.
+- **Aegis / corruption fallback (corrected in 0.98.7):** the 0.98.1 parser and
+  Twice Corrupted rules were untouched. The 0.98.6 fallback ladder could drop a
+  corruption implicit while still sending `twice_corrupted=true`; every
+  fallback (error, zero result, complexity reduction, without-base) now
+  recomputes it from the specs actually sent via `twiceCorruptedForSpecs`.
+  A presence-only rung runs before dropping mods. Live PoE1 check: the full
+  Aegis query returned 0 because no available listing carried both the 4% Life
+  corruption implicit and Glancing Blows; dropping the 4% Life row now searches
+  `corrupted=true` only (7 listings) instead of forcing `twice_corrupted=true`
+  (3 listings). `detectItemGame` and the item-based profile switch were removed.
 - **Unique fallback:** candidates keep `baseSpecs` (armour/ES/block, ilvl,
   sockets, heist) and now also include property-relaxed rungs (mods without
-  base properties), corrupt-numeric-relaxed rungs and presence-only rungs.
-  On error, the same ladder runs before name/base. Displayed minima come from
-  `appliedSpecs`.
+  base properties), presence-only rungs and corrupt-relaxed rungs. On error,
+  the same ladder runs before name/base. Displayed minima come from
+  `appliedSpecs`; Twice Corrupted follows the corruption rows in each
+  candidate.
 - **UI:** the yellow `relax-note` and per-row `not applied` badges were removed
   at the user's request; ticks stay ticked and `stats relaxed` remains as the
   small chip. Explicit Search/Widen now force-supersede an in-flight automatic
@@ -1061,9 +1073,9 @@ records the final state so the report is not read as current behaviour.
   `dataEra: 1.0`, `gameDataVersion: 1.0.0`, expected 67/67, withMods 56; 6
   untraded names are in `expected/1.0-untraded.json`. The build reads
   `version.txt` when `meta.gameVersion` is absent.
-- **Guide/timer side of the same profile mix-up:** the pinned guide now uses
+- **Guide/timer:** the pinned guide now uses
   live zone/map data without requiring a character, map hints from
   `Generating level N area "MapWorlds..."`, shows mapping + leveling tips in
-  every area (including maps), stays visible in maps alongside the timer, and
-  has a PoE1/PoE2 switch button. The mini timer window is focusable so its
-  pause/stop/save buttons receive clicks.
+  every area (including maps), and stays visible in maps alongside the timer.
+  The mini timer window is focusable so its pause/stop/save buttons receive
+  clicks. The 0.98.6 guide PoE1/PoE2 switch button was removed in 0.98.7.

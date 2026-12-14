@@ -375,23 +375,6 @@ function adoptDetectedGame(game) {
 }
 
 /**
- * Switch the active game without closing an open price popup. Used when an
- * item's own base/mod data proves the profile is on the other game; the
- * campaign log, hotkeys and league then follow the corrected profile.
- */
-function switchGameProfile(game) {
-  if (game !== 'poe1' && game !== 'poe2') return snapshot();
-  if (settingsStore.get().gameProfile !== game) {
-    settingsStore.update({ gameProfile: game });
-    registerHotkeys();
-    campaignService?.restartIfNeeded();
-    broadcast();
-    writeHotkeyDebug({ event: 'game-profile-switch', game });
-  }
-  return snapshot();
-}
-
-/**
  * The running game's own install folder is the authoritative Client.txt
  * location. Probing known paths can tail a stale log from a second install;
  * when the process path is available, prefer its logs/Client.txt.
@@ -3054,7 +3037,6 @@ async function start() {
     },
     closePrice,
     campaign: () => campaignService,
-    switchGame: switchGameProfile,
     beginExternalFocus,
     endExternalFocus,
     passiveOverlay: () => overlay.setPassive(),

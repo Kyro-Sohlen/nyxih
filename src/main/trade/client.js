@@ -1809,6 +1809,20 @@ function twiceCorruptedQueryFlag(item, corruptionGroups, enabledIds) {
 }
 
 /**
+ * Same rule, evaluated against the specs a fallback search will actually send.
+ * A fallback that drops one corruption implicit must stop forcing
+ * twice_corrupted=true, or it recreates the "corrupted mod + double corrupt"
+ * mismatch the 0.98.1 corruption fix removed.
+ */
+function twiceCorruptedForSpecs(item, corruptionGroups, specs) {
+  return twiceCorruptedQueryFlag(
+    item,
+    corruptionGroups,
+    (specs || []).map((spec) => spec.id)
+  );
+}
+
+/**
  * Describe which ticked rows were not applied in a widened search, without
  * changing the user's ticks. Used by the UI to explain "stats relaxed" instead
  * of silently unchecking the user's choices.
@@ -3532,14 +3546,32 @@ async function priceCheck({
   const modSpecIds = new Set(groupSpecsFor(attempt.mods).map((spec) => spec.id));
   const baseSpecs = specs.filter((spec) => !modSpecIds.has(spec.id));
   const corruptGroupIds = new Set(corruptImplicitGroups.map((group) => group.id));
+  // Twice Corrupted depends on which corruption implicits are actually in the
+  // query. The 0.98.1 rule: only require twice-corrupted listings when every
+  // corruption implicit is being searched. A fallback that drops one of them
+  // must not keep forcing twice_corrupted=true.
+  const searchOptionsForSpecs = (specs) => {
+    return {
+      ...searchOptions,
+      twiceCorruptedOnly: twiceCorruptedForSpecs(item, corruptImplicitGroups, specs)
+    };
+  };
   const uniqueFallbackCandidates = () => {
     const all = attempt.mods || [];
     const seen = new Set();
     const out = [];
-    const add = (groups, withBase = true) => {
+    const add = (groups, withBase = true, { presence = false } = {}) => {
+      const modSpecs = presence
+        ? groups.map((group) => ({
+            id: group.id,
+            min: null,
+            max: null,
+            negated: Boolean(group.negated)
+          }))
+        : groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
       const alt = [
         ...(withBase ? baseSpecs : []),
-        ...groupSpecsFor(groups, { margin: 0.9, rangeMin: true })
+        ...modSpecs
       ];
       const key = alt.map((spec) => `${spec.id}:${spec.min ?? ''}:${spec.max ?? ''}`).join('|');
       if (seen.has(key)) return;
@@ -3547,6 +3579,14 @@ async function priceCheck({
       out.push({ groups, alt });
     };
     add(all);
+    // Unique rolls are often the only reason a full query is empty (the item
+    // roll is high and the data has no band minimums). Try every mod as a
+    // presence filter first, keeping all corruption implicits and properties.
+    add(all, true, { presence: true });
+    // If the property floors are the blocker, keep every mod (and both
+    // corruption implicits) and relax properties before dropping any mod.
+    add(all, false, { presence: true });
+    add(all, false);
     // Corruption implicits (especially a rare numeric one) are often what make
     // the full query empty on a twice-corrupted unique. Try keeping the
     // explicit unique mods (with presence-only corruption implicits, then
@@ -3555,7 +3595,6 @@ async function priceCheck({
     add(all.filter((group) => !corruptGroupIds.has(group.id)));
     // Armour/ES/Block properties can be what makes a corrupted unique's exact
     // roll query empty; keep the mod filters but drop the property floors.
-    add(all, false);
     add(all.filter((group) => !corruptGroupIds.has(group.id)), false);
     for (const groups of uniqueRelaxationGroups(all)) {
       add(groups);
@@ -3564,7 +3603,7 @@ async function priceCheck({
       add(groups.filter((group) => !corruptGroupIds.has(group.id)), false);
     }
     add([]);
-    return out.slice(0, 8);
+    return out.slice(0, 10);
   };
 
   // Built before the search so a rate-limited check still shows the item and its
@@ -3734,7 +3773,13 @@ async function priceCheck({
       while (!search && reduced.length > 1) {
         reduced = reduced.slice(0, Math.max(1, Math.ceil(reduced.length / 2)));
         try {
-          search = await runSearch(item, reduced, league, category, searchOptions);
+          search = await runSearch(
+            item,
+            reduced,
+            league,
+            category,
+            searchOptionsForSpecs(reduced)
+          );
           appliedSpecs = reduced;
         } catch (retryError) {
           if (!/too complex|complexity/i.test(retryError.message || '')) throw retryError;
@@ -3755,7 +3800,13 @@ async function priceCheck({
             kept: candidate.groups.map((group) => group.id),
             dropped: attempt.mods.length - candidate.groups.length
           });
-          const alt = await runSearch(item, candidate.alt, league, category, searchOptions);
+          const alt = await runSearch(
+            item,
+            candidate.alt,
+            league,
+            category,
+            searchOptionsForSpecs(candidate.alt)
+          );
           onProgress('unique-relax-result', {
             kept: candidate.groups.map((group) => group.id),
             total: alt.total ?? null
@@ -3784,7 +3835,7 @@ async function priceCheck({
         // Last resort: name/base only (retry once for a transient 502).
         for (let attempt = 0; attempt < 2 && !search; attempt += 1) {
           try {
-            search = await runSearch(item, [], league, category, searchOptions);
+            search = await runSearch(item, [], league, category, searchOptionsForSpecs([]));
             appliedSpecs = [];
             uniqueStatsRelaxed = true;
           } catch (retryError) {
@@ -3800,7 +3851,7 @@ async function priceCheck({
       // A filter or base GGG does not know must not sink the whole check: retry
       // with the plain category query and no optional filters.
       search = await runSearch(item, appliedSpecs, league, category, {
-        ...searchOptions,
+        ...searchOptionsForSpecs(appliedSpecs),
         exactBase: false,
         variantFlag: false,
         miscFilters: false
@@ -3862,7 +3913,13 @@ async function priceCheck({
           kept: candidate.groups.map((group) => group.id),
           dropped: attempt.mods.length - candidate.groups.length
         });
-        const alt = await runSearch(item, candidate.alt, league, category, searchOptions);
+        const alt = await runSearch(
+          item,
+          candidate.alt,
+          league,
+          category,
+          searchOptionsForSpecs(candidate.alt)
+        );
         onProgress('unique-relax-result', {
           kept: candidate.groups.map((group) => group.id),
           total: alt.total ?? null
@@ -3898,7 +3955,7 @@ async function priceCheck({
   ) {
     try {
       const withoutBase = await runSearch(item, appliedSpecs, league, category, {
-        ...searchOptions,
+        ...searchOptionsForSpecs(appliedSpecs),
         withBase: false
       });
       if ((withoutBase.total || 0) > 0) search = withoutBase;
@@ -4137,6 +4194,7 @@ module.exports = {
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
   twiceCorruptedQueryFlag,
+  twiceCorruptedForSpecs,
   filterRelaxationInfo,
   probeScopes,
   groupFilters,
