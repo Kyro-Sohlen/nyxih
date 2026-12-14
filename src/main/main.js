@@ -703,27 +703,117 @@ function repaintLens() {
 
 const GUIDE_TOGGLE_SIZE = 26;
 const GUIDE_TOGGLE_GAP = 6;
+const LENS_GUIDE_GAP = 8;
+
+function rectsOverlap(a, b, pad = 0) {
+  return (
+    a.x < b.x + b.width + pad &&
+    a.x + a.width + pad > b.x &&
+    a.y < b.y + b.height + pad &&
+    a.y + a.height + pad > b.y
+  );
+}
+
+/**
+ * The mini guide and the S are both user-movable. Never let them cover each
+ * other: when the guide overlaps the lens, move the lens to the nearest free
+ * edge (and keep the i toggle out of the guide too).
+ */
+function resolveLensGuideOverlapInner() {
+  if (!iconWindow || iconWindow.isDestroyed() || !iconWindow.isVisible()) return;
+  if (!tasksWindow || tasksWindow.isDestroyed() || !tasksWindow.isVisible()) {
+    placeGuideToggle();
+    return;
+  }
+  const guide = tasksWindow.getBounds();
+  const icon = iconWindow.getBounds();
+  if (!rectsOverlap(icon, guide, 6)) {
+    placeGuideToggle();
+    return;
+  }
+  const area = screen.getDisplayMatching(guide).workArea;
+  const clamp = (x, y) => ({
+    x: Math.max(area.x, Math.min(Math.round(x), area.x + area.width - ICON_SIZE)),
+    y: Math.max(area.y, Math.min(Math.round(y), area.y + area.height - ICON_SIZE))
+  });
+  const candidates = [
+    clamp(icon.x, guide.y - ICON_SIZE - LENS_GUIDE_GAP),
+    clamp(icon.x, guide.y + guide.height + LENS_GUIDE_GAP),
+    clamp(guide.x - ICON_SIZE - LENS_GUIDE_GAP, icon.y),
+    clamp(guide.x + guide.width + LENS_GUIDE_GAP, icon.y)
+  ];
+  const free = candidates.filter(
+    (candidate) =>
+      !rectsOverlap({ ...candidate, width: ICON_SIZE, height: ICON_SIZE }, guide, 4)
+  );
+  if (free.length) {
+    free.sort(
+      (a, b) => Math.hypot(a.x - icon.x, a.y - icon.y) - Math.hypot(b.x - icon.x, b.y - icon.y)
+    );
+    iconWindow.setPosition(free[0].x, free[0].y);
+  } else {
+    // No free spot around the lens: nudge the guide away instead.
+    const guideCandidates = [
+      { x: icon.x, y: icon.y - guide.height - LENS_GUIDE_GAP },
+      { x: icon.x, y: icon.y + ICON_SIZE + LENS_GUIDE_GAP },
+      { x: icon.x - guide.width - LENS_GUIDE_GAP, y: icon.y },
+      { x: icon.x + ICON_SIZE + LENS_GUIDE_GAP, y: icon.y }
+    ].map((candidate) => ({
+      x: Math.max(area.x, Math.min(candidate.x, area.x + area.width - guide.width)),
+      y: Math.max(area.y, Math.min(candidate.y, area.y + area.height - guide.height))
+    }));
+    const guideFree = guideCandidates.filter(
+      (candidate) =>
+        !rectsOverlap({ ...candidate, width: guide.width, height: guide.height }, icon, 4)
+    );
+    if (guideFree.length) {
+      guideFree.sort(
+        (a, b) =>
+          Math.hypot(a.x - guide.x, a.y - guide.y) - Math.hypot(b.x - guide.x, b.y - guide.y)
+      );
+      tasksWindow.setBounds({ ...guide, x: guideFree[0].x, y: guideFree[0].y });
+    }
+  }
+  placeGuideToggle();
+}
+
+let resolvingLensOverlap = false;
+function resolveLensGuideOverlap() {
+  if (resolvingLensOverlap) return;
+  resolvingLensOverlap = true;
+  try {
+    resolveLensGuideOverlapInner();
+  } finally {
+    resolvingLensOverlap = false;
+  }
+}
 
 function placeGuideToggle() {
   if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
   if (!iconWindow || iconWindow.isDestroyed()) return;
-  const [x, y] = iconWindow.getPosition();
-  const area = screen.getDisplayNearestPoint({ x: x + ICON_SIZE / 2, y: y + ICON_SIZE / 2 }).workArea;
-  let toggleY = y + ICON_SIZE + GUIDE_TOGGLE_GAP;
-  if (toggleY + GUIDE_TOGGLE_SIZE > area.y + area.height - 4) {
-    // Near the bottom of the display, put the i above the S instead of letting
-    // it clamp down onto the lens and steal its clicks.
-    toggleY = y - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE;
-  }
-  const next = {
-    x: Math.max(area.x, Math.min(
-      x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
-      area.x + area.width - GUIDE_TOGGLE_SIZE
-    )),
-    y: Math.max(area.y, Math.min(toggleY, area.y + area.height - GUIDE_TOGGLE_SIZE)),
+  const icon = iconWindow.getBounds();
+  const area = screen.getDisplayNearestPoint({
+    x: icon.x + ICON_SIZE / 2,
+    y: icon.y + ICON_SIZE / 2
+  }).workArea;
+  const guide =
+    tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible()
+      ? tasksWindow.getBounds()
+      : null;
+  const candidates = [
+    { x: icon.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2), y: icon.y + ICON_SIZE + GUIDE_TOGGLE_GAP },
+    { x: icon.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2), y: icon.y - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE },
+    { x: icon.x - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE, y: icon.y + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2) },
+    { x: icon.x + ICON_SIZE + GUIDE_TOGGLE_GAP, y: icon.y + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2) }
+  ].map((candidate) => ({
+    x: Math.max(area.x, Math.min(candidate.x, area.x + area.width - GUIDE_TOGGLE_SIZE)),
+    y: Math.max(area.y, Math.min(candidate.y, area.y + area.height - GUIDE_TOGGLE_SIZE)),
     width: GUIDE_TOGGLE_SIZE,
     height: GUIDE_TOGGLE_SIZE
-  };
+  }));
+  const next =
+    candidates.find((candidate) => !guide || !rectsOverlap(candidate, guide, 4)) ||
+    candidates[0];
   const current = guideToggleWindow.getBounds();
   if (
     current.x === next.x &&
@@ -788,6 +878,7 @@ function revealLens(force = false) {
   }
   keepLensOnTop();
   showGuideToggle();
+  resolveLensGuideOverlap();
 }
 
 /**
@@ -1001,6 +1092,9 @@ function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) r
   });
   watchRenderer(tasksWindow, 'tasks');
   for (const event of ['move', 'focus', 'show']) tasksWindow.on(event, keepLensOnTop);
+  tasksWindow.on('move', resolveLensGuideOverlap);
+  tasksWindow.on('resize', resolveLensGuideOverlap);
+  tasksWindow.on('show', resolveLensGuideOverlap);
   tasksWindow.on('closed', () => {
     tasksWindow = null;
     tasksClickThroughApplied = null;
@@ -1338,7 +1432,7 @@ function moveIcon(position) {
   const nextX = Math.max(area.x, Math.min(x, area.x + area.width - ICON_SIZE));
   const nextY = Math.max(area.y, Math.min(y, area.y + area.height - ICON_SIZE));
   iconWindow.setPosition(nextX, nextY);
-  placeGuideToggle();
+  resolveLensGuideOverlap();
 }
 
 function toggleCompanion() {
@@ -2990,6 +3084,7 @@ async function runSmoke() {
   let homeReady = false;
   let tasksShown = false;
   let taskToggleWorks = false;
+  let guideLensOverlapResolved = false;
   let regexShown = false;
   let manualClickWorks = false;
 
@@ -3047,6 +3142,20 @@ async function runSmoke() {
     await wait(700);
     tasksShown = Boolean(tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible());
     if (tasksShown) await capture(tasksWindow, 'tasks');
+    if (tasksShown && iconWindow && !iconWindow.isDestroyed()) {
+      const guide = tasksWindow.getBounds();
+      const icon = iconWindow.getBounds();
+      tasksWindow.setBounds({ x: icon.x - 20, y: icon.y - 20, width: guide.width, height: guide.height });
+      await wait(400);
+      const movedGuide = tasksWindow.getBounds();
+      const movedIcon = iconWindow.getBounds();
+      guideLensOverlapResolved =
+        !rectsOverlap(movedIcon, movedGuide, 0) &&
+        !(guideToggleWindow && !guideToggleWindow.isDestroyed() &&
+          rectsOverlap(guideToggleWindow.getBounds(), movedGuide, 0));
+      tasksWindow.setBounds(guide);
+      await wait(250);
+    }
     setTasksPinned(false);
     await wait(250);
 
@@ -3248,6 +3357,7 @@ async function runSmoke() {
       homeReady,
       tasksShown,
       taskToggleWorks,
+      guideLensOverlapResolved,
       regexShown,
       manualClickWorks,
       lensRestored,
@@ -3279,6 +3389,7 @@ async function runSmoke() {
     if (!homeReady) throw new Error('companion home did not render');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
+    if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');
     if (!regexShown) throw new Error('regex palette did not show');
     if (!manualClickWorks) throw new Error('manual result click did not open the editor');
     if (!iconMovedPersisted) throw new Error('lens position was not persisted');

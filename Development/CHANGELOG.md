@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.95.3 - 2026-12-14 - guide/lens collision fix
+
+- The mini guide and S can no longer cover each other: when they overlap, the S is moved to the nearest free edge, with the guide nudged only if no edge is free.
+- The i toggle checks all four sides of the S and never lands on the guide.
+- Added a smoke regression that moves the guide onto the lens and asserts no overlap.
 ## 0.95.2 - 2026-12-14 - trap price checks + lens drag
 
 - PoE2 Traps now map to the official `weapon.trap` category and are priced as weapons instead of returning unsupported-base.
@@ -2108,6 +2113,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

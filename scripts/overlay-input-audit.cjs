@@ -215,6 +215,13 @@ check(
     main.includes('ensureCoreWindows()'),
   'keep an unowned window and recreate core panels after game exit'
 );
+check(
+  'mini guide and S cannot overlap',
+  main.includes('resolveLensGuideOverlap') &&
+    main.includes('guideLensOverlapResolved') &&
+    main.includes('placeGuideToggle'),
+  'lens/i must be pushed clear when the guide covers them'
+);
 
 check(
   'trade window allows local and remote item/currency icons',
