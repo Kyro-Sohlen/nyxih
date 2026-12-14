@@ -62,20 +62,6 @@ body {
   -webkit-app-region: no-drag;
 }
 
-.tasks-drag {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 24px;
-  color: var(--faint);
-  font-size: 15px;
-  line-height: 1;
-  cursor: move;
-  user-select: none;
-}
-
-.tasks-drag:hover { color: var(--text); }
-
 .tasks-btn {
   width: 22px;
   height: 22px;

@@ -57,7 +57,7 @@ check(
 );
 check(
   'mini guide has optional stable click-through, no X',
-  main.includes('tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough)') &&
+  main.includes('applyTasksClickThrough(state.tasksClickThrough)') &&
     /function createTasksWindow[\s\S]*?transparent: true/.test(windowSource) &&
     !read('src/renderer/tasks.html').includes('data-action="close"') &&
     read('src/renderer/js/views/mini.js').includes('Click-through guide'),
@@ -164,6 +164,20 @@ check(
   'lens click is checked before the i toggle',
   lensIndex !== -1 && toggleIndex !== -1 && lensIndex < toggleIndex,
   'guide toggle is still checked before the lens'
+);
+check(
+  'lens drag is renderer-owned with pointer capture',
+  read('src/renderer/js/icon.js').includes('setPointerCapture') &&
+    read('src/renderer/js/icon.js').includes("iconDrag") &&
+    main.includes('iconDrag:'),
+  'S drag must not depend on the global hook delivering mousemoves'
+);
+check(
+  'guide click-through is cached and not forwarded',
+  main.includes('tasksClickThroughApplied') &&
+    !main.includes('tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough)') &&
+    !read('src/renderer/tasks.html').includes('tasks-drag'),
+  'cursor flicker came from forwarding/toggling; the grip is redundant with title drag'
 );
 
 check(

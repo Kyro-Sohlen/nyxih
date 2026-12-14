@@ -11,6 +11,8 @@ Reference implementation: the live **PoE Overlay II Standalone** windows.
   - hidden when the game is minimized/closed.
 - The S lens is always attached to the game and never disappears while the game
   is visible. It is not a desktop window.
+- S dragging must work in the lens renderer itself (pointer capture + IPC), not
+  depend on the game/hook delivering mouse-move events.
 
 ## Mini campaign guide
 
@@ -21,7 +23,11 @@ Reference implementation: the live **PoE Overlay II Standalone** windows.
   cursor to flip between the game cursor and the Windows cursor).
 - Transparent window background; the rounded panel is the only visible surface.
 - **No X close button on the mini guide.** (User explicitly does not want one.)
-- Header drag/minimize stays available.
+- Header/title drag and minimize stay available. No separate drag-grip button:
+  it is redundant with title dragging and cannot be used while click-through is
+  on.
+- Click-through must not be re-applied per mousemove and must not use forwarded
+  mouse events; the cursor must not flip between game and desktop cursors.
 
 ## Companion / price / trade panels
 

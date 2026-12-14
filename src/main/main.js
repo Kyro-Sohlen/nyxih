@@ -136,6 +136,7 @@ let gameFocused = SMOKE;
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
+let tasksClickThroughApplied = null;
 let timerWindow = null;
 let searchWindow = null;
 let tradeLoginWindow = null;
@@ -237,6 +238,7 @@ app.on('browser-window-created', () => {
 
 let clickThrough = false;
 let lensDrag = null;
+let iconDomDrag = null;
 let lastCompanionToggleAt = 0;
 let guideTogglePress = false;
 let surfaceDrag = null;
@@ -1001,9 +1003,25 @@ function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) r
   for (const event of ['move', 'focus', 'show']) tasksWindow.on(event, keepLensOnTop);
   tasksWindow.on('closed', () => {
     tasksWindow = null;
+    tasksClickThroughApplied = null;
     lastTasksStateJson = null;
   });
+  applyTasksClickThrough(mini.state().tasksClickThrough);
   return tasksWindow;
+}
+
+function applyTasksClickThrough(value) {
+  if (!tasksWindow || tasksWindow.isDestroyed()) {
+    tasksClickThroughApplied = null;
+    return;
+  }
+  const desired = Boolean(value);
+  if (tasksClickThroughApplied === desired) return;
+  tasksClickThroughApplied = desired;
+  writeHotkeyDebug({ event: 'guide-clickthrough', value: desired });
+  // No forwarding: forwarded moves make Chromium re-evaluate the cursor over a
+  // click-through native window, which causes the game/desktop cursor flicker.
+  tasksWindow.setIgnoreMouseEvents(desired);
 }
 
 function ensureCompareWindow() {
@@ -1269,16 +1287,9 @@ function applyMiniSurfaces() {
   );
   if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
   else hideTasks();
-  if (tasksWindow && !tasksWindow.isDestroyed()) {
-    try {
-      // Default: normal interactive window, matching PoE Overlay's guide.
-      // Optional setting: one stable window-level click-through toggle. Never
-      // toggle per element while the cursor moves; that flips the cursor mode.
-      tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough), { forward: true });
-    } catch {
-      /* window closing */
-    }
-  }
+  // Default: normal interactive window, matching PoE Overlay's guide. Optional
+  // setting: one cached window-level click-through toggle.
+  applyTasksClickThrough(state.tasksClickThrough);
   if ((mapMode || state.timerOn) && active) showTimer();
   else hideTimer();
   pushMiniState();
@@ -2669,6 +2680,28 @@ async function start() {
       overlay.setPassive();
     },
     moveIcon,
+    iconDrag: (payload) => {
+      if (!iconWindow || iconWindow.isDestroyed()) return;
+      const x = Number(payload.x);
+      const y = Number(payload.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      if (payload.phase === 'start' || !iconDomDrag) {
+        const bounds = iconWindow.getBounds();
+        iconDomDrag = { startX: x, startY: y, winX: bounds.x, winY: bounds.y };
+        // The DOM drag owns the gesture; stop the global-hook drag from moving
+        // the same window twice.
+        lensDrag = null;
+      }
+      if (payload.phase === 'end') {
+        iconDomDrag = null;
+        return;
+      }
+      if (payload.phase !== 'move') return;
+      moveIcon({
+        x: Math.round(iconDomDrag.winX + x - iconDomDrag.startX),
+        y: Math.round(iconDomDrag.winY + y - iconDomDrag.startY)
+      });
+    },
     closePrice,
     campaign: () => campaignService,
     beginExternalFocus,

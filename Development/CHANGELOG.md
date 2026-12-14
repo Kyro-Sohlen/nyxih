@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.95.1 - 2026-12-14 - lens drag and guide cursor fixes
+
+- S lens dragging now lives in the renderer with pointer capture and IPC; it no longer depends on the game/global hook delivering mouse-move events.
+- Guide click-through is a single cached window-level toggle with no forwarded mousemoves, removing the game/desktop cursor flicker.
+- Removed the redundant drag-grip button from the mini guide; the title remains the drag handle.
 ## 0.95.0 - 2026-12-14 - trade search usability
 
 - Fixed missing item/currency icons: search CSP now allows the sarn-icon scheme (PoE2 currency icons).
@@ -2098,6 +2103,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

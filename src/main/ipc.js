@@ -353,6 +353,7 @@ function registerIpc(ctx) {
   });
 
   ipcMain.on('sarn:icon:move', (_event, position) => ctx.moveIcon?.(position));
+  ipcMain.on('sarn:icon:drag', (_event, payload) => ctx.iconDrag?.(payload || {}));
 
   ipcMain.handle('sarn:app:info', () => ({
     version: app.getVersion(),

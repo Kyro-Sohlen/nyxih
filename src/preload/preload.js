@@ -123,6 +123,7 @@ contextBridge.exposeInMainWorld('sarn', {
   hideWindow: () => ipcRenderer.invoke('sarn:window:hide'),
   toggleCompanion: () => ipcRenderer.invoke('sarn:companion:toggle'),
   moveIcon: (position) => ipcRenderer.send('sarn:icon:move', position),
+  iconDrag: (payload) => ipcRenderer.send('sarn:icon:drag', payload || {}),
   closePrice: () => ipcRenderer.invoke('sarn:price:close'),
   onPriceReset: listen('sarn:price:reset'),
   fitPrice: (height, compact = false) => ipcRenderer.invoke('sarn:price:fit', height, compact === true),
