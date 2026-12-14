@@ -1142,11 +1142,9 @@ function applyMiniSurfaces() {
   else hideTasks();
   if (tasksWindow && !tasksWindow.isDestroyed()) {
     try {
-      // The guide is a normal interactive window in the native path. Toggling
-      // per-element click-through makes Windows flip between the game and
-      // desktop cursor continuously; that is worse than blocking the few game
-      // pixels under the guide.
-      tasksWindow.setIgnoreMouseEvents(false, { forward: true });
+      // Mini guide is a normal interactive window (not click-through), matching
+      // PoE Overlay's guide. No per-element passthrough means no cursor flipping.
+      tasksWindow.setIgnoreMouseEvents(false);
     } catch {
       /* window closing */
     }

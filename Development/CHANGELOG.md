@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.94.5 - 2026-12-14 - mini guide matches PoE Overlay
+
+- Mini campaign guide is a normal interactive transparent window: not click-through, cursor no longer flips between game and desktop.
+- Removed the X from the mini guide (not wanted); header minimize remains.
+- Removed the header-strip/click-through experiment entirely.
+- Added docs/UI-REQUIREMENTS.md as the source of truth for window/input behavior.
+
 ## 0.94.4 - 2026-12-14 - stable guide input
 
 - Removed per-element click-through toggling from the native area guide; it no longer flickers the cursor between game and desktop.
@@ -2055,6 +2062,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

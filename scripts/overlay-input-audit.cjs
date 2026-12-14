@@ -56,16 +56,11 @@ check(
   'the circular S must not paint an opaque rectangular window'
 );
 check(
-  'area guide has a close button',
-  read('src/renderer/tasks.html').includes('data-action="close"'),
-  'guide needs its own X close control'
-);
-check(
-  'native guide never toggles click-through',
-  main.includes('tasksWindow.setIgnoreMouseEvents(false, { forward: true })') &&
-    !main.includes('tasksPointerMode:') &&
-    !read('src/preload/preload.js').includes('tasksPointerMode'),
-  'guide input must stay native; per-element passthrough flickers the cursor'
+  'mini guide is interactive, transparent, and has no X',
+  main.includes('tasksWindow.setIgnoreMouseEvents(false)') &&
+    /function createTasksWindow[\s\S]*?transparent: true/.test(windowSource) &&
+    !read('src/renderer/tasks.html').includes('data-action="close"'),
+  'PoE Overlay guide is not click-through; the mini guide needs no X'
 );
 
 // 1. Native window styles/ownership must not be rewritten from every mousemove.
