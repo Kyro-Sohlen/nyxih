@@ -202,6 +202,20 @@ check(
   'keep an unowned window and recreate core panels after game exit'
 );
 
+check(
+  'trade window allows local and remote item/currency icons',
+  read('src/renderer/search.html').includes('sarn-icon:') &&
+    !read('src/renderer/search.html').includes("img-src 'self' data: https:;"),
+  'search.html CSP must allow sarn-icon: for PoE2 currency icons'
+);
+check(
+  'stat filters show type badges and results load more explicitly',
+  read('src/renderer/js/search.js').includes('stat-kind') &&
+    read('src/renderer/js/search.js').includes('results-footer') &&
+    read('src/renderer/js/search.js').includes('sarn-select-search'),
+  'trade UI needs searchable dropdowns, stat badges and load-more'
+);
+
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
 }

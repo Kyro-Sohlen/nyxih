@@ -314,22 +314,29 @@ function enhanceSelect(select) {
   const menu = document.createElement('div');
   menu.className = 'sarn-select-menu';
   menu.hidden = true;
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.className = 'sarn-select-search';
+  search.placeholder = 'Type to filter…';
+  search.autocomplete = 'off';
+  const optionsEl = document.createElement('div');
+  optionsEl.className = 'sarn-select-options';
+  menu.append(search, optionsEl);
   wrap.append(select, button, menu);
 
-  const sync = () => {
-    const selected = select.selectedOptions[0];
-    button.textContent = selected ? selected.text : 'Any';
+  const renderOptions = () => {
+    const filter = search.value.trim().toLowerCase();
     const seenLabels = new Set();
-    menu.innerHTML = [...select.options]
+    optionsEl.innerHTML = [...select.options]
       .filter((option) => {
         const label = option.text.trim().toLowerCase();
         if (seenLabels.has(label)) return false;
         seenLabels.add(label);
-        return true;
+        return !filter || label.includes(filter);
       })
       .map((option) => `<button type="button" class="sarn-select-option ${option.value === select.value ? 'is-selected' : ''}" data-select-value="${esc(option.value)}">${esc(option.text)}</button>`)
-      .join('');
-    menu.querySelectorAll('[data-select-value]').forEach((optionButton) => {
+      .join('') || '<p class="muted small sarn-select-empty">No matches.</p>';
+    optionsEl.querySelectorAll('[data-select-value]').forEach((optionButton) => {
       optionButton.addEventListener('click', () => {
         select.value = optionButton.dataset.selectValue;
         select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -337,6 +344,12 @@ function enhanceSelect(select) {
         closeOpenSelect();
       });
     });
+  };
+
+  const sync = () => {
+    const selected = select.selectedOptions[0];
+    button.textContent = selected ? selected.text : 'Any';
+    renderOptions();
   };
   select._sarnSync = sync;
 
@@ -353,6 +366,25 @@ function enhanceSelect(select) {
     menu.style.maxHeight = '248px';
     menu.hidden = false;
     openSelect = { wrap, button, menu };
+    search.value = '';
+    renderOptions();
+    search.focus();
+  });
+
+  search.addEventListener('input', renderOptions);
+  search.addEventListener('keydown', (event) => {
+    event.stopPropagation();
+    if (event.key === 'Escape') {
+      closeOpenSelect();
+      button.focus();
+      return;
+    }
+    if (event.key === 'Enter' || event.key === 'ArrowDown') {
+      const first = optionsEl.querySelector('[data-select-value]');
+      if (!first) return;
+      if (event.key === 'Enter') first.click();
+      else first.focus();
+    }
   });
 
   sync();
@@ -427,12 +459,15 @@ function renderFilters() {
 }
 
 function renderStats() {
-  selectedStatsEl.innerHTML = state.stats.map((stat, index) => `<div class="stat-row" data-stat-index="${index}">
-    <span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span>
+  selectedStatsEl.innerHTML = state.stats.map((stat, index) => {
+    const type = stat.type || String(stat.id || '').split('.')[0] || 'stat';
+    return `<div class="stat-row" data-stat-index="${index}">
+    <span class="stat-row-main"><span class="stat-kind kind-${esc(kindClass(type))}">${esc(String(type).toUpperCase())}</span><span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span></span>
     <input type="number" placeholder="MIN" data-stat-min="${index}" value="${esc(stat.min ?? '')}" />
     <input type="number" placeholder="MAX" data-stat-max="${index}" value="${esc(stat.max ?? '')}" />
     <button type="button" data-stat-remove="${index}" title="Remove">×</button>
-  </div>`).join('');
+  </div>`;
+  }).join('');
   selectedStatsEl.querySelectorAll('[data-stat-min]').forEach((input) => {
     input.addEventListener('input', () => {
       const stat = state.stats[Number(input.dataset.statMin)];
@@ -463,10 +498,22 @@ function statEntries() {
   const out = [];
   for (const group of state.meta.stats) {
     for (const entry of group.entries || []) {
-      out.push({ id: entry.id, text: entry.text, group: groups.get(group.id) || group.id });
+      const prefix = String(entry.id || '').split('.')[0];
+      const type = prefix && prefix !== group.id ? prefix : group.id;
+      out.push({
+        id: entry.id,
+        text: entry.text,
+        group: groups.get(group.id) || group.id,
+        type
+      });
     }
   }
   return out;
+}
+
+function kindClass(type) {
+  const value = String(type || 'stat').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  return value || 'stat';
 }
 
 function renderSuggestions() {
@@ -479,15 +526,25 @@ function renderSuggestions() {
     .filter((entry) => entry.text.toLowerCase().includes(query) || entry.id.toLowerCase().includes(query))
     .slice(0, 30);
   suggestionsEl.innerHTML = matches
-    .map((entry) => `<button class="stat-suggestion" type="button" data-stat-id="${esc(entry.id)}" data-stat-text="${esc(entry.text)}">
-      ${esc(entry.text)}<span>${esc(entry.group)}</span>
+    .map((entry) => `<button class="stat-suggestion" type="button" data-stat-id="${esc(entry.id)}" data-stat-text="${esc(entry.text)}" data-stat-type="${esc(entry.type || '')}" data-stat-group="${esc(entry.group || '')}">
+      <span class="stat-suggestion-main"><span class="stat-kind kind-${esc(kindClass(entry.type))}">${esc(String(entry.type || 'STAT').toUpperCase())}</span><span class="stat-suggestion-text">${esc(entry.text)}</span></span>
+      <span class="stat-suggestion-group">${esc(entry.group)}</span>
     </button>`)
     .join('') || '<p class="muted small" style="padding:7px">No matching stat.</p>';
   suggestionsEl.hidden = false;
   suggestionsEl.querySelectorAll('[data-stat-id]').forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       if (!state.stats.some((stat) => stat.id === button.dataset.statId)) {
-        state.stats.push({ id: button.dataset.statId, text: button.dataset.statText, group: 'Stat', min: '', max: '' });
+        state.stats.push({
+          id: button.dataset.statId,
+          text: button.dataset.statText,
+          type: button.dataset.statType || '',
+          group: button.dataset.statGroup || 'Stat',
+          min: '',
+          max: ''
+        });
         renderStats();
       }
       statQueryEl.value = '';
@@ -539,12 +596,15 @@ function saveIgnoredAccounts() {
   }
 }
 
-async function loadMoreListings({ silent = false } = {}) {
+async function loadMoreListings({ silent = false, force = false } = {}) {
   const current = state.lastResult;
   if (!current || !current.id || state.loadingMore) return false;
   if (!current.idsTotal || current.nextOffset >= current.idsTotal) return false;
   const wait = 1200 - (Date.now() - state.lastListingRequestAt);
-  if (wait > 0) return false;
+  if (wait > 0) {
+    if (!force) return false;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+  }
   state.lastListingRequestAt = Date.now();
   state.loadingMore = true;
   if (!silent) note('Loading more listings…');
@@ -685,7 +745,7 @@ function renderResults(result) {
       const label = String(mod.label || mod.type || 'explicit').toLowerCase();
       const color = MOD_COLORS[label] || MOD_COLORS[String(mod.type || '').toLowerCase()] || 'var(--muted)';
       const active = state.sortKey === 'mod' && state.sortModKey === mod.key;
-      return `<button class="result-mod is-sortable ${active ? 'is-sorted' : ''}" style="color:${color}" type="button" data-mod-key="${esc(mod.key)}" title="Sort by this modifier">${esc(mod.text)}${active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : ''}</button>`;
+      return `<button class="result-mod is-sortable ${active ? 'is-sorted' : ''}" style="color:${color}" type="button" data-mod-key="${esc(mod.key)}" title="Sort by this modifier"><span class="mod-kind kind-${esc(kindClass(label))}">${esc(label.toUpperCase())}</span><span class="result-mod-text">${esc(mod.text)}${active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : ''}</span></button>`;
     }).join('');
     const statChips = STAT_DEFS
       .filter(([key]) => Number.isFinite(Number(listing.stats?.[key])))
@@ -756,7 +816,12 @@ function renderResults(result) {
         ${statChips ? `<div class="preview-footer">${statChips}</div>` : ''}
       </div>
     </article>`;
-  }).join('');
+  }).join('') + (() => {
+    const total = Number(state.lastResult?.idsTotal || state.lastResult?.total || listings.length);
+    const nextOffset = Number(state.lastResult?.nextOffset || listings.length);
+    const hasMore = Boolean(state.lastResult?.id) && nextOffset < total;
+    return `<div class="results-footer"><span>${listings.length.toLocaleString()} of ${total.toLocaleString()} loaded</span>${hasMore ? '<button class="btn small" id="load-more" type="button">Load more</button>' : ''}</div>`;
+  })();
   resultsEl.querySelectorAll('[data-sort-key]').forEach((button) => {
     button.addEventListener('click', async () => {
       const key = button.dataset.sortKey;
@@ -794,6 +859,12 @@ function renderResults(result) {
       note(`Ignoring ${listing.account}.`);
     });
   });
+  resultsEl.querySelector('#load-more')?.addEventListener('click', async (event) => {
+    event.currentTarget.disabled = true;
+    const added = await loadMoreListings({ force: true });
+    if (added) renderResults();
+    else event.currentTarget.disabled = false;
+  });
   resultsEl.querySelectorAll('[data-whisper-index]').forEach((button) => {
     button.addEventListener('click', async () => {
       const listing = listings[Number(button.dataset.whisperIndex)];
@@ -822,7 +893,7 @@ function renderResults(result) {
     state.scrollBound = true;
     resultsEl.addEventListener('scroll', () => {
       if (resultsEl.scrollTop + resultsEl.clientHeight >= resultsEl.scrollHeight - 140) {
-        loadMoreListings().then((added) => {
+        loadMoreListings({ force: true }).then((added) => {
           if (added) renderResults();
         });
       }
@@ -834,7 +905,7 @@ function renderResults(result) {
     resultsEl.scrollHeight <= resultsEl.clientHeight + 40
   ) {
     setTimeout(() => {
-      loadMoreListings().then((added) => {
+      loadMoreListings({ force: true }).then((added) => {
         if (added) renderResults();
       });
     }, 60);
