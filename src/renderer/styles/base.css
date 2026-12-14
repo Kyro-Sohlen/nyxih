@@ -179,11 +179,12 @@ body.transparent-window {
 }
 
 .topbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 38px 10px 16px;
+  padding: 16px 52px 10px 16px;
   -webkit-app-region: drag;
 }
 
@@ -205,6 +206,13 @@ body.transparent-window {
 .topbar-actions,
 .topbar-actions .btn {
   -webkit-app-region: no-drag;
+}
+
+.topbar-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 8;
 }
 
 .window-close-inline {

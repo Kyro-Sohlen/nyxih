@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.3 - 2026-12-14 - Companion header and Wraeclast polish
+
+- Removed the redundant Mini button from the Companion top bar; the mini guide is still available from the rail.
+- Moved the Companion X to the actual top-right corner, outside the drag region.
+- Wraeclast is darker and less saturated: near-black stone cards, subdued olive-gold, softer parchment text.
 ## 0.96.2 - 2026-12-14 - live theme switching
 
 - Theme saves now broadcast immediately, so the mini campaign guide, mini regex palette, Companion and Compare all recolor without restarting.
@@ -2143,6 +2148,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

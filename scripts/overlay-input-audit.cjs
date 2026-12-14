@@ -259,7 +259,8 @@ check(
 check(
   'Companion close button is a normal topbar control',
   read('src/renderer/index.html').includes('window-close-inline') &&
-    !read('src/renderer/index.html').includes('class="window-close"'),
+    !read('src/renderer/index.html').includes('class="window-close"') &&
+    !read('src/renderer/index.html').includes('id="btn-pin"'),
   'the absolute close button could be swallowed by the drag region'
 );
 check(

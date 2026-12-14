@@ -533,9 +533,6 @@ function bindChrome() {
   document.getElementById('btn-close-companion')?.addEventListener('click', () => window.sarn.hideWindow());
   document.getElementById('btn-refresh')?.addEventListener('click', () => refresh());
 
-  const pinButton = document.getElementById('btn-pin');
-  pinButton?.addEventListener('click', () => setView('mini'));
-
   // Escape is the panic hatch: whatever state you are in, hand the mouse back.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && document.activeElement === document.body) {
