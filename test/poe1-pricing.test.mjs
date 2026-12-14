@@ -6,7 +6,13 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { parseItem } = require('../src/main/trade/item-parser.js');
-const { priceCheck, uniqueRelaxationGroups } = require('../src/main/trade/client.js');
+const {
+  priceCheck,
+  uniqueRelaxationGroups,
+  defaultCorruptedOnly,
+  twiceCorruptedQueryFlag,
+  buildGemQuery
+} = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 
 const ZANAS_TEXT = [
@@ -93,6 +99,41 @@ test('single-corrupted queries exclude twice-corrupted copies', () => {
   });
   assert.equal(body.query.filters.misc_filters.filters.corrupted.option, 'true');
   assert.equal(body.query.filters.misc_filters.filters.twice_corrupted.option, 'false');
+});
+
+test('corrupted market defaults follow item kind', () => {
+  assert.equal(defaultCorruptedOnly({ rarity: 'unique', corrupted: true }), true);
+  assert.equal(defaultCorruptedOnly({ rarity: 'unique', twiceCorrupted: true }), true);
+  assert.equal(defaultCorruptedOnly({ rarity: 'gem', corrupted: true }), true);
+  assert.equal(defaultCorruptedOnly({ rarity: 'rare', corrupted: true }), false);
+  assert.equal(defaultCorruptedOnly({ rarity: 'rare', twiceCorrupted: true }), false);
+  assert.equal(defaultCorruptedOnly({ rarity: 'magic', corrupted: true }), false);
+  assert.equal(defaultCorruptedOnly({ rarity: 'normal', corrupted: true }), false);
+  assert.equal(defaultCorruptedOnly({ rarity: 'unique', corrupted: false }), false);
+});
+
+test('Twice Corrupted is only forced when every corruption implicit is ticked', () => {
+  const item = { rarity: 'unique', twiceCorrupted: true };
+  const groups = [{ id: 'corrupt-a' }, { id: 'corrupt-b' }];
+  assert.equal(twiceCorruptedQueryFlag(item, groups, ['corrupt-a']), false);
+  assert.equal(twiceCorruptedQueryFlag(item, groups, ['corrupt-a', 'corrupt-b']), true);
+  assert.equal(twiceCorruptedQueryFlag(item, groups, []), false);
+  assert.equal(twiceCorruptedQueryFlag({ rarity: 'unique', twiceCorrupted: false }, groups, ['corrupt-a', 'corrupt-b']), false);
+});
+
+test('corrupted gems default to corrupted-only and rares default to any corruption state', () => {
+  const corruptedGem = buildGemQuery(
+    { baseType: 'Fireball', gemLevel: 20, corrupted: true },
+    { corruptedOnly: defaultCorruptedOnly({ rarity: 'gem', corrupted: true }) }
+  );
+  assert.equal(corruptedGem.filters.misc_filters.filters.corrupted.option, 'true');
+  const rareBody = buildQuery(
+    { rarity: 'rare', baseType: 'Champion Kite Shield', tradeBase: 'Champion Kite Shield', itemClass: 'Shields', corrupted: true },
+    [{ id: 'implicit.stat_4266776872', min: null }],
+    { game: 'poe1', corruptedOnly: defaultCorruptedOnly({ rarity: 'rare', corrupted: true }) }
+  );
+  assert.equal(rareBody.query.filters?.misc_filters?.filters?.corrupted, undefined);
+  assert.deepEqual(rareBody.query.stats[0].filters.map((filter) => filter.id), ['implicit.stat_4266776872']);
 });
 
 test('unique fallback keeps presence and stable rolls, dropping random choice-pool rolls', () => {
@@ -205,8 +246,90 @@ test(
     });
     assert.equal(result.ok, true);
     assert.equal(result.item.twiceCorrupted, true);
+    assert.equal(result.corruptedOnly, true, 'corrupted uniques default to corrupted-only');
     const corrupted = result.filters.filter((filter) => /^corrupted/i.test(String(filter.label || '')));
     assert.equal(corrupted.length, 2);
     assert.ok(corrupted.every((filter) => filter.enabled));
+  }
+);
+
+const RARE_CORRUPT_SHIELD = [
+  'Item Class: Shields',
+  'Rarity: Rare',
+  'Doom Wall',
+  'Champion Kite Shield',
+  '--------',
+  'Chance to Block: 32%',
+  'Armour: 500',
+  '--------',
+  'Requirements:',
+  'Level: 68',
+  'Str: 120',
+  '--------',
+  'Item Level: 84',
+  '--------',
+  'Glancing Blows',
+  '--------',
+  '+80 to maximum Life',
+  '+30% to Fire Resistance',
+  '+30% to Cold Resistance',
+  '--------',
+  'Corrupted'
+].join('\n');
+
+test('numberless corruption implicit survives unheaded parsing as an implicit', () => {
+  const parsed = parseItem(RARE_CORRUPT_SHIELD);
+  assert.equal(parsed.ok, true);
+  const first = parsed.item.mods[0];
+  assert.equal(first.text, 'Glancing Blows');
+  assert.equal(first.type, 'implicit');
+  assert.equal(parsed.item.corrupted, true);
+});
+
+test(
+  'rare corrupted gear marks its corruption outcome without forcing corrupted-only',
+  { skip: canPreview ? false : 'requires the local trade-stat cache and PoE1 matrix DB' },
+  async () => {
+    const result = await priceCheck({
+      itemText: RARE_CORRUPT_SHIELD,
+      league: 'Standard',
+      game: 'poe1',
+      cacheDir,
+      previewOnly: true
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.item.corrupted, true);
+    assert.equal(result.corruptedOnly, false, 'rares are not forced into the corrupted market');
+    const glancing = result.filters.find((filter) => filter.id === 'implicit.stat_4266776872');
+    assert.ok(glancing, 'corruption implicit is resolved as a corrupt outcome');
+    assert.match(String(glancing.label || ''), /^corrupted/i);
+    assert.equal(glancing.enabled, true, 'corruption outcomes start ticked');
+
+    const unchecked = await priceCheck({
+      itemText: RARE_CORRUPT_SHIELD,
+      league: 'Standard',
+      game: 'poe1',
+      cacheDir,
+      previewOnly: true,
+      enabledIds: []
+    });
+    const off = unchecked.filters.find((filter) => filter.id === 'implicit.stat_4266776872');
+    assert.equal(off.enabled, false, 'the user can untick a corruption outcome');
+
+    // A real base implicit on a corrupted rare (ambiguous Two-Toned Boots
+    // variant) must stay implicit, not be mislabelled as a corruption outcome.
+    const bootsText = fs.readFileSync(new URL('./fixtures/rare-boots.txt', import.meta.url), 'utf8');
+    const boots = await priceCheck({
+      itemText: bootsText,
+      league: 'Standard',
+      game: 'poe1',
+      cacheDir,
+      previewOnly: true
+    });
+    assert.equal(boots.item.corrupted, true);
+    assert.equal(boots.corruptedOnly, false);
+    const baseImplicit = boots.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance');
+    assert.ok(baseImplicit);
+    assert.doesNotMatch(String(baseImplicit.label || ''), /^corrupted/i);
   }
 );

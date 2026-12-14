@@ -682,6 +682,7 @@ function manualPrice() {
   ctx.socketEnabled = false;
   ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
+  ctx.corruptedOnly = undefined;
   ctx.mins = {};
   ctx.maxs = {};
   ctx.parts = {};
@@ -1174,6 +1175,7 @@ function toggleCorrupted() {
 function toggleNonCorrupted() {
   ctx.nonCorruptedOnly = !ctx.nonCorruptedOnly;
   if (ctx.nonCorruptedOnly) ctx.corruptedOnly = false;
+  else ctx.corruptedOnly = undefined;
   markDirty();
   void runCheck();
 }
@@ -1257,6 +1259,7 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.socketEnabled = false;
   ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
+  ctx.corruptedOnly = undefined;
   ctx.exactBase = undefined;
   ctx.mode = 'stats';
   ctx.savedStats = undefined;

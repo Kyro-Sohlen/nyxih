@@ -135,9 +135,13 @@ cannot be Penetrated"), and corruption metadata was not reflected in default
 selection or twice-corrupted queries. Unique items now tick every resolved mod,
 and the matrix's variant metadata classifies random choice/pool rows for the
 price-aware fallback (keep presence + stable rolls, drop choice numeric rows,
-at most two fallback searches). Corruption implicits get an explicit `C`
-badge/section and single/double-corrupt queries use `corrupted` +
-`twice_corrupted` correctly. A live Covens check of Zana's Ingenuity with both
+at most two fallback searches). Corruption defaults are item-kind aware:
+corrupted uniques/gems search corrupted copies, rares and other gear do not;
+corrupt outcomes (including numberless Glancing Blows in their own block) are
+parsed as implicit, labelled corrupted, auto-ticked and uncheckable, with an
+explicit `C` badge/section. Single/double-corrupt queries use `corrupted` +
+`twice_corrupted` correctly, and Twice Corrupted is only forced when both
+corruption outcomes are ticked. A live Covens check of Zana's Ingenuity with both
 presence mods found 5 listings (30–85 div). Details, sources and live checks are
 in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md).
 
@@ -153,8 +157,8 @@ in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md).
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (132 tests; unique/corrupt and PoE1
-companion/regex coverage added), `npm run audit:overlay` (65 checks), overlay
+Regression suites: `npm run test:matrix` (137 tests; unique/corrupt and PoE1
+companion/regex coverage added), `npm run audit:overlay` (66 checks), overlay
 smoke (source + installed).
 
 ## Residual limits
@@ -179,4 +183,3 @@ smoke (source + installed).
   [forum thread](https://www.pathofexile.com/forum/view-thread/3721495),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3926562).
 - Official trade search request format: [PoEDB API notes](https://poedb.tw/us/API:Trade).
-

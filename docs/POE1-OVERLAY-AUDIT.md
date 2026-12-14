@@ -88,21 +88,33 @@ rolls; both numberless pool lines are price-defining.
 
 ### What changed
 
-- Corruption implicits are auto-ticked for uniques/rares/maps. Any PoE1 implicit
-  that is not the base implicit is labelled corrupted; the matrix/advanced-header
-  labels still win. They render with a `C` badge in a **Corrupted implicit**
-  section; the header says **twice corrupted**.
+- **Default market by item kind:** corrupted **uniques and gems** search
+  corrupted copies only by default; corrupted **rares, magic, normal gear,
+  weapons, armour, jewellery and maps** are not forced into corrupted-only just
+  because the copy was corrupted (the user can still use the market filters).
+- **Corruption outcomes are auto-ticked mods:** any corrupt implicit/enchant is
+  ticked by default, labelled corrupted, and shown with a `C` badge in a
+  **Corrupted implicit** section; the user can untick any row. The unheaded
+  parser used to drop numberless corruption lines sitting alone in their own
+  block (e.g. *Glancing Blows*); it now accepts known PoE1 modifier text and the
+  first corrupted implicit block. Base implicits are compared **per line** so
+  multi-line bases (breach rings) are not mislabelled; anything that is not the
+  base implicit is a corruption outcome, not a base implicit.
+- The header marks **twice corrupted**.
 - Trade query semantics:
+  - **Corrupted unique, single-corrupted:** `corrupted=true` +
+    `twice_corrupted=false`.
+  - **Corrupted gem:** `corrupted=true`.
+  - **Corrupted rare/magic/normal/map:** no forced corrupted filter; corrupt
+    outcome stat filters are still applied, and the user can filter manually.
   - **Twice-corrupted, both corruption implicits ticked:** `corrupted=true` +
     `twice_corrupted=true` + both implicit stat filters.
   - **Twice-corrupted, only one ticked:** `corrupted=true` only (no twice flag)
     + that implicit filter → single- and double-corrupted copies with that
     implicit.
   - **Twice-corrupted, none ticked:** `corrupted=true` only.
-  - **Single-corrupted:** `corrupted=true` + `twice_corrupted=false`.
-- This matches official misc-filter semantics (Twice Corrupted is an independent
-  AND filter; a corruption implicit alone does not imply it) while honouring the
-  user-visible "tick one implicit" behaviour.
+- The Twice Corrupted flag is derived from the **ticked** corruption implicits,
+  not from the item metadata alone; ticking one never forces double-only.
 
 ## 3. PoE1 map stash regex
 
@@ -212,7 +224,9 @@ map, per-map completion-rate analytics and XP tracker.
 - Unit tests: `poe1-companion` (per-game migration, guide coverage, map zone),
   `poe1-regex` (preset/threshold/tier/Atlas Drops/hide-mod), `poe1-pricing`
   (numberless parsing, all unique mods ticked, twice-corrupt semantics, fallback
-  ordering, single-corrupt `twice_corrupted=false`).
+  ordering, single-corrupt `twice_corrupted=false`, corrupted unique/gem/rare
+  defaults, corrupt-outcome auto-tick/uncheck, Glancing Blows corruption
+  implicit parsing, variant choice metadata).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
@@ -224,9 +238,9 @@ map, per-map completion-rate analytics and XP tracker.
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (65 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (66 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (132 tests), overlay smoke.
+  `npm run test:matrix` (137 tests), overlay smoke.
 
 ## Sources
 

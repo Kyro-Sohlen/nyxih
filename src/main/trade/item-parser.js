@@ -542,8 +542,6 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
   for (let index = modStart; index < sections.length; index += 1) {
     let currentHeader = null;
-    const sectionHasNumber = sections[index].some((line) => /\d/.test(line));
-
     for (const line of sections[index]) {
       const trimmed = line.trim();
       if (!trimmed || isMetadata(trimmed)) continue;
@@ -584,14 +582,14 @@ function parseItem(raw, { game = 'poe1' } = {}) {
 
       // Without advanced descriptions there is no reliable way to tell a mod
       // from a description line ("Right click to drink…", flavour text). Mods
-      // carry a number/leading sign, or match a known numberless-mod pattern.
-      if (
-        !advanced &&
-        !/\d/.test(trimmed) &&
-        !/^[+-]/.test(trimmed) &&
-        (!sectionHasNumber || !NUMBERLESS_MOD.test(trimmed))
-      ) {
-        continue;
+      // carry a number/leading sign, match a known numberless-mod pattern, or
+      // (for PoE1) exist in the local modifier database — which is how
+      // numberless corruption outcomes such as "Glancing Blows" survive even
+      // when they sit alone in their own implicit block.
+      if (!advanced && !/\d/.test(trimmed) && !/^[+-]/.test(trimmed)) {
+        const knownPoe1Mod = game === 'poe1' && poeDb.classifyText(trimmed).length > 0;
+        const corruptedImplicitBlock = Boolean(item.corrupted) && index === modStart;
+        if (!NUMBERLESS_MOD.test(trimmed) && !knownPoe1Mod && !corruptedImplicitBlock) continue;
       }
 
       const suffixMatch = trimmed.match(MOD_SUFFIX);
@@ -623,6 +621,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       const useBaseImplicit = !advanced && index === modStart && baseImplicitKnown;
       const sectionType =
         (item.twiceCorrupted && implicitSection) ||
+        (item.corrupted && implicitSection && !advanced) ||
         specialImplicit ||
         (useBaseImplicit ? implicitLeft > 0 : firstModLine)
           ? 'implicit'

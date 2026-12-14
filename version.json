@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.98.0",
+  "latestAppVersion": "0.98.1",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.98.0 — PoE1 companion and map timer fixes, PoE1 map regex builder, all unique stats and corruption-aware pricing.",
+  "notes": "Nyxih 0.98.1 — corruption defaults, corrupt-outcome detection and unique choice-pool pricing refinements.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.1-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.1-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

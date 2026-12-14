@@ -1772,6 +1772,28 @@ function uniqueRelaxationGroups(groups) {
   return candidates;
 }
 
+/**
+ * Corrupted market defaults:
+ *  - corrupted uniques and gems: corrupted copies only;
+ *  - corrupted rares/magic/normal gear, jewels, maps: do not force corrupted
+ *    (the user can still filter, and corrupt implicits are checked as stats);
+ *  - uncorrupted items: no forced state.
+ */
+function defaultCorruptedOnly(item) {
+  const rarity = String(item?.rarity || '').toLowerCase();
+  return (rarity === 'unique' || rarity === 'gem') && Boolean(item?.corrupted || item?.twiceCorrupted);
+}
+
+/**
+ * Twice Corrupted is only required when every corruption implicit is ticked.
+ * Ticking one corruption outcome must not force double-corrupted copies only.
+ */
+function twiceCorruptedQueryFlag(item, corruptionGroups, enabledIds) {
+  if (!item?.twiceCorrupted || !Array.isArray(corruptionGroups) || !corruptionGroups.length) return false;
+  const enabled = new Set(enabledIds || []);
+  return corruptionGroups.every((group) => enabled.has(group.id));
+}
+
 /* ---------------- search ---------------- */
 
 async function runSearch(item, specs, league, category, options = {}) {
@@ -2708,6 +2730,7 @@ async function priceCheck({
   mins = {},
   exactBase,
   fracturedOnly = false,
+  corruptedOnly,
   nonCorruptedOnly = false,
   socketEnabled = false,
   skillEnabled = false,
@@ -2733,10 +2756,11 @@ async function priceCheck({
     item.tradeName = nameVariant[2];
     item.variant = nameVariant[1].toLowerCase();
   }
-  // Corruption is about the item's state, not its rolls. A corrupted item is
-  // priced against other corrupted copies; an uncorrupted item searches Any.
-  // The renderer's non-corrupted checkbox overrides this to corrupted:false.
-  const corruptedOnly = Boolean(item.corrupted || item.twiceCorrupted);
+  // Corruption defaults: corrupted uniques/gems search the corrupted market;
+  // rares and other gear are not forced into corrupted-only just because this
+  // copy is corrupted. An explicit caller choice still wins.
+  const effectiveCorruptedOnly =
+    typeof corruptedOnly === 'boolean' ? corruptedOnly : defaultCorruptedOnly(item);
   // Currency uses a different API. PoE2 gems are searchable by type and gem
   // level through the normal item search; they are routed below.
 
@@ -2763,6 +2787,18 @@ async function priceCheck({
       .replace(/[^a-z#]+/g, ' ')
       .trim();
   const baseImplicitText = baseInfo?.implicit ? baseImplicitKey(baseInfo.implicit) : null;
+  const baseImplicitLines = [];
+  if (baseInfo?.implicit) baseImplicitLines.push(...String(baseInfo.implicit).split(/\r?\n/));
+  if (game === 'poe1' && lookupBase) {
+    try {
+      // Ambiguous base names (several Two-Toned Boots variants, etc.) can have
+      // different implicits; collect every variant's implicit lines.
+      baseImplicitLines.push(...getMatrixEngine('poe1').baseImplicitTexts(lookupBase));
+    } catch {
+      /* matrix is optional for parsing */
+    }
+  }
+  const baseImplicitKeys = [...new Set(baseImplicitLines.map(baseImplicitKey).filter(Boolean))];
   if (specialBase && baseInfo?.implicit) {
     item.specialBase = true;
     item.baseImplicit = baseInfo.implicit;
@@ -2927,7 +2963,9 @@ async function priceCheck({
   if (game === 'poe1' && item.corrupted) {
     for (const mod of item.mods || []) {
       if (mod.type !== 'implicit' || /^corrupted/i.test(String(mod.label || ''))) continue;
-      if (baseImplicitText && baseImplicitKey(mod.text) === baseImplicitText) continue;
+      // A base can print more than one implicit line (e.g. breach rings); match
+      // against each known base implicit line, not the concatenated block.
+      if (baseImplicitKeys.includes(baseImplicitKey(mod.text))) continue;
       mod.label = 'corrupted';
     }
   }
@@ -2947,7 +2985,7 @@ async function priceCheck({
       enabledIds,
       mins,
       maxs,
-      corruptedOnly
+      corruptedOnly: effectiveCorruptedOnly
     });
   }
   if (game === 'poe1' && /^wombgifts$/i.test(item.itemClass || '')) {
@@ -3299,14 +3337,11 @@ async function priceCheck({
   // Only require Twice Corrupted when every corruption implicit is being
   // filtered; ticking one implicit should still find single-corrupted copies
   // (and double-corrupted copies that carry that same implicit).
-  const twiceCorruptedOnly =
-    item.twiceCorrupted &&
-    corruptImplicitGroups.length > 0 &&
-    corruptImplicitGroups.every((group) => defaultIds.includes(group.id));
+  const twiceCorruptedOnly = twiceCorruptedQueryFlag(item, corruptImplicitGroups, defaultIds);
   const searchOptions = {
     exactBase: useExactBase,
     fracturedOnly,
-    corruptedOnly,
+    corruptedOnly: effectiveCorruptedOnly,
     nonCorruptedOnly,
     twiceCorruptedOnly,
     game
@@ -3438,7 +3473,7 @@ async function priceCheck({
       exactBase: useExactBase,
       fractured: Boolean(item.fractured),
       fracturedOnly: false,
-      corruptedOnly: false,
+      corruptedOnly: effectiveCorruptedOnly,
       filters,
       unmatched: unmatched.map((entry) => entry.mod.text),
       fromOcr,
@@ -3696,6 +3731,7 @@ async function priceCheck({
     importantBase,
     fractured: Boolean(item.fractured),
     fracturedOnly: Boolean(fracturedOnly),
+    corruptedOnly: effectiveCorruptedOnly,
     filters,
     unmatched: unmatched.map((entry) => entry.mod.text),
     fromOcr,
@@ -3844,6 +3880,8 @@ module.exports = {
   mapListing,
   widenSteps,
   uniqueRelaxationGroups,
+  defaultCorruptedOnly,
+  twiceCorruptedQueryFlag,
   probeScopes,
   groupFilters,
   groupMin,

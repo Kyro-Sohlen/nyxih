@@ -405,7 +405,9 @@ function registerIpc(ctx) {
       const widenLevel = Math.max(0, Math.min(4, Number(payload.widenLevel) || 0));
       const exactBase = payload.exactBase === true ? true : payload.exactBase === false ? false : undefined;
       const fracturedOnly = payload.fracturedOnly === true;
-      const corruptedOnly = payload.corruptedOnly === true;
+      // undefined = use the per-rarity default in priceCheck (corrupted
+      // uniques/gems only); an explicit boolean is a user override.
+      const corruptedOnly = typeof payload.corruptedOnly === 'boolean' ? payload.corruptedOnly : undefined;
       const nonCorruptedOnly = payload.nonCorruptedOnly === true;
       const socketEnabled = payload.socketEnabled === true;
       const skillEnabled = payload.skillEnabled === true;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.98.1 - 2026-12-14 - corruption defaults and corrupt-outcome detection
+
+- **Corrupted uniques and gems now default to corrupted-only searches.** A single-corrupted unique excludes twice-corrupted copies (`twice_corrupted=false`); a twice-corrupted unique requires `twice_corrupted=true` only when **both** corruption implicits are ticked. Ticking one corruption outcome searches that outcome without forcing double-corruption.
+- **Corrupted rares, magic, normal gear and maps are no longer forced into corrupted-only.** They still auto-tick and label any corruption outcome; the user can untick it.
+- **Corrupt-outcome detection fixed:** numberless corruption implicits such as *Glancing Blows* sitting alone in their own implicit block were dropped by the unheaded parser; they now parse as implicits, are labelled corrupted (never base implicit), auto-ticked, and shown in the Corrupted implicit section with a `C` badge. Multi-line base implicits (e.g. breach rings) are compared per line so real base implicits are not mislabelled.
+- Unique variant data now marks random choice/pool lines; the price fallback keeps presence + stable rolls, drops choice numeric rows, and issues at most two fallback searches. Live Covens verification of Zana's Ingenuity with both presence lines returned 5 listings (30, 44, 60, 80, 85 divine). The earlier 0-match result used the display league name; the trade league ID is `Covens`.
+- Tests: 137/137; overlay audit 66/66.
 ## 0.98.0 - 2026-12-14 - PoE1 companion, map regex and unique pricing
 
 ### PoE1 companion guide + map timer
@@ -2232,6 +2239,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

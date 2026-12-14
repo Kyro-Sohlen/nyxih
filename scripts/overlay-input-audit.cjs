@@ -449,6 +449,21 @@ check(
   'corrupt implicits need C/I badges, a section, default ticks and single/twice query semantics'
 );
 check(
+  'corruption defaults follow item kind and corrupted outcomes are uncheckable mods',
+  read('src/main/trade/client.js').includes('function defaultCorruptedOnly') &&
+    read('src/main/trade/client.js').includes("rarity === 'unique' || rarity === 'gem'") &&
+    read('src/main/trade/client.js').includes('function twiceCorruptedQueryFlag') &&
+    read('src/main/ipc.js').includes("typeof payload.corruptedOnly === 'boolean'") &&
+    read('src/main/trade/item-parser.js').includes('corruptedImplicitBlock') &&
+    read('src/main/trade/item-parser.js').includes('knownPoe1Mod') &&
+    read('src/main/trade/item-parser.js').includes('item.corrupted && implicitSection && !advanced') &&
+    read('src/main/trade/client.js').includes('baseImplicitTexts') &&
+    read('src/main/data/matrix/engine.js').includes('baseImplicitTexts(name)') &&
+    read('test/poe1-pricing.test.mjs').includes('corrupted market defaults follow item kind') &&
+    read('test/poe1-pricing.test.mjs').includes('rare corrupted gear marks its corruption outcome without forcing corrupted-only'),
+  'unique/gem corrupted=only by default; rares not forced; corrupt outcomes auto-tick, label and uncheck'
+);
+check(
   'PoE1 map regex uses current Map (Tier N), correct thresholds and Atlas Drops',
   read('src/renderer/js/regex-core.js').includes("base: 'Map \\\\(Tier'") &&
     read('src/renderer/js/regex-core.js').includes('Monster Pack Size: \\\\+') &&

@@ -215,6 +215,25 @@ class MatrixEngine {
     return value;
   }
 
+  /** Every printed base-implicit line for bases with this name (variants can differ). */
+  baseImplicitTexts(name) {
+    const value = String(name || '');
+    const rows = this.db
+      .prepare(
+        `SELECT implicit FROM item_bases
+         WHERE lower(name) = lower(?) OR lower(name) LIKE lower(?) || ' (%'`
+      )
+      .all(value, value);
+    const out = [];
+    for (const row of rows) {
+      for (const line of String(row.implicit || '').split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (trimmed) out.push(trimmed);
+      }
+    }
+    return [...new Set(out)];
+  }
+
   rarityRules(category = 'general') {
     return this.db
       .prepare('SELECT * FROM rarity_slot_rules WHERE game_id = ? AND item_category = ?')
