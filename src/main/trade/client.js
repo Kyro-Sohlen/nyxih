@@ -3281,12 +3281,40 @@ async function priceCheck({
             // effect filters. Keep every effect line visible as read-only.
             stat: effective.condition
               ? null
-              : resolveMod(effective, stats.index, effective.type, {
-                  preferLocal,
-                  game,
-                  ocr: fromOcr,
-                  fuzzyPool: ocrFuzzyPool
-                })
+              : (() => {
+                  // The matrix uses the POB data's own trade hashes and, with
+                  // item base tags, disambiguates identical stat texts (wand /
+                  // staff / focus "#% more Spell Damage"). Prefer that ID when
+                  // it exists in the current game's trade stat table; the text
+                  // resolver remains the fallback for legacy/unknown rows.
+                  const matrixId = effective.matrix?.tradeStatId;
+                  const contextOnlyName = /^(?:Dusk Vigil|Ashcaller|The Searing Touch)$/i.test(
+                    String(item.name || item.tradeName || '').trim()
+                  );
+                  if (
+                    !contextOnlyName &&
+                    matrixId &&
+                    stats.byId.has(matrixId) &&
+                    normalizeStat(stats.byId.get(matrixId).text) === normalizeStat(effective.text)
+                  ) {
+                    const entry = stats.byId.get(matrixId);
+                    return {
+                      id: entry.id,
+                      text: entry.text,
+                      type: entry.type || effective.type,
+                      confidence: 'exact'
+                    };
+                  }
+                  return resolveMod(effective, stats.index, effective.type, {
+                    preferLocal,
+                    game,
+                    ocr: fromOcr,
+                    fuzzyPool: ocrFuzzyPool,
+                    itemClass: item.itemClass || null,
+                    baseType: item.baseType || null,
+                    itemName: item.name || item.tradeName || null
+                  });
+                })()
           };
         })
         // Local defence rolls are already baked into the armour/evasion/ES property
@@ -3498,6 +3526,46 @@ async function priceCheck({
       .map((row) => ({ id: row.id, min: row.min, max: row.max })),
     ...groupSpecsFor(attempt.mods)
   ];
+  // Property/ilvl/socket/heist filters are part of the item's identity even
+  // when a unique's roll filters have to widen. Unique fallbacks below keep
+  // these base specs instead of dropping to name/base only.
+  const modSpecIds = new Set(groupSpecsFor(attempt.mods).map((spec) => spec.id));
+  const baseSpecs = specs.filter((spec) => !modSpecIds.has(spec.id));
+  const corruptGroupIds = new Set(corruptImplicitGroups.map((group) => group.id));
+  const uniqueFallbackCandidates = () => {
+    const all = attempt.mods || [];
+    const seen = new Set();
+    const out = [];
+    const add = (groups, withBase = true) => {
+      const alt = [
+        ...(withBase ? baseSpecs : []),
+        ...groupSpecsFor(groups, { margin: 0.9, rangeMin: true })
+      ];
+      const key = alt.map((spec) => `${spec.id}:${spec.min ?? ''}:${spec.max ?? ''}`).join('|');
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ groups, alt });
+    };
+    add(all);
+    // Corruption implicits (especially a rare numeric one) are often what make
+    // the full query empty on a twice-corrupted unique. Try keeping the
+    // explicit unique mods (with presence-only corruption implicits, then
+    // without any) before falling back to name/base.
+    add(all.filter((group) => !corruptGroupIds.has(group.id) || group.presence || (!group.roll && !group.bounds)));
+    add(all.filter((group) => !corruptGroupIds.has(group.id)));
+    // Armour/ES/Block properties can be what makes a corrupted unique's exact
+    // roll query empty; keep the mod filters but drop the property floors.
+    add(all, false);
+    add(all.filter((group) => !corruptGroupIds.has(group.id)), false);
+    for (const groups of uniqueRelaxationGroups(all)) {
+      add(groups);
+      add(groups.filter((group) => !corruptGroupIds.has(group.id)));
+      add(groups, false);
+      add(groups.filter((group) => !corruptGroupIds.has(group.id)), false);
+    }
+    add([]);
+    return out.slice(0, 8);
+  };
 
   // Built before the search so a rate-limited check still shows the item and its
   // stats instead of a bare error card.
@@ -3646,6 +3714,7 @@ async function priceCheck({
       : specs;
   let uniqueStatsRelaxed = false;
   let complexityReducedFrom = null;
+  let uniqueFallbackAlreadyRan = false;
   let search;
   try {
     search = await runSearch(item, appliedSpecs, league, category, searchOptions);
@@ -3675,17 +3744,54 @@ async function priceCheck({
       complexityReducedFrom = specs.length;
     } else if (item.rarity === 'unique' && !exactSelection) {
       // A bad/unknown stat filter can make GGG return 502, and the same happens
-      // transiently while GGG restarts a realm. Retry the authoritative
-      // name/base query once before surfacing an error.
-      for (let attempt = 0; attempt < 2 && !search; attempt += 1) {
+      // transiently while GGG restarts a realm. Walk the same identity-preserving
+      // ladder used for empty results (base/property specs included) before
+      // giving up on the item's stats and asking for its name/base market.
+      uniqueFallbackAlreadyRan = true;
+      let bestZero = null;
+      for (const candidate of uniqueFallbackCandidates()) {
         try {
-          search = await runSearch(item, [], league, category, searchOptions);
-          appliedSpecs = [];
-          uniqueStatsRelaxed = true;
+          onProgress('unique-relax', {
+            kept: candidate.groups.map((group) => group.id),
+            dropped: attempt.mods.length - candidate.groups.length
+          });
+          const alt = await runSearch(item, candidate.alt, league, category, searchOptions);
+          onProgress('unique-relax-result', {
+            kept: candidate.groups.map((group) => group.id),
+            total: alt.total ?? null
+          });
+          if ((alt.total || 0) > 0) {
+            search = alt;
+            appliedSpecs = candidate.alt;
+            uniqueStatsRelaxed = true;
+            complexityReducedFrom = null;
+            break;
+          }
+          if (!bestZero) bestZero = { search: alt, specs: candidate.alt };
         } catch (retryError) {
           if (retryError.code === 'rate-limited') return rateLimitPreview(retryError);
-          if (attempt === 1) throw error;
-          await new Promise((resolve) => setTimeout(resolve, 900));
+          // A single bad stat id must not stop the ladder from reaching the
+          // properties / base market; keep trying the next candidate.
+        }
+      }
+      if (!search && bestZero) {
+        search = bestZero.search;
+        appliedSpecs = bestZero.specs;
+        uniqueStatsRelaxed = true;
+        complexityReducedFrom = null;
+      }
+      if (!search) {
+        // Last resort: name/base only (retry once for a transient 502).
+        for (let attempt = 0; attempt < 2 && !search; attempt += 1) {
+          try {
+            search = await runSearch(item, [], league, category, searchOptions);
+            appliedSpecs = [];
+            uniqueStatsRelaxed = true;
+          } catch (retryError) {
+            if (retryError.code === 'rate-limited') return rateLimitPreview(retryError);
+            if (attempt === 1) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 900));
+          }
         }
       }
     } else if (exactSelection) {
@@ -3742,25 +3848,44 @@ async function priceCheck({
   // band minimums), drop choice-pool numeric rows, and issue at most two
   // fallback searches; never silently jump to a cheap name/base market while a
   // price-defining presence line exists.
-  if (!exactSelection && (search.total || 0) === 0 && item.rarity === 'unique' && appliedSpecs.length) {
-    for (const groups of uniqueRelaxationGroups(attempt.mods)) {
-      const altSpecs = groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
+  if (
+    !exactSelection &&
+    !uniqueFallbackAlreadyRan &&
+    (search.total || 0) === 0 &&
+    item.rarity === 'unique' &&
+    appliedSpecs.length
+  ) {
+    let bestZero = null;
+    for (const candidate of uniqueFallbackCandidates()) {
       try {
-        onProgress('unique-relax', { kept: groups.map((group) => group.id), dropped: attempt.mods.length - groups.length });
-        const alt = await runSearch(item, altSpecs, league, category, searchOptions);
-        onProgress('unique-relax-result', { kept: groups.map((group) => group.id), total: alt.total ?? null });
+        onProgress('unique-relax', {
+          kept: candidate.groups.map((group) => group.id),
+          dropped: attempt.mods.length - candidate.groups.length
+        });
+        const alt = await runSearch(item, candidate.alt, league, category, searchOptions);
+        onProgress('unique-relax-result', {
+          kept: candidate.groups.map((group) => group.id),
+          total: alt.total ?? null
+        });
         if ((alt.total || 0) > 0) {
           search = alt;
-          appliedSpecs = altSpecs;
+          appliedSpecs = candidate.alt;
           uniqueStatsRelaxed = true;
           complexityReducedFrom = null;
           break;
         }
+        if (!bestZero) bestZero = { search: alt, specs: candidate.alt };
       } catch (error) {
         if (error.code === 'rate-limited') return rateLimitPreview(error);
         // A single bad stat id must not stop the ladder from reaching the base
         // market; keep trying the next candidate.
       }
+    }
+    if (uniqueStatsRelaxed === false && bestZero) {
+      search = bestZero.search;
+      appliedSpecs = bestZero.specs;
+      uniqueStatsRelaxed = true;
+      complexityReducedFrom = null;
     }
   }
 
@@ -3784,7 +3909,9 @@ async function priceCheck({
   }
   // No fallback to "any": Nyxih only ever searches Instant Buyout and In Person.
   const offlineFallback = false;
-  const usedMins = new Map(specs.map((spec) => [spec.id, spec.min]));
+  // Show the minima that were actually sent (fallbacks may have relaxed rolls
+  // to the affix band or dropped a row).
+  const usedMins = new Map(appliedSpecs.map((spec) => [spec.id, spec.min]));
   const chosen = { search, ...attempt };
 
   if (debugDir) {

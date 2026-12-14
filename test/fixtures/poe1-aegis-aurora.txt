@@ -1,0 +1,25 @@
+Item Class: Shields
+Rarity: Unique
+Aegis Aurora
+Champion Kite Shield
+--------
+Quality: 20
+Armour: 1090
+Energy Shield: 222
+Block: 32
+--------
+Requires: Level 72, 159 Str, 111 Dex, 98 Int
+--------
+Item Level: 83
+--------
+4% increased maximum Life (implicit)
+Glancing Blows (implicit)
+--------
+302% increased Armour and Energy Shield
++5% to maximum Cold Resistance
++10% to all Elemental Resistances
+17% increased Elemental Damage with Attack Skills
++6% Chance to Block
+Recover Energy Shield equal to 2% of Armour when you Block
+--------
+Twice Corrupted

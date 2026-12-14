@@ -88,6 +88,10 @@ function isMapZone(campaignState, gameArg) {
   if (!zone || !zone.name) return false;
   const game = gameArg || campaignState?.game || 'poe1';
   const zoneName = String(zone.name);
+  // Client log: Generating level N area "MapWorlds..." is the authoritative
+  // map signal, including maps whose area name has no "Map" suffix (Cemetery)
+  // and characters whose level was not seen in this log.
+  if (zone.mapHint === true || campaignState?.mapHint === true) return true;
   // Explicit map names win even when they collide with a campaign area name
   // (PoE2 Molten Vault vs The Molten Vault) or match NON_MAP_ZONE words
   // (PoE1 Arena Map, Coward's Trial).

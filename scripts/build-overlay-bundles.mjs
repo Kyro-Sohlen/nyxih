@@ -109,23 +109,38 @@ function extract(html, name) {
     const href = match[1].replace(/^\.\//, '');
     css.push(read(href));
   }
-  const scriptMatch = html.match(/<script[^>]+src="([^"]+\.js)"[^>]*>/i);
-  if (!scriptMatch) throw new Error(`no script in ${name}`);
-  return { body, bodyClass, css: css.join('\n'), script: scriptMatch[1].replace(/^\.\//, '') };
+  const scripts = Array.from(html.matchAll(/<script[^>]+src="([^"]+\.js)"[^>]*>/gi)).map((match) =>
+    match[1].replace(/^\.\//, '')
+  );
+  if (!scripts.length) throw new Error(`no script in ${name}`);
+  return { body, bodyClass, css: css.join('\n'), script: scripts[0], scripts };
 }
 
 const output = {};
 for (const [name, file] of surfaces) {
   const page = extract(read(file), name);
-  const result = esbuild.buildSync({
-    entryPoints: [path.join(root, page.script)],
+  const buildOptions = {
     bundle: true,
     write: false,
     format: 'iife',
     platform: 'browser',
     target: 'chrome120',
     logLevel: 'silent'
-  });
+  };
+  const result =
+    page.scripts.length > 1
+      ? esbuild.buildSync({
+          ...buildOptions,
+          stdin: {
+            contents: page.scripts
+              .map((script) => `import ${JSON.stringify(path.join(root, script))};`)
+              .join('\n'),
+            resolveDir: root,
+            sourcefile: `${name}-entry.js`,
+            loader: 'js'
+          }
+        })
+      : esbuild.buildSync({ ...buildOptions, entryPoints: [path.join(root, page.script)] });
   const js = result.outputFiles[0].text;
   const css = stripKeyframes(page.css)
     .replace(/:root/g, ':scope')

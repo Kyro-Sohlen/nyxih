@@ -334,6 +334,68 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   rendered notice/row; the anchor "Search keeps user-marked stats" is part of
   the overlay audit.
 
+## 7. Guide/timer, profile routing and mini timer (0.98.6)
+
+### What was wrong
+
+- The pinned Campaign guide only read `state.guide` / undone objectives and
+  hard-coded `...Map$`; maps whose PoE1 area name has no "Map" suffix
+  (e.g. `Cemetery`, typed from `MapWorldsCemetery`) fell through to
+  "No known side objective". The window was also hidden whenever the map timer
+  was active, and it never showed the act/map/leveling tips.
+- `CampaignTracker` required an active character. A level-95 character whose
+  level-up lines predate the install had `state.zone = null`, so neither the
+  guide nor the automatic map timer could work; and `isMapZone` only saw map
+  names ending in "Map" or unique-map names.
+- A PoE1 Aegis Aurora (Champion Kite Shield, 300-400% armour/ES, Attack Skills,
+  instant ES-on-block, PoE1 corrupted implicits) was priced while the profile
+  was PoE2. The Aegis price screen's league chip read "Conquerors of
+  Wraeclast", the PoE2 1.0 league; every PoE1 mod was unapplied except the
+  shared `Glancing Blows`. The same profile mismatch leaves the PoE2 campaign
+  index/log wired up for a PoE1 player, so the PoE1 guide and timer look dead.
+- The native mini timer was created with `focusable: false`; it displayed but
+  its pause/stop/save buttons did not reliably accept clicks.
+- The price popup showed a long yellow "This check was widened…" note and
+  per-row "not applied" badges, which the user asked to remove; stale badges
+  also appeared on newly ticked rows before Search.
+
+### What changed
+
+- **Live area tracking:** `CampaignTracker` records the current zone and a map
+  hint from `Generating level N area "MapWorlds..."` even with no active
+  character; `state.zone` is populated with the live zone, `state.live` and
+  `state.mapHint` are exposed, and `isMapZone` honours the hint. `state()` now
+  resolves `zoneEntry` for the live zone so campaign objectives/acts appear
+  without a character.
+- **Pinned guide (`tasks.js`):** uses `state.isMap`, shows mapping tips in map
+  areas, act quick tips in unguided campaign areas, town/hideout guidance, and
+  a collapsed "Area tips" section with the leveling tips for the current game.
+  It no longer depends on `...Map$`, stays visible in maps alongside the
+  timer, and has a **PoE1/PoE2 switch button** showing the current profile.
+- **Guide in the main window:** the map card now renders mapping tips for both
+  games (instead of "Campaign guidance is hidden here"), and the Leveling tips
+  card also renders in maps. `guide-tips.js` gained `POE1_MAP_TIPS`,
+  `POE2_MAP_TIPS` and `mapTips()`.
+- **Timer:** map entry detected from the log signal starts the map run without
+  needing a character; the pinned guide is no longer hidden when the timer
+  shows. The timer window is focusable and explicitly accepts mouse events so
+  its buttons work; `showInactive()` still avoids stealing focus on auto-open.
+- **Profile routing:** `detectItemGame()` compares base/unique identity and mod
+  templates against both games; the price-check IPC handler switches profile,
+  campaign log, hotkeys and league before pricing when the item proves the
+  profile is wrong. A PoE1 Aegis switches to PoE1, while a PoE2 Aegis (Deified
+  Crest Shield) stays PoE2. `ensureGameLogPath` probes standard install folders
+  when the process path is unreadable.
+- **Price UI:** the yellow `relax-note` and per-row `not applied` badges are
+  removed; explicit Search/Widen now force-supersede an in-flight auto check,
+  and fallback minima come from the specs actually sent. Unique fallback keeps
+  properties and now includes property-relaxed rungs.
+- **PoE2 data:** the matrix was rebuilt from the 1.0 client/PoB exports and
+  PoE2DB unique definitions (Aegis on Deified Crest Shield, 67/67 expected
+  tradable identities, 56/67 local layouts, 0 `.min` duplicates). See
+  [POE2-DATA-AUDIT.md](POE2-DATA-AUDIT.md) and
+  [POE2-PRICE-AUDIT.md](POE2-PRICE-AUDIT.md).
+
 ## Verification
 
 - Unit tests: `poe1-companion` (per-game migration, guide coverage, map zone),
@@ -347,7 +409,9 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   (quality/unidentified/Blighted states, specific map modifiers, avoid-hide,
   Logbooks/Invitations), `regex-parity` (full online mod lists, T17/Nightmare,
   map conversions, Heist, vendor sockets, PoE2 waystone/tablet Want/Avoid),
-  `price-relax` (tick-preserving widened searches).
+  `price-relax` (tick-preserving widened searches), `poe2-stats` (duplicate
+  trade IDs, item-game detection, 1.0 DB integrity), `guide-timer` (live
+  zones, map log hints, area tips).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
@@ -362,9 +426,9 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (72 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (74 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (163 tests), overlay smoke.
+  `npm run test:matrix` (171 tests), overlay smoke.
 
 ## Sources
 

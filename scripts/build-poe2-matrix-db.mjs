@@ -20,6 +20,15 @@ const GAME_META = (() => {
     return {};
   }
 })();
+const GAME_VERSION = (() => {
+  try {
+    const version = fs.readFileSync(path.join(GAME_DATA_DIR, 'version.txt'), 'utf8').trim();
+    if (version) return version;
+  } catch {
+    /* optional */
+  }
+  return GAME_META.gameVersion || '';
+})();
 const CACHE = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');
 const DATA_ERA_OVERRIDE = process.env.POE2_DATA_ERA || '';
 
@@ -238,7 +247,7 @@ function insertBaseRow(name, info, synthetic = false) {
   return baseByName.get(name);
 }
 
-for (const file of fs.readdirSync(path.join(ROOT, 'Bases')).filter((name) => name.endsWith('.json'))) {
+for (const file of fs.readdirSync(path.join(ROOT, 'Bases')).filter((name) => name.endsWith('.json') && !name.endsWith('.min.json'))) {
   const data = readJson(path.join(ROOT, 'Bases', file));
   for (const [name, info] of Object.entries(data)) insertBaseRow(name, info);
 }
@@ -392,6 +401,47 @@ try {
     if (!baseByName.has(base.name)) {
       insertBaseRow(base.name, info, false);
       gameBaseCount += 1;
+    } else {
+      // The trade-item fallback may have created a placeholder (empty tags,
+      // coarse class) before the authoritative game export ran. Refresh that
+      // row in place so shield/weapon family tags and requirements are real;
+      // keeping the id preserves unique_items.base_id references.
+      const existing = baseByName.get(base.name);
+      const classId = ensureClass(className);
+      db.prepare(`
+        UPDATE item_bases SET
+          class_id = ?, sub_type = ?, drop_level = ?, req_level = ?, req_str = ?, req_dex = ?, req_int = ?,
+          armour_min = ?, armour_max = ?, evasion_min = ?, evasion_max = ?, energy_shield_min = ?,
+          energy_shield_max = ?, ward_min = ?, ward_max = ?, block_chance = ?, movement_penalty = ?,
+          implicit = ?, implicit_ids_json = ?, damage_min = ?, damage_max = ?, attack_speed = ?,
+          crit_chance = ?, weapon_range = ?, socket_limit = ?, properties_json = ?,
+          influence_tags_json = ?, tags_json = ?, is_synthetic = 0
+        WHERE id = ?
+      `).run(
+        classId, info.subType || null,
+        Number.isFinite(base.drop_level) ? base.drop_level : null,
+        Number.isFinite(requirements.level) ? requirements.level : 0,
+        Number.isFinite(requirements.strength) ? requirements.strength : 0,
+        Number.isFinite(requirements.dexterity) ? requirements.dexterity : 0,
+        Number.isFinite(requirements.intelligence) ? requirements.intelligence : 0,
+        info.armour?.Armour ?? null, info.armour?.Armour ?? null,
+        info.armour?.Evasion ?? null, info.armour?.Evasion ?? null,
+        info.armour?.EnergyShield ?? null, info.armour?.EnergyShield ?? null,
+        info.armour?.Ward ?? null, info.armour?.Ward ?? null,
+        info.armour?.BlockChance ?? null, info.armour?.MovementPenalty ?? null,
+        info.implicit || null, JSON.stringify(info.implicitIds || []),
+        info.weapon?.PhysicalMin ?? null, info.weapon?.PhysicalMax ?? null,
+        info.weapon?.AttackRateBase ?? null, info.weapon?.CritChanceBase ?? null,
+        info.weapon?.Range ?? null, Number.isFinite(info.socketLimit) ? info.socketLimit : null,
+        JSON.stringify(info.properties || {}), '{}', JSON.stringify(info.tags || {}), existing.id
+      );
+      db.prepare('DELETE FROM item_base_tags WHERE base_id = ?').run(existing.id);
+      for (const tag of Object.keys(info.tags || {})) {
+        const tagId = ensureTag(tag);
+        if (tagId) insertBaseTag.run(existing.id, tagId);
+      }
+      baseByName.set(base.name, { ...existing, class_id: classId, tags: info.tags || {} });
+      gameBaseCount += 1;
     }
     if (/gem/i.test(className) && !db.prepare('SELECT 1 FROM poe2_gems WHERE game_id = ? AND gem_key = ?').get('poe2', metadataId)) {
       insertGemData.run(
@@ -427,7 +477,7 @@ try {
 const SPECIAL_MOD_FILES = new Set(['ModCache', 'ModScalability', 'ModRunes']);
 const simpleModFiles = fs
   .readdirSync(ROOT)
-  .filter((name) => /^Mod.*\.json$/.test(name))
+  .filter((name) => /^Mod.*\.json$/.test(name) && !name.endsWith('.min.json'))
   .map((name) => name.replace(/\.json$/, ''))
   .filter((name) => !SPECIAL_MOD_FILES.has(name))
   .sort();
@@ -735,6 +785,20 @@ function ensureUniqueBase(baseName, file) {
 }
 
 let uniqueCount = 0;
+const generatedUniqueFile = path.join(ROOT, 'Uniques', 'Special', 'Generated1_0.json');
+const trackedUniqueFile = path.resolve('data/poe2/unique-definitions-1.0.json');
+if (fs.existsSync(trackedUniqueFile)) {
+  fs.mkdirSync(path.dirname(generatedUniqueFile), { recursive: true });
+  fs.copyFileSync(trackedUniqueFile, generatedUniqueFile);
+}
+const generatedUniqueNames = new Set();
+if (fs.existsSync(generatedUniqueFile)) {
+  for (const definition of readJson(generatedUniqueFile)) {
+    if (typeof definition === 'string' && definition.trim()) {
+      generatedUniqueNames.add(definition.split(/\r?\n/)[0].trim());
+    }
+  }
+}
 function walkUnique(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -743,12 +807,18 @@ function walkUnique(dir) {
       continue;
     }
     if (!entry.name.endsWith('.json')) continue;
+    if (entry.name.endsWith('.min.json')) continue;
     const data = readJson(file);
     if (!Array.isArray(data)) continue;
     for (const definition of data) {
       if (typeof definition !== 'string') continue;
       const lines = definition.split(/\r?\n/);
       const name = String(lines[0] || '').trim();
+      if (generatedUniqueNames.has(name) && path.resolve(file) !== path.resolve(generatedUniqueFile)) {
+        // The 1.0 unique definitions scraped from PoE2DB supersede the
+        // pre-1.0 POB entries for the same unique.
+        continue;
+      }
       let baseName = String(lines[1] || '').replace(/^(?:\{[^}]*\})+/, '').trim();
       if (!name || /^Item Class:/i.test(name) || !baseName) continue;
       if (!baseByName.has(baseName)) {
@@ -835,6 +905,14 @@ db.exec(`
      WHERE t2.normalized = ts.normalized AND t2.stat_type = ts.stat_type
    )
   WHERE d.code NOT IN ('scalability', 'map')
+    -- A PoB row's own trade hashes are authoritative. The text join below is
+    -- only a fallback for rows that carry no trade hash; without this guard a
+    -- duplicate text (e.g. wand/staff/focus "#% more Spell Damage") silently
+    -- receives the first ID from the trade table and every class queries the
+    -- wrong stat.
+    AND NOT EXISTS (
+      SELECT 1 FROM modifier_trade_stats existing WHERE existing.modifier_id = mt.modifier_id
+    )
 `);
 
 const actualItemCount = db.prepare('SELECT COUNT(*) AS count FROM item_bases').get().count;
@@ -855,21 +933,32 @@ try {
 } catch {
   expectedUniques = [];
 }
-const knownUniques = new Set(
+const knownUniqueBases = new Set(
+  db.prepare(`
+    SELECT DISTINCT u.name
+    FROM unique_items u
+    JOIN item_bases b ON b.id = u.base_id
+  `).all().map((row) => row.name)
+);
+const knownUniquesWithMods = new Set(
   db.prepare(`
     SELECT DISTINCT u.name
     FROM unique_items u
     WHERE EXISTS (SELECT 1 FROM unique_mods m WHERE m.unique_id = u.id)
   `).all().map((row) => row.name)
 );
-const missingExpected = expectedUniques.filter((name) => !knownUniques.has(name));
+const missingExpected = expectedUniques.filter((name) => !knownUniqueBases.has(name));
 const coverage = {
   expected: expectedUniques.length,
   found: expectedUniques.length - missingExpected.length,
+  withMods: expectedUniques.filter((name) => knownUniquesWithMods.has(name)).length,
   missing: missingExpected
 };
 const DATA_ERA =
-  DATA_ERA_OVERRIDE || (expectedUniques.length && missingExpected.length === 0 ? '1.0' : 'pre-1.0');
+  DATA_ERA_OVERRIDE ||
+  (/^1\.0(?:\.|$)/.test(GAME_VERSION) || (expectedUniques.length && missingExpected.length === 0)
+    ? '1.0'
+    : 'pre-1.0');
 
 if (integrity !== 'ok') throw new Error(`PoE2 database integrity check failed: ${integrity}`);
 if (orphanUniques) throw new Error(`PoE2 database has ${orphanUniques} uniques with no base.`);
@@ -904,7 +993,7 @@ const manifest = {
   game: 'poe2',
   schemaVersion: 3,
   dataEra: DATA_ERA,
-  gameDataVersion: GAME_META.gameVersion || null,
+  gameDataVersion: GAME_VERSION || GAME_META.gameVersion || null,
   builtAt: new Date().toISOString(),
   source: {
     repository: META.source || 'repoe-fork/pob-data',

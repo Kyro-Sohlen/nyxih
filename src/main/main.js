@@ -375,17 +375,58 @@ function adoptDetectedGame(game) {
 }
 
 /**
+ * Switch the active game without closing an open price popup. Used when an
+ * item's own base/mod data proves the profile is on the other game; the
+ * campaign log, hotkeys and league then follow the corrected profile.
+ */
+function switchGameProfile(game) {
+  if (game !== 'poe1' && game !== 'poe2') return snapshot();
+  if (settingsStore.get().gameProfile !== game) {
+    settingsStore.update({ gameProfile: game });
+    registerHotkeys();
+    campaignService?.restartIfNeeded();
+    broadcast();
+    writeHotkeyDebug({ event: 'game-profile-switch', game });
+  }
+  return snapshot();
+}
+
+/**
  * The running game's own install folder is the authoritative Client.txt
  * location. Probing known paths can tail a stale log from a second install;
  * when the process path is available, prefer its logs/Client.txt.
  */
 function ensureGameLogPath(game, gamePath) {
-  if (!gamePath) return false;
   let candidate = '';
-  try {
-    candidate = path.join(path.dirname(String(gamePath)), 'logs', 'Client.txt');
-    if (!fs.existsSync(candidate)) return false;
-  } catch {
+  if (gamePath) {
+    try {
+      const beside = path.join(path.dirname(String(gamePath)), 'logs', 'Client.txt');
+      if (fs.existsSync(beside)) candidate = beside;
+    } catch {
+      /* fall through to the known-location probe */
+    }
+  }
+  if (!candidate) {
+    // The process path can be unreadable under some launch methods/elevated
+    // clients. Probe the standard install folders instead of leaving the old
+    // game's log wired up.
+    try {
+      candidate = settingsStore.probeLogPaths(game) || '';
+    } catch {
+      candidate = '';
+    }
+  }
+  if (!candidate) {
+    try {
+      const current = settingsStore.get();
+      const belongs = settingsStore.gameOfPath(current.clientLogPath);
+      if (current.gameProfile === game && belongs && belongs !== game) {
+        settingsStore.update({ clientLogPath: '' });
+        campaignService?.restartIfNeeded();
+      }
+    } catch {
+      /* best effort */
+    }
     return false;
   }
   const current = settingsStore.get();
@@ -1520,7 +1561,9 @@ function applyMiniSurfaces() {
       Array.isArray(review.permanentMisses) &&
       review.permanentMisses.length
   );
-  if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
+  // The guide stays available in every area, including maps. The map timer is
+  // an additional surface, not a replacement for the area guide.
+  if (active && (state.guideOn || reviewPending)) showTasks();
   else hideTasks();
   // Default: normal interactive window, matching PoE Overlay's guide. Optional
   // setting: one cached window-level click-through toggle.
@@ -3011,6 +3054,7 @@ async function start() {
     },
     closePrice,
     campaign: () => campaignService,
+    switchGame: switchGameProfile,
     beginExternalFocus,
     endExternalFocus,
     passiveOverlay: () => overlay.setPassive(),

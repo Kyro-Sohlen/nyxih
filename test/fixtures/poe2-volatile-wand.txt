@@ -1,0 +1,19 @@
+Item Class: Wands
+Rarity: Rare
+Wrath Charm
+Volatile Wand
+--------
+Requires: Level 16, 31 (unmet) Int
+--------
+Item Level: 23
+--------
+Grants Skill: Level 7 Volatile Dead
+--------
+{ Prefix Modifier "Ardent" (Tier: 5) — Damage, Elemental, Fire }
+Gain 18(16-18)% of Damage as Extra Fire Damage
+{ Prefix Modifier "Scholar's" (Tier: 6) }
+29(27-31)% more Spell Damage
+{ Suffix Modifier "of Anger" (Tier: 5) — Caster, Critical }
+15(15-19)% increased Critical Spell Damage Bonus
+{ Suffix Modifier "of Excitement" (Tier: 6) — Mana }
+11(10-19)% increased Mana Regeneration Rate

@@ -478,9 +478,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       filter.choice
         ? '<span class="stat-tier stat-tier-choice" title="Random choice/pool modifier — it can differ between copies and changes the price. Kept ticked by default.">choice</span>'
         : '',
-      enabled && filter.applied === false
-        ? '<span class="stat-tier stat-tier-warn" title="Not applied in the widened search. It stays ticked — untick it to keep searches narrow.">not applied</span>'
-        : '',
       filter.pseudo
         ? `<span class="stat-tier stat-tier-pseudo" title="Pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} modifiers` : 'not a single affix roll'}. The individual rolls are hidden.">pseudo${filter.pseudoCount > 1 ? ` ×${filter.pseudoCount}` : ''}</span>`
         : ''
@@ -591,12 +588,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   ]
     .filter(Boolean)
     .join('');
-  const relaxedNames = Array.isArray(result.relaxedFilters)
-    ? result.relaxedFilters.map((entry) => entry.text || entry.id).filter(Boolean)
-    : [];
-  const relaxNote = relaxedNames.length
-    ? `<p class="relax-note" role="note">This check was widened: <strong>${esc(relaxedNames.join(', '))}</strong> ${relaxedNames.length === 1 ? 'was' : 'were'} not applied. Your ticks are unchanged — untick any of them to keep the search narrow.</p>`
-    : '';
 
   return `
     <section class="card">
@@ -611,7 +602,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
-      ${relaxNote}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length

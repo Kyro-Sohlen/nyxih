@@ -160,6 +160,12 @@ function refineCandidate(chosen, candidates, context) {
   const score = (candidate) => {
     let value = 0;
     if (candidate.statIds.some((stat) => stat.stat_type === wantedTrade)) value += 10;
+    // Prefer the template that can roll on this item's base tags. The wand,
+    // staff and focus versions of "#% more Spell Damage" share one normalized
+    // text but have different trade stat IDs.
+    for (const tag of context.itemTags || []) {
+      if (candidate.weightTags && candidate.weightTags.has(tag)) value += 20;
+    }
     const originIndex = originPriority.indexOf(candidate.origin);
     if (originIndex >= 0) value += 5 - originIndex;
     if (context.variant === 'foulborn' && candidate.origin === 'ModFoulborn') value += 2;
@@ -211,6 +217,38 @@ class MatrixEngine {
           influenceTags: JSON.parse(row.influence_tags_json || '{}')
         }
       : null;
+    this.cache.set(key, value);
+    return value;
+  }
+
+  /** Base row for a unique name (used to detect PoE1/PoE2 item mismatches). */
+  uniqueBase(name) {
+    const cleaned = String(name || '').trim();
+    if (!cleaned) return null;
+    const key = `unique-base:${cleaned.toLowerCase()}`;
+    if (this.cache.has(key)) return this.cache.get(key);
+    let value = null;
+    try {
+      const row = this.db
+        .prepare(
+          `SELECT b.name, b.tags_json, c.name AS class_name
+           FROM unique_items u
+           JOIN item_bases b ON b.id = u.base_id
+           LEFT JOIN item_classes c ON c.id = b.class_id
+           WHERE u.game_id = ? AND u.name = ? COLLATE NOCASE
+           ORDER BY u.id LIMIT 1`
+        )
+        .get(this.game, cleaned);
+      value = row
+        ? {
+            name: row.name,
+            className: row.class_name,
+            tags: JSON.parse(row.tags_json || '{}')
+          }
+        : null;
+    } catch {
+      value = null;
+    }
     this.cache.set(key, value);
     return value;
   }
@@ -289,7 +327,9 @@ class MatrixEngine {
     const rows = this.db
       .prepare(
         `SELECT m.id AS modifier_id, m.key, m.origin, m.type, m.affix, m.influence, m.multi_roll,
-                d.code, d.label, d.kind
+                d.code, d.label, d.kind,
+                (SELECT GROUP_CONCAT(w.tag || '=' || w.weight, ',')
+                 FROM modifier_weight_tags w WHERE w.modifier_id = m.id) AS weight_tags
          FROM modifier_texts mt
          JOIN modifiers m ON m.id = mt.modifier_id
          JOIN modifier_domains d ON d.id = m.domain_id
@@ -318,6 +358,13 @@ class MatrixEngine {
       code: row.code,
       label: row.label,
       kind: row.kind,
+      weightTags: new Map(
+        String(row.weight_tags || '')
+          .split(',')
+          .map((entry) => entry.split('='))
+          .filter(([tag, weight]) => tag && Number(weight) > 0)
+          .map(([tag, weight]) => [tag, Number(weight)])
+      ),
       statIds: this.db
         .prepare('SELECT stat_id, stat_text, stat_type FROM modifier_trade_stats WHERE modifier_id = ?')
         .all(row.modifier_id)
@@ -333,7 +380,18 @@ class MatrixEngine {
          ORDER BY id LIMIT 1`
       )
       .get(canonicalText, wantedType);
-    const tradeStat = canonical || pickTradeStat(chosen.statIds, chosen.code);
+    // The chosen modifier's own trade hash/ID is authoritative. Prefer the stat
+    // whose text matches this mod line: hybrid modifiers carry several trade
+    // hashes and picking the first one would apply the wrong stat (e.g. the
+    // wand's "more Spell Damage + maximum Mana" prefix). Canonical text lookup
+    // is only a fallback for legacy/unknown rows.
+    const textMatchedStats = chosen.statIds.filter(
+      (stat) => normalizeStat(stat.stat_text) === canonicalText
+    );
+    const tradeStat =
+      pickTradeStat(textMatchedStats, chosen.code) ||
+      pickTradeStat(chosen.statIds, chosen.code) ||
+      canonical;
     return {
       normalized,
       modifierId: chosen.modifierId,
@@ -804,11 +862,17 @@ class MatrixEngine {
    */
   recognize(item) {
     const base = this.base(item.baseType);
+    const itemTags = Object.entries(base?.tags || {})
+      .filter(([, value]) => Boolean(value))
+      .map(([tag]) => tag);
     const stats = (item.mods || []).map((mod) => {
       const classification = this.classify(mod.text, {
         type: mod.type,
         variant: item.variant,
-        corrupted: Boolean(item.corrupted)
+        corrupted: Boolean(item.corrupted),
+        itemTags,
+        itemClass: item.itemClass || base?.class_name || null,
+        rarity: item.rarity || null
       });
       return { ...mod, classification };
     });

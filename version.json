@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.98.5",
+  "latestAppVersion": "0.98.6",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.98.5 — regex builder online-tool parity: full map/waystone/logbook/heist/tablet mod lists, Want/Avoid, T17 and vendor sockets.",
+  "notes": "Nyxih 0.98.6 — Path of Exile 2 1.0 item/unique pool, cross-game price routing, correct wand/staff/focus spell-damage filters, live guide/timer and clickable mini timer.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.5-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.5-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.6-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.6-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

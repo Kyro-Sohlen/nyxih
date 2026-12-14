@@ -58,8 +58,20 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.98.5
+## Status: 0.98.6
 
+- **Path of Exile 2 1.0 support:** the item/modifier/unique pool was rebuilt for
+  Conquerors of Wraeclast (1.0 uniques incl. Aegis Aurora, 1.0 wand/staff/focus
+  prefixes, 5,067 base items, 2,541 gems and 858 unique identities). See
+  `docs/POE2-DATA-AUDIT.md` and `docs/POE2-PRICE-AUDIT.md`.
+- **Live guide and timer:** the pinned guide follows the real zone/map from the
+  log even without a saved character, shows mapping/act/leveling tips in every
+  area, stays visible in maps, and can switch PoE1/PoE2. Map entry auto-starts
+  the timer; the mini timer is clickable.
+- **Price routing:** cross-game items (e.g. a PoE1 Aegis Aurora while the app was
+  set to PoE2) switch profile before searching; duplicate `#% more Spell Damage`
+  stats resolve to the right wand/staff/focus filter; the yellow widen note and
+  per-row "not applied" badges are gone.
 - Nyxih Mini is the first Companion page and the default view: always-on area guide,
   optional map timer, stopwatch, timer categories and saved timers.
 - The overlay is **owned by the game window in normal z-order**, not globally topmost:
@@ -173,8 +185,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
-
 
 
 

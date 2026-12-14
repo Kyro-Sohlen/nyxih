@@ -9,7 +9,11 @@ is read by the PoE1 matrix engine.
   `uniques`, `mods`); this is authoritative for base items and ordinary mods
 - `db/nyxih-poe2.sqlite` — the installed matrix
 - `db/build-manifest.json` — source, counts, data era and database hash
-- `expected/1.0-uniques.json` — the new unique names announced for 1.0
+- `expected/1.0-uniques.json` — the 67 tradable 1.0 unique additions
+  (`1.0-untraded.json`: the 6 with no trade/base mapping)
+- `unique-definitions-1.0.json` — generated 1.0 unique definitions for the
+  added uniques; the build copies them into `pob/Uniques/Special/Generated1_0.json`
+  and lets them supersede pre-1.0 definitions
 - `poe2_game_ids` — original game IDs for bases, mods, uniques and stats
 - `poe2_gems` — one row per gem export entry, preserving its game id
 
@@ -24,10 +28,9 @@ The build writes to `nyxih-poe2.build.sqlite`, verifies integrity and coverage,
 then swaps it over the live database. A failed build leaves the previous
 database untouched.
 
-`dataEra` is automatic:
-
-- `1.0` only when every expected 1.0 unique is present
-- `pre-1.0` otherwise
+`dataEra` is automatic: `1.0` when the game export is 1.0.x (or every expected
+unique is present), `pre-1.0` otherwise. Expected-unique coverage is reported
+separately (`found` by base, `withMods` by local unique modifiers).
 
 ## Preload / patch day (actual client data)
 
@@ -49,7 +52,56 @@ npm run data:poe2
 writes `base_items.json`, `item_classes.json`, `mods.json`, `uniques.json`,
 `unique_details.json` and their minified copies, plus `export_report.json`.
 
-## 1.0 update checklist
+## Current build (0.98.6 / PoE2 1.0.0)
+
+The installed matrix is rebuilt from the **PoE2 1.0.0** client export:
+
+- `dataEra: 1.0`, `gameDataVersion: 1.0.0`
+- **5,067** base items, **12,363** modifiers, **2,541** gems, **858** unique identities
+- **67 / 67** expected tradable 1.0 additions have a base mapping; **56** also
+  carry local unique modifiers. The other 11 use the live trade layout at
+  price-check time: `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the
+  Lord`, `Cradle of Blood`, `Penance`, `Sable Edge`, `Makoto`, `Pale
+  Sovereign's Demand`, `Greentusk`, `The Watcher in the Dark`, `Vile
+  Communion`.
+- Six 1.0 additions have no trade/base mapping and are listed in
+  `expected/1.0-untraded.json`: `Requiem`, `Echo of Kalandra`, `Zalatl's Ire`,
+  `Gatecrasher`, `Graveturn Bell`, `Silver Wolves Heirloom` (Gatecrasher's
+  PoE2DB base is Sturdy Crossbow, but it has no trade listing/mod text in the
+  snapshot).
+- Seven names announced for 1.0 are not present in the 1.0 client export:
+  `Ancestral Commander`, `Blue Tongue`, `Conqueror's Demand`, `Ervig's Ruin`,
+  `Hand of the Lords`, `Reach of Night`, `The River`. They are not in the
+  expected coverage list.
+- All 517 unique identities from the 1.0 game export remain mapped (legacy
+  definitions come from PoB); the 67 tradable 1.0 additions use
+  `data/poe2/unique-definitions-1.0.json` (PoE2DB snapshot, ranges preserved).
+
+### 0.98.6 data-input notes
+
+- `data/poe2/pob` is a local build input (untracked): merge the 1.0 PoB export
+  (`Bases/`, `ModItem*.json`, `Mod*.json`, `Gems.json`, `Skills/`,
+  `StatDescriptions/`, `TimelessJewelData/`) with the legacy `Uniques/`,
+  `ClusterJewels.json`, `Rares.json` and a `meta.json`. The build overlays
+  `data/poe2/unique-definitions-1.0.json` for the 1.0 uniques.
+- `.min.json` files are excluded from the base/mod/unique walk; the earlier
+  `Mod*.min.json` walk duplicated 22k modifiers and is fixed.
+- The final text→trade-stat backfill is a fallback only: rows carrying a PoB
+  trade hash keep it (`NOT EXISTS` guard), so wand/staff/focus duplicate texts
+  keep their correct IDs (`586295982` / `2886964002` / `3217704906`).
+- Rebuild:
+
+```powershell
+# game data 1.0.0 from the client/CDN export
+$env:POE2_GAME_DATA_DIR = "data/poe2/game"
+node scripts/build-poe2-matrix-db.mjs
+node scripts/audit-poe2-matrix.mjs
+```
+
+The audit reports `dataEra: "1.0"`, `expectedUniques.found: 67` and
+`withMods: 56`.
+
+## 1.0 update checklist (historical)
 
 1. Wait for the 1.0 preload/client or the normalized game export.
 2. Extract game data if the repo export is behind.

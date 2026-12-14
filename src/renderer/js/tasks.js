@@ -1,6 +1,8 @@
 'use strict';
 
-/* Pinned mini task panel. Reads the same campaign state the Companion gets. */
+/* Pinned mini area guide. Reads the same campaign state the Companion gets.
+ * It shows area steps when the campaign data has them, a mapping/act guide
+ * otherwise, and keeps the leveling/area tips available in every area. */
 
 const listEl = document.getElementById('tasks-list');
 const zoneEl = document.getElementById('tasks-zone');
@@ -15,6 +17,40 @@ function esc(value) {
   });
 }
 
+function tipsData() {
+  return globalThis.NYXIH_TASKS_TIPS || null;
+}
+
+function gameOf() {
+  return state && state.game === 'poe2' ? 'poe2' : 'poe1';
+}
+
+function gameLabel(game = gameOf()) {
+  return game === 'poe2' ? 'PoE 2' : 'PoE 1';
+}
+
+function tableFor(kind, game = gameOf()) {
+  const data = tipsData();
+  if (!data) return null;
+  return game === 'poe2' ? data[`POE2_${kind}`] : data[`POE1_${kind}`];
+}
+
+function actTips(actId, game = gameOf()) {
+  const table = tableFor('ACT_TIPS', game);
+  const number = Number(String(actId || '').replace(/^act/i, ''));
+  return table && Array.isArray(table[number]) ? table[number] : [];
+}
+
+function mapTips(game = gameOf()) {
+  const table = tableFor('MAP_TIPS', game);
+  return Array.isArray(table) ? table : [];
+}
+
+function levelingTips(game = gameOf()) {
+  const table = tableFor('LEVELING_TIPS', game);
+  return table && Array.isArray(table.groups) ? table : null;
+}
+
 function fit() {
   const measure = () => {
     const shell = document.getElementById('tasks-shell');
@@ -22,12 +58,8 @@ function fit() {
     const head = shell.querySelector('.tasks-head');
     const headHeight = head ? head.getBoundingClientRect().height : 0;
     const listHeight = listEl ? listEl.scrollHeight : 0;
-    // The shell is height:100%, so shell.scrollHeight is just the current
-    // window height. Measure the header + natural list height instead.
     window.nyxih.fitTasks(Math.ceil(headHeight + listHeight + 44));
   };
-  // First paint can report a clipped list (the surface is still at its old
-  // height). Re-measure after the surface resize has settled.
   requestAnimationFrame(() => {
     measure();
     setTimeout(measure, 80);
@@ -35,11 +67,17 @@ function fit() {
   });
 }
 
-function updateHeader(zone, steps = []) {
+function updateHeader(zone, game = gameOf()) {
   const name = (zone && zone.name) || '';
   const act = (zone && zone.actName) || '';
-  if (zoneEl) zoneEl.textContent = name;
-  if (actEl) actEl.textContent = act && act !== name ? act : '';
+  if (zoneEl) zoneEl.textContent = name || 'Waiting for an area…';
+  if (actEl) actEl.textContent = [act, gameLabel(game)].filter(Boolean).join(' · ');
+  const gameButton = document.getElementById('tasks-game');
+  if (gameButton) {
+    gameButton.textContent = gameLabel(game);
+    gameButton.title = `Current game profile: ${gameLabel(game)} — click to switch`;
+    gameButton.classList.toggle('is-poe2', game === 'poe2');
+  }
 }
 
 function rewardTags(step) {
@@ -56,6 +94,13 @@ function rewardClass(reward) {
   if (/passive/i.test(reward)) return 'is-passive';
   if (/spirit/i.test(reward)) return 'is-spirit';
   return '';
+}
+
+function objectiveHtml(text) {
+  return `<li class="tasks-item">
+    <span class="tasks-dot" aria-hidden="true"></span>
+    <span class="tasks-body"><span class="tasks-text">${esc(text)}</span></span>
+  </li>`;
 }
 
 function reminderHtml() {
@@ -86,66 +131,121 @@ function reminderHtml() {
   </li>`;
 }
 
+function levelingHtml() {
+  const game = gameOf();
+  const tips = levelingTips(game);
+  if (tips) {
+    return `<li class="tasks-tips-head">Area tips · ${esc(gameLabel(game))}</li>
+      <li class="tasks-tips-wrap">
+        <p class="tasks-tips-sub">${esc(tips.subtitle || '')}</p>
+        ${tips.groups
+          .map(
+            (group, index) => `<details class="tasks-tips-group"${index === 0 ? ' open' : ''}>
+              <summary>${esc(group.label)}</summary>
+              <ul class="tasks-tips-list">${(group.items || []).map(objectiveHtml).join('')}</ul>
+            </details>`
+          )
+          .join('')}
+      </li>`;
+  }
+  const fallback =
+    game === 'poe2'
+      ? [
+          'Check resistances and upgrade your weapon around levels 5, 10–11, 16, 33 and 46.',
+          'Vendors refresh on level-up; disenchant/salvage gear for currency and Artificer\'s Shards.'
+        ]
+      : [
+          'Keep elemental resistances capped; check vendors for movement-speed boots and links on level-up.',
+          'Use /passives to audit your campaign passive points.'
+        ];
+  return `<li class="tasks-tips-head">Area tips · ${esc(gameLabel(game))}</li>
+    <li class="tasks-tips-wrap">${fallback.map(objectiveHtml).join('')}</li>`;
+}
+
 function render() {
   if (!state || state.ok === false) {
-    listEl.innerHTML = '<li class="tasks-empty">Campaign unavailable.</li>';
+    const game = gameOf();
+    updateHeader({}, game);
+    listEl.innerHTML = `<li class="tasks-empty">Area guide is starting…</li>${levelingHtml()}`;
     fit();
     return;
   }
 
-  const zoneName = (state.zone && state.zone.name) || '';
   const zone = state.zone || {};
+  const zoneName = zone.name || state.pendingZone || '';
+  const game = gameOf();
+  updateHeader(zone, game);
   const reminder = reminderHtml();
-  updateHeader(zone);
-  const town = Boolean(zone.isTown || (zone.town && zone.name === zone.town));
-  if (town) {
-    listEl.innerHTML = `${reminder}<li class="tasks-empty">In town — vendors, stash and waypoint.</li>`;
-    fit();
-    return;
-  }
-  if (/Hideout$/i.test(zoneName)) {
-    listEl.innerHTML = `${reminder}<li class="tasks-empty">Home sweet home.</li>`;
-    fit();
-    return;
-  }
-  if (/(?:^|\s)Map$/i.test(zoneName) || /Maven's Invitation/i.test(zoneName)) {
-    listEl.innerHTML = `${reminder}<li class="tasks-empty">You are mapping.</li>`;
-    fit();
-    return;
-  }
-
+  const hideout = /Hideout$/i.test(zoneName);
+  const town = Boolean(zone.isTown || (zone.town && zoneName === zone.town));
+  const map = Boolean(state.isMap) || /(?:^|\s)Map$/i.test(zoneName) || /Maven's Invitation/i.test(zoneName);
   const guide = Array.isArray(state.guide) ? state.guide : [];
   const here = Array.isArray(state.here) ? state.here.filter((objective) => !objective.done) : [];
   const steps = guide.length ? guide : here;
-  updateHeader(zone, steps);
+  const acts = Array.isArray(state.acts) ? state.acts : [];
+  const currentAct = acts.find((act) => act.current);
+  const actId = (zone && zone.actId) || (currentAct && currentAct.id) || '';
+  const actLabel = (zone && zone.actName) || (currentAct && currentAct.name) || `Act ${String(actId).replace(/^act/i, '') || '?'}`;
+  const actList = actTips(actId, game);
 
-  listEl.innerHTML = `${reminder}${steps.length
-    ? steps
-        .map((step) => {
-          if (step.divider) {
-            return `<li class="tasks-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
-          }
-          const tags = rewardTags(step);
-          return `<li class="tasks-item ${step.optional ? 'is-optional' : ''}">
-            <span class="tasks-dot" aria-hidden="true"></span>
-            <span class="tasks-body">
-              <span class="tasks-text">${esc(step.title || step.text)}</span>
-              ${tags ? `<span class="tasks-tags">${tags}</span>` : ''}
-            </span>
-          </li>`;
-        })
-        .join('')
-    : `<li class="tasks-empty">${esc(
-        state.nextZone
-          ? `No known side objective — next: ${state.nextZone.name}`
-          : 'No known side objective — follow the exit.'
-      )}</li>`}`;
+  let body = '';
+  let label = 'In this area';
+  let items = [];
+  if (steps.length) {
+    label = 'In this area';
+    items = steps.map((step) => {
+      if (step.divider) {
+        return `<li class="tasks-divider"><span></span><em>${esc(step.title || '')}</em><span></span></li>`;
+      }
+      const tags = rewardTags(step);
+      return `<li class="tasks-item ${step.optional ? 'is-optional' : ''}">
+        <span class="tasks-dot" aria-hidden="true"></span>
+        <span class="tasks-body">
+          <span class="tasks-text">${esc(step.title || step.text)}</span>
+          ${tags ? `<span class="tasks-tags">${tags}</span>` : ''}
+        </span>
+      </li>`;
+    });
+  } else if (map) {
+    label = 'Mapping tips';
+    const tips = mapTips(game);
+    items = tips.length ? tips.map(objectiveHtml) : [objectiveHtml('Check the map/waystone mods before opening.')];
+  } else if (town) {
+    label = 'Town';
+    items = [objectiveHtml('Vendors, your stash and the waypoint are here — buy, sell or drop off loot before heading out.')];
+  } else if (hideout) {
+    label = 'Hideout';
+    items = [objectiveHtml('Home sweet home. Stash, vendors and portals are all here.')];
+    if (actList.length) items.push(...actList.map(objectiveHtml));
+  } else if (!zoneName) {
+    label = 'Waiting for an area';
+    items = [objectiveHtml('Nyxih has not seen an area yet. Enter an area or map and the guide will update.')];
+  } else if (actList.length) {
+    label = `${actLabel} quick guide`;
+    items = actList.map(objectiveHtml);
+  } else {
+    label = 'This area';
+    items = [objectiveHtml('Follow the exits and pick up the waypoint. No detailed steps are stored for this area yet.')];
+  }
 
+  listEl.innerHTML = `${reminder}
+    <li class="tasks-section-label">${esc(label)}</li>
+    ${items.join('')}
+    ${levelingHtml()}`;
   fit();
 }
 
 document.querySelector('[data-action="minimize"]').addEventListener('click', () => {
   window.nyxih.tasksUnpin();
+});
+
+document.getElementById('tasks-game')?.addEventListener('click', async () => {
+  const next = gameOf() === 'poe2' ? 'poe1' : 'poe2';
+  try {
+    await window.nyxih.switchGame(next);
+  } catch {
+    /* the main process owns the profile */
+  }
 });
 
 document.getElementById('tasks-list').addEventListener('click', async (event) => {
@@ -156,12 +256,15 @@ document.getElementById('tasks-list').addEventListener('click', async (event) =>
     render();
     return;
   }
-  const button = event.target.closest('[data-task-id]');
-  if (!button) return;
-  event.stopPropagation();
-  state = (await window.nyxih.campaignToggle({ objectiveId: button.dataset.taskId, done: true })) || state;
-  render();
 });
+
+document.getElementById('tasks-list').addEventListener(
+  'toggle',
+  () => {
+    fit();
+  },
+  true
+);
 
 document.getElementById('tasks-shell').addEventListener('dblclick', (event) => {
   if (event.target.closest('button')) return;

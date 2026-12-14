@@ -11,6 +11,7 @@ const path = require('node:path');
 const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
 const { priceCheck, getLeagues, resolveLeague, listingSearchUrl } = require('./trade/client');
+const { detectItemGame } = require('./trade/item-game');
 const { cooldownFor, lastRateFor } = require('./trade/http');
 const library = require('./library');
 const { getEngine: getMatrixEngine } = require('./data/matrix/engine');
@@ -374,7 +375,7 @@ function registerIpc(ctx) {
   });
 
   ipcMain.handle('nyxih:trade:price-check', async (_event, payload = {}) => {
-    const settings = ctx.settings.get();
+    let settings = ctx.settings.get();
     const itemText = typeof payload.itemText === 'string' ? payload.itemText : await readClipboardText();
     priceDebug('start', {
       chars: itemText.length,
@@ -396,9 +397,27 @@ function registerIpc(ctx) {
     }
 
     try {
+      // The item's own base/unique/mod data can prove the profile is on the
+      // other game (e.g. a PoE1 Aegis Aurora while the profile is PoE2). Switch
+      // before picking the league/trade market so the price is meaningful and
+      // the campaign guide follows the same game.
+      let gameSwitched = null;
+      const detected = detectItemGame(itemText, settings.gameProfile);
+      if (detected && detected.game !== settings.gameProfile) {
+        const from = settings.gameProfile;
+        ctx.switchGame?.(detected.game);
+        settings = ctx.settings.get();
+        if (settings.gameProfile === detected.game) {
+          gameSwitched = { from, to: detected.game, reason: detected.reason };
+          priceDebug('game-switch', gameSwitched);
+        }
+      }
+      const game = settings.gameProfile;
       const requestedLeague =
-        typeof payload.league === 'string' && payload.league.length <= 64 ? payload.league : null;
-      const league = await resolveLeague(requestedLeague || savedLeague(settings), settings.gameProfile);
+        !gameSwitched && typeof payload.league === 'string' && payload.league.length <= 64
+          ? payload.league
+          : null;
+      const league = await resolveLeague(requestedLeague || savedLeague(settings), game);
       priceDebug('league', { league });
       rememberLeague(ctx, settings, league);
       const cacheDir = path.join(app.getPath('userData'), 'cache');
@@ -443,7 +462,7 @@ function registerIpc(ctx) {
         priceCheck({
           itemText,
           league,
-          game: settings.gameProfile,
+          game,
           uniqueName,
           exactSelection,
           cacheDir,
@@ -472,7 +491,7 @@ function registerIpc(ctx) {
         })
       ]);
       priceDebug('search-done', { ok: result?.ok, listings: result?.listings?.length ?? null });
-      return result;
+      return { ...result, game, league, gameSwitched };
     } catch (error) {
       priceDebug('error', { message: error.message, code: error.code || null });
       return {
@@ -482,6 +501,13 @@ function registerIpc(ctx) {
         retryAfter: error.retryAfter || 0
       };
     }
+  });
+
+  ipcMain.handle('nyxih:game:switch', (_event, payload = {}) => {
+    const game = payload.game === 'poe2' ? 'poe2' : payload.game === 'poe1' ? 'poe1' : null;
+    if (!game) return { ok: false, message: 'Unknown game.' };
+    const state = ctx.switchGame?.(game) || null;
+    return { ok: true, game, state };
   });
 
   ipcMain.handle('nyxih:manual:search', (_event, payload = {}) => {

@@ -552,19 +552,30 @@ check(
   'PoE1/PoE2 builder must expose full online mod pools, Want/Avoid, T17, sockets, logbooks, heist and vendor'
 );
 check(
-  'search keeps user ticks when a unique/map search is widened',
+  'search keeps user ticks, uses the item context and supersedes automatic checks',
   read('src/main/trade/client.js').includes('filterRelaxationInfo') &&
     read('src/main/trade/client.js').includes('filter.applied = appliedIds.has(filter.id)') &&
     read('src/main/trade/client.js').includes('!exactSelection &&') &&
     read('src/main/trade/client.js').includes('relaxedFilters') &&
+    read('src/main/trade/client.js').includes('baseSpecs') &&
+    read('src/main/trade/client.js').includes('const usedMins = new Map(appliedSpecs') &&
+    read('src/main/trade/client.js').includes('uniqueFallbackCandidates') &&
+    read('src/main/trade/stats.js').includes('contextualStatHash') &&
+    read('src/main/data/matrix/engine.js').includes('textMatchedStats') &&
+    read('src/main/trade/item-game.js').includes('detectItemGame') &&
+    read('src/main/ipc.js').includes('detectItemGame(itemText') &&
+    read('src/main/ipc.js').includes('switchGame') &&
     read('src/main/ipc.js').includes('payload.exactSelection') &&
     read('src/renderer/js/price-window.js').includes('exactSelection: exactSelection === true') &&
     read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true })') &&
-    read('src/renderer/js/views/price.js').includes('relax-note') &&
-    read('src/renderer/js/views/price.js').includes('not applied') &&
-    read('src/renderer/js/views/price.js').includes('Your ticks are unchanged') &&
-    read('test/price-relax.test.mjs').includes('widened unique results keep the ticked row visible'),
-  'explicit Search must not run widening or uncheck ticked rows; widened checks must explain unapplied rows'
+    read('src/renderer/js/price-window.js').includes('!checkInFlight &&') === false &&
+    read('src/renderer/js/price-window.js').includes('checkInFlight && !force && !exactSelection') &&
+    read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true, force: true })') &&
+    read('src/renderer/js/views/price.js').includes('relax-note') === false &&
+    read('src/renderer/js/views/price.js').includes('not applied') === false &&
+    read('test/price-relax.test.mjs').includes('without a warning paragraph') &&
+    read('test/poe2-stats.test.mjs').includes('duplicate "#% more Spell Damage"'),
+  'explicit Search must supersede auto-checks; item context must pick duplicate stats; no warning paragraph/badges'
 );
 check(
   'leveling zones always show guidance and maps always trigger the timer',
@@ -577,10 +588,54 @@ check(
     read('src/renderer/js/views/feed.js').includes('actQuickTips') &&
     read('src/renderer/js/views/feed.js').includes('quick guide') &&
     read('src/renderer/js/views/feed.js').includes('Boolean(tracker.isMap)') &&
+    read('src/renderer/js/views/feed.js').includes('mapTips') &&
     read('src/renderer/js/guide-tips.js').includes('POE1_ACT_TIPS') &&
+    read('src/renderer/js/guide-tips.js').includes('POE1_MAP_TIPS') &&
+    read('src/main/game/campaign-tracker.js').includes('Generating level') &&
+    read('src/main/game/campaign-tracker.js').includes('liveZone') &&
+    read('src/main/game/map-zone.js').includes('mapHint') &&
+    read('src/main/main.js').includes('if (active && (state.guideOn || reviewPending)) showTasks()') &&
     read('test/poe1-companion.test.mjs').includes('PoE2 endgame maps work even when they collide') &&
+    read('test/guide-timer.test.mjs').includes('follow live areas without an active character') &&
     read('test/guide-tips.test.mjs').includes('unknown and high-level leveling zones still show act guidance'),
-  'campaign/unknown zones must show act guidance regardless of level; PoE1/PoE2 map names must start the timer'
+  'campaign/unknown/map areas must show tips regardless of level/character; map entry must start the timer'
+);
+check(
+  'pinned guide and mini timer stay usable in maps and can switch the game profile',
+  read('src/renderer/js/tasks.js').includes('state.isMap') &&
+    read('src/renderer/js/tasks.js').includes('Mapping tips') &&
+    read('src/renderer/js/tasks.js').includes('Area tips') &&
+    read('src/renderer/js/tasks.js').includes("switchGame(next)") &&
+    read('src/renderer/tasks.html').includes('./js/tasks-tips.js') &&
+    read('src/renderer/tasks.html').includes('id="tasks-game"') &&
+    read('src/main/window.js').includes("title: 'Nyxih — Timer'") &&
+    read('src/main/window.js').includes('focusable: true') &&
+    read('src/main/window.js').includes('setIgnoreMouseEvents(false)') &&
+    read('scripts/build-overlay-bundles.mjs').includes('page.scripts.length > 1') &&
+    read('test/guide-timer.test.mjs').includes('guide tips cover every area'),
+  'tasks must show area/mapping tips in every area, stay visible in maps, and allow mini timer clicks/profile switch'
+);
+check(
+  'PoE2 1.0 item pool, unique coverage and trade mapping are rebuilt from 1.0 data',
+  (() => {
+    const manifest = JSON.parse(read('data/poe2/db/build-manifest.json'));
+    return (
+      manifest.dataEra === '1.0' &&
+      manifest.gameDataVersion === '1.0.0' &&
+      manifest.expectedUniques.expected === 67 &&
+      manifest.expectedUniques.found === 67 &&
+      manifest.expectedUniques.withMods >= 56 &&
+      manifest.counts.mods >= 10000 &&
+      read('data/poe2/expected/1.0-untraded.json').includes('Requiem') &&
+      read('scripts/build-poe2-matrix-db.mjs').includes('!name.endsWith(\'.min.json\')') &&
+      read('scripts/build-poe2-matrix-db.mjs').includes('existing.modifier_id = mt.modifier_id') &&
+      read('data/poe2/unique-definitions-1.0.json').includes('Aegis Aurora') &&
+      read('data/poe2/unique-definitions-1.0.json').includes('Deified Crest Shield') &&
+      read('docs/POE2-PRICE-AUDIT.md').includes('duplicate trade stat') &&
+      read('test/poe2-stats.test.mjs').includes('rebuilt PoE2 1.0 database')
+    );
+  })(),
+  'PoE2 matrix must be 1.0, cover the 67 tradable new uniques, keep PoB trade hashes and exclude .min duplicates'
 );
 check(
   'PoE1 companion has per-game progress, live log discovery and map timer detection',

@@ -92,3 +92,23 @@ Sources:
   T17/Nightmare, quick-avoid presets, Heist jobs/targets, vendor stats with
   Any/All and linked-socket colour orders, plus all map thresholds. Details
   and remaining online categories: [REGEX-BUILDER-PARITY.md](REGEX-BUILDER-PARITY.md).
+
+## 0.98.6 follow-up (PoE2 1.0, Live guide/timer, price routing)
+
+- **PoE2 1.0 data:** rebuilt from the 1.0 client/PoB exports; 5,067 bases,
+  12,363 modifiers, 858 unique identities, 67/67 tradable 1.0 additions
+  base-mapped (56 with local unique mods). The old 0.5.5 pool could not
+  recognize 1.0 wand prefixes or the new Aegis Aurora; see
+  [POE2-DATA-AUDIT.md](POE2-DATA-AUDIT.md).
+- **Price-check routing:** a PoE1 Aegis Aurora was being priced against the
+  PoE2 1.0 league (its chip showed Conquerors of Wraeclast), which also
+  explained the "all stats unapplied" note. `detectItemGame()` now switches to
+  the item's game before choosing the market/league; duplicate
+  `#% more Spell Damage` IDs resolve to wand `586295982` / staff `2886964002`
+  / focus `3217704906` via PoB hashes + base context. See
+  [POE2-PRICE-AUDIT.md](POE2-PRICE-AUDIT.md).
+- **Live guide/timer:** the pinned guide now uses the live zone/map hint from
+  the log (even with no character), shows mapping/leveling/act tips in every
+  area including maps, stays visible in maps, and has a PoE1/PoE2 switch.
+  The mini timer is focusable so its buttons work; the yellow widen note and
+  "not applied" badges were removed.

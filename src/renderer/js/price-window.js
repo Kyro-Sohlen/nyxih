@@ -895,7 +895,9 @@ async function waitForBudget() {
 }
 
 async function runCheck({ force = false, exactSelection = false } = {}) {
-  if (checkInFlight && !force) return;
+  // An explicit Search must supersede a still-running automatic check; dropping
+  // it left the previous (widened) result and its stale applied flags on screen.
+  if (checkInFlight && !force && !exactSelection) return;
   const generation = ++checkGeneration;
   checkInFlight = true;
 
@@ -951,6 +953,10 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     ctx.openListings.clear();
     ctx.dirty = false;
+    if (result.gameSwitched) {
+      ctx.league = result.league || '';
+      toast(`Switched to ${result.game === 'poe2' ? 'PoE 2' : 'PoE 1'} for this item.`, 'good');
+    }
     if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
@@ -1015,13 +1021,13 @@ function priceCheck(overrides = {}) {
 }
 
 function searchNow() {
-  void runCheck({ exactSelection: true });
+  void runCheck({ exactSelection: true, force: true });
 }
 
 function widen() {
   const current = (ctx.trade && ctx.trade.widenLevel) || 0;
   ctx.widenLevel = Math.min(4, current + 1);
-  void runCheck({ exactSelection: true });
+  void runCheck({ exactSelection: true, force: true });
 }
 
 function loadMore() {
@@ -1302,12 +1308,17 @@ window.nyxih.onPriceBegin((payload) => {
   if (previousGame && nextGame && previousGame !== nextGame) {
     leagueListPromise = null;
     ctx.league = '';
-    ctx.manualOpen = false;
-    ctx.manualFallback = false;
-    ctx.manual = null;
-    ctx.trade = null;
-    ctx.tradeStatus = 'idle';
-    ctx.lastItemText = '';
+    // The main process can switch profiles mid-check when the item belongs to
+    // the other game. Keep the item while that check is in flight; a manual
+    // switch outside a check still clears the old result.
+    if (!checkInFlight) {
+      ctx.manualOpen = false;
+      ctx.manualFallback = false;
+      ctx.manual = null;
+      ctx.trade = null;
+      ctx.tradeStatus = 'idle';
+      ctx.lastItemText = '';
+    }
   }
   ctx.state = state;
   draw();

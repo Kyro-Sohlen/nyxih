@@ -241,12 +241,20 @@ function count(index) {
 function signVariants(text) {
   const key = normalizeText(text);
   const variants = [key];
+  // Clipboard lines carry roll ranges "(27-31)%" while trade stat text is "#%".
+  const collapsed = key.replace(/\(#+\)/g, '#').replace(/#+-#+/g, '#');
+  if (collapsed !== key) variants.push(collapsed);
   if (key.startsWith('+')) variants.push(key.slice(1).trim());
   else variants.push(`+${key}`);
   // "15% reduced Attribute Requirements" is the same trade stat as
   // "15% increased Attribute Requirements", with a negative value.
   if (/\breduced\b/.test(key)) variants.push(key.replace(/\breduced\b/, 'increased'));
   if (/\bincreased\b/.test(key)) variants.push(key.replace(/\bincreased\b/, 'reduced'));
+  // PoE2 prints "increased Elemental Damage with Attack Skills" on some
+  // uniques while the trade stat text is "... with Attacks". Treat them as the
+  // same stat before fuzzy matching (jaccard otherwise falls below the cutoff).
+  if (/\battack skills\b/.test(key)) variants.push(key.replace(/\battack skills\b/g, 'attacks'));
+  if (/\battacks\b/.test(key)) variants.push(key.replace(/\battacks\b/g, 'attack skills'));
   return [...new Set(variants)];
 }
 
@@ -297,6 +305,41 @@ function localTwinFor(text, index, requestedType) {
 }
 
 /**
+ * PoE2 has three identical "#% more Spell Damage" trade stats (wand, staff and
+ * focus). Text lookup cannot tell them apart; use the item context when it is
+ * available. Returns the numeric stat hash or null.
+ */
+function contextualStatHash(text, options = {}) {
+  const normalized = normalizeText(text).replace(/\(#+\)/g, '#').replace(/#+-#+/g, '#');
+  const name = String(options.itemName || '').trim().toLowerCase();
+  // Unique-only exceptions where the printed class does not match the trade
+  // stat's class bucket (verified against PoB 1.0 trade hashes / 1.0 data):
+  // Dusk Vigil (Ashen Staff) uses the wand "more Spell Damage" stat, and the
+  // two "more Spell Fire Damage" uniques use different IDs.
+  if (normalized === '#% more spell damage' && name === 'dusk vigil') return '586295982';
+  if (normalized === '#% more spell fire damage') {
+    if (name === 'ashcaller') return '1727490735';
+    if (name === 'the searing touch') return '2819922232';
+    const fireHints = [options.itemClass, options.baseType, ...(options.itemTags || [])]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    if (/\b(?:wand|wands)\b/.test(fireHints)) return '1727490735';
+    if (/\b(?:staff|staves|stave)\b/.test(fireHints)) return '2819922232';
+    return null;
+  }
+  if (normalized !== '#% more spell damage') return null;
+  const hints = [options.itemClass, options.baseType, ...(options.itemTags || [])]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  if (/\b(?:wand|wands)\b/.test(hints)) return '586295982';
+  if (/\b(?:staff|staves|stave)\b/.test(hints)) return '2886964002';
+  if (/\b(?:focus|foci)\b/.test(hints)) return '3217704906';
+  return null;
+}
+
+/**
  * @param {object} mod parsed mod
  * @param {Map} index stats index
  * @param {string|null} prefer mod type preference
@@ -341,6 +384,11 @@ function resolveMod(mod, index, prefer = null, options = {}) {
   for (const key of signVariants(mod.text)) {
     const candidates = index.get(key) || [];
     if (!candidates.length) continue;
+    const contextHash = contextualStatHash(mod.text, options);
+    if (contextHash) {
+      const contextual = candidates.find((entry) => String(entry.id || '').endsWith(`stat_${contextHash}`));
+      if (contextual) return finish({ ...contextual, confidence: 'exact' });
+    }
     for (const type of preferred) {
       const hit = candidates.find((entry) => entry.type === type);
       if (hit) return finish({ ...hit, confidence: 'exact' });

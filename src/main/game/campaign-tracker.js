@@ -261,6 +261,11 @@ class CampaignTracker {
     this.index = buildZoneIndex(campaign);
     this.store = this.#read();
     this.#migrate();
+    // Live area tracking does not require a known character: guide/timer must
+    // work for a high-level character whose level-up predates this install.
+    this.liveZone = null;
+    this.liveMapHint = false;
+    this.pendingMapHint = false;
     this.onChange = null;
   }
 
@@ -591,6 +596,14 @@ class CampaignTracker {
 
   /** Apply one parsed event. Returns true when state changed. */
   applyLine(line) {
+    // PoE1 client log: Generating level 78 area "MapWorldsCemetery" ...
+    // comes just before "You have entered Cemetery." The internal id is the
+    // reliable map signal even when the area name has no "Map" suffix and the
+    // character level is stale/missing.
+    const generated = /Generating level \d+ area "([^"]+)"/.exec(String(line || ''));
+    if (generated) {
+      this.pendingMapHint = /^Map/i.test(generated[1] || '');
+    }
     const event = parseLogLine(line);
     if (!event) return false;
 
@@ -623,6 +636,9 @@ class CampaignTracker {
       return true;
     }
 
+    this.liveZone = event.zone;
+    this.liveMapHint = Boolean(this.pendingMapHint);
+    this.pendingMapHint = false;
     const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
     if (!active) {
       this.store.pendingZone = event.zone;
@@ -668,16 +684,26 @@ class CampaignTracker {
     }
 
     let lastZone = null;
+    let lastZoneHint = false;
+    let mapHint = false;
+    let anyZoneHint = false;
+    let anyZone = null;
     if (character) {
       for (const [index, line] of lines.entries()) {
+        const generated = /Generating level \d+ area "([^"]+)"/.exec(line);
+        if (generated) mapHint = /^Map/i.test(generated[1] || '');
         const event = parseLogLine(line);
         if (!event) continue;
         const afterLevel = index > lastLevelAt || !lastLevelName;
 
         if (event.type === 'zone') {
+          anyZoneHint = mapHint;
+          anyZone = event.zone;
           if (!afterLevel) continue;
           this.#visit(character, event.zone);
           lastZone = event.zone;
+          lastZoneHint = mapHint;
+          mapHint = false;
         } else if (event.type === 'dialogue') {
           if (index >= cutoff) this.#applyDialogue(character, event);
         } else if (event.type === 'points') {
@@ -691,13 +717,31 @@ class CampaignTracker {
     } else {
       const zones = [];
       for (const [index, line] of lines.entries()) {
+        const generated = /Generating level \d+ area "([^"]+)"/.exec(line);
+        if (generated) mapHint = /^Map/i.test(generated[1] || '');
         if (index <= lastLevelAt && lastLevelName) continue;
         const event = parseLogLine(line);
-        if (event && event.type === 'zone') zones.push(event.zone);
+        if (event && event.type === 'zone') {
+          zones.push(event.zone);
+          lastZoneHint = mapHint;
+          mapHint = false;
+        }
       }
       if (zones.length) {
         this.store.pendingZone = zones[zones.length - 1];
         lastZone = this.store.pendingZone;
+        this.liveZone = lastZone;
+        this.liveMapHint = lastZoneHint;
+      }
+    }
+
+    if (character) {
+      if (lastZone) {
+        this.liveZone = lastZone;
+        this.liveMapHint = lastZoneHint;
+      } else if (character.currentZone) {
+        this.liveZone = character.currentZone;
+        this.liveMapHint = character.currentZone === anyZone ? anyZoneHint : false;
       }
     }
 
@@ -844,13 +888,21 @@ class CampaignTracker {
   state() {
     const active = this.store.activeId ? this.store.characters[this.store.activeId] : null;
     const done = new Set(active ? active.done : []);
+    // Guide and map timer follow the area the client is actually in, even when
+    // no character has been seen yet (e.g. installing Nyxih on an existing
+    // level-95 character whose level-up lines are not in the tail).
+    const liveZoneName =
+      (active && active.currentZone) || this.store.pendingZone || this.liveZone || null;
+    const liveMapHint = Boolean(this.liveMapHint) && (!active || !active.currentZone || active.currentZone === this.liveZone || !this.liveZone);
     const zoneCandidates =
-      active && active.currentZone ? this.index.byName.get(normalizeZone(active.currentZone)) || [] : [];
+      liveZoneName ? this.index.byName.get(normalizeZone(liveZoneName)) || [] : [];
     const zoneEntry =
-      active && active.currentZone
-        ? (active.currentActId
+      liveMapHint
+        ? null
+        : liveZoneName
+        ? ((active && active.currentActId
             ? zoneCandidates.find((entry) => entry.actId === active.currentActId) || null
-            : this.resolveZone(active.currentZone, active)) || null
+            : this.resolveZone(liveZoneName, active)) || null)
         : null;
     const position = active ? active.position : null;
     const actIndex = position ? position.actIndex : null;
@@ -925,7 +977,7 @@ class CampaignTracker {
     // does not rewind "next" to an area already cleared.
     let nextZone = null;
     let furthest = zoneEntry || null;
-    if (active && active.currentZone) {
+    if (active && liveZoneName) {
       const actId = zoneEntry ? zoneEntry.actId : active.currentActId;
       for (const visit of active.visits || []) {
         const candidates = this.index.byName.get(normalizeZone(visit.zone)) || [];
@@ -1005,16 +1057,20 @@ class CampaignTracker {
             actId: zoneEntry.actId,
             town: zoneEntry.town,
             isTown: Boolean(zoneEntry.town && zoneEntry.name === zoneEntry.town),
-            known: true
+            known: true,
+            mapHint: liveMapHint
           }
-        : active && active.currentZone
+        : liveZoneName
           ? {
-              name: active.currentZone,
+              name: liveZoneName,
               actName: inferred ? inferred.name : null,
               actId: inferred ? inferred.id : null,
-              known: false
+              known: false,
+              mapHint: liveMapHint
             }
           : null,
+      live: !active,
+      mapHint: liveMapHint,
       here,
       guide: zoneEntry ? zoneEntry.guide : [],
       endgameSeen: this.hasEndgameVisit(),
@@ -1025,7 +1081,7 @@ class CampaignTracker {
       next,
       nextZone,
       acts,
-      reason: !active ? 'no-character' : !zoneEntry ? (active.currentZone ? 'unknown-zone' : 'no-zone') : null
+      reason: !active ? 'no-character' : !zoneEntry ? (liveZoneName ? 'unknown-zone' : 'no-zone') : null
     };
     state.isMap = isMapZone(state, state.game);
     return state;

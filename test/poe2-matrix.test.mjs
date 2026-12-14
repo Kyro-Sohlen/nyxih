@@ -22,7 +22,7 @@ test('PoE2 bases, gems and uniques load from the matrix', () => {
   assert.equal(engine.base('Heavy Belt')?.name, 'Heavy Belt');
   assert.equal(engine.base('Long Quarterstaff')?.name, 'Long Quarterstaff');
   const gem = engine.base('Ice Nova');
-  assert.equal(gem?.class_name, 'Skill Gem');
+  assert.equal(gem?.class_name, 'Skill Gems');
   const uniques = engine.searchUniques('Headhunter', 10);
   assert.ok(uniques.some((entry) => entry.name === 'Headhunter' && entry.base === 'Heavy Belt'));
   assert.ok(uniques.every((entry) => entry.id > 0), 'PoE1 catalog fallback must not leak into PoE2');
@@ -69,4 +69,3 @@ test('PoE2 modifier search uses PoE2 domains', () => {
   assert.ok(mods.length > 0);
   assert.ok(mods.some((mod) => mod.domains.includes('explicit_prefix')));
 });
-

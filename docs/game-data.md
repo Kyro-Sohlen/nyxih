@@ -90,8 +90,10 @@ npm run data:poe2
 npm run compare:poe2-game
 ```
 
-Builds fail if actual game data is missing. The PoE2 matrix is marked `pre-1.0` until the
-announced 1.0 uniques have complete modifier definitions.
+Builds fail if actual game data is missing. The PoE2 matrix is marked `1.0` from the
+1.0.x game export; expected-unique coverage is reported separately (67/67
+base-mapped, 56/67 with local unique modifiers; the rest use the live trade
+layout, and the 6 untraded additions are listed in `expected/1.0-untraded.json`).
 
 ## Installer builds
 

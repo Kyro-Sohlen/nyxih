@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.98.6 - 2026-12-14 - PoE2 1.0 pool, cross-game price routing, live guide/timer
+
+- **Path of Exile 2 1.0 data.** Rebuilt the PoE2 matrix from the 1.0.0 client
+  export + 1.0 PoB data: 5,067 base items, 12,363 modifiers, 2,541 gems and 858
+  unique identities; `dataEra: 1.0`, `gameDataVersion: 1.0.0`, expected 67/67
+  tradable 1.0 additions base-mapped and 56/67 with local unique modifiers.
+  1.0 unique definitions for Aegis Aurora (Deified Crest Shield, 4 mods), new
+  wands/staves/foci and the other 1.0 additions are in
+  `data/poe2/unique-definitions-1.0.json`; `expected/1.0-uniques.json` now
+  tracks the 67 tradable 1.0 additions and `expected/1.0-untraded.json` the 6
+  without a trade/base mapping (Requiem, Echo of Kalandra, Zalatl's Ire,
+  Gatecrasher, Graveturn Bell, Silver Wolves Heirloom). Seven announced names
+  are absent from the 1.0 client and were removed from expected coverage.
+- **Build correctness.** Excluded `Mod*.min.json`/`Bases/*.min.json` duplicates
+  (the intermediate build had 22k duplicate mods); game base rows now refresh
+  earlier trade placeholders in place (0 empty-tag bases; 1.0 shield classes
+  and tags are real); PoB trade hashes are never overwritten by the text
+  fallback; base recipe reads `version.txt` for `gameDataVersion`.
+  `audit-poe2-matrix` reports 1.0, 67/67, 56 with mods. See
+  `docs/POE2-DATA-AUDIT.md`.
+- **Wand / duplicate stat resolving.** `#% more Spell Damage` now resolves to
+  wand `586295982`, staff `2886964002`, focus `3217704906` via the chosen
+  modifier's PoB trade hash + base tags; the client validates and uses that ID;
+  text resolution is context-aware and collapses item roll ranges; unique
+  exceptions Dusk Vigil (586295982), Ashcaller (1727490735) and The Searing
+  Touch (2819922232) are covered. Root causes in `docs/POE2-PRICE-AUDIT.md`.
+- **Cross-game price routing.** `detectItemGame()` compares base/unique identity
+  and mod templates across both pools; a PoE1 Aegis Aurora under the PoE2
+  profile switches profile, campaign log, hotkeys and league before searching
+  (and the reverse for a PoE2 Aegis under PoE1). The price window keeps the
+  item/text through the switch and shows a short "Switched to PoE 1/2" toast.
+  `ensureGameLogPath` probes standard install folders when the process path is
+  unavailable.
+- **Unique fallback and price UI.** Candidates keep armour/ES/block, ilvl,
+  sockets and heist properties and now also try mods without properties,
+  corrupt-relaxed and presence-only rungs; displayed minima come from the specs
+  actually sent. Explicit Search/Widen force-supersede an in-flight auto check
+  instead of being dropped. Removed the yellow `relax-note` and per-row
+  `not applied` badges (ticked rows stay ticked; the `stats relaxed` chip
+  remains).
+- **PoE1 guide/timer and pinned guide.** `CampaignTracker` follows the live
+  zone and a `Generating level N area "MapWorlds..."` map hint without needing
+  a character; zones after a level-up are no longer required. `tasks.js` uses
+  `state.isMap`, shows mapping tips in maps, act quick tips in unguided areas,
+  town/hideout guidance and an Area tips section with leveling tips; it stays
+  visible in maps alongside the timer and has a PoE1/PoE2 switch button.
+  Mapping/leveling tips also render in the feed's map card. The mini timer is
+  focusable with explicit mouse events so pause/stop/save receive clicks.
+- Tests: 171/171 (new `poe2-stats` and `guide-timer` suites; fixtures for the
+  1.0 Volatile Wand and PoE1/PoE2 Aegis); overlay audit 74/74; PoE2 matrix audit
+  and source health green. Docs: `POE2-DATA-AUDIT.md`, `POE2-PRICE-AUDIT.md`,
+  `POE1-OVERLAY-AUDIT.md` (new §7), `GUIDE-RESEARCH.md`, `data/poe2/README.md`.
+
 ## 0.98.5 - 2026-12-14 - regex builder online-tool parity
 
 - **Full online modifier pools:** PoE1 maps 192 lines (30 T17-only), logbooks 18 area bonuses/bosses + 60 explicit + 4 factions, Heist 97 lines; PoE2 waystones 82 lines and tablets 109 lines. Fragments come from the PoE Price Check builder snapshot (2026-12-14); all rows support **Want/Avoid** and All/Any.
@@ -2276,8 +2329,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 

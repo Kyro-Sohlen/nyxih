@@ -15,6 +15,13 @@ const knownUniques = new Set(
   all(`
     SELECT DISTINCT u.name
     FROM unique_items u
+    JOIN item_bases b ON b.id = u.base_id
+  `).map((row) => row.name)
+);
+const knownUniquesWithMods = new Set(
+  all(`
+    SELECT DISTINCT u.name
+    FROM unique_items u
     WHERE EXISTS (SELECT 1 FROM unique_mods m WHERE m.unique_id = u.id)
   `).map((row) => row.name)
 );
@@ -45,6 +52,7 @@ const report = {
   expectedUniques: {
     expected: expected.length,
     found: expected.length - missingExpected.length,
+    withMods: expected.filter((name) => knownUniquesWithMods.has(name)).length,
     missing: missingExpected
   },
   classes: all('SELECT c.name, COUNT(b.id) AS bases FROM item_classes c LEFT JOIN item_bases b ON b.class_id = c.id GROUP BY c.id ORDER BY bases DESC, c.name'),

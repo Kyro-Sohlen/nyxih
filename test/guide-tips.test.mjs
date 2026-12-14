@@ -46,7 +46,7 @@ test('PoE2 Acts 5-6 carry verified 1.0 guidance', () => {
   assert.match(oriana.guide[0].rewardText, /\+2 passive points/);
 });
 
-test('leveling tips render in campaign and stay hidden in maps', () => {
+test('leveling tips render in campaign and in maps', () => {
   const base = {
     ok: true,
     character: { name: 'Test', level: 20 },
@@ -77,7 +77,8 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
     tracker: { ...base, zone: { name: 'Cemetery Map', known: true, actName: 'Atlas' } },
     state: { settings: { gameProfile: 'poe1' } }
   });
-  assert.doesNotMatch(mapHtml, /guide-tips-card/);
+  assert.match(mapHtml, /guide-tips-card/);
+  assert.match(mapHtml, /Mapping tips/);
 });
 
 test('unknown and high-level leveling zones still show act guidance and tips', () => {
@@ -119,8 +120,8 @@ test('unknown and high-level leveling zones still show act guidance and tips', (
     },
     state: { settings: { gameProfile: 'poe2' } }
   });
-  assert.match(mapHtml, /You are mapping/);
-  assert.doesNotMatch(mapHtml, /guide-tips-card/);
+  assert.match(mapHtml, /Mapping tips/);
+  assert.match(mapHtml, /guide-tips-card/);
   assert.doesNotMatch(mapHtml, /Act 3 quick guide/);
 });
 

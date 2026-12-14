@@ -23,7 +23,7 @@ test('widened searches explain unapplied rows without changing ticks', () => {
   assert.deepEqual(plain.relaxedFilters, []);
 });
 
-test('widened unique results keep the ticked row visible with a not-applied notice', () => {
+test('widened unique results keep the ticked row visible without a warning paragraph', () => {
   const es = {
     id: 'explicit.stat_2482852589',
     enabled: true,
@@ -79,8 +79,8 @@ test('widened unique results keep the ticked row visible with a not-applied noti
       total: 7
     }
   });
-  assert.match(html, /relax-note/);
-  assert.match(html, /not applied/);
+  assert.doesNotMatch(html, /relax-note/);
+  assert.doesNotMatch(html, /not applied/);
   assert.match(html, /stats relaxed/);
   assert.match(html, /20% increased maximum Energy Shield/);
   // The row stays ticked: the checkbox is pressed and the row is not marked off.

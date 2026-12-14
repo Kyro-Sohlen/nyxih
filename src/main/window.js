@@ -449,13 +449,19 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     fullscreenable: false,
     skipTaskbar: true,
     alwaysOnTop: false,
-    focusable: false,
+    // Must accept mouse clicks: a non-focusable native window over the game
+    // showed the timer but its pause/stop/save buttons were not reliably
+    // clickable. showInactive() still avoids stealing focus on auto-open;
+    // clicking the panel focuses it so the buttons work (game focus returns
+    // when the player clicks back into the game).
+    focusable: true,
     show: false,
     title: 'Nyxih — Timer',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
   win.setAlwaysOnTop(false);
+  win.setIgnoreMouseEvents(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'timer.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());

@@ -1,7 +1,7 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "0.98.5",
+  "version": "0.98.6",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
@@ -23,7 +23,7 @@
     "dust:test": "node scripts/dust-test.mjs",
     "cluster:test": "node scripts/cluster-test.mjs",
     "warrant:test": "node scripts/warrant-test.mjs",
-    "test:matrix": "node --test test/matrix.test.mjs test/layout-merge.test.mjs test/unique-defaults.test.mjs test/support-parser.test.mjs test/mod-query.test.mjs test/pure-talent.test.mjs test/matrix-completeness.test.mjs test/ocr-chat.test.mjs test/ocr-fuzzy.test.mjs test/weapon-gem.test.mjs test/manual.test.mjs test/poe2.test.mjs test/poe2-matrix.test.mjs test/poe2-recognition.test.mjs test/poe2-campaign.test.mjs test/breach-ring.test.mjs test/game-watch.test.mjs test/trap-category.test.mjs test/listing-trade.test.mjs test/poe1-companion.test.mjs test/poe1-pricing.test.mjs test/poe1-regex.test.mjs test/regex-parity.test.mjs test/guide-tips.test.mjs test/price-relax.test.mjs",
+    "test:matrix": "node --test test/matrix.test.mjs test/layout-merge.test.mjs test/unique-defaults.test.mjs test/support-parser.test.mjs test/mod-query.test.mjs test/pure-talent.test.mjs test/matrix-completeness.test.mjs test/ocr-chat.test.mjs test/ocr-fuzzy.test.mjs test/weapon-gem.test.mjs test/manual.test.mjs test/poe2.test.mjs test/poe2-matrix.test.mjs test/poe2-recognition.test.mjs test/poe2-campaign.test.mjs test/breach-ring.test.mjs test/game-watch.test.mjs test/trap-category.test.mjs test/listing-trade.test.mjs test/poe1-companion.test.mjs test/poe1-pricing.test.mjs test/poe1-regex.test.mjs test/regex-parity.test.mjs test/guide-tips.test.mjs test/price-relax.test.mjs test/guide-timer.test.mjs test/poe2-stats.test.mjs",
     "data:matrix": "node scripts/build-matrix-db.mjs",
     "data:poe1": "node scripts/build-matrix-db.mjs && node scripts/build-unique-catalog.mjs",
     "compare:poe1-game": "node scripts/compare-poe1-game-data.mjs",
@@ -36,6 +36,7 @@
     "data:update": "node scripts/update-poe-data.mjs",
     "build:installer": "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1",
     "build:overlay": "node scripts/build-overlay-bundles.mjs",
+    "build:tasks": "node scripts/build-tasks-tips.mjs",
     "audit:overlay": "node scripts/overlay-input-audit.cjs",
     "audit:stats": "node scripts/audit-stat-mapping.mjs"
   },
