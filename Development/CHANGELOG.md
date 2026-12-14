@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.94.9 - 2026-12-14 - game-exit research
+
+- Verified PoE Overlay II's empty window-all-closed handler and game-exit event handling; documented the native-Electron keeper/recreate equivalent.
+- Added a mechanical audit check for app survival after game-owned window destruction.
+
 ## 0.94.8 - 2026-12-14 - survive game exit
 
 - Game-owned panels are destroyed with the game window by Windows; added an unowned keeper window so tray/hotkeys survive and the lens/guide/Companion are recreated on the next game launch.
@@ -2082,6 +2087,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

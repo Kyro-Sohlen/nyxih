@@ -90,6 +90,21 @@ Sarn now applies that to every native panel:
 - the S lens window is transparent again, so the circular button has no opaque
   rectangular frame around it.
 
+### Round 5 — game-exit lifetime (checked against PoE Overlay II)
+
+PoE Overlay II's packaged main process registers `app.on("window-all-closed", () => {})`
+(explicitly does not quit) and listens for its overlay runtime's `game-exit`
+event, dispatching `onTerminated()` without destroying its window map. Its
+in-game windows are managed by the Overwolf overlay runtime, so game exit does
+not destroy them.
+
+Sarn's native windows are real Win32 windows owned by the game HWND; Windows
+destroys owned windows when the owner is destroyed. To match the reference
+lifetime, Sarn now has an unowned keeper window (so all game-owned panels closing
+does not quit the app) and recreates the lens/guide/Companion when the game
+launches again. This is the native-Electron equivalent of PoE Overlay's empty
+`window-all-closed` handler plus runtime-managed panels.
+
 ## Repeatable audit
 
 ```powershell

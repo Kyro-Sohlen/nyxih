@@ -194,6 +194,13 @@ check(
   ),
   'timer/market/compare/regex-builder need a drag region'
 );
+check(
+  'app survives game-owned window destruction',
+  main.includes('keeperWindow') &&
+    main.includes('window-all-closed') &&
+    main.includes('ensureCoreWindows()'),
+  'keep an unowned window and recreate core panels after game exit'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
