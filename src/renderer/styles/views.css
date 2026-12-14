@@ -3038,3 +3038,40 @@
 .property-grid .stat-row { min-height: 28px; }
 .found-line { font-size: 15.5px; }
 .commerce-row .dust-line { font-size: 14px; }
+
+/* Header cleanup: no inline checkbox icons, no forced ellipsis, no header coin. */
+.item-subtitle {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.5;
+}
+.inline-toggle {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.inline-toggle:hover { color: var(--text); border-bottom-color: var(--stroke-strong); }
+.inline-toggle.is-on,
+.inline-ilvl.is-on > .inline-toggle,
+.inline-socket.is-on > .inline-toggle,
+.inline-links.is-on > .inline-toggle { color: var(--brass-bright); }
+.item-median {
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 19px;
+  line-height: 1.1;
+}
+.item-median-amount { font-size: 20px; }
+.item-median .from { font-size: 12.5px; }
+.item-median-currency { color: var(--muted); font-size: 12.5px; }
+.item-median .coin { display: none; }
+.price .coin { width: 26px; height: 26px; }
+.price-amount { font-size: 22px; }

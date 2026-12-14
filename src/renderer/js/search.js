@@ -528,7 +528,7 @@ function renderSuggestions() {
   suggestionsEl.innerHTML = matches
     .map((entry) => `<button class="stat-suggestion" type="button" data-stat-id="${esc(entry.id)}" data-stat-text="${esc(entry.text)}" data-stat-type="${esc(entry.type || '')}" data-stat-group="${esc(entry.group || '')}">
       <span class="stat-suggestion-main"><span class="stat-kind kind-${esc(kindClass(entry.type))}">${esc(String(entry.type || 'STAT').toUpperCase())}</span><span class="stat-suggestion-text">${esc(entry.text)}</span></span>
-      <span class="stat-suggestion-group">${esc(entry.group)}</span>
+      ${String(entry.group || '').toLowerCase() === String(entry.type || '').toLowerCase() ? '' : `<span class="stat-suggestion-group">${esc(entry.group)}</span>`}
     </button>`)
     .join('') || '<p class="muted small" style="padding:7px">No matching stat.</p>';
   suggestionsEl.hidden = false;

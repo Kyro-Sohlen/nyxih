@@ -803,3 +803,37 @@ html, body { font-size: 14px; }
 .result-mod-text { min-width: 0; }
 .results-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 4px; color: var(--faint); font-size: 11px; }
 .results-footer .btn { color: var(--muted); }
+
+/* Trade-site style stat/type labels (solid chips, PoE-style small caps). */
+.stat-kind, .mod-kind {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 16px;
+  padding: 1px 7px;
+  border: 0;
+  border-radius: 1px;
+  background: #2b3038;
+  color: #d7dce3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 10px;
+  font-variant: small-caps;
+  line-height: 1.55;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.stat-kind.kind-explicit, .mod-kind.kind-explicit { background: #24282e; color: #c7ced8; }
+.stat-kind.kind-implicit, .mod-kind.kind-implicit { background: #3c5874; color: #eef5ff; }
+.stat-kind.kind-pseudo, .mod-kind.kind-pseudo { background: #7a663a; color: #fff4d6; }
+.stat-kind.kind-crafted, .mod-kind.kind-crafted { background: #2f6fb3; color: #f4f9ff; }
+.stat-kind.kind-fractured, .mod-kind.kind-fractured { background: #a58a54; color: #fff8e7; }
+.stat-kind.kind-enchanted, .mod-kind.kind-enchanted, .stat-kind.kind-enchant, .mod-kind.kind-enchant { background: #6e4b8e; color: #f7efff; }
+.stat-kind.kind-desecrated, .mod-kind.kind-desecrated { background: #687b3c; color: #f3f8e4; }
+.stat-kind.kind-augment, .mod-kind.kind-augment { background: #4c5562; color: #eef1f5; }
+.stat-kind.kind-rune, .mod-kind.kind-rune { background: #3f6f5a; color: #effff7; }
+.stat-kind.kind-sanctified, .mod-kind.kind-sanctified { background: #8a7134; color: #fff7df; }
+.stat-kind.kind-cruel, .mod-kind.kind-cruel { background: #7d3b3b; color: #ffecec; }

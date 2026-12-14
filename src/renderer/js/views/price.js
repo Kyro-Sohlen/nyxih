@@ -56,12 +56,7 @@ function priceSummaryHtml(result) {
   const amount = Number.isInteger(summary.amount)
     ? String(summary.amount)
     : Number(summary.amount).toFixed(2).replace(/0$/, '');
-  const icon = (result.listings || []).find(
-    (listing) => listing.price?.currency === summary.currency && listing.price?.icon
-  )?.price.icon;
-  const unit = icon
-    ? `<img class="coin" src="${esc(icon)}" alt="" title="${esc(summary.currency)}" />`
-    : `<em>${esc(summary.currency)}</em>`;
+  const unit = `<span class="item-median-currency">${esc(currency(summary.currency))}</span>`;
   return `<span class="item-median" title="Lowest of ${summary.count} listings from ${summary.sellers} seller${
     summary.sellers === 1 ? '' : 's'
   } in ${esc(summary.currency)} · range ${summary.low}–${summary.high} · median ${summary.median}${
@@ -720,17 +715,11 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const baseOn =
     ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
   const baseEditor = `<span class="inline-ilvl ${baseOn ? 'is-on' : ''}" title="Search only this exact base type">
-       <button class="socket-check" data-action="exact-base" aria-pressed="${baseOn}" title="${baseOn ? 'Searching this base only' : 'Searching all bases in this class'}">
-         <svg class="icon"><use href="#i-check" /></svg>
-       </button>
-       <span>Base${result.importantBase && ctx.exactBase === undefined ? ' •' : ''}</span>
+       <button class="inline-toggle" data-action="exact-base" aria-pressed="${baseOn}" title="${baseOn ? 'Searching this base only' : 'Searching all bases in this class'}">Base${result.importantBase && ctx.exactBase === undefined ? ' •' : ''}</button>
      </span>`;
   const ilvlEditor = Number.isFinite(ilvlValue)
     ? `<span class="inline-ilvl ${ilvlOn ? 'is-on' : ''}">
-         <button class="socket-check" data-action="ilvl-filter" aria-pressed="${ilvlOn}" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">
-           <svg class="icon"><use href="#i-check" /></svg>
-         </button>
-         <span>ilvl</span>
+         <button class="inline-toggle" data-action="ilvl-filter" aria-pressed="${ilvlOn}" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">ilvl</button>
          <input class="inline-ilvl-input" type="number" min="1" max="100" step="1" value="${esc(ilvlValue)}" data-min="misc.ilvl" aria-label="Item Level" ${ilvlOn ? '' : 'disabled'} />
        </span>`
     : '';
@@ -740,10 +729,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const socketOn = Boolean(ctx.socketEnabled);
   const socketEditor = item.game === 'poe2' && Number.isFinite(socketValue)
     ? `<span class="inline-socket ${socketOn ? 'is-on' : ''}">
-         <button class="socket-check" data-action="socket-filter" aria-pressed="${socketOn}" title="${socketOn ? 'Disable socket filter' : 'Enable socket filter'}">
-           <svg class="icon"><use href="#i-check" /></svg>
-         </button>
-         <span title="Minimum sockets — higher socket counts are allowed">sockets</span>
+         <button class="inline-toggle" data-action="socket-filter" aria-pressed="${socketOn}" title="${socketOn ? 'Disable socket filter' : 'Enable socket filter'}">sockets</button>
          <input class="inline-ilvl-input" type="number" min="0" max="10" step="1" value="${esc(socketValue)}" data-min="socket.count" aria-label="Minimum Socket Count" ${socketOn ? '' : 'disabled'} />
        </span>`
     : '';
@@ -754,10 +740,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const linksEditor =
     item.game === 'poe1' && item.links >= 5
       ? `<span class="inline-links ${linksOn ? 'is-on' : ''}">
-           <button class="socket-check" data-action="links-filter" aria-pressed="${linksOn}" title="${linksOn ? 'Disable the links filter' : 'Enable the links filter'}">
-             <svg class="icon"><use href="#i-check" /></svg>
-           </button>
-           <span>Links:</span>
+           <button class="inline-toggle" data-action="links-filter" aria-pressed="${linksOn}" title="${linksOn ? 'Disable the links filter' : 'Enable the links filter'}">Links:</button>
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
@@ -769,10 +752,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const skillOn = Boolean(ctx.skillEnabled);
   const grantedSkillHtml = grantedSkills.length
     ? `<div class="granted-skill ${skillOn ? 'is-on' : ''}">
-         <button class="socket-check granted-check" data-action="skill-filter" aria-pressed="${skillOn}" title="${skillOn ? 'Search only this granted skill' : 'Enable exact granted-skill search'}">
-           <svg class="icon"><use href="#i-check" /></svg>
-         </button>
-         <span class="granted-skill-label">Granted skill</span>
+         <button class="inline-toggle granted-check" data-action="skill-filter" aria-pressed="${skillOn}" title="${skillOn ? 'Search only this granted skill' : 'Enable exact granted-skill search'}">Granted skill</button>
          <strong>${esc(grantedLabel)}</strong>
          <span class="granted-skill-note">${skillOn ? 'searching exact base' : 'stats only'}</span>
        </div>`

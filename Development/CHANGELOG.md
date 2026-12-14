@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.95.5 - 2026-12-14 - price header and label polish
+
+- Price header no longer hides stats behind "...": Base/ilvl/sockets checkbox icons removed, subtitle wraps, and the window grows instead.
+- Removed the redundant currency coin from the top-right price summary. Currency is now plain text, baseline-aligned with the item title.
+- Trade window stat/type labels use solid trade-site-style chips (FRACTURED tan, CRAFTED blue, ENCHANT purple, AUGMENT slate, DESECRATED olive, PSEUDO gold) with small-caps serif lettering.
+- Companion X moved into the normal topbar controls so the drag region cannot swallow it.
 ## 0.95.4 - 2026-12-14 - readable price numerics
 
 - Price-check currency display is at least 50% bigger: `from` 15.5px, amount 24px, coin 30px (was 10.5/16/20).
@@ -2119,6 +2125,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

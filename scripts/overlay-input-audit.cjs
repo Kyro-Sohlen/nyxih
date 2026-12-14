@@ -249,6 +249,25 @@ check(
     read('src/renderer/styles/views.css').includes('font-size: 24px;'),
   'price/currency numbers and MIN/MAX fields must be readable'
 );
+check(
+  'price header wraps without hidden inline icons',
+  !read('src/renderer/js/views/price.js').includes('socket-check') &&
+    read('src/renderer/js/views/price.js').includes('item-median-currency') &&
+    read('src/renderer/styles/views.css').includes('text-overflow: clip'),
+  'base/ilvl/socket icons and the header coin were removed; subtitle wraps'
+);
+check(
+  'Companion close button is a normal topbar control',
+  read('src/renderer/index.html').includes('window-close-inline') &&
+    !read('src/renderer/index.html').includes('class="window-close"'),
+  'the absolute close button could be swallowed by the drag region'
+);
+check(
+  'trade stat labels use trade-site chip design',
+  read('src/renderer/styles/search.css').includes('font-variant: small-caps') &&
+    read('src/renderer/styles/search.css').includes('.kind-fractured'),
+  'stat/mod type labels should look like the trade-site labels'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

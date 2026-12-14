@@ -3305,7 +3305,7 @@ async function runSmoke() {
     await wait(250);
     showCompanion();
     await wait(300);
-    await companionWindow.webContents.executeJavaScript('window.sarn.hideWindow()');
+    await click(companionWindow, '#btn-close-companion');
     await wait(350);
     const panelHiddenByButton = !companionWindow.isVisible();
     showCompanion();
