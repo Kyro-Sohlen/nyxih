@@ -60,6 +60,79 @@ test('map timer ignores campaign towns, hideouts and low-level side areas', () =
   );
 });
 
+test('map timer handles PoE1 map names that contain non-map words', () => {
+  assert.equal(
+    isMapZone({ zone: { name: 'Arena Map', known: false }, character: { level: 50 } }, 'poe1'),
+    true
+  );
+  assert.equal(
+    isMapZone({ zone: { name: "Coward's Trial", known: false }, character: { level: 50 } }, 'poe1'),
+    true
+  );
+});
+
+test('PoE2 endgame maps work even when they collide with campaign area names', () => {
+  // Molten Vault is both an Act 3 campaign area ("The Molten Vault") and a
+  // 1.0 map ("Molten Vault").
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'Molten Vault', known: true }, character: { level: 80 } },
+      'poe2'
+    ),
+    true
+  );
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'The Molten Vault', known: true }, character: { level: 40 } },
+      'poe2'
+    ),
+    false,
+    'the Act 3 campaign zone must not start the map timer'
+  );
+  assert.equal(
+    isMapZone(
+      {
+        game: 'poe2',
+        zone: { name: 'The Molten Vault', known: true },
+        character: { level: 80 },
+        endgameSeen: true
+      },
+      'poe2'
+    ),
+    true,
+    'an endgame character in the map keeps the timer working'
+  );
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'Savannah', known: false }, character: { level: 50 } },
+      'poe2'
+    ),
+    true
+  );
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'The Grand Arena', known: true }, character: { level: 80 } },
+      'poe2'
+    ),
+    false
+  );
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'Arid Reservoir', known: false }, character: { level: 72 } },
+      'poe2'
+    ),
+    false,
+    'leveling side areas must not start the map timer'
+  );
+  assert.equal(
+    isMapZone(
+      { game: 'poe2', zone: { name: 'Sacred Temple', known: false }, character: { level: 72 } },
+      'poe2'
+    ),
+    false
+  );
+});
+
 test('campaign stores are separated per game and migrate the shared legacy store', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-campaign-'));
   try {

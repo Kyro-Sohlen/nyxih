@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.98.4 - 2026-12-14 - price selection integrity, timer/guide fallback and PoE1 regex parity
+
+- **Search keeps your ticks.** Explicit Search, stat toggles, min/max edits, corruption/market switches and league changes send `exactSelection`; unique/map/without-base widening is skipped so the query uses exactly the selected stats. Widened automatic checks (including GGG's complexity limit) no longer uncheck rows: unapplied rows keep their tick, get a `not applied` badge and an inline notice naming them, and the chip says ticks are unchanged.
+- **Leveling zones always show guidance.** A per-act quick guide fills in when a zone has no stored steps (PoE2 side areas/unfilled Act 5 zones/unknown zones), at any character level; the leveling tips card is no longer hidden above level 65/68 and appears even before a character/log is primed.
+- **Map timer fixes:** explicit map names win over non-map words (PoE1 `Arena Map`, `Coward's Trial`); PoE2's 1.0 map list is recognised even when a campaign area shares the name (`Molten Vault` map vs `The Molten Vault`); PoE2 side areas never start the timer. Tracker state exposes `isMap` and the feed uses the same map decision for hints/checklists.
+- **PoE1 regex builder parity:** 40+ specific map modifiers (thorns, no-regen, aura effect, Delirium, Wildwood, Sentinels, Beyond, ground effects, etc.), avoid/hide toggles generating quoted `!` terms, Quality/Unidentified/Blighted/Blight-ravaged filters, new presets (Unidentified, Blighted, Tier 16, Delirium, Wildwood, Safe juicy), and Expedition Logbooks / Invitations categories.
+- Docs: price-selection, timer and builder notes in `docs/POE1-OVERLAY-AUDIT.md`; research in `docs/GUIDE-RESEARCH.md`.
+- Tests: 152/152; overlay audit 72/72.
+
 ## 0.98.3 - 2026-12-14 - unidentified unique names and guide research
 
 - **Unidentified uniques now keep their unique name.** The unique name is fixed and the official trade site matches it even on unidentified listings. If the clipboard has the name, Nyxih uses it; if only the base is shown, it resolves the unique from local unique data: one candidate is auto-used, several present a **choose unique** prompt (no search sent until picked), and no candidate falls back to base + Unidentified. Queries use name + base type + rarity + `identified=false`.
@@ -2256,7 +2265,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

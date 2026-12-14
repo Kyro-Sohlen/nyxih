@@ -513,6 +513,52 @@ check(
   'PoE1 maps must not use Waystone/old two-digit thresholds or bare Map'
 );
 check(
+  'PoE1 regex builder has map rolls, avoid-hide, state fields and extra categories',
+  read('src/renderer/js/regex-core.js').includes('qualityMin') &&
+    read('src/renderer/js/regex-core.js').includes("label: 'Expedition Logbooks'") &&
+    read('src/renderer/js/regex-core.js').includes("label: 'Invitations'") &&
+    read('src/renderer/js/regex-core.js').includes('generateAvoidRegex') &&
+    read('src/renderer/js/regex-core.js').includes('!${selected.map') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('Thorns / reflect') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('Mirror of Delirium') &&
+    read('src/renderer/js/regex-builder-window.js').includes('POE1_AFFIXES') &&
+    read('src/renderer/js/regex-builder-window.js').includes('Avoid modifiers') &&
+    read('src/renderer/js/regex-builder-window.js').includes("data-core=\"unidentified\"") &&
+    read('test/poe1-regex.test.mjs').includes('PoE1 avoid modifiers generate quoted !hide terms'),
+  'PoE1 map builder must expose specific map mods, avoid toggles, states and logbooks/invitations'
+);
+check(
+  'search keeps user ticks when a unique/map search is widened',
+  read('src/main/trade/client.js').includes('filterRelaxationInfo') &&
+    read('src/main/trade/client.js').includes('filter.applied = appliedIds.has(filter.id)') &&
+    read('src/main/trade/client.js').includes('!exactSelection &&') &&
+    read('src/main/trade/client.js').includes('relaxedFilters') &&
+    read('src/main/ipc.js').includes('payload.exactSelection') &&
+    read('src/renderer/js/price-window.js').includes('exactSelection: exactSelection === true') &&
+    read('src/renderer/js/price-window.js').includes('runCheck({ exactSelection: true })') &&
+    read('src/renderer/js/views/price.js').includes('relax-note') &&
+    read('src/renderer/js/views/price.js').includes('not applied') &&
+    read('src/renderer/js/views/price.js').includes('Your ticks are unchanged') &&
+    read('test/price-relax.test.mjs').includes('widened unique results keep the ticked row visible'),
+  'explicit Search must not run widening or uncheck ticked rows; widened checks must explain unapplied rows'
+);
+check(
+  'leveling zones always show guidance and maps always trigger the timer',
+  read('src/main/game/map-zone.js').includes('POE2_MAP_NAMES') &&
+    read('src/main/game/map-zone.js').includes('The Molten Vault') &&
+    read('src/main/game/map-zone.js').includes('UNIQUE_MAP_NAMES.has(normalized)') &&
+    read('src/main/game/campaign-tracker.js').includes('state.isMap = isMapZone') &&
+    read('src/main/game/campaign-tracker.js').includes('game: this.campaign?.game') &&
+    read('src/main/main.js').includes('campaignState.isMap') &&
+    read('src/renderer/js/views/feed.js').includes('actQuickTips') &&
+    read('src/renderer/js/views/feed.js').includes('quick guide') &&
+    read('src/renderer/js/views/feed.js').includes('Boolean(tracker.isMap)') &&
+    read('src/renderer/js/guide-tips.js').includes('POE1_ACT_TIPS') &&
+    read('test/poe1-companion.test.mjs').includes('PoE2 endgame maps work even when they collide') &&
+    read('test/guide-tips.test.mjs').includes('unknown and high-level leveling zones still show act guidance'),
+  'campaign/unknown zones must show act guidance regardless of level; PoE1/PoE2 map names must start the timer'
+);
+check(
   'PoE1 companion has per-game progress, live log discovery and map timer detection',
   read('src/main/game/campaign-store.js').includes('migrateLegacyStore') &&
     read('src/main/game/service.js').includes('migrateLegacyStore(') &&

@@ -828,7 +828,7 @@ leagueMenu.addEventListener('click', (event) => {
   ctx.league = item.dataset.league;
   closeLeagueMenu();
   draw();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 });
 
 document.addEventListener('click', (event) => {
@@ -894,7 +894,7 @@ async function waitForBudget() {
   }
 }
 
-async function runCheck({ force = false } = {}) {
+async function runCheck({ force = false, exactSelection = false } = {}) {
   if (checkInFlight && !force) return;
   const generation = ++checkGeneration;
   checkInFlight = true;
@@ -926,6 +926,7 @@ async function runCheck({ force = false } = {}) {
         fracturedOnly: ctx.fracturedOnly,
         corruptedOnly: ctx.corruptedOnly,
         uniqueName: ctx.uniqueName || undefined,
+        exactSelection: exactSelection === true,
         nonCorruptedOnly: ctx.nonCorruptedOnly === true,
         socketEnabled: ctx.socketEnabled,
         skillEnabled: ctx.skillEnabled
@@ -1014,13 +1015,13 @@ function priceCheck(overrides = {}) {
 }
 
 function searchNow() {
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function widen() {
   const current = (ctx.trade && ctx.trade.widenLevel) || 0;
   ctx.widenLevel = Math.min(4, current + 1);
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function loadMore() {
@@ -1040,7 +1041,7 @@ function toggleFilter(id) {
 function toggleSocketFilter() {
   ctx.socketEnabled = !ctx.socketEnabled;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function enabledFilterIds() {
@@ -1056,7 +1057,7 @@ function toggleIlvlFilter() {
   else mins['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 85;
   ctx.mins = mins;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleExactBase() {
@@ -1076,7 +1077,7 @@ function toggleExactBase() {
     ctx.exactBase = false;
   }
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleLinksFilter() {
@@ -1091,13 +1092,13 @@ function toggleLinksFilter() {
   }
   ctx.enabledIds = [...ids];
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleSkillFilter() {
   ctx.skillEnabled = !ctx.skillEnabled;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function setMin(id, value) {
@@ -1156,7 +1157,7 @@ function switchToBase() {
   ctx.maxs = {};
   ctx.parts = {};
   ctx.exactBase = true;
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function switchToStats() {
@@ -1166,14 +1167,14 @@ function switchToStats() {
   ctx.mins = {};
   ctx.maxs = {};
   ctx.parts = {};
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleCorrupted() {
   ctx.corruptedOnly = !ctx.corruptedOnly;
   ctx.nonCorruptedOnly = false;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleNonCorrupted() {
@@ -1181,7 +1182,7 @@ function toggleNonCorrupted() {
   if (ctx.nonCorruptedOnly) ctx.corruptedOnly = false;
   else ctx.corruptedOnly = undefined;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function pickUnique(name) {
@@ -1189,7 +1190,7 @@ function pickUnique(name) {
   if (!value) return;
   ctx.uniqueName = value;
   markDirty();
-  void runCheck();
+  void runCheck({ exactSelection: true });
 }
 
 function toggleListing(id) {

@@ -80,6 +80,50 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.doesNotMatch(mapHtml, /guide-tips-card/);
 });
 
+test('unknown and high-level leveling zones still show act guidance and tips', () => {
+  const tracker = {
+    ok: true,
+    character: { name: 'Friend', level: 72 },
+    zone: { name: 'Arid Reservoir', known: false, actName: 'Act 2', actId: 'act2' },
+    isMap: false,
+    acts: [{ id: 'act2', name: 'Act 2', current: true }],
+    guide: [],
+    here: [],
+    nextZone: null
+  };
+  const html = render({ tracker, state: { settings: { gameProfile: 'poe2' } } });
+  assert.match(html, /Act 2 quick guide/);
+  assert.match(html, /Garukhan gives \+10% lightning/);
+  assert.match(html, /guide-tips-card/);
+  assert.doesNotMatch(html, /No detailed guide is stored/);
+
+  const poe1HighLevel = render({
+    tracker: {
+      ...tracker,
+      character: { name: 'Friend', level: 90 },
+      zone: { name: 'The Wetlands', known: true, actName: 'Act 2', actId: 'act2' },
+      guide: [],
+      here: []
+    },
+    state: { settings: { gameProfile: 'poe1' } }
+  });
+  assert.match(poe1HighLevel, /guide-tips-card/);
+  assert.match(poe1HighLevel, /Bandits &amp; passive points/);
+
+  // PoE2 map whose name collides with a campaign zone still renders as a map.
+  const mapHtml = render({
+    tracker: {
+      ...tracker,
+      zone: { name: 'Molten Vault', known: true, actName: 'Act 3', actId: 'act3' },
+      isMap: true
+    },
+    state: { settings: { gameProfile: 'poe2' } }
+  });
+  assert.match(mapHtml, /You are mapping/);
+  assert.doesNotMatch(mapHtml, /guide-tips-card/);
+  assert.doesNotMatch(mapHtml, /Act 3 quick guide/);
+});
+
 test('unidentified unique chooser renders one button per candidate', () => {
   const html = renderPrice({
     state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },

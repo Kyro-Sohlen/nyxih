@@ -1466,7 +1466,12 @@ function applyCampaignMapMode(campaignState) {
     return;
   }
 
-  const nowMap = Boolean(gameRunning && isMapZone(campaignState));
+  const nowMap = Boolean(
+    gameRunning &&
+      (typeof campaignState.isMap === 'boolean'
+        ? campaignState.isMap
+        : isMapZone(campaignState, campaignState.game || settingsStore.get().gameProfile))
+  );
   const zoneName = nowMap ? String(campaignState?.zone?.name || '') : '';
   const previous = lastMapActive;
   const previousZone = lastMapZone;

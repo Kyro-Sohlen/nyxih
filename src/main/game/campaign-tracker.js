@@ -20,6 +20,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { isMapZone } = require('./map-zone');
 
 const AREA_RE = /\]\s*:\s*You have entered (.+?)\.?\s*$/;
 const SCENE_RE = /\[SCENE\] Set Source \[(.+?)\]/;
@@ -969,8 +970,9 @@ class CampaignTracker {
 
     const inferred = actIndex !== null ? this.index.acts[actIndex] : null;
 
-    return {
+    const state = {
       ok: true,
+      game: this.campaign?.game || null,
       dataVersion: this.campaign.dataVersion || null,
       verified: this.campaign.verified !== false,
       activeId: this.store.activeId,
@@ -1025,6 +1027,8 @@ class CampaignTracker {
       acts,
       reason: !active ? 'no-character' : !zoneEntry ? (active.currentZone ? 'unknown-zone' : 'no-zone') : null
     };
+    state.isMap = isMapZone(state, state.game);
+    return state;
   }
 
 }

@@ -74,3 +74,19 @@ Sources:
 - Trial point wording on the wiki is inconsistent in legacy text; trust the token tooltip.
 - 1.0 hotfixes in the first days may adjust boss/bug behaviour (Lumerius ramp, Yama visibility, Beast knockback/minions); the guide notes the main mechanics, not exact bug states.
 - Puzzle/chest and hidden-reward values can move between hotfixes; the Act rewards list is sourced from community 1.0 checklists and should be verified in-game.
+
+## 0.98.4 follow-up (guide, timer, regex builder)
+
+- **Leveling zones always show guidance:** a per-act quick guide now fills in
+  when a zone has no area-specific steps (PoE2 side areas, unfilled Act 5 zones,
+  unknown zones); the leveling tips card is no longer hidden at high level and
+  appears even before a character/log is primed. Verified in the guide render
+  tests with an unknown Act 2 side area at level 72 and a level-90 PoE1 zone.
+- **Map timer:** explicit map names now win over non-map words (PoE1 `Arena Map`,
+  `Coward's Trial`), PoE2's 1.0 map list is used (including `Molten Vault` vs
+  the Act 3 `The Molten Vault` campaign zone), and PoE2 side areas never start
+  the timer. Tracker state carries `isMap` and the feed uses the same decision.
+- **PoE1 regex builder parity:** specific map-modifier tokens from the 3.30 map
+  mod list, avoid/hide toggles, quality/unidentified/Blighted states, richer
+  presets, and Expedition Logbooks / Invitations categories. Map Stash lazy/
+  stale behaviour and `!hide` syntax remain in the UI hint.

@@ -478,6 +478,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       filter.choice
         ? '<span class="stat-tier stat-tier-choice" title="Random choice/pool modifier — it can differ between copies and changes the price. Kept ticked by default.">choice</span>'
         : '',
+      enabled && filter.applied === false
+        ? '<span class="stat-tier stat-tier-warn" title="Not applied in the widened search. It stays ticked — untick it to keep searches narrow.">not applied</span>'
+        : '',
       filter.pseudo
         ? `<span class="stat-tier stat-tier-pseudo" title="Pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} modifiers` : 'not a single affix roll'}. The individual rolls are hidden.">pseudo${filter.pseudoCount > 1 ? ` ×${filter.pseudoCount}` : ''}</span>`
         : ''
@@ -575,19 +578,25 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       </div>`;
   const topChips = [
     result.mapRollsRelaxed
-      ? '<span class="chip chip-warn" title="No listing matched this exact roll combination; the search fell back to the tier market">rolls relaxed</span>'
+      ? '<span class="chip chip-warn" title="No listing matched this exact roll combination; this check used the tier market. Your ticks are unchanged.">rolls relaxed</span>'
       : result.mapRelaxed
-        ? '<span class="chip chip-warn" title="No map matched this map\'s IIR/packsize/Atlas floors; the search kept the tier and the mod filters but dropped the bonus floors">bonuses relaxed</span>'
+        ? '<span class="chip chip-warn" title="No map matched this map\'s IIR/packsize/Atlas floors; this check kept the tier and the mod filters but dropped the bonus floors. Your ticks are unchanged.">bonuses relaxed</span>'
         : '',
     result.reducedFrom
-      ? `<span class="chip chip-warn" title="GGG rejects queries with this many filters; the search kept the first ${result.filters.filter((filter) => filter.enabled).length} of ${result.reducedFrom}">reduced</span>`
+      ? `<span class="chip chip-warn" title="GGG rejects queries with this many filters; this check used ${Number.isFinite(result.appliedCount) ? result.appliedCount : result.filters.filter((filter) => filter.enabled).length} of ${result.reducedFrom}. Your ticks are unchanged.">reduced</span>`
       : '',
     result.uniqueStatsRelaxed
-      ? '<span class="chip chip-warn" title="No listing matched every unique modifier; the search widened to the closest comparable market (dropped rows are unchecked)">stats relaxed</span>'
+      ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged — untick stats to narrow the search.">stats relaxed</span>'
       : ''
   ]
     .filter(Boolean)
     .join('');
+  const relaxedNames = Array.isArray(result.relaxedFilters)
+    ? result.relaxedFilters.map((entry) => entry.text || entry.id).filter(Boolean)
+    : [];
+  const relaxNote = relaxedNames.length
+    ? `<p class="relax-note" role="note">This check was widened: <strong>${esc(relaxedNames.join(', '))}</strong> ${relaxedNames.length === 1 ? 'was' : 'were'} not applied. Your ticks are unchanged — untick any of them to keep the search narrow.</p>`
+    : '';
 
   return `
     <section class="card">
@@ -602,6 +611,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         </div>
       </div>
       <div class="stat-divider"></div>
+      ${relaxNote}
       <div class="stat-list">${rows}</div>
       ${
         Array.isArray(result.unmatched) && result.unmatched.length

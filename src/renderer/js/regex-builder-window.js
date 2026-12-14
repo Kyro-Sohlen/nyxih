@@ -1,6 +1,7 @@
 'use strict';
 
 import AFFIXES from './regex-affixes.js';
+import { POE1_AFFIXES } from './regex-affixes-poe1.js';
 import {
   GAME_LABEL,
   POE1_CATEGORIES,
@@ -14,16 +15,27 @@ import {
  * (AND), while alternatives inside one quoted segment are OR. The affix data
  * below is the same generated GGG data used by poe.re (MIT).
  */
-const AFFIX_DATA = new Map(AFFIXES.map((entry) => [entry.name, entry.tokens]));
+const AFFIX_DATA = new Map([...AFFIXES, ...POE1_AFFIXES].map((entry) => [entry.name, entry.tokens]));
 
 let gameProfile = 'poe2';
 let CATEGORIES = POE2_CATEGORIES;
 
 const state = {
   category: 'waystone',
-  core: { normal: false, magic: false, rare: false, corrupted: false, uncorrupted: false, delirious: false },
+  core: {
+    normal: false,
+    magic: false,
+    rare: false,
+    corrupted: false,
+    uncorrupted: false,
+    delirious: false,
+    unidentified: false,
+    blighted: false,
+    ravaged: false
+  },
   types: new Set(),
   affixes: new Map(),
+  avoid: new Map(),
   affixSearch: '',
   mode: 'any',
   name: '',
@@ -40,6 +52,24 @@ function esc(value) {
 function category() {
   return CATEGORIES.find((entry) => entry.id === state.category) || CATEGORIES[0];
 }
+
+function blankCore(active, overrides = {}) {
+  return {
+    normal: false,
+    magic: false,
+    rare: false,
+    corrupted: false,
+    uncorrupted: false,
+    delirious: false,
+    unidentified: false,
+    blighted: false,
+    ravaged: false,
+    base: active.base,
+    baseToggle: Boolean(active.base),
+    ...overrides
+  };
+}
+
 function buildRegex() {
   const active = category();
   return buildRegexCore({
@@ -59,9 +89,10 @@ function renderNav() {
     const next = CATEGORIES.find((entry) => entry.id === button.dataset.category);
     if (!next) return;
     state.category = next.id;
-    state.core = { normal: false, magic: false, rare: false, corrupted: false, uncorrupted: false, delirious: false, base: next.base, baseToggle: Boolean(next.base) };
+    state.core = blankCore(next);
     state.types = new Set();
     state.affixes = new Map();
+    state.avoid = new Map();
     state.affixSearch = '';
     state.name = '';
     state.preset = '';
@@ -113,6 +144,11 @@ function renderMain() {
               <label class="rb-check"><input type="checkbox" data-core="corrupted" ${state.core.corrupted ? 'checked' : ''} /> Corrupted</label>
               <label class="rb-check"><input type="checkbox" data-core="uncorrupted" ${state.core.uncorrupted ? 'checked' : ''} /> Uncorrupted</label>
               ${active.kind === 'waystone' ? `<label class="rb-check"><input type="checkbox" data-core="delirious" ${state.core.delirious ? 'checked' : ''} /> Delirious</label>` : ''}
+              ${active.kind === 'map' ? `
+                <label class="rb-check"><input type="checkbox" data-core="unidentified" ${state.core.unidentified ? 'checked' : ''} /> Unidentified</label>
+                <label class="rb-check"><input type="checkbox" data-core="blighted" ${state.core.blighted ? 'checked' : ''} /> Blighted</label>
+                <label class="rb-check"><input type="checkbox" data-core="ravaged" ${state.core.ravaged ? 'checked' : ''} /> Blight-ravaged</label>
+              ` : ''}
             </div></div>` : ''}
           ${active.kind === 'tablet' ? `
             <label class="rb-core-field"><span>Uses remaining <em>min</em></span><input class="rb-input" data-core="usesMin" value="${esc(state.core.usesMin ?? '')}" placeholder="e.g. 8" inputmode="numeric" /></label>
@@ -126,13 +162,24 @@ function renderMain() {
           <button class="rb-mode-btn ${state.mode === 'all' ? 'is-active' : ''}" data-affix-mode="all" type="button">All</button>
           <button class="rb-mode-btn ${state.mode === 'any' ? 'is-active' : ''}" data-affix-mode="any" type="button">Any</button>
         </div>
-        <input class="rb-input rb-search" id="rb-affix-search" value="${esc(state.affixSearch)}" placeholder="Search modifiers, e.g. rarity, armour, breach…" />
+        <input class="rb-input rb-search" id="rb-affix-search" value="${esc(state.affixSearch)}" placeholder="Search modifiers, e.g. thorns, regen, delirium, sentinel…" />
         <div class="rb-affix-list" id="rb-affix-list">
           ${visibleAffixes.map((token) => `<label class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''}" data-affix-row="${token.id}">
             <input type="checkbox" data-affix="${token.id}" ${state.affixes.has(token.id) ? 'checked' : ''} />
             <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.text && token.text !== token.name ? `<span>${esc(token.text)}</span>` : ''}</span>
             <code>${esc(token.regex)}</code>
           </label>`).join('') || '<div class="rb-empty">No modifiers match that search.</div>'}
+        </div>
+      </section>` : ''}
+      ${affixes.some((token) => token.avoidable) ? `<section class="rb-block">
+        <div class="rb-block-head"><h3>Avoid modifiers</h3><span class="rb-count" id="rb-avoid-count">${[...state.avoid.keys()].filter((id) => affixes.some((token) => token.id === id)).length} hidden</span></div>
+        <p class="rb-hint" style="margin:0 0 6px">Ticked mods are hidden with a leading ! in the search string. A map carrying any of them is skipped.</p>
+        <div class="rb-affix-list">
+          ${affixes.filter((token) => token.avoidable).map((token) => `<label class="rb-affix ${state.avoid.has(token.id) ? 'is-on' : ''}" data-avoid-row="${token.id}">
+            <input type="checkbox" data-avoid="${token.id}" ${state.avoid.has(token.id) ? 'checked' : ''} />
+            <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.text && token.text !== token.name ? `<span>${esc(token.text)}</span>` : ''}</span>
+            <code>!${esc(token.regex)}</code>
+          </label>`).join('')}
         </div>
       </section>` : ''}
       <section class="rb-block">
@@ -145,7 +192,7 @@ function renderMain() {
       <pre class="rb-preview" id="rb-preview"></pre>
       <p class="rb-hint">Paste into the in-game stash search with Ctrl+F. Each quoted part is a required match.${
         gameProfile === 'poe1'
-          ? ' Current maps print “Map (Tier N)”. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab. Use Extra text for hiding mods, e.g. “!thorns|cannot regen”.'
+          ? ' Current maps print “Map (Tier N)”. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab. Use Avoid modifiers (or Extra text) to hide mods, e.g. “!thorns|cannot regenerate”.'
           : ''
       }</p>
     </div>
@@ -177,6 +224,11 @@ function refreshPreview() {
   if (count) {
     const tokens = AFFIX_DATA.get(category().kind) || [];
     count.textContent = `${[...state.affixes.keys()].filter((id) => tokens.some((token) => token.id === id)).length} selected`;
+  }
+  const avoidCount = document.getElementById('rb-avoid-count');
+  if (avoidCount) {
+    const tokens = AFFIX_DATA.get(category().kind) || [];
+    avoidCount.textContent = `${[...state.avoid.keys()].filter((id) => tokens.some((token) => token.id === id)).length} hidden`;
   }
   const nameField = document.getElementById('rb-name');
   if (nameField) nameField.placeholder = autoName();
@@ -238,6 +290,13 @@ function bindMain() {
     checkbox.closest('.rb-affix')?.classList.toggle('is-on', checkbox.checked);
     refreshPreview();
   }));
+  main.querySelectorAll('[data-avoid]').forEach((checkbox) => checkbox.addEventListener('change', () => {
+    const id = Number(checkbox.dataset.avoid);
+    if (checkbox.checked) state.avoid.set(id, true);
+    else state.avoid.delete(id);
+    checkbox.closest('.rb-affix')?.classList.toggle('is-on', checkbox.checked);
+    refreshPreview();
+  }));
   main.querySelector('#rb-affix-search')?.addEventListener('input', (event) => {
     state.affixSearch = event.target.value;
     const search = state.affixSearch.trim().toLowerCase();
@@ -250,18 +309,11 @@ function bindMain() {
     const preset = category().presets.find((entry) => entry.id === button.dataset.preset);
     if (!preset) return;
     state.preset = preset.id;
-    state.core = {
-      normal: false,
-      magic: false,
-      rare: false,
-      corrupted: false,
-      uncorrupted: false,
-      delirious: false,
-      base: category().base,
-      baseToggle: Boolean(category().base),
-      ...preset.core
-    };
+    state.core = blankCore(category(), preset.core || {});
     state.types = new Set(preset.types || []);
+    state.affixes = new Map((preset.affixes || []).map((id) => [id, true]));
+    state.avoid = new Map((preset.avoid || []).map((id) => [id, true]));
+    state.affixSearch = '';
     renderMain();
   }));
   main.querySelectorAll('[data-affix-mode]').forEach((button) => button.addEventListener('click', () => {
@@ -315,18 +367,10 @@ function applyGame(game) {
   if (label) label.textContent = GAME_LABEL[next];
   const active = CATEGORIES[0];
   state.category = active.id;
-  state.core = {
-    normal: false,
-    magic: false,
-    rare: false,
-    corrupted: false,
-    uncorrupted: false,
-    delirious: false,
-    base: active.base,
-    baseToggle: Boolean(active.base)
-  };
+  state.core = blankCore(active);
   state.types = new Set();
   state.affixes = new Map();
+  state.avoid = new Map();
   state.affixSearch = '';
   state.name = '';
   state.preset = '';

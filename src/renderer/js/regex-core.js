@@ -95,12 +95,13 @@ export const POE1_CATEGORIES = [
   {
     id: 'map',
     label: 'Maps',
-    description: 'PoE1 map stash — current maps are Map (Tier N); filter by rarity, tier, pack size, Atlas Drops and custom mod text.',
+    description: 'PoE1 map stash — filter by rarity, tier, state, map bonuses, specific map modifiers and mods to avoid.',
     // Current (3.28+) normal maps print "Map (Tier N)"; bare "Map" would also
     // match the footer "Maps can only be used once". Escape the parenthesis.
     base: 'Map \\(Tier',
     kind: 'map',
     coreFields: [
+      { key: 'qualityMin', label: 'Quality', pattern: 'Quality: \\+', suffix: '%', placeholder: 'e.g. 20' },
       { key: 'packMin', label: 'Pack size', pattern: 'Monster Pack Size: \\+', suffix: '%', placeholder: 'e.g. 20' },
       { key: 'rarityMin', label: 'Item rarity', pattern: 'Item Rarity: \\+', suffix: '%', placeholder: 'e.g. 50' },
       {
@@ -124,8 +125,69 @@ export const POE1_CATEGORIES = [
         label: 'Atlas Drops',
         hint: 'Rare, 20%+ Atlas Drops',
         core: { rare: true, quantityMin: '20' }
+      },
+      {
+        id: 'unidentified',
+        label: 'Unidentified maps',
+        hint: 'Rare, unidentified (bonus Atlas Drops)',
+        core: { rare: true, unidentified: true }
+      },
+      {
+        id: 'blighted',
+        label: 'Blighted maps',
+        hint: 'Rare Blighted maps',
+        core: { rare: true, blighted: true }
+      },
+      {
+        id: 't16',
+        label: 'Tier 16',
+        hint: 'Rare, Tier 16 only',
+        core: { rare: true, tierMin: '16', tierMax: '16' }
+      },
+      {
+        id: 'delirium',
+        label: 'Delirium maps',
+        hint: 'Rare maps with a Mirror of Delirium',
+        core: { rare: true },
+        affixes: [910025]
+      },
+      {
+        id: 'wildwood',
+        label: 'Wildwood maps',
+        hint: 'Rare maps with the Viridian Wildwood',
+        core: { rare: true },
+        affixes: [910026]
+      },
+      {
+        id: 'safe',
+        label: 'Safe juicy maps',
+        hint: 'Rare 50%+ rarity / 20%+ pack, hides thorns, no-regen, aura effect and recovery',
+        core: { rare: true, rarityMin: '50', packMin: '20' },
+        avoid: [910001, 910002, 910003, 910004]
       }
     ]
+  },
+  {
+    id: 'logbook',
+    label: 'Expedition Logbooks',
+    description: 'Filter PoE1 Expedition Logbooks by area level; type faction/remnant text in Extra text.',
+    base: 'Expedition Logbook',
+    kind: 'logbook',
+    coreFields: [
+      { key: 'areaMin', label: 'Area level', pattern: 'Area Level:?\\s*', suffix: '', placeholder: 'e.g. 80' }
+    ],
+    presets: [
+      { id: 'highlevel', label: 'High area level', hint: 'Level 80+', core: { areaMin: '80' } }
+    ]
+  },
+  {
+    id: 'invitation',
+    label: 'Invitations',
+    description: 'Maven’s Invitations and other searchable invitation items.',
+    base: "Maven's Invitation",
+    kind: 'other',
+    coreFields: [],
+    presets: []
   },
   {
     id: 'other',
@@ -243,6 +305,9 @@ export function generateCoreRegex({ active, core, state, gameProfile = 'poe2', t
   if (core.delirious) parts.push(quote('delir'));
   if (core.corrupted && !core.uncorrupted) parts.push(quote('corr'));
   if (core.uncorrupted && !core.corrupted) parts.push(quote('!corr'));
+  if (core.unidentified) parts.push(quote('unid'));
+  if (core.blighted) parts.push(quote('blight'));
+  if (core.ravaged) parts.push(quote('ravaged'));
   void gameProfile;
   return parts;
 }
@@ -252,6 +317,14 @@ export function generateAffixRegex({ state, affixTokens = [] }) {
   if (!selected.length) return null;
   if (state.mode === 'all') return selected.map((token) => quote(token.regex));
   return [quote(selected.map((token) => token.regex).join('|'))];
+}
+
+export function generateAvoidRegex({ state, affixTokens = [] }) {
+  if (!state.avoid || !state.avoid.size) return null;
+  const selected = affixTokens.filter((token) => state.avoid.has(token.id));
+  if (!selected.length) return null;
+  // A leading ! hides an item matching any alternative in the quoted term.
+  return quote(`!${selected.map((token) => token.regex).join('|')}`);
 }
 
 export function buildRegex({
@@ -267,6 +340,8 @@ export function buildRegex({
   parts.push(...generateCoreRegex({ active, core: state.core, state, gameProfile, tabletTypes }));
   const affix = generateAffixRegex({ state, affixTokens });
   if (affix) parts.push(...affix);
+  const avoid = generateAvoidRegex({ state, affixTokens });
+  if (avoid) parts.push(avoid);
   if (state.custom.trim()) parts.push(quote(state.custom.trim()));
   return parts.filter(Boolean).join(' ');
 }

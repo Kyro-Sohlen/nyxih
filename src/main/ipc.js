@@ -412,6 +412,7 @@ function registerIpc(ctx) {
         typeof payload.uniqueName === 'string' && payload.uniqueName.trim()
           ? payload.uniqueName.trim().slice(0, 120)
           : undefined;
+      const exactSelection = payload.exactSelection === true;
       const nonCorruptedOnly = payload.nonCorruptedOnly === true;
       const socketEnabled = payload.socketEnabled === true;
       const skillEnabled = payload.skillEnabled === true;
@@ -444,6 +445,7 @@ function registerIpc(ctx) {
           league,
           game: settings.gameProfile,
           uniqueName,
+          exactSelection,
           cacheDir,
           fromOcr: payload.fromOcr === true,
           enabledIds,

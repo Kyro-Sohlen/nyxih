@@ -1808,6 +1808,32 @@ function twiceCorruptedQueryFlag(item, corruptionGroups, enabledIds) {
   return corruptionGroups.every((group) => enabled.has(group.id));
 }
 
+/**
+ * Describe which ticked rows were not applied in a widened search, without
+ * changing the user's ticks. Used by the UI to explain "stats relaxed" instead
+ * of silently unchecking the user's choices.
+ */
+function filterRelaxationInfo(
+  filters,
+  appliedIds,
+  { uniqueStatsRelaxed = false, reducedFrom = null, mapRelaxed = false, mapRollsRelaxed = false } = {}
+) {
+  const widened = Boolean(uniqueStatsRelaxed || reducedFrom || mapRelaxed || mapRollsRelaxed);
+  const applied = appliedIds instanceof Set ? appliedIds : new Set(appliedIds || []);
+  const enabled = (filters || []).filter((filter) => filter.enabled);
+  return {
+    appliedCount: enabled.filter((filter) => applied.has(filter.id)).length,
+    relaxedFilters: widened
+      ? enabled
+          .filter((filter) => !applied.has(filter.id))
+          .map((filter) => ({
+            id: filter.id,
+            text: filter.display || filter.text || filter.id
+          }))
+      : []
+  };
+}
+
 /* ---------------- search ---------------- */
 
 async function runSearch(item, specs, league, category, options = {}) {
@@ -2739,6 +2765,7 @@ async function priceCheck({
   cacheDir,
   game = 'poe1',
   uniqueName,
+  exactSelection = false,
   onProgress = () => {},
   enabledIds,
   widenLevel = 0,
@@ -3646,7 +3673,7 @@ async function priceCheck({
       }
       if (!search) throw error;
       complexityReducedFrom = specs.length;
-    } else if (item.rarity === 'unique') {
+    } else if (item.rarity === 'unique' && !exactSelection) {
       // A bad/unknown stat filter can make GGG return 502, and the same happens
       // transiently while GGG restarts a realm. Retry the authoritative
       // name/base query once before surfacing an error.
@@ -3661,6 +3688,8 @@ async function priceCheck({
           await new Promise((resolve) => setTimeout(resolve, 900));
         }
       }
+    } else if (exactSelection) {
+      throw error;
     } else {
       // A filter or base GGG does not know must not sink the whole check: retry
       // with the plain category query and no optional filters.
@@ -3679,6 +3708,7 @@ async function priceCheck({
   // leave nothing. Retry with the stat rolls but without the bonus floors.
   let mapRelaxed = false;
   if (
+    !exactSelection &&
     (search.total || 0) === 0 &&
     isMap &&
     item.mapBonus &&
@@ -3694,7 +3724,7 @@ async function priceCheck({
   // Still nothing: the roll combination itself is too rare. Fall back to the tier
   // market so the item can be priced at all.
   let mapRollsRelaxed = false;
-  if ((search.total || 0) === 0 && isMap && appliedSpecs.length) {
+  if (!exactSelection && (search.total || 0) === 0 && isMap && appliedSpecs.length) {
     search = await runSearch(item, [], league, category, {
       ...searchOptions,
       mapBonuses: false
@@ -3712,7 +3742,7 @@ async function priceCheck({
   // band minimums), drop choice-pool numeric rows, and issue at most two
   // fallback searches; never silently jump to a cheap name/base market while a
   // price-defining presence line exists.
-  if ((search.total || 0) === 0 && item.rarity === 'unique' && appliedSpecs.length) {
+  if (!exactSelection && (search.total || 0) === 0 && item.rarity === 'unique' && appliedSpecs.length) {
     for (const groups of uniqueRelaxationGroups(attempt.mods)) {
       const altSpecs = groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
       try {
@@ -3735,6 +3765,7 @@ async function priceCheck({
   }
 
   if (
+    !exactSelection &&
     (search.total || 0) === 0 &&
     item.rarity === 'unique' &&
     !item.unidentified &&
@@ -3778,8 +3809,10 @@ async function priceCheck({
   // Only the filters that actually ran stay ticked, and explicit values win.
   // The first unique OCR pass deliberately searches name/base only; keep those
   // rows ticked so the player can apply the discovered ranges on the next Search.
+  // Keep the user's ticks exactly as requested. A widened search may apply only
+  // some rows; mark those applied=false and explain them instead of unchecking.
   for (const filter of filters) {
-    filter.enabled = filter.enabled && appliedIds.has(filter.id);
+    filter.applied = appliedIds.has(filter.id);
     if (usedMins.has(filter.id)) filter.min = usedMins.get(filter.id);
 
     // Trade filters for affixes and defences are whole numbers. Averaging a
@@ -3800,6 +3833,12 @@ async function priceCheck({
 
   const limit = clampListingLimit(listingLimit);
   const ids = (search.result || []).slice(0, limit);
+  const { appliedCount, relaxedFilters } = filterRelaxationInfo(filters, appliedIds, {
+    uniqueStatsRelaxed,
+    reducedFrom: complexityReducedFrom,
+    mapRelaxed,
+    mapRollsRelaxed
+  });
   const base = {
     ok: true,
     item,
@@ -3829,6 +3868,8 @@ async function priceCheck({
     mapRelaxed,
     mapRollsRelaxed,
     uniqueStatsRelaxed,
+    appliedCount,
+    relaxedFilters,
     widenLevel: level,
     canWiden,
     statsCount: stats.count
@@ -3969,6 +4010,7 @@ module.exports = {
   uniqueRelaxationGroups,
   defaultCorruptedOnly,
   twiceCorruptedQueryFlag,
+  filterRelaxationInfo,
   probeScopes,
   groupFilters,
   groupMin,

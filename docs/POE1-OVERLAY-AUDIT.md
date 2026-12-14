@@ -175,19 +175,33 @@ rolls; both numberless pool lines are price-defining.
   - Base: `"Map \(Tier"` (current 3.28+ maps; avoids the footer/prose).
   - Rarity: `"rarity: rare"` / `magic` / `normal` (full words, validated
     case-insensitively).
-  - Pack size: `"Monster Pack Size: \+<min>%"`; Item Rarity:
-    `"Item Rarity: \+<min>%"`; Atlas Drops:
-    `"(Atlas Drops|Item Quantity): \+<min>%"` (legacy pre-3.30 still matches).
+  - State: corrupted / uncorrupted, **unidentified**, **Blighted** and
+    **Blight-ravaged**; Tier min–max.
+  - Map bonuses: Quality, Pack size, Item Rarity and Atlas Drops (legacy Item
+    Quantity still matches).
   - Tier: `"Map \(Tier (?:15|16)\)"` etc.
   - Whole-value minimum patterns include the 100%+ branch
     (`[1-9][0-9]{2,}`), so 105/136% rolls are handled (two-digit patterns miss
     them).
   - Groups use plain capturing `(...)`, which is in PoE's documented regex
     subset; non-capturing `(?:...)` is not documented.
-- Custom text supports hiding mods, e.g. `!thorns|cannot regen`.
+- **Specific map modifiers:** 40+ PoE1 map mod tokens (from the 3.30 map mod
+  list: Thorns/reflect, cannot regenerate, reduced aura effect, less recovery,
+  Delirium, Wildwood, Sentinels, Beyond, monsters, ground effects, etc.) can be
+  required with All/Any matching, so map rolls are no longer limited to free
+  text.
+- **Avoid modifiers:** dangerous mods generate one quoted `!hide` term group
+  (e.g. `"!thorns|reflect|cannot regenerate"`) so maps carrying them are hidden.
+- **Presets:** Juicy rare maps, Pack size, Atlas Drops, Unidentified maps,
+  Blighted maps, Tier 16, Delirium maps, Wildwood maps, Safe juicy maps.
+- Additional PoE1 categories: **Expedition Logbooks** (area level) and
+  **Invitations**, plus the flexible Other items.
+- Custom text supports hiding mods, e.g. `!thorns|cannot regenerate`.
 - UI hint explains the current map format, the Map Stash lazy/stale quirk
   (click the class sub-tab again or use a regular dump tab), and the hide-mod
   syntax.
+- Verified in the Electron smoke capture: PoE1 builder shows the new
+  categories, presets, state checkboxes, quality field and updated hint.
 
 Generated PoE1 "Juicy rare maps" preset (CDP-checked):
 
@@ -226,10 +240,23 @@ Generated PoE1 "Juicy rare maps" preset (CDP-checked):
     standalone installs (not the first existing path).
   - Re-check the log path when the game is detected, even if the profile was
     already correct.
-- Map detection: a `... Map` area (or known unique map/Nightmare name, or an
-  endgame unknown zone at level 60+) switches to the map timer even when the
-  tracked character level is stale. Timer displays the **map name** (and saved
-  runs keep it).
+- Map detection:
+  - Explicit map names win **before** non-map words: `Arena Map` and
+    `Coward's Trial` now correctly start the timer (they used to be blocked by
+    the `arena`/`trial of` filters).
+  - PoE2 1.0 map names (poe2wiki List of maps, ~100 areas) are matched even if
+    the campaign index knows the name. `Molten Vault` works for the map, while
+    the Act 3 `The Molten Vault` stays a guide zone during leveling.
+  - PoE2 leveling side areas (`Arid Reservoir`, `Sacred Temple`, quest areas)
+    never start the timer even at high level.
+  - Unknown endgame areas still fall back to level ≥ 60; timer displays the
+    **map name** (saved runs keep it).
+- **Leveling zones always show guidance:** the act quick-guide block fills in
+  when a zone has no area-specific steps (PoE2 side zones, Act 5 areas, unknown
+  zones) and appears at any character level; the leveling tips card is no
+  longer hidden above level 65/68 and shows even before a character/log is
+  primed. PoE1/PoE2 map mode uses the same `tracker.isMap` decision as the
+  timer, so maps show the map hint/checklist instead of leveling guidance.
 - Guide uses the rich `poe1-act-steps.json` (56 boss tips, 142 rewards, 134
   directions) and now covers all 159 campaign zones (11 missing ones added:
   Fetid Pool, Crypt Level 2, Act 2 Dread Thicket, Archives, Aspirants' Plaza,
@@ -262,6 +289,37 @@ interactive world map, per-zone layout overlays, a verifiable trial/lab
 completion tracker, bandit presets and custom guide sharing. Full sources and
 the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
 
+## 6. Price checker selection integrity (0.98.4)
+
+### What was wrong
+
+- When a unique's exact query returned nothing, the automatic relaxation dropped
+  choice-pool numeric rows and then rewrote every row's `enabled` flag to the
+  applied set. The renderer copied those flags into its selection state.
+- Clicking **Search** (or toggling a stat) triggered the same automatic widening,
+  so stats the user had deliberately ticked (e.g. Zana's 20% ES and Attack
+  Speed) were silently unticked and the result jumped from the narrow market to
+  the wider one.
+
+### What changed
+
+- **Explicit user searches are exact.** The Search button, stat checkboxes,
+  min/max edits, corrupt/uncorrupted toggles, league changes and mode switches
+  send `exactSelection=true`; unique fallback, map bonus/roll fallback,
+  without-base retry and 502 fallback are skipped. Ticked stats stay ticked and
+  are all applied.
+- **Widening never mutates ticks.** Automatic initial checks may still widen to
+  find a price, and GGG's complexity limit may still reduce the applied set, but
+  rows keep `enabled=true`; unapplied rows get `applied=false`, a `not applied`
+  badge, and an inline notice naming them. The `stats relaxed` / `reduced` /
+  `rolls relaxed` chips now say "Your ticks are unchanged".
+- `filterRelaxationInfo()` computes `appliedCount` and `relaxedFilters`; the
+  renderer keeps the user's selection and explains the difference instead of
+  silently unchecking.
+- Tests: `test/price-relax.test.mjs` covers the tick-preserving result and the
+  rendered notice/row; the anchor "Search keeps user-marked stats" is part of
+  the overlay audit.
+
 ## Verification
 
 - Unit tests: `poe1-companion` (per-game migration, guide coverage, map zone),
@@ -271,21 +329,26 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   defaults, corrupt-outcome auto-tick/uncheck, Glancing Blows corruption
   implicit parsing, variant choice metadata, unidentified-only queries and
   unique-name resolution/chooser), `guide-tips` (PoE1 bandit/trial/lab facts,
-  PoE2 Act 5–6 steps and the rendered leveling tips card).
+  PoE2 Act 5–6 steps and the rendered leveling tips card), `poe1-regex`
+  (quality/unidentified/Blighted states, specific map modifiers, avoid-hide,
+  Logbooks/Invitations), `price-relax` (tick-preserving widened searches).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
     `runName = "Cemetery Map"`, `timerOn = true`.
-  - Regex Builder opens in `PATH OF EXILE 1` mode with nav `Maps | Other items`,
-    base `Map \(Tier`; preset preview matches the generated string above.
+  - Regex Builder opens in `PATH OF EXILE 1` mode with categories Maps /
+    Expedition Logbooks / Invitations / Other items, the new presets and state
+    fields; smoke capture shows the new builder.
+  - Map/timer unit coverage: PoE1 Arena Map and Coward's Trial, PoE2 Molten
+    Vault map vs The Molten Vault campaign zone, PoE2 map list and side areas.
 - Live trade API (league ID `Covens`): one Zana's Ingenuity price check after
   cooldown — exact-all-mods 0 results, smart first fallback found 5 listings
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (69 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (72 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (143 tests), overlay smoke.
+  `npm run test:matrix` (152 tests), overlay smoke.
 
 ## Sources
 
@@ -296,10 +359,11 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   [3.30.0 wiki](https://www.poewiki.net/wiki/Version_3.30.0)
 - [Exiled Bench — PoE Regex Guide](https://www.exiledbench.com/blog/poe-stash-search-regex-guide)
 - [Exiled Bench — Map Rolling 3.30](https://www.exiledbench.com/blog/efficient-map-rolling-guide)
+- [PoE Wiki — List of modifiers for maps (low tier)](https://www.poewiki.net/wiki/List_of_modifiers_for_maps_(low_tier))
+- [PoE2 Wiki — List of maps](https://www.poe2wiki.net/wiki/List_of_maps)
 - [PoE Overlay changelog](https://www.poeoverlay.com/changelog/poe-overlay) /
   [2.46.0 campaign guide](https://www.poeoverlay.com/changelog/poe-overlay/2.46.0)
 - [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) —
   unique filter and item-filter serialization conventions.
 - [Exile-UI Map-Tracker](https://github.com/Lailloken/Exile-UI/wiki/Map%E2%80%90Tracker)
 - [Zana's Ingenuity on PoEDB](https://poedb.tw/us/Zanas_Ingenuity)
-

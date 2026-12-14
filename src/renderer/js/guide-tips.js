@@ -97,3 +97,83 @@ export const POE2_LEVELING_TIPS = {
     }
   ]
 };
+
+// Compact per-act fallback shown when a leveling zone has no zone-specific
+// steps (e.g. PoE2 side areas, or a zone missing from the guide data).
+export const POE1_ACT_TIPS = {
+  1: [
+    'Trial 1 is in The Lower Prison; A Dirty Job (The Fetid Pool) gives +2 respec points.',
+    'Dweller of the Deep and The Marooned Mariner each give +1 passive point. Grab a Quicksilver Flask from The Den in Act 2.'
+  ],
+  2: [
+    'Trials 2–3: The Chamber of Sins Level 2 and The Crypt Level 1.',
+    'Bandits: Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · Eramir (kill all) +1 point.',
+    'Through Sacred Ground (Crypt Level 2) gives +1 skill point and +2 respec points.'
+  ],
+  3: [
+    'Trials 4–6: The Crematorium, The Catacombs and The Imperial Gardens. Run Normal Lab after them.',
+    'Siosa in The Library sells Act 1–3 quest gems; finish the four Golden Pages first.',
+    'Piety’s Pets and Victario’s Secrets each give +1 passive point.'
+  ],
+  4: [
+    'Normal Lab should be comfortable now; keep elemental resistances capped.',
+    'Pick up gem rewards and finish the Act 4 quests before Kitava in Act 5.'
+  ],
+  5: [
+    'Kitava’s first kill applies −30% all elemental resistances. Fix resistances immediately after.',
+    'Turn in the Act 5 skill-point and respec quests; The Reliquary’s Kitava’s Torments gives +1 point and +2 respec.'
+  ],
+  6: [
+    'Cruel Trial 1 is in The Lower Prison; run Cruel Lab after Act 7’s trials.',
+    'Lilly Roth in Lioneye’s Watch sells all purchasable gems.'
+  ],
+  7: [
+    'Cruel Trials 2–3: The Crypt and The Chamber of Sins Level 2; then run Cruel Lab.',
+    'Keep resistances capped and upgrade flasks/links before Act 8.'
+  ],
+  8: [
+    'Merciless Trial 1 is in The Bath House.',
+    'Resistances are still only −30% until Act 10; use the downtime to prepare.'
+  ],
+  9: [
+    'Merciless Trial 2 is in The Tunnel.',
+    'The Blood Aqueduct is the classic 58–62 leveling spot; aim for about level 70 before Act 10 Kitava.'
+  ],
+  10: [
+    'Merciless Trial 3 is in The Ossuary; run Merciless Lab before Kitava.',
+    'After Kitava resistances are −60% total. Aim for 23 passive points (24 if all bandits killed) and check /passives.'
+  ]
+};
+
+export const POE2_ACT_TIPS = {
+  1: [
+    'Claim Renly’s gem and the Abandoned Stash; Devourer, Beira (+10% cold), Crowbell (+2 points), Freythorn (+30 Spirit) and Una’s Lute (+2 points).',
+    'Get cold resistance/Sapphire Charm for Geonor; the Executioner’s red overhead slam is mostly fire.'
+  ],
+  2: [
+    '−10% resistance. Check vendors for a level 16 weapon base and Grand flasks; both Clan Relics give +1 Charm Slot.',
+    'Garukhan gives +10% lightning; Balbala’s Barya unlocks the Trial of the Sekhemas. Use a Ruby Charm for fire bosses.'
+  ],
+  3: [
+    '−20% resistance; aim for 50%+ all res. Silverfist +2 points, Blackjaw +10% fire, Ignagduk +30 Spirit, Aggorat heart +2 points.',
+    'Run the four-round Trial of Chaos for ascendancy points 3–4. Mektul is a four-minute fire DPS check; upgrade around level 33.'
+  ],
+  4: [
+    '−30% resistance. Free Matiki, collect the Sulphite Potion (+10% lightning), three tattoos, +5% Mana and two books (+4 points).',
+    'Push all three resistances toward 75% before Act 5; upgrade your weapon around level 46.'
+  ],
+  5: [
+    '−40% resistance (late Act 5 may read −50%). Collect the Mysterious Vial, Armando’s book, both books (+4 points) and the +40 Spirit from Blighted Crypt.',
+    'Cap fire and lightning before Lumerius; physical slams cannot be blocked.'
+  ],
+  6: [
+    '−50% resistance. Clear Asala/Doryani/Tavakai dreams, defeat Oriana (+2 points) and The Beast (+2 points), then claim your first Waystone.',
+    'Stack Life/armour for the mostly physical Beast but cap all res for phase 2; re-check res for the −60% endgame penalty.'
+  ]
+};
+
+export function actQuickTips(game, actId) {
+  const number = Number(String(actId || '').replace(/^act/i, ''));
+  const table = game === 'poe2' ? POE2_ACT_TIPS : POE1_ACT_TIPS;
+  return Array.isArray(table[number]) ? table[number] : [];
+}

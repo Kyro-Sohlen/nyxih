@@ -161,9 +161,9 @@ unidentified rares/jewels send base type + rarity.
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (143 tests; unique/corrupt/unidentified
+Regression suites: `npm run test:matrix` (152 tests; unique/corrupt/unidentified
 unique-name resolution, guide-tips and PoE1 companion/regex coverage added),
-`npm run audit:overlay` (69 checks), overlay smoke (source + installed).
+`npm run audit:overlay` (72 checks), overlay smoke (source + installed).
 
 ## Residual limits
 
@@ -187,4 +187,3 @@ unique-name resolution, guide-tips and PoE1 companion/regex coverage added),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3721495),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3926562).
 - Official trade search request format: [PoEDB API notes](https://poedb.tw/us/API:Trade).
-

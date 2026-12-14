@@ -1,5 +1,5 @@
 import { esc } from '../lib.js';
-import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS } from '../guide-tips.js';
+import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS, actQuickTips } from '../guide-tips.js';
 
 const TYPE_LABEL = {
   skill: 'skill point',
@@ -78,18 +78,25 @@ function areaCard(tracker, gameProfile) {
   const unknown = Boolean(zone && zone.known === false);
   const hideout = /Hideout$/i.test(areaName);
   const town = Boolean(zone && (zone.isTown || (zone.town && zone.name === zone.town)));
-  const map = /(?:^|\s)Map$/i.test(areaName) || /Maven's Invitation/i.test(areaName);
+  const map = Boolean(tracker.isMap) || /(?:^|\s)Map$/i.test(areaName) || /Maven's Invitation/i.test(areaName);
   const inCampaign = !hideout && !town && !map && !unknown;
+  const acts = Array.isArray(tracker.acts) ? tracker.acts : [];
+  const currentAct = acts.find((act) => act.current);
+  const actId = (zone && zone.actId) || (currentAct && currentAct.id) || '';
+  const actNameFallback = (currentAct && currentAct.name) || '';
   const actName = hideout
     ? 'Hideout'
     : town
       ? zone.actName || 'Town'
       : map
         ? 'Atlas'
-        : (zone && zone.actName) || (unknown ? 'Area' : 'Campaign');
+        : (zone && zone.actName) || actNameFallback || (unknown ? 'Area' : 'Campaign');
   const here = Array.isArray(tracker.here) ? tracker.here : [];
   const guide = inCampaign && Array.isArray(tracker.guide) ? tracker.guide : [];
   const nextZone = inCampaign ? tracker.nextZone : null;
+  const actTips =
+    !hideout && !town && !map && !guide.length && !here.length ? actQuickTips(gameProfile, actId) : [];
+  const actLabel = actNameFallback || actName;
 
   let body;
   if (town) {
@@ -110,6 +117,20 @@ function areaCard(tracker, gameProfile) {
         ? 'You are mapping. Campaign guidance is hidden here. Check mods before opening — Thorns, cannot regenerate and reduced aura effect can brick a run. Use Regex Builder → Maps to filter stash maps by Atlas Drops, pack size and rarity.'
         : 'You are mapping. Campaign guidance is hidden here.'
     }</p>`;
+  } else if (actTips.length) {
+    body = `
+      <div class="guide-section-label">${esc(actLabel)} quick guide</div>
+      <p class="guide-hint" style="margin:0 0 7px">No area-specific steps are stored for this zone yet — these are the act must-dos.</p>
+      <ul class="guide-list">
+        ${actTips
+          .map(
+            (text) => `<li class="guide-objective">
+              <span class="guide-dot" aria-hidden="true"></span>
+              <div class="guide-objective-body"><span class="guide-objective-text">${esc(text)}</span></div>
+            </li>`
+          )
+          .join('')}
+      </ul>`;
   } else {
     body = `<p class="guide-hint">Follow the exits and pick up the waypoint. No detailed guide is stored for this area yet.</p>`;
   }
@@ -134,11 +155,12 @@ function campaignChecklist(tracker, gameProfile) {
   // The area is a map: this is the point where "what should I have finished?" is
   // useful. It is a reminder, not a claim that Nyxih knows what the character is
   // missing.
-  if (tracker.zone && tracker.zone.known !== false) return '';
+  const knownCampaignZone = Boolean(tracker.zone && tracker.zone.known !== false);
+  if (knownCampaignZone && !tracker.isMap) return '';
   if (!tracker.character) return '';
   const name = (tracker.zone && tracker.zone.name) || '';
   const hideout = /Hideout$/i.test(name);
-  const mapZone = /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
+  const mapZone = Boolean(tracker.isMap) || /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
   if (Number(tracker.character.level || 0) < 60 && !mapZone) return '';
   if (
     !(
@@ -194,17 +216,13 @@ function campaignChecklist(tracker, gameProfile) {
 }
 
 function levelingTipsCard(tracker, gameProfile) {
-  if (!tracker.character) return '';
   const zone = tracker.zone;
-  if (!zone || zone.known === false) return '';
-  const name = zone.name || '';
+  const name = (zone && zone.name) || '';
   const hideout = /Hideout$/i.test(name);
-  const mapZone = /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
+  const mapZone = Boolean(tracker.isMap) || /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
   if (mapZone) return '';
   if (hideout && tracker.endgameSeen) return '';
   const game = gameProfile || 'poe1';
-  const level = Number(tracker.character.level || 0);
-  if (level >= (game === 'poe2' ? 65 : 68)) return '';
   const tips = game === 'poe2' ? POE2_LEVELING_TIPS : POE1_LEVELING_TIPS;
   const groups = tips.groups
     .map(
