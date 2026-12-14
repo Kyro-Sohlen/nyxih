@@ -46,8 +46,8 @@ const DEFAULTS = {
   marketFavorites: { x: null, y: null, width: 250, height: 260 },
   regexBuilder: { x: null, y: null, width: 980, height: 700 },
   compare: { x: null, y: null, width: 940, height: 760 },
-  // Price popup, note editor and regex palette remember their last screen position/size.
-  price: { x: null, y: null, width: null, height: null },
+  // Price popup, note editor and regex palette remember their last screen position.
+  price: { x: null, y: null },
   regexPalette: { x: null, y: null, width: 300, height: 390 },
   note: { x: null, y: null, width: 680, height: 620 },
   window: { width: 420, height: 780, x: null, y: null },
@@ -178,7 +178,7 @@ function sanitize(patch) {
 
   if (patch.price && typeof patch.price === 'object') {
     const price = {};
-    for (const key of ['x', 'y', 'width', 'height']) {
+    for (const key of ['x', 'y']) {
       const value = patch.price[key];
       if (typeof value === 'number' && Number.isFinite(value)) price[key] = Math.round(value);
     }

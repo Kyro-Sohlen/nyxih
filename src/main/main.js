@@ -3152,8 +3152,7 @@ async function runSmoke() {
   let themeWiringOk = false;
   let compareThemeOk = false;
   let themeVariantsOk = true;
-  let priceResizable = false;
-  let priceResizeKept = false;
+  let priceLocked = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3292,14 +3291,7 @@ async function runSmoke() {
     // starve the reply and look exactly like a hung network request.
     await wait(6000);
     await capture(priceWin, 'price');
-    priceResizable = priceWin.isResizable();
-    priceWin.__priceUserSized = true;
-    priceWin.setSize(600, 650);
-    await wait(300);
-    fitPriceWindow(priceWin);
-    await wait(150);
-    const resizedPrice = priceWin.getSize();
-    priceResizeKept = resizedPrice[0] >= 600 && resizedPrice[1] >= 650;
+    priceLocked = !priceWin.isResizable();
 
     // Manual picker: async result repaint must keep its click handlers. A dead
     // list here looks like an unresponsive popup to the player.
@@ -3495,8 +3487,7 @@ async function runSmoke() {
       themeWiringOk,
       compareThemeOk,
       themeVariantsOk,
-      priceResizable,
-      priceResizeKept,
+      priceLocked,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -3534,8 +3525,7 @@ async function runSmoke() {
     if (!themeWiringOk) throw new Error('theme setting did not reach the Companion');
     if (!compareThemeOk) throw new Error('Compare window did not inherit the theme');
     if (!themeVariantsOk) throw new Error('theme variant did not apply');
-    if (!priceResizable) throw new Error('price window is not resizable');
-    if (!priceResizeKept) throw new Error('price window snapped back after resize');
+    if (!priceLocked) throw new Error('price window should be fixed-size again');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');

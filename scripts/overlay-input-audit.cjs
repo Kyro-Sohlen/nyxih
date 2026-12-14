@@ -265,11 +265,10 @@ check(
   'universal 13px text with only the item title larger'
 );
 check(
-  'price window is resizable and remembers its size',
-  read('src/main/window.js').includes('__priceUserSized') &&
-    read('src/main/window.js').includes('minWidth: PRICE.minWidth') &&
-    read('src/main/settings.js').includes("['x', 'y', 'width', 'height']"),
-  'resizable price popup must persist width/height'
+  'price window is fixed-size again',
+  !read('src/main/window.js').includes('__priceUserSized') &&
+    read('src/main/window.js').includes('const PRICE = { width: 520'),
+  'price popup must stay fixed-size to avoid open resize vibration'
 );
 check(
   'stats/base toggle is centered and light-weight',

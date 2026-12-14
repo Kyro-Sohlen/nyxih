@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.96.7",
+  "latestAppVersion": "0.96.8",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.96.7: price popup settles auto-fit while hidden and awaits game ownership before reveal; removes open vibration and taskbar flash.",
+  "notes": "Sarn 0.96.8: price popup is fixed-size again (520px, no resize) to remove open vibration; ownership/fit-before-show keep taskbar flash away.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

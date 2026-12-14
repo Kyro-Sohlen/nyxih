@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.8 - 2026-12-14 - fixed-size price popup
+
+- Reverted the resizable price popup: it is fixed-size again at 520px wide, which removes the open vibration.
+- Kept the hidden auto-fit and ownership/taskbar checks before reveal so the taskbar flash fix remains.
+- Kept the 13px unified typography and compact 24px inputs from 0.96.5/0.96.6.
 ## 0.96.7 - 2026-12-14 - stable price popup open
 
 - Price popup now waits for its hidden auto-fit to finish before the first visible frame, stopping the open vibration introduced by the resizable popup.
@@ -2168,6 +2173,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
