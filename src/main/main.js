@@ -3222,6 +3222,14 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.whenReady().then(start).catch((error) => {
+    try {
+      fs.appendFileSync(
+        path.join(app.getPath('userData'), 'startup-error.log'),
+        `${new Date().toISOString()} ${error?.stack || error}\n`
+      );
+    } catch {
+      /* best effort */
+    }
     console.error('[sarn] fatal startup error:', error);
     app.exit(1);
   });
