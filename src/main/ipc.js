@@ -63,7 +63,7 @@ function rememberLeague(ctx, settings, league) {
   });
 }
 
-const SETTING_KEYS = new Set(['gameProfile', 'clientLogPath', 'libraryPath', 'hotkeys', 'customHotkeys', 'companion', 'ui', 'window', 'icon', 'progress', 'trade', 'tasks']);
+const SETTING_KEYS = new Set(['gameProfile', 'gameProfileAuto', 'clientLogPath', 'libraryPath', 'hotkeys', 'customHotkeys', 'companion', 'ui', 'window', 'icon', 'progress', 'trade', 'tasks']);
 
 function registerIpc(ctx) {
   const { getWindow, getState, setClickThrough, onSettingsChanged, onRendererError } = ctx;

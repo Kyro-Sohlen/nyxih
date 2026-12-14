@@ -599,6 +599,7 @@ check(
   'running-game detection uses path/title/Client.txt and a manual profile choice is never auto-reverted',
   read('src/main/game-watch.js').includes('classifyWatchStatus') &&
     read('src/main/game-watch.js').includes('Get-CimInstance') &&
+    read('src/main/game-watch.js').includes('QueryFullProcessImageName') &&
     read('src/main/game-watch.js').includes('TitleForPid') &&
     read('src/main/game-watch.js').includes('NyxihGame') === false &&
     read('src/main/game/identity.js').includes('gameFromLogText') &&
@@ -609,7 +610,7 @@ check(
     read('src/main/main.js').includes('inferGameFromRunningLogs(status)') &&
     read('src/main/main.js').includes('nextProfileTracking') &&
     read('src/main/main.js').includes('manualProfileGame') &&
-    read('src/main/main.js').includes("event: 'game-profile-manual'") &&
+    read('src/main/main.js').includes("'game-profile-manual'") &&
     read('src/main/ipc.js').includes('onSettingsChanged?.(known)') &&
     read('test/game-watch.test.mjs').includes('shared executable names are never guessed as PoE1') &&
     read('test/game-watch.test.mjs').includes('path, command line and title separate PoE1') &&
@@ -617,6 +618,24 @@ check(
     read('test/game-identity.test.mjs').includes('manual profile choice holds for the session') &&
     read('test/poe2.test.mjs').includes("gameForProcess('PathOfExileSteam'), ''"),
   'PoE2 Steam/standalone share exe names with PoE1; classify from path/title/Client.txt, never default shared names to PoE1, and keep manual Settings choices'
+);
+check(
+  'Settings offers Automatic vs manual profile; manual persists and is never overwritten',
+  read('src/main/settings.js').includes('gameProfileAuto: true') &&
+    read('src/main/settings.js').includes('gameProfileAuto') &&
+    read('src/main/ipc.js').includes("'gameProfileAuto'") &&
+    read('src/main/game/profile-policy.js').includes('manualProfileForSession') &&
+    read('src/main/main.js').includes('manualProfileForSession') &&
+    read('src/main/main.js').includes('gameProfileAuto') &&
+    read('src/main/main.js').includes('gameWatch: {') &&
+    read('src/renderer/js/views/settings.js').includes('data-game="auto"') &&
+    read('src/renderer/js/views/settings.js').includes('game-detect') &&
+    read('src/renderer/js/views/settings.js').includes('will not overwrite that choice') &&
+    read('src/renderer/js/app.js').includes("game === 'auto'") &&
+    read('src/renderer/js/app.js').includes('gameProfileAuto: false') &&
+    read('src/renderer/js/app.js').includes("watchChanged && ctx.view === 'settings'") &&
+    read('test/game-identity.test.mjs').includes('persistent manual mode survives game restarts'),
+  'Automatic may follow the running game, but choosing PoE 1/PoE 2 must persist across restarts and never be auto-reverted'
 );
 check(
   'Aegis-style corruption implicits keep the 0.98.1 corrupt-outcome and Twice Corrupted rules',

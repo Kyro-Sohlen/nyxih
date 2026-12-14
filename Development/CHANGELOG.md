@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.99.3 - 2026-12-14 - Automatic vs manual game profile; process install directory detection
+
+- **Settings now has three profile choices: Automatic, Path of Exile 1, Path of
+  Exile 2.** Choosing PoE 1/PoE 2 switches to **manual** (`gameProfileAuto:
+  false`, persisted) and Nyxih will never overwrite that choice — not on focus
+  changes and not on later launches while the game is running. Choosing
+  **Automatic** clears the override and adopts the currently detected game
+  immediately (or the next launch's detection). This replaces 0.99.2's
+  session-only manual override, which reset when the game exited.
+- **Live detection display in Settings:** the Game profile card shows
+  `Running game: Path of Exile 2/1`, or that a client is running but could not
+  be identified, alongside whether Automatic is on.
+- **Install directory of the running process is the primary oracle.** The
+  PowerShell watcher now reads the executable path via `.Path`, Win32
+  `QueryFullProcessImageName`, then WMI `ExecutablePath`/`CommandLine`, and
+  adds window-title and existing-Client.txt fallbacks. The folder
+  `Path of Exile 2` vs `Path of Exile` and the window title work immediately
+  (including in hideouts) and do not depend on entering a new area; Client.txt
+  is only the fallback when the process path and title are both unavailable.
+- **Automatic adoption policy:** only on game start or detected-game change;
+  focus events re-reporting the same game never re-adopt it. Manual mode blocks
+  all auto-adoption from persisted settings, so there is no fight with the
+  user's choice.
+- **Tests:** 194/194; overlay audit 81/81. Live-verified: manual PoE1 choice
+  survived a full relaunch with PoE2 running; choosing Automatic then adopted
+  PoE2 and switched the Client.txt to the PoE2 log. See `docs/GAME-DETECTION.md`.
+
 ## 0.99.2 - 2026-12-14 - fix PoE2 running-game detection and manual profile switching
 
 - **Why this surfaced now:** game recognition itself had not changed since
@@ -2524,7 +2551,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

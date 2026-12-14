@@ -58,17 +58,21 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.2
+## Status: 0.99.3
 
-- **Running-game detection fixed (0.99.2).** PoE2 Steam and standalone share
-  executable names with PoE1 (`PathOfExileSteam.exe`, `PathOfExile.exe`), so the
-  old detector fell back to PoE1 when the process path was unreadable or the
-  folder was renamed, and focus events kept overriding a manual Settings
-  switch. Nyxih now classifies by install path/command line, then window title,
-  then Client.txt (`[SCENE] Set Source` / `G2_6` vs `You have entered` /
-  `1_1_2`), and a Settings profile choice holds for the current game session.
-  New profiles with only a PoE2 log start on PoE2. See
-  [docs/GAME-DETECTION.md](docs/GAME-DETECTION.md).
+- **Running-game detection + Automatic/manual profile (0.99.2–0.99.3).** PoE2
+  Steam and standalone share executable names with PoE1
+  (`PathOfExileSteam.exe`, `PathOfExile.exe`), so the old detector fell back to
+  PoE1 when the process path was unreadable or the folder was renamed, and
+  focus events kept overriding a manual Settings switch. Nyxih now reads the
+  running process's install directory (`QueryFullProcessImageName`/WMI/command
+  line), then the window title, then Client.txt (`[SCENE] Set Source` / `G2_6`
+  vs `You have entered` / `1_1_2`). Settings has **Automatic**, **Path of Exile
+  1** and **Path of Exile 2**: choosing PoE 1/PoE 2 switches to manual and is
+  never overwritten, even across restarts; **Automatic** follows the running
+  game again. `Client.txt` is only a fallback — install folder and title work
+  immediately, including in hideouts. New profiles with only a PoE2 log start
+  on PoE2. See [docs/GAME-DETECTION.md](docs/GAME-DETECTION.md).
 - **Nyxih Helper and Stopwatch are separate features.** Nyxih Helper is the
   guide only: campaign areas show their guide steps, hideouts show *Home sweet
   home*, and towns show their in-town note. It appears only when the current
@@ -218,7 +222,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

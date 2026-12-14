@@ -300,15 +300,24 @@ async function refresh() {
 }
 
 async function setGame(game) {
+  if (game === 'auto') {
+    await save({ gameProfileAuto: true });
+    await loadTracker();
+    ctx.log = null;
+    renderActive();
+    toast('Automatic game detection');
+    return;
+  }
   if (game !== 'poe1' && game !== 'poe2') return;
-  if (game === ctx.state.settings.gameProfile) return;
-  await save({ gameProfile: game });
+  const settings = ctx.state.settings || {};
+  if (game === settings.gameProfile && settings.gameProfileAuto === false) return;
+  await save({ gameProfile: game, gameProfileAuto: false });
   ctx.campaign = await window.nyxih.getCampaign(game);
   await loadTracker();
   // The previous game's log read must not be shown as if it were this game's.
   ctx.log = null;
   renderActive();
-  toast(game === 'poe1' ? 'PoE 1 profile' : 'PoE 2 profile');
+  toast(game === 'poe1' ? 'PoE 1 profile (manual)' : 'PoE 2 profile (manual)');
 }
 
 function toggleQuest(questId) {
@@ -592,12 +601,17 @@ window.addEventListener('unhandledrejection', (event) => {
 });
 
 window.nyxih.onState((next) => {
+  const previousWatch = ctx.state?.gameWatch || {};
+  const nextWatch = next.gameWatch || {};
+  const watchChanged = JSON.stringify(previousWatch) !== JSON.stringify(nextWatch);
   const gameChanged = !ctx.state || ctx.state.settings.gameProfile !== next.settings.gameProfile;
   applyState(next, { renderView: gameChanged });
   if (gameChanged) {
     loadTracker().then(() => {
       renderActive();
     });
+  } else if (watchChanged && ctx.view === 'settings') {
+    renderActive();
   }
 });
 

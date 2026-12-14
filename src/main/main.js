@@ -17,7 +17,7 @@ const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { isConfirmedMapArea, canAutoStartMapRun } = require('./game/map-run');
 const { inferGameFromLogs } = require('./game/identity');
-const { nextProfileTracking } = require('./game/profile-policy');
+const { nextProfileTracking, manualProfileForSession } = require('./game/profile-policy');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
 const clickthrough = require('./clickthrough');
@@ -138,6 +138,8 @@ let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
 let lastDetectedGame = '';
+let lastWatchStatus = null;
+let lastWatchSignature = '';
 let wasGameRunning = false;
 let manualProfileGame = null;
 let stopGameWatch = null;
@@ -335,6 +337,11 @@ function snapshot() {
     mini: mini.state(),
     platform: process.platform,
     poe2Matrix: POE2_MATRIX,
+    gameWatch: {
+      running: gameRunning,
+      detected: lastDetectedGame || '',
+      auto: settingsStore.get().gameProfileAuto !== false
+    },
     settings: settingsStore.get()
   };
 }
@@ -3212,13 +3219,25 @@ async function start() {
     regexPaste: (id) => pasteRegex(String(id || '')),
     regexHide: () => closeRegexPalette(),
     onSettingsChanged: (patch = {}) => {
-      if (patch && typeof patch === 'object' && Object.prototype.hasOwnProperty.call(patch, 'gameProfile')) {
+      const object = patch && typeof patch === 'object';
+      const autoPatch = object && Object.prototype.hasOwnProperty.call(patch, 'gameProfileAuto');
+      const profilePatch = object && Object.prototype.hasOwnProperty.call(patch, 'gameProfile');
+      if (autoPatch || profilePatch) {
+        const auto = settingsStore.get().gameProfileAuto !== false;
+        if (autoPatch && auto) {
+          // Automatic mode: adopt the currently detected game right away.
+          manualProfileGame = null;
+          const target = gameRunning
+            ? lastDetectedGame || (lastWatchStatus ? inferGameFromRunningLogs(lastWatchStatus) : '')
+            : '';
+          if (target) adoptDetectedGame(target);
+        } else {
+          // A deliberate profile choice disables automatic switching (renderer
+          // sends gameProfileAuto:false) or, for a bare profile patch, holds for
+          // this game session.
+          manualProfileGame = settingsStore.get().gameProfile;
+        }
         const selected = settingsStore.get().gameProfile;
-        // A deliberate Settings choice must hold for this game session instead
-        // of being overwritten by another focus-driven detection event.
-        // Hold this choice through the next game launch as well; it clears
-        // when the game exits so the following session auto-detects again.
-        manualProfileGame = selected;
         try {
           const logPath = settingsStore.probeLogPaths(selected);
           if (logPath && settingsStore.get().clientLogPath !== logPath) {
@@ -3228,7 +3247,14 @@ async function start() {
         } catch {
           /* log discovery is best effort */
         }
-        writeHotkeyDebug({ event: 'game-profile-manual', game: selected, running: gameRunning });
+        writeHotkeyDebug({
+          event: auto ? 'game-profile-auto-mode' : 'game-profile-manual',
+          game: selected,
+          auto,
+          running: gameRunning
+        });
+        lastWatchSignature = '';
+        broadcast();
       }
       registerHotkeys();
       campaignService?.restartIfNeeded();
@@ -3315,21 +3341,37 @@ async function start() {
         overlay.setPassive();
       }
       applyMiniSurfaces();
+      lastWatchStatus = status;
       const logInferredGame =
         !status.game && status.running ? inferGameFromRunningLogs(status) : '';
       const detectedGame = status.game || logInferredGame;
+      const manualProfile = manualProfileForSession({
+        gameProfileAuto: settingsStore.get().gameProfileAuto,
+        gameProfile: settingsStore.get().gameProfile,
+        sessionManual: manualProfileGame
+      });
       const tracking = nextProfileTracking({
         running: status.running,
         detectedGame,
         lastDetectedGame,
         wasRunning: wasGameRunning,
-        manualProfile: manualProfileGame
+        manualProfile
       });
       if (tracking.adopt && detectedGame) adoptDetectedGame(detectedGame);
       if (detectedGame) ensureGameLogPath(detectedGame, status.gamePath);
       lastDetectedGame = tracking.lastDetectedGame;
       wasGameRunning = tracking.wasRunning;
       manualProfileGame = tracking.manualProfile;
+      const watchSignature = [
+        Number(status.running),
+        detectedGame,
+        settingsStore.get().gameProfile,
+        String(settingsStore.get().gameProfileAuto !== false)
+      ].join('|');
+      if (watchSignature !== lastWatchSignature) {
+        lastWatchSignature = watchSignature;
+        broadcast();
+      }
       if (overlayHostEnabled && !overlay.isAttached()) {
         const title = findOverlayTitle(detectedGame);
         if (title) attachOverlay(title);

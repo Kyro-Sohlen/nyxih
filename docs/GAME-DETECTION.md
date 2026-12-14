@@ -1,6 +1,6 @@
 # Running-game detection and profile switching
 
-**Fixed in:** 0.99.2 (2026-12-14)
+**Fixed in:** 0.99.2, refined with Automatic/manual profile modes in 0.99.3 (2026-12-14)
 
 ## The report
 
@@ -41,7 +41,7 @@ The underlying detection flaw was older:
 3. **PoE 1 default.** A brand-new profile defaulted to `poe1` even when only
    PoE 2 was installed or its Client.txt was the only recent log.
 
-## Detection order in 0.99.2
+## Detection order (0.99.2–0.99.3)
 
 1. **Install path / command line** — `Path of Exile 2` / `PathOfExile2` means
    PoE 2; the spaced `Path of Exile` folder (not followed by `2`) means PoE 1.
@@ -61,15 +61,28 @@ The underlying detection flaw was older:
    - PoE 1 writes `You have entered ...` and area IDs such as `1_1_2`.
    Content decides the game; the most recently modified log wins; a near tie
    stays unknown instead of guessing.
-5. **Profile policy** — auto-adopt only when the detected game changes or a game
-   session starts. A Settings choice is a manual override for the current game
-   session (even if detection disagrees); it clears when the game exits, so the
-   next launch auto-detects again.
+5. **Profile policy — Automatic vs manual:**
+   - **Automatic** (default) follows the running game and auto-adopts on game
+     start or detected-game change. Focus/hwnd changes re-reporting the same
+     game never re-adopt it.
+   - Choosing **Path of Exile 1** or **Path of Exile 2** in Settings switches to
+     manual. That choice is persisted (`gameProfileAuto: false`) and is **never
+     overwritten**, not on focus changes and not on later launches while the
+     game is running. This is the recommended mode when detection is unwanted.
+   - Choosing **Automatic** clears the override and immediately adopts the
+     currently detected game (or the next launch's detected game). The Settings
+     page shows the current running-game detection and whether auto is on.
 6. **First launch** — if only a PoE 2 Client.txt exists, the new profile starts
    on PoE 2 instead of PoE 1.
 
 The PowerShell helper now emits raw facts as JSON; classification happens in
-`src/main/game/identity.js` and is unit-tested. `src/main/game/profile-policy.js`
+`src/main/game/identity.js` and is unit-tested. It reads the running process's
+install directory through `.Path`, Win32 API `QueryFullProcessImageName`, then
+WMI `ExecutablePath`/`CommandLine`, and falls back to the window title and
+existing Client.txt. None of those require entering a new area: the install
+folder, window title and the log written on game start/login are available
+immediately, including in a hideout. `Client.txt` is only the fallback when the
+process path and title are both unavailable. `src/main/game/profile-policy.js`
 holds the auto-adopt/manual-override rules. Steam's install root is also read
 from the registry so libraries outside `C:` are found.
 
@@ -83,8 +96,8 @@ from the registry so libraries outside `C:` are found.
 {"event":"game-profile-manual","game":"poe2","running":true}
 ```
 
-If detection is still wrong on a machine, run this in PowerShell and keep the
-output:
+If detection is still wrong on a machine, switch the profile manually in
+Settings (it will stay), and run this in PowerShell to diagnose why:
 
 ```powershell
 Get-Process -Name 'PathOfExile*' | Select-Object Id, ProcessName, Path, MainWindowTitle | Format-List
@@ -106,6 +119,6 @@ fallback was used and whether a manual profile override was active.
   line/title for Steam and standalone PoE 2/PoE 1; browser-title rejection;
   focus/no-focus/ambiguity/capture samples.
 - `test/game-identity.test.mjs` — Client.txt markers, log recency, folder
-  fallback, first-launch default, auto-adopt/manual-override policy.
+  fallback, first-launch default, auto-adopt and persistent manual mode.
 - `test/poe2.test.mjs` — updated detection matrix.
-- `npm run test:matrix` 193/193; `npm run audit:overlay` 80/80.
+- `npm run test:matrix` 194/194; `npm run audit:overlay` 81/81.

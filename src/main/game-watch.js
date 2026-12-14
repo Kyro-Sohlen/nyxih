@@ -27,6 +27,20 @@ public class NyxihForeground {
   [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc p, IntPtr l);
   [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
+  [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr h, int flags, StringBuilder buffer, ref int size);
+  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+  public static string ImagePath(uint pid) {
+    IntPtr h = OpenProcess(0x1000, false, pid);
+    if (h == IntPtr.Zero) return "";
+    try {
+      var sb = new StringBuilder(1024);
+      int size = sb.Capacity;
+      return QueryFullProcessImageName(h, 0, sb, ref size) ? sb.ToString() : "";
+    } finally {
+      CloseHandle(h);
+    }
+  }
   public static string TitleForPid(uint target) {
     string best = "";
     EnumWindows((h, l) => {
@@ -49,6 +63,9 @@ function NyxihPath($proc) {
   if ($script:pathCache.ContainsKey($pidValue)) { return $script:pathCache[$pidValue] }
   $path = ''
   try { $path = [string]$proc.Path } catch { }
+  if (-not $path) {
+    try { $path = [NyxihForeground]::ImagePath([uint32]$pidValue) } catch { }
+  }
   if (-not $path) {
     try {
       $cim = Get-CimInstance Win32_Process -Filter "ProcessId=$pidValue" -ErrorAction Stop

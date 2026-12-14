@@ -20,6 +20,25 @@ function shouldAdoptDetectedGame({
   return detectedGame !== lastDetectedGame || !wasRunning;
 }
 
+/**
+ * Which manual override applies right now?
+ *  - Persistent manual mode (Settings: PoE 1/PoE 2, gameProfileAuto=false)
+ *    always wins, across launches.
+ *  - A session override is also possible for a profile patch made without
+ *    switching auto mode; it lasts until the game exits.
+ */
+function manualProfileForSession({
+  gameProfileAuto = true,
+  gameProfile = '',
+  sessionManual = null
+} = {}) {
+  if (gameProfileAuto === false && (gameProfile === 'poe1' || gameProfile === 'poe2')) {
+    return gameProfile;
+  }
+  if (sessionManual === 'poe1' || sessionManual === 'poe2') return sessionManual;
+  return null;
+}
+
 function nextProfileTracking({
   running = false,
   detectedGame = '',
@@ -31,11 +50,11 @@ function nextProfileTracking({
     return { lastDetectedGame: '', wasRunning: false, manualProfile: null, adopt: false };
   }
   return {
-    lastDetectedGame: detectedGame || lastDetectedGame,
+    lastDetectedGame: detectedGame,
     wasRunning: true,
     manualProfile,
     adopt: shouldAdoptDetectedGame({ detectedGame, lastDetectedGame, wasRunning, manualProfile })
   };
 }
 
-module.exports = { shouldAdoptDetectedGame, nextProfileTracking };
+module.exports = { shouldAdoptDetectedGame, manualProfileForSession, nextProfileTracking };

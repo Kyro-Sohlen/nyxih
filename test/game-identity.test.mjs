@@ -11,7 +11,11 @@ const {
   inferGameFromLogs,
   defaultGameProfileForLogs
 } = require('../src/main/game/identity.js');
-const { shouldAdoptDetectedGame, nextProfileTracking } = require('../src/main/game/profile-policy.js');
+const {
+  shouldAdoptDetectedGame,
+  manualProfileForSession,
+  nextProfileTracking
+} = require('../src/main/game/profile-policy.js');
 
 const POE1_LOG = [
   '2026/12/14 20:00:00 1 [DEBUG Client 1] Generating level 10 area "1_1_2" with seed 1',
@@ -141,6 +145,51 @@ test('auto-adopt runs on start/change, but a manual profile choice holds for the
     lastDetectedGame: tracking.lastDetectedGame,
     wasRunning: tracking.wasRunning,
     manualProfile: tracking.manualProfile
+  });
+  assert.equal(tracking.adopt, true);
+});
+
+test('persistent manual mode survives game restarts until Automatic is chosen', () => {
+  assert.equal(manualProfileForSession({ gameProfileAuto: false, gameProfile: 'poe2' }), 'poe2');
+  assert.equal(manualProfileForSession({ gameProfileAuto: true, gameProfile: 'poe2' }), null);
+  assert.equal(
+    manualProfileForSession({ gameProfileAuto: true, gameProfile: 'poe2', sessionManual: 'poe1' }),
+    'poe1'
+  );
+
+  // Manual PoE2 selection: game exits, next launch still must not auto-adopt.
+  let tracking = nextProfileTracking({
+    running: false,
+    detectedGame: '',
+    lastDetectedGame: 'poe1',
+    wasRunning: true,
+    manualProfile: 'poe2'
+  });
+  assert.equal(tracking.manualProfile, null);
+  const persistentManual = manualProfileForSession({
+    gameProfileAuto: false,
+    gameProfile: 'poe2',
+    sessionManual: tracking.manualProfile
+  });
+  assert.equal(persistentManual, 'poe2');
+  tracking = nextProfileTracking({
+    running: true,
+    detectedGame: 'poe1',
+    lastDetectedGame: tracking.lastDetectedGame,
+    wasRunning: tracking.wasRunning,
+    manualProfile: persistentManual
+  });
+  assert.equal(tracking.adopt, false);
+
+  // Choosing Automatic clears the persistent override and adopts detection.
+  const autoManual = manualProfileForSession({ gameProfileAuto: true, gameProfile: 'poe2' });
+  assert.equal(autoManual, null);
+  tracking = nextProfileTracking({
+    running: true,
+    detectedGame: 'poe1',
+    lastDetectedGame: '',
+    wasRunning: true,
+    manualProfile: autoManual
   });
   assert.equal(tracking.adopt, true);
 });

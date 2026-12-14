@@ -17,6 +17,9 @@ const { defaultGameProfileForLogs } = require('./game/identity');
 
 const DEFAULTS = {
   gameProfile: 'poe1',
+  // Automatic profile follows the running game; choosing PoE 1/PoE 2 in
+  // Settings turns this off so the user's choice is never overwritten.
+  gameProfileAuto: true,
   clientLogPath: '',
   libraryPath: '',
   hotkeys: {
@@ -124,6 +127,7 @@ function sanitize(patch) {
   if (!patch || typeof patch !== 'object') return clean;
 
   if (GAMES.has(patch.gameProfile)) clean.gameProfile = patch.gameProfile;
+  if (typeof patch.gameProfileAuto === 'boolean') clean.gameProfileAuto = patch.gameProfileAuto;
 
   if (typeof patch.clientLogPath === 'string' && patch.clientLogPath.length <= 4096) {
     clean.clientLogPath = patch.clientLogPath;

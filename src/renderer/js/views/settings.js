@@ -50,6 +50,14 @@ export function render(ctx) {
   const { state } = ctx;
   const settings = state.settings;
   const failures = state.hotkeyFailures || [];
+  const autoProfile = settings.gameProfileAuto !== false;
+  const watch = state.gameWatch || {};
+  let detectText = 'No Path of Exile client detected.';
+  if (watch.running) {
+    if (watch.detected === 'poe2') detectText = 'Running game: Path of Exile 2.';
+    else if (watch.detected === 'poe1') detectText = 'Running game: Path of Exile 1.';
+    else detectText = 'A Path of Exile client is running, but its game could not be identified; choose a profile manually.';
+  }
 
   const about = `
     <div class="about">
@@ -67,13 +75,16 @@ export function render(ctx) {
       <section class="card">
         <div class="card-head"><span class="eyebrow">Game profile</span></div>
         <div class="segmented" role="tablist" aria-label="Game profile">
-          <button class="seg" role="tab" data-game="poe1" aria-selected="${settings.gameProfile === 'poe1'}">Path of Exile 1</button>
-          <button class="seg" role="tab" data-game="poe2" aria-selected="${settings.gameProfile === 'poe2'}">Path of Exile 2</button>
+          <button class="seg" role="tab" data-game="auto" aria-selected="${autoProfile}">Automatic</button>
+          <button class="seg" role="tab" data-game="poe1" aria-selected="${!autoProfile && settings.gameProfile === 'poe1'}">Path of Exile 1</button>
+          <button class="seg" role="tab" data-game="poe2" aria-selected="${!autoProfile && settings.gameProfile === 'poe2'}">Path of Exile 2</button>
         </div>
+        <p class="small" id="game-detect" style="margin:9px 0 0">${esc(detectText)}</p>
         <p class="muted small" style="margin:8px 0 0">
-          Profile switches campaign data and the trade endpoint (PoE 2 uses <span class="mono">/api/trade2</span>).
-          Nyxih auto-detects the running game from its window and Client.txt; choosing a profile here holds
-          until the game exits, then the next launch auto-detects again.
+          <strong>Automatic</strong> follows the running game's install folder, window title and Client.txt
+          (PoE 2 uses <span class="mono">/api/trade2</span>). Choosing Path of Exile 1 or 2 switches to
+          manual — Nyxih will not overwrite that choice. Choose <strong>Automatic</strong> to follow the
+          running game again.
         </p>
       </section>
 
