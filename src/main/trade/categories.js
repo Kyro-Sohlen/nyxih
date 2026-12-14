@@ -109,6 +109,8 @@ const POE2_CATEGORY_BY_CLASS = {
   Talismans: 'weapon.talisman',
   Bows: 'weapon.bow',
   Crossbows: 'weapon.crossbow',
+  Traps: 'weapon.trap',
+  Trap: 'weapon.trap',
   Wands: 'weapon.wand',
   Sceptres: 'weapon.sceptre',
   Staves: 'weapon.staff',
@@ -154,7 +156,7 @@ const POE2_EQUIPMENT = new Set([
   'Claws', 'Daggers', 'One Hand Swords', 'One Hand Axes', 'One Hand Maces',
   'Spears', 'Flails', 'Two Hand Swords', 'Two Hand Axes', 'Two Hand Maces',
   'Quarterstaves', 'Talismans', 'Bows', 'Crossbows', 'Wands', 'Sceptres',
-  'Staves', 'Fishing Rods', 'Helmets', 'Body Armours', 'Gloves', 'Boots',
+  'Staves', 'Fishing Rods', 'Traps', 'Trap', 'Helmets', 'Body Armours', 'Gloves', 'Boots',
   'Quivers', 'Shields', 'Tower Shields', 'Crest Shields', 'Targes', 'Foci', 'Bucklers'
 ]);
 

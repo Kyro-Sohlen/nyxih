@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.95.2 - 2026-12-14 - trap price checks + lens drag
+
+- PoE2 Traps now map to the official `weapon.trap` category and are priced as weapons instead of returning unsupported-base.
+- S lens drag now uses renderer pointer capture and IPC; verified moving the installed lens without breaking its click.
+- Guide click-through uses one cached window-level toggle with no forwarded mousemoves, so the game/desktop cursor no longer flickers; the redundant drag grip is gone.
 ## 0.95.1 - 2026-12-14 - lens drag and guide cursor fixes
 
 - S lens dragging now lives in the renderer with pointer capture and IPC; it no longer depends on the game/global hook delivering mouse-move events.
@@ -2103,6 +2108,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

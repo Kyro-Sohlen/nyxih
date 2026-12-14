@@ -1194,6 +1194,7 @@ function archetypeFor(item) {
   if (/flask/.test(klass)) return 'flask';
   if (/quiver/.test(klass) || /quiver/.test(base)) return 'quiver';
   if (/ring|amulet|belt/.test(klass)) return 'jewellery';
+  if (/trap/.test(klass)) return 'weapon';
   if (/shield/.test(klass) || /shield/.test(base)) return 'shield';
   if (
     /boots|gloves|helmet|armour|body|robe|garb|vest|coat|plate|scale|mail|leather|silk|hunter|assassin|sadist/.test(

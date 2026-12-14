@@ -229,6 +229,12 @@ check(
     read('src/renderer/js/search.js').includes('sarn-select-search'),
   'trade UI needs searchable dropdowns, stat badges and load-more'
 );
+check(
+  'PoE2 traps map to the official trade category',
+  read('src/main/trade/categories.js').includes("Traps: 'weapon.trap'") &&
+    read('src/main/trade/client.js').includes("if (/trap/.test(klass)) return 'weapon';"),
+  'Trap items were returning unsupported-base from the price checker'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
