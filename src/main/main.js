@@ -160,6 +160,7 @@ let nativeGameOwnerHwnd = '';
 let nativeOwnershipTimer = null;
 let overlayHostEnabled = false;
 const nativeOwnerWarnings = new Set();
+let keeperWindow = null;
 
 function windowHwndString(win) {
   try {
@@ -734,6 +735,7 @@ function placeGuideToggle() {
 }
 
 function showGuideToggle() {
+  ensureGuideToggleWindow();
   if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
   if (!gameRunning && !overlayVisible()) return;
   placeGuideToggle();
@@ -757,6 +759,7 @@ function toggleMiniGuide() {
 
 function revealLens(force = false) {
   if (captureSuspended) return;
+  ensureIconWindow();
   if (!force && (!gameRunning || !gameFocused) && !overlayVisible()) return;
   if (!overlay.debugState().hostVisible) overlay.showHost();
   if (!iconWindow || iconWindow.isDestroyed()) return;
@@ -815,6 +818,7 @@ function syncLensVisibility({ delayHide = 0 } = {}) {
 }
 
 function showCompanion() {
+  ensureCompanionWindow();
   if (!companionWindow || companionWindow.isDestroyed()) return;
   // Opening the panel on purpose must hand the mouse back, but it must NOT take the
   // foreground: activating a window over the game makes Windows drop out of the
@@ -920,6 +924,70 @@ function openNoteWindow(payload = {}) {
     applyNativeGameOwnership();
   });
   return noteWindow;
+}
+
+function ensureCompanionWindow() {
+  if (companionWindow && !companionWindow.isDestroyed()) return companionWindow;
+  companionWindow = createCompanionWindow({
+    preloadPath: PRELOAD,
+    settings: settingsStore.get(),
+    onBoundsChange: (bounds) => settingsStore.update({ window: bounds })
+  });
+  watchRenderer(companionWindow, 'companion');
+  for (const event of ['move', 'focus', 'show']) companionWindow.on(event, keepLensOnTop);
+  companionWindow.setIgnoreMouseEvents(clickThrough, { forward: true });
+  companionWindow.on('focus', () => applyNativeGameOwnership());
+  companionWindow.on('show', revealLens);
+  companionWindow.on('hide', revealLens);
+  companionWindow.on('closed', () => {
+    companionWindow = null;
+  });
+  return companionWindow;
+}
+
+function ensureIconWindow() {
+  if (iconWindow && !iconWindow.isDestroyed()) return iconWindow;
+  iconWindow = createIconWindow({
+    preloadPath: PRELOAD,
+    settings: settingsStore.get(),
+    autoShow: false,
+    onBoundsChange: (position) => settingsStore.update({ icon: position })
+  });
+  watchRenderer(iconWindow, 'icon');
+  iconWindow.on('show', repaintLens);
+  iconWindow.once('ready-to-show', () => {
+    if (gameRunning) revealLens(true);
+  });
+  iconWindow.on('closed', () => {
+    iconWindow = null;
+  });
+  return iconWindow;
+}
+
+function ensureGuideToggleWindow() {
+  if (guideToggleWindow && !guideToggleWindow.isDestroyed()) return guideToggleWindow;
+  const icon = ensureIconWindow();
+  const iconPos = icon && !icon.isDestroyed()
+    ? icon.getBounds()
+    : { x: 24, y: 24 };
+  guideToggleWindow = createGuideToggleWindow({
+    preloadPath: PRELOAD,
+    bounds: {
+      x: iconPos.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
+      y: iconPos.y + ICON_SIZE + GUIDE_TOGGLE_GAP
+    }
+  });
+  watchRenderer(guideToggleWindow, 'guide-toggle');
+  guideToggleWindow.on('closed', () => {
+    guideToggleWindow = null;
+  });
+  return guideToggleWindow;
+}
+
+function ensureCoreWindows() {
+  ensureCompanionWindow();
+  ensureIconWindow();
+  ensureGuideToggleWindow();
 }
 
 function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) return tasksWindow;
@@ -2742,23 +2810,19 @@ async function start() {
     mockPrice: SMOKE && !process.argv.includes('--live')
   });
 
-  companionWindow = createCompanionWindow({
-    preloadPath: PRELOAD,
-    settings: settingsStore.get(),
-    onBoundsChange: (bounds) => settingsStore.update({ window: bounds })
+  // Unowned keeper window: game-owned panels can be destroyed with the game
+  // window; this keeps Sarn's tray/hotkeys alive so the UI can be recreated on
+  // the next game launch.
+  keeperWindow = new BrowserWindow({
+    show: false,
+    width: 1,
+    height: 1,
+    skipTaskbar: true,
+    focusable: false,
+    webPreferences: { sandbox: true, contextIsolation: true }
   });
-  watchRenderer(companionWindow, 'companion');
-  for (const event of ['move', 'focus', 'show']) companionWindow.on(event, keepLensOnTop);
-  companionWindow.setIgnoreMouseEvents(clickThrough, { forward: true });
-  companionWindow.on('focus', () => {
-    applyNativeGameOwnership();
-  });
-  // The lens is the permanent way in: every panel transition re-asserts it.
-  companionWindow.on('show', revealLens);
-  companionWindow.on('hide', revealLens);
-  companionWindow.on('closed', () => {
-    companionWindow = null;
-  });
+  keeperWindow.loadURL('about:blank').catch(() => {});
+  ensureCompanionWindow();
 
   // Campaign tracking: Client.txt is watched for area/level lines, progress is per
   // character. Smoke runs do not tail the real log so screenshots stay deterministic.
@@ -2775,32 +2839,8 @@ async function start() {
     }
   });
   campaignService.start();
-  iconWindow = createIconWindow({
-    preloadPath: PRELOAD,
-    settings: settingsStore.get(),
-    autoShow: false,
-    onBoundsChange: (position) => settingsStore.update({ icon: position })
-  });
-  watchRenderer(iconWindow, 'icon');
-  iconWindow.on('show', repaintLens);
-  iconWindow.once('ready-to-show', () => {
-    if (gameRunning) revealLens(true);
-  });
-  iconWindow.on('closed', () => {
-    iconWindow = null;
-  });
-  const iconPos = iconWindow.getBounds();
-  guideToggleWindow = createGuideToggleWindow({
-    preloadPath: PRELOAD,
-    bounds: {
-      x: iconPos.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
-      y: iconPos.y + ICON_SIZE + GUIDE_TOGGLE_GAP
-    }
-  });
-  watchRenderer(guideToggleWindow, 'guide-toggle');
-  guideToggleWindow.on('closed', () => {
-    guideToggleWindow = null;
-  });
+  ensureIconWindow();
+  ensureGuideToggleWindow();
   if (gameRunning) {
     placeGuideToggle();
     if (iconWindow.isVisible()) showGuideToggle();
@@ -2811,6 +2851,7 @@ async function start() {
       gameRunning = status.running;
       gameFocused = status.focused;
       captureFrontActive = Boolean(status.capture);
+      if (status.running) ensureCoreWindows();
       if (status.hwnd) {
         nativeGameOwnerHwnd = String(status.hwnd);
         overlay.setGameOwner(status.hwnd);
@@ -3129,6 +3170,7 @@ async function runSmoke() {
     await wait(350);
     const panelReopened = companionWindow.isVisible();
     const panelTopmost = companionWindow.isAlwaysOnTop();
+    const panelOwnershipModelOk = !panelTopmost;
     const lensVisibleWithPanel = iconWindow.isVisible();
     const panelStaysInactive = !companionWindow.isFocused();
     hideCompanion();
@@ -3168,6 +3210,7 @@ async function runSmoke() {
       panelHiddenByButton,
       panelReopened,
       panelTopmost,
+      panelOwnershipModelOk,
       panelStaysInactive,
       homeReady,
       tasksShown,
@@ -3199,7 +3242,7 @@ async function runSmoke() {
     if (!panelStaysInactive) throw new Error('opening the panel stole focus from the game');
     if (!panelHiddenByButton) throw new Error('hide button did not hide the panel');
     if (!panelReopened) throw new Error('panel did not reopen after Hide overlay');
-    if (!panelTopmost) throw new Error('panel is not always-on-top after reopening');
+    if (!panelOwnershipModelOk) throw new Error('native panel is still globally topmost');
     if (!homeReady) throw new Error('companion home did not render');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
@@ -3233,7 +3276,12 @@ if (!app.requestSingleInstanceLock()) {
     showCompanion();
   });
 
-  app.on('window-all-closed', () => app.quit());
+  app.on('window-all-closed', () => {
+    // Game-owned panels are destroyed with the game window. The keeper window
+    // keeps the tray/hotkeys alive so they can be recreated on the next launch.
+    if (keeperWindow && !keeperWindow.isDestroyed()) return;
+    app.quit();
+  });
   app.on('will-quit', () => {
     globalShortcut.unregisterAll();
     stopInput();

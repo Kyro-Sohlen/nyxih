@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.94.8 - 2026-12-14 - survive game exit
+
+- Game-owned panels are destroyed with the game window by Windows; added an unowned keeper window so tray/hotkeys survive and the lens/guide/Companion are recreated on the next game launch.
+- Smoke now asserts native panels are not globally topmost.
+
 ## 0.94.7 - 2026-12-14 - native window audit fixes
 
 - Native panels never assert topmost; game ownership is verified and cleared even before a game HWND exists.
@@ -2077,6 +2082,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
