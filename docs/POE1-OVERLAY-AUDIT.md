@@ -391,6 +391,10 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   active (except campaign review), matching pre-0.98.6 behaviour. The timer
   window is focusable and explicitly accepts mouse events so its buttons work;
   `showInactive()` still avoids stealing focus on auto-open.
+- **Guide toggle (0.98.9):** `toggleMiniGuide()` now turns `guideOn` back on
+  and shows the guide whenever the guide is off, including while a map is
+  active. Previously, if the guide had been switched off and `lastMapActive`
+  was set, the toggle only flipped `mapTimerDismissed` and nothing appeared.
 - **Game pool selection (0.98.7):** the active profile is set only by the
   running game (`game-watch` → `adoptDetectedGame`) or the user's Settings;
   `ipc.js` prices with `settings.gameProfile` and its league. No item base,
@@ -445,7 +449,7 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (76 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (77 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
   `npm run test:matrix` (173 tests), overlay smoke.
 

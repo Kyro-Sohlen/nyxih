@@ -646,6 +646,15 @@ check(
   'hideout must show only Home sweet home, maps only You are mapping, campaign only objectives; no leveling/area reminders in the pinned guide; mini timer clicks work'
 );
 check(
+  'the guide toggle always reopens a hidden guide, including while a map is active',
+  read('src/main/main.js').includes('function toggleMiniGuide()') &&
+    read('src/main/main.js').includes('if (!state.guideOn)') &&
+    read('src/main/main.js').includes('mini.setGuide(true)') &&
+    read('src/main/main.js').includes('if (lastMapActive && state.mapTimer) mapTimerDismissed = true') &&
+    read('src/main/main.js').includes('mini.setGuide(false)'),
+  'clicking the guide toggle when guideOn is false must enable and show the guide instead of only toggling map-timer dismissal'
+);
+check(
   'PoE2 1.0 item pool, unique coverage and trade mapping are rebuilt from 1.0 data',
   (() => {
     const manifest = JSON.parse(read('data/poe2/db/build-manifest.json'));

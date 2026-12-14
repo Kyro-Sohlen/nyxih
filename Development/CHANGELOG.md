@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.98.9 - 2026-12-14 - guide toggle reopens a hidden guide
+
+- **Guide toggle fix.** `toggleMiniGuide()` used to toggle `mapTimerDismissed`
+  whenever `lastMapActive` was set, even when the guide itself was switched
+  off (`guideOn=false`). In that state the toggle and guide window appeared to
+  do nothing (taskbar flash only). It now always sets `guideOn=true` and shows
+  the guide when the guide is off, dismissing map mode if needed; only a
+  visible guide in a map toggles between guide and timer.
+- **Guide behaviour unchanged from 0.98.8:** hideout = *Home sweet home*,
+  map = *You are mapping*, campaign = objectives only, no area tips/campaign
+  reminders, guide hidden while the map timer runs.
+- Restored the local guide state that had `guideOn=false` and click-through
+  enabled, so the guide is visible and clickable again after updating.
+- Tests: 173/173; overlay audit 77/77.
+
 ## 0.98.8 - 2026-12-14 - restore original pinned guide; keep PoE1 map/timer fix
 
 - **Pinned guide restored to its original objectives-only behaviour.** Removed
@@ -2386,7 +2401,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

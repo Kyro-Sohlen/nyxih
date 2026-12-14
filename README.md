@@ -58,7 +58,7 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.98.8
+## Status: 0.98.9
 
 - **Path of Exile 2 1.0 support:** the item/modifier/unique pool was rebuilt for
   Conquerors of Wraeclast (1.0 uniques incl. Aegis Aurora, 1.0 wand/staff/focus
@@ -71,7 +71,8 @@ whether a newer version exists, downloads it in the background, and offers
   suffix and characters whose level predates the install are now recognised,
   so map entry starts the timer instead of falling back to "No known side
   objective"; the guide hides while the map timer runs as before. The mini
-  timer is clickable.
+  timer is clickable. Clicking the guide toggle always reopens a guide that was
+  switched off, including while a map is active.
 - **Two separate games, two separate pools:** PoE1 and PoE2 databases never
   share a profile; the active pool comes only from the running game (or the
   Settings profile), never from an item's base or mod text.
@@ -192,7 +193,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

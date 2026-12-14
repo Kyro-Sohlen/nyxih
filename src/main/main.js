@@ -954,12 +954,22 @@ function hideGuideToggle() {
 }
 
 function toggleMiniGuide() {
-  if (lastMapActive && mini.state().mapTimer) {
+  const state = mini.state();
+  // If the guide is off, the toggle must always bring it back. In a map the
+  // normal branch below only toggles the timer/guide dismissal, which left a
+  // disabled guide impossible to reopen while `lastMapActive` was set.
+  if (!state.guideOn) {
+    mini.setGuide(true);
+    if (lastMapActive && state.mapTimer) mapTimerDismissed = true;
+    applyMiniSurfaces();
+    return;
+  }
+  if (lastMapActive && state.mapTimer) {
     mapTimerDismissed = !mapTimerDismissed;
     applyMiniSurfaces();
     return;
   }
-  mini.setGuide(!mini.state().guideOn);
+  mini.setGuide(false);
   applyMiniSurfaces();
 }
 
