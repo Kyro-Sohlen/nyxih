@@ -34,8 +34,12 @@ test('recognises a PoE2 unique and keeps base implicits separate', () => {
   assert.equal(recognition.base?.name, 'Ruby Ring');
   assert.equal(recognition.selectedUnique?.name, 'Blistering Bond');
   assert.equal(recognition.stats[0].classification.domain, 'base_implicit');
+  assert.equal(recognition.stats[1].classification.origin, 'ModItem');
+  assert.equal(recognition.stats[1].classification.domain, 'explicit_prefix');
   assert.equal(recognition.stats[2].classification.domain, 'explicit_suffix');
+  assert.equal(recognition.stats[2].classification.origin, 'ModItem');
   assert.equal(recognition.stats[3].classification.domain, 'explicit_suffix');
+  assert.equal(recognition.stats[3].classification.origin, 'ModItem');
 });
 
 test('recognises a PoE2 unique by its complete modifier set', () => {

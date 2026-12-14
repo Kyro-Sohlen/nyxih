@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.80.52 (2026-12-11)
+**Status:** current as of 0.99.0 (2026-12-14)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -13,10 +13,22 @@
 - Reads the game's `Client.txt` on **Refresh** / the refresh hotkey, never game memory or game files.
 - Shows the current **area**, **act**, **town/hideout/map** state, and the next area.
 - **PoE1:** campaign objectives, quest guidance, per-character progress.
-- **PoE2:** all six 1.0 acts and area names; Acts 1–4 have community-derived guidance; Acts 5–6 currently have names only, with no invented objectives or rewards.
+- **PoE2:** all six 1.0 acts and 106 zones have guide steps (Acts 1–3 previous
+  content + verified Act 4–6 corrections incl. The Ziggurat Refuge epilogue).
 - Town areas show a generic vendors/stash/waypoint message instead of quest guidance.
 - Area guide is **informational, not a completion tracker**.
-- Mini task panel can be pinned beside the lens and follows the same current-area logic as the full companion.
+- **Nyxih Helper** is the pinned guide window. It shows only when the current
+  area has info (campaign guide steps, hideout *Home sweet home*, town note);
+  maps, unknown areas and areas without info show no Helper panel. It is
+  independent of the Stopwatch and never hides because a timer is running.
+- **Stopwatch** is a separate Companion page: panel toggle, start-new timers,
+  categories, saved timers, pause/resume/stop/save, and optional *Auto-start
+  map runs*. Auto-start only fires for a positively identified map area while
+  the panel is on, auto-start is enabled and no timer is running; unknown/new
+  maps never auto-start and a manual timer is never replaced.
+- **Area recognition:** the `Generating` area ID is paired with the entry line
+  and looked up in `data/area-index/<game>.json`, resolving campaign/map/hideout
+  name collisions without level or name-suffix heuristics.
 
 ### Price checker
 
@@ -53,7 +65,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - **Lens (S icon):** always-available entry point; remembers position.
 - **Companion:** remembers position and size.
-- **Mini task panel:** remembers position.
+- **Nyxih Helper:** remembers position; appears only for areas with info.
+- **Stopwatch:** Companion page for timers, panel and map auto-start.
 - **Price popup:** remembers position; first open appears at the cursor.
 - **Regex palette:** small always-on-top list of saved regex names; remembers position; click a name to paste it into the game search field.
 - **Note editor:** remembers position and size.

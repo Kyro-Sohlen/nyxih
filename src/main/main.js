@@ -15,7 +15,7 @@ const { loadStats } = require('./trade/stats');
 const { loadItems } = require('./trade/items-data');
 const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
-const { isMapZone } = require('./game/map-zone');
+const { isConfirmedMapArea, canAutoStartMapRun } = require('./game/map-run');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
 const clickthrough = require('./clickthrough');
@@ -153,8 +153,6 @@ let lastTasksStateJson = null;
 let lastMapActive = false;
 let lastMapZone = null;
 let mapTimerRun = false;
-let mapTimerWasAutoShown = false;
-let mapTimerDismissed = false;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
@@ -954,22 +952,9 @@ function hideGuideToggle() {
 }
 
 function toggleMiniGuide() {
-  const state = mini.state();
-  // If the guide is off, the toggle must always bring it back. In a map the
-  // normal branch below only toggles the timer/guide dismissal, which left a
-  // disabled guide impossible to reopen while `lastMapActive` was set.
-  if (!state.guideOn) {
-    mini.setGuide(true);
-    if (lastMapActive && state.mapTimer) mapTimerDismissed = true;
-    applyMiniSurfaces();
-    return;
-  }
-  if (lastMapActive && state.mapTimer) {
-    mapTimerDismissed = !mapTimerDismissed;
-    applyMiniSurfaces();
-    return;
-  }
-  mini.setGuide(false);
+  // Helper and Stopwatch are separate: the guide toggle only controls the
+  // Helper's enabled state; map visibility is decided by area information.
+  mini.setGuide(!mini.state().guideOn);
   applyMiniSurfaces();
 }
 
@@ -1479,73 +1464,86 @@ function miniPanelActive() {
 }
 
 function endMapRun() {
-  if (mapTimerRun && mini.state().status === 'running') mini.saveRun();
+  if (mapTimerRun) {
+    const state = mini.state();
+    if ((state.status === 'running' || state.status === 'paused') && state.elapsedMs > 0) mini.saveRun();
+  }
   mapTimerRun = false;
-  if (mapTimerWasAutoShown && mini.state().timerOn) mini.setTimer(false);
-  mapTimerWasAutoShown = false;
 }
 
-/** Switch the pinned guide to a map timer and start/save runs with map entry. */
+/** Start the optional Stopwatch map run on a positively identified map entry. */
+function maybeAutoStartMapRun() {
+  if (!lastMapActive) return;
+  const campaignState = campaignService?.state?.();
+  if (
+    !canAutoStartMapRun({
+      campaignState,
+      gameRunning,
+      miniState: mini.state(),
+      mapTimerRun
+    })
+  ) {
+    return;
+  }
+  mapTimerRun = true;
+  mini.startNew({ presetId: 'maps', panel: true, name: lastMapZone || undefined });
+}
+
+/**
+ * Stopwatch map auto-start is deliberately conservative: it only fires for an
+ * area ID classified as a map by data/area-index (never for the unknown
+ * fallback), only when the Stopwatch panel is on and auto-start is enabled,
+ * and never replaces a manually started timer. Helper visibility is unrelated.
+ */
 function applyCampaignMapMode(campaignState) {
   // The campaign service has not primed this profile's log yet. Its state can
   // still describe the previous session; never start a map run from that.
   if (!campaignState?.ok || campaignState.primed === false) {
-    if (lastMapActive || mapTimerRun || mapTimerWasAutoShown) {
+    if (lastMapActive || mapTimerRun) {
       endMapRun();
       lastMapActive = false;
       lastMapZone = null;
-      mapTimerDismissed = false;
-      applyMiniSurfaces();
     }
-    return;
-  }
-
-  const nowMap = Boolean(
-    gameRunning &&
-      (typeof campaignState.isMap === 'boolean'
-        ? campaignState.isMap
-        : isMapZone(campaignState, campaignState.game || settingsStore.get().gameProfile))
-  );
-  const zoneName = nowMap ? String(campaignState?.zone?.name || '') : '';
-  const previous = lastMapActive;
-  const previousZone = lastMapZone;
-  const newMap = nowMap && (!previous || zoneName !== previousZone);
-  if (!nowMap && !previous) return;
-  lastMapActive = nowMap;
-  lastMapZone = nowMap ? zoneName : null;
-  const state = mini.state();
-  if (!state.mapTimer) {
-    endMapRun();
     applyMiniSurfaces();
     return;
   }
+
+  const confirmedMap = isConfirmedMapArea(campaignState, gameRunning);
+  const nowMap = confirmedMap;
+  const zoneName = nowMap ? String(campaignState?.zone?.name || '') : '';
+  const previous = lastMapActive;
+  if (!nowMap && !previous) {
+    applyMiniSurfaces();
+    return;
+  }
+  lastMapActive = nowMap;
+  lastMapZone = nowMap ? zoneName : null;
+  const state = mini.state();
   if (nowMap) {
-    if (!newMap) return;
-    mapTimerDismissed = false;
-    if (!state.timerOn) mapTimerWasAutoShown = true;
-    if (state.mapTimerAutoStart) {
-      if (state.status === 'running' || state.status === 'paused') endMapRun();
-      mini.startNew({ presetId: 'maps', panel: true, name: zoneName });
+    // Only a non-map -> map transition starts a run. Moving between map areas
+    // (map side areas, boss arenas) must not restart the run.
+    if (
+      !previous &&
+      canAutoStartMapRun({
+        campaignState,
+        gameRunning,
+        miniState: state,
+        mapTimerRun
+      })
+    ) {
       mapTimerRun = true;
-    } else {
-      if (!state.timerOn) mini.setTimer(true);
-      if (state.status === 'running') mapTimerRun = true;
+      mini.startNew({ presetId: 'maps', panel: true, name: zoneName });
     }
   } else if (previous) {
     endMapRun();
-    mapTimerDismissed = false;
   }
   applyMiniSurfaces();
 }
 
-/** Apply the two independent Mini surfaces without touching the lens. */
+/** Apply the two independent surfaces without touching the lens. */
 function applyMiniSurfaces() {
   const state = mini.state();
-  // Pinned guide/timer surfaces belong to the game session, not to a single
-  // foreground transition. Once enabled they stay until the user closes them,
-  // even while the game briefly loses focus (alt-tab, stash, loading blips).
   const active = gameRunning;
-  const mapMode = lastMapActive && state.mapTimer && !mapTimerDismissed;
   const review = campaignService?.state?.();
   const reviewPending = Boolean(
     review?.ok &&
@@ -1554,12 +1552,17 @@ function applyMiniSurfaces() {
       Array.isArray(review.permanentMisses) &&
       review.permanentMisses.length
   );
-  if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
+  // Helper is a guide: it appears only when the current area has information
+  // (campaign steps, hideout/town state) or a campaign review is pending.
+  // Maps and unknown areas with no guide info show no Helper panel.
+  const helperInfo = Boolean(review?.ok && review.hasInfo);
+  if (state.guideOn && active && (helperInfo || reviewPending)) showTasks();
   else hideTasks();
   // Default: normal interactive window, matching PoE Overlay's guide. Optional
   // setting: one cached window-level click-through toggle.
   applyTasksClickThrough(state.tasksClickThrough);
-  if ((mapMode || state.timerOn) && active) showTimer();
+  // Stopwatch panel is its own user-controlled surface, independent of Helper.
+  if (state.timerOn && active) showTimer();
   else hideTimer();
   pushMiniState();
 }
@@ -2716,28 +2719,6 @@ function startCursorPoll() {
 async function start() {
   app.setAppUserModelId('net.nyxih.overlay');
   mini.on('change', () => {
-    const state = mini.state();
-    if (lastMapActive && state.mapTimer) {
-      // Closing the timer during a map hides it until the next map, instead
-      // of applyMiniSurfaces() instantly forcing it back on.
-      if (!state.timerOn && !mapTimerDismissed) mapTimerDismissed = true;
-      else if (state.timerOn && mapTimerDismissed) mapTimerDismissed = false;
-      if (state.status === 'running' && !mapTimerRun) mapTimerRun = true;
-    } else if (!state.mapTimer && lastMapActive && (mapTimerRun || mapTimerWasAutoShown)) {
-      endMapRun();
-    }
-    if (
-      state.mapTimer &&
-      lastMapActive &&
-      !mapTimerRun &&
-      state.mapTimerAutoStart &&
-      state.status !== 'running' &&
-      !mapTimerDismissed
-    ) {
-      if (!state.timerOn) mapTimerWasAutoShown = true;
-      mapTimerRun = true;
-      mini.startNew({ presetId: 'maps', panel: true, name: lastMapZone || undefined });
-    }
     applyMiniSurfaces();
     broadcast();
   });
@@ -3072,7 +3053,13 @@ async function start() {
         // cursor poll can arm body passthrough on the next move.
         setImmediate(() => overlay.setPassive());
       }
-      return result;
+      // Enabling the Stopwatch panel or auto-start while already in a
+      // confirmed map starts the map run immediately (same conditions as
+      // map entry).
+      if (payload?.action === 'timer' || payload?.action === 'map-timer-autostart') {
+        maybeAutoStartMapRun();
+      }
+      return result && typeof result === 'object' ? { ...result, state: mini.state() } : result;
     },
     openMini: () => {
       showCompanion();
@@ -3335,6 +3322,8 @@ async function runSmoke() {
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let priceListings = false;
   let homeReady = false;
+  let helperPageOk = false;
+  let stopwatchPageOk = false;
   let tasksShown = false;
   let taskToggleWorks = false;
   let guideLensOverlapResolved = false;
@@ -3389,6 +3378,20 @@ async function runSmoke() {
     homeReady = await companionWindow.webContents.executeJavaScript(
       "!!document.querySelector('#view-feed .guide-area-card')"
     );
+
+    // Helper and Stopwatch are separate pages: guide controls vs timer/panel.
+    await click(companionWindow, '[data-view="mini"]');
+    await wait(200);
+    helperPageOk = await companionWindow.webContents.executeJavaScript(
+      "!!document.querySelector('#view-mini #mini-guide-toggle') && !!document.querySelector('#view-mini #mini-click-through') && !!document.querySelector('#view-mini #mini-open-stopwatch') && !document.querySelector('#view-mini #mini-start-new')"
+    );
+    await click(companionWindow, '[data-view="stopwatch"]');
+    await wait(250);
+    stopwatchPageOk = await companionWindow.webContents.executeJavaScript(
+      "!!document.querySelector('#view-stopwatch #mini-timer-panel') && !!document.querySelector('#view-stopwatch #mini-map-timer-auto') && !!document.querySelector('#view-stopwatch #mini-start-new') && !!document.querySelector('#view-stopwatch #mini-categories-open') && !!document.querySelector('#view-stopwatch #mini-runs-open') && !document.querySelector('#view-stopwatch #mini-guide-toggle')"
+    );
+    await click(companionWindow, '[data-view="feed"]');
+    await wait(150);
 
     // Manual tick path: IPC toggle must round-trip and persist, then be undone.
     taskToggleWorks = await companionWindow.webContents.executeJavaScript(`(async () => {
@@ -3743,6 +3746,8 @@ async function runSmoke() {
       panelOwnershipModelOk,
       panelStaysInactive,
       homeReady,
+      helperPageOk,
+      stopwatchPageOk,
       tasksShown,
       taskToggleWorks,
       guideLensOverlapResolved,

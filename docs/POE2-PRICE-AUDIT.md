@@ -15,6 +15,13 @@ Line numbers below are from the baseline commit. A concurrent remediation was in
 the working tree while this audit ran (see Appendix A); that is reported separately and is
 not treated as evidence for the baseline failures.
 
+> **0.99.0 refresh addendum (2026-12-14).** The PoE2 data pool was refreshed to
+> PoB-PoE2 v0.26.0: 5,062 bases, 13,165 modifiers, 2,476 gems, 858 uniques,
+> 67/67 expected uniques. Prospero's Coins are supported via the type query
+> (the trade site has no Coin category); coin-only `ModAssassinCoin` templates
+> are excluded from ordinary equipment recognition. The 1.0.0b client data
+> re-export remains pending; see [POE2-DATA-REFRESH-2026-12-14.md](POE2-DATA-REFRESH-2026-12-14.md).
+
 ---
 
 ## Executive summary

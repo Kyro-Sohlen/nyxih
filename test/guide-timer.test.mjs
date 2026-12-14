@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { render as renderHelper } from '../src/renderer/js/views/mini.js';
+import { render as renderStopwatch } from '../src/renderer/js/views/stopwatch.js';
 
 const require = createRequire(import.meta.url);
 const { CampaignTracker } = require('../src/main/game/campaign-tracker.js');
@@ -70,8 +72,10 @@ test('live map zones expose the fields the pinned guide and timer consume', () =
 test('pinned guide shows area state only — no area tips or campaign reminders', () => {
   const tasksHtml = fs.readFileSync(new URL('../src/renderer/tasks.html', import.meta.url), 'utf8');
   assert.doesNotMatch(tasksHtml, /tasks-tips/);
+  assert.match(tasksHtml, /Nyxih Helper/);
   const tasks = fs.readFileSync(new URL('../src/renderer/js/tasks.js', import.meta.url), 'utf8');
   assert.match(tasks, /state\.isMap/);
+  assert.match(tasks, /zone\.isHideout/);
   assert.match(tasks, /Home sweet home\./);
   assert.match(tasks, /You are mapping\./);
   assert.match(tasks, /No known side objective/);
@@ -79,4 +83,31 @@ test('pinned guide shows area state only — no area tips or campaign reminders'
   const feed = fs.readFileSync(new URL('../src/renderer/js/views/feed.js', import.meta.url), 'utf8');
   assert.match(feed, /Campaign guidance is hidden here/);
   assert.doesNotMatch(feed, /mapTips/);
+});
+
+test('Helper and Stopwatch render separate controls', () => {
+  const state = {
+    guideOn: true,
+    timerOn: true,
+    mapTimerAutoStart: true,
+    tasksClickThrough: false,
+    status: 'idle',
+    elapsedMs: 0,
+    activePresetId: 'maps',
+    presets: [{ id: 'maps', name: 'Map runs', locked: false }],
+    runs: []
+  };
+  const helper = renderHelper({ mini: state });
+  assert.match(helper, /id="mini-guide-toggle"/);
+  assert.match(helper, /id="mini-click-through"/);
+  assert.match(helper, /id="mini-open-stopwatch"/);
+  assert.doesNotMatch(helper, /mini-start-new|mini-timer-panel|mini-map-timer-auto/);
+
+  const stopwatch = renderStopwatch({ mini: state });
+  assert.match(stopwatch, /id="mini-timer-panel"/);
+  assert.match(stopwatch, /id="mini-map-timer-auto"/);
+  assert.match(stopwatch, /id="mini-start-new"/);
+  assert.match(stopwatch, /id="mini-categories-open"/);
+  assert.match(stopwatch, /id="mini-runs-open"/);
+  assert.doesNotMatch(stopwatch, /mini-guide-toggle|mini-click-through/);
 });

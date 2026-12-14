@@ -181,6 +181,7 @@ for (const category of ['general', 'weapon', 'armour', 'jewellery', 'jewel', 'fl
 const classIds = new Map();
 const tagIds = new Map();
 const baseByName = new Map();
+const pobImplicitByBase = new Map();
 
 function classFor(info) {
   if (info.type === 'Staff' && info.subType === 'Warstaff') return 'Quarterstaff';
@@ -249,7 +250,10 @@ function insertBaseRow(name, info, synthetic = false) {
 
 for (const file of fs.readdirSync(path.join(ROOT, 'Bases')).filter((name) => name.endsWith('.json') && !name.endsWith('.min.json'))) {
   const data = readJson(path.join(ROOT, 'Bases', file));
-  for (const [name, info] of Object.entries(data)) insertBaseRow(name, info);
+  for (const [name, info] of Object.entries(data)) {
+    insertBaseRow(name, info);
+    pobImplicitByBase.set(name, info.implicit || '');
+  }
 }
 
 // Gems are items too; keep their metadata in the same base table so manual
@@ -334,6 +338,18 @@ let gameBaseCount = 0;
 try {
   const gameBases = readJson(path.join(GAME_DATA_DIR, 'base_items.json'));
   const gameClasses = readJson(path.join(GAME_DATA_DIR, 'item_classes.json'));
+  // PoB bases carry implicit lines the game export misses (skill grants on
+  // swords/shields/traps, charm slots, variant grants). Prefer the game text
+  // when it already covers every PoB line; otherwise keep PoB's fuller text so
+  // the authoritative game pass does not erase it.
+  const implicitKey = (line) => String(line || '')
+    .replace(/^\{(?:unscalable|variant:\d+)\}/, '')
+    .replace(/\((-?\d+)-(-?\d+)\)/g, (_match, a, b) => `(${Math.min(Number(a), Number(b))}-${Math.max(Number(a), Number(b))})`)
+    .trim();
+  const linesOf = (text) => String(text || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
   for (const [metadataId, base] of Object.entries(gameBases)) {
     if (!base.name || base.release_state === 'unreleased') continue;
     insertGameId.run(
@@ -362,6 +378,11 @@ try {
       const value = range(properties[key]);
       return value && Number.isFinite(value.min) ? value.min : null;
     };
+    const gameImplicit = (base.implicit_text || []).join('\n');
+    const pobImplicit = pobImplicitByBase.get(base.name) || '';
+    const gameImplicitSet = new Set(linesOf(gameImplicit).map(implicitKey));
+    const pobNeedsKeeping = pobImplicit && linesOf(pobImplicit).some((line) => !gameImplicitSet.has(implicitKey(line)));
+    const implicit = pobNeedsKeeping ? pobImplicit : gameImplicit.trim() ? gameImplicit : pobImplicit;
     const info = {
       type: className,
       subType: null,
@@ -373,7 +394,7 @@ try {
         int: requirements.intelligence || 0
       },
       socketLimit: properties.socket_limit,
-      implicit: (base.implicit_text || []).join('\n'),
+      implicit,
       implicitIds: base.implicits || [],
       armour: {
         Armour: armourValue('armour'),
@@ -479,7 +500,7 @@ const simpleModFiles = fs
   .readdirSync(ROOT)
   .filter((name) => /^Mod.*\.json$/.test(name) && !name.endsWith('.min.json'))
   .map((name) => name.replace(/\.json$/, ''))
-  .filter((name) => !SPECIAL_MOD_FILES.has(name))
+  .filter((name) => !SPECIAL_MOD_FILES.has(name) && name !== 'ModAssassinCoin')
   .sort();
 
 const baseRows = db.prepare('SELECT id, name, tags_json, implicit FROM item_bases WHERE game_id = ?').all('poe2')
@@ -575,6 +596,17 @@ for (const file of simpleModFiles) {
   for (const [key, mod] of Object.entries(data)) {
     if (!mod || typeof mod !== 'object') continue;
     insertMod(file, key, mod, domainFor(file, mod));
+  }
+}
+
+// Coin mods reuse some ordinary modifier texts ("+#% to Cold Resistance", ...).
+// Insert them after the normal pools so classification still prefers the normal
+// item template; coin-only mods remain available for Prospero's Coin.
+{
+  const data = readJson(path.join(ROOT, 'ModAssassinCoin.json'));
+  for (const [key, mod] of Object.entries(data)) {
+    if (!mod || typeof mod !== 'object') continue;
+    insertMod('ModAssassinCoin', key, mod, domainFor('ModAssassinCoin', mod));
   }
 }
 

@@ -5,6 +5,15 @@
 **Evidence labels:** **[V]** verified from primary data (client, trade cache, official notes, GitHub, fetched PoE2DB page); **[I]** inference; **[3P]** third-party claim. Companion runtime analysis: [`POE2-PRICE-AUDIT.md`](POE2-PRICE-AUDIT.md).
 **Snapshot:** DB rebuilt by the team during the audit; figures below are the **20:42** snapshot unless marked as the 0.5.5 baseline. Authoritative source counts do not depend on the DB.
 
+> **0.99.0 refresh addendum (2026-12-14).** The current DB was refreshed to
+> PoB-PoE2 v0.26.0 after this audit: **5,062 base items, 13,165 modifiers,
+> 2,476 gems, 858 unique identities, 67/67 expected uniques, 56 with local mods**;
+> Prospero's Coins (319 `ModAssassinCoin` mods, 318 trade-mapped), base implicit
+> skills and the 1.0 gem changes are included. The 12,363-modifier figure below
+> is the 0.98.6 snapshot, kept for audit history. Coin-only mods are excluded
+> from ordinary equipment classification in the engine. See
+> [POE2-DATA-REFRESH-2026-12-14.md](POE2-DATA-REFRESH-2026-12-14.md).
+
 > **Final 0.98.6 reconciliation.** The final name diff is **73 added 1.0 unique
 > names** = **67 expected tradable** (`data/poe2/expected/1.0-uniques.json`,
 > all base-mapped) + **6 untraded** (`1.0-untraded.json`: Requiem, Echo of

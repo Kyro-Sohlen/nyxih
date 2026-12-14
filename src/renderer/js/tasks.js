@@ -103,7 +103,7 @@ function render() {
     fit();
     return;
   }
-  if (/Hideout$/i.test(zoneName)) {
+  if (zone.isHideout || /Hideout$/i.test(zoneName)) {
     listEl.innerHTML = `${reminder}<li class="tasks-empty">Home sweet home.</li>`;
     fit();
     return;

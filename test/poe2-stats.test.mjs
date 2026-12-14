@@ -8,6 +8,8 @@ const require = createRequire(import.meta.url);
 const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
 const { getEngine, POE2_DB } = require('../src/main/data/matrix/engine.js');
 const { parseItem } = require('../src/main/trade/item-parser.js');
+const { buildQuery } = require('../src/main/trade/query.js');
+const { categoryFor } = require('../src/main/trade/categories.js');
 
 function fixture(name) {
   return fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -143,5 +145,83 @@ test('the rebuilt PoE2 1.0 database keeps trade hashes, unique coverage and no .
     )
     .get().n;
   assert.ok(aegis >= 4, 'Aegis Aurora has its 1.0 PoE2 unique mods');
+  db.close();
+});
+
+test('Prospero Coins parse, resolve AssassinCoin hashes and query by base type', () => {
+  // The trade site has no Coin category (only accessory/amulet/belt/ring), so
+  // the base type is the correct filter. categoryFor('Coin') stays null.
+  assert.equal(categoryFor('Coin', null, 'poe2'), null);
+  const raw = [
+    'Item Class: Coin',
+    'Rarity: Rare',
+    'Doom Charm',
+    "Prospero's Coin",
+    '--------',
+    'Requirements:',
+    'Level: 60',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    '12% increased Global Armour, Evasion and Energy Shield',
+    '21% increased Damage with Ambushing Skills',
+    '--------'
+  ].join('\n');
+  const parsed = parseItem(raw, { game: 'poe2' });
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.item.itemClass, 'Coin');
+  assert.equal(parsed.item.baseType, "Prospero's Coin");
+  const engine = getEngine('poe2');
+  const recognition = engine.recognize(parsed.item);
+  const ids = recognition.stats.map((stat) => stat.classification?.tradeStat?.stat_id);
+  assert.deepEqual(ids, ['explicit.stat_1177404658', 'explicit.stat_4245807640']);
+  const query = buildQuery(
+    parsed.item,
+    recognition.stats.map((stat) => ({ id: stat.classification.tradeStat.stat_id, min: null })),
+    { game: 'poe2', category: categoryFor(parsed.item.itemClass, null, 'poe2') }
+  );
+  assert.equal(query.query.type, "Prospero's Coin");
+  assert.equal(query.query.filters?.type_filters?.filters?.category, undefined);
+});
+
+test('the refreshed PoB v0.26.0 data restores base implicit skills and coin mods', () => {
+  const db = new DatabaseSync(POE2_DB, { readOnly: true });
+  const one = (sql) => db.prepare(sql).get().n;
+  assert.equal(one("SELECT COUNT(*) AS n FROM modifiers WHERE origin = 'ModAssassinCoin'"), 319);
+  assert.equal(
+    one("SELECT COUNT(DISTINCT m.id) AS n FROM modifiers m JOIN modifier_trade_stats t ON t.modifier_id = m.id WHERE m.origin = 'ModAssassinCoin'"),
+    318,
+    'all coin mods except the disabled Blackened Heart hash are trade-mapped'
+  );
+  const coinBase = db
+    .prepare("SELECT c.name AS class FROM item_bases b JOIN item_classes c ON c.id = b.class_id WHERE b.name = ?")
+    .get("Prospero's Coin");
+  assert.equal(coinBase.class, 'Coin');
+  for (const [text, minimum] of [
+    ['Grants Skill: Parry', 100],
+    ['Grants Skill: Raise Shield', 90],
+    ['Grants Skill: Shrapnel Trap', 20]
+  ]) {
+    const count = db
+      .prepare('SELECT COUNT(*) AS n FROM modifier_texts WHERE text = ?')
+      .get(text).n;
+    assert.ok(count >= minimum, `${text} has ${count} modifier rows`);
+    const bases = db
+      .prepare('SELECT COUNT(*) AS n FROM item_bases WHERE implicit LIKE ?')
+      .get(`%${text}%`).n;
+    assert.ok(bases >= minimum, `${text} is present on ${bases} bases`);
+  }
+  db.close();
+});
+
+test('gem refresh removes the PoB Catharsis entry and adds Soul Crystal', () => {
+  const db = new DatabaseSync(POE2_DB, { readOnly: true });
+  const keys = db.prepare('SELECT gem_key, name FROM poe2_gems').all();
+  assert.ok(keys.some((row) => row.gem_key === 'Metadata/Items/Gems/SkillGemSoulCrystal'));
+  assert.ok(keys.some((row) => /Soul Crystal/.test(row.name)));
+  // The old PoB support-gem key is gone; the 1.0.0 game base row that the
+  // authoritative base pass still adds is reported as a remaining gap.
+  assert.ok(!keys.some((row) => row.gem_key === 'Metadata/Items/Gems/SkillGemCatharsisSupport'));
+  assert.equal(keys.length, JSON.parse(fs.readFileSync(new URL('../data/poe2/db/build-manifest.json', import.meta.url))).counts.gems);
   db.close();
 });

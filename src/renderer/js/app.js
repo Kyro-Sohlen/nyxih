@@ -4,21 +4,23 @@ import * as settingsView from './views/settings.js';
 import * as customHotkeysView from './views/custom-hotkeys.js';
 import * as marketView from './views/market.js';
 import { regexView, notesView } from './views/library.js';
+import { render as renderMini, bind as bindMini } from './views/mini.js';
 import {
-  render as renderMini,
-  bind as bindMini,
+  render as renderStopwatch,
+  bind as bindStopwatch,
   renderRuns as renderMiniRuns,
   bindRuns as bindMiniRuns,
   renderCategories as renderMiniCategories,
   bindCategories as bindMiniCategories,
   patchClock as patchMiniClock
-} from './views/mini.js';
+} from './views/stopwatch.js';
 
 const VIEWS = {
   feed: feedView,
   regex: regexView,
   notes: notesView,
   mini: { render: renderMini, bind: bindMini },
+  stopwatch: { render: renderStopwatch, bind: bindStopwatch },
   'mini-categories': { render: renderMiniCategories, bind: bindMiniCategories },
   'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
   market: marketView,
@@ -29,7 +31,8 @@ const TITLES = {
   feed: 'Companion',
   regex: 'Regex',
   notes: 'Notes',
-  mini: 'Nyxih Mini',
+  mini: 'Nyxih Helper',
+  stopwatch: 'Stopwatch',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
   market: 'Market',
@@ -50,6 +53,7 @@ const panels = {
   regex: document.getElementById('view-regex'),
   notes: document.getElementById('view-notes'),
   mini: document.getElementById('view-mini'),
+  stopwatch: document.getElementById('view-stopwatch'),
   'mini-categories': document.getElementById('view-mini-categories'),
   'mini-runs': document.getElementById('view-mini-runs'),
   market: document.getElementById('view-market'),
@@ -99,12 +103,12 @@ function renderChrome() {
   document.getElementById('game-label').textContent =
     settings.gameProfile === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2';
   document.getElementById('view-title').textContent = TITLES[ctx.view] || 'Nyxih';
-  const pinned = ctx.view === 'mini' || ctx.view === 'mini-runs';
+  const pinned = ctx.view === 'mini';
   const pinButton = document.getElementById('btn-pin');
   if (pinButton) {
     pinButton.classList.toggle('is-on', pinned);
     pinButton.setAttribute('aria-pressed', String(pinned));
-    pinButton.title = 'Open Nyxih Mini';
+    pinButton.title = 'Open Nyxih Helper';
   }
   document.getElementById('status-version').textContent = `v${ctx.state.version}`;
 
@@ -167,7 +171,7 @@ function setView(name, { persist = true, force = false } = {}) {
   ctx.campaignDeleteArm = false;
   renderChrome();
   renderActive();
-  if (name === 'mini') miniLastSignature = miniSignature(ctx.mini || {});
+  if (name === 'mini' || name === 'stopwatch') miniLastSignature = miniSignature(ctx.mini || {});
 
   if (persist && ctx.state && ctx.state.settings.ui.lastView !== name) {
     window.nyxih.updateSettings({ ui: { lastView: name } }).catch(() => {});
@@ -635,20 +639,20 @@ function miniSignature(state) {
 window.nyxih.onMiniState((next) => {
   ctx.mini = next;
   // Do not rebuild the Start-new dialog under the player's cursor.
-  if (ctx.view === 'mini' && ctx.miniDialogOpen) return;
-  if (ctx.view === 'mini') {
+  if ((ctx.view === 'stopwatch' || ctx.view === 'mini') && ctx.miniDialogOpen) return;
+  if (ctx.view === 'mini' || ctx.view === 'stopwatch') {
     const signature = miniSignature(next);
     // The running clock ticks once a second. Patch only the digits; replacing
     // the whole panel detaches buttons under the pointer and loses clicks.
     if (signature === miniLastSignature) {
-      patchMiniClock(ctx);
+      if (ctx.view === 'stopwatch') patchMiniClock(ctx);
       return;
     }
     miniLastSignature = signature;
     renderActive();
     return;
   }
-  if (ctx.view === 'mini-runs') {
+  if (ctx.view === 'mini-runs' || ctx.view === 'mini-categories') {
     const signature = miniSignature(next);
     if (signature === miniLastSignature) return;
     miniLastSignature = signature;
@@ -656,7 +660,7 @@ window.nyxih.onMiniState((next) => {
   }
 });
 
-window.nyxih.onMiniOpen(() => setView('mini'));
+window.nyxih.onMiniOpen(() => setView('stopwatch'));
 
 window.nyxih.onRefresh(() => refresh());
 

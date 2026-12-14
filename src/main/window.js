@@ -385,7 +385,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     alwaysOnTop: false,
     focusable: true,
     show: false,
-    title: 'Nyxih — Tasks',
+    title: 'Nyxih — Helper',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(panel.getNativeWindowHandle());

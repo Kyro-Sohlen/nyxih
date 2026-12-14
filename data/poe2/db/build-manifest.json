@@ -3,18 +3,18 @@
   "schemaVersion": 3,
   "dataEra": "1.0",
   "gameDataVersion": "1.0.0",
-  "builtAt": "2026-12-14T19:48:57.748Z",
+  "builtAt": "2026-12-14T21:46:29.226Z",
   "source": {
-    "repository": "PoB-PoE2 1.0 export + legacy pre-1.0 unique definitions",
-    "commit": "local-1.0-export",
+    "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2 v0.26.0 src/Data + preserved local unique layouts",
+    "commit": "3d6df1a6600976d50131baa5698e606f31e51db5",
     "commitDate": "2026-12-14"
   },
   "counts": {
-    "items": 5067,
-    "gems": 2541,
-    "mods": 12363,
+    "items": 5062,
+    "gems": 2476,
+    "mods": 13165,
     "uniques": 858,
-    "tradeItems": 926
+    "tradeItems": 823
   },
   "expectedUniques": {
     "expected": 67,
@@ -22,5 +22,5 @@
     "withMods": 56,
     "missing": []
   },
-  "databaseSha256": "29f8b56d2278f8da649019d309933c6361cbb6a0af2fa2dc3a6725fcd8e4a4ab"
+  "databaseSha256": "07ffbf14ddac9134e447f9f890d92b4cfbe11d5965ce7c29bf64b125908c10a7"
 }

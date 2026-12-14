@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS } from '../src/renderer/js/guide-tips.js';
+import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS, POE2_ACT_TIPS } from '../src/renderer/js/guide-tips.js';
 import { render } from '../src/renderer/js/views/feed.js';
 import { render as renderPrice } from '../src/renderer/js/views/price.js';
 
@@ -33,17 +33,90 @@ test('PoE1 guide carries the current bandit, trial and lab facts', () => {
   assert.match(ossuary.title, /Merciless Lab before Kitava/i);
 });
 
-test('PoE2 Acts 5-6 carry verified 1.0 guidance', () => {
+test('PoE2 Acts 4-6 carry verified 1.0 guidance', () => {
   const byName = new Map(poe2.acts.flatMap((act) => act.zones.map((zone) => [`${act.id}|${zone.name}`, zone])));
-  const act5 = byName.get('act5|Oriath Harbour');
-  assert.ok(act5.guide.some((step) => /−40% all res/.test(step.title)));
-  assert.ok(act5.guide.some((step) => /Lumerius/.test(step.bossTip || '')));
-  const beast = byName.get('act6|Domain of the Beast');
-  assert.ok(beast.guide.some((step) => /Defeat The Beast/.test(step.title)));
-  assert.match(beast.guide[0].bossTip, /Three forms/);
-  const oriana = byName.get('act6|Oriana\'s Dream');
+  const guideText = (zone) =>
+    zone.guide
+      .map((step) => [step.title, step.direction, step.rewardText, step.bossTip].filter(Boolean).join(' '))
+      .join(' ');
+
+  const volcanic = byName.get('act4|Volcanic Warrens');
+  assert.match(guideText(volcanic), /Matiki/);
+  assert.match(guideText(volcanic), /Eye of Hinekora/);
+  const shrike = byName.get('act4|Shrike Island');
+  assert.doesNotMatch(guideText(shrike), /Release Matiki|Speak to Matiki/);
+  const eye = byName.get('act4|Eye of Hinekora');
+  assert.match(guideText(eye), /Navali's Rest/);
+  assert.doesNotMatch(guideText(eye), /Silent Halls/);
+  assert.match(guideText(byName.get("act4|Journey's End")), /Mist-shrouded Tome \(2 Weapon Set points\)/);
+  assert.match(guideText(byName.get('act4|Isle of Kin')), /Sulphite Potion \(\+10% Lightning Resistance\)/);
+
+  const act5 = poe2.acts.find((act) => act.id === 'act5');
+  const harbour = byName.get('act5|Oriath Harbour');
+  assert.ok(harbour.guide.some((step) => /−40% all res/.test(step.title)));
+  assert.ok(
+    act5.zones.every((zone) => !/late Act 5|−50%/.test(guideText(zone))),
+    'Act 5 is −40% throughout and has no late −50% step'
+  );
+  assert.match(guideText(byName.get('act5|The Grand Arena')), /Thrax/);
+  assert.match(guideText(byName.get('act5|The Grand Arena')), /Book of Specialisation \(2 Weapon Set points\)/);
+  assert.match(guideText(byName.get('act5|Den of Pleasure')), /Armando/);
+  assert.match(guideText(byName.get('act5|Blighted Crypt')), /Gemcrust Skull/);
+  assert.match(guideText(byName.get('act5|Slums of Theopolis')), /No waypoint/);
+  const square = byName.get('act5|Square of the Saviour');
+  assert.match(guideText(square), /Lumerius/);
+  assert.match(square.guide.find((step) => /Lumerius/.test(step.title)).bossTip, /1\.0\.0b/);
+
+  const domain = byName.get('act6|Domain of the Beast');
+  assert.ok(!domain.guide.some((step) => /Defeat The Beast/.test(step.title)));
+  assert.match(guideText(domain), /Transition/);
+  assert.match(guideText(domain), /Loose Membrane/);
+  const nexus = byName.get('act6|Nexus of Nightmare');
+  const beast = nexus.guide.find((step) => /Defeat The Beast/.test(step.title));
+  assert.ok(beast, 'The Beast is in Nexus of Nightmare');
+  assert.match(beast.rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
+  assert.match(beast.bossTip, /Three forms/);
+  assert.match(guideText(nexus), /1\.0\.0b/);
+  const ziggurat = byName.get('act6|The Ziggurat Refuge');
+  assert.ok(ziggurat, 'The Ziggurat Refuge epilogue zone exists');
+  assert.match(guideText(ziggurat), /Doryani/);
+  assert.match(guideText(ziggurat), /first Waystone/i);
+  const oriana = byName.get("act6|Oriana's Dream");
   assert.ok(oriana.guide.some((step) => /use her book/i.test(step.title)));
-  assert.match(oriana.guide[0].rewardText, /\+2 passive points/);
+  assert.match(oriana.guide[0].rewardText, /Book of Specialisation \(2 Weapon Set points\)/);
+});
+
+test('PoE2 leveling tips carry the corrected Act 4-6 facts', () => {
+  const allTips = POE2_LEVELING_TIPS.groups.flatMap((group) => group.items).join('\n');
+  assert.match(allTips, /Act 5 −40% throughout/);
+  assert.doesNotMatch(allTips, /late Act 5|may read −50%/);
+  assert.match(allTips, /Matiki in Volcanic Warrens/);
+  assert.match(allTips, /Den of Pleasure/);
+  assert.match(allTips, /Gemcrust Skull/);
+  assert.match(allTips, /Ziggurat Refuge/);
+  assert.match(allTips, /Slums has no waypoint/);
+  assert.match(allTips, /Runeforging|Verisium Anvil/);
+  assert.match(allTips, /Trial of the Ancestors \(Act 4\) is an optional 2-point side quest/);
+
+  const act4 = POE2_ACT_TIPS[4].join(' ');
+  assert.match(act4, /−30% resistance/);
+  assert.match(act4, /Matiki in Volcanic Warrens/);
+  assert.match(act4, /Navali's Rest/);
+  assert.match(act4, /Singing Caverns, Shrike Island and Solitary Confinement/);
+
+  const act5 = POE2_ACT_TIPS[5].join(' ');
+  assert.match(act5, /−40% resistance throughout Act 5/);
+  assert.doesNotMatch(act5, /late Act 5|may read −50%/);
+  assert.match(act5, /Slums has no waypoint/);
+  assert.match(act5, /The Grand Arena/);
+  assert.match(act5, /Den of Pleasure/);
+  assert.match(act5, /Gemcrust Skull/);
+
+  const act6 = POE2_ACT_TIPS[6].join(' ');
+  assert.match(act6, /−50% resistance/);
+  assert.match(act6, /Nexus of Nightmare/);
+  assert.match(act6, /Ziggurat Refuge/);
+  assert.match(act6, /first Waystone/i);
 });
 
 test('leveling tips render in campaign and stay hidden in maps', () => {
@@ -71,6 +144,8 @@ test('leveling tips render in campaign and stay hidden in maps', () => {
   assert.match(poe2Html, /Resistance penalties by act/);
   assert.match(poe2Html, /Trial of the Sekhemas/);
   assert.match(poe2Html, /Forgemaster/);
+  assert.match(poe2Html, /Act 5 −40% throughout/);
+  assert.doesNotMatch(poe2Html, /late Act 5|may read −50%/);
   assert.equal(POE2_LEVELING_TIPS.groups.some((group) => group.items.some((item) => /Balbala/.test(item))), true);
 
   const mapHtml = render({
@@ -96,6 +171,18 @@ test('unknown and high-level leveling zones still show act guidance and tips', (
   assert.match(html, /Garukhan gives \+10% lightning/);
   assert.match(html, /guide-tips-card/);
   assert.doesNotMatch(html, /No detailed guide is stored/);
+
+  const act5Unknown = render({
+    tracker: {
+      ...tracker,
+      zone: { name: 'Theopolis Side Area', known: false, actName: 'Act 5', actId: 'act5' },
+      acts: [{ id: 'act5', name: 'Act 5', current: true }]
+    },
+    state: { settings: { gameProfile: 'poe2' } }
+  });
+  assert.match(act5Unknown, /Act 5 quick guide/);
+  assert.match(act5Unknown, /−40% resistance throughout Act 5/);
+  assert.doesNotMatch(act5Unknown, /late Act 5/);
 
   const poe1HighLevel = render({
     tracker: {

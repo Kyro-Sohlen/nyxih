@@ -47,30 +47,29 @@ Sources:
 - [OutputLag Lumerius](https://outputlag.com/guides/path-of-exile-2-lumerius-boss-guide-act-5/), [Sekhemas](https://outputlag.com/guides/path-of-exile-2-trial-of-the-sekhemas-first-ascendancy-1-0/), [Spirit](https://outputlag.com/guides/path-of-exile-2-how-to-increase-spirit-1-0/)
 - [Maxroll campaign guide](https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide), [Act 4 boss guide](https://maxroll.gg/poe2/getting-started/act-4-boss-guide), [comprehensive league start](https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide)
 - [Mobalytics weapon crafting](https://mobalytics.gg/poe-2/guides/campaign-martial-weapon-crafting), [Doryani](https://mobalytics.gg/poe-2/guides/doryani), [Trade site guide](https://mobalytics.gg/poe-2/guides/poe2-trade-site)
-- [PoE2 wiki Resistance](https://www.poe2wiki.net/wiki/Resistance), [Ascension trials](https://www.poe2wiki.net/wiki/Ascension_trials), [Trial of Chaos](https://www.poe2wiki.net/wiki/The_Trial_of_Chaos), [Spirit](https://www.poe2wiki.net/wiki/Spirit), [Charm](https://www.poe2wiki.net/wiki/Charm), [Gem](https://www.poe2wiki.net/wiki/Gem), [Vendor](https://www.poe2wiki.net/wiki/Vendor), [Salvage Bench](https://www.poe2wiki.net/wiki/Salvage_Bench), [Forgemaster's Bench](https://www.poe2wiki.net/wiki/Forgemaster%27s_Bench), [Version 1.0.0](https://www.poe2wiki.net/wiki/Version_1.0.0)
+- [PoE2 wiki Resistance](https://www.poe2wiki.net/wiki/Resistance), [Ascension trials](https://www.poe2wiki.net/wiki/Ascension_trials), [Trial of Chaos](https://www.poe2wiki.net/wiki/The_Trial_of_Chaos), [Spirit](https://www.poe2wiki.net/wiki/Spirit), [Charm](https://www.poe2wiki.net/wiki/Charm), [Gem](https://www.poe2wiki.net/wiki/Gem), [Vendor](https://www.poe2wiki.net/wiki/Vendor), [Salvage Bench](https://www.poe2wiki.net/wiki/Salvage_Bench), [Forgemaster's Bench](https://www.poe2wiki.net/wiki/Forgemaster%27s_Bench), [Version 1.0.0](https://www.poe2wiki.net/wiki/Version_1.0.0), [1.0.0b](https://pathofexile2.com/community/post/8442)
 - [PoE Overlay II changelog](https://www.poeoverlay.com/changelog/poe-overlay-ii), [v1.73.0](https://www.poeoverlay.com/changelog/poe-overlay-ii/1.73.0), [Exile-UI Act-Tracker](https://github.com/Lailloken/Exile-UI/wiki/Act%E2%80%90Tracker), [Sekhema planner](https://github.com/Lailloken/Exile-UI/wiki/Sanctum-and-Sekhema-Planner)
 
 ### Highest-value PoE2 tips we integrated
 
-- **Resistance penalties are per area:** Act 1 0%, Act 2 −10%, Act 3 −20%, Act 4 −30%, Act 5 −40% (late Act 5 may show −50%), Act 6 −50%, endgame −60%. Check the in-zone character sheet; at 50% you take twice the damage of 75%.
-- **Gem level gates:** 5@14, 7@22, 9@31, 11@41, 13@52, 14@58, 15@64.
-- **Weapons/flasks/charms:** upgrade weapon bases around levels 5, 10–11, 16, 33, 46; flasks at 4/10/16/23/30/40/50/60; never swap flasks mid-fight (new flask is empty); charms auto-trigger and refill at checkpoints, up to 6 slots in 1.0.
-- **Spirit:** three skulls give +30/+30/+40 at Freythorn (A1), Azak Bog (A3), Blighted Crypt (A5), each with an Uncut Spirit Gem; sceptres have 100 base Spirit.
+- **Resistance penalties are per area:** Act 1 0%, Act 2 −10%, Act 3 −20%, Act 4 −30%, Act 5 −40% throughout, Act 6 −50%, endgame −60%. Check the in-zone character sheet; at 50% you take twice the damage of 75%.
+- **Gem level gates:** 5@14, 7@22, 9@31, 11@41, 12@46, 13@52, 14@58, 15@64.
+- **Weapons/flasks/charms:** upgrade weapon bases around levels 5, 10–11, 16, 33, 46 and again in Act 5; flasks at 4/10/16/23/30/40/50/60; never swap flasks mid-fight (new flask is empty); charms auto-trigger and refill at checkpoints, up to 6 slots in 1.0.
+- **Spirit:** three skulls give +30/+30/+40 at Freythorn (A1), Azak Bog (A3), Blighted Crypt (A5), each with an Uncut Spirit Gem (Blighted Crypt's is level 14); sceptres have 100 base Spirit.
 - **Trials:** 1–2 points from Sekhemas floor 1 with Balbala's Barya (A2); 3–4 from Act 3 four-round Trial of Chaos or a 2-floor Barya; 5–6 from 3-floor/10-round; 7–8 endgame. Sekhemas Honour = Life + ES (+Ward), 0 ends the run; stack Honour Resistance; avoid purple Affliction rooms first run. On Chaos runs avoid Reduced Resistances, Deadly Monsters, Enraged Bosses, Reduced Recovery, Drought.
 - **Crafting/vendors:** no PoE1 vendor recipes; vendors refresh each level; disenchant/salvage; use transmute/augment/essence/regal/exalt/runes/whetstones while leveling; Forgemaster's Bench 3→1 (including Waystones).
 - **Pacing:** kill blue packs on the path, skip off-path white mobs; don't full-clear.
-- **Act rewards:** A1 Beira +10% cold / Crowbell +2 pts / Freythorn +30 Spirit / Una's Lute +2 pts; A2 Garukhan +10% lightning / clan relics +1 charm slot; A3 Blackjaw +10% fire / Ignagduk +30 Spirit / Silverfist +2 pts / Aggorat heart +2 pts; A4 Sulphite +10% lightning / three tattoos / +5% Mana / four points; A5 Blighted Crypt +40 Spirit / two books (+4 pts); A6 Oriana +2 pts / The Beast +2 pts / first Waystone.
+- **Act rewards:** A1 Beira +10% cold / Crowbell +2 pts / Freythorn +30 Spirit / Una's Lute +2 pts; A2 Garukhan +10% lightning / clan relics +1 charm slot; A3 Blackjaw +10% fire / Ignagduk +30 Spirit / Silverfist +2 pts / Aggorat heart +2 pts; A4 Blind Beast Sulphite +10% lightning / three Halls tattoos / +5% Mana at Navali's Rest / 4 Weapon Set points (Mist-shrouded Tome, Tattoo of Hinekora); A5 Elwynian's Mysterious Vial +5% Life / Thrax and Armando books (+4 Weapon Set points) / Gemcrust Skull +40 Spirit + level 14 Spirit Gem / level 14 Skill Gem; A6 Oriana +2 pts / The Beast in Nexus of Nightmare +2 pts / first Waystone from Doryani in The Ziggurat Refuge.
 
 ### What was added to the PoE2 guide
 
 - **Leveling tips card** during Acts 1–6 with the groups above (`src/renderer/js/guide-tips.js`).
-- **Act 5 guidance:** Oriath Harbour act overview + Lumerius prep/tips, The Cisterns (Mysterious Vial), Den of Pleasure (Armando's book), Blighted Crypt (Gemcrust Skull +40 Spirit / level 14 Spirit Gem).
-- **Act 6 guidance:** Corrupted Expanse act overview (−50% res), Asala/Doryani/Tavakai dreams, Oriana's Dream (+2 points and her book), Domain of the Beast (The Beast, +2 points, first Waystone), Nexus of Nightmare (claim first Waystone).
-- Other Act 5 areas keep verified area names only; the data file records this explicitly.
+- **Act 4-6 guidance (verified 1.0 research update, 2026-12-14):** see [POE2-ACT4-5-RESEARCH.md](POE2-ACT4-5-RESEARCH.md). Act 4 adds Matiki in Volcanic Warrens (not Shrike), weapon pieces at Singing Caverns/Shrike Island/Solitary Confinement, the Blind Beast and Kedge Bay/Journey's End rewards, Navali's Rest +5% Mana, the Halls tattoos + Tattoo of Hinekora, Kaimana's Shark Fin turn-in, Plunder's Point/Runeforging and Shoreline Hideout, with optional islands flagged. Act 5 now guides all 18 zones (The Hideaway first by convention; arrival via Oriath Harbour), moves Den of Pleasure to the Fallen Estates/The Undercroft branch, marks Grand Arena/Blighted Crypt/Den optional, notes Slums has no waypoint, and records Elwynian's Mysterious Vial (+5% Life), Thrax/Armando Books of Specialisation, Gemcrust Skull (+40 Spirit + L14 Spirit Gem) and Elwynian's L14 Skill Gem.
+- **Act 6 guidance:** Corrupted Expanse act overview (−50% res; endgame −60%), Asala/Doryani/Tavakai dreams, Oriana's Dream (+2 Weapon Set points and her book), Domain of the Beast (transition via Loose Membrane; no Beast/points/Waystone), Nexus of Nightmare (The Beast, +2 Weapon Set points), and The Ziggurat Refuge epilogue (first Waystone from Doryani). 1.0.0b fixed the Act 6 phase-1 knockback without adding areas or routes.
 
 ### Caveats
 
-- Act 5's late-zone resistance penalty may display as −50% instead of the nominal −40%; the tips tell the player to check in-zone.
+- Act 5 is −40% for the whole act (no late −50% step); Act 6 is −50% and endgame −60%. 1.0.0b (2026-12-14) fixed Act 5 final-boss supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or routes.
 - Trial point wording on the wiki is inconsistent in legacy text; trust the token tooltip.
 - 1.0 hotfixes in the first days may adjust boss/bug behaviour (Lumerius ramp, Yama visibility, Beast knockback/minions); the guide notes the main mechanics, not exact bug states.
 - Puzzle/chest and hidden-reward values can move between hotfixes; the Act rewards list is sourced from community 1.0 checklists and should be verified in-game.
@@ -115,3 +114,50 @@ Sources:
   campaign reminders; the guide is hidden while the map timer runs as before.
   The mini timer is focusable so its buttons work; the yellow widen note and
   "not applied" badges were removed.
+
+## 0.99.0 — Nyxih Helper / Stopwatch split and area-ID classification
+
+The 0.98.6–0.98.7 guide/timer coupling above is superseded. The approved design
+is two independent features:
+
+- **Nyxih Helper** is the guide only. Campaign areas show their guide steps;
+  hideouts show *Home sweet home*; towns show their in-town note. It appears
+  only when the current area has information; maps, unknown areas and areas
+  with no guide info show no Helper panel. The guide toggle controls only
+  `guideOn` and never toggles the map timer.
+- **Stopwatch** is a separate Companion page. It owns the panel toggle
+  (`timerOn`), start-new timers, categories, saved timers, pause/resume/stop/save
+  and the optional *Auto-start map runs* setting. It never switches or hides
+  the Helper.
+- **Area IDs replace name/level guessing.** Client.txt gives the internal area
+  ID in `Generating level N area "<ID>"` immediately before the entry line.
+  The tracker pairs the fresh ID with the entry line (PoE1 "You have entered
+  …", PoE2 `[SCENE] Set Source […]`), ignores PoE2 `Act N`/null noise and
+  no-hint repeated SCENE lines, and resolves the area through
+  `data/area-index/<game>.json`. This fixes name collisions (The Molten Vault
+  vs Molten Vault, Twilight Watchtower, hideouts) and the old level/name
+  misclassifications recorded in [AREA-CLASSIFICATION-AUDIT.md](AREA-CLASSIFICATION-AUDIT.md).
+- **Map auto-start policy:** only a non-map → map transition with a positively
+  identified map area ID (`areaClass === 'map'`), the Stopwatch panel on,
+  auto-start enabled, an idle timer and no current map run starts a run. The
+  unknown fallback never auto-starts; map side areas/arenas do not restart the
+  run; leaving the map saves the auto-started run; a manually started timer is
+  never replaced. See `src/main/game/map-run.js` and
+  `test/area-index.test.mjs`.
+- **PoE2 guide corrections:** [POE2-ACT4-5-RESEARCH.md](POE2-ACT4-5-RESEARCH.md)
+  and [POE2-PATCH-2026-12-14.md](POE2-PATCH-2026-12-14.md) drive the Act 4–6
+  rewrite in `data/poe2-campaign.json` (`1.0-guide-nyxih-4`, 106 zones incl.
+  The Ziggurat Refuge): Matiki in Volcanic Warrens, Act 5 Den of Pleasure
+  branch and all 14 missing zone guides, −40% all elemental resistances
+  throughout Act 5 (no late −50%), Beast in Nexus of Nightmare, Doryani as
+  first Waystone source. `guide-tips.js` and its tests were corrected to match;
+  the stale late-Act-5 −50% note was removed.
+- **PoE2 data refresh:** PoB-PoE2 v0.26.0 ingested (Prospero's Coins, base
+  implicit skills, 1.0 gem changes): 5,062 bases, 13,165 modifiers, 2,476 gems,
+  858 unique identities, 67/67 expected uniques, 56 with local mods. Coin-only
+  `ModAssassinCoin` templates are excluded from ordinary equipment recognition
+  (engine guard). The 1.0.0b client data re-export remains pending; see
+  [POE2-DATA-REFRESH-2026-12-14.md](POE2-DATA-REFRESH-2026-12-14.md).
+- **Verification:** `npm run test:matrix` 186/186, overlay audit 79/79,
+  `audit:poe2`, `audit:uniques`, `audit:stats`, `audit-campaign`,
+  `audit-source-health`, `validate:data` and the Electron smoke run all green.

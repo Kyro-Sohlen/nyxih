@@ -53,19 +53,19 @@ export const POE2_LEVELING_TIPS = {
     {
       label: 'Resistances & level gates',
       items: [
-        'Resistance penalties by act: Act 1 0% · Act 2 −10% · Act 3 −20% · Act 4 −30% · Act 5 −40% (late Act 5 may read −50%) · Act 6 −50% · endgame −60%.',
-        'At 50% resistance you take double the damage you take at 75%. Aim for positive all res in Act 2, 50%+ in Act 3, push 75% in Act 4, cap fire + lightning for Lumerius, and cap all three for The Beast.',
-        'Gem level gates: 5@14, 7@22, 9@31, 11@41, 13@52, 14@58, 15@64. Do not level a gem you cannot meet the attribute requirements for.',
-        'Kill blue packs on the path and skip off-path white mobs — full-clearing slows leveling. Check vendors every level-up.'
+        'Resistance penalties by act: Act 1 0% · Act 2 −10% · Act 3 −20% · Act 4 −30% · Act 5 −40% throughout · Act 6 −50% · endgame −60%.',
+        'At 50% resistance you take double the damage you take at 75%. Aim for positive all res in Act 2, 50%+ in Act 3, push 75% in Act 4, cap lightning first and then fire for Lumerius, and cap all three for The Beast.',
+        'Gem level gates: 5@14, 7@22, 9@31, 11@41, 12@46, 13@52, 14@58, 15@64. Do not level a gem you cannot meet the attribute requirements for.',
+        'Kill blue packs on the path and skip off-path white mobs — full-clearing slows leveling. 1.0 raised campaign XP, so underlevelling is rare; check vendors every level-up.'
       ]
     },
     {
       label: 'Weapons, flasks, charms & Spirit',
       items: [
-        'Attack skills scale mainly from weapon damage; spells scale from gem level. Upgrade weapon bases around levels 5, 10–11, 16, 33 and 46.',
+        'Attack skills scale mainly from weapon damage; spells scale from gem level. Upgrade weapon bases around levels 5, 10–11, 16, 33 and 46, and again in Act 5.',
         'Flasks upgrade at 4/10/16/23/30/40/50/60; refill at checkpoints and never swap flasks mid-fight — the new flask starts empty.',
-        'Charms auto-trigger (up to 6 slots in 1.0) and refill at checkpoints. Ruby/Sapphire/Topaz charms give a short resistance buffer, not capped res.',
-        'Spirit: three skulls give +30/+30/+40 at Freythorn (Act 1), Azak Bog (Act 3) and Blighted Crypt (Act 5), each with an Uncut Spirit Gem. Sceptres have 100 base Spirit.'
+        'Charms auto-trigger (up to 6 slots in 1.0; the campaign grants only the Act 2 +1) and refill at checkpoints. Ruby/Sapphire/Topaz charms give a short resistance buffer, not capped res.',
+        'Spirit: three skulls give +30/+30/+40 at Freythorn (Act 1), Azak Bog (Act 3) and Blighted Crypt (Act 5), each with an Uncut Spirit Gem (Blighted Crypt\'s is level 14). Sceptres have 100 base Spirit.'
       ]
     },
     {
@@ -73,7 +73,8 @@ export const POE2_LEVELING_TIPS = {
       items: [
         'Points 1–2: Trial of the Sekhemas floor 1 with Balbala\'s Barya (Act 2). Points 3–4: Act 3 four-round Trial of Chaos or a 2-floor Barya. Points 5–6: 3-floor Barya / 10-round Ultimatum. Points 7–8: endgame.',
         'Sekhemas: Honour = Life + Energy Shield (+Ward); reaching 0 ends the run. Slot relics, stack Honour Resistance (cap 75%), and skip Gauntlets/Hourglasses and purple Affliction rooms on your first run.',
-        'Chaos: avoid Reduced Resistances, Deadly Monsters, Enraged Bosses, Reduced Recovery and Drought on an ascension run. Trust the token tooltip for how many points it grants.'
+        'Chaos: avoid Reduced Resistances, Deadly Monsters, Enraged Bosses, Reduced Recovery and Drought on an ascension run. Trust the token tooltip for how many points it grants.',
+        'Trial of the Ancestors (Act 4) is an optional 2-point side quest for the Tattoo of Hinekora — not an Ascendancy trial. Acts 4–6 add no Ascendancy trial.'
       ]
     },
     {
@@ -81,7 +82,8 @@ export const POE2_LEVELING_TIPS = {
       items: [
         'PoE2 has no PoE1-style vendor recipes. Vendors refresh on level-up; disenchant magic/rare gear for shards and salvage quality/socketed gear for Artificer\'s Shards (socketed runes are destroyed).',
         'Use transmutes, augments, essences, regals, exalts, runes and whetstones while leveling — do not hoard everything for endgame.',
-        'Forgemaster\'s Bench (Act 3): trade 3 items of the same base/rarity for 1, including 3 Waystones for the next tier. Open strongboxes before bosses.'
+        'Forgemaster\'s Bench (Act 3): trade 3 items of the same base/rarity for 1, including 3 Waystones for the next tier. Open strongboxes before bosses.',
+        'Act 4: Plunder\'s Point (four map pieces → Dannig → Makoru) unlocks Runeforging / the Verisium Anvil. The Hideaway (Act 5) has Salvage and Forgemaster\'s Benches plus the Hooded One for identify, gold respec and gem reshape.'
       ]
     },
     {
@@ -90,9 +92,11 @@ export const POE2_LEVELING_TIPS = {
         'Act 1: Beira +10% cold · Crowbell +2 points · Freythorn +30 Spirit · Una\'s Lute +2 points.',
         'Act 2: Garukhan +10% lightning · both clan relics +1 Charm Slot · Balbala\'s Barya unlocks Sekhemas.',
         'Act 3: Blackjaw +10% fire · Ignagduk +30 Spirit · Silverfist +2 points · Aggorat heart +2 points · Trial of Chaos for points 3–4.',
-        'Act 4: Sulphite Potion +10% lightning · three Halls tattoos · +5% Mana · four passive points from two books.',
-        'Act 5: +40 Spirit and a level 14 Spirit Gem from Blighted Crypt · two books (+4 points) · Lumerius is the campaign wall — cap fire and lightning first.',
-        'Act 6: Oriana +2 points · The Beast +2 points · first Waystone. Re-check resistances for the −60% endgame penalty.'
+        'Act 4: free Matiki in Volcanic Warrens for Eye of Hinekora · Blind Beast Sulphite Potion +10% lightning · three Halls tattoos · +5% Mana at Navali\'s Rest; no Spirit or Charm Slot in Act 4.',
+        'Act 4 points: 4 Weapon Set points — Mist-shrouded Tome (Kedge Bay/Journey\'s End) and Tattoo of Hinekora (Trial of the Ancestors).',
+        'Act 5: +40 Spirit and a level 14 Uncut Spirit Gem (Gemcrust Skull) plus a level 14 Uncut Skill Gem from Blighted Crypt; +5% Life from Elwynian after the Cisterns Waterwheel.',
+        'Act 5 points: 4 Weapon Set points — Thrax (The Grand Arena) and Armando (Den of Pleasure, also 5 Rogue\'s Markers). Slums has no waypoint; the Den branches off Fallen Estates or The Undercroft; Lumerius is the campaign wall — cap fire and lightning first.',
+        'Act 6: Oriana +2 Weapon Set points · The Beast in Nexus of Nightmare +2 Weapon Set points · first Waystone from Doryani in The Ziggurat Refuge. Re-check res for the −60% endgame penalty.'
       ]
     }
   ]
@@ -159,16 +163,19 @@ export const POE2_ACT_TIPS = {
     'Run the four-round Trial of Chaos for ascendancy points 3–4. Mektul is a four-minute fire DPS check; upgrade around level 33.'
   ],
   4: [
-    '−30% resistance. Free Matiki, collect the Sulphite Potion (+10% lightning), three tattoos, +5% Mana and two books (+4 points).',
-    'Push all three resistances toward 75% before Act 5; upgrade your weapon around level 46.'
+    '−30% resistance. Outer islands start at 46 and scale +1 per other island cleared (max +5); free Matiki in Volcanic Warrens to unlock optional Eye of Hinekora.',
+    'Weapon pieces: Singing Caverns, Shrike Island and Solitary Confinement. Grab the Blind Beast Sulphite Potion (+10% lightning), three Halls tattoos and +5% Mana at Navali\'s Rest.',
+    '4 Weapon Set points: Mist-shrouded Tome (Kedge Bay/Journey\'s End) and Tattoo of Hinekora (Trial of the Ancestors). Push all three resistances toward 75% before Act 5; upgrade your weapon around level 46.'
   ],
   5: [
-    '−40% resistance (late Act 5 may read −50%). Collect the Mysterious Vial, Armando’s book, both books (+4 points) and the +40 Spirit from Blighted Crypt.',
-    'Cap fire and lightning before Lumerius; physical slams cannot be blocked.'
+    '−40% resistance throughout Act 5 — no late −50% step (Act 6 is −50%, endgame −60%).',
+    'Turn in the Mysterious Vial to Elwynian (+5% Life) after the Cisterns Waterwheel; Thrax (The Grand Arena) and Armando (Den of Pleasure) each give a Book of Specialisation (+2 Weapon Set points). Slums has no waypoint; the Den branches off Fallen Estates or The Undercroft.',
+    'Blighted Crypt: Gemcrust Skull (+40 Spirit, level 14 Spirit Gem) and Elwynian\'s level 14 Skill Gem. Cap fire and lightning before Lumerius; physical slams cannot be blocked.'
   ],
   6: [
-    '−50% resistance. Clear Asala/Doryani/Tavakai dreams, defeat Oriana (+2 points) and The Beast (+2 points), then claim your first Waystone.',
-    'Stack Life/armour for the mostly physical Beast but cap all res for phase 2; re-check res for the −60% endgame penalty.'
+    '−50% resistance. Clear the three dreams, defeat Oriana (+2 points) and The Beast in Nexus of Nightmare (+2 points).',
+    'Domain of the Beast is only the transition (Loose Membrane) — no Beast, points or Waystone there. Stack Life/armour for the mostly physical Beast but cap all res for phase 2.',
+    'First Waystone: talk to Doryani in The Ziggurat Refuge after the campaign. Re-check res for the −60% endgame penalty.'
   ]
 };
 

@@ -52,12 +52,26 @@ npm run data:poe2
 writes `base_items.json`, `item_classes.json`, `mods.json`, `uniques.json`,
 `unique_details.json` and their minified copies, plus `export_report.json`.
 
-## Current build (0.98.6 / PoE2 1.0.0)
+## Current build (0.99.0 / PoE2 1.0.0 / PoB-PoE2 v0.26.0)
 
-The installed matrix is rebuilt from the **PoE2 1.0.0** client export:
+The installed matrix combines the **PoE2 1.0.0** client export with the
+**PoB-PoE2 v0.26.0** snapshot (commit
+`3d6df1a6600976d50131baa5698e606f31e51db5`; see
+[`docs/POE2-DATA-REFRESH-2026-12-14.md`](../../docs/POE2-DATA-REFRESH-2026-12-14.md)).
+The client export in `data/poe2/game` is 1.0.0 build 27308842; a 1.0.0b client
+re-export is still pending.
 
 - `dataEra: 1.0`, `gameDataVersion: 1.0.0`
-- **5,067** base items, **12,363** modifiers, **2,541** gems, **858** unique identities
+- **5,062** base items, **13,165** modifiers, **2,476** gems, **858** unique identities
+- **Prospero's Coins:** 319 `ModAssassinCoin` modifiers ingested (318 trade-mapped),
+  base `Prospero's Coin` class `Coin`, type-based trade query (no Coin category).
+  Coin-only modifiers are ignored for ordinary equipment in recognition.
+- **Base implicit skills:** `Grants Skill: Parry` / `Raise Shield` / `Shrapnel Trap`
+  retained from PoB base data; **Soul Crystal** added; PoB's removed `Catharsis`
+  key is gone, though the 1.0.0 client base pass still lists a Catharsis gem row.
+- `data/poe2/pob` is now PoB-PoE2 `src/Data` (converted via the build helper), not a
+  ggpk-explorer export; local 1.0 unique layouts and `unique-definitions-1.0.json`
+  remain preserved.
 - **67 / 67** expected tradable 1.0 additions have a base mapping; **56** also
   carry local unique modifiers. The other 11 use the live trade layout at
   price-check time: `Belmund's Bane`, `Belmund's Bandolier`, `Reins of the

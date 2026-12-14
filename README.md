@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -28,8 +28,8 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | --- | --- | --- | --- |
 | **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
 | **Tray** | always | — | Tray icon with **Open Nyxih** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 443×682 | Opens on **Nyxih Mini** (stopwatch, map timer and always-on guide options); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
-| **Mini guide** | while a campaign is tracked | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. Click-through is controlled from Nyxih Mini; it only passes clicks to the game while enabled. |
+| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 300×390 | Small list of saved regex names. Click one to copy it and paste it into the game's focused search field. |
@@ -58,21 +58,37 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.98.9
+## Status: 0.99.0
 
-- **Path of Exile 2 1.0 support:** the item/modifier/unique pool was rebuilt for
-  Conquerors of Wraeclast (1.0 uniques incl. Aegis Aurora, 1.0 wand/staff/focus
-  prefixes, 5,067 base items, 2,541 gems and 858 unique identities). See
-  `docs/POE2-DATA-AUDIT.md` and `docs/POE2-PRICE-AUDIT.md`.
-- **Guide and timer:** the pinned guide keeps its original objectives-only
-  layout — hideout shows *Home sweet home*, maps show *You are mapping*, and
-  campaign areas show their area objectives/rewards. No leveling tips, area
-  tips or campaign reminders were added to it. PoE1 maps without a "Map"
-  suffix and characters whose level predates the install are now recognised,
-  so map entry starts the timer instead of falling back to "No known side
-  objective"; the guide hides while the map timer runs as before. The mini
-  timer is clickable. Clicking the guide toggle always reopens a guide that was
-  switched off, including while a map is active.
+- **Nyxih Helper and Stopwatch are separate features.** Nyxih Helper is the
+  guide only: campaign areas show their guide steps, hideouts show *Home sweet
+  home*, and towns show their in-town note. It appears only when the current
+  area has information and stays hidden in maps or areas with no guide info.
+  Stopwatch is its own Companion page with the panel toggle, start-new timers,
+  categories, saved timers and pause/resume/stop/save. Neither feature hides or
+  switches the other.
+- **Optional map auto-start is conservative.** Entering a map starts a Stopwatch
+  run only when the Client.txt area ID is positively recognised as a map, the
+  Stopwatch panel is on, *Auto-start map runs* is enabled and no timer is already
+  running. Unknown/new map IDs never auto-start, moving between map areas does
+  not restart the run, and a manually started timer is never replaced.
+- **Area recognition by area ID:** the internal area ID from the client's
+  `Generating level N area "<ID>"` line is paired with the entry line and looked
+  up in a generated per-game area index. This resolves name collisions (The
+  Molten Vault vs Molten Vault, Twilight Watchtower, hideouts) and no longer
+  guesses maps from name suffixes, level thresholds or character level.
+- **Path of Exile 2 guide and data:** Acts 4–6 corrected from the 2026-12-14
+  research (Matiki in Volcanic Warrens, Act 5 Den of Pleasure branch and all 18
+  zones guided, −40% elemental resistances throughout Act 5, Beast in Nexus of
+  Nightmare, Doryani as first Waystone source, The Ziggurat Refuge added as the
+  Act 6 epilogue hub — 106 zones total). PoE2 data refreshed to PoB-PoE2 v0.26.0:
+  5,062 base items, 13,165 modifiers, 2,476 gems, 858 unique identities,
+  67/67 expected uniques, with Prospero's Coins, base implicit skills and the
+  1.0 gem changes. See `docs/POE2-DATA-REFRESH-2026-12-14.md`,
+  `docs/POE2-ACT4-5-RESEARCH.md` and `docs/POE2-PATCH-2026-12-14.md`.
+- **Path of Exile 2 1.0 support:** the item/modifier/unique pool and pricing
+  rules remain separate from PoE1; see `docs/POE2-DATA-AUDIT.md`,
+  `docs/POE2-PRICE-AUDIT.md` and `docs/POE2-DATA-REFRESH-2026-12-14.md`.
 - **Two separate games, two separate pools:** PoE1 and PoE2 databases never
   share a profile; the active pool comes only from the running game (or the
   Settings profile), never from an item's base or mod text.
@@ -80,13 +96,13 @@ whether a newer version exists, downloads it in the background, and offers
   wand/staff/focus filter; unique fallback keeps properties and no longer forces
   Twice Corrupted when a corruption implicit was dropped; the yellow widen note
   and per-row "not applied" badges are gone.
-- Nyxih Mini is the first Companion page and the default view: always-on area guide,
-  optional map timer, stopwatch, timer categories and saved timers.
+- Nyxih Helper and Stopwatch are the first two Companion pages; Helper is the default
+  view. Stopwatch keeps the panel, categories and saved timers independent of the guide.
 - The overlay is **owned by the game window in normal z-order**, not globally topmost:
   it stays visible over the game on its monitor, while browsers and other apps cover it
   normally.
-- The campaign mini guide has a persistent **click-through** setting in Nyxih Mini; when
-  enabled the whole guide, including its title and header, passes clicks to the game.
+- Nyxih Helper has a persistent **click-through** setting; when enabled the whole guide,
+  including its title and header, passes clicks to the game.
 - Campaign guide text is larger and readable in motion, with optional steps, gold passive
   rewards and blue spirit rewards called out.
 - Item compare, market watch, regex builder and the search window are integrated into the
@@ -193,9 +209,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
-
-
 
 
 

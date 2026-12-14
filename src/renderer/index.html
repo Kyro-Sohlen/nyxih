@@ -96,6 +96,10 @@
         <path d="M6 3h9l4 4v14H6z" />
         <path d="M15 3v5h5M9 12h7M9 16h7" />
       </symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24">
+        <path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z" />
+        <path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" />
+      </symbol>
       <symbol id="i-timer" viewBox="0 0 24 24">
         <circle cx="12" cy="13" r="7" />
         <path d="M12 9v4l3 2M9 2h6M12 2v4" />
@@ -106,7 +110,10 @@
       <aside class="rail">
         <div class="rail-brand" aria-hidden="true"><img src="./assets/nyxih-logo.png" alt="" draggable="false" decoding="sync" /></div>
         <nav class="rail-nav" aria-label="Views">
-          <button class="rail-btn is-active" data-view="mini" title="Nyxih Mini" aria-label="Nyxih Mini">
+          <button class="rail-btn is-active" data-view="mini" title="Nyxih Helper" aria-label="Nyxih Helper">
+            <svg class="icon"><use href="#i-guide" /></svg>
+          </button>
+          <button class="rail-btn" data-view="stopwatch" title="Stopwatch" aria-label="Stopwatch">
             <svg class="icon"><use href="#i-timer" /></svg>
           </button>
           <button class="rail-btn" data-view="feed" title="Companion" aria-label="Companion">
@@ -149,6 +156,7 @@
           <section class="view" data-view-panel="regex" id="view-regex" hidden></section>
           <section class="view" data-view-panel="notes" id="view-notes" hidden></section>
           <section class="view" data-view-panel="mini" id="view-mini" hidden></section>
+          <section class="view" data-view-panel="stopwatch" id="view-stopwatch" hidden></section>
           <section class="view" data-view-panel="mini-categories" id="view-mini-categories" hidden></section>
           <section class="view" data-view-panel="mini-runs" id="view-mini-runs" hidden></section>
           <section class="view" data-view-panel="market" id="view-market" hidden></section>

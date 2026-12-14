@@ -1,5 +1,71 @@
 # Changelog
 
+## 0.99.0 - 2026-12-14 - Nyxih Helper / Stopwatch split, area-ID modes, PoE2 1.0 guide + data refresh
+
+- **Helper and Stopwatch are now independent.** The old combined Mini is split:
+  - **Nyxih Helper** (first rail page, default view) is the guide only. Campaign
+    areas show their guide steps; hideouts show *Home sweet home*; towns show
+    their in-town note. It appears only when the current area has information
+    and stays hidden in maps, unknown areas and areas with no guide info.
+  - **Stopwatch** is a new Companion rail page with the Stopwatch panel toggle,
+    start-new timers, categories, saved timers and pause/resume/stop/save. The
+    timer window's *Start new* opens Stopwatch. Neither feature hides or
+    switches the other; the old mapMode/`mapTimerDismissed` guide-timer coupling
+    and the 0.98.9 map-timer guide-toggle branch are gone.
+  - The guide toggle now only controls `guideOn`; `toggleMiniGuide()` no longer
+    touches timer state. The pinned window is titled *Nyxih — Helper* and its
+    header reads *NYXIH HELPER*. Click-through remains on the Helper page.
+- **Map auto-start is conservative and opt-in within Stopwatch.** *Auto-start
+  map runs* remains in Stopwatch, default **on** (the panel is off by default,
+  so it is inert until the panel is turned on). It fires only when:
+  1. the Client.txt area ID is positively classified as a map by
+     `data/area-index/<game>.json` (never the unknown fallback);
+  2. the Stopwatch panel is on and auto-start is enabled;
+  3. no timer is already running/paused; and
+  4. the player is entering a map from a non-map area.
+  Moving between map areas/side areas does not restart the run; leaving the map
+  saves the auto-started run (running or paused); a manually started timer is
+  never replaced. Unknown/new map IDs show no auto-start.
+- **Area-ID classification replaces level/name guessing.** A generated per-game
+  area index (`data/area-index/poe1.json`, 1,931 areas; `poe2.json`, 557 areas)
+  is built from local world-area exports + POB `WorldAreas`; see
+  `scripts/build-area-index.mjs`. The tracker pairs the fresh `Generating level
+  N area "<ID>"` line with the entry line, ignores PoE2 `Act N`/null noise and
+  no-hint repeated `[SCENE]` lines, and resolves repeated campaign names by the
+  ID's act. This fixes The Molten Vault (`G3_9` campaign) vs Molten Vault
+  (`MapVaalFoundry` map), Twilight Watchtower, The Den, and map/hideout
+  collisions, and no longer turns level-85 campaign/lab/Delve/Heist areas into
+  timers. `state.areaId`, `state.areaClass`, `zone.isHideout`, `zone.isTown`,
+  `state.hasInfo` and `state.isMap` are exposed.
+- **PoE2 guide corrections (verified 2026-12-14 research).** `data/poe2-campaign.json`
+  is now `1.0-guide-nyxih-4` with 106 zones: Act 4 Matiki in Volcanic Warrens,
+  Eye of Hinekora gating, weapon pieces, Blind Beast/Kedge Bay/Navali's Rest/
+  Kaimana/Plunder's Point/Shoreline rewards, optional branches and level
+  scaling; Act 5 Den of Pleasure moved to the Fallen Estates/Undercroft branch
+  and all 18 zones guided (Grand Arena, Blighted Crypt, Elwynian Vial, Gemcrust
+  Skull, L14 gems, Slums has no waypoint, −40% all elemental resistances
+  throughout Act 5); Act 6 Beast in Nexus of Nightmare (+2 weapon-set points),
+  Domain transition, Doryani as first Waystone source, and The Ziggurat Refuge
+  added as the epilogue hub (−50% Act 6 / −60% endgame). `guide-tips.js` and
+  tests were corrected (no late-Act-5 −50% claim). Sources:
+  `docs/POE2-ACT4-5-RESEARCH.md`, `docs/POE2-PATCH-2026-12-14.md`.
+- **PoE2 data refreshed to PoB-PoE2 v0.26.0** (commit
+  `3d6df1a6600976d50131baa5698e606f31e51db5`): 5,062 bases, 13,165 modifiers,
+  2,476 gems, 858 unique identities, 67/67 expected uniques, 56 with local mods.
+  Added 319 `ModAssassinCoin` mods (Prospero's Coins; type-based trade query,
+  no Coin category), preserved PoB base implicit skill text (Parry / Raise
+  Shield / Shrapnel Trap), added Soul Crystal, applied 1.0 gem changes. Coin-only
+  mods are excluded from ordinary equipment classification in the engine so
+  shared ring prefixes/suffixes stay `ModItem`. The 1.0.0b client data re-export
+  is still pending (local game export is 1.0.0); 11 expected uniques still lack
+  local mods, Catharsis remains via the 1.0.0 game base row and
+  `gem-variants.json` was not regenerated. See
+  `docs/POE2-DATA-REFRESH-2026-12-14.md`.
+- **Verification:** `npm run test:matrix` 186/186; `npm run audit:overlay` 79/79;
+  `audit:poe2`, `audit:uniques`, `audit:stats`, `audit-campaign`,
+  `audit-source-health`, `validate:data`, `audit-poe2-mod-headers` and the
+  Electron smoke run (Helper + Stopwatch pages, tasks panel) all green.
+
 ## 0.98.9 - 2026-12-14 - guide toggle reopens a hidden guide
 
 - **Guide toggle fix.** `toggleMiniGuide()` used to toggle `mapTimerDismissed`
@@ -2401,7 +2467,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

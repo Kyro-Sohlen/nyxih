@@ -28,6 +28,7 @@ const main = read('src/main/main.js');
 const host = read('src/renderer/js/overlay-host.js');
 const app = read('src/renderer/js/app.js');
 const mini = read('src/renderer/js/views/mini.js');
+const stopwatch = read('src/renderer/js/views/stopwatch.js');
 const windowSource = read('src/main/window.js');
 
 // 0. The stable path is one native window per panel. The full-screen DOM host
@@ -141,9 +142,9 @@ check(
 
 // 6. Renderer must not rebuild the whole view on timer ticks / duplicate nav.
 check(
-  'mini ticks patch the clock',
-  mini.includes('export function patchClock') && app.includes('patchMiniClock(ctx)'),
-  'Mini timer ticks still rebuild the panel'
+  'stopwatch ticks patch the clock',
+  stopwatch.includes('export function patchClock') && app.includes('patchMiniClock(ctx)'),
+  'Stopwatch timer ticks still rebuild the panel'
 );
 check(
   'setView is idempotent',
@@ -496,7 +497,7 @@ check(
     read('data/poe1-act-steps.json').includes('Plan your bandit choice') &&
     read('data/poe1-act-steps.json').includes('Run the Labyrinth when ready') &&
     read('data/poe2-campaign.json').includes('Defeat The Beast') &&
-    read('test/guide-tips.test.mjs').includes('PoE2 Acts 5-6 carry verified 1.0 guidance'),
+    read('test/guide-tips.test.mjs').includes('PoE2 Acts 4-6 carry verified 1.0 guidance'),
   'PoE1 bandit/trial/points tips and PoE2 campaign tips + Act 5-6 steps must render'
 );
 check(
@@ -607,25 +608,62 @@ check(
   'numberless corruption outcomes must stay implicit/corrupt and Twice Corrupted must follow the applied corruption rows'
 );
 check(
-  'PoE1 map entry is recognised and starts the timer while campaign guidance stays intact',
-  read('src/main/game/map-zone.js').includes('POE2_MAP_NAMES') &&
-    read('src/main/game/map-zone.js').includes('The Molten Vault') &&
-    read('src/main/game/map-zone.js').includes('UNIQUE_MAP_NAMES.has(normalized)') &&
-    read('src/main/game/campaign-tracker.js').includes('state.isMap = isMapZone') &&
-    read('src/main/game/campaign-tracker.js').includes('game: this.campaign?.game') &&
-    read('src/main/main.js').includes('campaignState.isMap') &&
-    read('src/renderer/js/views/feed.js').includes('actQuickTips') &&
-    read('src/renderer/js/views/feed.js').includes('quick guide') &&
-    read('src/renderer/js/views/feed.js').includes('Boolean(tracker.isMap)') &&
-    read('src/renderer/js/guide-tips.js').includes('POE1_ACT_TIPS') &&
-    read('src/main/game/campaign-tracker.js').includes('Generating level') &&
-    read('src/main/game/campaign-tracker.js').includes('liveZone') &&
-    read('src/main/game/map-zone.js').includes('mapHint') &&
-    read('src/main/main.js').includes('if (state.guideOn && active && (!mapMode || reviewPending)) showTasks()') &&
-    read('test/poe1-companion.test.mjs').includes('PoE2 endgame maps work even when they collide') &&
-    read('test/guide-timer.test.mjs').includes('follow live areas without an active character') &&
-    read('test/guide-tips.test.mjs').includes('unknown and high-level leveling zones still show act guidance'),
-  'PoE1 maps with no "Map" suffix and no active character must set state.isMap and trigger the timer without changing PoE2 guide behaviour'
+  'area IDs drive map/campaign/hideout classification instead of map-name lists and level hacks',
+  read('data/area-index/poe1.json').includes('MapWorldsCemetery') &&
+    read('data/area-index/poe2.json').includes('MapVaalFoundry') &&
+    read('data/area-index/poe2.json').includes('HideoutSummit') &&
+    read('src/main/game/area-index.js').includes('classifyAreaId') &&
+    read('src/main/game/campaign-tracker.js').includes('classifyAreaId') &&
+    read('src/main/game/campaign-tracker.js').includes('const liveAreaId = this.liveAreaId') &&
+    read('src/main/game/campaign-tracker.js').includes('state.isMap = liveArea ?') &&
+    read('src/main/game/campaign-tracker.js').includes('pendingAreaId') &&
+    read('src/main/game/campaign-tracker.js').includes('hasInfo') &&
+    read('test/area-index.test.mjs').includes('campaign collisions by area ID') &&
+    read('test/guide-timer.test.mjs').includes('follow live areas without an active character'),
+  'Client.txt area IDs must classify maps/campaign/hideouts; display names and character level must not decide the mode'
+);
+check(
+  'Helper and Stopwatch are separate: Helper appears only with area info; Stopwatch panel is independent',
+  read('src/renderer/index.html').includes('data-view="stopwatch"') &&
+    read('src/renderer/index.html').includes('data-view="mini"') &&
+    read('src/renderer/js/app.js').includes("from './views/stopwatch.js'") &&
+    read('src/renderer/js/app.js').includes("stopwatch: 'Stopwatch'") &&
+    read('src/renderer/js/app.js').includes("mini: 'Nyxih Helper'") &&
+    read('src/renderer/js/app.js').includes("onMiniOpen(() => setView('stopwatch'))") &&
+    read('src/renderer/js/views/mini.js').includes('Nyxih Helper') &&
+    mini.includes('mini-open-stopwatch') &&
+    mini.includes('mini-timer-panel') === false &&
+    mini.includes('mini-start-new') === false &&
+    stopwatch.includes('mini-timer-panel') &&
+    stopwatch.includes('mini-map-timer-auto') &&
+    stopwatch.includes('mini-start-new') &&
+    stopwatch.includes('mini-categories-open') &&
+    stopwatch.includes('mini-runs-open') &&
+    read('src/main/main.js').includes('const helperInfo = Boolean(review?.ok && review.hasInfo)') &&
+    read('src/main/main.js').includes('if (state.guideOn && active && (helperInfo || reviewPending)) showTasks()') &&
+    read('src/main/main.js').includes('if (state.timerOn && active) showTimer()') &&
+    read('src/main/main.js').includes('mapTimerDismissed') === false &&
+    read('src/main/main.js').includes('mapMode') === false &&
+    read('src/main/main.js').includes('const newMap') === false &&
+    read('src/renderer/tasks.html').includes('Nyxih Helper') &&
+    read('src/main/window.js').includes("title: 'Nyxih — Helper'") &&
+    read('test/area-index.test.mjs').includes('reports helper info'),
+  'Helper must hide when the area has no info; Stopwatch must own the panel/auto-start/categories/runs and never switch the Helper'
+);
+check(
+  'Stopwatch auto-start fires only for a positively identified map area and an enabled panel',
+  read('src/main/game/map-run.js').includes('isConfirmedMapArea') &&
+    read('src/main/game/map-run.js').includes("campaignState.areaId") &&
+    read('src/main/game/map-run.js').includes("campaignState.areaClass === 'map'") &&
+    read('src/main/game/map-run.js').includes('miniState.timerOn') &&
+    read('src/main/game/map-run.js').includes('miniState.mapTimerAutoStart') &&
+    read('src/main/game/map-run.js').includes("miniState.status !== 'idle'") &&
+    read('src/main/game/map-run.js').includes('mapTimerRun') &&
+    read('src/main/main.js').includes('canAutoStartMapRun') &&
+    read('src/main/main.js').includes('isConfirmedMapArea') &&
+    read('test/area-index.test.mjs').includes('never uses the unknown fallback') &&
+    read('test/area-index.test.mjs').includes('mapTimerRun: true'),
+  'auto-start must require a confirmed map area ID, panel on, auto-start on, idle timer and no existing map run; unknown/new maps never auto-start'
 );
 check(
   'pinned guide is objectives-only (no added area tips/reminders) and the mini timer is clickable',
@@ -646,13 +684,11 @@ check(
   'hideout must show only Home sweet home, maps only You are mapping, campaign only objectives; no leveling/area reminders in the pinned guide; mini timer clicks work'
 );
 check(
-  'the guide toggle always reopens a hidden guide, including while a map is active',
+  'the guide toggle only controls the Helper (no map-timer coupling)',
   read('src/main/main.js').includes('function toggleMiniGuide()') &&
-    read('src/main/main.js').includes('if (!state.guideOn)') &&
-    read('src/main/main.js').includes('mini.setGuide(true)') &&
-    read('src/main/main.js').includes('if (lastMapActive && state.mapTimer) mapTimerDismissed = true') &&
-    read('src/main/main.js').includes('mini.setGuide(false)'),
-  'clicking the guide toggle when guideOn is false must enable and show the guide instead of only toggling map-timer dismissal'
+    read('src/main/main.js').includes('mini.setGuide(!mini.state().guideOn)') &&
+    read('src/main/main.js').includes('mapTimerDismissed') === false,
+  'guide toggle must not toggle map timer state or hide/show Stopwatch'
 );
 check(
   'PoE2 1.0 item pool, unique coverage and trade mapping are rebuilt from 1.0 data',

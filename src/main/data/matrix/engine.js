@@ -369,8 +369,33 @@ class MatrixEngine {
         .prepare('SELECT stat_id, stat_text, stat_type FROM modifier_trade_stats WHERE modifier_id = ?')
         .all(row.modifier_id)
     }));
-    const chosenBase = chooseDomain(candidates, { ...context, text });
-    const chosen = refineCandidate(chosenBase, candidates, { ...context, text });
+    // ModAssassinCoin (Prospero's Coins) shares stat text with normal ring
+    // suffixes (e.g. "+X% to Fire Resistance"). Those coin-only templates must
+    // never be matched on ordinary equipment.
+    const coinContext = context.itemClass === 'Coin' || (context.itemTags || []).includes('coin');
+    const usable = coinContext ? candidates : candidates.filter((candidate) => candidate.origin !== 'ModAssassinCoin');
+    if (!usable.length) {
+      return {
+        normalized,
+        domain: 'unknown_unclassified',
+        domainLabel: 'Unknown / unclassified',
+        kind: 'unknown',
+        confidence: 'none',
+        candidates
+      };
+    }
+    const chosenBase = chooseDomain(usable, { ...context, text });
+    if (!chosenBase) {
+      return {
+        normalized,
+        domain: 'unknown_unclassified',
+        domainLabel: 'Unknown / unclassified',
+        kind: 'unknown',
+        confidence: 'none',
+        candidates
+      };
+    }
+    const chosen = refineCandidate(chosenBase, usable, { ...context, text });
     const wantedType = expectedTradeType(chosen.code);
     const canonicalText = normalized;
     const canonical = this.db

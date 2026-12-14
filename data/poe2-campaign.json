@@ -1,21 +1,24 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-3",
+  "dataVersion": "1.0-guide-nyxih-4",
   "league": null,
   "verified": true,
   "updated": "2026-12-14",
-  "notes": "Acts 1-4 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 5-6 add the 1.0 act overview and the best-supported zone/boss steps from community 1.0 guides (OutputLag, Maxroll, Mobalytics), while unverified Act 5 areas keep area names only. Informational guidance, not completion tracking.",
+  "notes": "Acts 1-3 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 4-6 were updated from the verified 1.0 research in docs/POE2-ACT4-5-RESEARCH.md (client build 27312575, wiki, PoE2DB, OutputLag, official hotfixes): Act 4 Matiki/weapon-piece gating and optional-island rewards, full Act 5 zone guidance with optional branches, and Act 6 The Beast/Nexus plus The Ziggurat Refuge epilogue and first Waystone. 1.0.0b (2026-12-14) fixed Act 5 supporting fire, Fallen Estates party progression and Paulius respawn plus the Act 6 phase-1 knockback; it added no areas, waypoints or route changes. Informational guidance, not completion tracking.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
     "guideActs": "1-6",
     "areaNames": "GGG PoE2 1.0 client build 27312575 (Steam)",
     "verifiedIn1_0": true,
-    "acts5And6": "Act 5: overview + Cisterns, Den of Pleasure, Blighted Crypt; Act 6: overview + Asala/Doryani/Tavakai/Oriana dreams, Domain of the Beast and Nexus. Other Act 5 areas keep verified names only.",
+    "acts5And6": "Act 5: all 18 zones guided (town first by convention; arrival via Oriath Harbour), optional branches The Grand Arena, Blighted Crypt and Den of Pleasure. Act 6: all 8 campaign zones plus The Ziggurat Refuge epilogue; The Beast is in Nexus of Nightmare and the first Waystone is from Doryani in The Ziggurat Refuge.",
     "wording": "Rewritten and condensed for Nyxih; not a verbatim copy of the source guide.",
-    "tips": "Guaranteed/hidden campaign rewards cross-checked against Mobalytics, Maxroll and OutputLag 1.0 guides (Dec 2026); 1.0 hotfixes may move some values.",
-    "acts5And6Sources": "OutputLag 1.0 leveling/Act 5/Act 6 guides, Maxroll campaign guide, Mobalytics (Dec 2026)"
+    "tips": "Leveling tips updated from docs/POE2-ACT4-5-RESEARCH.md §5 and 1.0.0b: Act 5 is −40% throughout (no late −50% step), Act 6 −50%, endgame −60%; Matiki in Volcanic Warrens, Den of Pleasure branch, Grand Arena/Den books, Gemcrust Skull, Slums no waypoint, first Waystone from Doryani in The Ziggurat Refuge.",
+    "acts5And6Sources": "docs/POE2-ACT4-5-RESEARCH.md; PoE2DB quest pages (The Search, The Siege of Oriath, Restoring the Supply, Dear Veronica, Pleasure and Pain, The Blighted, Dark Mists, Tribal Medicine, The Runeseeker, Plunder's Point, The Edge of Oblivion, Nexus of Nightmare); wiki Act 4/5/6 + Gemcrust Skull + The Hideaway; OutputLag 1.0 guides; official 1.0.0b post.",
+    "acts4To6Research": "docs/POE2-ACT4-5-RESEARCH.md (verified 2026-12-14): 1.0 zone order, waypoints, levels, objectives and permanent rewards for Acts 4-6; 1.0 client build 27312575 + wiki/PoE2DB/OutputLag/official notes.",
+    "patch1_0_0b": "1.0.0b (posted 2026-12-14 21:35 CET): Act 5 final-boss supporting fire, Fallen Estates party progression, Paulius respawn, Act 6 final-boss phase-1 knockback; no area, waypoint or route changes.",
+    "subAreas": "Shoreline Hideout (Act 4 claimable hideout, no waypoint) and Deserted Post (Plunder's Point) are sub-areas, not campaign zones; Shoreline Hideout is recorded as an unlock in the Singing Caverns guide."
   },
   "acts": [
     {
@@ -1178,10 +1181,28 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Travel from Isle of Kin to Volcanic Warrens"
+          "title": "Act 4 — −30% all res; outer islands start at 46 and scale +1 per other island cleared (max +5)",
+              "direction": "Islands are free-order. End-of-route levels: Eye/Halls/Trial 51/52/51, Arastas/Excavation 52, Ngakanu/Heart 53."
             },
             {
-              "title": "Travel from Kedge Bay to Journey's End"
+              "title": "The Search: talk to Doryani, Alva and Rog, then charter a boat with Makoru"
+            },
+            {
+              "title": "Full town: vendors, gamble, currency exchange and hideout selection"
+            },
+            {
+              "title": "Optional: The Runeseeker — collect four map pieces, then talk to Dannig and Makoru",
+              "direction": "Four map pieces are found across the Act 4 islands; Plunder's Point unlocks Runeforging / the Verisium Anvil.",
+              "rewardText": "Runeforging / Verisium Anvil",
+              "optional": true
+            },
+            {
+              "title": "Travel from Isle of Kin to Volcanic Warrens",
+              "optional": true
+            },
+            {
+              "title": "Travel from Kedge Bay to Journey's End",
+              "optional": true
             },
             {
               "title": "Travel from Abandoned Prison to Solitary Confinement"
@@ -1190,10 +1211,15 @@
               "title": "Travel from Whakapanu Island to Singing Caverns"
             },
             {
-              "title": "Travel from Shrike Island to Eye of Hinekora, then Trial of the Ancestors"
+              "title": "Sail to Arastas, then head into The Excavation",
+              "direction": "Requires the weapon pieces from Singing Caverns, Shrike Island and Solitary Confinement."
             },
             {
-              "title": "Travel from Arastas to The Excavation, then Ngakanu"
+              "title": "Talk to Rhodri, then sail to Ngakanu"
+            },
+            {
+              "title": "Once Matiki is freed in Volcanic Warrens, sail from Kingsmarch to Eye of Hinekora, then Trial of the Ancestors",
+              "optional": true
             }
           ]
         },
@@ -1206,7 +1232,8 @@
               "optional": true
             },
             {
-              "title": "Defeat Blind Beast",
+              "title": "Defeat the Blind Beast",
+              "rewardText": "Sulphite Potion (+10% Lightning Resistance) · Blank Greater Rune (turn in at Dannig) · Level 12 Uncut Skill Gem",
               "optional": true
             },
             {
@@ -1223,7 +1250,9 @@
               "optional": true
             },
             {
-              "title": "Head to Volcanic Warrens"
+              "title": "Head to Volcanic Warrens",
+              "direction": "Freeing Matiki in Volcanic Warrens unlocks the optional Eye of Hinekora chain.",
+              "optional": true
             }
           ]
         },
@@ -1237,14 +1266,23 @@
               "optional": true
             },
             {
-              "title": "Defeat Krutog"
+              "title": "Defeat Krutog",
+              "direction": "Krutog is physical/lightning and frees Matiki.",
+              "optional": true
             },
             {
-              "title": "Head back to ship, then Sail to Kedge Bay"
+              "title": "Free Matiki to unlock Eye of Hinekora",
+              "direction": "Matiki is in Volcanic Warrens in 1.0, not on Shrike Island. The Eye of Hinekora chain is optional but high value.",
+              "rewardText": "Unlocks Eye of Hinekora",
+              "optional": true
             },
             {
               "title": "Clear the Volcanic Nest",
               "rewardText": "Rare ruby or topaz ring (10% quality)",
+              "optional": true
+            },
+            {
+              "title": "Head back to ship, then Sail to Kedge Bay",
               "optional": true
             }
           ]
@@ -1263,11 +1301,13 @@
               "optional": true
             },
             {
-              "title": "Look for Dead Man's Chest",
+              "title": "Look for Dead Man's Chest, then summon Tujen",
+              "rewardText": "map piece",
               "optional": true
             },
             {
-              "title": "Head to Journey's End"
+              "title": "Head to Journey's End",
+              "optional": true
             }
           ]
         },
@@ -1276,20 +1316,26 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Defeat Captain Hartlin"
+              "title": "Defeat Captain Hartlin, then take the Verisium Ingots to Dannig",
+              "direction": "Dannig is in Kingsmarch.",
+              "optional": true
             },
             {
-              "title": "Loot Versium, then talk to Dannig in Kingsmarch"
-            },
-            {
-              "title": "Release Freya"
+              "title": "Use the Verisium Spikes to release Freya",
+              "optional": true
             },
             {
               "title": "Defeat Omniphobia",
-              "rewardText": "Uncut skill gem (level 13) · 2 passive points"
+              "optional": true
             },
             {
-              "title": "Head back to ship, then Sail to Abandoned Prison"
+              "title": "Turn in Dark Mists to Tujen",
+              "rewardText": "Mist-shrouded Tome (2 Weapon Set points) · 7,500 gold · Level 13 Uncut Skill Gem",
+              "optional": true
+            },
+            {
+              "title": "Head back to ship, then Sail to Abandoned Prison",
+              "optional": true
             }
           ]
         },
@@ -1308,7 +1354,13 @@
             },
             {
               "title": "Defeat Great White One",
-              "rewardText": "Pick one: · 30% Armour, Evasion and ES · 15% Armour vs Ele., Deflec., Faster ES",
+              "rewardText": "Shark Fin",
+              "optional": true
+            },
+            {
+              "title": "Turn in the Shark Fin to Kaimana (Kingsmarch or Ngakanu)",
+              "direction": "Choose Kaom's Lesson or Rakiata's Lesson: 30% Armour, Evasion and ES, or 15% Armour vs Ele., Deflection and faster ES.",
+              "rewardText": "Choice of Kaom's Lesson or Rakiata's Lesson",
               "optional": true
             },
             {
@@ -1321,15 +1373,25 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Look for Beckoning Clam",
-              "rewardText": "A rare pearlescent amulet",
+              "title": "Look for Beckoning Clam, then take the Humming Pearl to Rog",
+              "rewardText": "Pearlescent Amulet",
               "optional": true
             },
             {
-              "title": "Defeat Diamora"
+              "title": "Defeat Diamora",
+              "rewardText": "Level 12 Uncut Skill Gem"
             },
             {
-              "title": "Talk to Hooded One"
+              "title": "Collect the weapon piece for The Search"
+            },
+            {
+              "title": "Complete Hostile Takeover to unlock Shoreline Hideout",
+              "direction": "Shoreline Hideout is a claimable player hideout with no waypoint.",
+              "rewardText": "Shoreline Hideout (claimable hideout)",
+              "optional": true
+            },
+            {
+              "title": "Talk to the Hooded One"
             },
             {
               "title": "Head back to ship, then Sail to Shrike Island"
@@ -1345,18 +1407,22 @@
               "optional": true
             },
             {
-              "title": "Talk to Matiki and Navali"
-            },
-            {
-              "title": "Complete Kaom's, Maata's and Rakiata's trials"
-            },
-            {
-              "title": "Look for Silent Halls, then Pay your respects",
-              "rewardText": "+5% maximum mana",
+              "title": "Talk to Matiki and Navali",
+              "direction": "Matiki is freed in Volcanic Warrens; without him the Eye chain stays locked.",
               "optional": true
             },
             {
-              "title": "Head to Halls of the Dead"
+              "title": "Complete Kaom's, Maata's and Rakiata's trials",
+              "optional": true
+            },
+            {
+              "title": "Pay your respects at Navali's Rest",
+              "rewardText": "+5% maximum Mana",
+              "optional": true
+            },
+            {
+              "title": "Head to Halls of the Dead",
+              "optional": true
             }
           ]
         },
@@ -1366,18 +1432,21 @@
           "guide": [
             {
               "title": "Complete Tawhoa's, Tasalio's and Ngamahu's trials",
-              "rewardText": "3× blank tattoos",
+              "rewardText": "Tattoo choices: +5 Dex or +5% Lightning · +5 Int or +5% Cold · +5 Str or +5% Fire",
               "optional": true
             },
             {
               "title": "Defeat Yama",
-              "rewardText": "2 passive points"
+              "bossTip": "Yama uses chaos, clones and time-stop — extra movement speed helps.",
+              "optional": true
             },
             {
-              "title": "Pick up the Silver Coin"
+              "title": "Pick up the Silver Coin",
+              "optional": true
             },
             {
-              "title": "Head to Trial of the Ancestors"
+              "title": "Head to Trial of the Ancestors",
+              "optional": true
             }
           ]
         },
@@ -1386,11 +1455,14 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Talk to Navali",
-              "rewardText": "2 passive points"
+              "title": "Turn in the Silver Coin to Navali for the Tattoo of Hinekora",
+              "direction": "Optional 2-point side quest, not an Ascendancy trial.",
+              "rewardText": "Tattoo of Hinekora: 2 Weapon Set points",
+              "optional": true
             },
             {
-              "title": "Head back to ship, then Sail to Arastas"
+              "title": "Head back to ship, then Sail to Arastas",
+              "optional": true
             }
           ]
         },
@@ -1399,8 +1471,13 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Keep clearing until Chapel Key drops, then Enter Chapel",
-              "rewardText": "30% flask life recovery · 30% flask mana recovery",
+              "title": "Keep clearing until the Chapel Key drops, then enter the Chapel",
+              "optional": true
+            },
+            {
+              "title": "Defeat the Goddess of Justice and choose flask recovery",
+              "direction": "The 30% flask recovery choice is the Goddess of Justice reward, not the Chapel Key; it can be reallocated.",
+              "rewardText": "Choice: 30% flask Life recovery or 30% flask Mana recovery",
               "optional": true
             },
             {
@@ -1418,10 +1495,14 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Defeat Prisoner"
+              "title": "Defeat The Prisoner",
+          "rewardText": "Amber, Jade or Lapis Amulet · Level 12 Uncut Skill Gem"
             },
             {
-              "title": "Talk to Hooded One"
+              "title": "Collect the weapon piece for The Search"
+            },
+            {
+              "title": "Talk to the Hooded One"
             },
             {
               "title": "Head back to ship, then Sail to Whakapanu Island"
@@ -1437,13 +1518,18 @@
               "optional": true
             },
             {
-              "title": "Defeat Scourge"
+              "title": "Defeat Scourge of the Skies",
+              "rewardText": "Ring choice · Level 12 Uncut Skill Gem"
             },
             {
-              "title": "Release Matiki, then head back to Ship"
+              "title": "Collect the weapon piece for The Search"
             },
             {
-              "title": "Speak to Matiki, then sail to Eye of Hinekora"
+              "title": "Collect the map piece for Plunder's Point",
+              "optional": true
+            },
+            {
+              "title": "Head to Arastas once all three weapon pieces are collected"
             }
           ]
         },
@@ -1463,14 +1549,15 @@
               "optional": true
             },
             {
-              "title": "Defeat Torvian"
+              "title": "Defeat Torvian",
+              "bossTip": "Use the boulders to break Torvian's caster buffs."
             },
             {
               "title": "Head to The Excavation"
             },
             {
               "title": "Ring the bells in the Town Square and at the Cliffside",
-              "rewardText": "3 exalted · 3 regal orbs",
+              "rewardText": "3 Regal · 3 Exalted",
               "optional": true
             }
           ]
@@ -1480,7 +1567,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional island — explore and check the quest objective"
+              "title": "Optional level 53 island — XP and loot only",
+              "direction": "No quest or permanent reward identified in the 1.0 quest tables; treat it as an optional XP/loot stop.",
+              "optional": true
             }
           ]
         },
@@ -1489,13 +1578,14 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Defeat Benedictus"
+              "title": "Defeat Benedictus",
+              "bossTip": "Benedictus is a rock-maze and lightning fight — keep moving between cover."
             },
             {
               "title": "Stay with Tavakai and Makoru"
             },
             {
-              "title": "Talk to Hooded One, then head back to Kingsmarch"
+              "title": "Talk to the Hooded One, then return to Kingsmarch and talk to Rhodri"
             }
           ]
         },
@@ -1503,6 +1593,12 @@
           "name": "Ngakanu",
           "objectives": [],
           "guide": [
+            {
+              "title": "Turn in the Shark Fin to Kaimana",
+              "direction": "Turn in at Ngakanu or Kingsmarch; choose Kaom's Lesson or Rakiata's Lesson.",
+              "rewardText": "Choice of Kaom's Lesson or Rakiata's Lesson",
+              "optional": true
+            },
             {
               "title": "Run the league mechanic",
               "optional": true
@@ -1527,7 +1623,8 @@
               "optional": true
             },
             {
-              "title": "Confront Tavakai"
+              "title": "Confront Tavakai",
+              "bossTip": "Tavakai is a two-phase melee fight."
             },
             {
               "title": "Talk to Tavakai, then sail from Kingsmarch to Act 5"
@@ -1539,7 +1636,18 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional island — explore and check the quest objective"
+              "title": "Optional level 53 island — unlock the route with four map pieces",
+              "direction": "Collect four map pieces across the Act 4 islands, then talk to Dannig and Makoru.",
+              "optional": true
+            },
+            {
+              "title": "Summon Dannig, use the explosives and enter the Deserted Post",
+              "optional": true
+            },
+            {
+              "title": "Talk to Farrow to unlock Runeforging",
+              "rewardText": "Verisium Anvil / Runeforging · 300 Verisium",
+              "optional": true
             }
           ]
         },
@@ -1548,7 +1656,9 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Optional island — explore and check the quest objective"
+              "title": "Optional level 53 island — XP and loot only",
+              "direction": "No quest or permanent reward identified in the 1.0 quest tables; treat it as an optional XP/loot stop.",
+              "optional": true
             }
           ]
         }
@@ -1562,38 +1672,196 @@
         {
           "name": "The Hideaway",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Town hub — arrive from Oriath Harbour after freeing Cedrus",
+              "direction": "Cedrus (martial weapons), Elwynian (caster weapons, foci, flasks, charms, jewellery; disenchant), Hooded One (identify, gold respec, gem reshape, gamble), Salvage Bench, Forgemaster's Bench and Well."
+            },
+            {
+          "title": "Turn in the Mysterious Vial to Elwynian",
+              "direction": "Requires destroying the Roach Nests at the Cisterns Waterwheel (Restoring the Supply).",
+              "rewardText": "+5% maximum Life"
+            },
+            {
+              "title": "Turn in The Blighted to Elwynian",
+              "direction": "After clearing Blighted Crypt.",
+              "rewardText": "Level 14 Uncut Skill Gem",
+              "optional": true
+            },
+            {
+              "title": "Turn in Dear Veronica to Cedrus or Elwynian",
+              "direction": "After killing Thrax in The Grand Arena and picking up Veronica.",
+              "rewardText": "Book of Specialisation (2 Weapon Set points)",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "Oriath Harbour",
           "objectives": [],
           "guide": [
             {
-              "title": "Act 5 — −40% all res (check in-zone; late Act 5 may read −50%)",
-              "direction": "Collect the Mysterious Vial, both +2 point books and the +40 Spirit from Blighted Crypt before Lumerius. Cap fire and lightning.",
-              "rewardText": "+40 Spirit · +4 passive points · +5% Life · level 14 Spirit Gem",
-              "bossTip": "Lumerius: physical slams cannot be blocked; do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2."
+              "title": "Act 5 — −40% all res from start to finish",
+              "direction": "Slums of Theopolis has no waypoint; optional power branches are The Grand Arena (off Plaza of Patrons), Blighted Crypt (off The Hallowed Tombs) and Den of Pleasure (off Fallen Estates or The Undercroft). Act rewards are earned later in the act, not in the Harbour."
             },
             {
-              "title": "Use the Mysterious Vial and both books before the final fight",
-              "direction": "Cisterns → Den of Pleasure → Blighted Crypt; use each reward as you get it.",
-              "rewardText": "+5% Life · +2 points per book · +40 Spirit"
+              "title": "Free Cedrus, talk to the Hooded One and Cedrus, then defeat Odyg",
+              "direction": "Optional: Admiral Korvan → Seafarer's Key → The Fair Marylene chest."
+            },
+            {
+              "title": "Head into The Hideaway"
             }
           ]
         },
         {
           "name": "Slums of Theopolis",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Find the Cisterns entrance",
+              "direction": "No waypoint in the Slums — the next waypoint is in The Cisterns."
+            },
+            {
+              "title": "Optional: explore Ursea, the Humble Convent, Hanging Yard and Thieves' Hollows",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "The Cisterns",
           "objectives": [],
           "guide": [
             {
-              "title": "Find the Mysterious Vial in the Cisterns",
-              "direction": "Search the side passages before moving on.",
-              "rewardText": "+5% Life (permanent)"
+              "title": "Destroy the Roach Nests at the Waterwheel (Restoring the Supply)",
+          "direction": "Take the Mysterious Vial to Elwynian in The Hideaway for the reward.",
+              "rewardText": "+5% maximum Life (turn in to Elwynian)"
+            },
+            {
+              "title": "Defeat The Vermin Lord"
+            },
+            {
+              "title": "Exit to the Plaza of Patrons"
+            },
+            {
+              "title": "Optional: Rafe and the Smugglers' Stashes",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Plaza of Patrons",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Defeat The Profane Colossus"
+            },
+            {
+              "title": "Summon Cedrus for Dear Veronica",
+              "direction": "Optional branch: The Grand Arena, to kill Thrax and pick up Veronica.",
+              "optional": true
+            },
+            {
+              "title": "Take the exit to the Eternal Pantheon"
+            }
+          ]
+        },
+        {
+          "name": "The Grand Arena",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Optional branch off Plaza of Patrons — kill Thrax for Dear Veronica",
+              "direction": "Kill Thrax, pick up Veronica, then return to Cedrus or Elwynian.",
+              "rewardText": "Book of Specialisation (2 Weapon Set points)",
+              "optional": true
+            },
+            {
+              "title": "Optional: A Survivor (Cassius)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Eternal Pantheon",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Summon Cedrus and the Hooded One, then talk to Innocence",
+              "direction": "Enter The Hallowed Tombs afterwards."
+            },
+            {
+              "title": "Optional: Phanos and the Ring of Statues",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "The Hallowed Tombs",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Pass through to the Gardens of Cecilia"
+            },
+            {
+              "title": "Optional: Caelus and the Sanguar Tomb",
+              "optional": true
+            },
+            {
+              "title": "Optional branch: Blighted Crypt (dead end)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Blighted Crypt",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Optional branch off The Hallowed Tombs — clear The Blighted",
+              "direction": "Summon Elwynian, destroy the Heart of the Blight and kill Blighted Revulsion; this is a dead-end branch.",
+              "rewardText": "Gemcrust Skull: +40 Spirit · Level 14 Uncut Spirit Gem",
+              "bossTip": "The Gemcrust Skull is the largest Spirit pickup before Lumerius — use the level 14 Uncut Spirit Gem immediately.",
+              "optional": true
+            },
+            {
+              "title": "Return to Elwynian to turn in The Blighted",
+              "rewardText": "Level 14 Uncut Skill Gem",
+              "optional": true
+            },
+            {
+              "title": "Optional: Guarded Nest and Notable Sarcophagus",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Gardens of Cecilia",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Pass through to the Fallen Estates"
+            },
+            {
+              "title": "Optional: Anatolia, Hedge Maze and Unfinished Match",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Fallen Estates",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Reach the gate, summon Cedrus and Elwynian, then enter the Estate",
+              "direction": "1.0.0b fixed the Cedrus/Elwynian party progression here."
+            },
+            {
+              "title": "Optional branch: Den of Pleasure (also entered from The Undercroft)",
+              "optional": true
+            },
+            {
+              "title": "Optional: Gemling Commander and the Wine Cellar",
+              "optional": true
             }
           ]
         },
@@ -1602,83 +1870,118 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Find Armando's book",
-              "direction": "Explore the Den of Pleasure before leaving Act 5.",
-              "rewardText": "+2 passive points"
-            }
-          ]
-        },
-        {
-          "name": "Plaza of Patrons",
-          "objectives": [],
-          "guide": []
-        },
-        {
-          "name": "The Grand Arena",
-          "objectives": [],
-          "guide": []
-        },
-        {
-          "name": "Eternal Pantheon",
-          "objectives": [],
-          "guide": []
-        },
-        {
-          "name": "The Hallowed Tombs",
-          "objectives": [],
-          "guide": []
-        },
-        {
-          "name": "Blighted Crypt",
-          "objectives": [],
-          "guide": [
+              "title": "Optional branch from Fallen Estates or The Undercroft",
+              "direction": "Pleasure and Pain is one of the four Act 5 side objectives with permanent power.",
+              "optional": true
+            },
             {
-              "title": "Clear the Blighted Crypt for the Gemcrust Skull",
-              "direction": "Take the skull reward before Lumerius.",
-              "rewardText": "+40 Spirit · level 14 Spirit Gem",
-              "bossTip": "This is the largest Spirit pickup before Lumerius — use the Uncut Spirit Gem immediately."
+              "title": "Defeat Armando, the Showman in the Theater of Flesh",
+              "rewardText": "Book of Specialisation (2 Weapon Set points) · 5 Rogue's Markers",
+              "optional": true
             }
           ]
-        },
-        {
-          "name": "Gardens of Cecilia",
-          "objectives": [],
-          "guide": []
-        },
-        {
-          "name": "Fallen Estates",
-          "objectives": [],
-          "guide": []
         },
         {
           "name": "Estate of the High Templar",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Collect the four Busts (Voll, Maxarius, Gallio, Speratus) and place them on the Dining Hall plinths",
+              "direction": "If a bust appears unreachable, check the floor below near the waypoint."
+            },
+            {
+              "title": "Defeat Siro, then enter The Undercroft"
+            },
+            {
+              "title": "Optional: Exhibit of Wealth and the Hidden Room",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "The Undercroft",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Talk to the Deranged Man about Rafe (The Rat Eater)",
+              "optional": true
+            },
+            {
+              "title": "Exit to the Cradle of the Nine"
+            },
+            {
+              "title": "Optional: second Den of Pleasure entrance, Smuggler's Stash and Suspicious Vase",
+              "optional": true
+            },
+            {
+              "title": "If the Eternal Servants league quest stalls, try the community workaround: click the scroll to Dominus here and return to town",
+              "direction": "Player-reported workaround, not an official fix.",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "Cradle of the Nine",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Summon Cedrus and talk to Essie, then kill Paulius",
+              "direction": "1.0.0b fixed Paulius's respawn."
+            },
+            {
+              "title": "Open the Sarcophagus, then talk to Innocence and the Hooded One"
+            },
+            {
+              "title": "Enter The Procession Hall"
+            },
+            {
+              "title": "Optional: Twilight Doctrine — one-time XP scroll, not a permanent stat",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "The Procession Hall",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Kill Nero, Pontifex of Utopia"
+            },
+            {
+              "title": "Enter the Noble Terraces"
+            },
+            {
+              "title": "Optional: Truth's Hand and Forgotten Tithings",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "Noble Terraces",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Kill Magnus, Gavel of the Saviour"
+            },
+            {
+              "title": "Use the lever to open the Sea Gate, then enter the Square of the Saviour"
+            },
+            {
+              "title": "Optional: Tolling Bells",
+              "optional": true
+            }
+          ]
         },
         {
           "name": "Square of the Saviour",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Talk to the Hooded One, then defeat Lumerius, the Saviour",
+              "direction": "The finale runs Tiberius → Augustus → Lumerius and ends Act 5. Use the Mysterious Vial, both Books of Specialisation and the Gemcrust Skull before the fight.",
+          "bossTip": "Lumerius: two phases with heavy lightning/fire; physical slams cannot be blocked, and do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2. 1.0.0b fixed supporting-fire targeting; Hotfix 4 cut phase-2 damage."
+            }
+          ]
         }
       ]
     },
@@ -1690,7 +1993,12 @@
         {
           "name": "All That Remains",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Act 6 — −50% all res; The Edge of Oblivion starts here",
+              "direction": "Talk to the Hooded One, then head to the Corrupted Expanse."
+            }
+          ]
         },
         {
           "name": "Corrupted Expanse",
@@ -1698,9 +2006,12 @@
           "guide": [
             {
               "title": "Act 6 — −50% all res; clear the three dreams",
-              "direction": "Clear Asala's, Doryani's and Tavakai's dreams, then Oriana's Dream. Use Oriana's book before the Nexus. Stack Life and armour for the mostly physical Beast, but cap all res for phase 2.",
-              "rewardText": "+4 passive points (two books) · first Waystone",
+              "direction": "Clear Asala's, Doryani's and Tavakai's dreams in any order, then Oriana's Dream. Use Oriana's book before the Nexus; the three 61-level dreams give no permanent reward. Two Books of Specialisation come from Oriana's Dream and The Beast in Nexus of Nightmare; the first Waystone is from Doryani in The Ziggurat Refuge.",
               "bossTip": "Re-check resistances in-zone; endgame applies −60%."
+            },
+            {
+              "title": "Optional: re-enter the Expanse for rares",
+              "optional": true
             }
           ]
         },
@@ -1741,7 +2052,7 @@
             {
               "title": "Defeat Oriana, then wait for and use her book",
               "direction": "Her book can take a moment to appear — do not leave before using it.",
-              "rewardText": "+2 passive points",
+              "rewardText": "Book of Specialisation (2 Weapon Set points)",
               "bossTip": "Move sideways from barrages, roll through slams, and stay until the book is used."
             }
           ]
@@ -1751,9 +2062,8 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Defeat The Beast",
-              "rewardText": "+2 passive points · Tier 1 Waystone",
-              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first."
+              "title": "Transition zone — cross the Domain and take the Loose Membrane to the Nexus",
+              "direction": "Essences and rares only: The Beast, its Book of Specialisation and the first Waystone are not here."
             }
           ]
         },
@@ -1762,9 +2072,23 @@
           "objectives": [],
           "guide": [
             {
-              "title": "Finish Act 6 and claim your first Waystone",
-              "direction": "Complete the campaign, then talk to Doryani for your first Waystone.",
-              "rewardText": "Tier 1 Waystone"
+          "title": "Defeat The Beast",
+              "rewardText": "Book of Specialisation (2 Weapon Set points)",
+              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first; 1.0.0b fixed the phase-1 knockback."
+            },
+            {
+              "title": "Talk to Doryani, then head to The Ziggurat Refuge"
+            }
+          ]
+        },
+        {
+          "name": "The Ziggurat Refuge",
+          "objectives": [],
+          "guide": [
+            {
+              "title": "Epilogue — talk to Doryani to claim the first Waystone",
+              "direction": "Endgame hub after the campaign; the first Waystone comes from Doryani here, not from the Domain of the Beast or the Nexus.",
+              "rewardText": "First Waystone (Tier 1)"
             }
           ]
         }

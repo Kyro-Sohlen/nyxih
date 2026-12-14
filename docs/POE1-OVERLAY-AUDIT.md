@@ -453,6 +453,31 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
   `npm run test:matrix` (173 tests), overlay smoke.
 
+## 0.99.0 — Helper / Stopwatch split and area-ID modes
+
+- The pinned guide is renamed **Nyxih Helper** and is guide-only. It shows when
+  the current area has info (campaign guide steps, hideout/town state) and hides
+  in maps/unknown areas with no info; it no longer hides while a map timer runs
+  and no longer switches with the timer. The old 0.98.9 map-timer guide-toggle
+  branch was removed.
+- **Stopwatch** is a separate Companion rail page and the target of the timer
+  window's *Start new* action. It owns the panel toggle, start-new dialog,
+  categories, saved timers, active-run actions and the optional *Auto-start map
+  runs* setting. Old `mini-categories`/`mini-runs` views remain accessible from it.
+- **Area classification:** `data/area-index/<game>.json` (generated from local
+  world-area data + POB `WorldAreas`) is looked up by the `Generating` area ID
+  paired with the entry line. Tracker state now carries `areaId`, `areaClass`,
+  `zone.isHideout`, `zone.isTown`, `hasInfo` and `isMap`. PoE1 duplicate names
+  (The Coast Act 1 vs Act 6, The Den) resolve by the ID's act; PoE2 The Molten
+  Vault (`G3_9`) stays campaign while Molten Vault (`MapVaalFoundry`) is a map.
+- **Auto-start gating:** `src/main/game/map-run.js` requires a positively
+  classified map ID + `timerOn` + `mapTimerAutoStart` + idle timer; unknown/new
+  maps never auto-start, map-to-map moves do not restart, and manual timers are
+  never replaced. The Stopwatch panel is independent of Helper visibility.
+- **Verification:** `npm run test:matrix` 186/186, `npm run audit:overlay` 79/79,
+  Electron smoke (including Helper and Stopwatch page checks), and all data
+  audits green.
+
 ## Sources
 
 - [PoE Wiki — Guide:Regex](https://www.poewiki.net/wiki/Guide:Regex)

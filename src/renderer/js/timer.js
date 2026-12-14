@@ -69,7 +69,7 @@ function render() {
             `<button class="timer-icon-btn" data-action="${action}" title="${title}" aria-label="${title}">${icon(glyph)}</button>`
         )
         .join('')
-    : `<button class="timer-start-new" data-action="open-mini" title="Start a new timer in the Companion">${icon('plus')}<span>Start new</span></button>`;
+    : `<button class="timer-start-new" data-action="open-mini" title="Start a new timer in Stopwatch">${icon('plus')}<span>Start new</span></button>`;
 }
 
 function apply(state) {
