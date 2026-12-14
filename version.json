@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.94.5",
+  "latestAppVersion": "0.94.6",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.94.5: mini guide matches PoE Overlay (interactive, transparent, no X, no click-through toggling); requirements documented.",
+  "notes": "Sarn 0.94.6: optional Click-through guide setting restored; default interactive transparent guide (PoE Overlay-style), no X.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

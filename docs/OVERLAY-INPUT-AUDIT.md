@@ -83,9 +83,10 @@ Sarn now applies that to every native panel:
 - `WS_EX_TOPMOST` is cleared (normal z-order: above the game, below normal apps);
 - minimizing the game hides its owned windows with it;
 - the S lens and area guide stay attached to the game surface, not the desktop;
-- the mini guide is fully interactive—not click-through—with no X close button,
-  matching PoE Overlay. The earlier per-element `setIgnoreMouseEvents` versions
-  were wrong: they made Windows flip between the game and desktop cursor.
+- the mini guide defaults to a fully interactive, transparent window with no X
+  close button, matching PoE Overlay. An optional "Click-through guide" setting
+  applies one stable whole-window toggle; the earlier per-element
+  `setIgnoreMouseEvents` versions were wrong because they flipped the cursor.
 - the S lens window is transparent again, so the circular button has no opaque
   rectangular frame around it.
 

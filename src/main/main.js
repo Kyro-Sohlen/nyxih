@@ -1142,9 +1142,10 @@ function applyMiniSurfaces() {
   else hideTasks();
   if (tasksWindow && !tasksWindow.isDestroyed()) {
     try {
-      // Mini guide is a normal interactive window (not click-through), matching
-      // PoE Overlay's guide. No per-element passthrough means no cursor flipping.
-      tasksWindow.setIgnoreMouseEvents(false);
+      // Default: normal interactive window, matching PoE Overlay's guide.
+      // Optional setting: one stable window-level click-through toggle. Never
+      // toggle per element while the cursor moves; that flips the cursor mode.
+      tasksWindow.setIgnoreMouseEvents(Boolean(state.tasksClickThrough), { forward: true });
     } catch {
       /* window closing */
     }

@@ -14,10 +14,11 @@ Reference implementation: the live **PoE Overlay II Standalone** windows.
 
 ## Mini campaign guide
 
-- It is **not click-through**. It is a normal interactive window, matching the
-  PoE Overlay guide.
-- Do not toggle `setIgnoreMouseEvents` per element or per hover; that makes the
-  cursor flip between the game cursor and the Windows cursor.
+- Default: **not click-through**. It is a normal interactive window, matching
+  the PoE Overlay guide.
+- Must support an optional **"Click-through guide" setting**. Apply it as one
+  stable whole-window toggle, never per element or per hover (that caused the
+  cursor to flip between the game cursor and the Windows cursor).
 - Transparent window background; the rounded panel is the only visible surface.
 - **No X close button on the mini guide.** (User explicitly does not want one.)
 - Header drag/minimize stays available.
