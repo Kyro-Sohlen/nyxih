@@ -234,6 +234,33 @@ class MatrixEngine {
     return [...new Set(out)];
   }
 
+  /**
+   * Unique items that can drop on this base (including variant-named bases such
+   * as "Two-Toned Boots (Armour/Evasion)"). Used to resolve unidentified uniques
+   * to their unique name, like Awakened's "Which one?" prompt.
+   */
+  unidentifiedUniqueCandidates(name) {
+    const value = String(name || '').trim();
+    if (!value) return [];
+    const rows = this.db
+      .prepare(
+        `SELECT DISTINCT u.id, u.name, b.name AS base_name
+         FROM unique_items u JOIN item_bases b ON b.id = u.base_id
+         WHERE lower(b.name) = lower(?) OR lower(b.name) LIKE lower(?) || ' (%'
+         ORDER BY u.name COLLATE NOCASE`
+      )
+      .all(value, value);
+    const seen = new Set();
+    const out = [];
+    for (const row of rows) {
+      const key = String(row.name || '').toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ id: row.id, name: row.name, base: row.base_name || value });
+    }
+    return out;
+  }
+
   rarityRules(category = 'general') {
     return this.db
       .prepare('SELECT * FROM rarity_slot_rules WHERE game_id = ? AND item_category = ?')

@@ -1789,6 +1789,16 @@ function defaultCorruptedOnly(item) {
 }
 
 /**
+ * The clipboard's base line can carry prefixes ("Synthesised Amethyst Ring");
+ * unique/base lookups and the trade type need the underlying base name.
+ */
+function cleanBaseForLookup(text) {
+  return String(text || '')
+    .replace(/^(?:Synthesised|Fractured|Superior|Split|Mirrored)\s+/i, '')
+    .trim();
+}
+
+/**
  * Twice Corrupted is only required when every corruption implicit is ticked.
  * Ticking one corruption outcome must not force double-corrupted copies only.
  */
@@ -2728,6 +2738,7 @@ async function priceCheck({
   league,
   cacheDir,
   game = 'poe1',
+  uniqueName,
   onProgress = () => {},
   enabledIds,
   widenLevel = 0,
@@ -2772,11 +2783,13 @@ async function priceCheck({
   // Astral Plate and the variant is a modifier flag. Keep the display name but
   // query the real base.
   const variantBase = /^(?:Vestigial|Foulborn)\s+(.+)$/i.exec(String(item.baseType || '').trim());
-  const lookupBase = variantBase ? variantBase[1] : item.baseType;
+  const lookupBase = cleanBaseForLookup(variantBase ? variantBase[1] : item.baseType);
   const baseInfo = game === 'poe1' ? poeDb.baseInfo(lookupBase) : null;
   if (baseInfo) {
     item.tradeBase = baseInfo.name;
     item.baseClass = baseInfo.type || null;
+  } else if (item.unidentified && lookupBase && !/^unidentified$/i.test(lookupBase)) {
+    item.tradeBase = lookupBase;
   }
 
   // Experimental bases (Anarchic Spiritblade, Pneumatic Dagger, Alternating
@@ -2806,6 +2819,76 @@ async function priceCheck({
   if (specialBase && baseInfo?.implicit) {
     item.specialBase = true;
     item.baseImplicit = baseInfo.implicit;
+  }
+
+  // Unidentified uniques: the unique name is fixed, and the official trade site
+  // accepts it as a name filter even for unidentified listings. The clipboard
+  // may only show the base type, so resolve the candidates from the local unique
+  // data: unique base -> auto-use its name; several candidates -> ask which one
+  // (Awakened's "Which one?" flow); none -> fall back to base + Unidentified.
+  let unidentifiedUniqueCandidates = [];
+  if (item.rarity === 'unique' && item.unidentified) {
+    const rawName = String(item.tradeName || item.name || '').trim();
+    const baseName = String(item.baseType || '').trim();
+    const placeholderName =
+      !rawName ||
+      /^unidentified$/i.test(rawName) ||
+      rawName.toLowerCase() === baseName.toLowerCase() ||
+      rawName.toLowerCase() === lookupBase.toLowerCase();
+    try {
+      unidentifiedUniqueCandidates = getMatrixEngine(game).unidentifiedUniqueCandidates(lookupBase);
+    } catch {
+      unidentifiedUniqueCandidates = [];
+    }
+    const wanted = typeof uniqueName === 'string' ? uniqueName.trim() : '';
+    let chosen = '';
+    if (wanted && !/^unidentified$/i.test(wanted)) {
+      const match = unidentifiedUniqueCandidates.find(
+        (candidate) => candidate.name.toLowerCase() === wanted.toLowerCase()
+      );
+      if (match) chosen = match.name;
+      else if (!unidentifiedUniqueCandidates.length) chosen = wanted;
+    }
+    if (!chosen && !placeholderName) chosen = rawName;
+    if (!chosen && unidentifiedUniqueCandidates.length === 1) chosen = unidentifiedUniqueCandidates[0].name;
+    item.unidentifiedUniqueCandidates = unidentifiedUniqueCandidates.map((candidate) => candidate.name);
+    if (chosen) {
+      item.name = chosen;
+      item.uniqueNameKnown = true;
+    } else if (unidentifiedUniqueCandidates.length > 1) {
+      return {
+        ok: true,
+        needsUnique: true,
+        uniqueCandidates: item.unidentifiedUniqueCandidates,
+        uniqueName: null,
+        previewOnly: Boolean(previewOnly),
+        item,
+        league,
+        category: 'item',
+        isWarrant: false,
+        dust: null,
+        dustUnknown: false,
+        corruptedOnly: effectiveCorruptedOnly,
+        exactBase: false,
+        fractured: Boolean(item.fractured),
+        fracturedOnly: false,
+        filters: [],
+        unmatched: [],
+        fromOcr,
+        listings: [],
+        total: null,
+        listingLimit,
+        canLoadMore: false,
+        nextListingCount: 0,
+        reducedFrom: null,
+        url: '',
+        margin: 1,
+        relaxed: false,
+        widenLevel: 0,
+        canWiden: false,
+        statsCount: 0
+      };
+    }
   }
 
   // Local SQLite matrix: base, unique candidates and exact stat domains, before

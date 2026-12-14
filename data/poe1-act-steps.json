@@ -321,6 +321,13 @@
         "rewardText": "Waypoint",
         "bossTip": "",
         "essential": true
+      },
+      {
+        "title": "Plan your bandit choice before killing them (3.25+ rewards)",
+        "direction": "Alira: help Alira in The Western Forest, kill Oak + Kraityn. Oak: help Oak in The Wetlands, kill Alira + Kraityn. Kraityn: help Kraityn at The Broken Bridge, kill Oak + Alira. Eramir: kill all three.",
+        "rewardText": "Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · kill all = +1 skill point from Eramir",
+        "bossTip": "Change a bandit choice later for 20 Orbs of Regret + a matching bandit amulet.",
+        "essential": false
       }
     ]
   },
@@ -358,7 +365,7 @@
         "title": "Kill Kraityn (or help)",
         "direction": "North from Crossroads",
         "rewardText": "Waypoint",
-        "bossTip": "Kraityn - fast attacks, lightning dmg",
+        "bossTip": "Kraityn - fast attacks, lightning dmg. Help Kraityn = 8% movement speed; kill all = +1 skill point (Eramir).",
         "essential": true
       }
     ]
@@ -384,7 +391,7 @@
         "title": "Kill Alira (or help), find Waypoint",
         "direction": "South from Riverways",
         "rewardText": "Waypoint 1 passive skill point (The Way Forward)",
-        "bossTip": "Alira - cold/lightning spells, minions",
+        "bossTip": "Alira - cold/lightning spells, minions. Help Alira = +15% all res; kill all = +1 skill point (Eramir).",
         "essential": true
       }
     ]
@@ -435,7 +442,7 @@
       {
         "title": "Through Sacred Ground quest - kill Archbishop Geofri",
         "direction": "",
-        "rewardText": "2 respec points (Through Sacred Ground)",
+        "rewardText": "1 skill point · 2 respec points (Through Sacred Ground)",
         "bossTip": "Geofri - holy spells, minion summons",
         "essential": true
       }
@@ -449,7 +456,7 @@
         "title": "Kill Oak (or help)",
         "direction": "From Riverways, continue south",
         "rewardText": "Waypoint",
-        "bossTip": "Oak - heavy phys damage, life regen",
+        "bossTip": "Oak - heavy phys damage, life regen. Help Oak = +40 life; help Alira = +15% all res; help Kraityn = 8% movement speed; kill all = +1 skill point (Eramir).",
         "essential": true
       }
     ]
@@ -461,8 +468,8 @@
       {
         "title": "Return to Eramir with bandit quest complete",
         "direction": "",
-        "rewardText": "2 passive points (kill all) or bandit bonus",
-        "bossTip": "",
+        "rewardText": "1 passive skill point from Eramir (kill all) or chosen bandit reward",
+        "bossTip": "Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · kill all = +1 point.",
         "essential": true
       }
     ]
@@ -841,6 +848,13 @@
         "rewardText": "Lord's Labyrinth access (Normal, Cruel, Merciless)",
         "bossTip": "Finish all three trials; Izaro waits inside the Labyrinth",
         "essential": true
+      },
+      {
+        "title": "Run the Labyrinth when ready: Normal after Act 3/4, Cruel after Act 7, Merciless before Act 10 Kitava",
+        "direction": "Aspirants' Plaza → trials → Labyrinth. Trials are once per league; Labyrinth runs are per character.",
+        "rewardText": "2 ascendancy points per lab · 6 campaign points total (8 with Eternal Lab)",
+        "bossTip": "Readiness: Normal ~28–35 and 800+ life; Cruel ~50–55 and 1.8–2.1k; Merciless ~65–70 and 2.5–3k with 75% res. Izaro: sidestep slams, clear adds, click Darkshrines.",
+        "essential": false
       }
     ]
   },
@@ -1932,9 +1946,9 @@
     "steps": [
       {
         "title": "Cross to Highgate",
-        "direction": "Linear zone, good for leveling",
+        "direction": "Linear zone; classic 58–62 leveling spot",
         "rewardText": "Waypoint",
-        "bossTip": "",
+        "bossTip": "Aim for about level 70 before Act 10 Kitava. Kill blue packs on the path; skip off-path white mobs.",
         "essential": true
       }
     ]
@@ -2152,10 +2166,10 @@
     "zone": "The Ossuary",
     "steps": [
       {
-        "title": "Complete Merciless Trial of Ascendancy",
-        "direction": "From Ravaged Square",
-        "rewardText": "Merciless Trial 3 - Dart traps 2 respec points (No Love for Old Ghosts)",
-        "bossTip": "",
+        "title": "Complete the final trial and run Merciless Lab before Kitava",
+        "direction": "From The Ravaged Square; the trial is next to the Ossuary waypoint",
+        "rewardText": "Trial 12 (Merciless) · 2 respec points (No Love for Old Ghosts) · Merciless Lab access",
+        "bossTip": "Run Merciless Lab before Act 10 Kitava for your 6th campaign ascendancy point. Readiness ~65–70, 2.5–3k life, 75% elemental res; Izaro: sidestep slams, clear adds, click Darkshrines.",
         "essential": true
       }
     ]

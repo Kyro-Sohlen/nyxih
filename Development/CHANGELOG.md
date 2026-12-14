@@ -1,11 +1,21 @@
 # Changelog
 
+## 0.98.3 - 2026-12-14 - unidentified unique names and guide research
+
+- **Unidentified uniques now keep their unique name.** The unique name is fixed and the official trade site matches it even on unidentified listings. If the clipboard has the name, Nyxih uses it; if only the base is shown, it resolves the unique from local unique data: one candidate is auto-used, several present a **choose unique** prompt (no search sent until picked), and no candidate falls back to base + Unidentified. Queries use name + base type + rarity + `identified=false`.
+- **Unidentified rares/jewels/magic/normal gear** now query their **base type** instead of a broad item category; gems, maps and cluster jewels keep `identified=false`.
+- **PoE1 guide:** added a campaign leveling-tips card (bandit rewards 3.25+, 23/24 passive points, 12 trials/lab timing/readiness, −30%/−60% resistance penalties, XP pacing, vendor recipes, Siosa/Lilly); corrected bandit rewards, Through Sacred Ground (+1 point +2 respec), Act 10 Ossuary/Merciless Lab ordering and Blood Aqueduct pacing; after-campaign checklist now covers points/labs/trials.
+- **PoE2 guide:** added a 1.0 leveling-tips card (per-act resistance penalties, gem gates, weapon/flask/charm/Spirit advice, Sekhemas/Chaos ascendancy, crafting/vendors, act rewards); added verified Act 5 overview/Cisterns/Den of Pleasure/Blighted Crypt and Act 6 dream/Oriana/The Beast/Nexus steps.
+- PoE Overlay / community guide research and sources: `docs/GUIDE-RESEARCH.md`.
+- Tests: 143/143; overlay audit 69/69.
+
 ## 0.98.2 - 2026-12-14 - unidentified items search unidentified only
 
 - **Unidentified items always search unidentified listings only** (`identified=false`), for uniques, jewels, rares, magic/normal gear, maps, gems and cluster jewels.
-- Unidentified uniques hide the name, skip stat-based unique identification and layout application, and query by base type + rarity + identified=false.
+- Unidentified uniques query by base type + rarity + identified=false (name resolution was corrected in 0.98.3 after verifying the trade-site name behavior).
 - Unidentified gems, maps and cluster jewels carry `identified=false` in their dedicated query paths; unidentified cluster jewels use the regular category query instead of the cluster plan.
 - Tests: 138/138; overlay audit 67/67.
+
 ## 0.98.1 - 2026-12-14 - corruption defaults and corrupt-outcome detection
 
 - **Corrupted uniques and gems now default to corrupted-only searches.** A single-corrupted unique excludes twice-corrupted copies (`twice_corrupted=false`); a twice-corrupted unique requires `twice_corrupted=true` only when **both** corruption implicits are ticked. Ticking one corruption outcome searches that outcome without forcing double-corruption.
@@ -13,6 +23,7 @@
 - **Corrupt-outcome detection fixed:** numberless corruption implicits such as *Glancing Blows* sitting alone in their own implicit block were dropped by the unheaded parser; they now parse as implicits, are labelled corrupted (never base implicit), auto-ticked, and shown in the Corrupted implicit section with a `C` badge. Multi-line base implicits (e.g. breach rings) are compared per line so real base implicits are not mislabelled.
 - Unique variant data now marks random choice/pool lines; the price fallback keeps presence + stable rolls, drops choice numeric rows, and issues at most two fallback searches. Live Covens verification of Zana's Ingenuity with both presence lines returned 5 listings (30, 44, 60, 80, 85 divine). The earlier 0-match result used the display league name; the trade league ID is `Covens`.
 - Tests: 137/137; overlay audit 66/66.
+
 ## 0.98.0 - 2026-12-14 - PoE1 companion, map regex and unique pricing
 
 ### PoE1 companion guide + map timer

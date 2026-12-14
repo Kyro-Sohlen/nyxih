@@ -73,8 +73,9 @@ test('unidentified items only search unidentified listings', () => {
     { category: 'armour.chest' }
   );
   assert.equal(rare.query.name, undefined);
+  assert.equal(rare.query.type, 'Vaal Regalia');
   assert.equal(rare.query.filters.misc_filters.filters.identified.option, 'false');
-  assert.equal(rare.query.filters.type_filters.filters.category.option, 'armour.chest');
+  assert.equal(rare.query.filters.type_filters.filters.category, undefined);
   assert.equal(rare.query.filters.type_filters.filters.rarity.option, 'rare');
 
   const unique = buildQuery(
@@ -89,7 +90,8 @@ test('unidentified items only search unidentified listings', () => {
     },
     []
   );
-  assert.equal(unique.query.name, undefined);
+  assert.equal(unique.query.name, 'Twyzel');
+  assert.equal(unique.query.type, 'Blasting Wand');
   assert.equal(unique.query.filters.misc_filters.filters.identified.option, 'false');
   assert.equal(unique.query.filters.type_filters.filters.rarity.option, 'unique');
 });

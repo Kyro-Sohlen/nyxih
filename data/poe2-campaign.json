@@ -1,20 +1,21 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-nyxih-2",
+  "dataVersion": "1.0-guide-nyxih-3",
   "league": null,
   "verified": true,
-  "updated": "2026-12-13",
-  "notes": "Acts 1-4 area guidance is imported from PoE Overlay II 1.76.0 campaign guide data, with area names cross-checked against the PoE2 1.0 client. Acts 5-6 keep verified area names only; no objectives or rewards are invented. Informational guidance, not completion tracking.",
+  "updated": "2026-12-14",
+  "notes": "Acts 1-4 area guidance follows PoE Overlay II 1.76.0 campaign data, cross-checked against the PoE2 1.0 client. Acts 5-6 add the 1.0 act overview and the best-supported zone/boss steps from community 1.0 guides (OutputLag, Maxroll, Mobalytics), while unverified Act 5 areas keep area names only. Informational guidance, not completion tracking.",
   "provenance": {
     "source": "PoE Overlay II 1.76.0 campaign guide (app.asar) + GGG PoE2 1.0 world_areas.json",
     "guideSource": "PoE Overlay II 1.76.0 master guide, extracted 2026-12-13",
-    "guideActs": "1-4",
+    "guideActs": "1-6",
     "areaNames": "GGG PoE2 1.0 client build 27312575 (Steam)",
     "verifiedIn1_0": true,
-    "acts5And6": "area names verified; no verified 1.0 guidance yet",
+    "acts5And6": "Act 5: overview + Cisterns, Den of Pleasure, Blighted Crypt; Act 6: overview + Asala/Doryani/Tavakai/Oriana dreams, Domain of the Beast and Nexus. Other Act 5 areas keep verified names only.",
     "wording": "Rewritten and condensed for Nyxih; not a verbatim copy of the source guide.",
-    "tips": "Guaranteed/hidden campaign rewards cross-checked against Mobalytics (Dec 11, 2026), Maxroll and Game8; 1.0 changes may move some rewards."
+    "tips": "Guaranteed/hidden campaign rewards cross-checked against Mobalytics, Maxroll and OutputLag 1.0 guides (Dec 2026); 1.0 hotfixes may move some values.",
+    "acts5And6Sources": "OutputLag 1.0 leveling/Act 5/Act 6 guides, Maxroll campaign guide, Mobalytics (Dec 2026)"
   },
   "acts": [
     {
@@ -1566,7 +1567,19 @@
         {
           "name": "Oriath Harbour",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Act 5 — −40% all res (check in-zone; late Act 5 may read −50%)",
+              "direction": "Collect the Mysterious Vial, both +2 point books and the +40 Spirit from Blighted Crypt before Lumerius. Cap fire and lightning.",
+              "rewardText": "+40 Spirit · +4 passive points · +5% Life · level 14 Spirit Gem",
+              "bossTip": "Lumerius: physical slams cannot be blocked; do not stand behind his shoulder. Three-ring slam — stay close for two, step out before the third. Save flasks for phase 2."
+            },
+            {
+              "title": "Use the Mysterious Vial and both books before the final fight",
+              "direction": "Cisterns → Den of Pleasure → Blighted Crypt; use each reward as you get it.",
+              "rewardText": "+5% Life · +2 points per book · +40 Spirit"
+            }
+          ]
         },
         {
           "name": "Slums of Theopolis",
@@ -1576,12 +1589,24 @@
         {
           "name": "The Cisterns",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Find the Mysterious Vial in the Cisterns",
+              "direction": "Search the side passages before moving on.",
+              "rewardText": "+5% Life (permanent)"
+            }
+          ]
         },
         {
           "name": "Den of Pleasure",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Find Armando's book",
+              "direction": "Explore the Den of Pleasure before leaving Act 5.",
+              "rewardText": "+2 passive points"
+            }
+          ]
         },
         {
           "name": "Plaza of Patrons",
@@ -1606,7 +1631,14 @@
         {
           "name": "Blighted Crypt",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Clear the Blighted Crypt for the Gemcrust Skull",
+              "direction": "Take the skull reward before Lumerius.",
+              "rewardText": "+40 Spirit · level 14 Spirit Gem",
+              "bossTip": "This is the largest Spirit pickup before Lumerius — use the Uncut Spirit Gem immediately."
+            }
+          ]
         },
         {
           "name": "Gardens of Cecilia",
@@ -1663,37 +1695,78 @@
         {
           "name": "Corrupted Expanse",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Act 6 — −50% all res; clear the three dreams",
+              "direction": "Clear Asala's, Doryani's and Tavakai's dreams, then Oriana's Dream. Use Oriana's book before the Nexus. Stack Life and armour for the mostly physical Beast, but cap all res for phase 2.",
+              "rewardText": "+4 passive points (two books) · first Waystone",
+              "bossTip": "Re-check resistances in-zone; endgame applies −60%."
+            }
+          ]
         },
         {
           "name": "Asala's Dream",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Clear Asala's dream",
+              "bossTip": "Asala: ice walls explode when they break — stay clear."
+            }
+          ]
         },
         {
           "name": "Doryani's Dream",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Clear Doryani's dream",
+              "bossTip": "Doryani's dream deals lightning damage."
+            }
+          ]
         },
         {
           "name": "Tavakai's Dream",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Clear Tavakai's dream",
+              "bossTip": "Tavakai is melee; dodge the hook and Jade Slam."
+            }
+          ]
         },
         {
           "name": "Oriana's Dream",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Defeat Oriana, then wait for and use her book",
+              "direction": "Her book can take a moment to appear — do not leave before using it.",
+              "rewardText": "+2 passive points",
+              "bossTip": "Move sideways from barrages, roll through slams, and stay until the book is used."
+            }
+          ]
         },
         {
           "name": "Domain of the Beast",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Defeat The Beast",
+              "rewardText": "+2 passive points · Tier 1 Waystone",
+              "bossTip": "Three forms: leave the Retreat Beam line and Orbit Pulse rectangle, dodge elemental beams in phase 2, and roll through Orbital Pounce in phase 3. Open strongboxes first."
+            }
+          ]
         },
         {
           "name": "Nexus of Nightmare",
           "objectives": [],
-          "guide": []
+          "guide": [
+            {
+              "title": "Finish Act 6 and claim your first Waystone",
+              "direction": "Complete the campaign, then talk to Doryani for your first Waystone.",
+              "rewardText": "Tier 1 Waystone"
+            }
+          ]
         }
       ]
     }

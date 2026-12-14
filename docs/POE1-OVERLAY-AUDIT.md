@@ -121,16 +121,31 @@ rolls; both numberless pool lines are price-defining.
 - **Any unidentified item searches unidentified listings only**: uniques, jewels,
   rares, magic/normal gear, maps, gems and cluster jewels set
   `identified=false`.
-- An unidentified unique hides its name (no name filter), skips stat-based
-  unique identification and unique layout application, and queries by base
-  type + rarity + `identified=false`.
+- **Unidentified uniques keep their fixed unique name.** The official trade site
+  matches the unique name filter even on unidentified listings (GGG confirmed
+  the trade whisper exposes the name; Awakened PoE Trade resolves unidentified
+  uniques the same way). Nyxih resolves the name from local unique data when the
+  clipboard only prints the base:
+  - clipboard already contains a real unique name → use it directly;
+  - base maps to **one** unique → use that unique's name automatically
+    (e.g. `Assassin's Garb` → *Cospri's Will*, PoE2 `Grand Regalia` → *Morior
+    Invictus*);
+  - base maps to **several** uniques → **choose unique** prompt (e.g. Timeless
+    Jewel variants, PoE2 Stellar Amulet) and no search is sent until picked;
+  - no candidate known → base type + rarity + `identified=false`.
+  The query then uses **name + base type + rarity + `identified=false`**.
+- **Unidentified rares, magic and normal gear** use their **base type** (e.g.
+  `Cobalt Jewel`, `Vaal Regalia`) + rarity + `identified=false`, not a broad item
+  category. Identified uniques continue to use name + base as normal.
 - Dedicated paths are covered too: gems include `identified=false` in the gem
-  query, maps include it in map queries, and unidentified cluster jewels bypass
-  the cluster plan and use the regular jewel category query; the cluster plan
-  itself also sets `identified=false` as a guard.
-- Checked with the unidentified Timeless Jewel fixture, an unidentified rare
-  jewel, an unidentified gem and an unidentified cluster jewel: every query
-  carries `identified=false`, and unique names are absent.
+  query, maps include it in map queries, and unidentified cluster jewels use the
+  base-type query instead of the cluster plan; the cluster plan itself also sets
+  `identified=false` as a guard.
+- Checked with single-candidate uniques (PoE1/PoE2), the multi-candidate Timeless
+  Jewel / Stellar Amulet cases, a clipboard with the unique name line, an
+  unidentified rare jewel, an unidentified gem and an unidentified cluster
+  jewel: every query carries `identified=false`, and resolved uniques send their
+  name + base type.
 
 ## 4. PoE1 map stash regex
 
@@ -215,25 +230,37 @@ Generated PoE1 "Juicy rare maps" preset (CDP-checked):
   endgame unknown zone at level 60+) switches to the map timer even when the
   tracked character level is stale. Timer displays the **map name** (and saved
   runs keep it).
-- Guide uses the rich `poe1-act-steps.json` (51 boss tips, 140 rewards, 132
+- Guide uses the rich `poe1-act-steps.json` (56 boss tips, 142 rewards, 134
   directions) and now covers all 159 campaign zones (11 missing ones added:
   Fetid Pool, Crypt Level 2, Act 2 Dread Thicket, Archives, Aspirants' Plaza,
   Black Core, Hidden Underbelly, Solaris Concourse, Grand Promenade, Lunaris
   Concourse, Boiling Lake).
-- PoE1 after-campaign checklist adds resistance/chaos/spell-suppression and map
-  regex readiness; the map hint calls out 3.30 mods (Thorns, no-regen, reduced
-  aura effect) and Atlas Drops.
+- **Leveling tips card** during the campaign covers 3.25+ bandit rewards,
+  23/24 passive points, 12 trials/lab timing/readiness, −30%/−60% resistance
+  penalties, XP pacing, vendor recipes and Siosa/Lilly gem access. Bandit reward
+  values, Through Sacred Ground (+1 point +2 respec), Act 10 Ossuary/Merciless
+  Lab ordering and Blood Aqueduct pacing were corrected in the step data.
+- PoE1 after-campaign checklist adds point/lab/trial accounting, resistance/
+  chaos/spell-suppression and map regex readiness; the map hint calls out 3.30
+  mods (Thorns, no-regen, reduced aura effect) and Atlas Drops.
+- **PoE2 companion** gets a 1.0 leveling tips card (resistance penalties/gem
+  gates, weapons/flasks/charms/Spirit, trials, crafting, act rewards) and
+  verified Act 5–6 steps/boss tips (Lumerius prep, dreams, Oriana, The Beast).
+  See [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
 
 ### PoE Overlay / community comparison
 
-PoE Overlay (the PoE1 app) and PoE Overlay II both treat the companion as:
-campaign route + area tips + auto area detection, a mapping timer auto-started
-on map entry (resume/pause per area), and all unique mods selected by default.
-Awakened PoE Trade has a map-check panel and manual stopwatch; Exile-UI's
-Map-Tracker is the clearest reference for auto start/pause and per-map history.
-The fixes above close the functional gap for guide tracking, map timer and map
-name; remaining PoE Overlay features not built here are its interactive world
-map, per-map completion-rate analytics and XP tracker.
+PoE Overlay's PoE1 Campaign Guide ships an all-act route, an interactive world
+map with area previews/route links/objective details, auto-visible campaign
+overlay, optional objectives tagged gems/recipes/hideouts/trials, reward
+filters, share codes, and campaign/XP/mapping trackers. It does not document
+bandit or league-start branching or trial walkthroughs; Exile-UI remains the
+depth benchmark (adaptive route, optional toggles, effective-XP, layouts,
+Sekhema planner). Nyxih now adds the missing **bandit/points/trial/lab/XP/
+recipe** reminders directly to the guide, while remaining gaps are the
+interactive world map, per-zone layout overlays, a verifiable trial/lab
+completion tracker, bandit presets and custom guide sharing. Full sources and
+the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
 
 ## Verification
 
@@ -242,8 +269,9 @@ map, per-map completion-rate analytics and XP tracker.
   (numberless parsing, all unique mods ticked, twice-corrupt semantics, fallback
   ordering, single-corrupt `twice_corrupted=false`, corrupted unique/gem/rare
   defaults, corrupt-outcome auto-tick/uncheck, Glancing Blows corruption
-  implicit parsing, variant choice metadata, unidentified-only queries for
-  unique/jewel/gem/map/cluster items).
+  implicit parsing, variant choice metadata, unidentified-only queries and
+  unique-name resolution/chooser), `guide-tips` (PoE1 bandit/trial/lab facts,
+  PoE2 Act 5–6 steps and the rendered leveling tips card).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
@@ -255,9 +283,9 @@ map, per-map completion-rate analytics and XP tracker.
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (67 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (69 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (138 tests), overlay smoke.
+  `npm run test:matrix` (143 tests), overlay smoke.
 
 ## Sources
 
@@ -274,3 +302,4 @@ map, per-map completion-rate analytics and XP tracker.
   unique filter and item-filter serialization conventions.
 - [Exile-UI Map-Tracker](https://github.com/Lailloken/Exile-UI/wiki/Map%E2%80%90Tracker)
 - [Zana's Ingenuity on PoEDB](https://poedb.tw/us/Zanas_Ingenuity)
+

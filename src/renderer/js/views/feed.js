@@ -1,4 +1,5 @@
 import { esc } from '../lib.js';
+import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS } from '../guide-tips.js';
 
 const TYPE_LABEL = {
   skill: 'skill point',
@@ -152,18 +153,22 @@ function campaignChecklist(tracker, gameProfile) {
   const items =
     game === 'poe2'
       ? [
-          'All campaign skill points collected',
-          'Ascendancy points from the trials',
-          'Spirit from campaign bosses',
+          'Campaign passive points collected (4 per act; 24 total)',
+          'Ascendancy points from Sekhemas / Trial of Chaos (up to 8 later)',
+          'Spirit from the three skulls (+30/+30/+40 = +100) and other rewards',
+          'All three elemental resistances capped at 75% (−60% endgame penalty)',
+          'Flasks and charms upgraded (up to 6 charm slots in 1.0)',
+          'First Waystone unlocked; Atlas started',
           'Weapon-set points / respecs checked'
         ]
       : [
-          'All campaign skill-point quests completed',
-          'Ascendancy points from the labs you need',
+          'Passive points: 22 books = 23; 24 if all bandits killed (23 if one saved) — audit with /passives',
+          'Ascendancy: 6 campaign lab points (Normal/Cruel/Merciless); Merciless Lab before A10 Kitava; Eternal Lab for 7–8',
+          'Bandit choice: Alira +15% all res · Oak +40 life · Kraityn 8% movement speed · Eramir +1 point',
+          'All 12 campaign trials completed (once per league)',
           'Pantheon upgrades picked up',
           'Respec points checked',
-          'Bandit quest reward chosen (or respec points taken)',
-          'Elemental resistances capped; chaos resistance and spell suppression/armour checked',
+          'Elemental resistances capped at 75% (−60% after Act 10); chaos resistance and spell suppression/armour checked',
           'Map regex ready (Regex Builder → Maps): Atlas Drops, pack size, rarity and dangerous mods'
         ];
 
@@ -188,6 +193,46 @@ function campaignChecklist(tracker, gameProfile) {
     </section>`;
 }
 
+function levelingTipsCard(tracker, gameProfile) {
+  if (!tracker.character) return '';
+  const zone = tracker.zone;
+  if (!zone || zone.known === false) return '';
+  const name = zone.name || '';
+  const hideout = /Hideout$/i.test(name);
+  const mapZone = /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
+  if (mapZone) return '';
+  if (hideout && tracker.endgameSeen) return '';
+  const game = gameProfile || 'poe1';
+  const level = Number(tracker.character.level || 0);
+  if (level >= (game === 'poe2' ? 65 : 68)) return '';
+  const tips = game === 'poe2' ? POE2_LEVELING_TIPS : POE1_LEVELING_TIPS;
+  const groups = tips.groups
+    .map(
+      (group, index) => `<details class="guide-tip-group"${index === 0 ? ' open' : ''}>
+        <summary>${esc(group.label)}</summary>
+        <ul class="guide-list">
+          ${group.items
+            .map(
+              (item) => `<li class="guide-objective">
+                <span class="guide-dot" aria-hidden="true"></span>
+                <div class="guide-objective-body"><span class="guide-objective-text">${esc(item)}</span></div>
+              </li>`
+            )
+            .join('')}
+        </ul>
+      </details>`
+    )
+    .join('');
+  return `<section class="card guide-tips-card">
+    <div class="card-head">
+      <span class="eyebrow">Leveling tips</span>
+      <span class="chip">${esc(tips.badge)}</span>
+    </div>
+    <p class="guide-hint">${esc(tips.subtitle)}</p>
+    ${groups}
+  </section>`;
+}
+
 export function render(ctx) {
   const tracker = ctx.tracker;
   if (!tracker) {
@@ -204,7 +249,8 @@ export function render(ctx) {
     </section>`;
   }
 
-  return [areaCard(tracker, ctx.state && ctx.state.settings.gameProfile), campaignChecklist(tracker, ctx.state && ctx.state.settings.gameProfile)]
+  const gameProfile = ctx.state && ctx.state.settings.gameProfile;
+  return [areaCard(tracker, gameProfile), levelingTipsCard(tracker, gameProfile), campaignChecklist(tracker, gameProfile)]
     .filter(Boolean)
     .join('');
 }

@@ -64,11 +64,28 @@ test('1.0 area-name corrections are present', () => {
   }
 });
 
-test('Acts 5-6 have names but no invented guidance', () => {
+test('Acts 5-6 guidance only covers verified 1.0 steps', () => {
+  const verified = new Set([
+    'Oriath Harbour',
+    'The Cisterns',
+    'Den of Pleasure',
+    'Blighted Crypt',
+    'Corrupted Expanse',
+    "Asala's Dream",
+    "Doryani's Dream",
+    "Tavakai's Dream",
+    "Oriana's Dream",
+    'Domain of the Beast',
+    'Nexus of Nightmare'
+  ]);
   for (const act of campaign.acts.filter((entry) => /^act[56]$/.test(entry.id))) {
     for (const zone of act.zones) {
       assert.equal(zone.objectives.length, 0);
-      assert.equal(zone.guide.length, 0);
+      if (verified.has(zone.name)) {
+        assert.ok(zone.guide.length > 0, `${zone.name} has its verified 1.0 guidance`);
+      } else {
+        assert.equal(zone.guide.length, 0, `${zone.name} keeps verified area names only`);
+      }
     }
   }
 });

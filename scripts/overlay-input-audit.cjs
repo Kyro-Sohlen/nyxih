@@ -474,6 +474,32 @@ check(
   'regular, gem, map and cluster-jewel paths must all force identified=false for unidentified items'
 );
 check(
+  'unidentified uniques resolve their fixed unique name (auto or chooser)',
+  read('src/main/data/matrix/engine.js').includes('unidentifiedUniqueCandidates(name)') &&
+    read('src/main/trade/client.js').includes('unidentifiedUniqueCandidates = getMatrixEngine(game).unidentifiedUniqueCandidates') &&
+    read('src/main/trade/client.js').includes('needsUnique: true') &&
+    read('src/main/trade/client.js').includes('item.uniqueNameKnown = true') &&
+    read('src/main/trade/query.js').includes('looksLikeBase') &&
+    read('src/main/ipc.js').includes('payload.uniqueName') &&
+    read('src/renderer/js/price-window.js').includes('pickUnique') &&
+    read('src/renderer/js/views/price.js').includes('unique-choice-card') &&
+    read('test/poe1-pricing.test.mjs').includes('unidentified uniques resolve their fixed unique name'),
+  'unidentified unique name must be sent when known (auto from base or user pick), not suppressed'
+);
+check(
+  'campaign guide carries the researched PoE1/PoE2 leveling tips',
+  read('src/renderer/js/views/feed.js').includes('levelingTipsCard') &&
+    read('src/renderer/js/views/feed.js').includes('24 if all bandits killed') &&
+    read('src/renderer/js/views/feed.js').includes('+30/+30/+40') &&
+    read('src/renderer/js/guide-tips.js').includes('Trial of the Sekhemas') &&
+    read('src/renderer/js/guide-tips.js').includes('Alira +15% all res') &&
+    read('data/poe1-act-steps.json').includes('Plan your bandit choice') &&
+    read('data/poe1-act-steps.json').includes('Run the Labyrinth when ready') &&
+    read('data/poe2-campaign.json').includes('Defeat The Beast') &&
+    read('test/guide-tips.test.mjs').includes('PoE2 Acts 5-6 carry verified 1.0 guidance'),
+  'PoE1 bandit/trial/points tips and PoE2 campaign tips + Act 5-6 steps must render'
+);
+check(
   'PoE1 map regex uses current Map (Tier N), correct thresholds and Atlas Drops',
   read('src/renderer/js/regex-core.js').includes("base: 'Map \\\\(Tier'") &&
     read('src/renderer/js/regex-core.js').includes('Monster Pack Size: \\\\+') &&

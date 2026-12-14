@@ -408,6 +408,10 @@ function registerIpc(ctx) {
       // undefined = use the per-rarity default in priceCheck (corrupted
       // uniques/gems only); an explicit boolean is a user override.
       const corruptedOnly = typeof payload.corruptedOnly === 'boolean' ? payload.corruptedOnly : undefined;
+      const uniqueName =
+        typeof payload.uniqueName === 'string' && payload.uniqueName.trim()
+          ? payload.uniqueName.trim().slice(0, 120)
+          : undefined;
       const nonCorruptedOnly = payload.nonCorruptedOnly === true;
       const socketEnabled = payload.socketEnabled === true;
       const skillEnabled = payload.skillEnabled === true;
@@ -439,6 +443,7 @@ function registerIpc(ctx) {
           itemText,
           league,
           game: settings.gameProfile,
+          uniqueName,
           cacheDir,
           fromOcr: payload.fromOcr === true,
           enabledIds,

@@ -30,6 +30,7 @@ const ctx = {
   socketEnabled: false,
   skillEnabled: false,
   nonCorruptedOnly: false,
+  uniqueName: undefined,
   mins: {},
   openListings: new Set(),
   busy: null,
@@ -66,6 +67,7 @@ const ctx = {
   switchToStats,
   toggleCorrupted,
   toggleNonCorrupted,
+  pickUnique,
   openManual,
   editManual,
   closeManual,
@@ -683,6 +685,7 @@ function manualPrice() {
   ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
   ctx.corruptedOnly = undefined;
+  ctx.uniqueName = undefined;
   ctx.mins = {};
   ctx.maxs = {};
   ctx.parts = {};
@@ -922,6 +925,7 @@ async function runCheck({ force = false } = {}) {
         exactBase: ctx.exactBase,
         fracturedOnly: ctx.fracturedOnly,
         corruptedOnly: ctx.corruptedOnly,
+        uniqueName: ctx.uniqueName || undefined,
         nonCorruptedOnly: ctx.nonCorruptedOnly === true,
         socketEnabled: ctx.socketEnabled,
         skillEnabled: ctx.skillEnabled
@@ -947,7 +951,7 @@ async function runCheck({ force = false } = {}) {
     ctx.openListings.clear();
     ctx.dirty = false;
     if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
-    if (result.ok && Array.isArray(result.filters)) {
+    if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
       if (ctx.mode === 'base') {
         const fractured = result.filters
@@ -978,7 +982,7 @@ async function runCheck({ force = false } = {}) {
       }
     }
 
-    if (result.ok) toast(`${result.total} buyable now`, 'good');
+    if (result.ok && !result.needsUnique) toast(`${result.total} buyable now`, 'good');
     else if (result.reason === 'not-an-item') toast('Clipboard is not an item.', 'error');
     else if (result.reason === 'rate-limited') toast('GGG rate limit — waiting.', 'error');
   } catch (error) {
@@ -1180,6 +1184,14 @@ function toggleNonCorrupted() {
   void runCheck();
 }
 
+function pickUnique(name) {
+  const value = String(name || '').trim();
+  if (!value) return;
+  ctx.uniqueName = value;
+  markDirty();
+  void runCheck();
+}
+
 function toggleListing(id) {
   if (ctx.openListings.has(id)) ctx.openListings.delete(id);
   else ctx.openListings.add(id);
@@ -1260,6 +1272,7 @@ window.nyxih.onPriceBegin((payload) => {
   ctx.skillEnabled = false;
   ctx.nonCorruptedOnly = false;
   ctx.corruptedOnly = undefined;
+  ctx.uniqueName = undefined;
   ctx.exactBase = undefined;
   ctx.mode = 'stats';
   ctx.savedStats = undefined;

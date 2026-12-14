@@ -805,6 +805,28 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     </section>`;
 }
 
+function uniqueChooserHtml(result) {
+  const item = result.item || {};
+  const names = Array.isArray(result.uniqueCandidates) ? result.uniqueCandidates : [];
+  return `<section class="card unique-choice-card">
+    <div class="card-head">
+      <span class="eyebrow">Unidentified ${esc(item.baseType || 'unique')}</span>
+      <span class="chip">choose unique</span>
+    </div>
+    <p class="muted small" style="margin:0 0 10px">
+      Pick which unique this is. Nyxih searches unidentified copies by that unique's name + base type, so the price is for the correct item.
+    </p>
+    <div class="unique-choice-grid">
+      ${names
+        .map(
+          (name) =>
+            `<button class="btn unique-choice-btn" data-action="pick-unique" data-name="${esc(name)}">${esc(name)}</button>`
+        )
+        .join('')}
+    </div>
+  </section>`;
+}
+
 export function render(ctx) {
   const hotkey = ctx.state ? ctx.state.settings.hotkeys.priceCheck : 'Alt+Q';
   const status = ctx.tradeStatus || 'idle';
@@ -893,6 +915,9 @@ export function render(ctx) {
   }
 
   const summary = summaryHtml(result, Boolean(ctx.compact), ctx, Boolean(result.item) && !result.currency);
+  if (result.needsUnique) {
+    return layout(summary, uniqueChooserHtml(result));
+  }
   const filters = filtersHtml(result, ctx, Boolean(result.item) && !result.currency ? summary : '');
   const searchError = ctx.tradeError
     ? `<section class="card">
@@ -1065,6 +1090,10 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-action="corrupted"]').forEach((button) => {
     button.addEventListener('click', () => ctx.toggleCorrupted && ctx.toggleCorrupted());
+  });
+
+  panel.querySelectorAll('[data-action="pick-unique"]').forEach((button) => {
+    button.addEventListener('click', () => ctx.pickUnique && ctx.pickUnique(button.dataset.name || ''));
   });
 
   panel.querySelectorAll('[data-roll-part]').forEach((input) => {

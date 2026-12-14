@@ -144,8 +144,10 @@ explicit `C` badge/section. Single/double-corrupt queries use `corrupted` +
 corruption outcomes are ticked. A live Covens check of Zana's Ingenuity with both
 presence mods found 5 listings (30–85 div). Details, sources and live checks are
 in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md). Unidentified items of every
-kind (unique/jewel/rare/magic/normal/map/gem/cluster) force `identified=false`
-and skip unique name/identification/layout filters.
+kind (unique/jewel/rare/magic/normal/map/gem/cluster) force `identified=false`.
+Unidentified uniques resolve their fixed unique name from the base (one
+candidate auto-selected, several prompt a chooser) and send name + base type;
+unidentified rares/jewels send base type + rarity.
 
 ## Tests
 
@@ -159,9 +161,9 @@ and skip unique name/identification/layout filters.
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (138 tests; unique/corrupt/unidentified
-and PoE1 companion/regex coverage added), `npm run audit:overlay` (67 checks), overlay
-smoke (source + installed).
+Regression suites: `npm run test:matrix` (143 tests; unique/corrupt/unidentified
+unique-name resolution, guide-tips and PoE1 companion/regex coverage added),
+`npm run audit:overlay` (69 checks), overlay smoke (source + installed).
 
 ## Residual limits
 
@@ -185,3 +187,4 @@ smoke (source + installed).
   [forum thread](https://www.pathofexile.com/forum/view-thread/3721495),
   [forum thread](https://www.pathofexile.com/forum/view-thread/3926562).
 - Official trade search request format: [PoEDB API notes](https://poedb.tw/us/API:Trade).
+

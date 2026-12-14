@@ -232,9 +232,10 @@ test('unidentified items always search unidentified listings only', () => {
   assert.equal(jewel.item.unidentified, true);
   const jewelQuery = buildQuery(jewel.item, [], { game: 'poe1', category: 'jewel' });
   assert.equal(jewelQuery.query.name, undefined);
+  assert.equal(jewelQuery.query.type, 'Cobalt Jewel');
   assert.equal(jewelQuery.query.filters.misc_filters.filters.identified.option, 'false');
   assert.equal(jewelQuery.query.filters.type_filters.filters.rarity.option, 'rare');
-  assert.equal(jewelQuery.query.filters.type_filters.filters.category.option, 'jewel');
+  assert.equal(jewelQuery.query.filters.type_filters.filters.category, undefined);
 
   // Unidentified gem and cluster jewel must also force identified=false.
   const gem = buildGemQuery(
@@ -256,6 +257,153 @@ test('unidentified items always search unidentified listings only', () => {
   );
   assert.equal(cluster.query.filters.misc_filters.filters.identified.option, 'false');
   assert.equal(cluster.query.name, undefined);
+});
+
+test('unidentified uniques resolve their fixed unique name (or ask which one)', async () => {
+  // PoE1: base with one unique candidate -> auto-use the unique name.
+  const cospriText = [
+    'Item Class: Body Armours',
+    'Rarity: Unique',
+    "Assassin's Garb",
+    '--------',
+    'Item Level: 84',
+    '--------',
+    'Unidentified'
+  ].join('\n');
+  const cospri = await priceCheck({
+    itemText: cospriText,
+    league: 'Standard',
+    game: 'poe1',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(cospri.ok, true);
+  assert.equal(cospri.needsUnique, undefined);
+  assert.equal(cospri.item.unidentified, true);
+  assert.equal(cospri.item.name, "Cospri's Will");
+  assert.equal(cospri.item.uniqueNameKnown, true);
+  assert.deepEqual(cospri.item.unidentifiedUniqueCandidates, ["Cospri's Will"]);
+  const cospriQuery = buildQuery(cospri.item, [], { game: 'poe1' });
+  assert.equal(cospriQuery.query.name, "Cospri's Will");
+  assert.equal(cospriQuery.query.type, "Assassin's Garb");
+  assert.equal(cospriQuery.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(cospriQuery.query.filters.type_filters.filters.rarity.option, 'unique');
+
+  // PoE1: Timeless Jewel has several unique variants -> ask which one, no search yet.
+  const timelessText = fs.readFileSync(
+    new URL('./fixtures/timeless-unidentified-85.txt', import.meta.url),
+    'utf8'
+  );
+  const timeless = await priceCheck({
+    itemText: timelessText,
+    league: 'Standard',
+    game: 'poe1',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(timeless.ok, true);
+  assert.equal(timeless.needsUnique, true);
+  assert.equal(timeless.total, null);
+  assert.ok(timeless.uniqueCandidates.includes('Glorious Vanity'));
+  assert.ok(timeless.uniqueCandidates.includes('Brutal Restraint'));
+
+  const chosen = await priceCheck({
+    itemText: timelessText,
+    league: 'Standard',
+    game: 'poe1',
+    cacheDir,
+    previewOnly: true,
+    uniqueName: 'Glorious Vanity'
+  });
+  assert.equal(chosen.ok, true);
+  assert.equal(chosen.needsUnique, undefined);
+  assert.equal(chosen.item.name, 'Glorious Vanity');
+  const chosenQuery = buildQuery(chosen.item, [], { game: 'poe1' });
+  assert.equal(chosenQuery.query.name, 'Glorious Vanity');
+  assert.equal(chosenQuery.query.type, 'Timeless Jewel');
+  assert.equal(chosenQuery.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(chosenQuery.query.filters.type_filters.filters.rarity.option, 'unique');
+
+  // PoE2: base with one unique -> auto; Stellar Amulet has several -> ask.
+  const moriorText = [
+    'Item Class: Body Armours',
+    'Rarity: Unique',
+    'Grand Regalia',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    'Unidentified'
+  ].join('\n');
+  const morior = await priceCheck({
+    itemText: moriorText,
+    league: 'Standard',
+    game: 'poe2',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(morior.ok, true);
+  assert.equal(morior.item.name, 'Morior Invictus');
+  assert.equal(morior.item.uniqueNameKnown, true);
+  const moriorQuery = buildQuery(morior.item, [], { game: 'poe2' });
+  assert.equal(moriorQuery.query.name, 'Morior Invictus');
+  assert.equal(moriorQuery.query.type, 'Grand Regalia');
+  assert.equal(moriorQuery.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(moriorQuery.query.filters.type_filters.filters.rarity.option, 'unique');
+
+  const stellarText = [
+    'Item Class: Amulets',
+    'Rarity: Unique',
+    'Stellar Amulet',
+    '--------',
+    'Item Level: 80',
+    '--------',
+    'Unidentified'
+  ].join('\n');
+  const stellar = await priceCheck({
+    itemText: stellarText,
+    league: 'Standard',
+    game: 'poe2',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(stellar.needsUnique, true);
+  assert.ok(stellar.uniqueCandidates.includes('Astramentis'));
+  assert.ok(stellar.uniqueCandidates.includes('Strugglescream'));
+  const astra = await priceCheck({
+    itemText: stellarText,
+    league: 'Standard',
+    game: 'poe2',
+    cacheDir,
+    previewOnly: true,
+    uniqueName: 'Astramentis'
+  });
+  assert.equal(astra.needsUnique, undefined);
+  assert.equal(astra.item.name, 'Astramentis');
+  const astraQuery = buildQuery(astra.item, [], { game: 'poe2' });
+  assert.equal(astraQuery.query.name, 'Astramentis');
+  assert.equal(astraQuery.query.type, 'Stellar Amulet');
+  assert.equal(astraQuery.query.filters.misc_filters.filters.identified.option, 'false');
+
+  // If the clipboard already includes the unique name line, use it directly.
+  const namedUnid = await priceCheck({
+    itemText: [
+      'Item Class: Amulets',
+      'Rarity: Unique',
+      'Astramentis',
+      'Stellar Amulet',
+      '--------',
+      'Item Level: 80',
+      '--------',
+      'Unidentified'
+    ].join('\n'),
+    league: 'Standard',
+    game: 'poe2',
+    cacheDir,
+    previewOnly: true
+  });
+  assert.equal(namedUnid.needsUnique, undefined);
+  assert.equal(namedUnid.item.name, 'Astramentis');
+  assert.equal(namedUnid.item.uniqueNameKnown, true);
 });
 
 const cacheDir = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');

@@ -120,10 +120,17 @@ function buildQuery(
   const isMap = /^maps$/i.test(item.itemClass || '');
 
   if (item.rarity === 'unique') {
-    // An unidentified unique has no printable name; the base plus "unidentified" is
-    // the only honest query.
-    if (!item.unidentified && (item.tradeName || item.name)) {
-      query.name = item.tradeName || item.name;
+    // The unique name is fixed and the official trade site matches it even on
+    // unidentified listings, so use it whenever it is known (clipboard name,
+    // base-resolved unique, or the user's pick). Only skip the literal
+    // "Unidentified"/base line, which is not a unique name.
+    const uniqueName = String(item.tradeName || item.name || '').trim();
+    const looksLikeBase =
+      item.unidentified &&
+      !item.uniqueNameKnown &&
+      uniqueName.toLowerCase() === String(item.baseType || '').trim().toLowerCase();
+    if (uniqueName && !/^unidentified$/i.test(uniqueName) && !looksLikeBase) {
+      query.name = uniqueName;
     }
     // 77 unique names exist on more than one base (Precursor's Emblem on five
     // rings, Asphyxia's Wrath on three quivers). Name alone mixes those markets.
@@ -137,6 +144,10 @@ function buildQuery(
       misc.vestigial = { option: 'true' };
     }
   } else if (exactBase && tradeBase) {
+    query.type = tradeBase;
+  } else if (item.unidentified && withBase && tradeBase && !isMap && !/^unidentified$/i.test(tradeBase)) {
+    // Unidentified rares/jewels/normal gear are identified by their base type,
+    // just like unidentified uniques; never widen to the whole item category.
     query.type = tradeBase;
   } else if (category) {
     query.filters = { type_filters: { filters: { category: { option: category } } } };
