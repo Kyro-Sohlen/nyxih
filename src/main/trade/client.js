@@ -338,7 +338,10 @@ function buildMapQuery(item) {
     filters: { type_filters: { filters: { category: { option: 'map' } } } }
   };
   if (Object.keys(mapFilters).length) query.filters.map_filters = { filters: mapFilters };
-  if (item.rarity === 'unique' && item.name) query.name = item.name;
+  if (item.unidentified) {
+    query.filters.misc_filters = { filters: { identified: { option: 'false' } } };
+  }
+  if (item.rarity === 'unique' && item.name && !item.unidentified) query.name = item.name;
   else if (fixedBase && cleanBase) query.type = cleanBase;
 
   return query;
@@ -363,6 +366,7 @@ function buildGemQuery(
   } = {}
 ) {
   const misc = { corrupted: { option: corruptedOnly || item.corrupted ? 'true' : 'false' } };
+  if (item.unidentified) misc.identified = { option: 'false' };
   // Match Awakened: a gem at level N is compared against level N or higher.
   // Low-level gems are not sealed to exactly their current level.
   if (Number.isFinite(level)) {
@@ -3014,7 +3018,7 @@ async function priceCheck({
   const stats = await loadStats({ cacheDir, game });
   onProgress('stats-ready');
 
-  if (game === 'poe1' && isClusterJewel(item)) {
+  if (game === 'poe1' && !item.unidentified && isClusterJewel(item)) {
     const plan = buildClusterPlan(item, stats, {
       enabledIds,
       mins,

@@ -302,16 +302,19 @@ function buildClusterPlan(item, stats, { enabledIds, mins = {}, maxs = {}, baseM
       ? 84
       : ilvl;
 
+  const miscFilters = {};
+  if (item.unidentified) miscFilters.identified = { option: 'false' };
+  if (Number.isFinite(ilvlMin)) miscFilters.ilvl = { min: ilvlMin };
   const query = {
     status: { option: 'available' },
     type: item.baseType,
     stats: [{ type: 'and', filters: statFilters }],
     filters: {
       type_filters: { filters: { category: { option: 'jewel' } } },
-      ...(Number.isFinite(ilvlMin) ? { misc_filters: { filters: { ilvl: { min: ilvlMin } } } } : {})
+      ...(Object.keys(miscFilters).length ? { misc_filters: { filters: miscFilters } } : {})
     }
   };
-  if (item.rarity === 'unique' && item.name) query.name = item.name;
+  if (item.rarity === 'unique' && item.name && !item.unidentified) query.name = item.name;
 
   return {
     query,

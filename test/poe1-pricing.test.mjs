@@ -14,6 +14,7 @@ const {
   buildGemQuery
 } = require('../src/main/trade/client.js');
 const { buildQuery } = require('../src/main/trade/query.js');
+const { buildClusterPlan } = require('../src/main/trade/cluster.js');
 
 const ZANAS_TEXT = [
   'Item Class: Rings',
@@ -201,6 +202,60 @@ test("Zana's Ingenuity presence-only query sends both price-defining mods unvalu
   assert.equal(body.query.filters.misc_filters?.filters?.corrupted, undefined);
   assert.equal(body.query.filters.misc_filters?.filters?.twice_corrupted, undefined);
   assert.equal(body.query.filters.type_filters.filters.rarity.option, 'unique');
+});
+
+test('unidentified items always search unidentified listings only', () => {
+  // Unidentified unique jewel (Timeless Jewel): no name, type = base, identified=false.
+  const timeless = parseItem(
+    fs.readFileSync(new URL('./fixtures/timeless-unidentified-85.txt', import.meta.url), 'utf8')
+  );
+  assert.equal(timeless.item.unidentified, true);
+  const timelessQuery = buildQuery(timeless.item, [], { game: 'poe1' });
+  assert.equal(timelessQuery.query.name, undefined);
+  assert.equal(timelessQuery.query.type, 'Timeless Jewel');
+  assert.equal(timelessQuery.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(timelessQuery.query.filters.type_filters.filters.rarity.option, 'unique');
+
+  // Unidentified rare jewel: category + rarity + identified=false.
+  const jewel = parseItem(
+    [
+      'Item Class: Jewels',
+      'Rarity: Rare',
+      'Unidentified',
+      'Cobalt Jewel',
+      '--------',
+      'Item Level: 84',
+      '--------',
+      'Unidentified'
+    ].join('\n')
+  );
+  assert.equal(jewel.item.unidentified, true);
+  const jewelQuery = buildQuery(jewel.item, [], { game: 'poe1', category: 'jewel' });
+  assert.equal(jewelQuery.query.name, undefined);
+  assert.equal(jewelQuery.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(jewelQuery.query.filters.type_filters.filters.rarity.option, 'rare');
+  assert.equal(jewelQuery.query.filters.type_filters.filters.category.option, 'jewel');
+
+  // Unidentified gem and cluster jewel must also force identified=false.
+  const gem = buildGemQuery(
+    { baseType: 'Fireball', gemLevel: 20, corrupted: false, unidentified: true },
+    { corruptedOnly: false }
+  );
+  assert.equal(gem.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(gem.filters.misc_filters.filters.corrupted.option, 'false');
+
+  const cluster = buildClusterPlan(
+    {
+      itemClass: 'Jewels',
+      baseType: 'Large Cluster Jewel',
+      rarity: 'Rare',
+      unidentified: true,
+      raw: 'Item Class: Jewels\nRarity: Rare\nUnidentified\nLarge Cluster Jewel\n--------\nUnidentified'
+    },
+    { index: new Map() }
+  );
+  assert.equal(cluster.query.filters.misc_filters.filters.identified.option, 'false');
+  assert.equal(cluster.query.name, undefined);
 });
 
 const cacheDir = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');

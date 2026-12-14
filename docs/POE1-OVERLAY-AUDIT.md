@@ -116,7 +116,23 @@ rolls; both numberless pool lines are price-defining.
 - The Twice Corrupted flag is derived from the **ticked** corruption implicits,
   not from the item metadata alone; ticking one never forces double-only.
 
-## 3. PoE1 map stash regex
+## 3. Unidentified items
+
+- **Any unidentified item searches unidentified listings only**: uniques, jewels,
+  rares, magic/normal gear, maps, gems and cluster jewels set
+  `identified=false`.
+- An unidentified unique hides its name (no name filter), skips stat-based
+  unique identification and unique layout application, and queries by base
+  type + rarity + `identified=false`.
+- Dedicated paths are covered too: gems include `identified=false` in the gem
+  query, maps include it in map queries, and unidentified cluster jewels bypass
+  the cluster plan and use the regular jewel category query; the cluster plan
+  itself also sets `identified=false` as a guard.
+- Checked with the unidentified Timeless Jewel fixture, an unidentified rare
+  jewel, an unidentified gem and an unidentified cluster jewel: every query
+  carries `identified=false`, and unique names are absent.
+
+## 4. PoE1 map stash regex
 
 ### What the research showed
 
@@ -164,7 +180,7 @@ Generated PoE1 "Juicy rare maps" preset (CDP-checked):
 "Map \(Tier" "rarity: rare" "Monster Pack Size: \+([3-9][0-9]|2[1-9]|20|[1-9][0-9]{2,})%" "Item Rarity: \+([6-9][0-9]|5[1-9]|50|[1-9][0-9]{2,})%"
 ```
 
-## 4. PoE1 companion guide and map timer
+## 5. PoE1 companion guide and map timer
 
 ### Root causes
 
@@ -226,7 +242,8 @@ map, per-map completion-rate analytics and XP tracker.
   (numberless parsing, all unique mods ticked, twice-corrupt semantics, fallback
   ordering, single-corrupt `twice_corrupted=false`, corrupted unique/gem/rare
   defaults, corrupt-outcome auto-tick/uncheck, Glancing Blows corruption
-  implicit parsing, variant choice metadata).
+  implicit parsing, variant choice metadata, unidentified-only queries for
+  unique/jewel/gem/map/cluster items).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
@@ -238,9 +255,9 @@ map, per-map completion-rate analytics and XP tracker.
   (30/44/60/80/85 div) all carrying both presence mods. Verification was kept
   to that single price check (2 search requests) after the earlier blocked
   window; no further probing.
-- Audits: `npm run audit:overlay` (66 checks), `npm run audit:campaign`,
+- Audits: `npm run audit:overlay` (67 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (137 tests), overlay smoke.
+  `npm run test:matrix` (138 tests), overlay smoke.
 
 ## Sources
 

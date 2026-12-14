@@ -143,7 +143,9 @@ explicit `C` badge/section. Single/double-corrupt queries use `corrupted` +
 `twice_corrupted` correctly, and Twice Corrupted is only forced when both
 corruption outcomes are ticked. A live Covens check of Zana's Ingenuity with both
 presence mods found 5 listings (30–85 div). Details, sources and live checks are
-in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md).
+in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md). Unidentified items of every
+kind (unique/jewel/rare/magic/normal/map/gem/cluster) force `identified=false`
+and skip unique name/identification/layout filters.
 
 ## Tests
 
@@ -157,8 +159,8 @@ in [POE1-OVERLAY-AUDIT.md](POE1-OVERLAY-AUDIT.md).
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (137 tests; unique/corrupt and PoE1
-companion/regex coverage added), `npm run audit:overlay` (66 checks), overlay
+Regression suites: `npm run test:matrix` (138 tests; unique/corrupt/unidentified
+and PoE1 companion/regex coverage added), `npm run audit:overlay` (67 checks), overlay
 smoke (source + installed).
 
 ## Residual limits

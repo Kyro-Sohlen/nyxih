@@ -464,6 +464,16 @@ check(
   'unique/gem corrupted=only by default; rares not forced; corrupt outcomes auto-tick, label and uncheck'
 );
 check(
+  'unidentified items search unidentified listings only',
+  read('src/main/trade/query.js').includes('if (item.unidentified)') &&
+    read('src/main/trade/query.js').includes("misc.identified = { option: 'false' }") &&
+    read('src/main/trade/client.js').includes("if (item.unidentified) misc.identified = { option: 'false' }") &&
+    read('src/main/trade/client.js').includes('!item.unidentified && isClusterJewel(item)') &&
+    read('src/main/trade/cluster.js').includes('if (item.unidentified) miscFilters.identified') &&
+    read('test/poe1-pricing.test.mjs').includes('unidentified items always search unidentified listings only'),
+  'regular, gem, map and cluster-jewel paths must all force identified=false for unidentified items'
+);
+check(
   'PoE1 map regex uses current Map (Tier N), correct thresholds and Atlas Drops',
   read('src/renderer/js/regex-core.js').includes("base: 'Map \\\\(Tier'") &&
     read('src/renderer/js/regex-core.js').includes('Monster Pack Size: \\\\+') &&

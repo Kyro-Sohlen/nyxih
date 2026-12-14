@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.98.2 - 2026-12-14 - unidentified items search unidentified only
+
+- **Unidentified items always search unidentified listings only** (`identified=false`), for uniques, jewels, rares, magic/normal gear, maps, gems and cluster jewels.
+- Unidentified uniques hide the name, skip stat-based unique identification and layout application, and query by base type + rarity + identified=false.
+- Unidentified gems, maps and cluster jewels carry `identified=false` in their dedicated query paths; unidentified cluster jewels use the regular category query instead of the cluster plan.
+- Tests: 138/138; overlay audit 67/67.
 ## 0.98.1 - 2026-12-14 - corruption defaults and corrupt-outcome detection
 
 - **Corrupted uniques and gems now default to corrupted-only searches.** A single-corrupted unique excludes twice-corrupted copies (`twice_corrupted=false`); a twice-corrupted unique requires `twice_corrupted=true` only when **both** corruption implicits are ticked. Ticking one corruption outcome searches that outcome without forcing double-corruption.
@@ -2239,6 +2245,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
