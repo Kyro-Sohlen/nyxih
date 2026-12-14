@@ -268,6 +268,15 @@ check(
     read('src/renderer/styles/search.css').includes('.kind-fractured'),
   'stat/mod type labels should look like the trade-site labels'
 );
+check(
+  'all window themes are wired, including Compare',
+  ['wraeclast', 'light', 'graphite'].every((theme) =>
+    read('src/renderer/styles/tokens.css').includes(`.theme-${theme}`)
+  ) &&
+    read('src/main/settings.js').includes("'wraeclast', 'light', 'graphite'") &&
+    read('src/renderer/styles/compare.css').includes('var(--glass)'),
+  'theme tokens, settings validation and Compare token usage must stay in sync'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

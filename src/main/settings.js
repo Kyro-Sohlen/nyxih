@@ -209,7 +209,9 @@ function sanitize(patch) {
     if (['feed', 'regex', 'notes', 'mini', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
       ui.lastView = patch.ui.lastView;
     }
-    if (['blue', 'brass'].includes(patch.ui.theme)) ui.theme = patch.ui.theme;
+    if (['blue', 'brass', 'wraeclast', 'light', 'graphite'].includes(patch.ui.theme)) {
+      ui.theme = patch.ui.theme;
+    }
     if (Object.keys(ui).length) clean.ui = ui;
   }
 

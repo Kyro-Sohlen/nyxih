@@ -76,11 +76,14 @@ export function render(ctx) {
 
       <section class="card">
         <div class="card-head"><span class="eyebrow">Appearance</span></div>
-        <div class="segmented" role="group" aria-label="Window theme" style="margin-top:10px">
-          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Sarn blue (default)</button>
+        <div class="segmented theme-grid" role="group" aria-label="Window theme" style="margin-top:10px">
+          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Sarn blue</button>
           <button class="seg" type="button" data-theme="brass" aria-selected="${settings.ui?.theme === 'brass'}">Warm brass</button>
+          <button class="seg" type="button" data-theme="wraeclast" aria-selected="${settings.ui?.theme === 'wraeclast'}">Wraeclast</button>
+          <button class="seg" type="button" data-theme="light" aria-selected="${settings.ui?.theme === 'light'}">Ivory</button>
+          <button class="seg" type="button" data-theme="graphite" aria-selected="${settings.ui?.theme === 'graphite'}">Graphite</button>
         </div>
-        <p class="muted small" style="margin:8px 0 0">Sarn blue is the default look. Warm brass is an alternate palette.</p>
+        <p class="muted small" style="margin:8px 0 0">Wraeclast uses the game's leather/gold/red menu palette. Ivory is off-white with red and black. Graphite is neutral dark grey.</p>
       </section>
 
       <section class="card">
@@ -208,9 +211,11 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-theme]').forEach((button) => {
     button.addEventListener('click', async () => {
-      const theme = button.dataset.theme === 'brass' ? 'brass' : 'blue';
+      const allowed = ['blue', 'brass', 'wraeclast', 'light', 'graphite'];
+      const theme = allowed.includes(button.dataset.theme) ? button.dataset.theme : 'blue';
       const next = await ctx.save({ ui: { theme } });
-      const applied = next?.settings?.ui?.theme === 'brass' ? 'brass' : 'blue';
+      const savedTheme = next?.settings?.ui?.theme;
+      const applied = allowed.includes(savedTheme) ? savedTheme : 'blue';
       panel.querySelectorAll('[data-theme]').forEach((option) => {
         option.setAttribute('aria-selected', option.dataset.theme === applied);
       });

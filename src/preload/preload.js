@@ -16,11 +16,15 @@ function listen(channel) {
   };
 }
 
+const THEMES = ['blue', 'brass', 'wraeclast', 'light', 'graphite'];
+
 function applyTheme(state) {
-  const theme = state?.settings?.ui?.theme === 'brass' ? 'brass' : 'blue';
-  document.documentElement.dataset.theme = theme;
+  const requested = state?.settings?.ui?.theme;
+  const theme = THEMES.includes(requested) ? requested : 'blue';
   const paint = () => {
-    if (document.body) document.body.classList.toggle('theme-brass', theme === 'brass');
+    if (document.documentElement) document.documentElement.dataset.theme = theme;
+    if (!document.body) return;
+    for (const name of THEMES) document.body.classList.toggle(`theme-${name}`, name === theme);
   };
   paint();
   if (!document.body) window.addEventListener('DOMContentLoaded', paint, { once: true });

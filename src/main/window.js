@@ -882,11 +882,13 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
     width,
     height,
     frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    roundedCorners: false,
     show: false,
     alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
-    backgroundColor: '#0b0f14',
     title: 'Sarn — Compare',
     webPreferences: webPreferences(preloadPath)
   });

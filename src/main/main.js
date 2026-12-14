@@ -230,10 +230,40 @@ function startNativeOwnershipWatch() {
   nativeOwnershipTimer.unref?.();
 }
 
+const NATIVE_THEME_BACKGROUNDS = {
+  blue: '#0b0e13',
+  brass: '#0b0a08',
+  wraeclast: '#0c0906',
+  light: '#ece8e2',
+  graphite: '#111315'
+};
+
+/** Opaque native panels need their window backing colour to follow the theme. */
+function applyNativeThemeBackgrounds() {
+  const theme = settingsStore.get().ui?.theme || 'blue';
+  const background = NATIVE_THEME_BACKGROUNDS[theme] || NATIVE_THEME_BACKGROUNDS.blue;
+  const windows = [
+    companionWindow, searchWindow, marketWindow, marketFavoritesWindow,
+    regexBuilderWindow, compareWindow, noteWindow, priceWindow,
+    regexPaletteWindow, timerWindow
+  ];
+  for (const win of windows) {
+    if (!win || win.isDestroyed()) continue;
+    try {
+      win.setBackgroundColor(background);
+    } catch {
+      /* closing */
+    }
+  }
+}
+
 // Re-own promptly after a native window is created/shown, instead of waiting for
 // the 500 ms watchdog (which would briefly leave it behind the game).
 app.on('browser-window-created', () => {
-  setTimeout(() => applyNativeGameOwnership(), 0).unref?.();
+  setTimeout(() => {
+    applyNativeGameOwnership();
+    applyNativeThemeBackgrounds();
+  }, 0).unref?.();
 });
 
 let clickThrough = false;
@@ -1081,6 +1111,7 @@ function ensureCoreWindows() {
   ensureCompanionWindow();
   ensureIconWindow();
   ensureGuideToggleWindow();
+  applyNativeThemeBackgrounds();
 }
 
 function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) return tasksWindow;
@@ -2932,6 +2963,7 @@ async function start() {
     onSettingsChanged: () => {
       registerHotkeys();
       campaignService?.restartIfNeeded();
+      applyNativeThemeBackgrounds();
     },
     onRendererError: reportRendererError,
     mockPrice: SMOKE && !process.argv.includes('--live')
@@ -3087,6 +3119,9 @@ async function runSmoke() {
   let guideLensOverlapResolved = false;
   let regexShown = false;
   let manualClickWorks = false;
+  let themeWiringOk = false;
+  let compareThemeOk = false;
+  let themeVariantsOk = true;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3345,6 +3380,47 @@ async function runSmoke() {
     hideCompanion();
     await wait(200);
 
+    // Theme wiring: settings must reach every window, including Compare.
+    await settingsStore.update({ ui: { theme: 'light' } });
+    broadcast();
+    applyNativeThemeBackgrounds();
+    showCompanion();
+    await wait(600);
+    themeWiringOk = await companionWindow.webContents.executeJavaScript(
+      "document.body.classList.contains('theme-light') && getComputedStyle(document.body).getPropertyValue('--bg').trim() === '#e9e5df'"
+    );
+    await capture(companionWindow, 'theme-ivory');
+    compareWindow = ensureCompareWindow();
+    compareWindow.showInactive();
+    if (compareWindow.webContents.isLoading()) {
+      await new Promise((resolve) => compareWindow.webContents.once('did-finish-load', resolve));
+    }
+    await wait(800);
+    const compareThemeState = await compareWindow.webContents.executeJavaScript(
+      "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.sarn.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
+    );
+    console.log('COMPARE_THEME_STATE ' + JSON.stringify(compareThemeState));
+    compareThemeOk = String(compareThemeState.bg || '').includes('249');
+    await capture(compareWindow, 'compare-ivory');
+    compareWindow.hide();
+    for (const theme of ['wraeclast', 'graphite', 'brass']) {
+      await settingsStore.update({ ui: { theme } });
+      broadcast();
+      applyNativeThemeBackgrounds();
+      showCompanion();
+      await wait(450);
+      const applied = await companionWindow.webContents.executeJavaScript(
+        `document.body.classList.contains('theme-${theme}')`
+      );
+      themeVariantsOk = themeVariantsOk && Boolean(applied);
+      await capture(companionWindow, `theme-${theme}`);
+    }
+    hideCompanion();
+    await settingsStore.update({ ui: { theme: 'blue' } });
+    broadcast();
+    applyNativeThemeBackgrounds();
+    await wait(300);
+
     const report = {
       shots,
       priceListings,
@@ -3360,6 +3436,9 @@ async function runSmoke() {
       guideLensOverlapResolved,
       regexShown,
       manualClickWorks,
+      themeWiringOk,
+      compareThemeOk,
+      themeVariantsOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -3394,6 +3473,9 @@ async function runSmoke() {
     if (!manualClickWorks) throw new Error('manual result click did not open the editor');
     if (!iconMovedPersisted) throw new Error('lens position was not persisted');
     if (!moveIconWorks) throw new Error('moveIcon did not move the lens');
+    if (!themeWiringOk) throw new Error('theme setting did not reach the Companion');
+    if (!compareThemeOk) throw new Error('Compare window did not inherit the theme');
+    if (!themeVariantsOk) throw new Error('theme variant did not apply');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');

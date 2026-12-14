@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.96.0 - 2026-12-14 - themes
+
+- Every window now follows the active theme, including Item Compare (fixed hardcoded blue-black shell and window backing colour).
+- Added Wraeclast: soot/leather surfaces with old-gold borders and blood-red accents, using the in-game menu palette.
+- Added Ivory: matte warm white with black structure and deep red accents.
+- Added Graphite: layered neutral dark greys with a cool silver accent.
+- Existing Sarn blue and Warm brass remain.
+- Theme selection now offers all five palettes; native window backgrounds follow the palette.
 ## 0.95.5 - 2026-12-14 - price header and label polish
 
 - Price header no longer hides stats behind "...": Base/ilvl/sockets checkbox icons removed, subtitle wraps, and the window grows instead.
@@ -2125,6 +2133,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

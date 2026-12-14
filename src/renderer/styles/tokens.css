@@ -85,3 +85,117 @@
   --muted: #a7a099;
   --faint: #7d766d;
 }
+
+/* Wraeclast — GGG in-game menu palette: soot, leather, old gold, blood red. */
+.theme-wraeclast {
+  --bg: #0c0906;
+  --glass: rgba(22, 17, 11, 0.90);
+  --glass-2: rgba(34, 26, 17, 0.62);
+  --glass-3: rgba(41, 31, 20, 0.48);
+  --surface-input: #100c07;
+  --surface-panel: #17110a;
+  --surface-solid: #0e0a06;
+  --surface-top: #22190f;
+  --surface-bottom: #0b0805;
+  --surface-well: #080604;
+  --surface-panel-2: #1c150d;
+  --surface-panel-3: #241b11;
+  --surface-deep: #120d08;
+  --surface-brand-well: #2b2113;
+  --surface-glow: rgba(214, 181, 112, 0.09);
+  --surface-glow-2: rgba(145, 104, 58, 0.06);
+  --surface-head-rgb: 35 27 17;
+  --surface-tail-rgb: 14 10 6;
+  --surface-side-rgb: 30 23 14;
+  --surface-side-tail-rgb: 10 7 4;
+  --surface-toast-rgb: 24 18 11;
+  --stroke: rgba(214, 181, 112, 0.14);
+  --stroke-strong: rgba(214, 181, 112, 0.26);
+  --text: #e8ddc7;
+  --muted: #b3a48d;
+  --faint: #857860;
+  --brass: #d6b56a;
+  --brass-bright: #f0d596;
+  --brass-soft: rgba(214, 181, 112, 0.13);
+  --brass-line: rgba(214, 181, 112, 0.36);
+  --good: #8faa6a;
+  --warn: #e0b36a;
+  --danger: #b84638;
+}
+
+/* Ivory — matte warm white with black structure and deep red accents. */
+html[data-theme='light'] { color-scheme: light; }
+.theme-light {
+  --bg: #e9e5df;
+  --glass: rgba(249, 247, 243, 0.94);
+  --glass-2: rgba(239, 235, 229, 0.78);
+  --glass-3: rgba(228, 223, 216, 0.70);
+  --surface-input: #ffffff;
+  --surface-panel: #f7f4f0;
+  --surface-solid: #f2eee9;
+  --surface-top: #fdfbf8;
+  --surface-bottom: #e7e2db;
+  --surface-well: #ece8e2;
+  --surface-panel-2: #f4f0eb;
+  --surface-panel-3: #ede8e1;
+  --surface-deep: #e3ded7;
+  --surface-brand-well: #f1e3df;
+  --surface-glow: rgba(165, 52, 44, 0.06);
+  --surface-glow-2: rgba(0, 0, 0, 0.035);
+  --surface-head-rgb: 253 251 248;
+  --surface-tail-rgb: 232 227 220;
+  --surface-side-rgb: 246 242 237;
+  --surface-side-tail-rgb: 226 221 214;
+  --surface-toast-rgb: 250 247 243;
+  --stroke: rgba(28, 24, 21, 0.15);
+  --stroke-strong: rgba(28, 24, 21, 0.28);
+  --text: #26221f;
+  --muted: #5f5953;
+  --faint: #8b837b;
+  --brass: #a5342c;
+  --brass-bright: #c04a3f;
+  --brass-soft: rgba(165, 52, 44, 0.10);
+  --brass-line: rgba(165, 52, 44, 0.32);
+  --good: #3f7a4b;
+  --warn: #94651f;
+  --danger: #b52f28;
+  --shadow: 0 18px 44px rgba(55, 42, 35, 0.16), 0 2px 7px rgba(55, 42, 35, 0.10);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Graphite — layered neutral greys, cool silver accent. */
+.theme-graphite {
+  --bg: #0e1011;
+  --glass: rgba(26, 29, 31, 0.90);
+  --glass-2: rgba(36, 40, 43, 0.62);
+  --glass-3: rgba(43, 47, 51, 0.48);
+  --surface-input: #121416;
+  --surface-panel: #191c1f;
+  --surface-solid: #141618;
+  --surface-top: #22262a;
+  --surface-bottom: #101214;
+  --surface-well: #0d0f10;
+  --surface-panel-2: #1d2124;
+  --surface-panel-3: #252a2e;
+  --surface-deep: #141719;
+  --surface-brand-well: #2a2f34;
+  --surface-glow: rgba(180, 192, 203, 0.07);
+  --surface-glow-2: rgba(120, 135, 150, 0.05);
+  --surface-head-rgb: 34 38 42;
+  --surface-tail-rgb: 16 18 20;
+  --surface-side-rgb: 30 34 37;
+  --surface-side-tail-rgb: 12 14 16;
+  --surface-toast-rgb: 24 27 30;
+  --stroke: rgba(255, 255, 255, 0.10);
+  --stroke-strong: rgba(255, 255, 255, 0.18);
+  --text: #d6dadd;
+  --muted: #9da5ac;
+  --faint: #737b82;
+  --brass: #aeb8c1;
+  --brass-bright: #d2dbe2;
+  --brass-soft: rgba(178, 192, 204, 0.12);
+  --brass-line: rgba(178, 192, 204, 0.30);
+  --good: #8ab996;
+  --warn: #d4b273;
+  --danger: #cf7b78;
+}

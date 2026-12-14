@@ -16,10 +16,10 @@ body {
   border: 1px solid var(--stroke-strong);
   border-radius: 12px;
   background:
-    radial-gradient(120% 100% at 20% -20%, rgba(255, 255, 255, .055), transparent 55%),
-    rgba(9, 11, 15, .80);
-  border-color: rgba(255, 255, 255, .075);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+    radial-gradient(120% 100% at 20% -20%, var(--surface-glow), transparent 55%),
+    var(--glass);
+  border-color: var(--stroke-strong);
+  box-shadow: var(--shadow);
 }
 
 .compare-head {
