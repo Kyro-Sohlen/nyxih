@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.96.9 - 2026-12-14 - first-check speed, taskbar, lens placement
+
+- First price check after launch: trade stats/items and matrix data are warmed in the background, the price window is pre-created hidden, listing chunks fetch in parallel, and the live exchange-rate ordering wait is capped at 900 ms (rates are cached on disk for later checks).
+- Price debug log now records stages/timings (parsed, stats-ready, items-ready, search timing, per-chunk fetch timing).
+- Trade Search, Market Info, Market Favourites and the regex builder now wait for game ownership + skipTaskbar before their first visible frame, removing the taskbar flash.
+- Renamed Market Exchange to Market Info.
+- S lens now defaults to the middle-left edge; existing placements are migrated once off the bottom-right mana/clock corner. Later drags persist.
 ## 0.96.8 - 2026-12-14 - fixed-size price popup
 
 - Reverted the resizable price popup: it is fixed-size again at 520px wide, which removes the open vibration.
@@ -2173,6 +2180,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

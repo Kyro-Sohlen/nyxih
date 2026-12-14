@@ -215,10 +215,10 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     y: stored.y,
     width: ICON_SIZE,
     height: ICON_SIZE,
-    // Default lens position: bottom-right, above the in-game clock.
+    // Default lens position: middle-left edge, where it is easy to find.
     fallback: (area) => ({
-      x: area.x + area.width - ICON_SIZE - 72,
-      y: area.y + area.height - ICON_SIZE - 172
+      x: area.x + 16,
+      y: area.y + Math.round((area.height - ICON_SIZE) / 2)
     })
   });
   if (overlayEnabled) {
@@ -762,7 +762,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
-    title: 'Sarn — Market',
+    title: 'Sarn — Market Info',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);

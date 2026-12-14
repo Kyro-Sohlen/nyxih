@@ -1680,6 +1680,13 @@ const OFFER_CACHE_MS = 2 * 60 * 1000;
 const offerCache = new Map();
 const chaosRateCache = new Map();
 const CHAOS_RATE_MS = 5 * 60 * 1000;
+const CHAOS_RATE_WAIT_MS = 900;
+
+function chaosRateFile(cacheDir, game, league) {
+  if (!cacheDir) return null;
+  const safeLeague = String(league || 'league').replace(/[^a-z0-9]+/gi, '-').slice(0, 60);
+  return path.join(cacheDir, `chaos-rates-${game}-${safeLeague}.json`);
+}
 
 function median(values) {
   const sorted = values.filter((value) => Number.isFinite(value) && value > 0).sort((a, b) => a - b);
@@ -1697,7 +1704,23 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
   const wanted = [...new Set(currencies)].filter((currency) => currency && currency !== 'chaos');
   if (!wanted.length) return { chaos: 1 };
   const key = `${game}|${league}`;
-  const cached = chaosRateCache.get(key);
+  let cached = chaosRateCache.get(key);
+  if (!cached || Date.now() - cached.at >= CHAOS_RATE_MS) {
+    // Exchange rates survive an app restart; without this every first check
+    // had to wait for the bulk-exchange API before it could show listings.
+    const file = chaosRateFile(cacheDir, game, league);
+    try {
+      if (file && fs.existsSync(file)) {
+        const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (disk && Number.isFinite(disk.at) && Date.now() - disk.at < CHAOS_RATE_MS) {
+          cached = { at: disk.at, rates: disk.rates || { chaos: 1 } };
+          chaosRateCache.set(key, cached);
+        }
+      }
+    } catch {
+      /* cache is best effort */
+    }
+  }
   let rates = cached && Date.now() - cached.at < CHAOS_RATE_MS ? cached.rates : { chaos: 1 };
   const errors = {};
   let changed = false;
@@ -1728,6 +1751,12 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
   }
   if (changed || !cached || Date.now() - cached.at >= CHAOS_RATE_MS) {
     chaosRateCache.set(key, { at: Date.now(), rates: { ...rates } });
+    try {
+      const file = chaosRateFile(cacheDir, game, league);
+      if (file) fs.writeFileSync(file, JSON.stringify({ at: Date.now(), rates }), 'utf8');
+    } catch {
+      /* cache is best effort */
+    }
   }
   return { ...rates, __errors: errors };
 }
@@ -1736,7 +1765,13 @@ async function orderListingsByChaos(listings, options) {
   if (listings.length < 2) return { listings, ordering: 'official' };
   const currencies = listings.map((listing) => listing.price?.currency).filter(Boolean);
   if (new Set(currencies).size < 2) return { listings, ordering: 'official' };
-  const rates = await chaosRates({ ...options, currencies });
+  // Never hold the first price display hostage to a slow bulk-exchange call.
+  // The request keeps running and fills the cache for the next check.
+  const rates = await Promise.race([
+    chaosRates({ ...options, currencies }),
+    new Promise((resolve) => setTimeout(() => resolve(null), CHAOS_RATE_WAIT_MS))
+  ]);
+  if (!rates) return { listings, ordering: 'official' };
   const errors = rates.__errors || {};
   delete rates.__errors;
   const indexed = listings.map((listing, index) => {
@@ -2145,23 +2180,38 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
  * than by stat filters (gems, maps). Both use the same limiter, cache and listing
  * mapping as normal checks.
  */
-async function fetchListingResults(ids, queryId, game = 'poe1') {
+async function fetchListingResults(ids, queryId, game = 'poe1', onProgress = () => {}) {
   game = normalizeGame(game);
-  const entries = [];
-  let allCached = true;
+  const chunks = [];
   for (let offset = 0; offset < ids.length; offset += FETCH_BATCH) {
     const chunk = ids.slice(offset, offset + FETCH_BATCH);
     const key = TtlCache.key('fetch', game, queryId, chunk);
-    let fetched = fetchCache.get(key);
-    if (!fetched) {
-      allCached = false;
+    chunks.push({ chunk, key, cached: fetchCache.get(key) || null });
+  }
+  // Listing fetches are independent. Running the 10-id chunks together halves
+  // the wait for a 20-listing check (fetch policy allows 12 per 4 s).
+  const settled = await Promise.allSettled(
+    chunks.map(async ({ chunk, key, cached }) => {
+      if (cached) return { fetched: cached, cached: true };
+      const startedAt = Date.now();
       const { json } = await request(
         `${gameConfig(game).fetch}/${chunk.join(',')}?query=${encodeURIComponent(queryId)}`,
-        { policy: FETCH_POLICY }
+        { policy: FETCH_POLICY, parallel: true }
       );
-      fetched = fetchCache.set(key, json);
-    }
-    entries.push(...(fetched.result || []));
+      onProgress('fetch-chunk', { ms: Date.now() - startedAt, count: chunk.length });
+      return { fetched: fetchCache.set(key, json), cached: false };
+    })
+  );
+  const results = settled.filter((entry) => entry.status === 'fulfilled').map((entry) => entry.value);
+  if (!results.length) {
+    const failure = settled.find((entry) => entry.status === 'rejected');
+    throw failure ? failure.reason : new Error('Could not fetch trade listings.');
+  }
+  const entries = [];
+  let allCached = true;
+  for (const result of results) {
+    entries.push(...(result.fetched.result || []));
+    if (!result.cached) allCached = false;
   }
   return { entries, cached: allCached };
 }
@@ -2211,6 +2261,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   }
 
   onProgress('search');
+  const searchStartedAt = Date.now();
   let search;
   try {
     search = await runSearch(item, [], league, null, { body, game });
@@ -2227,6 +2278,8 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
     }
     throw error;
   }
+  onProgress('search-ready');
+  onProgress('search-timing', { ms: Date.now() - searchStartedAt });
 
   const limit = clampListingLimit(listingLimit);
   const result = {
@@ -2244,7 +2297,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   onProgress('fetch');
   let fetched;
   try {
-    fetched = await fetchListingResults(ids, search.id, game);
+    fetched = await fetchListingResults(ids, search.id, game, onProgress);
   } catch (error) {
     if (error.code === 'rate-limited') {
       return {
@@ -2257,6 +2310,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
     }
     throw error;
   }
+  onProgress('fetch-ready');
 
   const influenceLabels =
     game === 'poe1'
@@ -2536,6 +2590,7 @@ async function priceCheck({
 
   const item = parsed.item;
   item.game = game;
+  onProgress('parsed');
   // Foulborn/Vestigial are printed as a name prefix on PoE1 uniques, while the
   // trade item keeps the original unique name and exposes the variant through a
   // flag. Preserve the printed name for the card, but query the real name.
@@ -2751,6 +2806,7 @@ async function priceCheck({
   onProgress('stats');
   debugDir = cacheDir || null;
   const stats = await loadStats({ cacheDir, game });
+  onProgress('stats-ready');
 
   if (game === 'poe1' && isClusterJewel(item)) {
     const plan = buildClusterPlan(item, stats, {
@@ -2779,6 +2835,7 @@ async function priceCheck({
   if (item.rarity === 'magic' || item.rarity === 'rare') {
     try {
       const items = await loadItems({ cacheDir, game });
+      onProgress('items-ready');
       if (!items.bases.has(item.baseType)) {
         const resolved = baseFromName(item.name, items.bases) || baseFromName(item.baseType, items.bases);
         if (resolved) item.baseType = resolved;
@@ -3484,7 +3541,7 @@ async function priceCheck({
   onProgress('fetch');
   let fetched;
   try {
-    fetched = await fetchListingResults(ids, search.id, game);
+    fetched = await fetchListingResults(ids, search.id, game, onProgress);
   } catch (error) {
     if (error.code === 'rate-limited') return rateLimitPreview(error);
     throw error;
@@ -3557,8 +3614,42 @@ async function probeScopes(league = 'Standard') {
   };
 }
 
+let priceWarmPromise = null;
+
+/**
+ * Preload the cold price-check inputs (matrix DB, trade stats and item index)
+ * while the app is idle, so the first hotkey after launch is not the one paying
+ * for the metadata download and disk/index setup.
+ */
+async function warmPriceData({ game = 'poe2', cacheDir } = {}) {
+  if (priceWarmPromise) return priceWarmPromise;
+  priceWarmPromise = (async () => {
+    const started = Date.now();
+    try {
+      const engine = getMatrixEngine(game);
+      engine.base('Clamping Trap');
+      engine.classify('+10 to maximum Life');
+    } catch {
+      /* matrix is optional */
+    }
+    const [stats, items] = await Promise.allSettled([
+      loadStats({ cacheDir, game }),
+      loadItems({ cacheDir, game })
+    ]);
+    return {
+      ms: Date.now() - started,
+      stats: stats.status,
+      items: items.status
+    };
+  })().finally(() => {
+    priceWarmPromise = null;
+  });
+  return priceWarmPromise;
+}
+
 module.exports = {
   priceCheck,
+  warmPriceData,
   liveBuyOffers,
   getLeagues,
   unsupportedKind,

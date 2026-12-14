@@ -53,7 +53,7 @@ const DEFAULTS = {
   window: { width: 420, height: 780, x: null, y: null },
   // Where the always-visible lens button sits. Per-machine, per-user.
   icon: { x: null, y: null },
-  ui: { notes: '', lastView: 'mini', theme: 'blue' },
+  ui: { notes: '', lastView: 'mini', theme: 'blue', lensPlacement: 1 },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
   trade: {
@@ -212,6 +212,7 @@ function sanitize(patch) {
     if (['blue', 'brass', 'wraeclast', 'light', 'graphite'].includes(patch.ui.theme)) {
       ui.theme = patch.ui.theme;
     }
+    if (Number.isFinite(patch.ui.lensPlacement)) ui.lensPlacement = Math.round(patch.ui.lensPlacement);
     if (Object.keys(ui).length) clean.ui = ui;
   }
 

@@ -82,6 +82,7 @@ const {
 } = require('./window');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
+const { warmPriceData } = require('./trade/client');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
@@ -240,6 +241,21 @@ async function ensureNativeOwnership(win) {
     }
   }
   return Boolean(ok);
+}
+
+/** Game panels must be owned and skipTaskbar before their first visible frame. */
+async function showNativeGameWindow(win) {
+  if (!win || win.isDestroyed()) return;
+  try {
+    win.setSkipTaskbar(true);
+  } catch {
+    /* closing */
+  }
+  await Promise.race([
+    ensureNativeOwnership(win),
+    new Promise((resolve) => setTimeout(resolve, 250))
+  ]);
+  if (!win.isDestroyed()) revealWindow(win, { focus: false });
 }
 
 function startNativeOwnershipWatch() {
@@ -1105,6 +1121,26 @@ function ensureIconWindow() {
   return iconWindow;
 }
 
+/**
+ * One-time placement migration: the old default put the lens over the mana/clock
+ * corner. Move it to the middle-left edge once; later drags are kept.
+ */
+function ensureLensPlacementMigration() {
+  const settings = settingsStore.get();
+  if (Number(settings.ui?.lensPlacement || 1) >= 2) return;
+  const stored = settings.icon || {};
+  // Move it on the monitor where the lens was already placed (usually the game).
+  const display =
+    Number.isFinite(stored.x) && Number.isFinite(stored.y)
+      ? screen.getDisplayNearestPoint({ x: stored.x + ICON_SIZE / 2, y: stored.y + ICON_SIZE / 2 })
+      : screen.getPrimaryDisplay();
+  const area = display.workArea;
+  const x = area.x + 16;
+  const y = area.y + Math.round((area.height - ICON_SIZE) / 2);
+  settingsStore.update({ ui: { lensPlacement: 2 }, icon: { x, y } });
+  writeHotkeyDebug({ event: 'lens-placement-migrated', x, y });
+}
+
 function ensureGuideToggleWindow() {
   if (guideToggleWindow && !guideToggleWindow.isDestroyed()) return guideToggleWindow;
   const icon = ensureIconWindow();
@@ -1130,6 +1166,38 @@ function ensureCoreWindows() {
   ensureIconWindow();
   ensureGuideToggleWindow();
   applyNativeThemeBackgrounds();
+}
+
+let priceWarmupScheduled = false;
+
+/**
+ * Warm the price-check data in the background once the app is idle. The very
+ * first hotkey after launch used to pay for SQLite matrix setup and any stale
+ * trade stats/items download, which made it take several seconds.
+ */
+function schedulePriceWarmup(delay = 900) {
+  if (SMOKE || priceWarmupScheduled) return;
+  priceWarmupScheduled = true;
+  const timer = setTimeout(() => {
+    const game = settingsStore.get().gameProfile || 'poe2';
+    const cacheDir = path.join(app.getPath('userData'), 'cache');
+    const started = Date.now();
+    void ensurePriceWindow().catch(() => {});
+    Promise.allSettled([
+      warmPriceData({ game, cacheDir }),
+      searchService.loadMeta(game),
+      searchService.leagues(game)
+    ]).then((results) => {
+      writeHotkeyDebug({
+        event: 'price-warmup',
+        ms: Date.now() - started,
+        price: results[0].status,
+        meta: results[1].status,
+        leagues: results[2].status
+      });
+    });
+  }, delay);
+  timer.unref?.();
 }
 
 function ensureTasksWindow() {  if (tasksWindow && !tasksWindow.isDestroyed()) return tasksWindow;
@@ -1908,40 +1976,36 @@ function sendWhenReady(win, channel, payload) {
   }
 }
 
-function openSearchWindow() {
+async function openSearchWindow() {
   if (!searchWindow || searchWindow.isDestroyed()) {
     searchWindow = createSearchWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
       onBoundsChange: (bounds) => settingsStore.update({ searchWindow: bounds })
     });
-    searchWindow.showInactive();
     searchWindow.on('closed', () => {
       searchWindow = null;
     });
-  } else {
-    searchWindow.showInactive();
   }
-  // Trade search is an in-game panel too; never leave it above the desktop.
-  applyNativeGameOwnership();
+  // Trade search is an in-game panel too; own it before the first visible frame
+  // so Windows cannot flash a taskbar entry.
+  await showNativeGameWindow(searchWindow);
   // Ask the surface to initialize only when it is first shown.
   sendWhenReady(searchWindow, 'sarn:trade-search:open');
 }
 
-function openMarketWindow() {
+async function openMarketWindow() {
   if (!marketWindow || marketWindow.isDestroyed()) {
     marketWindow = createMarketWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
       onBoundsChange: (bounds) => settingsStore.update({ marketWindow: bounds })
     });
-    marketWindow.showInactive();
     marketWindow.on('closed', () => {
       marketWindow = null;
     });
-  } else {
-    marketWindow.showInactive();
   }
+  await showNativeGameWindow(marketWindow);
   sendWhenReady(marketWindow, 'sarn:market:open');
   overlay.armActivationClick();
 }
@@ -1956,20 +2020,18 @@ function closeMarketWindow() {
   syncLensVisibility();
 }
 
-function openMarketFavorites() {
+async function openMarketFavorites() {
   if (!marketFavoritesWindow || marketFavoritesWindow.isDestroyed()) {
     marketFavoritesWindow = createMarketFavoritesWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
       onBoundsChange: (bounds) => settingsStore.update({ marketFavorites: bounds })
     });
-    marketFavoritesWindow.showInactive();
     marketFavoritesWindow.on('closed', () => {
       marketFavoritesWindow = null;
     });
-  } else {
-    marketFavoritesWindow.showInactive();
   }
+  await showNativeGameWindow(marketFavoritesWindow);
   sendWhenReady(marketFavoritesWindow, 'sarn:market:favorites-open');
 }
 
@@ -1977,20 +2039,18 @@ function closeMarketFavorites() {
   if (marketFavoritesWindow && !marketFavoritesWindow.isDestroyed()) marketFavoritesWindow.hide();
 }
 
-function openRegexBuilderWindow() {
+async function openRegexBuilderWindow() {
   if (!regexBuilderWindow || regexBuilderWindow.isDestroyed()) {
     regexBuilderWindow = createRegexBuilderWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
       onBoundsChange: (bounds) => settingsStore.update({ regexBuilder: bounds })
     });
-    regexBuilderWindow.showInactive();
     regexBuilderWindow.on('closed', () => {
       regexBuilderWindow = null;
     });
-  } else {
-    regexBuilderWindow.showInactive();
   }
+  await showNativeGameWindow(regexBuilderWindow);
 }
 
 function closeRegexBuilderWindow() {
@@ -3028,8 +3088,10 @@ async function start() {
     }
   });
   campaignService.start();
+  ensureLensPlacementMigration();
   ensureIconWindow();
   ensureGuideToggleWindow();
+  schedulePriceWarmup();
   if (gameRunning) {
     placeGuideToggle();
     if (iconWindow.isVisible()) showGuideToggle();

@@ -291,8 +291,8 @@ function nodeSend(url, { method, headers, body, redirects = 0 }) {
  * @param {string} url
  * @param {{method?: string, body?: object, policy?: 'search'|'fetch'|'data'|'leagues'}} options
  */
-function requestOnce(url, { method = 'GET', body = null, policy = 'data' } = {}) {
-  return serialize(async () => {
+function requestOnce(url, { method = 'GET', body = null, policy = 'data', parallel = false } = {}) {
+  const task = async () => {
     const wait = cooldownFor(policy);
     if (wait > MAX_SLEEP_MS) {
       const seconds = Math.ceil(wait / 1000);
@@ -363,7 +363,8 @@ function requestOnce(url, { method = 'GET', body = null, policy = 'data' } = {})
       }
     }
     return { json, rate };
-  });
+  };
+  return parallel ? task() : serialize(task);
 }
 
 /**

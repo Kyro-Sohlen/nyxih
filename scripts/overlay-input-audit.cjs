@@ -284,6 +284,33 @@ check(
   'resizable price popup must fit while hidden and be game-owned before reveal'
 );
 check(
+  'trade and market panels are game-owned before showing',
+  read('src/main/main.js').includes('async function showNativeGameWindow') &&
+    read('src/main/main.js').includes('await showNativeGameWindow(searchWindow)') &&
+    read('src/main/main.js').includes('await showNativeGameWindow(marketWindow)'),
+  'taskbar flash: own the panel before its first visible frame'
+);
+check(
+  'lens defaults to the middle-left edge',
+  read('src/main/window.js').includes('x: area.x + 16') &&
+    read('src/main/window.js').includes('Math.round((area.height - ICON_SIZE) / 2)') &&
+    read('src/main/main.js').includes('ensureLensPlacementMigration'),
+  'the S lens must open at the middle-left edge, not over the mana bar'
+);
+check(
+  'price check warms metadata at startup',
+  read('src/main/main.js').includes('schedulePriceWarmup') &&
+    read('src/main/trade/client.js').includes('warmPriceData') &&
+    read('src/main/trade/client.js').includes("parallel: true"),
+  'prewarm trade stats/items/matrix and fetch listing chunks together'
+);
+check(
+  'market tool is named Market Info',
+  read('src/renderer/js/views/market.js').includes('<strong>Market Info</strong>') &&
+    !read('src/renderer/js/views/market.js').includes('Market Exchange'),
+  'Market Exchange was a misleading name'
+);
+check(
   'Companion close button is a normal topbar control',
   read('src/renderer/index.html').includes('window-close-inline') &&
     !read('src/renderer/index.html').includes('class="window-close"') &&

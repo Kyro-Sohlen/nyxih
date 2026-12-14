@@ -17,7 +17,7 @@ export function render() {
       <button class="market-menu-card" id="market-menu-exchange" type="button">
         <span class="market-menu-icon"><svg class="icon"><use href="#i-market" /></svg></span>
         <span class="market-menu-copy">
-          <strong>Market Exchange</strong>
+          <strong>Market Info</strong>
           <span>Hourly exchange rates, trends and favourite pairs.</span>
         </span>
         <span class="market-menu-arrow">›</span>

@@ -446,6 +446,7 @@ function registerIpc(ctx) {
           socketEnabled,
           skillEnabled,
           previewOnly,
+          onProgress: (stage, extra = {}) => priceDebug('progress', { stage, ...extra }),
           onParsed: (preview) => {
             if (event.sender && !event.sender.isDestroyed()) {
               event.sender.send('sarn:price:parsed', { ...preview, requestId: payload.requestId });
