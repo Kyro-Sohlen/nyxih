@@ -2794,6 +2794,7 @@ async function start() {
   registerIpc({
     settings: settingsStore,
     getState: snapshot,
+    broadcast,
     getWindow: () => companionWindow,
     getPriceWindow: () => priceWindow,
     setClickThrough,
@@ -3380,10 +3381,14 @@ async function runSmoke() {
     hideCompanion();
     await wait(200);
 
-    // Theme wiring: settings must reach every window, including Compare.
-    await settingsStore.update({ ui: { theme: 'light' } });
-    broadcast();
-    applyNativeThemeBackgrounds();
+    // Theme wiring: settings must reach every window live, including Compare,
+    // the campaign guide and the regex palette.
+    setTasksPinned(true);
+    openRegexPalette();
+    await wait(700);
+    await companionWindow.webContents.executeJavaScript(
+      "window.sarn.updateSettings({ ui: { theme: 'light' } })"
+    );
     showCompanion();
     await wait(600);
     themeWiringOk = await companionWindow.webContents.executeJavaScript(
@@ -3404,21 +3409,33 @@ async function runSmoke() {
     await capture(compareWindow, 'compare-ivory');
     compareWindow.hide();
     for (const theme of ['wraeclast', 'graphite', 'brass']) {
-      await settingsStore.update({ ui: { theme } });
-      broadcast();
-      applyNativeThemeBackgrounds();
+      await companionWindow.webContents.executeJavaScript(
+        `window.sarn.updateSettings({ ui: { theme: '${theme}' } })`
+      );
       showCompanion();
       await wait(450);
       const applied = await companionWindow.webContents.executeJavaScript(
         `document.body.classList.contains('theme-${theme}')`
       );
-      themeVariantsOk = themeVariantsOk && Boolean(applied);
+      const taskApplied = tasksWindow && !tasksWindow.isDestroyed()
+        ? await tasksWindow.webContents.executeJavaScript(
+            `document.body.classList.contains('theme-${theme}')`
+          )
+        : false;
+      const regexApplied = regexPaletteWindow && !regexPaletteWindow.isDestroyed()
+        ? await regexPaletteWindow.webContents.executeJavaScript(
+            `document.body.classList.contains('theme-${theme}')`
+          )
+        : false;
+      themeVariantsOk = themeVariantsOk && Boolean(applied) && Boolean(taskApplied) && Boolean(regexApplied);
       await capture(companionWindow, `theme-${theme}`);
     }
     hideCompanion();
-    await settingsStore.update({ ui: { theme: 'blue' } });
-    broadcast();
-    applyNativeThemeBackgrounds();
+    await companionWindow.webContents.executeJavaScript(
+      "window.sarn.updateSettings({ ui: { theme: 'blue' } })"
+    );
+    closeRegexPalette();
+    setTasksPinned(false);
     await wait(300);
 
     const report = {

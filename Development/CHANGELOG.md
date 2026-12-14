@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.2 - 2026-12-14 - live theme switching
+
+- Theme saves now broadcast immediately, so the mini campaign guide, mini regex palette, Companion and Compare all recolor without restarting.
+- The regex palette no longer hardcodes its own colors; it uses the shared theme tokens.
+- Trade-window stat/type chips were made compact (8.5px labels, tighter padding).
 ## 0.96.1 - 2026-12-14 - corrected Wraeclast palette
 
 - Reworked Wraeclast from leather-brown to the actual GGG in-game look: near-black warm stone surfaces, desaturated olive-gold trim, parchment text and blood-red accents.
@@ -2138,6 +2143,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

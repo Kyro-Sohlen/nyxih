@@ -277,6 +277,12 @@ check(
     read('src/renderer/styles/compare.css').includes('var(--glass)'),
   'theme tokens, settings validation and Compare token usage must stay in sync'
 );
+check(
+  'theme changes broadcast live to mini windows',
+  read('src/main/ipc.js').includes('ctx.broadcast?.()') &&
+    read('src/renderer/regex-palette.html').includes('./styles/tokens.css'),
+  'settings save must broadcast state; mini regex palette must use theme tokens'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
