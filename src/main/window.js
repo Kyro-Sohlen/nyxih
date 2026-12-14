@@ -26,7 +26,8 @@ let overlayAttached = false;
  * instead of globally topmost.
  */
 function nativeWindow(options) {
-  const win = new BrowserWindow(options);
+  // Game ownership, not WS_EX_TOPMOST, keeps native panels above the game.
+  const win = new BrowserWindow({ ...options, alwaysOnTop: false });
   win.__sarnGameWindow = true;
   return win;
 }
@@ -165,7 +166,7 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     show: false,
     title: 'Sarn — Companion',
     webPreferences: webPreferences(preloadPath)
@@ -174,7 +175,7 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
 
   // 'screen-saver' level keeps the panel above a borderless-fullscreen game; the
   // default 'floating' level loses that fight as soon as focus changes.
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -241,7 +242,7 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     // WS_EX_NOACTIVATE: clicking the lens must not pull focus away from the game.
     focusable: false,
     show: false,
@@ -250,7 +251,7 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
   });
   disableWindowAnimations(win.getNativeWindowHandle());
 
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'icon.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -303,13 +304,13 @@ function createGuideToggleWindow({ preloadPath, bounds }) {
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     focusable: false,
     show: false,
     title: 'Sarn Guide Toggle',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'guide-toggle.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -381,7 +382,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     focusable: true,
     show: false,
     title: 'Sarn — Tasks',
@@ -389,7 +390,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
   });
   disableWindowAnimations(panel.getNativeWindowHandle());
 
-  panel.setAlwaysOnTop(true, 'screen-saver');
+  panel.setAlwaysOnTop(false);
   panel.loadFile(path.join(__dirname, '..', 'renderer', 'tasks.html'));
   panel.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   panel.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -447,14 +448,14 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     focusable: false,
     show: false,
     title: 'Sarn — Timer',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'timer.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -543,14 +544,14 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     show: false,
     title: 'Sarn — Price check',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
 
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'price.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -607,14 +608,14 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     show: false,
     title: 'Sarn — Regex',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
 
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-palette.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -714,7 +715,7 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     minHeight: SEARCH.minHeight,
     frame: false,
     fullscreenable: false,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     backgroundColor: '#090b0e',
     show: false,
     skipTaskbar: true,
@@ -722,7 +723,7 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     title: 'Sarn — Trade Search',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'search.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -757,14 +758,14 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     height,
     frame: false,
     show: false,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
     title: 'Sarn — Market',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -798,14 +799,14 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
     height,
     frame: false,
     show: false,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
     title: 'Sarn — Favourites',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'market-favorites.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -839,14 +840,14 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     height,
     frame: false,
     show: false,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
     title: 'Sarn — Regex Builder',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'regex-builder.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
@@ -882,14 +883,14 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
     height,
     frame: false,
     show: false,
-    alwaysOnTop: true,
+    alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
     title: 'Sarn — Compare',
     webPreferences: webPreferences(preloadPath)
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
+  win.setAlwaysOnTop(false);
   win.loadFile(path.join(__dirname, '..', 'renderer', 'compare.html'));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());

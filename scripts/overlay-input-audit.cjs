@@ -41,7 +41,7 @@ check(
 check(
   'native panels are game-owned, not globally topmost',
   main.includes('function applyNativeGameOwnership') &&
-    main.includes('clickthrough.setOwner(hwnd, nativeGameOwnerHwnd)') &&
+    main.includes('.setOwner(hwnd, nativeGameOwnerHwnd)') &&
     main.includes('win.setAlwaysOnTop(false)'),
   'native windows must be owned by the game and never stay topmost'
 );
@@ -164,6 +164,35 @@ check(
   'lens click is checked before the i toggle',
   lensIndex !== -1 && toggleIndex !== -1 && lensIndex < toggleIndex,
   'guide toggle is still checked before the lens'
+);
+
+check(
+  'native panels never assert topmost',
+  !windowSource.includes('alwaysOnTop: true') && !windowSource.includes('setAlwaysOnTop(true'),
+  'native windows must rely on game ownership only'
+);
+check(
+  'native ownership is cleared without a game owner',
+  main.includes('win.__sarnOwnerHwnd') && main.includes('nativeOwnerWarnings'),
+  'topmost must be cleared even before a game HWND exists'
+);
+check(
+  'click-away settings are live before the outside-click return',
+  main.includes('settingsStore.get().companion?.closeOnClickAway') &&
+    main.includes('hideOnBlur !== false'),
+  'click-away code must not be unreachable'
+);
+check(
+  'native mode skips blocking overlay title lookup',
+  main.includes('overlayHostEnabled && !overlay.isAttached()'),
+  'findOverlayTitle must only run for the one-DOM host'
+);
+check(
+  'all popup headers are draggable',
+  ['timer.css', 'market.css', 'compare.css', 'regex-builder.css'].every((file) =>
+    read(`src/renderer/styles/${file}`).includes('-webkit-app-region: drag')
+  ),
+  'timer/market/compare/regex-builder need a drag region'
 );
 
 for (const entry of checks) {

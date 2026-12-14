@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.94.7 - 2026-12-14 - native window audit fixes
+
+- Native panels never assert topmost; game ownership is verified and cleared even before a game HWND exists.
+- Game exit hides every native panel, including trade/market/notes/regex builder.
+- Restored live click-away settings, native-mode focus return, foreground-aware lens clicks.
+- Native mode skips the blocking PowerShell overlay-title lookup.
+- Timer, Market, Compare and Regex Builder headers are draggable.
+- Recovered a lost lens click when the hook mouse-up is dropped.
+
 ## 0.94.6 - 2026-12-14 - optional guide click-through
 
 - Restored the Click-through guide setting in Mini. Default is off: normal interactive transparent guide.
@@ -2068,6 +2077,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

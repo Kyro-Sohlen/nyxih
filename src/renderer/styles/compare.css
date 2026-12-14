@@ -28,6 +28,12 @@ body {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 8px;
+  -webkit-app-region: drag;
+}
+
+.compare-head button,
+.compare-head input {
+  -webkit-app-region: no-drag;
 }
 
 .compare-hint {

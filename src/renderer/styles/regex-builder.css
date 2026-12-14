@@ -12,7 +12,9 @@ button, input { font-family: var(--font); }
   border-bottom: 1px solid var(--stroke);
   background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .97), rgb(var(--surface-tail-rgb) / .97));
   cursor: move;
+  -webkit-app-region: drag;
 }
+.rb-top-actions, .rb-top button { -webkit-app-region: no-drag; }
 .rb-brand { display: flex; align-items: center; gap: 9px; flex: 1; }
 .rb-brand-mark {
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px;

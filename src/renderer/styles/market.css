@@ -7,7 +7,8 @@ button, input { font-family: var(--font); }
   background: radial-gradient(120% 90% at 18% -10%, var(--surface-glow), transparent 50%), linear-gradient(180deg, var(--surface-top), var(--surface-bottom));
   box-shadow: 0 22px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.04);
 }
-.market-top { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 12px; flex: none; border-bottom: 1px solid var(--stroke); background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96)); }
+.market-top { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 12px; flex: none; border-bottom: 1px solid var(--stroke); background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96)); -webkit-app-region: drag; }
+.market-head-fields, .market-top button, .window-btns { -webkit-app-region: no-drag; }
 .market-brand { display: flex; align-items: center; gap: 8px; min-width: 130px; }
 .market-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(198,174,132,.8); color: var(--brass-bright); background: radial-gradient(circle at 50% 55%, var(--surface-brand-well), var(--surface-solid) 72%); font: 600 15px var(--font-display); }
 .market-brand div { display: flex; flex-direction: column; }

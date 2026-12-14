@@ -158,6 +158,8 @@ let regexPaletteWindow = null;
 
 let nativeGameOwnerHwnd = '';
 let nativeOwnershipTimer = null;
+let overlayHostEnabled = false;
+const nativeOwnerWarnings = new Set();
 
 function windowHwndString(win) {
   try {
@@ -173,18 +175,50 @@ function windowHwndString(win) {
  * them, and minimizing the game hides them with their owner. No global topmost.
  */
 function applyNativeGameOwnership() {
-  if (!nativeGameOwnerHwnd) return;
   for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.__sarnGameWindow || win.isDestroyed() || !win.isVisible()) continue;
+    if (!win.__sarnGameWindow || win.isDestroyed()) continue;
     if (win === tradeLoginWindow) continue;
     const hwnd = windowHwndString(win);
-    if (!hwnd) continue;
-    try {
-      win.setAlwaysOnTop(false);
-    } catch {
-      /* closing */
+    // Once owning has failed, keep the visibility fallback; retry ownership but
+    // do not flip topmost on every watchdog tick.
+    if (!nativeOwnerWarnings.has(hwnd)) {
+      try {
+        win.setAlwaysOnTop(false);
+      } catch {
+        /* closing */
+      }
     }
-    clickthrough.setOwner(hwnd, nativeGameOwnerHwnd).catch(() => {});
+    if (!nativeGameOwnerHwnd) continue;
+    if (!hwnd) continue;
+    if (win.__sarnOwnerHwnd === nativeGameOwnerHwnd && !nativeOwnerWarnings.has(hwnd)) {
+      continue;
+    }
+    clickthrough
+      .setOwner(hwnd, nativeGameOwnerHwnd)
+      .then((ok) => {
+        if (ok) {
+          nativeOwnerWarnings.delete(hwnd);
+          win.__sarnOwnerHwnd = nativeGameOwnerHwnd;
+          try {
+            win.setAlwaysOnTop(false);
+          } catch {
+            /* closing */
+          }
+          return;
+        }
+        // If owning failed, do not leave a game panel invisible behind the
+        // game. Topmost is a visibility fallback while retries continue.
+        try {
+          if (win.isVisible()) win.setAlwaysOnTop(true, 'screen-saver');
+        } catch {
+          /* closing */
+        }
+        if (!nativeOwnerWarnings.has(hwnd)) {
+          nativeOwnerWarnings.add(hwnd);
+          writeHotkeyDebug({ event: 'native-owner-failed', hwnd, game: nativeGameOwnerHwnd });
+        }
+      })
+      .catch(() => {});
   }
 }
 
@@ -193,6 +227,12 @@ function startNativeOwnershipWatch() {
   nativeOwnershipTimer = setInterval(applyNativeGameOwnership, 500);
   nativeOwnershipTimer.unref?.();
 }
+
+// Re-own promptly after a native window is created/shown, instead of waiting for
+// the 500 ms watchdog (which would briefly leave it behind the game).
+app.on('browser-window-created', () => {
+  setTimeout(() => applyNativeGameOwnership(), 0).unref?.();
+});
 
 let clickThrough = false;
 let lensDrag = null;
@@ -364,6 +404,27 @@ function setClickThrough(value, { focus = true } = {}) {
 }
 
 /**
+ * Return keyboard focus to the game. In the native-window path there is no
+ * overlay host to release, so use the same focus helper as hotkeys. Several
+ * close/paste paths previously called overlay.releaseToGame() — a no-op in
+ * native mode — and then assumed the game had focus.
+ */
+async function returnFocusToGame() {
+  if (overlay.isAttached()) {
+    overlay.releaseToGame();
+    gameFocused = true;
+    return;
+  }
+  if (!gameRunning) return;
+  try {
+    await focusGame(settingsStore.get().gameProfile);
+    gameFocused = true;
+  } catch {
+    /* focus is best effort */
+  }
+}
+
+/**
  * Bring the panel on screen without activating it. showInactive() alone can fail to
  * resurrect a hidden always-on-top window on Windows (the same quirk that lost the
  * lens). The fallback shows the window with focusable temporarily off: a window that
@@ -393,13 +454,16 @@ function presentCompanion() {
 }
 
 function overlayVisible() {
-  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow, guideToggleWindow].some(
+  return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
+    searchWindow, compareWindow, guideToggleWindow, marketWindow, marketFavoritesWindow,
+    regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
 
 function sarnPanelsOpen() {
-  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow, compareWindow, marketWindow, regexBuilderWindow].some(
+  return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
+    compareWindow, marketWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -430,6 +494,14 @@ function hookPointer(event) {
     }
   }
   return screen.getCursorScreenPoint();
+}
+
+/**
+ * The lens/i are game-owned windows: when another app is foreground they can be
+ * covered, so a rectangle test alone would toggle Sarn through Chrome.
+ */
+function lensInputAllowed() {
+  return gameFocused || Boolean(BrowserWindow.getFocusedWindow());
 }
 
 function setGuidePassthrough(value) {
@@ -612,7 +684,8 @@ function resumeAfterCapture() {
 function keepLensOnTop() {
   if (captureSuspended) return;
   if (!iconWindow || iconWindow.isDestroyed() || !iconWindow.isVisible()) return;
-  if (!iconWindow.isAlwaysOnTop()) iconWindow.setAlwaysOnTop(true, 'screen-saver');
+  // Owner ordering is authoritative. Do not reassert topmost or moveTop here:
+  // moveTop could put the lens above Chrome, and topmost breaks game attachment.
 }
 
 /** Transparent always-on-top windows can lose their first frame after show/focus. */
@@ -793,8 +866,7 @@ function hideCompanion({ refocusGame = true } = {}) {
   // Windows gives the game focus, leaving an invisible Sarn window as foreground
   // and the lens hidden forever.
   if (refocusGame && !SMOKE && gameRunning) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
     syncLensVisibility();
   }
   applyMiniSurfaces();
@@ -830,14 +902,10 @@ function openNoteWindow(payload = {}) {
   // note is focused, temporarily demote it so the note (and its resize edge)
   // can sit above the companion.
   noteWindow.on('focus', () => {
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      companionWindow.setAlwaysOnTop(false);
-    }
+    applyNativeGameOwnership();
   });
   noteWindow.on('blur', () => {
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      companionWindow.setAlwaysOnTop(true, 'screen-saver');
-    }
+    applyNativeGameOwnership();
   });
   noteWindow.once('ready-to-show', () => {
     if (!noteWindow || noteWindow.isDestroyed()) return;
@@ -849,9 +917,7 @@ function openNoteWindow(payload = {}) {
   });
   noteWindow.on('closed', () => {
     noteWindow = null;
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      companionWindow.setAlwaysOnTop(true, 'screen-saver');
-    }
+    applyNativeGameOwnership();
   });
   return noteWindow;
 }
@@ -1012,11 +1078,6 @@ function showTasks() {
   if (win.isVisible()) return;
   revealWindow(win, { focus: false });
   overlay.reactivate();
-  try {
-    win.setAlwaysOnTop?.(true, 'screen-saver');
-  } catch {
-    /* surface */
-  }
 }
 
 function hideTasks() {
@@ -1399,8 +1460,7 @@ function closePrice() {
   priceWindow.hide();
   overlay.setPassive();
   if (gameRunning && !gameFocused && externalFocusHold === 0) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
   }
   syncLensVisibility({ delayHide: 260 });
   applyMiniSurfaces();
@@ -1430,8 +1490,7 @@ function closeRegexPalette() {
   overlay.setPassive();
   // Explicit close returns to the game; outside clicks never reach this path.
   if (gameRunning && !gameFocused) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
   }
   syncLensVisibility({ delayHide: 220 });
   applyMiniSurfaces();
@@ -1466,7 +1525,7 @@ async function pasteRegex(id) {
   // path, exactly like Awakened's assertGameActive(); the Win32 focusGame helper
   // bypasses the overlay library and causes the host to hide, then re-show with
   // a DWM animation on the next click.
-  overlay.releaseToGame();
+  await returnFocusToGame();
   await new Promise((resolve) => setTimeout(resolve, 70));
   sendCtrlF();
   await new Promise((resolve) => setTimeout(resolve, 55));
@@ -1518,8 +1577,7 @@ function closeTradeLogin() {
 function restoreAfterTradeLogin() {
   overlay.showHost();
   if (gameRunning) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
   }
   if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
     searchWindow.showInactive();
@@ -1660,8 +1718,7 @@ function closeMarketWindow() {
   marketWindow.hide();
   overlay.releaseHostFocus();
   if (gameRunning) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
   }
   syncLensVisibility();
 }
@@ -1714,8 +1771,7 @@ function closeSearchWindow({ focusGame = true } = {}) {  if (!searchWindow || se
   searchWindow.hide();
   overlay.releaseHostFocus();
   if (focusGame && gameRunning) {
-    overlay.releaseToGame();
-    gameFocused = true;
+    void returnFocusToGame();
   }
   syncLensVisibility();
   applyMiniSurfaces();
@@ -1736,7 +1792,10 @@ function windowControl(action) {
           height: stored.height || 900
         });
       } else {
-        const area = screen.getPrimaryDisplay().workArea;
+        const area = screen.getDisplayNearestPoint({
+          x: current.x + Math.round(current.width / 2),
+          y: current.y + Math.round(current.height / 2)
+        }).workArea;
         searchWindow.setBounds({
           x: area.x + 20,
           y: area.y + 20,
@@ -2161,9 +2220,13 @@ function startCursorPoll() {
       lastButtonProbeAt = Date.now();
       overlay.isLeftButtonDown().then((down) => {
         if (down) return;
+        const lensClick = lensDrag && !lensDrag.moved;
+        const guideClick = guideTogglePress;
         lensDrag = null;
         surfaceDrag = null;
         guideTogglePress = false;
+        if (lensClick) toggleCompanion();
+        if (guideClick) toggleMiniGuide();
         overlay.setShapeSuppressed(false);
       }).catch(() => {});
     }
@@ -2265,7 +2328,7 @@ async function start() {
   // The host renderer must know sarn-icon:// before its first navigation.
   registerIconProtocol();
   // One DOM host must exist before the game title is available.
-  initOverlay(PRELOAD);
+  overlayHostEnabled = initOverlay(PRELOAD);
   // Electron keeps file:// CSS/JS in its disk cache across updates. A new
   // installer can then show the previous build's styles until the cache is
   // manually cleared. Start each run with a clean renderer cache.
@@ -2331,7 +2394,7 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = hookPointer(event);
-    if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
+    if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor) && lensInputAllowed()) {
       writeHotkeyDebug({ event: 'lens-down', cursor, attached: overlay.isAttached() });
       const [winX, winY] = iconWindow.getPosition();
       lensDrag = {
@@ -2356,7 +2419,7 @@ async function start() {
       }
       return;
     }
-    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor)) {
+    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor) && lensInputAllowed()) {
       guideTogglePress = true;
       return;
     }
@@ -2448,62 +2511,23 @@ async function start() {
         }
       }, 120);
     }
-    return;
-
-    // Awakened/EE2 WidgetAreaTracker: pointer inside a surface activates the
-    // overlay before the click is dispatched.
-    if (overlay.isAttached()) {
-      const hit = overlay.surfaceAtPoint(cursor.x, cursor.y, true);
-      if (hit) overlay.reactivate();
-    }
-
-    // The companion is shown without activation so opening it over a fullscreen
-    // game does not drop the game out of fullscreen. A real click inside it must
-    // still activate it; otherwise the first X/check/ESC interaction is lost.
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible() &&
-        insideWindow(companionWindow) && !companionWindow.isFocused()) {
-      companionWindow.focus();
-    }
-
-    // Frameless drag regions can swallow the X before Chromium receives it.
-    // Treat a top-right corner click as close regardless of app-region hit testing.
-    if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
-      const [wx, wy] = regexPaletteWindow.getPosition();
-      const [ww] = regexPaletteWindow.getSize();
-      if (cursor.x >= wx + ww - 34 && cursor.x <= wx + ww && cursor.y >= wy && cursor.y <= wy + 31) {
-        closeRegexPalette();
-        return;
-      }
-    }
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      const [wx, wy] = companionWindow.getPosition();
-      const [ww] = companionWindow.getSize();
-      if (cursor.x >= wx + ww - 34 && cursor.x <= wx + ww && cursor.y >= wy && cursor.y <= wy + 34) {
-        hideCompanion();
-        return;
-      }
-    }
-
-    // Price popup: clicking outside dismisses it.
+    // Click-away settings were dead in the native path (they lived after this
+    // return in the old host code).
     if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) {
       const { hideOnBlur } = settingsStore.get().trade || {};
-      if (hideOnBlur !== false && !insideWindow(priceWindow)) closePrice();
+      if (hideOnBlur !== false) closePrice();
     }
-
-    // Companion: clicking in the game always hides the panel. Clicks on the lens
-    // are not "away" — the lens toggle handler owns those.
-    if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-      const noteActive =
-        noteWindow && !noteWindow.isDestroyed() && noteWindow.isVisible();
-      if (
-        !noteActive &&
-        !insideWindow(companionWindow) &&
-        !insideWindow(iconWindow, 2) &&
-        !insideWindow(noteWindow)
-      ) {
-        hideCompanion({ refocusGame: false });
-      }
+    if (
+      companionWindow &&
+      !companionWindow.isDestroyed() &&
+      companionWindow.isVisible() &&
+      settingsStore.get().companion?.closeOnClickAway !== false &&
+      !insideWindow(iconWindow, 2) &&
+      !insideWindow(noteWindow)
+    ) {
+      hideCompanion({ refocusGame: false });
     }
+    return;
   });
 
   onMouseMove((event) => {
@@ -2727,10 +2751,7 @@ async function start() {
   for (const event of ['move', 'focus', 'show']) companionWindow.on(event, keepLensOnTop);
   companionWindow.setIgnoreMouseEvents(clickThrough, { forward: true });
   companionWindow.on('focus', () => {
-    if (companionWindow && !companionWindow.isDestroyed()) {
-      companionWindow.setAlwaysOnTop(true, 'screen-saver');
-      companionWindow.moveTop();
-    }
+    applyNativeGameOwnership();
   });
   // The lens is the permanent way in: every panel transition re-asserts it.
   companionWindow.on('show', revealLens);
@@ -2796,6 +2817,7 @@ async function start() {
         applyNativeGameOwnership();
       } else if (!status.running) {
         nativeGameOwnerHwnd = '';
+        nativeOwnerWarnings.clear();
       }
       if (status.focused) overlay.reassertGameOwner();
       // A screenshot/snipping front end deliberately owns the foreground. Do
@@ -2823,7 +2845,7 @@ async function start() {
       }
       applyMiniSurfaces();
       if (status.game) adoptDetectedGame(status.game);
-      if (!overlay.isAttached()) {
+      if (overlayHostEnabled && !overlay.isAttached()) {
         const title = findOverlayTitle(status.game);
         if (title) attachOverlay(title);
       }
@@ -2845,24 +2867,23 @@ async function start() {
       }
 
       if (!gameRunning) {
-        // When the game exits entirely, clear the panel surfaces and the lens.
-        if (companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()) {
-          companionWindow.hide();
-        }
-        if (tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible()) tasksWindow.hide();
+        // When the game exits entirely, hide every native panel. Missing one
+        // leaves a game-owned window floating with no owner.
         if (compareWindow && !compareWindow.isDestroyed() && compareWindow.isVisible()) {
           try {
             compareWindow.webContents.send('sarn:compare:reset');
           } catch {
             /* surface */
           }
-          compareWindow.hide();
         }
-        if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) priceWindow.hide();
-        if (regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()) {
-          regexPaletteWindow.hide();
+        for (const win of BrowserWindow.getAllWindows()) {
+          if (!win.__sarnGameWindow || win.isDestroyed() || !win.isVisible()) continue;
+          try {
+            win.hide();
+          } catch {
+            /* closing */
+          }
         }
-        hideTimer();
         hideLensNow();
       } else {
         // Stash/loading focus blips should not make the S flicker.

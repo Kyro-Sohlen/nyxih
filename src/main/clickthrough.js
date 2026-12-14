@@ -19,6 +19,7 @@ using System.Runtime.InteropServices;
 public class SarnHitTest {
   [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr hWnd, int nIndex);
   [DllImport("user32.dll")] public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+  [DllImport("user32.dll", EntryPoint="GetWindowLongPtrW")] public static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
   [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
@@ -33,6 +34,7 @@ while ($true) {
   if ($null -eq $line -or $line -eq 'exit') { break }
   $parts = $line.Split(' ')
   if ($parts.Count -lt 3) { continue }
+  $result = 'ok'
   if ($parts[0] -eq 'lbutton') {
     $down = ([SarnHitTest]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0
     Write-Output ("state " + $(if ($down) { '1' } else { '0' }))
@@ -49,10 +51,12 @@ while ($true) {
     [void][SarnHitTest]::SetWindowLongPtr($hwnd, -8, $owner)
     # HWND_NOTOPMOST: owned window above the game, below other apps.
     [void][SarnHitTest]::SetWindowPos($hwnd, [IntPtr](-2), 0, 0, 0, 0, 0x13)
+    $actual = [SarnHitTest]::GetWindowLongPtr($hwnd, -8)
+    if ($actual -eq $owner) { $result = 'owner-ok' } else { $result = 'owner-fail' }
   }
   [void][SarnHitTest]::SetWindowLong($hwnd, -20, $ex)
   [void][SarnHitTest]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 0, 0, $SWP)
-  'ok'
+  $result
 }
 `;
 
@@ -84,6 +88,8 @@ function ensureStarted() {
   lines.on('line', (line) => {
     const value = line.trim();
     if (value === 'ok') finish(true);
+    else if (value === 'owner-ok') finish(true);
+    else if (value === 'owner-fail') finish(false);
     else if (value.startsWith('state ')) finish(value === 'state 1');
   });
   child.on('error', () => {

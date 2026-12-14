@@ -26,6 +26,12 @@ body {
   justify-content: space-between;
   gap: 8px;
   cursor: move;
+  -webkit-app-region: drag;
+}
+
+.timer-icon-btn,
+.timer-head button {
+  -webkit-app-region: no-drag;
 }
 
 .timer-heading {
