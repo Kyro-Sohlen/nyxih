@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.98.5 - 2026-12-14 - regex builder online-tool parity
+
+- **Full online modifier pools:** PoE1 maps 192 lines (30 T17-only), logbooks 18 area bonuses/bosses + 60 explicit + 4 factions, Heist 97 lines; PoE2 waystones 82 lines and tablets 109 lines. Fragments come from the PoE Price Check builder snapshot (2026-12-14); all rows support **Want/Avoid** and All/Any.
+- **Maps:** quick-avoid presets (No regen, No leech, Curses, Max res, Thorns, Block, Flasks), Hide T17-only, Nightmare/T17 preset using `Nightmare Map`, More Maps/More Currency/More Scarabs and Converts to Scarab/Unique/Conqueror/Shaper/Elder Map thresholds, new states (Nightmare) and T17 badges.
+- **Expedition Logbooks:** 4 faction buttons, 18 area bonuses/bosses (including Afarud markers, Vendor Refresh Currencies, bosses), 60 explicit mods, area/quantity/rarity/pack thresholds plus numeric implicit roll minimums.
+- **Heist Contracts:** 97 mods, area/quantity/rarity, Alert Level Reduction, Time Before Lockdown, Precious/Priceless targets, all 9 rogue job levels, Contract/Blueprint presets.
+- **Vendor search (PoE1 + PoE2):** levelling stat thresholds with Any/All matching, added-damage flags and linked-socket colour-order regexes (2–6 links) matching the online tool's logic.
+- **PoE2:** waystone/tablet Want/Avoid, waystone unidentified state, existing tablets/relics/logbooks categories retained.
+- Online comparison, remaining categories and caveats: `docs/REGEX-BUILDER-PARITY.md`.
+- Tests: 163/163; overlay audit 72/72.
+
 ## 0.98.4 - 2026-12-14 - price selection integrity, timer/guide fallback and PoE1 regex parity
 
 - **Search keeps your ticks.** Explicit Search, stat toggles, min/max edits, corruption/market switches and league changes send `exactSelection`; unique/map/without-base widening is skipped so the query uses exactly the selected stats. Widened automatic checks (including GGG's complexity limit) no longer uncheck rows: unapplied rows keep their tick, get a `not applied` badge and an inline notice naming them, and the chip says ticks are unchanged.
@@ -2265,7 +2276,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

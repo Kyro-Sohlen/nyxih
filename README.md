@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -58,7 +58,7 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.98.4
+## Status: 0.98.5
 
 - Nyxih Mini is the first Companion page and the default view: always-on area guide,
   optional map timer, stopwatch, timer categories and saved timers.

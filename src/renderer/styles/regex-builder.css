@@ -146,12 +146,38 @@ button, input { font-family: var(--font); }
 .rb-search { width: 100%; margin-bottom: 5px; }
 .rb-affix-list { display: flex; flex-direction: column; gap: 3px; max-height: 300px; overflow: auto; padding-right: 2px; }
 .rb-affix {
-  display: flex; align-items: flex-start; gap: 7px; padding: 6px 7px;
-  border: 1px solid transparent; border-radius: 5px; cursor: pointer;
+  display: flex; align-items: center; gap: 7px; padding: 5px 7px;
+  border: 1px solid transparent; border-radius: 5px;
 }
 .rb-affix:hover { border-color: var(--stroke); background: rgba(255,255,255,.025); }
 .rb-affix.is-on { border-color: var(--brass-line); background: rgba(176,148,96,.055); }
+.rb-affix.is-avoid { border-color: rgba(210,100,90,.45); background: rgba(210,100,90,.06); }
 .rb-affix input { accent-color: var(--brass); margin: 3px 0 0; flex: none; }
+.rb-affix-seg { display: flex; gap: 2px; flex: none; }
+.rb-seg-want, .rb-seg-avoid {
+  height: 22px; padding: 0 6px; border: 1px solid var(--stroke); border-radius: 4px;
+  background: transparent; color: var(--faint); font: 9.5px var(--font); cursor: pointer;
+}
+.rb-seg-want:hover, .rb-seg-avoid:hover { color: var(--text); }
+.rb-seg-want.is-active { color: var(--brass-bright); border-color: var(--brass-line); background: var(--brass-soft); }
+.rb-seg-avoid.is-active { color: #e7a79f; border-color: rgba(210,100,90,.55); background: rgba(210,100,90,.14); }
+.rb-t17-tag {
+  margin-left: 4px; padding: 0 4px; border: 1px solid rgba(160,120,220,.5); border-radius: 3px;
+  color: #c5b0ee; font: 9px var(--mono);
+}
+.rb-quick-avoid { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 7px; color: var(--faint); font-size: 10px; }
+.rb-quick-btn {
+  height: 23px; padding: 0 7px; border: 1px solid var(--stroke); border-radius: 4px;
+  background: transparent; color: var(--faint); font: 10px var(--font); cursor: pointer;
+}
+.rb-quick-btn:hover { color: #e7a79f; border-color: rgba(210,100,90,.55); }
+.rb-list-tools { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.rb-list-tools .rb-search { flex: 1; margin: 0; }
+.rb-inline-check { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; white-space: nowrap; }
+.rb-sockets-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.rb-sockets-row select { flex: 1; min-width: 90px; }
+.rb-socket-num { display: inline-flex; align-items: center; gap: 3px; color: var(--faint); font-size: 10px; }
+.rb-socket-num .rb-input { width: 44px; }
 .rb-affix-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .rb-affix-copy strong { color: var(--text); font: 600 11px var(--font); }
 .rb-affix-copy span { color: var(--faint); font-size: 10.5px; line-height: 1.35; }

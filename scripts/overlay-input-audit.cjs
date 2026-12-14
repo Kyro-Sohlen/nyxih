@@ -513,19 +513,43 @@ check(
   'PoE1 maps must not use Waystone/old two-digit thresholds or bare Map'
 );
 check(
-  'PoE1 regex builder has map rolls, avoid-hide, state fields and extra categories',
+  'PoE1/PoE2 regex builder matches the online maps/logbooks/heist/vendor feature set',
   read('src/renderer/js/regex-core.js').includes('qualityMin') &&
     read('src/renderer/js/regex-core.js').includes("label: 'Expedition Logbooks'") &&
     read('src/renderer/js/regex-core.js').includes("label: 'Invitations'") &&
+    read('src/renderer/js/regex-core.js').includes("label: 'Heist Contracts'") &&
+    read('src/renderer/js/regex-core.js').includes("label: 'Vendor search'") &&
     read('src/renderer/js/regex-core.js').includes('generateAvoidRegex') &&
     read('src/renderer/js/regex-core.js').includes('!${selected.map') &&
-    read('src/renderer/js/regex-affixes-poe1.js').includes('Thorns / reflect') &&
-    read('src/renderer/js/regex-affixes-poe1.js').includes('Mirror of Delirium') &&
+    read('src/renderer/js/regex-core.js').includes('LOGBOOK_FACTIONS') &&
+    read('src/renderer/js/regex-core.js').includes('QUICK_AVOID') &&
+    read('src/renderer/js/regex-core.js').includes('socketPattern') &&
+    read('src/renderer/js/regex-core.js').includes('More Maps') &&
+    read('src/renderer/js/regex-core.js').includes('Converts to Scarab') &&
+    read('src/renderer/js/regex-core.js').includes('nightmare') &&
+    read('src/renderer/js/regex-core.js').includes('explosiveRadiusMin') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('Rare Monsters have Elemental Thorns') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('"name": "map"') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('"name": "logbook"') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('"name": "heist"') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('"t17": true') &&
+    read('src/renderer/js/regex-affixes-poe1.js').includes('Medved') &&
+    read('src/renderer/js/regex-affixes-poe2.js').includes('"name": "waystone"') &&
+    read('src/renderer/js/regex-affixes-poe2.js').includes('"name": "tablet"') &&
     read('src/renderer/js/regex-builder-window.js').includes('POE1_AFFIXES') &&
-    read('src/renderer/js/regex-builder-window.js').includes('Avoid modifiers') &&
+    read('src/renderer/js/regex-builder-window.js').includes('POE2_AFFIXES') &&
+    read('src/renderer/js/regex-builder-window.js').includes('LOGBOOK_FACTIONS') &&
+    read('src/renderer/js/regex-builder-window.js').includes('affixTokensFor') &&
+    read('src/renderer/js/regex-builder-window.js').includes('data-quick-avoid') &&
+    read('src/renderer/js/regex-builder-window.js').includes('rb-hide-t17') &&
+    read('src/renderer/js/regex-builder-window.js').includes('rb-seg-avoid') &&
+    read('src/renderer/js/regex-builder-window.js').includes('data-socket') &&
     read('src/renderer/js/regex-builder-window.js').includes("data-core=\"unidentified\"") &&
-    read('test/poe1-regex.test.mjs').includes('PoE1 avoid modifiers generate quoted !hide terms'),
-  'PoE1 map builder must expose specific map mods, avoid toggles, states and logbooks/invitations'
+    read('test/poe1-regex.test.mjs').includes('PoE1 avoid modifiers generate quoted !hide terms') &&
+    read('test/poe1-regex.test.mjs').includes('PoE1 logbook builder filters implicit rolls') &&
+    read('test/regex-parity.test.mjs').includes('full modifier lists are loaded') &&
+    read('test/regex-parity.test.mjs').includes('Nightmare/T17'),
+  'PoE1/PoE2 builder must expose full online mod pools, Want/Avoid, T17, sockets, logbooks, heist and vendor'
 );
 check(
   'search keeps user ticks when a unique/map search is widened',

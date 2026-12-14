@@ -161,7 +161,7 @@ unidentified rares/jewels send base type + rarity.
 - option stats in listing queries, price queries and Trade Search;
 - implicit/rune/fractured local twins preserving their type.
 
-Regression suites: `npm run test:matrix` (152 tests; unique/corrupt/unidentified
+Regression suites: `npm run test:matrix` (163 tests; unique/corrupt/unidentified
 unique-name resolution, guide-tips and PoE1 companion/regex coverage added),
 `npm run audit:overlay` (72 checks), overlay smoke (source + installed).
 

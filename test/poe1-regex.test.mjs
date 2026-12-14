@@ -1,10 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { POE1_CATEGORIES, buildRegex } from '../src/renderer/js/regex-core.js';
 import { POE1_AFFIXES } from '../src/renderer/js/regex-affixes-poe1.js';
 
 const mapCategory = POE1_CATEGORIES.find((entry) => entry.id === 'map');
 const mapTokens = POE1_AFFIXES.find((entry) => entry.name === 'map').tokens;
+const logbookCategory = POE1_CATEGORIES.find((entry) => entry.id === 'logbook');
+const logbookTokens = POE1_AFFIXES.find((entry) => entry.name === 'logbook').tokens;
+const allLogbookTokens = [...logbookTokens, ...mapTokens];
+const logbookFixture = fs.readFileSync(new URL('./fixtures/poe1-logbook.txt', import.meta.url), 'utf8');
 const preset = (id) => mapCategory.presets.find((entry) => entry.id === id);
 
 function baseState(overrides = {}) {
@@ -174,9 +179,12 @@ test('PoE1 map builder has quality, unidentified and Blighted state filters', ()
 });
 
 test('PoE1 specific map modifiers match their actual tooltip lines', () => {
-  const picked = mapTokens.filter((token) =>
-    ['Thorns / reflect', 'Cannot regenerate', 'Mirror of Delirium'].includes(token.name)
-  );
+  const wanted = [/Physical Thorns reflecting/i, /cannot Regenerate/i, /Delirium Reward Type: Currency/i];
+  const picked = wanted.map((pattern) => {
+    const token = mapTokens.find((entry) => pattern.test(entry.text));
+    assert.ok(token, `map modifier ${pattern}`);
+    return token;
+  });
   assert.equal(picked.length, 3);
   const regex = build(
     { rare: true },
@@ -190,7 +198,7 @@ test('PoE1 specific map modifiers match their actual tooltip lines', () => {
     extraLines: [
       'Rare Monsters have Physical Thorns reflecting 400 Physical Damage',
       'Players cannot Regenerate Life, Mana or Energy Shield',
-      'Area contains a Mirror of Delirium'
+      'Delirium Reward Type: Currency'
     ]
   });
   assert.equal(matches(regex, text), true);
@@ -201,7 +209,11 @@ test('PoE1 specific map modifiers match their actual tooltip lines', () => {
 });
 
 test('PoE1 avoid modifiers generate quoted !hide terms and skip dangerous maps', () => {
-  const picked = mapTokens.filter((token) => ['Thorns / reflect', 'Cannot regenerate'].includes(token.name));
+  const picked = [/Elemental Thorns reflecting/i, /Physical Thorns reflecting/i, /cannot Regenerate/i].map((pattern) => {
+    const token = mapTokens.find((entry) => pattern.test(entry.text));
+    assert.ok(token, `map modifier ${pattern}`);
+    return token;
+  });
   const regex = build(
     { rare: true, rarityMin: '50', packMin: '20' },
     {
@@ -209,7 +221,9 @@ test('PoE1 avoid modifiers generate quoted !hide terms and skip dangerous maps',
       avoid: new Map(picked.map((token) => [token.id, true]))
     }
   );
-  assert.match(regex, /"!thorns\|reflect\|cannot regenerate"/);
+  const hide = terms(regex).find((term) => term.startsWith('!'));
+  assert.ok(hide, 'hide term exists');
+  for (const token of picked) assert.ok(hide.includes(token.regex), `hide includes ${token.regex}`);
   assert.equal(matches(regex, mapText({ pack: 20, iir: 50 })), true);
   assert.equal(
     matches(regex, mapText({ pack: 20, iir: 50, extraLines: ['Players cannot Regenerate Life, Mana or Energy Shield'] })),
@@ -220,7 +234,7 @@ test('PoE1 avoid modifiers generate quoted !hide terms and skip dangerous maps',
     false
   );
   assert.equal(
-    matches(regex, mapText({ pack: 20, iir: 50, extraLines: ['Area contains a Mirror of Delirium'] })),
+    matches(regex, mapText({ pack: 20, iir: 50, extraLines: ['Delirium Reward Type: Currency'] })),
     true
   );
 });
@@ -230,7 +244,7 @@ test('PoE1 builder has richer presets and additional categories', () => {
   assert.ok(safe, 'safe juicy maps preset exists');
   assert.ok(Array.isArray(safe.avoid) && safe.avoid.length >= 4);
   const delirium = preset('delirium');
-  assert.ok(Array.isArray(delirium.affixes) && delirium.affixes.length === 1);
+  assert.ok(Array.isArray(delirium.want) && delirium.want.length === 1);
 
   const logbook = POE1_CATEGORIES.find((entry) => entry.id === 'logbook');
   assert.ok(logbook, 'Expedition Logbooks category exists');
@@ -255,4 +269,120 @@ test('PoE1 builder has richer presets and additional categories', () => {
   assert.match(regex, /"Expedition Logbook"/);
   assert.match(regex, /"Area Level:\?/);
   assert.match(regex, /\|80\|/);
+});
+
+function buildLogbook(core = {}, extra = {}) {
+  const { affixTokens = allLogbookTokens, ...rest } = extra;
+  return buildRegex({
+    active: logbookCategory,
+    state: {
+      category: 'logbook',
+      core: { base: logbookCategory.base, baseToggle: true, ...core },
+      types: new Set(),
+      affixes: new Map(),
+      avoid: new Map(),
+      affixSearch: '',
+      mode: 'any',
+      name: '',
+      custom: '',
+      ...rest
+    },
+    affixTokens,
+    gameProfile: 'poe1'
+  });
+}
+
+test('PoE1 logbook builder filters area level, properties and faction', () => {
+  const regex = buildLogbook(
+    { areaMin: '65', quantityMin: '15', rarityMin: '9', packMin: '6' },
+    { types: new Set(['druids']) }
+  );
+  assert.match(regex, /"Expedition Logbook"/);
+  assert.match(regex, /"Area Level:\?/);
+  assert.match(regex, /"Item Quantity: \\\+/);
+  assert.match(regex, /"Item Rarity: \\\+/);
+  assert.match(regex, /"Monster Pack Size: \\\+/);
+  assert.match(regex, /"druid"/);
+  assert.equal(matches(regex, logbookFixture), true);
+  assert.equal(matches(regex, logbookFixture.replace('Item Quantity: +16%', 'Item Quantity: +10%')), false);
+  assert.equal(matches(regex, logbookFixture.replace('Area Level: 69', 'Area Level: 60')), false);
+  assert.equal(
+    matches(regex, logbookFixture.replaceAll('Druids of the Broken Circle', 'Knights of the Sun')),
+    false
+  );
+});
+
+test('PoE1 logbook builder filters implicit rolls and roll minimums', () => {
+  const regex = buildLogbook({
+    explosiveRadiusMin: '30',
+    artifactsMin: '30',
+    remnantsMin: '30',
+    monsterMarkersMin: '25',
+    chestMarkersMin: '8',
+    placementRangeMin: '30'
+  });
+  assert.match(regex, /increased Explosive Radius/);
+  assert.equal(matches(regex, logbookFixture), true);
+  const lowRadius = logbookFixture.replace('35% increased Explosive Radius', '20% increased Explosive Radius');
+  assert.equal(matches(regex, lowRadius), false, '20% Explosive Radius is below 30');
+  const lowArtifacts = logbookFixture.replace('32% increased quantity of Artifacts', '20% increased quantity of Artifacts');
+  assert.equal(matches(regex, lowArtifacts), false, '20% Artifact quantity is below 30');
+  const lowChests = logbookFixture.replace('Area contains 8 additional Chest Markers', 'Area contains 5 additional Chest Markers');
+  assert.equal(matches(regex, lowChests), false, '5 Chest Markers is below 8');
+  assert.ok(regex.length > 0);
+});
+
+test('PoE1 logbook builder matches boss guarantees and shared map explicit mods', () => {
+  const medved = logbookTokens.find((token) => /Medved/.test(token.text));
+  const noRegen = mapTokens.find((token) => /cannot Regenerate/i.test(token.text));
+  assert.ok(medved && noRegen);
+  const regex = buildLogbook(
+    {},
+    {
+      affixTokens: allLogbookTokens,
+      affixes: new Map([
+        [medved.id, true],
+        [noRegen.id, true]
+      ]),
+      mode: 'all'
+    }
+  );
+  const withBoss = `${logbookFixture}\nArea contains Medved, Feller of Heroes`;
+  assert.equal(matches(regex, logbookFixture), false, 'fixture has no guaranteed boss');
+  assert.equal(matches(regex, withBoss), false, 'no-regen explicit map mod is still required');
+  assert.equal(
+    matches(
+      regex,
+      `${withBoss}\nPlayers cannot Regenerate Life, Mana or Energy Shield`
+    ),
+    true
+  );
+
+  const avoidRegex = buildLogbook(
+    {},
+    {
+      affixTokens: allLogbookTokens,
+      avoid: new Map([[noRegen.id, true]])
+    }
+  );
+  const avoidHide = terms(avoidRegex).find((term) => term.startsWith('!'));
+  assert.ok(avoidHide && avoidHide.includes(noRegen.regex));
+  assert.equal(matches(avoidRegex, logbookFixture), true);
+  assert.equal(
+    matches(avoidRegex, `${logbookFixture}\nPlayers cannot Regenerate Life, Mana or Energy Shield`),
+    false
+  );
+});
+
+test('PoE1 logbook presets cover level, rolls, factions and boss guarantees', () => {
+  const ids = logbookCategory.presets.map((preset) => preset.id);
+  for (const id of ['highlevel', 'maxlevel', 'juicy', 'explosive', 'artifacts', 'boss', 'druids', 'knights']) {
+    assert.ok(ids.includes(id), `preset ${id}`);
+  }
+  const boss = logbookCategory.presets.find((preset) => preset.id === 'boss');
+  assert.equal(boss.mode, 'any');
+  assert.equal(boss.want.length, 4);
+  const knights = logbookCategory.presets.find((preset) => preset.id === 'knights');
+  assert.deepEqual(knights.types, ['knights']);
+  assert.deepEqual(logbookCategory.affixKinds, ['logbook']);
 });

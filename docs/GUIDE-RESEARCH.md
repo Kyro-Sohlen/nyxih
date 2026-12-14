@@ -75,7 +75,7 @@ Sources:
 - 1.0 hotfixes in the first days may adjust boss/bug behaviour (Lumerius ramp, Yama visibility, Beast knockback/minions); the guide notes the main mechanics, not exact bug states.
 - Puzzle/chest and hidden-reward values can move between hotfixes; the Act rewards list is sourced from community 1.0 checklists and should be verified in-game.
 
-## 0.98.4 follow-up (guide, timer, regex builder)
+## 0.98.4–0.98.5 follow-up (guide, timer, regex builder)
 
 - **Leveling zones always show guidance:** a per-act quick guide now fills in
   when a zone has no area-specific steps (PoE2 side areas, unfilled Act 5 zones,
@@ -86,7 +86,9 @@ Sources:
   `Coward's Trial`), PoE2's 1.0 map list is used (including `Molten Vault` vs
   the Act 3 `The Molten Vault` campaign zone), and PoE2 side areas never start
   the timer. Tracker state carries `isMap` and the feed uses the same decision.
-- **PoE1 regex builder parity:** specific map-modifier tokens from the 3.30 map
-  mod list, avoid/hide toggles, quality/unidentified/Blighted states, richer
-  presets, and Expedition Logbooks / Invitations categories. Map Stash lazy/
-  stale behaviour and `!hide` syntax remain in the UI hint.
+- **Regex builder online-tool parity:** full PoE1 map (192 incl. T17),
+  logbook (18 bonuses/bosses + 60 explicit + 4 factions), Heist (97) and
+  PoE2 waystone (82) / tablet (109) modifier lists with per-row Want/Avoid,
+  T17/Nightmare, quick-avoid presets, Heist jobs/targets, vendor stats with
+  Any/All and linked-socket colour orders, plus all map thresholds. Details
+  and remaining online categories: [REGEX-BUILDER-PARITY.md](REGEX-BUILDER-PARITY.md).

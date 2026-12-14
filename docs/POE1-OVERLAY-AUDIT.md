@@ -185,23 +185,37 @@ rolls; both numberless pool lines are price-defining.
     them).
   - Groups use plain capturing `(...)`, which is in PoE's documented regex
     subset; non-capturing `(?:...)` is not documented.
-- **Specific map modifiers:** 40+ PoE1 map mod tokens (from the 3.30 map mod
-  list: Thorns/reflect, cannot regenerate, reduced aura effect, less recovery,
-  Delirium, Wildwood, Sentinels, Beyond, monsters, ground effects, etc.) can be
-  required with All/Any matching, so map rolls are no longer limited to free
-  text.
-- **Avoid modifiers:** dangerous mods generate one quoted `!hide` term group
-  (e.g. `"!thorns|reflect|cannot regenerate"`) so maps carrying them are hidden.
-- **Presets:** Juicy rare maps, Pack size, Atlas Drops, Unidentified maps,
-  Blighted maps, Tier 16, Delirium maps, Wildwood maps, Safe juicy maps.
-- Additional PoE1 categories: **Expedition Logbooks** (area level) and
-  **Invitations**, plus the flexible Other items.
+- **Full map modifier pool:** all **192** map modifier lines (including the 30
+  T17-only lines), each with Want/Avoid per row, All/Any matching, quick-avoid
+  presets (No regen, No leech, Curses, Max res, Thorns, Block, Flasks), a
+  **Hide T17-only** checkbox and a Nightmare/T17 preset using the
+  `Nightmare Map` base.
+- **Map thresholds:** Tier, Quality, Pack size, Item Rarity, Atlas Drops
+  (legacy Item Quantity), **More Maps, More Currency, More Scarabs** and
+  **Converts to Scarab / Unique / Conqueror / Shaper / Elder Map**; states
+  Corrupted, Uncorrupted, Unidentified, Blighted, Blight-ravaged, Nightmare.
+- **Expedition Logbooks:** 4 faction buttons, **18 area bonuses & bosses** and
+  **60 explicit modifiers** (all Want/Avoid), plus area level, quantity,
+  rarity, pack size and numeric implicit roll minimums (Explosive Radius,
+  Explosives, Artifacts, Remnants, Markers, Placement Range, Suffix chance).
+- **Heist Contracts/Blueprints:** 97 modifiers Want/Avoid, area level,
+  quantity, rarity, Alert Level Reduction, Time Before Lockdown, Precious/
+  Priceless targets and all 9 rogue job levels; Contract/Blueprint presets.
+- **Vendor search (PoE1 + PoE2):** levelling stat thresholds with Any/All
+  matching, added-damage flags and linked-socket colour-order regexes
+  (2–6 link).
+- Additional PoE1 categories: **Invitations** and flexible Other items.
+- PoE2 gets the same treatment: **82 waystone mods** and **109 tablet mods**
+  with Want/Avoid, waystone states (Corrupted/Uncorrupted/Delirious/
+  Unidentified), vendor search and existing logbook/tablet/relic categories.
 - Custom text supports hiding mods, e.g. `!thorns|cannot regenerate`.
 - UI hint explains the current map format, the Map Stash lazy/stale quirk
   (click the class sub-tab again or use a regular dump tab), and the hide-mod
   syntax.
 - Verified in the Electron smoke capture: PoE1 builder shows the new
-  categories, presets, state checkboxes, quality field and updated hint.
+  categories (Maps, Expedition Logbooks, Invitations, Heist Contracts, Vendor
+  search, Other items), Nightmare/T17 and safe presets, state checkboxes and
+  quality field. Full online-tool comparison: [REGEX-BUILDER-PARITY.md](REGEX-BUILDER-PARITY.md).
 
 Generated PoE1 "Juicy rare maps" preset (CDP-checked):
 
@@ -331,7 +345,9 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   unique-name resolution/chooser), `guide-tips` (PoE1 bandit/trial/lab facts,
   PoE2 Act 5–6 steps and the rendered leveling tips card), `poe1-regex`
   (quality/unidentified/Blighted states, specific map modifiers, avoid-hide,
-  Logbooks/Invitations), `price-relax` (tick-preserving widened searches).
+  Logbooks/Invitations), `regex-parity` (full online mod lists, T17/Nightmare,
+  map conversions, Heist, vendor sockets, PoE2 waystone/tablet Want/Avoid),
+  `price-relax` (tick-preserving widened searches).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with
@@ -348,7 +364,7 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   window; no further probing.
 - Audits: `npm run audit:overlay` (72 checks), `npm run audit:campaign`,
   `npm run audit:stats` (trade-stat mapping + unique variant/choice metadata),
-  `npm run test:matrix` (152 tests), overlay smoke.
+  `npm run test:matrix` (163 tests), overlay smoke.
 
 ## Sources
 
@@ -361,6 +377,9 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
 - [Exiled Bench — Map Rolling 3.30](https://www.exiledbench.com/blog/efficient-map-rolling-guide)
 - [PoE Wiki — List of modifiers for maps (low tier)](https://www.poewiki.net/wiki/List_of_modifiers_for_maps_(low_tier))
 - [PoE2 Wiki — List of maps](https://www.poe2wiki.net/wiki/List_of_maps)
+- [PoE Price Check — PoE1 regex builder](https://poepricecheck.eu/tools/poe-map-regex/) / [PoE2 regex builder](https://poepricecheck.eu/tools/poe2-regex/)
+- [PoE Wiki — Expedition Logbook](https://www.poewiki.net/wiki/Expedition_Logbook), [List of logbook mods](https://www.poewiki.net/wiki/List_of_logbook_mods), [Nightmare Map](https://www.poewiki.net/wiki/Nightmare_Map), [Contract](https://www.poewiki.net/wiki/Contract)
+- [Exiles Base](https://exilesbase.com/), [poe2source Regex Builder](https://poe2source.com/tools/regex), [REGEX-BUILDER-PARITY.md](REGEX-BUILDER-PARITY.md)
 - [PoE Overlay changelog](https://www.poeoverlay.com/changelog/poe-overlay) /
   [2.46.0 campaign guide](https://www.poeoverlay.com/changelog/poe-overlay/2.46.0)
 - [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) —

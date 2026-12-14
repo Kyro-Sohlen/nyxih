@@ -2,10 +2,13 @@
 
 import AFFIXES from './regex-affixes.js';
 import { POE1_AFFIXES } from './regex-affixes-poe1.js';
+import POE2_AFFIXES from './regex-affixes-poe2.js';
 import {
   GAME_LABEL,
+  LOGBOOK_FACTIONS,
   POE1_CATEGORIES,
   POE2_CATEGORIES,
+  QUICK_AVOID,
   TABLET_TYPES,
   buildRegex as buildRegexCore
 } from './regex-core.js';
@@ -15,7 +18,12 @@ import {
  * (AND), while alternatives inside one quoted segment are OR. The affix data
  * below is the same generated GGG data used by poe.re (MIT).
  */
-const AFFIX_DATA = new Map([...AFFIXES, ...POE1_AFFIXES].map((entry) => [entry.name, entry.tokens]));
+const AFFIX_DATA = new Map(
+  [...AFFIXES, ...POE1_AFFIXES, ...POE2_AFFIXES].map((entry) => [
+    entry.name,
+    entry.tokens.map((token) => ({ avoidable: true, ...token }))
+  ])
+);
 
 let gameProfile = 'poe2';
 let CATEGORIES = POE2_CATEGORIES;
@@ -36,6 +44,8 @@ const state = {
   types: new Set(),
   affixes: new Map(),
   avoid: new Map(),
+  hideT17: false,
+  sockets: { links: 0, r: 0, g: 0, b: 0 },
   affixSearch: '',
   mode: 'any',
   name: '',
@@ -51,6 +61,38 @@ function esc(value) {
 }
 function category() {
   return CATEGORIES.find((entry) => entry.id === state.category) || CATEGORIES[0];
+}
+
+function affixTokensFor(active) {
+  const kinds = Array.isArray(active.affixKinds) && active.affixKinds.length ? active.affixKinds : [active.kind];
+  const seen = new Set();
+  const tokens = [];
+  for (const kind of kinds) {
+    for (const token of AFFIX_DATA.get(kind) || []) {
+      if (seen.has(token.id)) continue;
+      seen.add(token.id);
+      tokens.push(token);
+    }
+  }
+  return tokens;
+}
+
+function presetTokenMap(entries, tokens) {
+  const map = new Map();
+  for (const entry of entries || []) {
+    if (typeof entry === 'number' && Number.isFinite(entry)) {
+      map.set(entry, true);
+      continue;
+    }
+    const needle = String(entry || '').toLowerCase();
+    if (!needle) continue;
+    for (const token of tokens) {
+      if ((token.text || '').toLowerCase().includes(needle) || (token.regex || '').toLowerCase() === needle) {
+        map.set(token.id, true);
+      }
+    }
+  }
+  return map;
 }
 
 function blankCore(active, overrides = {}) {
@@ -75,7 +117,7 @@ function buildRegex() {
   return buildRegexCore({
     active,
     state,
-    affixTokens: AFFIX_DATA.get(active.kind) || [],
+    affixTokens: affixTokensFor(active),
     gameProfile
   });
 }
@@ -93,6 +135,8 @@ function renderNav() {
     state.types = new Set();
     state.affixes = new Map();
     state.avoid = new Map();
+    state.hideT17 = false;
+    state.sockets = { links: 0, r: 0, g: 0, b: 0 };
     state.affixSearch = '';
     state.name = '';
     state.preset = '';
@@ -110,10 +154,19 @@ function presetHtml(preset) {
 
 function renderMain() {
   const active = category();
-  const affixes = AFFIX_DATA.get(active.kind) || [];
+  const affixes = affixTokensFor(active);
+  const availableAffixes = affixes.filter((token) => !state.hideT17 || !token.t17);
   const search = state.affixSearch.trim().toLowerCase();
-  const visibleAffixes = affixes.filter((token) => !search || `${token.text} ${token.name} ${token.regex}`.toLowerCase().includes(search));
+  const visibleAffixes = availableAffixes.filter((token) => !search || `${token.text} ${token.name} ${token.regex}`.toLowerCase().includes(search));
   const selectedCount = [...state.affixes.keys()].filter((id) => affixes.some((token) => token.id === id)).length;
+  const t17Count = affixes.filter((token) => token.t17).length;
+  const quickAvoid = (active.quickAvoid ? QUICK_AVOID : [])
+    .map((group) => ({
+      ...group,
+      tokens: affixes.filter((token) => group.frags.includes(token.regex))
+    }))
+    .filter((group) => group.tokens.length);
+  const hiddenCount = [...state.avoid.keys()].filter((id) => affixes.some((token) => token.id === id)).length;
   main.innerHTML = `
     <div class="rb-main-head">
       <div class="rb-title-row"><div><h2>${esc(active.label)}</h2><p>${esc(active.description)}</p></div><button class="rb-help" id="rb-help" type="button" title="How this works">?</button></div>
@@ -143,43 +196,52 @@ function renderMain() {
             <div class="rb-core-field"><span>State</span><div class="rb-checks">
               <label class="rb-check"><input type="checkbox" data-core="corrupted" ${state.core.corrupted ? 'checked' : ''} /> Corrupted</label>
               <label class="rb-check"><input type="checkbox" data-core="uncorrupted" ${state.core.uncorrupted ? 'checked' : ''} /> Uncorrupted</label>
-              ${active.kind === 'waystone' ? `<label class="rb-check"><input type="checkbox" data-core="delirious" ${state.core.delirious ? 'checked' : ''} /> Delirious</label>` : ''}
+              ${active.kind === 'waystone' ? `
+                <label class="rb-check"><input type="checkbox" data-core="delirious" ${state.core.delirious ? 'checked' : ''} /> Delirious</label>
+                <label class="rb-check"><input type="checkbox" data-core="unidentified" ${state.core.unidentified ? 'checked' : ''} /> Unidentified</label>
+              ` : ''}
               ${active.kind === 'map' ? `
                 <label class="rb-check"><input type="checkbox" data-core="unidentified" ${state.core.unidentified ? 'checked' : ''} /> Unidentified</label>
                 <label class="rb-check"><input type="checkbox" data-core="blighted" ${state.core.blighted ? 'checked' : ''} /> Blighted</label>
                 <label class="rb-check"><input type="checkbox" data-core="ravaged" ${state.core.ravaged ? 'checked' : ''} /> Blight-ravaged</label>
+                <label class="rb-check"><input type="checkbox" data-core="nightmare" ${state.core.nightmare ? 'checked' : ''} /> Nightmare (T17)</label>
               ` : ''}
             </div></div>` : ''}
           ${active.kind === 'tablet' ? `
             <label class="rb-core-field"><span>Uses remaining <em>min</em></span><input class="rb-input" data-core="usesMin" value="${esc(state.core.usesMin ?? '')}" placeholder="e.g. 8" inputmode="numeric" /></label>
             <div class="rb-core-field rb-core-types"><span>Tablet type</span><div class="rb-types">${TABLET_TYPES.map(([key, label]) => `<button class="rb-type ${state.types.has(key) ? 'is-active' : ''}" data-type="${key}" type="button">${label}</button>`).join('')}</div></div>` : ''}
+          ${active.kind === 'logbook' ? `
+            <div class="rb-core-field rb-core-types"><span>Expedition faction</span><div class="rb-types">${LOGBOOK_FACTIONS.map(([key, label]) => `<button class="rb-type ${state.types.has(key) ? 'is-active' : ''}" data-type="${key}" type="button">${label}</button>`).join('')}</div></div>` : ''}
+          ${active.sockets ? `
+            <div class="rb-core-field rb-core-sockets"><span>Linked group &amp; colours</span>
+              <div class="rb-sockets-row">
+                <select class="rb-input" data-socket="links" aria-label="Linked group size">
+                  ${[0, 2, 3, 4, 5, 6].map((size) => `<option value="${size}" ${Number(state.sockets.links) === size ? 'selected' : ''}>${size === 0 ? 'Any links' : `${size}-link`}</option>`).join('')}
+                </select>
+                ${[['r', 'R'], ['g', 'G'], ['b', 'B']].map(([key, label]) => `<label class="rb-socket-num"><span>${label}</span><input class="rb-input" type="number" min="0" max="6" data-socket="${key}" value="${Number(state.sockets[key]) || 0}" aria-label="${label} sockets" /></label>`).join('')}
+              </div>
+            </div>` : ''}
           ${active.coreFields.map(coreFieldHtml).join('')}
+          ${(active.coreFlags || []).map((flag) => `<label class="rb-check rb-inline-check"><input type="checkbox" data-core="${esc(flag.key)}" ${state.core[flag.key] ? 'checked' : ''} /> ${esc(flag.label)}</label>`).join('')}
         </div>
       </section>
-      ${affixes.length ? `<section class="rb-block">
-        <div class="rb-block-head"><h3>Specific modifiers</h3><span class="rb-count" id="rb-affix-count">${selectedCount} selected</span></div>
-        <div class="rb-mod-mode"><span>Match modifiers</span>
+      ${availableAffixes.length ? `<section class="rb-block">
+        <div class="rb-block-head"><h3>Modifiers</h3><span class="rb-count" id="rb-affix-count">${selectedCount} wanted · ${hiddenCount} avoided</span></div>
+        <div class="rb-mod-mode"><span>Match wanted</span>
           <button class="rb-mode-btn ${state.mode === 'all' ? 'is-active' : ''}" data-affix-mode="all" type="button">All</button>
           <button class="rb-mode-btn ${state.mode === 'any' ? 'is-active' : ''}" data-affix-mode="any" type="button">Any</button>
         </div>
-        <input class="rb-input rb-search" id="rb-affix-search" value="${esc(state.affixSearch)}" placeholder="Search modifiers, e.g. thorns, regen, delirium, sentinel…" />
-        <div class="rb-affix-list" id="rb-affix-list">
-          ${visibleAffixes.map((token) => `<label class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''}" data-affix-row="${token.id}">
-            <input type="checkbox" data-affix="${token.id}" ${state.affixes.has(token.id) ? 'checked' : ''} />
-            <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.text && token.text !== token.name ? `<span>${esc(token.text)}</span>` : ''}</span>
-            <code>${esc(token.regex)}</code>
-          </label>`).join('') || '<div class="rb-empty">No modifiers match that search.</div>'}
+        ${quickAvoid.length ? `<div class="rb-quick-avoid" role="group" aria-label="Quick avoid presets"><span>Quick avoid:</span>${quickAvoid.map((group) => `<button class="rb-quick-btn" data-quick-avoid="${esc(group.id)}" type="button" title="Hide ${group.tokens.length} matching modifier(s)">${esc(group.label)}</button>`).join('')}</div>` : ''}
+        <div class="rb-list-tools">
+          <input class="rb-input rb-search" id="rb-affix-search" value="${esc(state.affixSearch)}" placeholder="Search modifiers, e.g. thorns, regen, delirium, sentinel…" />
+          ${t17Count ? `<label class="rb-check rb-inline-check"><input type="checkbox" id="rb-hide-t17" ${state.hideT17 ? 'checked' : ''} /> Hide T17-only (${t17Count})</label>` : ''}
         </div>
-      </section>` : ''}
-      ${affixes.some((token) => token.avoidable) ? `<section class="rb-block">
-        <div class="rb-block-head"><h3>Avoid modifiers</h3><span class="rb-count" id="rb-avoid-count">${[...state.avoid.keys()].filter((id) => affixes.some((token) => token.id === id)).length} hidden</span></div>
-        <p class="rb-hint" style="margin:0 0 6px">Ticked mods are hidden with a leading ! in the search string. A map carrying any of them is skipped.</p>
-        <div class="rb-affix-list">
-          ${affixes.filter((token) => token.avoidable).map((token) => `<label class="rb-affix ${state.avoid.has(token.id) ? 'is-on' : ''}" data-avoid-row="${token.id}">
-            <input type="checkbox" data-avoid="${token.id}" ${state.avoid.has(token.id) ? 'checked' : ''} />
-            <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.text && token.text !== token.name ? `<span>${esc(token.text)}</span>` : ''}</span>
-            <code>!${esc(token.regex)}</code>
-          </label>`).join('')}
+        <div class="rb-affix-list" id="rb-affix-list">
+          ${visibleAffixes.map((token) => `<div class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''} ${state.avoid.has(token.id) ? 'is-avoid' : ''}" data-affix-row="${token.id}">
+            <span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>
+            <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
+            <code>${esc(token.regex)}</code>
+          </div>`).join('') || '<div class="rb-empty">No modifiers match that search.</div>'}
         </div>
       </section>` : ''}
       <section class="rb-block">
@@ -192,8 +254,8 @@ function renderMain() {
       <pre class="rb-preview" id="rb-preview"></pre>
       <p class="rb-hint">Paste into the in-game stash search with Ctrl+F. Each quoted part is a required match.${
         gameProfile === 'poe1'
-          ? ' Current maps print “Map (Tier N)”. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab. Use Avoid modifiers (or Extra text) to hide mods, e.g. “!thorns|cannot regenerate”.'
-          : ''
+          ? ' Current maps print “Map (Tier N)”; Nightmare/T17 maps use the Nightmare preset (uncheck “Require base”). Want highlights matching items; Avoid hides any item carrying that modifier. Search only highlights item text — if the map tab looks stale, click into the map class sub-tab again or search a regular dump tab.'
+          : ' Waystone/tablet modifiers come from the game data; Want highlights matching items and Avoid hides any item carrying that modifier. Vendor stats follow Any/All; linked sockets are always an extra term.'
       }</p>
     </div>
     <div class="rb-actions">
@@ -222,13 +284,10 @@ function refreshPreview() {
   }
   const count = document.getElementById('rb-affix-count');
   if (count) {
-    const tokens = AFFIX_DATA.get(category().kind) || [];
-    count.textContent = `${[...state.affixes.keys()].filter((id) => tokens.some((token) => token.id === id)).length} selected`;
-  }
-  const avoidCount = document.getElementById('rb-avoid-count');
-  if (avoidCount) {
-    const tokens = AFFIX_DATA.get(category().kind) || [];
-    avoidCount.textContent = `${[...state.avoid.keys()].filter((id) => tokens.some((token) => token.id === id)).length} hidden`;
+    const tokens = affixTokensFor(category());
+    const wanted = [...state.affixes.keys()].filter((id) => tokens.some((token) => token.id === id)).length;
+    const avoided = [...state.avoid.keys()].filter((id) => tokens.some((token) => token.id === id)).length;
+    count.textContent = `${wanted} wanted · ${avoided} avoided`;
   }
   const nameField = document.getElementById('rb-name');
   if (nameField) nameField.placeholder = autoName();
@@ -263,6 +322,12 @@ function bindMain() {
         const other = main.querySelector('[data-core="corrupted"]');
         if (other) other.checked = false;
       }
+      if (key === 'nightmare' && value) {
+        // Nightmare maps do not print "Map (Tier N)"; the base term would hide them.
+        state.core.baseToggle = false;
+        const baseToggle = main.querySelector('[data-core="baseToggle"]');
+        if (baseToggle) baseToggle.checked = false;
+      }
     } else {
       state.core[key] = input.value.trim();
     }
@@ -283,18 +348,56 @@ function bindMain() {
     button.classList.toggle('is-active', state.types.has(type));
     refreshPreview();
   }));
-  main.querySelectorAll('[data-affix]').forEach((checkbox) => checkbox.addEventListener('change', () => {
-    const id = Number(checkbox.dataset.affix);
-    if (checkbox.checked) state.affixes.set(id, true);
-    else state.affixes.delete(id);
-    checkbox.closest('.rb-affix')?.classList.toggle('is-on', checkbox.checked);
+  const syncModifierRow = (row) => {
+    if (!row) return;
+    const id = Number(row.dataset.affixRow);
+    const wanted = state.affixes.has(id);
+    const avoided = state.avoid.has(id);
+    row.classList.toggle('is-on', wanted);
+    row.classList.toggle('is-avoid', avoided);
+    row.querySelector('[data-affix]')?.classList.toggle('is-active', wanted);
+    row.querySelector('[data-avoid]')?.classList.toggle('is-active', avoided);
+  };
+  main.querySelectorAll('[data-affix]').forEach((button) => button.addEventListener('click', () => {
+    const id = Number(button.dataset.affix);
+    if (state.affixes.has(id)) state.affixes.delete(id);
+    else {
+      state.affixes.set(id, true);
+      state.avoid.delete(id);
+    }
+    syncModifierRow(button.closest('.rb-affix'));
     refreshPreview();
   }));
-  main.querySelectorAll('[data-avoid]').forEach((checkbox) => checkbox.addEventListener('change', () => {
-    const id = Number(checkbox.dataset.avoid);
-    if (checkbox.checked) state.avoid.set(id, true);
-    else state.avoid.delete(id);
-    checkbox.closest('.rb-affix')?.classList.toggle('is-on', checkbox.checked);
+  main.querySelectorAll('[data-avoid]').forEach((button) => button.addEventListener('click', () => {
+    const id = Number(button.dataset.avoid);
+    if (state.avoid.has(id)) state.avoid.delete(id);
+    else {
+      state.avoid.set(id, true);
+      state.affixes.delete(id);
+    }
+    syncModifierRow(button.closest('.rb-affix'));
+    refreshPreview();
+  }));
+  main.querySelectorAll('[data-quick-avoid]').forEach((button) => button.addEventListener('click', () => {
+    const group = QUICK_AVOID.find((entry) => entry.id === button.dataset.quickAvoid);
+    if (!group) return;
+    for (const token of affixTokensFor(category())) {
+      if (!group.frags.includes(token.regex)) continue;
+      state.avoid.set(token.id, true);
+      state.affixes.delete(token.id);
+    }
+    renderMain();
+  }));
+  main.querySelector('#rb-hide-t17')?.addEventListener('change', (event) => {
+    state.hideT17 = event.target.checked;
+    renderMain();
+  });
+  main.querySelectorAll('[data-socket]').forEach((input) => input.addEventListener('input', () => {
+    const key = input.dataset.socket;
+    state.sockets = {
+      ...state.sockets,
+      [key]: Math.max(0, Math.min(6, Number(input.value) || 0))
+    };
     refreshPreview();
   }));
   main.querySelector('#rb-affix-search')?.addEventListener('input', (event) => {
@@ -311,8 +414,12 @@ function bindMain() {
     state.preset = preset.id;
     state.core = blankCore(category(), preset.core || {});
     state.types = new Set(preset.types || []);
-    state.affixes = new Map((preset.affixes || []).map((id) => [id, true]));
-    state.avoid = new Map((preset.avoid || []).map((id) => [id, true]));
+    const tokens = affixTokensFor(category());
+    state.affixes = presetTokenMap([...(preset.affixes || []), ...(preset.want || [])], tokens);
+    state.avoid = presetTokenMap([...(preset.avoid || []), ...(preset.avoidText || [])], tokens);
+    state.mode = preset.mode || 'any';
+    state.hideT17 = false;
+    state.sockets = { links: 0, r: 0, g: 0, b: 0 };
     state.affixSearch = '';
     renderMain();
   }));
@@ -371,6 +478,8 @@ function applyGame(game) {
   state.types = new Set();
   state.affixes = new Map();
   state.avoid = new Map();
+  state.hideT17 = false;
+  state.sockets = { links: 0, r: 0, g: 0, b: 0 };
   state.affixSearch = '';
   state.name = '';
   state.preset = '';
