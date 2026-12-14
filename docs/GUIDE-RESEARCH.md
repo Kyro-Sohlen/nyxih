@@ -158,6 +158,6 @@ is two independent features:
   `ModAssassinCoin` templates are excluded from ordinary equipment recognition
   (engine guard). The 1.0.0b client data re-export remains pending; see
   [POE2-DATA-REFRESH-2026-12-14.md](POE2-DATA-REFRESH-2026-12-14.md).
-- **Verification:** `npm run test:matrix` 186/186, overlay audit 79/79,
+- **Verification:** `npm run test:matrix` 193/193, overlay audit 80/80,
   `audit:poe2`, `audit:uniques`, `audit:stats`, `audit-campaign`,
   `audit-source-health`, `validate:data` and the Electron smoke run all green.

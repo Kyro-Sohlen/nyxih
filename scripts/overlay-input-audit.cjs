@@ -584,7 +584,7 @@ check(
   'game databases are selected from the running game profile, never inferred from item text',
   read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
     read('src/main/ipc.js').includes('detectItemGame') === false &&
-    read('src/main/main.js').includes('adoptDetectedGame(status.game)') &&
+    read('src/main/main.js').includes('adoptDetectedGame(detectedGame)') &&
     read('src/main/main.js').includes('switchGameProfile') === false &&
     read('src/main/game-watch.js').includes('gameForProcess') &&
     read('src/main/trade/client.js').includes('two databases') === false &&
@@ -594,6 +594,29 @@ check(
     read('src/preload/preload.js').includes('switchGame') === false &&
     read('src/renderer/js/price-window.js').includes('gameSwitched') === false,
   'PoE1 and PoE2 databases stay separate: profile comes from the running game, price checks never switch games from item text'
+);
+check(
+  'running-game detection uses path/title/Client.txt and a manual profile choice is never auto-reverted',
+  read('src/main/game-watch.js').includes('classifyWatchStatus') &&
+    read('src/main/game-watch.js').includes('Get-CimInstance') &&
+    read('src/main/game-watch.js').includes('TitleForPid') &&
+    read('src/main/game-watch.js').includes('NyxihGame') === false &&
+    read('src/main/game/identity.js').includes('gameFromLogText') &&
+    read('src/main/game/identity.js').includes('inferGameFromLogs') &&
+    read('src/main/game/identity.js').includes("pathLooksLikePoe2") &&
+    read('src/main/game/identity.js').includes('shared with PoE1') &&
+    read('src/main/game/profile-policy.js').includes('manualProfile') &&
+    read('src/main/main.js').includes('inferGameFromRunningLogs(status)') &&
+    read('src/main/main.js').includes('nextProfileTracking') &&
+    read('src/main/main.js').includes('manualProfileGame') &&
+    read('src/main/main.js').includes("event: 'game-profile-manual'") &&
+    read('src/main/ipc.js').includes('onSettingsChanged?.(known)') &&
+    read('test/game-watch.test.mjs').includes('shared executable names are never guessed as PoE1') &&
+    read('test/game-watch.test.mjs').includes('path, command line and title separate PoE1') &&
+    read('test/game-identity.test.mjs').includes('Client.txt markers identify each game') &&
+    read('test/game-identity.test.mjs').includes('manual profile choice holds for the session') &&
+    read('test/poe2.test.mjs').includes("gameForProcess('PathOfExileSteam'), ''"),
+  'PoE2 Steam/standalone share exe names with PoE1; classify from path/title/Client.txt, never default shared names to PoE1, and keep manual Settings choices'
 );
 check(
   'Aegis-style corruption implicits keep the 0.98.1 corrupt-outcome and Twice Corrupted rules',

@@ -29,8 +29,10 @@ Adds 22 to 46 Fire Damage
 test('detects the running game from its process name', () => {
   assert.equal(gameForProcess('PathOfExile2'), 'poe2');
   assert.equal(gameForProcess('PathOfExile2Steam'), 'poe2');
-  assert.equal(gameForProcess('PathOfExileSteam'), 'poe1');
-  assert.equal(gameForProcess('PathOfExile_x64'), 'poe1');
+  // Shared names: PoE2 Steam is also PathOfExileSteam.exe, and standalone PoE2
+  // is PathOfExile.exe. Without path/title these are ambiguous, not PoE1.
+  assert.equal(gameForProcess('PathOfExileSteam'), '');
+  assert.equal(gameForProcess('PathOfExile_x64'), '');
   assert.equal(gameForProcess('PathOfExile2Launcher'), '');
   assert.equal(gameForProcess('notepad'), '');
 });
@@ -50,6 +52,14 @@ test('PoE2 Steam is distinguished from PoE1 by path and title', () => {
     }),
     'poe1'
   );
+  assert.equal(
+    gameForProcess('PathOfExile', {
+      title: 'Path of Exile 2',
+      path: 'D:\\Games\\Path of Exile 2\\PathOfExile.exe'
+    }),
+    'poe2'
+  );
+  assert.equal(gameForProcess('PathOfExile', { title: 'Path of Exile 2' }), 'poe2');
 });
 
 test('parses a PoE2 quarterstaff with its mods', () => {

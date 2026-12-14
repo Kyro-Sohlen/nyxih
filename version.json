@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.99.1",
+  "latestAppVersion": "0.99.2",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.99.1 — Nyxih Helper and Stopwatch are separate: Helper is guide-only and appears only where there is area info, while Stopwatch owns the panel, timers, categories and safe map auto-start. Area recognition uses the game's internal area ID. PoE2 Acts 4–6 guidance corrected (106 zones) and the 1.0 item pool refreshed (Prospero's Coins, base implicit skills, Soul Crystal). This patch fixes the Helper window title and Stopwatch label.",
+  "notes": "Nyxih 0.99.2 — fixes PoE2 game detection and manual profile switching: PoE2 Steam/standalone are identified from their install path, window title and Client.txt, a profile chosen in Settings now holds for the game session, and new PoE2-only installs start on PoE2. Includes 0.99.x Helper/Stopwatch split, area-ID map detection, corrected PoE2 Acts 4–6 guidance and refreshed 1.0 item pool.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.1-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.1-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.2-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.2-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

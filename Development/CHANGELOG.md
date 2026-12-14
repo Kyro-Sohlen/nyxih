@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.99.2 - 2026-12-14 - fix PoE2 running-game detection and manual profile switching
+
+- **Why this surfaced now:** game recognition itself had not changed since
+  0.98.0, but 0.98.6's item-text auto-switch used to force PoE2 when
+  price-checking and masked a broken running-game profile. 0.98.7 removed that
+  (correctly), so PoE2 players whose process was misread as PoE1 got the PoE1
+  pool in the price checker and could not keep a manual PoE2 selection.
+- **Root causes fixed:**
+  - PoE2 Steam also uses `PathOfExileSteam.exe` / `PathOfExile_x64Steam.exe`,
+    and standalone PoE2 uses `PathOfExile.exe`. The old watcher recognised PoE2
+    only via `PathOfExile2*` or a `Path of Exile 2` path; an unreadable path
+    (elevated game/Steam, restricted token), a renamed folder, or the shared
+    name fell through to PoE1. The PowerShell helper never used the window
+    title.
+  - `adoptDetectedGame()` ran on every focus/hwnd status event, so a wrong
+    PoE1 guess repeatedly overwrote a Settings switch.
+  - A new profile defaulted to PoE1 even when only PoE2 was installed.
+- **New detection pipeline:** the PowerShell helper emits raw process facts as
+  JSON (path, CIM `ExecutablePath`/`CommandLine` fallback, window title with an
+  EnumWindows fallback, foreground process). `src/main/game/identity.js`
+  classifies in JS, in order:
+  1. install folder / command line (`Path of Exile 2` / `PathOfExile2` vs
+     `Path of Exile`);
+  2. window title, only for an actual PoE client process (browser trade tabs
+     are rejected);
+  3. unambiguous `PathOfExile2*` name; `PathOfExile`, `PathOfExileSteam` and
+     `PathOfExile_x64*` stay ambiguous and never default to PoE1;
+  4. Client.txt fallback: newest active log wins; PoE2 writes
+     `[SCENE] Set Source [...]` / IDs like `G2_6`, PoE1 writes
+     `You have entered ...` / IDs like `1_1_2`; near ties stay unknown.
+- **Manual Settings choice is respected:** `src/main/game/profile-policy.js`
+  auto-adopts only on game start or detected-game change. Choosing a profile in
+  Settings sets a session override that blocks auto-adoption (even if detection
+  disagrees) until the game exits; the next launch auto-detects again. On a
+  manual switch, the selected game's Client.txt is wired immediately.
+- **First launch + Steam discovery:** a fresh profile with only a PoE2
+  Client.txt starts on PoE2; `probeLogPaths` now also reads Steam's install root
+  from the registry so libraries outside `C:` are found.
+- **Settings copy** now explains that auto-detection uses the window and
+  Client.txt and that a manual profile choice holds until the game exits.
+- **Tests:** 193/193; overlay audit 80/80; newly added
+  `test/game-identity.test.mjs`, expanded `test/game-watch.test.mjs`, updated
+  `test/poe2.test.mjs`; live-verified on PoE2: a PoE1 profile auto-adopts PoE2
+  and switches Client.txt to `Path of Exile 2\logs\Client.txt`. See
+  `docs/GAME-DETECTION.md`.
+
 ## 0.99.1 - 2026-12-14 - Helper window title + Stopwatch label
 
 - **Helper window title fix.** `src/renderer/tasks.html` still set the document
@@ -2478,7 +2524,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

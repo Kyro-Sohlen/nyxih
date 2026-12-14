@@ -72,6 +72,8 @@ export function render(ctx) {
         </div>
         <p class="muted small" style="margin:8px 0 0">
           Profile switches campaign data and the trade endpoint (PoE 2 uses <span class="mono">/api/trade2</span>).
+          Nyxih auto-detects the running game from its window and Client.txt; choosing a profile here holds
+          until the game exits, then the next launch auto-detects again.
         </p>
       </section>
 

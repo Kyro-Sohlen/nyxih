@@ -126,10 +126,11 @@ node --test test/poe2-stats.test.mjs test/poe2.test.mjs test/poe2-matrix.test.mj
   `withMods 56`, DB SHA = manifest SHA
   `07ffbf14ddac9134e447f9f890d92b4cfbe11d5965ce7c29bf64b125908c10a7`.
 - `audit-poe2-mod-headers`: exit 0.
-- Full `npm run test:matrix` after integrating the coin guard: **186/186 pass**.
+- Full `npm run test:matrix` after integrating the coin guard: **193/193 pass**
+  (186 at 0.99.0; 7 detection/profile tests added in 0.99.2).
   `test/poe2-recognition.test.mjs` now also asserts the Blistering Bond +Life /
   Fire / Cold mods resolve to `ModItem` (not `ModAssassinCoin`).
-- `npm run audit:overlay` 79/79; `audit:poe2`, `audit:uniques`, `audit:stats`,
+- `npm run audit:overlay` 80/80; `audit:poe2`, `audit:uniques`, `audit:stats`,
   `audit-campaign`, `audit-source-health`, `validate:data` and the Electron
   smoke run all exit 0 on the refreshed tree.
 

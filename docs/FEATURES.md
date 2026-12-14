@@ -11,6 +11,12 @@
 ### Campaign companion
 
 - Reads the game's `Client.txt` on **Refresh** / the refresh hotkey, never game memory or game files.
+- **Running-game detection:** the active game comes from the running client's
+  install path/command line, window title and Client.txt markers (`[SCENE] Set
+  Source` / PoE2 area IDs vs `You have entered` / PoE1 area IDs). Shared
+  executable names are never guessed as PoE1. A profile chosen in Settings
+  holds for the current game session; new profiles with only a PoE2 log start
+  on PoE2. See [GAME-DETECTION.md](GAME-DETECTION.md).
 - Shows the current **area**, **act**, **town/hideout/map** state, and the next area.
 - **PoE1:** campaign objectives, quest guidance, per-character progress.
 - **PoE2:** all six 1.0 acts and 106 zones have guide steps (Acts 1–3 previous

@@ -16,6 +16,8 @@ const { loadItems } = require('./trade/items-data');
 const { initUpdater } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { isConfirmedMapArea, canAutoStartMapRun } = require('./game/map-run');
+const { inferGameFromLogs } = require('./game/identity');
+const { nextProfileTracking } = require('./game/profile-policy');
 const { createTray, updateTray, destroyTray } = require('./tray');
 const overlay = require('./overlay');
 const clickthrough = require('./clickthrough');
@@ -135,6 +137,9 @@ let iconWindow = null;
 let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
+let lastDetectedGame = '';
+let wasGameRunning = false;
+let manualProfileGame = null;
 let stopGameWatch = null;
 let campaignService = null;
 let tasksWindow = null;
@@ -419,6 +424,49 @@ function ensureGameLogPath(game, gamePath) {
   campaignService?.restartIfNeeded();
   writeHotkeyDebug({ event: 'game-log-auto', game, path: candidate });
   return true;
+}
+
+function exePathFromCommandLine(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  const quoted = /^"([^"]+?\.exe)"/i.exec(text);
+  if (quoted) return quoted[1];
+  const bare = /^(\S+?\.exe)\b/i.exec(text);
+  return bare ? bare[1] : '';
+}
+
+/**
+ * When the process name/path/title is inconclusive (shared PathOfExileSteam.exe
+ * and PathOfExile.exe names, unreadable install path), Client.txt is the other
+ * reliable oracle. Prefer Client.txt beside the running process, then the usual
+ * install probes for both games.
+ */
+function inferGameFromRunningLogs(status = {}) {
+  const paths = [];
+  for (const candidate of status.candidates || []) {
+    const exe = candidate.path || exePathFromCommandLine(candidate.commandLine);
+    if (!exe) continue;
+    try {
+      paths.push(path.join(path.dirname(exe), 'logs', 'Client.txt'));
+    } catch {
+      /* ignore malformed path */
+    }
+  }
+  for (const game of ['poe1', 'poe2']) {
+    try {
+      const found = settingsStore.probeLogPaths(game);
+      if (found) paths.push(found);
+    } catch {
+      /* probing is best effort */
+    }
+  }
+  try {
+    const current = settingsStore.get().clientLogPath;
+    if (current) paths.push(current);
+  } catch {
+    /* settings may not be readable */
+  }
+  return inferGameFromLogs({ paths: [...new Set(paths)] });
 }
 
 function reportRendererError(payload) {
@@ -3163,7 +3211,25 @@ async function start() {
     windowControl,
     regexPaste: (id) => pasteRegex(String(id || '')),
     regexHide: () => closeRegexPalette(),
-    onSettingsChanged: () => {
+    onSettingsChanged: (patch = {}) => {
+      if (patch && typeof patch === 'object' && Object.prototype.hasOwnProperty.call(patch, 'gameProfile')) {
+        const selected = settingsStore.get().gameProfile;
+        // A deliberate Settings choice must hold for this game session instead
+        // of being overwritten by another focus-driven detection event.
+        // Hold this choice through the next game launch as well; it clears
+        // when the game exits so the following session auto-detects again.
+        manualProfileGame = selected;
+        try {
+          const logPath = settingsStore.probeLogPaths(selected);
+          if (logPath && settingsStore.get().clientLogPath !== logPath) {
+            settingsStore.update({ clientLogPath: logPath });
+            campaignService?.restartIfNeeded();
+          }
+        } catch {
+          /* log discovery is best effort */
+        }
+        writeHotkeyDebug({ event: 'game-profile-manual', game: selected, running: gameRunning });
+      }
       registerHotkeys();
       campaignService?.restartIfNeeded();
       applyNativeThemeBackgrounds();
@@ -3249,21 +3315,34 @@ async function start() {
         overlay.setPassive();
       }
       applyMiniSurfaces();
-      if (status.game) {
-        adoptDetectedGame(status.game);
-        ensureGameLogPath(status.game, status.gamePath);
-      }
+      const logInferredGame =
+        !status.game && status.running ? inferGameFromRunningLogs(status) : '';
+      const detectedGame = status.game || logInferredGame;
+      const tracking = nextProfileTracking({
+        running: status.running,
+        detectedGame,
+        lastDetectedGame,
+        wasRunning: wasGameRunning,
+        manualProfile: manualProfileGame
+      });
+      if (tracking.adopt && detectedGame) adoptDetectedGame(detectedGame);
+      if (detectedGame) ensureGameLogPath(detectedGame, status.gamePath);
+      lastDetectedGame = tracking.lastDetectedGame;
+      wasGameRunning = tracking.wasRunning;
+      manualProfileGame = tracking.manualProfile;
       if (overlayHostEnabled && !overlay.isAttached()) {
-        const title = findOverlayTitle(status.game);
+        const title = findOverlayTitle(detectedGame);
         if (title) attachOverlay(title);
       }
       writeHotkeyDebug({
         event: 'game-focus',
         running: gameRunning,
         focused: gameFocused,
-        game: status.game || null,
+        game: detectedGame || null,
+        detectedBy: status.game ? 'process' : logInferredGame ? 'log' : null,
         capture: Boolean(status.capture),
-        profile: settingsStore.get().gameProfile
+        profile: settingsStore.get().gameProfile,
+        manualProfile: manualProfileGame || null
       });
       updateTray(status, { onOpen: showCompanion, onExit: () => quitNyxih('tray') });
       if (campaignService) applyCampaignMapMode(campaignService.state());

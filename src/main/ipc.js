@@ -114,7 +114,7 @@ function registerIpc(ctx) {
       broadcastLibrary('notes');
       broadcastLibrary('regex');
     }
-    onSettingsChanged?.();
+    onSettingsChanged?.(known);
     // Theme/UI changes must reach every existing window immediately.
     ctx.broadcast?.();
     return getState();

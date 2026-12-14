@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -58,8 +58,17 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.1
+## Status: 0.99.2
 
+- **Running-game detection fixed (0.99.2).** PoE2 Steam and standalone share
+  executable names with PoE1 (`PathOfExileSteam.exe`, `PathOfExile.exe`), so the
+  old detector fell back to PoE1 when the process path was unreadable or the
+  folder was renamed, and focus events kept overriding a manual Settings
+  switch. Nyxih now classifies by install path/command line, then window title,
+  then Client.txt (`[SCENE] Set Source` / `G2_6` vs `You have entered` /
+  `1_1_2`), and a Settings profile choice holds for the current game session.
+  New profiles with only a PoE2 log start on PoE2. See
+  [docs/GAME-DETECTION.md](docs/GAME-DETECTION.md).
 - **Nyxih Helper and Stopwatch are separate features.** Nyxih Helper is the
   guide only: campaign areas show their guide steps, hideouts show *Home sweet
   home*, and towns show their in-town note. It appears only when the current
@@ -209,7 +218,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

@@ -474,7 +474,7 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   classified map ID + `timerOn` + `mapTimerAutoStart` + idle timer; unknown/new
   maps never auto-start, map-to-map moves do not restart, and manual timers are
   never replaced. The Stopwatch panel is independent of Helper visibility.
-- **Verification:** `npm run test:matrix` 186/186, `npm run audit:overlay` 79/79,
+- **Verification:** `npm run test:matrix` 193/193, `npm run audit:overlay` 80/80,
   Electron smoke (including Helper and Stopwatch page checks), and all data
   audits green.
 

@@ -12,6 +12,8 @@
 const { app } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { defaultGameProfileForLogs } = require('./game/identity');
 
 const DEFAULTS = {
   gameProfile: 'poe1',
@@ -88,6 +90,7 @@ const LOG_CANDIDATES = {
 
 let cache = null;
 let filePath = null;
+let steamRootsCache = null;
 
 function settingsPath() {
   if (!filePath) filePath = path.join(app.getPath('userData'), 'settings.json');
@@ -314,7 +317,7 @@ function probeLogPaths(game = 'poe1') {
   const candidates = new Set(LOG_CANDIDATES[game] || []);
   // Steam can keep games in libraries outside the default folder. Read them so
   // a second drive/install is found too.
-  for (const steamRoot of ['C:\\Program Files (x86)\\Steam', 'C:\\Program Files\\Steam']) {
+  for (const steamRoot of steamRoots()) {
     try {
       const vdf = fs.readFileSync(path.join(steamRoot, 'steamapps', 'libraryfolders.vdf'), 'utf8');
       for (const match of vdf.matchAll(/"path"\s+"([^"]+)"/gi)) {
@@ -329,6 +332,35 @@ function probeLogPaths(game = 'poe1') {
   // the newest Client.txt; the old "first existing path" rule could silently
   // tail a stale log from an unused install.
   return pickNewestFile(candidates);
+}
+
+/**
+ * Steam may be installed outside the two default folders. The registry still
+ * knows its root, so read it once (and fall back to the defaults).
+ */
+function steamRoots() {
+  if (steamRootsCache) return steamRootsCache;
+  const roots = new Set(['C:\\Program Files (x86)\\Steam', 'C:\\Program Files\\Steam']);
+  if (process.platform === 'win32') {
+    for (const [key, valueName] of [
+      ['HKCU\\Software\\Valve\\Steam', 'SteamPath'],
+      ['HKLM\\SOFTWARE\\WOW6432Node\\Valve\\Steam', 'InstallPath']
+    ]) {
+      try {
+        const out = execFileSync('reg', ['query', key, '/v', valueName], {
+          encoding: 'utf8',
+          timeout: 1200,
+          windowsHide: true
+        });
+        const match = /REG_SZ\s+(.+?)\s*$/m.exec(out);
+        if (match && match[1]) roots.add(match[1].trim().replace(/\//g, '\\').replace(/\\+$/, ''));
+      } catch {
+        /* no registry entry or reg unavailable */
+      }
+    }
+  }
+  steamRootsCache = [...roots];
+  return steamRootsCache;
 }
 
 /**
@@ -354,7 +386,16 @@ function load() {
     stored = {};
   }
   cache = merge(DEFAULTS, stored);
-  if (!cache.clientLogPath) cache.clientLogPath = probeLogPaths(cache.gameProfile);
+  if (!existed) {
+    // A brand-new install used to start on PoE1 even when only the PoE2 client
+    // was installed. Pick the only installed game's log instead.
+    const poe1Path = probeLogPaths('poe1');
+    const poe2Path = probeLogPaths('poe2');
+    cache.gameProfile = defaultGameProfileForLogs({ poe1Path, poe2Path });
+    cache.clientLogPath = probeLogPaths(cache.gameProfile);
+  } else if (!cache.clientLogPath) {
+    cache.clientLogPath = probeLogPaths(cache.gameProfile);
+  }
   // Materialise the defaults on first launch so the file is there to look at.
   if (!existed) save();
   return cache;
@@ -414,6 +455,7 @@ module.exports = {
   sanitize,
   settingsPath,
   probeLogPaths,
+  steamRoots,
   pickNewestFile,
   gameOfPath
 };
