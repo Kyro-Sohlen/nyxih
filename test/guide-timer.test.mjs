@@ -73,6 +73,7 @@ test('pinned guide shows area state only — no area tips or campaign reminders'
   const tasksHtml = fs.readFileSync(new URL('../src/renderer/tasks.html', import.meta.url), 'utf8');
   assert.doesNotMatch(tasksHtml, /tasks-tips/);
   assert.match(tasksHtml, /Nyxih Helper/);
+  assert.match(tasksHtml, /<title>Nyxih — Helper<\/title>/);
   const tasks = fs.readFileSync(new URL('../src/renderer/js/tasks.js', import.meta.url), 'utf8');
   assert.match(tasks, /state\.isMap/);
   assert.match(tasks, /zone\.isHideout/);

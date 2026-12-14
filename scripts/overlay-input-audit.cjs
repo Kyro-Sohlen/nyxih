@@ -646,6 +646,8 @@ check(
     read('src/main/main.js').includes('mapMode') === false &&
     read('src/main/main.js').includes('const newMap') === false &&
     read('src/renderer/tasks.html').includes('Nyxih Helper') &&
+    read('src/renderer/tasks.html').includes('<title>Nyxih — Helper</title>') &&
+    read('src/renderer/timer.html').includes('<span class="timer-label">Stopwatch</span>') &&
     read('src/main/window.js').includes("title: 'Nyxih — Helper'") &&
     read('test/area-index.test.mjs').includes('reports helper info'),
   'Helper must hide when the area has no info; Stopwatch must own the panel/auto-start/categories/runs and never switch the Helper'

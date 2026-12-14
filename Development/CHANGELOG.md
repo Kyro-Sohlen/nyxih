@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.99.1 - 2026-12-14 - Helper window title + Stopwatch label
+
+- **Helper window title fix.** `src/renderer/tasks.html` still set the document
+  title to *Nyxih — Tasks*, overriding the BrowserWindow title. It is now
+  *Nyxih — Helper*, so the overlay window list matches the new Helper name.
+- **Stopwatch timer label.** The timer panel's header now reads *Stopwatch*
+  instead of *Nyxih Mini*.
+- Audit/test assertions added for both titles. Feature set unchanged from
+  0.99.0.
+- Tests: 186/186; overlay audit 79/79; smoke green.
+
 ## 0.99.0 - 2026-12-14 - Nyxih Helper / Stopwatch split, area-ID modes, PoE2 1.0 guide + data refresh
 
 - **Helper and Stopwatch are now independent.** The old combined Mini is split:
@@ -2467,7 +2478,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
