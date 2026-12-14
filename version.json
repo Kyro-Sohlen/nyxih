@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.95.3",
+  "latestAppVersion": "0.95.4",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.95.3: mini guide and S never overlap; i toggle avoids the guide; overlap regression test in smoke.",
+  "notes": "Sarn 0.95.4: larger price-check numerics and currency display (from/amount/coin +50%, MIN/MAX and roll fields bigger).",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

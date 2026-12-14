@@ -242,6 +242,13 @@ check(
     read('src/main/trade/client.js').includes("if (/trap/.test(klass)) return 'weapon';"),
   'Trap items were returning unsupported-base from the price checker'
 );
+check(
+  'price-check numerics are enlarged',
+  read('src/renderer/styles/views.css').includes('width: 30px') &&
+    read('src/renderer/styles/views.css').includes('font-size: 15px;') &&
+    read('src/renderer/styles/views.css').includes('font-size: 24px;'),
+  'price/currency numbers and MIN/MAX fields must be readable'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

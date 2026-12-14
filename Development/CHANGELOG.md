@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.95.4 - 2026-12-14 - readable price numerics
+
+- Price-check currency display is at least 50% bigger: `from` 15.5px, amount 24px, coin 30px (was 10.5/16/20).
+- Listing prices: amount 24px, coin 33px (was 16/22).
+- MIN/MAX/roll number fields: 15px text with taller 28px controls (was 11px/22px).
+- "912 buyable now" and dust lines are larger too.
 ## 0.95.3 - 2026-12-14 - guide/lens collision fix
 
 - The mini guide and S can no longer cover each other: when they overlap, the S is moved to the nearest free edge, with the guide nudged only if no edge is free.
@@ -2113,6 +2119,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

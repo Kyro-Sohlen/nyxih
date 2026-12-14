@@ -3003,3 +3003,38 @@
 .price-amount { font-size: 16px; }
 .price .coin { width: 22px; height: 22px; }
 .item-median .coin { width: 20px; height: 20px; }
+
+/* ---------- larger price-check numerics (readability pass 2) ---------- */
+.item-median {
+  font-size: 22px;
+  gap: 7px;
+}
+.item-median-amount { font-size: 24px; }
+.item-median .from {
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+}
+.item-median .coin {
+  width: 30px;
+  height: 30px;
+  margin-left: 1px;
+}
+.price-amount { font-size: 24px; }
+.price .coin {
+  width: 33px;
+  height: 33px;
+  margin-left: 1px;
+}
+.price em { font-size: 14px; }
+.stat-number {
+  font-size: 15px;
+  height: 28px;
+  min-width: 54px;
+  max-width: 96px;
+  padding: 2px 6px;
+}
+.property-grid .stat-number { height: 27px; }
+.stat-row { min-height: 27px; }
+.property-grid .stat-row { min-height: 28px; }
+.found-line { font-size: 15.5px; }
+.commerce-row .dust-line { font-size: 14px; }
