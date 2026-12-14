@@ -1,7 +1,7 @@
-# Sarn — Features
+# Nyxih — Features
 
 **Status:** current as of 0.80.52 (2026-12-11)
-**Repo:** `C:\AI\Projects\Sarn`
+**Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
 ---
@@ -62,7 +62,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Refresh campaign:** `Ctrl+Shift+R`.
 - **Regex palette:** press `Alt+G` (default) for a small list of saved regex names. Click a name to copy it and paste it once into the game's focused search field.
 - **Screen check (OCR):** `Alt+S`.
-- Sarn hides its windows while the Windows snipping overlay is active, so the S lens and companion do not block screenshots.
+- Nyxih hides its windows while the Windows snipping overlay is active, so the S lens and companion do not block screenshots.
 - Companion can close on click-away (setting); Esc hides the current panel.
 
 ---
@@ -71,9 +71,9 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - **Notes:** free-form notes in the companion; autosaves.
 - **Regex:** reusable regex snippets.
-- Default folder: `Documents\Sarn\Notes` and `Documents\Sarn\Regex`.
+- Default folder: `Documents\Nyxih\Notes` and `Documents\Nyxih\Regex`.
 - Library root is configurable in Settings.
-- Legacy `%APPDATA%\Sarn` notes/regex are copied into the new default without deleting originals.
+- Legacy `%APPDATA%\Nyxih` notes/regex are copied into the new default without deleting originals.
 
 ---
 
@@ -88,7 +88,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Hide price popup on blur.
 - Notes & regex save folder.
 - Version and data status.
-- Visible GGG disclaimer: Sarn is not affiliated with or endorsed by Grinding Gear Games.
+- Visible GGG disclaimer: Nyxih is not affiliated with or endorsed by Grinding Gear Games.
 
 ---
 
@@ -100,12 +100,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   client, because the client has no unique→base/mod relation.
 - PoE2 data was re-extracted from the installed 1.0 client (Steam build `27312575`); the item catalog covers all released base names. The PoE2 POB `Uniques/` export exists but is **partial** — e.g. dagger/axe/sword/claw/flail/soulcore have **0 entries** in both our vendored copy and the current POB-PoE2 dev tree. That is why PoE2 unique layouts/base mappings cannot be filled the same way as PoE1.
 - No fabricated prices, campaign objectives or item layouts. Missing data stays missing.
-- Trade API is used for **live price searches only**; Sarn does not scrape the trade website or mass-crawl it.
+- Trade API is used for **live price searches only**; Nyxih does not scrape the trade website or mass-crawl it.
 - No game memory, game process reading, or automatic item copying.
 
 ---
 
-## 6. What Sarn is NOT
+## 6. What Nyxih is NOT
 
 - Not a build planner or DPS calculator.
 - Not an ascendancy/passive-tree planner.

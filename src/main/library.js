@@ -7,8 +7,8 @@
  *   Notes/<name>.txt
  *   Regex/<name>.json
  *
- * The default root is Documents/Sarn, and the user can point it elsewhere from
- * Settings. Existing files from the old %APPDATA%/Sarn location are copied on
+ * The default root is Documents/Nyxih, and the user can point it elsewhere from
+ * Settings. Existing files from the old %APPDATA%/Nyxih location are copied on
  * the first default run; they are never deleted.
  */
 
@@ -32,13 +32,13 @@ function config(kind) {
 
 function folder(kind) {
   const entry = config(kind);
-  const dir = path.join(rootPath || path.join(app.getPath('documents'), 'Sarn'), entry.dir);
+  const dir = path.join(rootPath || path.join(app.getPath('documents'), 'Nyxih'), entry.dir);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
 
 function root() {
-  return rootPath || path.join(app.getPath('documents'), 'Sarn');
+  return rootPath || path.join(app.getPath('documents'), 'Nyxih');
 }
 
 function copyLegacy(kind) {
@@ -70,13 +70,13 @@ function stopWatching() {
 }
 
 /**
- * Point the library at a folder. An empty path means Documents/Sarn.
+ * Point the library at a folder. An empty path means Documents/Nyxih.
  * Legacy AppData files are copied only for that default, never for a custom
  * folder the user explicitly picked.
  */
 function configure(nextPath, { migrateLegacy = false } = {}) {
   const requested = String(nextPath || '').trim();
-  const next = requested ? path.resolve(requested) : path.join(app.getPath('documents'), 'Sarn');
+  const next = requested ? path.resolve(requested) : path.join(app.getPath('documents'), 'Nyxih');
   fs.mkdirSync(next, { recursive: true });
   rootPath = next;
   stopWatching();
@@ -192,7 +192,7 @@ function remove(kind, id) {
 }
 
 /**
- * Watch a library folder so files added, edited, renamed or deleted outside Sarn
+ * Watch a library folder so files added, edited, renamed or deleted outside Nyxih
  * show up in the companion too. Debounced because editors often write twice.
  */
 function watch(kind, onChange) {

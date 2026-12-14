@@ -45,7 +45,7 @@ function rangeOffsets(span, step) {
 
 async function fetchJson(url) {
   const response = await fetch(url, {
-    headers: { 'user-agent': 'Sarn/0.92 (local market viewer)' }
+    headers: { 'user-agent': 'Nyxih/0.92 (local market viewer)' }
   });
   if (!response.ok) throw new Error(`Currency exchange returned ${response.status}`);
   return response.json();
@@ -100,7 +100,7 @@ function loadMetadata(app) {
   const names = new Map();
   const icons = new Map();
   try {
-    const packed = path.join(app.getAppPath(), 'data', 'poe2', 'db', 'sarn-poe2.sqlite');
+    const packed = path.join(app.getAppPath(), 'data', 'poe2', 'db', 'nyxih-poe2.sqlite');
     const unpacked = packed.replace('app.asar', 'app.asar.unpacked');
     const dbPath = fs.existsSync(unpacked) ? unpacked : packed;
     const { DatabaseSync } = require('node:sqlite');
@@ -132,7 +132,7 @@ function displayName(metadataIds, side, names) {
 function iconUrl(metadataIds, side, names, icons) {
   const name = displayName(metadataIds, side, names);
   const file = icons.get(name.toLowerCase());
-  return file ? `sarn-icon://base/${encodeURIComponent(file)}` : '';
+  return file ? `nyxih-icon://base/${encodeURIComponent(file)}` : '';
 }
 
 function rateFor(market) {

@@ -1,7 +1,7 @@
 import { esc, kbdHtml } from '../lib.js';
 
 const LINKS = {
-  repository: 'https://github.com/Kyro-Sohlen/sarn',
+  repository: 'https://github.com/Kyro-Sohlen/nyxih',
   support: ''
 };
 
@@ -53,9 +53,10 @@ export function render(ctx) {
 
   const about = `
     <div class="about">
-      <span><strong>Sarn</strong> v${esc(state.version)} · Electron ${esc(state.electron || '')} · GPL-3.0</span>
+      <img class="about-banner" src="./assets/nyxih-banner.png" alt="Nyxih" />
+      <span><strong>Nyxih</strong> v${esc(state.version)} · Electron ${esc(state.electron || '')} · GPL-3.0</span>
       <span>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</span>
-      <span>Sarn reads Path of Exile's <strong>Client.txt</strong> automatically to track your current area, and your clipboard when you press the hotkey. It never reads game memory or game files, and it never sends input to the game.</span>
+      <span>Nyxih reads Path of Exile's <strong>Client.txt</strong> automatically to track your current area, and your clipboard when you press the hotkey. It never reads game memory or game files, and it never sends input to the game.</span>
       ${LINKS.repository ? `<span><a data-action="open-link" data-url="${esc(LINKS.repository)}">Repository</a></span>` : `<span class="faint">Repository not published yet.</span>`}
       ${LINKS.support ? `<span><a data-action="open-link" data-url="${esc(LINKS.support)}">Buy me a coffee</a></span>` : ''}
     </div>`;
@@ -77,7 +78,7 @@ export function render(ctx) {
       <section class="card">
         <div class="card-head"><span class="eyebrow">Appearance</span></div>
         <div class="segmented theme-grid" role="group" aria-label="Window theme" style="margin-top:10px">
-          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Sarn blue</button>
+          <button class="seg" type="button" data-theme="blue" aria-selected="${(settings.ui?.theme || 'blue') === 'blue'}">Nyxih blue</button>
           <button class="seg" type="button" data-theme="brass" aria-selected="${settings.ui?.theme === 'brass'}">Warm brass</button>
           <button class="seg" type="button" data-theme="wraeclast" aria-selected="${settings.ui?.theme === 'wraeclast'}">Wraeclast</button>
           <button class="seg" type="button" data-theme="light" aria-selected="${settings.ui?.theme === 'light'}">Ivory</button>
@@ -120,7 +121,7 @@ export function render(ctx) {
         <div class="row-between" style="margin-top:9px;align-items:flex-start">
           <div style="min-width:0">
             <div>Save folder</div>
-            <div class="muted small library-path-label" id="library-path">${esc(settings.libraryPath || 'Documents\\Sarn')}</div>
+            <div class="muted small library-path-label" id="library-path">${esc(settings.libraryPath || 'Documents\\Nyxih')}</div>
           </div>
           <div class="row" style="flex:none;gap:4px">
             <button class="btn btn-ghost" type="button" id="library-choose">Change…</button>
@@ -177,20 +178,20 @@ export function bind(panel, ctx) {
   };
 
   if (updateUnsubscribe) updateUnsubscribe();
-  updateUnsubscribe = window.sarn.onUpdate(drawUpdate);
+  updateUnsubscribe = window.nyxih.onUpdate(drawUpdate);
   if (updateSnapshot) drawUpdate(updateSnapshot);
-  window.sarn.updateState().then(drawUpdate).catch(() => {});
+  window.nyxih.updateState().then(drawUpdate).catch(() => {});
 
   if (updateButton) {
     updateButton.addEventListener('click', async () => {
       const current = updateSnapshot || {};
       if (current.status === 'downloaded') {
-        await window.sarn.updateInstall();
+        await window.nyxih.updateInstall();
         return;
       }
       if (current.status === 'available') {
         try {
-          drawUpdate(await window.sarn.updateDownload());
+          drawUpdate(await window.nyxih.updateDownload());
         } catch (error) {
           drawUpdate({ ...current, status: 'error', message: error.message });
         }
@@ -198,7 +199,7 @@ export function bind(panel, ctx) {
       }
       if (current.status === 'checking' || current.status === 'downloading') return;
       try {
-        drawUpdate(await window.sarn.updateCheck());
+        drawUpdate(await window.nyxih.updateCheck());
       } catch (error) {
         drawUpdate({ ...current, status: 'error', message: error.message });
       }
@@ -245,9 +246,9 @@ export function bind(panel, ctx) {
   const libraryChoose = panel.querySelector('#library-choose');
   const libraryDefault = panel.querySelector('#library-default');
   const paintLibraryPath = async () => {
-    if (!libraryPath || !window.sarn.libraryRoot) return;
+    if (!libraryPath || !window.nyxih.libraryRoot) return;
     try {
-      const current = await window.sarn.libraryRoot();
+      const current = await window.nyxih.libraryRoot();
       if (current && current.path) libraryPath.textContent = current.path;
     } catch {
       /* leave the placeholder */
@@ -257,7 +258,7 @@ export function bind(panel, ctx) {
   if (libraryChoose) {
     libraryChoose.addEventListener('click', async () => {
       try {
-        const chosen = await window.sarn.libraryChoose();
+        const chosen = await window.nyxih.libraryChoose();
         if (!chosen || !chosen.ok) return;
         await paintLibraryPath();
       } catch (error) {

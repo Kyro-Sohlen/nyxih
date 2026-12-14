@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { DatabaseSync } = require('node:sqlite');
-const db = new DatabaseSync(new URL('../data/poe1/db/sarn-poe1.sqlite', import.meta.url), { readOnly: true });
+const db = new DatabaseSync(new URL('../data/poe1/db/nyxih-poe1.sqlite', import.meta.url), { readOnly: true });
 const count = (sql) => db.prepare(sql).get().n;
 
 test.after(() => db.close());

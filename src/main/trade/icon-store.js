@@ -15,7 +15,7 @@ const https = require('node:https');
 
 const REMOTE = 'https://web.poecdn.com';
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
-const USER_AGENT = 'Sarn price checker (+https://github.com/Kyro-Sohlen/sarn)';
+const USER_AGENT = 'Nyxih price checker (+https://github.com/Kyro-Sohlen/nyxih)';
 
 const manifests = new Map();
 const inFlight = new Set();
@@ -81,7 +81,7 @@ function isCached(cacheDir, key) {
 }
 
 function localUrl(key) {
-  return `sarn-icon://icons/${encodeURIComponent(key)}.png`;
+  return `nyxih-icon://icons/${encodeURIComponent(key)}.png`;
 }
 
 function download(url, destination) {

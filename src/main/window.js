@@ -28,7 +28,7 @@ let overlayAttached = false;
 function nativeWindow(options) {
   // Game ownership, not WS_EX_TOPMOST, keeps native panels above the game.
   const win = new BrowserWindow({ ...options, alwaysOnTop: false });
-  win.__sarnGameWindow = true;
+  win.__nyxihGameWindow = true;
   return win;
 }
 
@@ -96,7 +96,7 @@ function placeOnDisplay({ x, y, width, height, fallback }) {
   const savedDisplay = screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) });
   if (savedDisplay.id !== cursorDisplay.id) {
     // Old coordinates from another monitor must not throw the panel across the
-    // desktop. Treat them as a hint only; the Sarn window follows the game/cursor.
+    // desktop. Treat them as a hint only; the Nyxih window follows the game/cursor.
     const area = cursorDisplay.workArea;
     return {
       x: Math.round(area.x + (fallback ? fallback(area).x : (area.width - width) / 2)),
@@ -168,7 +168,7 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     skipTaskbar: true,
     alwaysOnTop: false,
     show: false,
-    title: 'Sarn — Companion',
+    title: 'Nyxih — Companion',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -246,7 +246,7 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     // WS_EX_NOACTIVATE: clicking the lens must not pull focus away from the game.
     focusable: false,
     show: false,
-    title: 'Sarn',
+    title: 'Nyxih',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -307,7 +307,7 @@ function createGuideToggleWindow({ preloadPath, bounds }) {
     alwaysOnTop: false,
     focusable: false,
     show: false,
-    title: 'Sarn Guide Toggle',
+    title: 'Nyxih Guide Toggle',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
@@ -385,7 +385,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     alwaysOnTop: false,
     focusable: true,
     show: false,
-    title: 'Sarn — Tasks',
+    title: 'Nyxih — Tasks',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(panel.getNativeWindowHandle());
@@ -408,7 +408,7 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
   return panel;
 }
 
-/* ---------------- Sarn Mini timer ---------------- */
+/* ---------------- Nyxih Mini timer ---------------- */
 
 const MINI_TIMER = { width: 238, height: 132 };
 
@@ -451,7 +451,7 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     alwaysOnTop: false,
     focusable: false,
     show: false,
-    title: 'Sarn — Timer',
+    title: 'Nyxih — Timer',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -497,7 +497,7 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
     maximizable: true,
     fullscreenable: false,
     show: false,
-    title: 'Sarn — Note',
+    title: 'Nyxih — Note',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -546,7 +546,7 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
     skipTaskbar: true,
     alwaysOnTop: false,
     show: false,
-    title: 'Sarn — Price check',
+    title: 'Nyxih — Price check',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -610,7 +610,7 @@ function createRegexPaletteWindow({ preloadPath, settings = {}, onBoundsChange =
     skipTaskbar: true,
     alwaysOnTop: false,
     show: false,
-    title: 'Sarn — Regex',
+    title: 'Nyxih — Regex',
     webPreferences: webPreferences(preloadPath)
   });
   disableWindowAnimations(win.getNativeWindowHandle());
@@ -720,7 +720,7 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     show: false,
     skipTaskbar: true,
     resizable: true,
-    title: 'Sarn — Trade Search',
+    title: 'Nyxih — Trade Search',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
@@ -762,7 +762,7 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
-    title: 'Sarn — Market Info',
+    title: 'Nyxih — Market Info',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
@@ -803,7 +803,7 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
-    title: 'Sarn — Favourites',
+    title: 'Nyxih — Favourites',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
@@ -844,7 +844,7 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     skipTaskbar: true,
     fullscreenable: false,
     backgroundColor: '#0b0f14',
-    title: 'Sarn — Regex Builder',
+    title: 'Nyxih — Regex Builder',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);
@@ -889,7 +889,7 @@ function createCompareWindow({ preloadPath, settings = {}, onBoundsChange = null
     alwaysOnTop: false,
     skipTaskbar: true,
     fullscreenable: false,
-    title: 'Sarn — Compare',
+    title: 'Nyxih — Compare',
     webPreferences: webPreferences(preloadPath)
   });
   win.setAlwaysOnTop(false);

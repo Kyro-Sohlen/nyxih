@@ -180,7 +180,7 @@ function writeCache(cacheDir, payload, game = 'poe1') {
     fs.mkdirSync(cacheDir, { recursive: true });
     fs.writeFileSync(cachePath(cacheDir, game), JSON.stringify(payload), 'utf8');
   } catch (error) {
-    console.warn('[sarn] could not cache trade stats:', error.message);
+    console.warn('[nyxih] could not cache trade stats:', error.message);
   }
 }
 

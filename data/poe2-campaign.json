@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "game": "poe2",
-  "dataVersion": "1.0-guide-sarn-2",
+  "dataVersion": "1.0-guide-nyxih-2",
   "league": null,
   "verified": true,
   "updated": "2026-12-13",
@@ -13,7 +13,7 @@
     "areaNames": "GGG PoE2 1.0 client build 27312575 (Steam)",
     "verifiedIn1_0": true,
     "acts5And6": "area names verified; no verified 1.0 guidance yet",
-    "wording": "Rewritten and condensed for Sarn; not a verbatim copy of the source guide.",
+    "wording": "Rewritten and condensed for Nyxih; not a verbatim copy of the source guide.",
     "tips": "Guaranteed/hidden campaign rewards cross-checked against Mobalytics (Dec 11, 2026), Maxroll and Game8; 1.0 changes may move some rewards."
   },
   "acts": [

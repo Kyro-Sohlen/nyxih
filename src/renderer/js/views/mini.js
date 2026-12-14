@@ -34,7 +34,7 @@ function categoryOptions(state, selected) {
 }
 
 function command(ctx, action, extra = {}) {
-  return window.sarn
+  return window.nyxih
     .miniCommand({ action, ...extra })
     .then((result) => {
       if (result && result.state) {
@@ -205,14 +205,14 @@ export function bind(panel, ctx) {
     setTimeout(() => {
       const input = panel.querySelector('#mini-run-name');
       if (input) {
-        window.sarn.requestTextFocus?.();
+        window.nyxih.requestTextFocus?.();
         input.focus();
       }
     }, 40);
   });
   panel.querySelector('#mini-start-cancel')?.addEventListener('click', () => {
     ctx.miniDialogOpen = false;
-    window.sarn.releaseTextFocus?.();
+    window.nyxih.releaseTextFocus?.();
     ctx.renderActive?.();
   });
   panel.querySelector('#mini-run-name')?.addEventListener('input', (event) => {
@@ -225,7 +225,7 @@ export function bind(panel, ctx) {
     command(ctx, 'start-new', { name, presetId, panel: panelVisible }).then(() => {
       ctx.miniDialogOpen = false;
       ctx.miniRunDraftName = '';
-      window.sarn.releaseTextFocus?.();
+      window.nyxih.releaseTextFocus?.();
       ctx.renderActive?.();
     });
   };

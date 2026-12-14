@@ -15,7 +15,7 @@ const fixtures = [
   ['Onslaught Brand (rare)', 'quiver-real.txt']
 ];
 
-const cacheDir = `${process.env.APPDATA}\\Sarn\\cache`;
+const cacheDir = `${process.env.APPDATA}\\Nyxih\\cache`;
 const league = process.argv[2] || 'Covens';
 
 for (const [label, file] of fixtures) {

@@ -129,7 +129,7 @@ export function manualItemText(ctx) {
   );
   const nameLine =
     meta.name ||
-    (rarity === 'rare' ? 'Sarn Rare' : rarity === 'magic' ? 'Sarn Magic' : '');
+    (rarity === 'rare' ? 'Nyxih Rare' : rarity === 'magic' ? 'Nyxih Magic' : '');
   const lines = [
     'Item Class: ' + (meta.class || 'Misc'),
     'Rarity: ' + rarity.charAt(0).toUpperCase() + rarity.slice(1),

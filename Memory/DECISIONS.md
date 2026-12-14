@@ -13,16 +13,16 @@ The UI does not infer completion from these guides.
 ## D-045 — Back to the canonical C:\AI\Projects location
 
 The DSH GUI "workspace" is only a navigation grouping; it does not require moving the
-repository. Sarn is back at `C:\AI\Projects\Sarn`, where the canonical C:\AI rules put
+repository. Nyxih is back at `C:\AI\Projects\Nyxih`, where the canonical C:\AI rules put
 standalone apps. 90/90 tests pass after the move back, and the GUI workspace now points
 at that path.
 
 ## D-044 — Project moved into the Deepseek workspace (reverted by D-045)
 
-Sarn now lives at `C:\Deepseek general\projects\sarn`. The repository, `.git`, databases,
-tools and build output moved together; the old `C:\AI\Projects\Sarn` path is gone. The
-installed app and `%APPDATA%\Sarn` are untouched, and 90/90 tests pass from the new path.
-The workspace index points at `projects/sarn/`; release commands now run from there.
+Nyxih now lives at `C:\Deepseek general\projects\nyxih`. The repository, `.git`, databases,
+tools and build output moved together; the old `C:\AI\Projects\Nyxih` path is gone. The
+installed app and `%APPDATA%\Nyxih` are untouched, and 90/90 tests pass from the new path.
+The workspace index points at `projects/nyxih/`; release commands now run from there.
 
 ## D-043 — /passives beats inference for skill points
 
@@ -76,7 +76,7 @@ unpinned at any time and its position is remembered.
 Act detection replays the log's zone sequence and only lets a level band pick between
 same-named zones when there is no sequence at all. Completion assumptions are not inferred
 from level: instead, a "Mark earlier objectives done" button lets a player who installs
-Sarn mid-campaign (or on maps) declare the past done once. "Missed" is scoped to earlier
+Nyxih mid-campaign (or on maps) declare the past done once. "Missed" is scoped to earlier
 areas of the current act, so the Companion never turns into a list of old acts.
 
 ## D-037 — Campaign tracking is log-only, per character, manual ticks
@@ -141,7 +141,7 @@ generic weights.
 
 ## D-030 — The lens is permanent, the panel never steals focus
 
-The lens is the only way back into Sarn, so hiding it was always a trap: restoring it
+The lens is the only way back into Nyxih, so hiding it was always a trap: restoring it
 depended on `showInactive()` resurrecting an always-on-top, `focusable:false` window,
 which fails on real Windows machines. The lens is now never hidden. The panel opens with
 `showInactive()` (and a `setFocusable(false)` fallback) because activating a window over
@@ -151,14 +151,14 @@ a fullscreen-ish game makes Windows drop the game and reveal the taskbar.
 ## D-029 — poe.ninja is the price truth for bulk items
 
 A cheapest listing is often a single-unit bait offer; for currency-like items the
-trade-weighted average from poe.ninja is what people actually mean by "worth". Sarn asks
+trade-weighted average from poe.ninja is what people actually mean by "worth". Nyxih asks
 their documented economy overview first, slices the category for the sibling list, and
 falls back to live bulk-exchange offers only when ninja has no line.
 
 ## D-028 — Icons live in the app, not on the CDN
 
-Every currency/fragment/card icon is downloaded once into `%APPDATA%\Sarn\cache\icons`
-and served through a privileged `sarn-icon://` protocol restricted to that directory.
+Every currency/fragment/card icon is downloaded once into `%APPDATA%\Nyxih\cache\icons`
+and served through a privileged `nyxih-icon://` protocol restricted to that directory.
 Monthly refresh, CDN URL while a download is in flight. The UI works offline and does not
 depend on poecdn availability.
 
@@ -190,7 +190,7 @@ site behaves the same way when rarity is left on Any.
 
 ## D-024 — One stat group, and degrade by halving
 
-`AND/OR/NOT` groups are the fast road to "search is too complex". Every Sarn query is a
+`AND/OR/NOT` groups are the fast road to "search is too complex". Every Nyxih query is a
 single `and` group (audited). If GGG still refuses, the client halves the filter list and
 retries, keeping skills ahead of supports, and reports `reducedFrom`.
 **Cost:** a very specific search silently becomes a broader one — but visibly, via the
@@ -205,7 +205,7 @@ game's `(Tier: 3)` and the site's `(Tier 3)`) and attached to the skill of their
 
 ## D-022 — Rate-limit history is shared with scripts
 
-Every process that loads the trade HTTP module restores `%APPDATA%\Sarn\rate-limit.json`
+Every process that loads the trade HTTP module restores `%APPDATA%\Nyxih\rate-limit.json`
 by default. Verification scripts were starting with an empty budget and bursting into
 1 800 s bans that the app itself would never cause.
 **Cost:** a script can now be blocked by the app's recent activity — which is the point.
@@ -231,7 +231,7 @@ wrong question ("what does this cost?" instead of "what is *mine* worth?").
 Users should not have to press Ctrl+C and then a hotkey. The app now sends one Ctrl+C
 itself, exactly like Awakened, then reads the clipboard once. Only when the game has
 focus, never in a loop, toggleable in Settings, and documented in TOS-NOTES.
-**Cost:** Sarn now synthesises input; that is a real (small) escalation of what the app
+**Cost:** Nyxih now synthesises input; that is a real (small) escalation of what the app
 does and must stay limited to this one keystroke pair.
 
 ## D-018 — Cache trade responses for 300 s
@@ -275,7 +275,7 @@ the server's real numbers from headers, and refuses to start a check when the ne
 legal slot is minutes away. Blocks persist so a restart does not forget a cooldown.
 **Cost:** more code, and a `rate-limit.json` in userData; verified by 11 unit tests.
 
-## D-013 — Public repo at `Kyro-Sohlen/sarn`
+## D-013 — Public repo at `Kyro-Sohlen/nyxih`
 
 Required for the update channel (manifest + releases) and for GPL distribution. Created
 with `gh repo create`, pushed `main`.
@@ -325,7 +325,7 @@ runtime, which is exactly why the check exists). `F5` was rejected as a default 
 
 ## D-006 — Everything writable lives in userData
 
-`%APPDATA%\Sarn\settings.json`, `%APPDATA%\Sarn\data\` for downloaded campaign JSON.
+`%APPDATA%\Nyxih\settings.json`, `%APPDATA%\Nyxih\data\` for downloaded campaign JSON.
 **Why:** Program Files is read-only, and a packaged app runs from inside an asar. Writing "next
 to the exe" would break on the first install.
 
@@ -347,12 +347,12 @@ Major 45 dropped `postinstall`, so the binary arrives on first `require('electro
 must not assume `node_modules/electron/dist` exists after `npm install`.
 Also: `ELECTRON_RUN_AS_NODE` must be unset in this environment or the app starts as Node.
 
-## D-002 — Project lives in `C:\AI\Projects\Sarn`
+## D-002 — Project lives in `C:\AI\Projects\Nyxih`
 
 Per the canonical router (`C:\AI\AI_Memory\ROOT_ROUTER.md`), standalone apps belong in
 `C:\AI\Projects\`. Registered in `PROJECT_INDEX.md`.
 
-## D-001 — Name: Sarn
+## D-001 — Name: Nyxih
 
 Short, one syllable, no homophone, PoE-native (Act 3 city), no software collision found.
 Alternatives rejected: ExileLens (taken, same niche), Oriath (taken, price checker), Sextant

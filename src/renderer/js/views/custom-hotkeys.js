@@ -53,7 +53,7 @@ export function render(ctx) {
           <button class="btn btn-brass" type="button" id="custom-add">Add</button>
         </div>
         <p class="muted small" style="margin:8px 0 0">
-          The command is sent through the game chat. Sarn temporarily uses the clipboard,
+          The command is sent through the game chat. Nyxih temporarily uses the clipboard,
           then restores whatever was there before.
         </p>
       </section>

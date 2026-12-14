@@ -25,10 +25,10 @@
   padding: 0;
   border-radius: 50%;
   -webkit-app-region: no-drag;
-  border: 1px solid rgba(198, 174, 132, 0.8);
+  border: 1px solid rgba(150, 215, 205, 0.55);
   background:
-    radial-gradient(120% 120% at 30% 18%, rgba(255, 255, 255, 0.14), transparent 55%),
-    radial-gradient(140% 140% at 50% 120%, #33291a, #100e0a 72%);
+    radial-gradient(120% 120% at 30% 18%, rgba(255, 255, 255, 0.12), transparent 55%),
+    radial-gradient(140% 140% at 50% 120%, #1a262b, #0b1012 72%);
   /* Only inset shadows: an outer glow is clipped by the 56×56 window and shows up
      as a rectangular halo around the circle. */
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -38,10 +38,10 @@
 }
 
 .lens:hover {
-  border-color: #f0d9a6;
+  border-color: #a7ead9;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 0 1px rgba(198, 174, 132, 0.35);
+    inset 0 0 0 1px rgba(150, 220, 205, 0.3);
 }
 
 .lens:active {
@@ -49,23 +49,21 @@
 }
 
 .lens-mark {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 600;
-  color: #f2dcae;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
   display: block;
-  line-height: 1;
-  transform: translateY(-1px);
-  text-shadow: 0 1px 8px rgba(178, 150, 104, 0.55);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
 }
 
 .lens.is-open {
-  border-color: var(--brass);
-  box-shadow: 0 0 0 1px rgba(178, 150, 104, 0.4), 0 8px 26px rgba(178, 150, 104, 0.35);
+  border-color: #8fdcc9;
+  box-shadow: 0 0 0 1px rgba(143, 220, 201, 0.35), 0 8px 26px rgba(80, 180, 160, 0.28);
 }
 
 .lens.is-open .lens-mark {
-  color: #fff4dc;
+  filter: drop-shadow(0 0 6px rgba(130, 225, 200, 0.45));
 }
 
 /* ---------- price popup ---------- */
@@ -527,7 +525,7 @@
   appearance: textfield;
 }
 
-/* Sarn Mini */
+/* Nyxih Mini */
 .mini-clock {
   margin-top: 10px;
   color: var(--text);

@@ -7,7 +7,7 @@
 | M0-01 | Electron scaffold, package.json, folder structure | done | `npm start` |
 | M0-02 | Frameless transparent always-on-top window, no focus steal | done | smoke capture 420×780 |
 | M0-03 | Rail navigation + three views | done | captures of feed/price/settings |
-| M0-04 | Settings store in userData, atomic write, validation | done | `%APPDATA%\Sarn\settings.json` |
+| M0-04 | Settings store in userData, atomic write, validation | done | `%APPDATA%\Nyxih\settings.json` |
 | M0-05 | Global hotkeys + conflict reporting | done | conflict on `Ctrl+Shift+S` reported, then resolved |
 | M0-06 | Click-through toggle + `Esc` escape | done | click-through capture + status bar text |
 | M0-07 | Client.txt tail read, per-game zone detection | done | `Lioneye's Watch` (PoE 1), `The Manor Ramparts` (PoE 2) |
@@ -19,12 +19,12 @@
 
 | ID | Task | Status | Verified by |
 | --- | --- | --- | --- |
-| W-01 | Always-visible lens window (56×56, draggable rim) | done | smoke capture `sarn-icon.png` |
+| W-01 | Always-visible lens window (56×56, draggable rim) | done | smoke capture `nyxih-icon.png` |
 | W-02 | Lens never steals game focus (`focusable: false`) | done | window deactivated at creation; **physical click untested** |
 | W-03 | Companion hidden at start, toggled by lens/hotkey | done | smoke `showCompanion()` + captures |
 | W-04 | Position/size memory per display | done | settings written on `moved`/`resized` |
-| W-05 | Price popup at cursor, closes on blur/Esc | done | smoke capture `sarn-price*.png` |
-| W-06 | Repo, manifest, release workflow | done | https://github.com/Kyro-Sohlen/sarn |
+| W-05 | Price popup at cursor, closes on blur/Esc | done | smoke capture `nyxih-price*.png` |
+| W-06 | Repo, manifest, release workflow | done | https://github.com/Kyro-Sohlen/nyxih |
 | W-07 | `npm run dist` produces portable + setup | done | see `dist/` after build |
 
 ## M5 — distribution — partly done
@@ -54,7 +54,7 @@
 | M3-10 | Gems | done | name + exact level (min for max-level), quality min, corrupted; live-verified |
 | M3-10b | Maps | done | category + tier + blight flags; name for uniques, type for fixed bases |
 | M3-10c | Currency / oils / fossils / essences / cards | done | poe.ninja average first, live bulk offers fallback |
-| M3-16 | Local icon store + `sarn-icon://` | done | 635 PNGs, 3.6 MB, monthly refresh |
+| M3-16 | Local icon store + `nyxih-icon://` | done | 635 PNGs, 3.6 MB, monthly refresh |
 | M3-17 | Bulk popup layout | done | price in the item card, sibling list with icons and coins |
 | M3-18 | Pinned item + filters, scrolling listings | done | item and filters stay, listings scroll |
 | M3-11 | Mercenary warrants: skills + supports as presence filters | done | 6 skills + 13 supports parse from a real sample; supports grouped by skill |

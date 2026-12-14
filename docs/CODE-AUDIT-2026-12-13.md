@@ -1,4 +1,4 @@
-# Sarn source audit — 2026-12-13
+# Nyxih source audit — 2026-12-13
 
 Scope: `resources/app` main process, preload/IPC, renderer JS/HTML/CSS, data
 manifests/schema, build scripts, packaging and docs. Read-only audits were run in
@@ -66,7 +66,7 @@ Verification after fixes:
 
 High / packaging:
 - `package.json` has no devDependencies/scripts/lockfile and the tree cannot be
-  built without borrowing `esbuild` from `Sarn-clean`. Restore a reproducible
+  built without borrowing `esbuild` from `Nyxih-clean`. Restore a reproducible
   `start` / `smoke` / `build:overlay` / `dist` pipeline or stop shipping source.
 - PoE2 data claims pre-1.0 while docs claim 1.0; `modifier_trade_stats` and
   `trade_stat_texts` are empty, and manifest/dataset/table counts disagree.

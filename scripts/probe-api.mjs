@@ -9,7 +9,7 @@
  * Usage: node scripts/probe-api.mjs
  */
 
-const UA = 'Sarn/0.1.0 (PoE1 trade overlay; contact: local)';
+const UA = 'Nyxih/0.1.0 (PoE1 trade overlay; contact: local)';
 const HEADERS = { 'User-Agent': UA, Accept: 'application/json' };
 const BASE = 'https://www.pathofexile.com';
 

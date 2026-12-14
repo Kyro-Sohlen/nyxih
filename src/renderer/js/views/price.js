@@ -841,7 +841,7 @@ export function render(ctx) {
     const reasons = {
       'not-an-item': 'That clipboard text is not an item. Hover an item in game and press the hotkey again.',
       'no-mods': 'That item has no mods to compare — nothing to search for.',
-      'unsupported-kind': 'That item kind has no trade market Sarn can read.',
+      'unsupported-kind': 'That item kind has no trade market Nyxih can read.',
       'unsupported-base': 'GGG has no trade category for this item type, so there is nothing to search.',
       'unknown-item': result.message || 'GGG does not know this item — it may be untradeable or renamed.',
       'rate-limited': result.message || 'GGG rate limit reached. Wait a bit and try again.',
@@ -1259,7 +1259,7 @@ export function bind(panel, ctx) {
       button.disabled = true;
       if (label) label.textContent = 'Opening…';
       try {
-        const result = await window.sarn.listingUrl({
+        const result = await window.nyxih.listingUrl({
           listing: {
             baseType: listing.baseType,
             typeLine: listing.typeLine,
@@ -1271,7 +1271,7 @@ export function bind(panel, ctx) {
           league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined
         });
         if (result?.ok && result.url) {
-          await window.sarn.openExternal(result.url);
+          await window.nyxih.openExternal(result.url);
         } else if (label) {
           label.textContent = result?.message || 'No trade result';
         }

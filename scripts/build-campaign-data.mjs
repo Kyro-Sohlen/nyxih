@@ -554,7 +554,7 @@ const data = {
   notes:
     'Zone route and steps parsed from Exile Companion act walkthroughs (data/poe1-act-steps.json). ' +
     'Zone names canonicalised against the Path of Exile wiki act zone lists; trials from the wiki ' +
-    'Trial of Ascendancy page. Overridable from %APPDATA%/Sarn/data/poe1-campaign.json.',
+    'Trial of Ascendancy page. Overridable from %APPDATA%/Nyxih/data/poe1-campaign.json.',
   labs: [
     { id: 'normal', name: 'Normal Labyrinth', trials: 6, requires: [] },
     { id: 'cruel', name: 'Cruel Labyrinth', trials: 3, requires: ['normal'] },

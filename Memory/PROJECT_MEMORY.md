@@ -10,7 +10,7 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
 - `ELECTRON_RUN_AS_NODE=1` is set in this machine's shell environment. It makes `electron.exe`
   behave like plain Node and the app silently fails to open a window. **Always unset it** before
   launching: `$env:ELECTRON_RUN_AS_NODE = $null`.
-- App userData: `C:\Users\Kyro\AppData\Roaming\Sarn\settings.json`.
+- App userData: `C:\Users\Kyro\AppData\Roaming\Nyxih\settings.json`.
 
 ## Installs on this machine (probed, verified)
 
@@ -44,7 +44,7 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
 
 ## Trade session
 
-- Optional `POESESSID`, stored encrypted by `trade/session.js` → `%APPDATA%\Sarn\trade-session.bin`
+- Optional `POESESSID`, stored encrypted by `trade/session.js` → `%APPDATA%\Nyxih\trade-session.bin`
   (DPAPI, mode 0600). Electron 45 deprecates the sync `safeStorage` calls; use
   `isAsyncEncryptionAvailable` / `encryptStringAsync` / `decryptStringAsync`.
 - The cookie is attached only for host `www.pathofexile.com`, and only after an explicit save.
@@ -113,7 +113,7 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
 
 ## Repo
 
-- **https://github.com/Kyro-Sohlen/sarn** — public, GPL-3.0, default branch `main`.
+- **https://github.com/Kyro-Sohlen/nyxih** — public, GPL-3.0, default branch `main`.
 - Created 2026-12-07 with `gh repo create` (account `Kyro-Sohlen`, authenticated in `gh`).
 - `version.json` at the root is the update manifest; `data/*.json` are fetched raw from
   `main`. Renaming the repo or the branch breaks every user's update path.
@@ -123,7 +123,7 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
 ## Trade API (measured 2026-12-07, see `Documentation/TRADE-API.md`)
 
 - League ids are not display names; current softcore league is `Covens`.
-- Stats: 2.15 MB, 18,680 entries — cache in `%APPDATA%\Sarn\cache\trade-stats-poe1.json`.
+- Stats: 2.15 MB, 18,680 entries — cache in `%APPDATA%\Nyxih\cache\trade-stats-poe1.json`.
 - Search limit `5:10:60,15:60:300,30:300:1800,600:21600:3600`; fetch `12:4:10,…`
   (12 per 4 seconds — ever). A 429 came back with `Retry-After: 1800`.
 - Rate limits are per IP and shared with the user's browser. Never probe in bursts.
@@ -143,12 +143,12 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
   the client halves and retries, UI shows `reduced`.
 - **Leagues**: `/data/leagues` returns 24 rows for 8 leagues (pc/xbox/sony); filter to pc
   and de-dupe.
-- **Limiter**: history is shared with scripts via `%APPDATA%\Sarn\rate-limit.json`;
+- **Limiter**: history is shared with scripts via `%APPDATA%\Nyxih\rate-limit.json`;
   long bans were caused by scripts starting with an empty budget.
 
 ## Product
 
-- Name: **Sarn** (Welsh for causeway). Backronym for the About screen: Stats · Acts · Rates · Notes.
+- Name: **Nyxih** (renamed from Sarn in 0.97.0). The old name was Welsh for causeway and the old backronym was Stats · Acts · Rates · Notes.
 - Chosen over ExileLens (existing PoE 2 tool), Oriath (existing price checker), Sextant, Waypoint.
 - Window 420×780, right-docked, remembers bounds. Interactive on start (not click-through).
 
@@ -175,4 +175,5 @@ Facts worth not rediscovering. Update in place; do not let this become a diary.
   always-on-top `focusable:false` window may not come back via `showInactive()`; `show()`
   activates and reveals the taskbar over a game; `setFocusable(false)` + `show()` displays
   without activation.
-- **Icons**: 635 PNGs, 3.6 MB, downloaded 3 at a time; served via `sarn-icon://`.
+- **Icons**: 635 PNGs, 3.6 MB, downloaded 3 at a time; served via `nyxih-icon://`.
+

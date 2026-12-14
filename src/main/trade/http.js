@@ -56,7 +56,7 @@ function electronNet() {
   }
 }
 
-const USER_AGENT = 'Sarn/0.3.0 (PoE1 trade overlay; contact: local)';
+const USER_AGENT = 'Nyxih/0.3.0 (PoE1 trade overlay; contact: local)';
 const TIMEOUT_MS = 20_000;
 const MAX_REDIRECTS = 3;
 
@@ -66,7 +66,7 @@ const MAX_SLEEP_MS = 90_000;
 const limiter = new RateLimiter({ floorMs: 400, safetyMs: 300 });
 
 let statePath = process.env.APPDATA
-  ? path.join(process.env.APPDATA, 'Sarn', 'rate-limit.json')
+  ? path.join(process.env.APPDATA, 'Nyxih', 'rate-limit.json')
   : null;
 let chain = Promise.resolve();
 const lastRates = new Map();
@@ -97,7 +97,7 @@ function configure({ stateFile } = {}) {
   // a clean slate and bursts straight into GGG's long bans.
   statePath =
     stateFile ||
-    (process.env.APPDATA ? path.join(process.env.APPDATA, 'Sarn', 'rate-limit.json') : null);
+    (process.env.APPDATA ? path.join(process.env.APPDATA, 'Nyxih', 'rate-limit.json') : null);
   if (!statePath) return;
   try {
     const saved = JSON.parse(fs.readFileSync(statePath, 'utf8'));

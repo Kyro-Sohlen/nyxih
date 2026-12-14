@@ -3,7 +3,7 @@ param([string]$Name = 'PathOfExile*')
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnFocus {
+public class NyxihFocus {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -24,20 +24,20 @@ if (-not $p) {
 }
 
 $handle = $p.MainWindowHandle
-[void][SarnFocus]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
-[void][SarnFocus]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
-[void][SarnFocus]::ShowWindow($handle, 9)
+[void][NyxihFocus]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
+[void][NyxihFocus]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+[void][NyxihFocus]::ShowWindow($handle, 9)
 
-$foreground = [SarnFocus]::GetForegroundWindow()
+$foreground = [NyxihFocus]::GetForegroundWindow()
 $foregroundPid = [uint32]0
-$foregroundThread = [SarnFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
-$currentThread = [SarnFocus]::GetCurrentThreadId()
-[void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
-[void][SarnFocus]::SetForegroundWindow($handle)
-[void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
+$foregroundThread = [NyxihFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
+$currentThread = [NyxihFocus]::GetCurrentThreadId()
+[void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
+[void][NyxihFocus]::SetForegroundWindow($handle)
+[void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
 
 Start-Sleep -Milliseconds 180
-if ([SarnFocus]::GetForegroundWindow() -eq $handle) {
+if ([NyxihFocus]::GetForegroundWindow() -eq $handle) {
   'ok'
 } else {
   'no'

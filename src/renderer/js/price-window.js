@@ -46,7 +46,7 @@ const ctx = {
   manualReturn: false,
   manual: null,
   toast,
-  openExternal: (url) => window.sarn.openExternal(url),
+  openExternal: (url) => window.nyxih.openExternal(url),
   priceCheck,
   searchNow,
   widen,
@@ -95,7 +95,7 @@ function signalPriceReady() {
   requestAnimationFrame(() => {
     setTimeout(() => {
       try {
-        window.sarn.priceReady();
+        window.nyxih.priceReady();
       } catch {
         /* older preload */
       }
@@ -212,7 +212,7 @@ function requestFit() {
           }, 0);
         if (!content) return;
         const height = Math.ceil((header ? header.offsetHeight : 0) + content + 18);
-        window.sarn.fitPrice(height, ctx.manualFallback === true);
+        window.nyxih.fitPrice(height, ctx.manualFallback === true);
         return;
       }
 
@@ -246,7 +246,7 @@ function requestFit() {
       const height = Math.ceil(
         (header ? header.offsetHeight : 0) + content + (footer ? footer.offsetHeight : 0) + 16
       );
-      window.sarn.fitPrice(height, false);
+      window.nyxih.fitPrice(height, false);
     } catch {
       /* resizing is cosmetic */
     }
@@ -302,7 +302,7 @@ async function editManual() {
   };
   if (manual.item.base && (!manual.item.class || /^misc$/i.test(manual.item.class))) {
     try {
-      const response = await window.sarn.manualBases({ query: manual.item.base });
+      const response = await window.nyxih.manualBases({ query: manual.item.base });
       const match =
         response &&
         response.ok &&
@@ -422,9 +422,9 @@ async function manualSearch() {
   setManualSearchBusy(true);
   try {
     const [uniqueResponse, baseResponse, gemResponse] = await Promise.all([
-      window.sarn.manualSearch({ query }).catch((error) => ({ ok: false, message: error.message })),
-      window.sarn.manualBases({ query }).catch((error) => ({ ok: false, message: error.message })),
-      window.sarn.manualGems({ query }).catch((error) => ({ ok: false, message: error.message }))
+      window.nyxih.manualSearch({ query }).catch((error) => ({ ok: false, message: error.message })),
+      window.nyxih.manualBases({ query }).catch((error) => ({ ok: false, message: error.message })),
+      window.nyxih.manualGems({ query }).catch((error) => ({ ok: false, message: error.message }))
     ]);
     if (seq !== ctx.manual.searchSeq) return;
     const uniques = uniqueResponse && uniqueResponse.ok
@@ -464,7 +464,7 @@ async function manualPick(id) {
   }
   ctx.manual.error = '';
   try {
-    const response = await window.sarn.manualUnique({ id });
+    const response = await window.nyxih.manualUnique({ id });
     if (!response || !response.ok) {
       ctx.manual.error = (response && response.message) || 'Could not load that unique.';
       draw();
@@ -576,7 +576,7 @@ async function manualModSearch() {
   if (input) ctx.manual.modQuery = input.value;
   const seq = ++ctx.manual.modSearchSeq;
   try {
-    const response = await window.sarn.manualMods({ query: ctx.manual.modQuery || '' });
+    const response = await window.nyxih.manualMods({ query: ctx.manual.modQuery || '' });
     if (seq !== ctx.manual.modSearchSeq) return;
     ctx.manual.modResults = response && response.ok ? response.items || [] : [];
     if (response && !response.ok) ctx.manual.error = response.message || 'Could not load modifiers.';
@@ -634,7 +634,7 @@ async function manualCorruptionSearch() {
   if (input) ctx.manual.corruptionQuery = input.value;
   const seq = ++ctx.manual.corruptionSearchSeq;
   try {
-    const response = await window.sarn.manualCorruptions({ query: ctx.manual.corruptionQuery || '' });
+    const response = await window.nyxih.manualCorruptions({ query: ctx.manual.corruptionQuery || '' });
     if (seq !== ctx.manual.corruptionSearchSeq) return;
     ctx.manual.corruptionResults = response && response.ok ? response.items || [] : [];
     if (response && !response.ok) ctx.manual.error = response.message || 'Could not load corrupted implicits.';
@@ -714,7 +714,7 @@ async function manualUse() {
   }
   try {
     const result = await Promise.race([
-      window.sarn.priceCheck({
+      window.nyxih.priceCheck({
       requestId: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       previewOnly: true,
       itemText: text,
@@ -776,7 +776,7 @@ function currentLeague() {
 
 async function openLeagueMenu() {
   if (!leagueListPromise) {
-    leagueListPromise = window.sarn.getLeagues().catch(() => []);
+    leagueListPromise = window.nyxih.getLeagues().catch(() => []);
   }
   const response = await leagueListPromise;
   const leagues = Array.isArray(response)
@@ -872,7 +872,7 @@ function markDirty() {
 
 async function waitForBudget() {
   try {
-    const cooldown = await window.sarn.tradeCooldown();
+    const cooldown = await window.nyxih.tradeCooldown();
     const wait = Math.max(cooldown.search || 0, cooldown.fetch || 0);
     if (wait <= 250) return;
 
@@ -908,7 +908,7 @@ async function runCheck({ force = false } = {}) {
     const requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     ctx.requestId = requestId;
     const result = await Promise.race([
-      window.sarn.priceCheck({
+      window.nyxih.priceCheck({
         requestId,
         enabledIds: ctx.enabledIds,
         widenLevel: ctx.widenLevel || 0,
@@ -1185,13 +1185,13 @@ function toggleListing(id) {
 }
 
 function close() {
-  window.sarn.closePrice();
+  window.nyxih.closePrice();
 }
 
 document.getElementById('btn-close').addEventListener('click', close);
 
 document.getElementById('btn-open-trade').addEventListener('click', () => {
-  if (ctx.trade && ctx.trade.url) window.sarn.openExternal(ctx.trade.url);
+  if (ctx.trade && ctx.trade.url) window.nyxih.openExternal(ctx.trade.url);
 });
 
 document.getElementById('btn-widen').addEventListener('click', () => widen());
@@ -1207,10 +1207,10 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('error', (event) => {
-  window.sarn.reportError({ type: 'price-window', message: event.message, stack: event.error && event.error.stack });
+  window.nyxih.reportError({ type: 'price-window', message: event.message, stack: event.error && event.error.stack });
 });
 
-window.sarn.onPriceParsed((preview) => {
+window.nyxih.onPriceParsed((preview) => {
   if (!preview || !preview.ok || preview.requestId !== ctx.requestId) return;
   ctx.trade = preview;
   ctx.tradeStatus = 'idle';
@@ -1218,7 +1218,7 @@ window.sarn.onPriceParsed((preview) => {
   draw();
 });
 
-window.sarn.onPriceBegin((payload) => {
+window.nyxih.onPriceBegin((payload) => {
   if (payload && payload.pending) {
     ctx.trade = null;
     ctx.tradeStatus = 'loading';
@@ -1279,7 +1279,7 @@ window.sarn.onPriceBegin((payload) => {
   // Tell the main process the first frame is painted so it can show the window
   // already filled — avoids the empty flash when it appears.
   signalPriceReady();
-});window.sarn.onState((state) => {
+});window.nyxih.onState((state) => {
   const previousGame = ctx.state && ctx.state.settings && ctx.state.settings.gameProfile;
   const nextGame = state && state.settings && state.settings.gameProfile;
   if (previousGame && nextGame && previousGame !== nextGame) {
@@ -1296,7 +1296,7 @@ window.sarn.onPriceBegin((payload) => {
   draw();
 });
 
-window.sarn.onPriceReset?.(() => {
+window.nyxih.onPriceReset?.(() => {
   // The popup is closing; release the parsed item and listing objects. The next
   // price check rebuilds everything from its begin event.
   ctx.trade = null;
@@ -1304,12 +1304,12 @@ window.sarn.onPriceReset?.(() => {
   ctx.openListings.clear();
 });
 
-window.sarn
+window.nyxih
   .getState()
   .then((state) => {
     ctx.state = state;
     draw();
   })
   .catch((error) => {
-    window.sarn.reportError({ type: 'price-window-boot', message: error.message });
+    window.nyxih.reportError({ type: 'price-window-boot', message: error.message });
   });

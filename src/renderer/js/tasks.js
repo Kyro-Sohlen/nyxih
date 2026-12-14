@@ -24,7 +24,7 @@ function fit() {
     const listHeight = listEl ? listEl.scrollHeight : 0;
     // The shell is height:100%, so shell.scrollHeight is just the current
     // window height. Measure the header + natural list height instead.
-    window.sarn.fitTasks(Math.ceil(headHeight + listHeight + 44));
+    window.nyxih.fitTasks(Math.ceil(headHeight + listHeight + 44));
   };
   // First paint can report a clipped list (the surface is still at its old
   // height). Re-measure after the surface resize has settled.
@@ -145,35 +145,35 @@ function render() {
 }
 
 document.querySelector('[data-action="minimize"]').addEventListener('click', () => {
-  window.sarn.tasksUnpin();
+  window.nyxih.tasksUnpin();
 });
 
 document.getElementById('tasks-list').addEventListener('click', async (event) => {
   const dismiss = event.target.closest('[data-dismiss-zone]');
   if (dismiss) {
     event.stopPropagation();
-    state = (await window.sarn.campaignDismissReminder(dismiss.dataset.dismissZone)) || state;
+    state = (await window.nyxih.campaignDismissReminder(dismiss.dataset.dismissZone)) || state;
     render();
     return;
   }
   const button = event.target.closest('[data-task-id]');
   if (!button) return;
   event.stopPropagation();
-  state = (await window.sarn.campaignToggle({ objectiveId: button.dataset.taskId, done: true })) || state;
+  state = (await window.nyxih.campaignToggle({ objectiveId: button.dataset.taskId, done: true })) || state;
   render();
 });
 
 document.getElementById('tasks-shell').addEventListener('dblclick', (event) => {
   if (event.target.closest('button')) return;
-  window.sarn.tasksExpand();
+  window.nyxih.tasksExpand();
 });
 
-window.sarn.onCampaign((next) => {
+window.nyxih.onCampaign((next) => {
   state = next;
   render();
 });
 
-window.sarn
+window.nyxih
   .campaignState()
   .then((next) => {
     state = next;

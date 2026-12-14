@@ -4,7 +4,7 @@
  * Campaign data loader.
  *
  * Two layers, always in this order:
- *   1. %APPDATA%/Sarn/data/<file>   — downloaded by the updater (M5), wins
+ *   1. %APPDATA%/Nyxih/data/<file>   — downloaded by the updater (M5), wins
  *   2. <app>/data/<file>            — bundled with the build, fallback
  *
  * League updates therefore mean swapping one JSON file in userData, never

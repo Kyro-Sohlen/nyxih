@@ -10,7 +10,7 @@
  *   x-rate-limit-account: 15:10:60,...
  *
  * A request counts against every scope at once, so the limiter keeps one bucket per
- * (policy, rule) and waits for the strictest one. Sarn uses the shared IP scope.
+ * (policy, rule) and waits for the strictest one. Nyxih uses the shared IP scope.
  *
  * Pure logic, injectable clock — no I/O, no Electron.
  */

@@ -9,7 +9,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const meta = { source: REPO, downloaded: new Date().toISOString(), files: [] };
 for (const file of FILES) {
   const url = `https://raw.githubusercontent.com/${REPO}/master/data/${file}`;
-  const response = await fetch(url, { headers: { 'User-Agent': 'Sarn data build' } });
+  const response = await fetch(url, { headers: { 'User-Agent': 'Nyxih data build' } });
   if (!response.ok) {
     console.log('skip', file, response.status);
     continue;
@@ -20,7 +20,7 @@ for (const file of FILES) {
   console.log('saved', file, body.length);
 }
 const version = await fetch(`https://raw.githubusercontent.com/${REPO}/master/exported-version.txt`, {
-  headers: { 'User-Agent': 'Sarn data build' }
+  headers: { 'User-Agent': 'Nyxih data build' }
 });
 if (version.ok) meta.gameVersion = (await version.text()).trim();
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');

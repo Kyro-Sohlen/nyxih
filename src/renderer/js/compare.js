@@ -199,19 +199,19 @@ document.getElementById('compare-swap').addEventListener('click', () => {
   [state.left, state.right] = [state.right, state.left];
   render();
 });
-document.getElementById('compare-close').addEventListener('click', () => window.sarn.compareClose());
+document.getElementById('compare-close').addEventListener('click', () => window.nyxih.compareClose());
 document.getElementById('compare-clear').addEventListener('click', () => {
   state.left = null;
   state.right = null;
   render();
 });
-window.sarn.onCompareReset?.(() => {
+window.nyxih.onCompareReset?.(() => {
   state.left = null;
   state.right = null;
   setHint(DEFAULT_HINT);
   render();
 });
-window.sarn.onCompareItem?.((payload) => {
+window.nyxih.onCompareItem?.((payload) => {
   if (!payload?.item) return;
   setHint(DEFAULT_HINT);
   if (state.left && state.right) {
@@ -222,11 +222,11 @@ window.sarn.onCompareItem?.((payload) => {
   else if (!state.right) state.right = payload.item;
   render();
 });
-window.sarn.onCompareError?.((payload) => {
+window.nyxih.onCompareError?.((payload) => {
   if (payload?.message) setHint(payload.message);
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') window.sarn.compareClose();
+  if (event.key === 'Escape') window.nyxih.compareClose();
 });
 window.addEventListener('resize', render);
 

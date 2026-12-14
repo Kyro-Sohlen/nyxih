@@ -1,8 +1,8 @@
-# Sarn handoff
+# Nyxih handoff
 
 **Updated:** 2026-12-11
-**Feature spec:** `docs/FEATURES.md` — read this first; it is the durable list of what Sarn does and does not do.
-**Repo:** `C:\AI\Projects\Sarn`
+**Feature spec:** `docs/FEATURES.md` — read this first; it is the durable list of what Nyxih does and does not do.
+**Repo:** `C:\AI\Projects\Nyxih`
 **Installed build:** 0.80.47
 **Status:** active; release published.
 
@@ -20,7 +20,7 @@
 - Corruption defaults: corrupted item -> Yes, uncorrupted -> Any, non-corrupted
   checkbox -> No.
 - Multi-implicit base counts and tier-null auto-selection are fixed.
-- Notes/regex default to Documents\Sarn, configurable in Settings.
+- Notes/regex default to Documents\Nyxih, configurable in Settings.
 
 ## Open items
 
@@ -31,10 +31,10 @@
   the live 1.0 game and update areas/rewards where they differ.
 - `npm run validate:data` still reports pre-existing campaign JSON errors
   (`act9`/`act10` arrays); unrelated to the PoE2 work.
-- Trade API 502s were GGG maintenance; Sarn retries transient 502/503.
+- Trade API 502s were GGG maintenance; Nyxih retries transient 502/503.
 
 ## Workspace note
 
-The DSH **Sarn** workspace points at `C:\AI\Projects\Sarn`. This handoff exists so
-a fresh Sarn session can continue without relying on the old chat transcript.
+The DSH **Nyxih** workspace points at `C:\AI\Projects\Nyxih`. This handoff exists so
+a fresh Nyxih session can continue without relying on the old chat transcript.
 Older conversation remains available under the Deepseek general workspace.

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const DB = path.resolve('data/poe1/db/sarn-poe1.sqlite');
+const DB = path.resolve('data/poe1/db/nyxih-poe1.sqlite');
 const db = new DatabaseSync(DB, { readOnly: true });
 const problems = [];
 const count = (sql) => db.prepare(sql).get().n;

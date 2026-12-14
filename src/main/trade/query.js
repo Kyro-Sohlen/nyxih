@@ -17,7 +17,7 @@
  * @param {{category?: string|null}} options
  */
 /**
- * The only status Sarn searches with: the trade site's "Instant Buyout and In
+ * The only status Nyxih searches with: the trade site's "Instant Buyout and In
  * Person". Offline sellers trade through Faustus now, so `any` and the online-only
  * modes are deliberately not offered.
  */

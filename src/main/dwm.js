@@ -13,14 +13,14 @@ const SCRIPT = `
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnDwm {
+public class NyxihDwm {
   [DllImport("dwmapi.dll")]
   public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref bool value, int size);
 }
 "@
-$handle = [IntPtr]([long]$env:SARN_DWM_HWND)
+$handle = [IntPtr]([long]$env:NYXIH_DWM_HWND)
 $disabled = $true
-[void][SarnDwm]::DwmSetWindowAttribute($handle, 3, [ref]$disabled, 4)
+[void][NyxihDwm]::DwmSetWindowAttribute($handle, 3, [ref]$disabled, 4)
 `;
 
 function disableWindowAnimations(nativeHandle) {
@@ -36,7 +36,7 @@ function disableWindowAnimations(nativeHandle) {
       {
         windowsHide: true,
         stdio: 'ignore',
-        env: { ...process.env, SARN_DWM_HWND: hwnd.toString() }
+        env: { ...process.env, NYXIH_DWM_HWND: hwnd.toString() }
       }
     );
     child.on('error', () => {});

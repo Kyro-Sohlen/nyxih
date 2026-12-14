@@ -1,4 +1,4 @@
-# Overlay architecture comparison — Sarn vs Awakened vs PoE Overlay
+# Overlay architecture comparison — Nyxih vs Awakened vs PoE Overlay
 
 Date: 2026-12-13. Sources inspected directly from upstream repositories.
 
@@ -23,7 +23,7 @@ Architecture:
 - Price-check copies the item, then sends the result and returns focus to the game.
 - No per-panel top-level windows; widgets live inside the single overlay document.
 
-Why it does not block the game: while the overlay is not interactable, it is not the active UI; the library owns game/overlay activation, and Sarn-style continuous hit-test toggling does not exist.
+Why it does not block the game: while the overlay is not interactable, it is not the active UI; the library owns game/overlay activation, and Nyxih-style continuous hit-test toggling does not exist.
 
 ## PoE Overlay Community Fork
 
@@ -51,9 +51,9 @@ Architecture:
 
 Why it does not block the game: the overlay is non-focusable and click-through by default; only explicit child/settings windows can take focus.
 
-## Sarn (current)
+## Nyxih (current)
 
-Sarn had drifted from both:
+Nyxih had drifted from both:
 
 - Started as one overlay host, but added per-surface focus, native transparency toggles and activation reasserts.
 - Then was switched to one native window per panel. That gave every panel its own compositor surface and made every window independently transparent/focusable — the flicker regression.

@@ -4,7 +4,7 @@
 
 `src/main/window.js#createTasksWindow` is a fourth window: small, frameless, always on
 top, position persisted in `settings.tasks`. `src/renderer/tasks.html` + `js/tasks.js`
-render the live campaign state pushed over `sarn:campaign:changed`. Pinned mode is stored
+render the live campaign state pushed over `nyxih:campaign:changed`. Pinned mode is stored
 in `settings.companion.tasksPinned`; while on, hiding the Companion shows the mini instead,
 and the lens toggles between the two.
 
@@ -24,7 +24,7 @@ and the lens toggles between the two.
   partial lines).
 - `src/main/game/campaign-tracker.js` — parses area/level lines, resolves repeated zone
   names by level + act cursor, keeps per-character progress in
-  `%APPDATA%/Sarn/campaign-progress.json`.
+  `%APPDATA%/Nyxih/campaign-progress.json`.
 - `src/main/game/service.js` — owns both, restarts when the game profile or log path
   changes, exposes state/actions to IPC.
 - `data/poe1-campaign.json` — acts → zones → objectives (skill / trial / lab / respec /
@@ -34,8 +34,8 @@ and the lens toggles between the two.
 - `src/renderer/js/views/feed.js` — the Companion dashboard: character hero, Here now,
   Missed, Next up.
 
-IPC: `sarn:campaign:*` (state, character, create, delete, toggle, refresh) plus the
-`sarn:campaign:changed` push.
+IPC: `nyxih:campaign:*` (state, character, create, delete, toggle, refresh) plus the
+`nyxih:campaign:changed` push.
 
 ## Process split
 
@@ -57,7 +57,7 @@ IPC: `sarn:campaign:*` (state, character, create, delete, toggle, refresh) plus 
 ```
 
 The renderer cannot touch the filesystem or the network. It can call twelve named IPC handlers
-and nothing else. The preload is 40 lines and exposes `window.sarn`.
+and nothing else. The preload is 40 lines and exposes `window.nyxih`.
 
 ## Window model
 
@@ -109,7 +109,7 @@ changed, so typing in the notes field is not interrupted by unrelated updates.
 `npm run smoke` boots the real binary with `--smoke`, waits for the renderer, drives the rail
 and the Refresh button through `executeJavaScript`, captures each view with `capturePage()`,
 counts opaque pixels (blank-window guard), collects any renderer error, and exits 1 on failure.
-Output: `.smoke/sarn-*.png`.
+Output: `.smoke/nyxih-*.png`.
 
 ## Price-check scheduling
 
@@ -118,7 +118,7 @@ Three layers keep request use in proportion to deliberate actions:
 1. **Renderer state first.** Ticking a stat, dragging a slider or changing base/corrupted
    updates `ctx` and re-renders immediately; it never sends a request. The `Search`
    button (or `Enter`) is the only thing that asks the main process for a price.
-2. **Budget gate.** Before sending, the renderer asks `sarn:trade:cooldown`. Short waits
+2. **Budget gate.** Before sending, the renderer asks `nyxih:trade:cooldown`. Short waits
    are waited out with a status line; a block longer than 6 s is not waited on at all —
    the main process answers with the rate-limited preview (parsed item + filters) and no
    request is made.
@@ -131,7 +131,7 @@ always something on screen while the user decides what to tick.
 ## Window sizing
 
 The price popup is not a fixed size. After every render the renderer measures `header +
-pinned item card + scroll content + footer` and calls `sarn:price:fit`; the main process
+pinned item card + scroll content + footer` and calls `nyxih:price:fit`; the main process
 clamps the height to the work area under the cursor (`display height − 56 px`, minimum
 320 px) and nudges the window up if growing would push the bottom off-screen. Measuring
 is skipped while the loading card is visible and debounced by 80 ms so a burst of renders
@@ -158,9 +158,9 @@ section. They become presence filters: ticked means "must have", no value to set
 
 ## Item icons are local
 
-GGG's static data grants every currency, fragment, card and oil a small PNG. Sarn
-downloads them once into `%APPDATA%\Sarn\cache\icons\` and serves them through a
-privileged `sarn-icon://` protocol that only exposes that directory. The renderer's CSP
+GGG's static data grants every currency, fragment, card and oil a small PNG. Nyxih
+downloads them once into `%APPDATA%\Nyxih\cache\icons\` and serves them through a
+privileged `nyxih-icon://` protocol that only exposes that directory. The renderer's CSP
 allows the scheme; a missing icon falls back to the CDN URL and is queued for download,
 so the first popup after a fresh install still paints. Entries refresh monthly, the
 whole catalogue (635 ids) warms in the background after the static data loads, and the
@@ -188,7 +188,7 @@ Bulk items do not use stat filters. The price comes from poe.ninja's documented 
 overview first (`primaryValue`, hourly volume, seven-day change), which is a trade-weighted
 average rather than one bait listing; live bulk-exchange offers are the fallback. The item
 card carries the checked item's price and trend, the card below lists the rest of its
-category with icons. Icons are local (`sarn-icon://`), see *Item icons are local*.
+category with icons. Icons are local (`nyxih-icon://`), see *Item icons are local*.
 
 ## Known constraints
 
@@ -201,6 +201,6 @@ category with icons. Icons are local (`sarn-icon://`), see *Item icons are local
 ## Third-party policy note
 
 GGG's third-party policy forbids automating gameplay, modifying the client, or reading
-game memory. Sarn only tails the client's own log file, reads the clipboard when the user
+game memory. Nyxih only tails the client's own log file, reads the clipboard when the user
 presses the price-check hotkey, and displays information. Area-driven updates are display
 updates, not actions. See https://www.pathofexile.com/developer/docs#third-party.

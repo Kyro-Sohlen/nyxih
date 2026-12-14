@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 
-const dbFile = path.resolve('data/poe2/db/sarn-poe2.sqlite');
+const dbFile = path.resolve('data/poe2/db/nyxih-poe2.sqlite');
 const manifestFile = path.resolve('data/poe2/db/build-manifest.json');
 const db = new DatabaseSync(dbFile, { readOnly: true });
 const one = (sql) => db.prepare(sql).get();

@@ -6,8 +6,8 @@ import { normalizeStat } from '../src/main/data/matrix/normalize.js';
 
 const ROOT = path.resolve('data/poe1/pob');
 const OUT_DIR = path.resolve('data/poe1/db');
-const FINAL_DB = path.join(OUT_DIR, 'sarn-poe1.sqlite');
-const DB_FILE = path.join(OUT_DIR, 'sarn-poe1.build.sqlite');
+const FINAL_DB = path.join(OUT_DIR, 'nyxih-poe1.sqlite');
+const DB_FILE = path.join(OUT_DIR, 'nyxih-poe1.build.sqlite');
 const MANIFEST_FILE = path.join(OUT_DIR, 'build-manifest.json');
 const GAME_DATA_DIR = path.resolve(process.env.POE1_GAME_DATA_DIR || 'data/poe1/game');
 const SCHEMA = fs.readFileSync(path.resolve('src/main/data/matrix/schema.sql'), 'utf8');
@@ -324,7 +324,7 @@ try {
   /* optional */
 }
 try {
-  const cache = JSON.parse(fs.readFileSync(path.join(process.env.APPDATA || '', 'Sarn', 'Cache', 'trade-stats-poe1.json'), 'utf8'));
+  const cache = JSON.parse(fs.readFileSync(path.join(process.env.APPDATA || '', 'Nyxih', 'Cache', 'trade-stats-poe1.json'), 'utf8'));
   for (const group of cache.groups || []) {
     for (const entry of group.entries || []) {
       insertTradeStatText.run(normalizeStat(entry.text), entry.type, entry.id, entry.text);

@@ -22,7 +22,7 @@ document.addEventListener('pointerdown', (event) => {
   } catch {
     /* pointer capture is best effort */
   }
-  window.sarn.iconDrag?.({ phase: 'start', x: event.screenX, y: event.screenY });
+  window.nyxih.iconDrag?.({ phase: 'start', x: event.screenX, y: event.screenY });
 });
 window.addEventListener('pointermove', (event) => {
   if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
@@ -32,12 +32,12 @@ window.addEventListener('pointermove', (event) => {
   );
   if (!pointerDrag.moved && moved < 8) return;
   pointerDrag.moved = true;
-  window.sarn.iconDrag?.({ phase: 'move', x: event.screenX, y: event.screenY });
+  window.nyxih.iconDrag?.({ phase: 'move', x: event.screenX, y: event.screenY });
 });
 const endPointerDrag = (event) => {
   if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
   pointerDrag = null;
-  window.sarn.iconDrag?.({ phase: 'end', x: event.screenX, y: event.screenY });
+  window.nyxih.iconDrag?.({ phase: 'end', x: event.screenX, y: event.screenY });
   try {
     lens.releasePointerCapture(event.pointerId);
   } catch {
@@ -57,12 +57,12 @@ lens.addEventListener('click', (event) => {
     ? Math.hypot(event.screenX - lensDown.x, event.screenY - lensDown.y)
     : 0;
   lensDown = null;
-  if (moved < 12) window.sarn.toggleCompanion();
+  if (moved < 12) window.nyxih.toggleCompanion();
 });
-window.sarn.onState((state) => {
+window.nyxih.onState((state) => {
   lens.classList.toggle('is-open', Boolean(state && state.companionOpen));
 });
 
 window.addEventListener('error', (event) => {
-  window.sarn.reportError({ type: 'icon', message: event.message, stack: event.error && event.error.stack });
+  window.nyxih.reportError({ type: 'icon', message: event.message, stack: event.error && event.error.stack });
 });

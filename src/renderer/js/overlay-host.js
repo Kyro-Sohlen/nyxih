@@ -1,13 +1,13 @@
-const bundles = self.__SARN_BUNDLES || {};
+const bundles = self.__NYXIH_BUNDLES || {};
 const surfaces = new Map();
 const root = document.getElementById('overlay-root');
-self.__SARN_ERRORS = [];
+self.__NYXIH_ERRORS = [];
 window.addEventListener('error', (event) => {
-  self.__SARN_ERRORS.push({ type: 'error', message: event.message, stack: event.error && event.error.stack });
+  self.__NYXIH_ERRORS.push({ type: 'error', message: event.message, stack: event.error && event.error.stack });
 });
 window.addEventListener('unhandledrejection', (event) => {
   const reason = event.reason;
-  self.__SARN_ERRORS.push({
+  self.__NYXIH_ERRORS.push({
     type: 'rejection',
     message: reason && reason.message ? reason.message : String(reason),
     stack: reason && reason.stack
@@ -53,28 +53,28 @@ function makeDocument(container, body) {
 
 const resizeStyle = document.createElement('style');
 resizeStyle.textContent =
-  '.sarn-resize{display:none!important;position:absolute;z-index:10001;background:transparent;}' +
-  '.sarn-resize[data-edge="r"],.sarn-resize[data-edge="l"]{width:6px;top:8px;bottom:8px;cursor:ew-resize;}' +
-  '.sarn-resize[data-edge="t"],.sarn-resize[data-edge="b"]{height:6px;left:8px;right:8px;cursor:ns-resize;}' +
-  '.sarn-resize[data-edge="r"]{right:0}.sarn-resize[data-edge="l"]{left:0}' +
-  '.sarn-resize[data-edge="t"]{top:0}.sarn-resize[data-edge="b"]{bottom:0}' +
-  '.sarn-resize[data-edge="br"]{width:16px;height:16px;right:0;bottom:0;cursor:nwse-resize;}' +
-  '.sarn-resize[data-edge="bl"]{width:16px;height:16px;left:0;bottom:0;cursor:nesw-resize;}' +
-  '.sarn-resize[data-edge="tr"]{width:16px;height:16px;right:0;top:0;cursor:nesw-resize;}' +
-  '.sarn-resize[data-edge="tl"]{width:16px;height:16px;left:0;top:0;cursor:nwse-resize;}' +
-  '.sarn-resize[data-edge="br"]:hover,.sarn-resize[data-edge="bl"]:hover,.sarn-resize[data-edge="tr"]:hover,.sarn-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}' +
+  '.nyxih-resize{display:none!important;position:absolute;z-index:10001;background:transparent;}' +
+  '.nyxih-resize[data-edge="r"],.nyxih-resize[data-edge="l"]{width:6px;top:8px;bottom:8px;cursor:ew-resize;}' +
+  '.nyxih-resize[data-edge="t"],.nyxih-resize[data-edge="b"]{height:6px;left:8px;right:8px;cursor:ns-resize;}' +
+  '.nyxih-resize[data-edge="r"]{right:0}.nyxih-resize[data-edge="l"]{left:0}' +
+  '.nyxih-resize[data-edge="t"]{top:0}.nyxih-resize[data-edge="b"]{bottom:0}' +
+  '.nyxih-resize[data-edge="br"]{width:16px;height:16px;right:0;bottom:0;cursor:nwse-resize;}' +
+  '.nyxih-resize[data-edge="bl"]{width:16px;height:16px;left:0;bottom:0;cursor:nesw-resize;}' +
+  '.nyxih-resize[data-edge="tr"]{width:16px;height:16px;right:0;top:0;cursor:nesw-resize;}' +
+  '.nyxih-resize[data-edge="tl"]{width:16px;height:16px;left:0;top:0;cursor:nwse-resize;}' +
+  '.nyxih-resize[data-edge="br"]:hover,.nyxih-resize[data-edge="bl"]:hover,.nyxih-resize[data-edge="tr"]:hover,.nyxih-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}' +
   // The lens and its i toggle are game controls; keep them above every panel.
-  '.sarn-surface#sarn-icon{z-index:10000!important}.sarn-surface#sarn-guide-toggle{z-index:10001!important}';
+  '.nyxih-surface#nyxih-icon{z-index:10000!important}.nyxih-surface#nyxih-guide-toggle{z-index:10001!important}';
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {
   const host = document.createElement('div');
-  host.className = 'sarn-surface';
-  host.id = `sarn-${name}`;
+  host.className = 'nyxih-surface';
+  host.id = `nyxih-${name}`;
   root.appendChild(host);
 
   const body = document.createElement('div');
-  body.className = `sarn-body ${bundle.bodyClass || ''}`.trim();
+  body.className = `nyxih-body ${bundle.bodyClass || ''}`.trim();
   body.innerHTML = bundle.body;
   host.appendChild(body);
 
@@ -102,10 +102,10 @@ for (const [name, bundle] of Object.entries(bundles)) {
 
   const style = document.createElement('style');
   style.textContent =
-    `#sarn-${name} {position:absolute;}` +
-    `#sarn-${name} .sarn-body{position:relative;width:100%;height:100%;box-sizing:border-box;overflow:visible;}` +
-    `#sarn-${name} .sarn-body .shell{box-shadow:0 18px 52px rgba(0,0,0,.5), 0 0 0 1px rgba(201,169,106,.1);}` +
-    `#sarn-${name} *,#sarn-${name} *::before,#sarn-${name} *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;-webkit-app-region:no-drag !important;}` +
+    `#nyxih-${name} {position:absolute;}` +
+    `#nyxih-${name} .nyxih-body{position:relative;width:100%;height:100%;box-sizing:border-box;overflow:visible;}` +
+    `#nyxih-${name} .nyxih-body .shell{box-shadow:0 18px 52px rgba(0,0,0,.5), 0 0 0 1px rgba(201,169,106,.1);}` +
+    `#nyxih-${name} *,#nyxih-${name} *::before,#nyxih-${name} *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;-webkit-app-region:no-drag !important;}` +
     bundle.css;
   document.head.appendChild(style);
 
@@ -113,8 +113,8 @@ for (const [name, bundle] of Object.entries(bundles)) {
   try {
     new Function('document', 'window', 'root', bundle.js)(doc, window, body);
   } catch (error) {
-    console.error(`[sarn] ${name} script failed`, error);
-    self.__SARN_ERRORS.push({ name, message: error && error.message, stack: error && error.stack });
+    console.error(`[nyxih] ${name} script failed`, error);
+    self.__NYXIH_ERRORS.push({ name, message: error && error.message, stack: error && error.stack });
   }
 
   attachSurfaceControls(host, name, body);
@@ -124,14 +124,14 @@ for (const [name, bundle] of Object.entries(bundles)) {
 function applyTheme(state) {
   const brass = state?.settings?.ui?.theme === 'brass';
   for (const host of surfaces.values()) {
-    host.querySelector('.sarn-body')?.classList.toggle('theme-brass', brass);
+    host.querySelector('.nyxih-body')?.classList.toggle('theme-brass', brass);
   }
 }
 
-window.sarn.getState?.().then(applyTheme).catch(() => {});
-window.sarn.onState?.(applyTheme);
+window.nyxih.getState?.().then(applyTheme).catch(() => {});
+window.nyxih.onState?.(applyTheme);
 
-window.sarn.onOverlaySurface((payload) => {
+window.nyxih.onOverlaySurface((payload) => {
   if (!payload || !payload.name) return;
   const host = surfaces.get(payload.name);
   if (!host) return;
@@ -162,7 +162,7 @@ function attachSurfaceControls(host, name, body) {
     if (event.target.closest('button, input, textarea, select, a, [data-no-drag]')) return;
     event.preventDefault();
     event.stopPropagation();
-    window.sarn.setSurfaceDragging(true);
+    window.nyxih.setSurfaceDragging(true);
     const startX = event.screenX;
     const startY = event.screenY;
     const left = parseFloat(host.style.left) || 0;
@@ -172,10 +172,10 @@ function attachSurfaceControls(host, name, body) {
       const y = Math.round(top + moveEvent.screenY - startY);
       host.style.left = `${x}px`;
       host.style.top = `${y}px`;
-      window.sarn.setSurfaceBounds(name, { x, y });
+      window.nyxih.setSurfaceBounds(name, { x, y });
     };
     const up = () => {
-      window.sarn.setSurfaceDragging(false);
+      window.nyxih.setSurfaceDragging(false);
       window.removeEventListener('mousemove', move, true);
       window.removeEventListener('mouseup', up, true);
     };
@@ -189,7 +189,7 @@ function attachSurfaceControls(host, name, body) {
 
   for (const edge of ['r', 'l', 't', 'b', 'br', 'bl', 'tr', 'tl']) {
     const grip = document.createElement('div');
-    grip.className = 'sarn-resize';
+    grip.className = 'nyxih-resize';
     grip.dataset.edge = edge;
     // Visual resize grips only; the main process global hook owns the gesture so
     // it cannot be lost when Chromium misses mousedown in the non-activating host.
@@ -198,7 +198,7 @@ function attachSurfaceControls(host, name, body) {
       return;
       event.preventDefault();
       event.stopPropagation();
-      window.sarn.setSurfaceDragging(true);
+      window.nyxih.setSurfaceDragging(true);
       const startX = event.screenX;
       const startY = event.screenY;
       const left = parseFloat(host.style.left) || 0;
@@ -226,10 +226,10 @@ function attachSurfaceControls(host, name, body) {
         host.style.top = `${y}px`;
         host.style.width = `${w}px`;
         host.style.height = `${h}px`;
-        window.sarn.setSurfaceBounds(name, { x, y, width: w, height: h });
+        window.nyxih.setSurfaceBounds(name, { x, y, width: w, height: h });
       };
       const up = () => {
-        window.sarn.setSurfaceDragging(false);
+        window.nyxih.setSurfaceDragging(false);
         window.removeEventListener('mousemove', move, true);
         window.removeEventListener('mouseup', up, true);
       };
@@ -240,14 +240,14 @@ function attachSurfaceControls(host, name, body) {
   }
 }
 
-window.sarn.overlayReady();
+window.nyxih.overlayReady();
 
 window.addEventListener('mousedown', () => {
-  window.sarn.overlayDomMouse?.();
+  window.nyxih.overlayDomMouse?.();
 }, true);
 
 // While click-through is on, Chromium forwards mousemove into this document.
-// Activate as soon as the pointer is over a Sarn surface, before the first click.
+// Activate as soon as the pointer is over a Nyxih surface, before the first click.
 let hoverSurface = null;
 let lastHoverAssert = 0;
 let lastHoverProbe = 0;
@@ -258,7 +258,7 @@ window.addEventListener(
     if (now - lastHoverProbe < 20) return;
     lastHoverProbe = now;
     const node = document.elementFromPoint(event.clientX, event.clientY);
-    const surface = node && node.closest ? node.closest('.sarn-surface') : null;
+    const surface = node && node.closest ? node.closest('.nyxih-surface') : null;
     if (surface) {
       hoverSurface = surface;
       // Re-assert on every move, not only when the surface changes. A focus
@@ -267,7 +267,7 @@ window.addEventListener(
       // pointer leaves and re-enters.
       if (now - lastHoverAssert > 40) {
         lastHoverAssert = now;
-        window.sarn.overlayHover?.();
+        window.nyxih.overlayHover?.();
       }
     } else if (!surface) {
       hoverSurface = null;
@@ -283,7 +283,7 @@ document.addEventListener(
   (event) => {
     const target = event.target;
     if (!target || !target.closest || !target.closest('input, textarea')) return;
-    window.sarn.requestTextFocus();
+    window.nyxih.requestTextFocus();
     setTimeout(() => {
       if (target.isConnected) target.focus();
     }, 60);
@@ -292,7 +292,7 @@ document.addEventListener(
 );
 document.addEventListener('focusin', (event) => {
   if (event.target && event.target.closest && event.target.closest('input, textarea')) {
-    window.sarn.requestTextFocus();
+    window.nyxih.requestTextFocus();
   }
 });
 document.addEventListener('focusout', (event) => {
@@ -300,6 +300,6 @@ document.addEventListener('focusout', (event) => {
   setTimeout(() => {
     const active = document.activeElement;
     if (active && active.closest && active.closest('input, textarea')) return;
-    window.sarn.releaseTextFocus();
+    window.nyxih.releaseTextFocus();
   }, 0);
 });

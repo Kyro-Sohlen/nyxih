@@ -14,7 +14,7 @@ const https = require('node:https');
 
 const BASE = 'https://poe.ninja/poe1/api/economy/exchange/current/overview';
 const TTL_MS = 15 * 60 * 1000;
-const USER_AGENT = 'Sarn price checker (+https://github.com/Kyro-Sohlen/sarn)';
+const USER_AGENT = 'Nyxih price checker (+https://github.com/Kyro-Sohlen/nyxih)';
 
 const memory = new Map();
 

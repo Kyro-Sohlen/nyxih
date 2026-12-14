@@ -37,7 +37,7 @@ async function save() {
   note.name = nameInput.value;
   note.body = text.value;
   try {
-    const saved = await window.sarn.librarySave({
+    const saved = await window.nyxih.librarySave({
       kind: 'notes',
       id: note.id,
       name: note.name || 'Note',
@@ -55,14 +55,14 @@ async function save() {
 }
 
 async function close() {
-  window.sarn.closeNote();
+  window.nyxih.closeNote();
 }
 
 nameInput.addEventListener('input', markDirty);
 text.addEventListener('input', markDirty);
 document.getElementById('btn-save').addEventListener('click', () => void save());
 document.getElementById('btn-close').addEventListener('click', () => void close());
-document.getElementById('btn-max').addEventListener('click', () => void window.sarn.toggleMaximize());
+document.getElementById('btn-max').addEventListener('click', () => void window.nyxih.toggleMaximize());
 
 document.addEventListener('keydown', (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
@@ -75,9 +75,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.sarn.onNoteData((next) => setNote(next));
-window.sarn.reportError && window.addEventListener('error', (event) => {
-  window.sarn.reportError({ type: 'note-window', message: event.message, stack: event.error && event.error.stack });
+window.nyxih.onNoteData((next) => setNote(next));
+window.nyxih.reportError && window.addEventListener('error', (event) => {
+  window.nyxih.reportError({ type: 'note-window', message: event.message, stack: event.error && event.error.stack });
 });
 
 setNote(null);

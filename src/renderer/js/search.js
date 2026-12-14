@@ -143,15 +143,15 @@ const state = {
 };
 
 try {
-  const stored = JSON.parse(window.localStorage?.getItem('sarn.trade.collapsedCategories') || '[]');
+  const stored = JSON.parse(window.localStorage?.getItem('nyxih.trade.collapsedCategories') || '[]');
   if (Array.isArray(stored)) state.collapsedCategories = new Set(stored);
-  const storedCategories = JSON.parse(window.localStorage?.getItem('sarn.trade.categories') || '[]');
+  const storedCategories = JSON.parse(window.localStorage?.getItem('nyxih.trade.categories') || '[]');
   if (Array.isArray(storedCategories)) {
     state.categories = storedCategories
       .map((name) => String(name || '').trim().slice(0, 60))
       .filter(Boolean);
   }
-  const ignored = JSON.parse(window.localStorage?.getItem('sarn.trade.ignoredAccounts') || '[]');
+  const ignored = JSON.parse(window.localStorage?.getItem('nyxih.trade.ignoredAccounts') || '[]');
   if (Array.isArray(ignored)) state.ignoredAccounts = new Set(ignored);
 } catch {
   /* storage is optional */
@@ -160,7 +160,7 @@ try {
 function saveCollapsedCategories() {
   try {
     window.localStorage?.setItem(
-      'sarn.trade.collapsedCategories',
+      'nyxih.trade.collapsedCategories',
       JSON.stringify([...state.collapsedCategories])
     );
   } catch {
@@ -170,7 +170,7 @@ function saveCollapsedCategories() {
 
 function saveCategories() {
   try {
-    window.localStorage?.setItem('sarn.trade.categories', JSON.stringify(state.categories));
+    window.localStorage?.setItem('nyxih.trade.categories', JSON.stringify(state.categories));
   } catch {
     /* storage is optional */
   }
@@ -190,7 +190,7 @@ function categoryNames() {
 }
 
 async function applyCategoryChange(from, to) {
-  const result = await window.sarn.tradeSearchSetCategory({ from, to });
+  const result = await window.nyxih.tradeSearchSetCategory({ from, to });
   if (!result?.ok) {
     note('Could not update category.');
     return false;
@@ -300,27 +300,27 @@ function closeOpenSelect() {
 }
 
 function enhanceSelect(select) {
-  if (select.dataset.sarnSelect === '1') return;
-  select.dataset.sarnSelect = '1';
+  if (select.dataset.nyxihSelect === '1') return;
+  select.dataset.nyxihSelect = '1';
   const wrap = document.createElement('div');
-  wrap.className = `sarn-select ${select.className || ''}`.trim();
-  if (select.id) wrap.classList.add(`sarn-select-${select.id}`);
+  wrap.className = `nyxih-select ${select.className || ''}`.trim();
+  if (select.id) wrap.classList.add(`nyxih-select-${select.id}`);
   select.parentNode.insertBefore(wrap, select);
   select.style.display = 'none';
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'sarn-select-button';
+  button.className = 'nyxih-select-button';
   const menu = document.createElement('div');
-  menu.className = 'sarn-select-menu';
+  menu.className = 'nyxih-select-menu';
   menu.hidden = true;
   const search = document.createElement('input');
   search.type = 'search';
-  search.className = 'sarn-select-search';
+  search.className = 'nyxih-select-search';
   search.placeholder = 'Type to filter…';
   search.autocomplete = 'off';
   const optionsEl = document.createElement('div');
-  optionsEl.className = 'sarn-select-options';
+  optionsEl.className = 'nyxih-select-options';
   menu.append(search, optionsEl);
   wrap.append(select, button, menu);
 
@@ -334,8 +334,8 @@ function enhanceSelect(select) {
         seenLabels.add(label);
         return !filter || label.includes(filter);
       })
-      .map((option) => `<button type="button" class="sarn-select-option ${option.value === select.value ? 'is-selected' : ''}" data-select-value="${esc(option.value)}">${esc(option.text)}</button>`)
-      .join('') || '<p class="muted small sarn-select-empty">No matches.</p>';
+      .map((option) => `<button type="button" class="nyxih-select-option ${option.value === select.value ? 'is-selected' : ''}" data-select-value="${esc(option.value)}">${esc(option.text)}</button>`)
+      .join('') || '<p class="muted small nyxih-select-empty">No matches.</p>';
     optionsEl.querySelectorAll('[data-select-value]').forEach((optionButton) => {
       optionButton.addEventListener('click', () => {
         select.value = optionButton.dataset.selectValue;
@@ -351,7 +351,7 @@ function enhanceSelect(select) {
     button.textContent = selected ? selected.text : 'Any';
     renderOptions();
   };
-  select._sarnSync = sync;
+  select._nyxihSync = sync;
 
   button.addEventListener('click', () => {
     if (openSelect && openSelect.menu === menu) {
@@ -391,11 +391,11 @@ function enhanceSelect(select) {
 }
 
 function enhanceSelects(root = document) {
-  root.querySelectorAll('select:not([data-sarn-select])').forEach(enhanceSelect);
+  root.querySelectorAll('select:not([data-nyxih-select])').forEach(enhanceSelect);
 }
 
 function syncSelects() {
-  document.querySelectorAll('select[data-sarn-select]').forEach((select) => select._sarnSync?.());
+  document.querySelectorAll('select[data-nyxih-select]').forEach((select) => select._nyxihSync?.());
 }
 
 document.addEventListener('mousedown', (event) => {
@@ -590,7 +590,7 @@ function sortListings(listings) {
 
 function saveIgnoredAccounts() {
   try {
-    window.localStorage?.setItem('sarn.trade.ignoredAccounts', JSON.stringify([...state.ignoredAccounts]));
+    window.localStorage?.setItem('nyxih.trade.ignoredAccounts', JSON.stringify([...state.ignoredAccounts]));
   } catch {
     /* storage is optional */
   }
@@ -609,7 +609,7 @@ async function loadMoreListings({ silent = false, force = false } = {}) {
   state.loadingMore = true;
   if (!silent) note('Loading more listings…');
   try {
-    const more = await window.sarn.tradeSearchMore({
+    const more = await window.nyxih.tradeSearchMore({
       id: current.id,
       offset: current.nextOffset,
       league: state.league,
@@ -642,7 +642,7 @@ async function serverSortByKey(deepKey) {
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   state.lastListingRequestAt = Date.now();
   note('Sorting on the trade server…');
-  const result = await window.sarn.tradeSearchRun({
+  const result = await window.nyxih.tradeSearchRun({
     ...payloadState(),
     batch: 20,
     sortKey,
@@ -663,7 +663,7 @@ async function serverSortByModifier(key) {
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   state.lastListingRequestAt = Date.now();
   note('Sorting on the trade server…');
-  const result = await window.sarn.tradeSearchRun({
+  const result = await window.nyxih.tradeSearchRun({
     ...payloadState(),
     batch: 20,
     sortKey: `stat.${statId}`,
@@ -869,7 +869,7 @@ function renderResults(result) {
     button.addEventListener('click', async () => {
       const listing = listings[Number(button.dataset.whisperIndex)];
       if (!listing?.whisper) return;
-      await window.sarn.libraryCopy(listing.whisper);
+      await window.nyxih.libraryCopy(listing.whisper);
       note('Whisper copied — paste it in game chat.');
     });
   });
@@ -878,7 +878,7 @@ function renderResults(result) {
       const listing = listings[Number(button.dataset.travelIndex)];
       if (!listing?.hideoutToken) return;
       note('Traveling…');
-      const result = await window.sarn.tradeSearchTravel({ token: listing.hideoutToken });
+      const result = await window.nyxih.tradeSearchTravel({ token: listing.hideoutToken });
       if (result?.login) {
         note('Log in with your PoE account first.');
         setLoggedIn(false);
@@ -1107,7 +1107,7 @@ async function loadLeagues() {
   const select = document.getElementById('query-league');
   let leagues = [];
   try {
-    leagues = (await window.sarn.tradeSearchLeagues()) || [];
+    leagues = (await window.nyxih.tradeSearchLeagues()) || [];
   } catch {
     leagues = [];
   }
@@ -1125,7 +1125,7 @@ async function loadIconChoices() {
   const current = state.lastListings.map((listing) => listing.icon).filter(Boolean);
   let currency = [];
   try {
-    currency = ((await window.sarn.tradeSearchIcons()) || []).map((entry) => entry.url).filter(Boolean);
+    currency = ((await window.nyxih.tradeSearchIcons()) || []).map((entry) => entry.url).filter(Boolean);
   } catch {
     currency = [];
   }
@@ -1171,7 +1171,7 @@ async function openSaveDialog() {
     saveDialogCategory.appendChild(option);
   }
   saveDialogCategory.value = desiredCategory;
-  if (saveDialogCategory.dataset.sarnSelect === '1') saveDialogCategory._sarnSync?.();
+  if (saveDialogCategory.dataset.nyxihSelect === '1') saveDialogCategory._nyxihSync?.();
   else enhanceSelect(saveDialogCategory);
   document.getElementById('save-category-new').hidden = true;
   renderSaveIcons();
@@ -1191,7 +1191,7 @@ async function confirmSaveDialog() {
     saveDialogName.focus();
     return;
   }
-  const result = await window.sarn.tradeSearchSave({
+  const result = await window.nyxih.tradeSearchSave({
     name,
     icon: state.saveDraft.icon,
     color: state.saveDraft.color,
@@ -1204,7 +1204,7 @@ async function confirmSaveDialog() {
   }
   state.selectedSavedId = result.item?.id || null;
   state.lastCategory = saveDialogCategory.value.trim();
-  saveDialogCategory._sarnSync?.();
+  saveDialogCategory._nyxihSync?.();
   document.getElementById('save-name').value = name;
   closeSaveDialog();
   await refreshSaved();
@@ -1212,7 +1212,7 @@ async function confirmSaveDialog() {
 }
 
 async function refreshSaved() {
-  state.saved = (await window.sarn.tradeSearchSaved()) || [];
+  state.saved = (await window.nyxih.tradeSearchSaved()) || [];
   // Registry entries created outside this pane still need to persist so empty
   // categories and save-dialog options survive restarts.
   const known = new Set(state.categories);
@@ -1262,7 +1262,7 @@ function renderCategoryDialog() {
     const save = row.querySelector('[data-category-save]');
     const remove = row.querySelector('[data-category-delete]');
     const apply = async (to) => {
-      const result = await window.sarn.tradeSearchSetCategory({ from, to });
+      const result = await window.nyxih.tradeSearchSetCategory({ from, to });
       if (!result?.ok) {
         note('Could not update category.');
         return;
@@ -1328,7 +1328,7 @@ async function runSearch() {
   button.disabled = true;
   note('Searching…');
   try {
-    const result = await window.sarn.tradeSearchRun(payloadState());
+    const result = await window.nyxih.tradeSearchRun(payloadState());
     if (!result || result.ok === false) {
       note(result?.message || 'Search failed.');
       return;
@@ -1353,7 +1353,7 @@ queryNameEl.addEventListener('input', () => {
   }
   queryNameEl._timer = setTimeout(async () => {
     try {
-      const items = await window.sarn.tradeSearchSuggest(term);
+      const items = await window.nyxih.tradeSearchSuggest(term);
       if (document.activeElement !== queryNameEl) return;
       itemSuggestionsEl.innerHTML = (items || []).map((item) => `<button class="item-suggestion kind-${esc(item.kind)}" type="button" data-item-name="${esc(item.name)}" data-item-kind="${esc(item.kind)}">${esc(item.name)}<span>${esc(item.group)}</span></button>`).join('') || '<p class="muted small" style="padding:7px">No item match.</p>';
       itemSuggestionsEl.hidden = false;
@@ -1464,7 +1464,7 @@ document.getElementById('save-new-category-add').addEventListener('click', () =>
     saveCategories();
   }
   saveDialogCategory.value = name;
-  saveDialogCategory._sarnSync?.();
+  saveDialogCategory._nyxihSync?.();
   newCategoryRow.hidden = true;
 });
 newCategoryName.addEventListener('keydown', (event) => {
@@ -1487,14 +1487,14 @@ saveDialog.addEventListener('mousedown', (event) => {
 document.getElementById('delete-search').addEventListener('click', async () => {
   const id = state.selectedSavedId;
   if (!id) { note('Pick a saved search.'); return; }
-  await window.sarn.tradeSearchDelete(id);
+  await window.nyxih.tradeSearchDelete(id);
   state.selectedSavedId = null;
   await refreshSaved();
   note('Deleted.');
 });
 
 document.getElementById('open-trade').addEventListener('click', () => {
-  if (state.lastUrl) window.sarn.openExternal(state.lastUrl);
+  if (state.lastUrl) window.nyxih.openExternal(state.lastUrl);
 });
 document.getElementById('clear-ignored').addEventListener('click', () => {
   state.ignoredAccounts.clear();
@@ -1503,8 +1503,8 @@ document.getElementById('clear-ignored').addEventListener('click', () => {
   note('Ignored players cleared.');
 });
 
-document.getElementById('win-max').addEventListener('click', () => window.sarn.windowControl('maximize'));
-document.getElementById('win-close').addEventListener('click', () => window.sarn.tradeSearchClose());
+document.getElementById('win-max').addEventListener('click', () => window.nyxih.windowControl('maximize'));
+document.getElementById('win-close').addEventListener('click', () => window.nyxih.tradeSearchClose());
 function setLoggedIn(statusOrBoolean) {
   const status = typeof statusOrBoolean === 'object' && statusOrBoolean
     ? statusOrBoolean
@@ -1520,21 +1520,21 @@ function setLoggedIn(statusOrBoolean) {
 }
 
 document.getElementById('trade-login').addEventListener('click', async () => {
-  const status = await window.sarn.tradeSearchLoginStatus();
+  const status = await window.nyxih.tradeSearchLoginStatus();
   if (status?.loggedIn) {
     note(`Already logged in${status.account ? ` as ${status.account}` : ''}. Use Log out to switch account.`);
     return;
   }
   note('Log in with your PoE account, then Travel will work.');
-  await window.sarn.tradeSearchLogin();
+  await window.nyxih.tradeSearchLogin();
 });
 document.getElementById('trade-logout').addEventListener('click', async () => {
-  await window.sarn.tradeSearchLogout();
+  await window.nyxih.tradeSearchLogout();
   setLoggedIn(false);
   note('Logged out. Click Login to sign in again.');
 });
-if (window.sarn.onTradeSearchLogin) {
-  window.sarn.onTradeSearchLogin(() => {
+if (window.nyxih.onTradeSearchLogin) {
+  window.nyxih.onTradeSearchLogin(() => {
     setLoggedIn(true);
     note('Logged in. Travel to Hideout is ready.');
   });
@@ -1561,7 +1561,7 @@ document.addEventListener('keydown', (event) => {
     closeSaveDialog();
     return;
   }
-  window.sarn.tradeSearchClose();
+  window.nyxih.tradeSearchClose();
 });
 
 let searchInitialized = false;
@@ -1569,17 +1569,17 @@ async function initializeSearch() {
   if (searchInitialized) return;
   searchInitialized = true;
   try {
-    const meta = await window.sarn.tradeSearchMeta();
+    const meta = await window.nyxih.tradeSearchMeta();
     state.meta = meta;
     state.game = meta.game || 'poe2';
-    const saved = await window.sarn.getState();
+    const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
     state.league = settings.trade?.league || 'Standard';
     await loadLeagues();
     enhanceSelects(document.querySelector('.search-fields'));
     syncSelects();
     try {
-      setLoggedIn(await window.sarn.tradeSearchLoginStatus());
+      setLoggedIn(await window.nyxih.tradeSearchLoginStatus());
     } catch {
       setLoggedIn(false);
     }
@@ -1591,6 +1591,6 @@ async function initializeSearch() {
   }
 }
 
-if (window.sarn.onTradeSearchOpen) {
-  window.sarn.onTradeSearchOpen(() => initializeSearch());
+if (window.nyxih.onTradeSearchOpen) {
+  window.nyxih.onTradeSearchOpen(() => initializeSearch());
 }

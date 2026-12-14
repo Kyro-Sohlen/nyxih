@@ -167,7 +167,7 @@ function buildBody(payload, meta) {
  * login check. /api/profile is 401 until the session belongs to an account.
  */
 async function loginProfile() {
-  const debugFile = path.join(process.env.APPDATA || '', 'Sarn', 'trade-auth-debug.log');
+  const debugFile = path.join(process.env.APPDATA || '', 'Nyxih', 'trade-auth-debug.log');
   const record = (entry) => {
     try {
       fs.appendFileSync(debugFile, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');
@@ -224,7 +224,7 @@ async function travel({ game = 'poe2', token }) {
   if (!token) throw new Error('This listing has no hideout token.');
   const normalized = normalizeGame(game);
   const config = gameConfig(normalized);
-  const debugFile = path.join(process.env.APPDATA || '', 'Sarn', 'trade-travel-debug.log');
+  const debugFile = path.join(process.env.APPDATA || '', 'Nyxih', 'trade-travel-debug.log');
   const record = (entry) => {
     try {
       fs.appendFileSync(debugFile, `${JSON.stringify({ at: new Date().toISOString(), ...entry })}\n`, 'utf8');

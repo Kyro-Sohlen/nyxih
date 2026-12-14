@@ -13,18 +13,18 @@ raw URLs for each game's campaign JSON:
   "latestAppVersion": "0.3.0",
   "dataVersion": "0.1.0-sample",
   "data": {
-    "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/sarn/main/data/poe1-campaign.json",
-    "poe2": "https://raw.githubusercontent.com/Kyro-Sohlen/sarn/main/data/poe2-campaign.json"
+    "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
+    "poe2": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe2-campaign.json"
   }
 }
 ```
 
 The updater (M5) will:
 
-1. `GET https://raw.githubusercontent.com/Kyro-Sohlen/sarn/main/version.json`
+1. `GET https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/version.json`
 2. Compare `dataVersion` with the local `dataVersion` shown in the UI.
 3. If newer, download each campaign file, verify it parses and matches the schema,
-   and write it to `%APPDATA%\Sarn\data\` — never into the app directory.
+   and write it to `%APPDATA%\Nyxih\data\` — never into the app directory.
 4. Keep the previous copy for rollback; a bad download must not brick the app.
 
 That directory already wins over the bundled `data/` at load time, so no restart
@@ -36,14 +36,14 @@ bumping `dataVersion`, and pushing. Users get it on their next check.
 ## 2. The app binary (rare, disruptive)
 
 `latestAppVersion` plus `downloads.portable` / `downloads.installer` point at the
-latest GitHub release assets. Sarn only *notifies* — it never downloads or executes
+latest GitHub release assets. Nyxih only *notifies* — it never downloads or executes
 a binary on its own. A self-updating overlay that can push code to a machine is not
 a thing this project should become.
 
 ## Cutting a release
 
 ```powershell
-# from C:\AI\Projects\Sarn
+# from C:\AI\Projects\Nyxih
 npm run validate:data
 npm version patch            # or minor / major
 git push --follow-tags
@@ -55,8 +55,8 @@ Pushing a `v*` tag triggers `.github/workflows/release.yml` on windows-latest:
 - `npm run validate:data`
 - `npx electron-builder --win portable nsis --publish never`
 - fails if `dist/latest.yml` or the installer blockmap is missing
-- attaches `Sarn-<version>-portable.exe`, `Sarn-<version>-setup.exe`,
-  `Sarn-<version>-setup.exe.blockmap` and `latest.yml` to the release with generated notes.
+- attaches `Nyxih-<version>-portable.exe`, `Nyxih-<version>-setup.exe`,
+  `Nyxih-<version>-setup.exe.blockmap` and `latest.yml` to the release with generated notes.
 
 **`latest.yml` is mandatory.** The installed app's updater reads it to discover a new
 version and verify the installer checksum. A release without it is invisible to existing

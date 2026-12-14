@@ -127,7 +127,7 @@ function areaCard(tracker) {
 
 function campaignChecklist(tracker, gameProfile) {
   // The area is a map: this is the point where "what should I have finished?" is
-  // useful. It is a reminder, not a claim that Sarn knows what the character is
+  // useful. It is a reminder, not a claim that Nyxih knows what the character is
   // missing.
   if (tracker.zone && tracker.zone.known !== false) return '';
   if (!tracker.character || Number(tracker.character.level || 0) < 60) return '';
@@ -157,7 +157,7 @@ function campaignChecklist(tracker, gameProfile) {
         <span class="eyebrow">After the campaign</span>
         <span class="chip">checklist</span>
       </div>
-      <p class="guide-hint">You are outside the campaign areas. Sarn cannot verify these from zone data — use this as a reminder before mapping.</p>
+      <p class="guide-hint">You are outside the campaign areas. Nyxih cannot verify these from zone data — use this as a reminder before mapping.</p>
       <ul class="guide-list">
         ${items
           .map(

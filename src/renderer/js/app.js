@@ -29,7 +29,7 @@ const TITLES = {
   feed: 'Companion',
   regex: 'Regex',
   notes: 'Notes',
-  mini: 'Sarn Mini',
+  mini: 'Nyxih Mini',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
   market: 'Market',
@@ -98,13 +98,13 @@ function renderChrome() {
 
   document.getElementById('game-label').textContent =
     settings.gameProfile === 'poe1' ? 'Path of Exile 1' : 'Path of Exile 2';
-  document.getElementById('view-title').textContent = TITLES[ctx.view] || 'Sarn';
+  document.getElementById('view-title').textContent = TITLES[ctx.view] || 'Nyxih';
   const pinned = ctx.view === 'mini' || ctx.view === 'mini-runs';
   const pinButton = document.getElementById('btn-pin');
   if (pinButton) {
     pinButton.classList.toggle('is-on', pinned);
     pinButton.setAttribute('aria-pressed', String(pinned));
-    pinButton.title = 'Open Sarn Mini';
+    pinButton.title = 'Open Nyxih Mini';
   }
   document.getElementById('status-version').textContent = `v${ctx.state.version}`;
 
@@ -170,10 +170,10 @@ function setView(name, { persist = true, force = false } = {}) {
   if (name === 'mini') miniLastSignature = miniSignature(ctx.mini || {});
 
   if (persist && ctx.state && ctx.state.settings.ui.lastView !== name) {
-    window.sarn.updateSettings({ ui: { lastView: name } }).catch(() => {});
+    window.nyxih.updateSettings({ ui: { lastView: name } }).catch(() => {});
   }
 
-  // Re-read the folder when opening the tab, so edits made outside Sarn show up.
+  // Re-read the folder when opening the tab, so edits made outside Nyxih show up.
   VIEWS[name]?.refresh?.(ctx);
 }
 
@@ -181,14 +181,14 @@ function setView(name, { persist = true, force = false } = {}) {
 
 async function loadTracker() {
   try {
-    ctx.tracker = await window.sarn.campaignState();
+    ctx.tracker = await window.nyxih.campaignState();
   } catch {
     ctx.tracker = { ok: false, reason: 'error' };
   }
 }
 
 async function setCampaignCharacter(id) {
-  ctx.tracker = await window.sarn.campaignSetCharacter(id);
+  ctx.tracker = await window.nyxih.campaignSetCharacter(id);
   ctx.campaignDeleteArm = false;
   ctx.catchUpArm = false;
   renderActive();
@@ -200,7 +200,7 @@ async function createCampaignCharacter(name) {
     toast('Enter a character name.', 'error');
     return;
   }
-  const next = await window.sarn.campaignCreateCharacter(trimmed);
+  const next = await window.nyxih.campaignCreateCharacter(trimmed);
   if (next.created === false) {
     toast(next.reason === 'too-long' ? 'That name is too long.' : 'Could not add that character.', 'error');
     return;
@@ -213,7 +213,7 @@ async function createCampaignCharacter(name) {
 
 async function togglePinned() {
   const pinned = Boolean(ctx.state.settings.companion && ctx.state.settings.companion.tasksPinned);
-  ctx.state = await window.sarn.pinTasks(!pinned);
+  ctx.state = await window.nyxih.pinTasks(!pinned);
   renderChrome();
   renderActive();
 }
@@ -226,7 +226,7 @@ async function completeEarlier() {
   }
   ctx.catchUpArm = false;
   const before = ctx.tracker && ctx.tracker.earlierUndone ? ctx.tracker.earlierUndone : 0;
-  ctx.tracker = await window.sarn.campaignCompleteBefore();
+  ctx.tracker = await window.nyxih.campaignCompleteBefore();
   renderActive();
   toast(before ? `Marked ${before} earlier objectives done` : 'Nothing to catch up');
 }
@@ -239,26 +239,26 @@ async function deleteCampaignCharacter() {
   }
   ctx.campaignDeleteArm = false;
   if (!ctx.tracker || !ctx.tracker.activeId) return;
-  ctx.tracker = await window.sarn.campaignDeleteCharacter(ctx.tracker.activeId);
+  ctx.tracker = await window.nyxih.campaignDeleteCharacter(ctx.tracker.activeId);
   renderActive();
   toast('Character removed');
 }
 
 async function toggleObjective(id, done) {
   if (!id) return;
-  ctx.tracker = await window.sarn.campaignToggle({ objectiveId: id, done });
+  ctx.tracker = await window.nyxih.campaignToggle({ objectiveId: id, done });
   renderActive();
 }
 
 async function refreshCampaign() {
-  ctx.tracker = await window.sarn.campaignRefresh();
+  ctx.tracker = await window.nyxih.campaignRefresh();
   renderActive();
   toast('Reconnected to Client.txt');
 }
 
 async function save(patch) {
   try {
-    const next = await window.sarn.updateSettings(patch);
+    const next = await window.nyxih.updateSettings(patch);
     ctx.state = next;
     renderChrome();
     return next;
@@ -274,7 +274,7 @@ async function refresh() {
   const button = document.getElementById('btn-refresh');
   if (button) button.disabled = true;
   try {
-    const result = await window.sarn.inspectLog();
+    const result = await window.nyxih.inspectLog();
     ctx.log = result;
 
     if (result.ok) {
@@ -282,7 +282,7 @@ async function refresh() {
       else toast('Log read — no zone line in the tail.', 'info');
     } else {
       const reason = {
-        'no-path': 'Sarn could not find Client.txt automatically.',
+        'no-path': 'Nyxih could not find Client.txt automatically.',
         missing: 'Client.txt is no longer at the detected path.',
         denied: 'Windows denied access to Client.txt.',
         'not-a-file': 'The detected Client.txt path points at a folder.'
@@ -299,7 +299,7 @@ async function setGame(game) {
   if (game !== 'poe1' && game !== 'poe2') return;
   if (game === ctx.state.settings.gameProfile) return;
   await save({ gameProfile: game });
-  ctx.campaign = await window.sarn.getCampaign(game);
+  ctx.campaign = await window.nyxih.getCampaign(game);
   await loadTracker();
   // The previous game's log read must not be shown as if it were this game's.
   ctx.log = null;
@@ -321,7 +321,7 @@ function toggleQuest(questId) {
 
 function openExternal(url) {
   if (!url) return;
-  window.sarn.openExternal(url);
+  window.nyxih.openExternal(url);
 }
 
 const notesSaver = debounce(async (value) => {
@@ -365,28 +365,28 @@ function startCapture(action) {
   ctx.customCapturing = null;
   // Capture on the global input hook, not DOM focus. The overlay is deliberately
   // non-activating, so it cannot be relied on to receive keydown events.
-  window.sarn.beginHotkeyCapture?.({ kind: 'builtin', action });
+  window.nyxih.beginHotkeyCapture?.({ kind: 'builtin', action });
   renderActive();
   toast('Press the new key combination');
 }
 
 function stopCapture() {
   ctx.capturing = null;
-  window.sarn.endHotkeyCapture?.();
+  window.nyxih.endHotkeyCapture?.();
   renderActive();
 }
 
 function startCustomCapture(id) {
   ctx.customCapturing = id;
   ctx.capturing = null;
-  window.sarn.beginHotkeyCapture?.({ kind: 'custom', id });
+  window.nyxih.beginHotkeyCapture?.({ kind: 'custom', id });
   renderActive();
   toast('Press the custom hotkey combination');
 }
 
 function stopCustomCapture() {
   ctx.customCapturing = null;
-  window.sarn.endHotkeyCapture?.();
+  window.nyxih.endHotkeyCapture?.();
   renderActive();
 }
 
@@ -446,8 +446,8 @@ document.addEventListener('keydown', async (event) => {
       item.id === entry.id ? { ...item, accelerator } : item
     );
     await save({ customHotkeys: next });
-    window.sarn.endHotkeyCapture?.();
-    window.sarn.releaseTextFocus?.();
+    window.nyxih.endHotkeyCapture?.();
+    window.nyxih.releaseTextFocus?.();
     toast(`${accelerator} saved for ${entry.name}`);
     renderActive();
     return;
@@ -505,8 +505,8 @@ document.addEventListener('keydown', async (event) => {
   // left the row stuck on "press keys…" even after the setting was saved.
   renderActive();
   await save({ hotkeys: { [action]: accelerator } });
-  window.sarn.endHotkeyCapture?.();
-  window.sarn.releaseTextFocus?.();
+  window.nyxih.endHotkeyCapture?.();
+  window.nyxih.releaseTextFocus?.();
 
   const failure = (ctx.state.hotkeyFailures || []).find((item) => item.action === action);
   toast(
@@ -525,12 +525,12 @@ function bindChrome() {
 
   const clickThroughButton = document.getElementById('btn-clickthrough');
   clickThroughButton?.addEventListener('click', async () => {
-    const next = await window.sarn.setClickThrough(!ctx.state.clickThrough);
+    const next = await window.nyxih.setClickThrough(!ctx.state.clickThrough);
     applyState({ ...ctx.state, clickThrough: next });
   });
 
-  document.getElementById('btn-hide')?.addEventListener('click', () => window.sarn.hideWindow());
-  document.getElementById('btn-close-companion')?.addEventListener('click', () => window.sarn.hideWindow());
+  document.getElementById('btn-hide')?.addEventListener('click', () => window.nyxih.hideWindow());
+  document.getElementById('btn-close-companion')?.addEventListener('click', () => window.nyxih.hideWindow());
   document.getElementById('btn-refresh')?.addEventListener('click', () => refresh());
 
   // Escape is the panic hatch: whatever state you are in, hand the mouse back.
@@ -539,13 +539,13 @@ function bindChrome() {
       // Esc closes the panel like any other window. Turning click-through on here
       // left a visible but unclickable panel and a hidden lens — it looked like the
       // app had vanished.
-      window.sarn.hideWindow();
+      window.nyxih.hideWindow();
     }
   });
 }
 
 async function boot() {
-  ctx.state = await window.sarn.getState();
+  ctx.state = await window.nyxih.getState();
   ctx.mini = ctx.state.mini;
   ctx.setView = setView;
   ctx.renderActive = renderActive;
@@ -558,20 +558,20 @@ async function boot() {
 
   // Campaign data is only needed by the feed. Never block navigation on it.
   Promise.allSettled([
-    window.sarn.getCampaign(ctx.state.settings.gameProfile),
+    window.nyxih.getCampaign(ctx.state.settings.gameProfile),
     loadTracker()
   ]).then(([campaign]) => {
     if (campaign.status === 'fulfilled') ctx.campaign = campaign.value;
     if (ctx.view === 'feed') renderActive();
   });
 
-  // Do not toast startup hotkey conflicts: the previous Sarn instance can still
+  // Do not toast startup hotkey conflicts: the previous Nyxih instance can still
   // own a shortcut for a moment and the retry clears it. Persistent conflicts
   // are shown next to the offending hotkey in Settings.
 }
 
 window.addEventListener('error', (event) => {
-  window.sarn.reportError({
+  window.nyxih.reportError({
     type: 'window',
     message: event.message,
     source: event.filename,
@@ -581,13 +581,13 @@ window.addEventListener('error', (event) => {
 });
 
 window.addEventListener('unhandledrejection', (event) => {
-  window.sarn.reportError({
+  window.nyxih.reportError({
     type: 'promise',
     message: String((event.reason && event.reason.message) || event.reason)
   });
 });
 
-window.sarn.onState((next) => {
+window.nyxih.onState((next) => {
   const gameChanged = !ctx.state || ctx.state.settings.gameProfile !== next.settings.gameProfile;
   applyState(next, { renderView: gameChanged });
   if (gameChanged) {
@@ -597,7 +597,7 @@ window.sarn.onState((next) => {
   }
 });
 
-window.sarn.onHotkeyCaptured((result) => {
+window.nyxih.onHotkeyCaptured((result) => {
   if (!result) return;
   const wasCapturing = Boolean(ctx.capturing || ctx.customCapturing);
   ctx.capturing = null;
@@ -632,7 +632,7 @@ function miniSignature(state) {
   });
 }
 
-window.sarn.onMiniState((next) => {
+window.nyxih.onMiniState((next) => {
   ctx.mini = next;
   // Do not rebuild the Start-new dialog under the player's cursor.
   if (ctx.view === 'mini' && ctx.miniDialogOpen) return;
@@ -656,11 +656,11 @@ window.sarn.onMiniState((next) => {
   }
 });
 
-window.sarn.onMiniOpen(() => setView('mini'));
+window.nyxih.onMiniOpen(() => setView('mini'));
 
-window.sarn.onRefresh(() => refresh());
+window.nyxih.onRefresh(() => refresh());
 
-window.sarn.onLibraryChanged(({ kind } = {}) => {
+window.nyxih.onLibraryChanged(({ kind } = {}) => {
   const view = VIEWS[kind];
   if (!view) return;
   if (ctx.view === kind) view.refresh?.(ctx);
@@ -668,11 +668,11 @@ window.sarn.onLibraryChanged(({ kind } = {}) => {
 });
 
 // Opening the lens always lands on the Companion, even if another tab was left open.
-window.sarn.onHome(() => {
+window.nyxih.onHome(() => {
   if (ctx.view !== 'mini') setView('mini');
 });
 
-window.sarn.onCampaign((next) => {
+window.nyxih.onCampaign((next) => {
   ctx.tracker = next;
   // Do not rebuild the view under the user's fingers while they are naming a character.
   const focused = document.activeElement;
@@ -681,6 +681,6 @@ window.sarn.onCampaign((next) => {
 });
 
 boot().catch((error) => {
-  document.body.innerHTML = `<div style="padding:24px;color:#d97070;font:13px system-ui">Sarn failed to start: ${esc(error.message)}</div>`;
-  window.sarn.reportError({ type: 'boot', message: error.message, stack: error.stack });
+  document.body.innerHTML = `<div style="padding:24px;color:#d97070;font:13px system-ui">Nyxih failed to start: ${esc(error.message)}</div>`;
+  window.nyxih.reportError({ type: 'boot', message: error.message, stack: error.stack });
 });

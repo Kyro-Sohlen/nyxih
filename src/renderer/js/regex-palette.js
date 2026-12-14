@@ -32,7 +32,7 @@ async function load() {
   if (loading) return;
   loading = true;
   try {
-    render(await window.sarn.regexList());
+    render(await window.nyxih.regexList());
   } catch {
     render([]);
   } finally {
@@ -47,7 +47,7 @@ async function paste(button) {
   button.disabled = true;
   button.textContent = 'Pasting…';
   try {
-    await window.sarn.regexPaste(id);
+    await window.nyxih.regexPaste(id);
   } finally {
     // The palette stays open so the same regex (and the next one) can be used
     // again. Always restore the label and re-enable the card.
@@ -56,6 +56,6 @@ async function paste(button) {
   }
 }
 
-close.addEventListener('click', () => window.sarn.regexHide());
-window.sarn.onRegexRefresh(load);
+close.addEventListener('click', () => window.nyxih.regexHide());
+window.nyxih.onRegexRefresh(load);
 load();

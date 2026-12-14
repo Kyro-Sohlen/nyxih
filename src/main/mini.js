@@ -1,10 +1,10 @@
 'use strict';
 
 /**
- * Sarn Mini state: always-on area guide switch, stopwatch, presets and saved runs.
+ * Nyxih Mini state: always-on area guide switch, stopwatch, presets and saved runs.
  *
- * Lives in %APPDATA%/Sarn/mini.json. A running stopwatch is persisted with a
- * short heartbeat; on the next Sarn start it comes back paused instead of
+ * Lives in %APPDATA%/Nyxih/mini.json. A running stopwatch is persisted with a
+ * short heartbeat; on the next Nyxih start it comes back paused instead of
  * counting the time the PC was off.
  */
 

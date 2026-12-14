@@ -3,7 +3,7 @@ export function render() {
     <div class="market-menu-head">
       <span class="eyebrow">Market</span>
       <h2>Choose a market tool</h2>
-      <p class="muted small">Both open in their own Sarn window.</p>
+      <p class="muted small">Both open in their own Nyxih window.</p>
     </div>
     <div class="market-menu-grid">
       <button class="market-menu-card" id="market-menu-trade" type="button">
@@ -27,6 +27,6 @@ export function render() {
 }
 
 export function bind(panel) {
-  panel.querySelector('#market-menu-trade')?.addEventListener('click', () => window.sarn.openTrader());
-  panel.querySelector('#market-menu-exchange')?.addEventListener('click', () => window.sarn.openMarket());
+  panel.querySelector('#market-menu-trade')?.addEventListener('click', () => window.nyxih.openTrader());
+  panel.querySelector('#market-menu-exchange')?.addEventListener('click', () => window.nyxih.openMarket());
 }

@@ -10,14 +10,14 @@ function apply(state) {
 
 mark.addEventListener('click', () => {
   if (!latest?.mini) return;
-  window.sarn.miniCommand({ action: 'guide', value: !latest.mini.guideOn });
+  window.nyxih.miniCommand({ action: 'guide', value: !latest.mini.guideOn });
 });
 
-window.sarn.getState().then(apply).catch(() => {});
-window.sarn.onState(apply);
+window.nyxih.getState().then(apply).catch(() => {});
+window.nyxih.onState(apply);
 
 window.addEventListener('error', (event) => {
-  window.sarn.reportError({
+  window.nyxih.reportError({
     type: 'guide-toggle',
     message: event.message,
     stack: event.error && event.error.stack

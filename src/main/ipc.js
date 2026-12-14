@@ -84,7 +84,7 @@ function registerIpc(ctx) {
 
   const broadcastLibrary = (kind) => {
     for (const win of BrowserWindow.getAllWindows()) {
-      if (!win.isDestroyed()) win.webContents.send('sarn:library:changed', { kind });
+      if (!win.isDestroyed()) win.webContents.send('nyxih:library:changed', { kind });
     }
   };
 
@@ -95,10 +95,10 @@ function registerIpc(ctx) {
     }
   }
 
-  ipcMain.handle('sarn:get-state', () => getState());
-  ipcMain.handle('sarn:set-click-through', (_event, value) => setClickThrough(Boolean(value)));
+  ipcMain.handle('nyxih:get-state', () => getState());
+  ipcMain.handle('nyxih:set-click-through', (_event, value) => setClickThrough(Boolean(value)));
 
-  ipcMain.handle('sarn:settings:update', (_event, patch) => {
+  ipcMain.handle('nyxih:settings:update', (_event, patch) => {
     if (!patch || typeof patch !== 'object') return getState();
     const known = {};
     for (const key of Object.keys(patch)) {
@@ -120,49 +120,49 @@ function registerIpc(ctx) {
     return getState();
   });
 
-  ipcMain.handle('sarn:log:inspect', () => {
+  ipcMain.handle('nyxih:log:inspect', () => {
     const settings = ctx.settings.get();
     return inspect(settings.clientLogPath, settings.gameProfile);
   });
 
-  ipcMain.handle('sarn:campaign:get', (_event, game) => {
+  ipcMain.handle('nyxih:campaign:get', (_event, game) => {
     const target = game === 'poe1' || game === 'poe2' ? game : ctx.settings.get().gameProfile;
     return campaigns.load(target);
   });
 
   // Live campaign tracking (Client.txt watcher + per-character progress).
   const campaign = () => (ctx.campaign ? ctx.campaign() : null);
-  ipcMain.handle('sarn:campaign:state', () => campaign()?.state() || { ok: false, reason: 'not-started' });
-  ipcMain.handle('sarn:campaign:character', (_event, id) => campaign()?.setCharacter(id) || { ok: false });
-  ipcMain.handle('sarn:campaign:create', (_event, name) => campaign()?.createCharacter(name) || { ok: false });
-  ipcMain.handle('sarn:campaign:delete', (_event, id) => campaign()?.deleteCharacter(id) || { ok: false });
-  ipcMain.handle('sarn:campaign:toggle', (_event, payload) => campaign()?.toggle(payload || {}) || { ok: false });
-  ipcMain.handle('sarn:campaign:complete-before', () => campaign()?.completeBefore() || { ok: false });
-  ipcMain.handle('sarn:campaign:dismiss-reminder', (_event, zone) => {
+  ipcMain.handle('nyxih:campaign:state', () => campaign()?.state() || { ok: false, reason: 'not-started' });
+  ipcMain.handle('nyxih:campaign:character', (_event, id) => campaign()?.setCharacter(id) || { ok: false });
+  ipcMain.handle('nyxih:campaign:create', (_event, name) => campaign()?.createCharacter(name) || { ok: false });
+  ipcMain.handle('nyxih:campaign:delete', (_event, id) => campaign()?.deleteCharacter(id) || { ok: false });
+  ipcMain.handle('nyxih:campaign:toggle', (_event, payload) => campaign()?.toggle(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:campaign:complete-before', () => campaign()?.completeBefore() || { ok: false });
+  ipcMain.handle('nyxih:campaign:dismiss-reminder', (_event, zone) => {
     const state = campaign()?.dismissReminder(String(zone || '')) || { ok: false };
     if (state && typeof state === 'object' && state.endgameSeen) state.reviewUnlocked = true;
     ctx.afterCampaignReminder?.();
     return state;
   });
-  ipcMain.handle('sarn:campaign:refresh', () => campaign()?.refresh() || { ok: false });
+  ipcMain.handle('nyxih:campaign:refresh', () => campaign()?.refresh() || { ok: false });
 
   // Pinned mini task panel.
-  ipcMain.handle('sarn:tasks:pin', (_event, value) => ctx.tasksPin?.(Boolean(value)) || { ok: false });
-  ipcMain.handle('sarn:tasks:unpin', () => ctx.tasksUnpin?.() || { ok: false });
-  ipcMain.handle('sarn:tasks:refresh', () => ctx.tasksRefresh?.() || { ok: false });
-  ipcMain.handle('sarn:tasks:expand', () => ctx.tasksExpand?.() || { ok: false });
-  ipcMain.on('sarn:tasks:fit', (_event, height) => ctx.fitTasks?.(height));
-  ipcMain.handle('sarn:compare:close', () => {
+  ipcMain.handle('nyxih:tasks:pin', (_event, value) => ctx.tasksPin?.(Boolean(value)) || { ok: false });
+  ipcMain.handle('nyxih:tasks:unpin', () => ctx.tasksUnpin?.() || { ok: false });
+  ipcMain.handle('nyxih:tasks:refresh', () => ctx.tasksRefresh?.() || { ok: false });
+  ipcMain.handle('nyxih:tasks:expand', () => ctx.tasksExpand?.() || { ok: false });
+  ipcMain.on('nyxih:tasks:fit', (_event, height) => ctx.fitTasks?.(height));
+  ipcMain.handle('nyxih:compare:close', () => {
     ctx.closeCompare?.();
     return true;
   });
 
-  ipcMain.handle('sarn:clipboard:read', async () => {
+  ipcMain.handle('nyxih:clipboard:read', async () => {
     const text = await readClipboardText();
     return { ok: true, text, length: text.length };
   });
 
-  ipcMain.handle('sarn:open-external', (_event, url) => {
+  ipcMain.handle('nyxih:open-external', (_event, url) => {
     if (typeof url !== 'string' || !/^https:\/\/[^\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };
     ctx.beginExternalFocus?.();
     ctx.passiveOverlay?.();
@@ -172,7 +172,7 @@ function registerIpc(ctx) {
     return { ok: true };
   });
 
-  ipcMain.handle('sarn:window:hide', () => {
+  ipcMain.handle('nyxih:window:hide', () => {
     // Route through the companion's own hide path so the lens comes back.
     if (ctx.hideCompanion) {
       ctx.hideCompanion();
@@ -183,63 +183,63 @@ function registerIpc(ctx) {
     return true;
   });
 
-  ipcMain.handle('sarn:mini:get', () => ctx.miniState?.() || null);
-  ipcMain.handle('sarn:mini:command', (_event, payload) => ctx.miniCommand?.(payload) || null);
-  ipcMain.handle('sarn:mini:open', () => {
+  ipcMain.handle('nyxih:mini:get', () => ctx.miniState?.() || null);
+  ipcMain.handle('nyxih:mini:command', (_event, payload) => ctx.miniCommand?.(payload) || null);
+  ipcMain.handle('nyxih:mini:open', () => {
     ctx.openMini?.();
     return true;
   });
 
-  ipcMain.handle('sarn:window:control', (_event, action) => {
+  ipcMain.handle('nyxih:window:control', (_event, action) => {
     ctx.windowControl?.(String(action || ''));
     return true;
   });
-  ipcMain.handle('sarn:trade-search:meta', () => ctx.tradeSearchMeta?.() || null);
-  ipcMain.handle('sarn:trade-search:leagues', () => ctx.tradeSearchLeagues?.() || []);
-  ipcMain.handle('sarn:trade-search:travel', (_event, payload) => ctx.tradeSearchTravel?.(payload || {}) || { ok: false });
-  ipcMain.handle('sarn:trade-search:login', () => {
+  ipcMain.handle('nyxih:trade-search:meta', () => ctx.tradeSearchMeta?.() || null);
+  ipcMain.handle('nyxih:trade-search:leagues', () => ctx.tradeSearchLeagues?.() || []);
+  ipcMain.handle('nyxih:trade-search:travel', (_event, payload) => ctx.tradeSearchTravel?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:login', () => {
     ctx.tradeSearchLogin?.();
     return true;
   });
-  ipcMain.handle('sarn:trade-search:login-status', () => ctx.tradeSearchLoginStatus?.() || { loggedIn: false, account: '' });
-  ipcMain.handle('sarn:trade-search:logout', () => ctx.tradeSearchLogout?.() || { loggedIn: false });
-  ipcMain.handle('sarn:market:data', (_event, payload) => ctx.marketData?.(payload) || null);
-  ipcMain.handle('sarn:market:open', () => { ctx.openMarket?.(); return true; });
-  ipcMain.handle('sarn:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
-  ipcMain.handle('sarn:market:close', () => { ctx.closeMarket?.(); return true; });
-  ipcMain.handle('sarn:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
-  ipcMain.handle('sarn:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
-  ipcMain.handle('sarn:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
-  ipcMain.handle('sarn:trader:open', () => {
+  ipcMain.handle('nyxih:trade-search:login-status', () => ctx.tradeSearchLoginStatus?.() || { loggedIn: false, account: '' });
+  ipcMain.handle('nyxih:trade-search:logout', () => ctx.tradeSearchLogout?.() || { loggedIn: false });
+  ipcMain.handle('nyxih:market:data', (_event, payload) => ctx.marketData?.(payload) || null);
+  ipcMain.handle('nyxih:market:open', () => { ctx.openMarket?.(); return true; });
+  ipcMain.handle('nyxih:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
+  ipcMain.handle('nyxih:market:close', () => { ctx.closeMarket?.(); return true; });
+  ipcMain.handle('nyxih:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
+  ipcMain.handle('nyxih:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
+  ipcMain.handle('nyxih:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
+  ipcMain.handle('nyxih:trader:open', () => {
     ctx.openTrader?.();
     return true;
   });
-  ipcMain.handle('sarn:trade-search:run', (_event, payload) => ctx.tradeSearchRun?.(payload) || null);
-  ipcMain.handle('sarn:trade-search:more', (_event, payload) => ctx.tradeSearchMore?.(payload) || null);
-  ipcMain.handle('sarn:trade-search:saved', () => ctx.tradeSearchSaved?.() || []);
-  ipcMain.handle('sarn:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
-  ipcMain.handle('sarn:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
-  ipcMain.handle('sarn:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
-  ipcMain.handle('sarn:trade-search:suggest', (_event, term) => ctx.tradeSearchSuggest?.(String(term || '')) || []);
-  ipcMain.handle('sarn:trade-search:icons', () => ctx.tradeSearchIcons?.() || []);
-  ipcMain.handle('sarn:trade-search:close', () => {
+  ipcMain.handle('nyxih:trade-search:run', (_event, payload) => ctx.tradeSearchRun?.(payload) || null);
+  ipcMain.handle('nyxih:trade-search:more', (_event, payload) => ctx.tradeSearchMore?.(payload) || null);
+  ipcMain.handle('nyxih:trade-search:saved', () => ctx.tradeSearchSaved?.() || []);
+  ipcMain.handle('nyxih:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
+  ipcMain.handle('nyxih:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:suggest', (_event, term) => ctx.tradeSearchSuggest?.(String(term || '')) || []);
+  ipcMain.handle('nyxih:trade-search:icons', () => ctx.tradeSearchIcons?.() || []);
+  ipcMain.handle('nyxih:trade-search:close', () => {
     ctx.tradeSearchClose?.();
     return true;
   });
 
-  ipcMain.handle('sarn:companion:toggle', () => {
+  ipcMain.handle('nyxih:companion:toggle', () => {
     ctx.toggleCompanion?.();
     return true;
   });
 
-  ipcMain.handle('sarn:price:close', () => {
+  ipcMain.handle('nyxih:price:close', () => {
     ctx.closePrice?.();
     return true;
   });
 
   // Fit the popup to its content, clamped to the display under the cursor. The
   // renderer measures the rendered height; the window never grows off-screen.
-  ipcMain.handle('sarn:price:fit', (_event, requested, compact = false) => {
+  ipcMain.handle('nyxih:price:fit', (_event, requested, compact = false) => {
     const win = ctx.getPriceWindow?.();
     if (!win || win.isDestroyed()) return false;
 
@@ -273,42 +273,42 @@ function registerIpc(ctx) {
     return true;
   });
 
-  ipcMain.handle('sarn:library:list', (_event, kind) => library.list(kind));
-  ipcMain.handle('sarn:library:save', (_event, payload) =>
+  ipcMain.handle('nyxih:library:list', (_event, kind) => library.list(kind));
+  ipcMain.handle('nyxih:library:save', (_event, payload) =>
     library.save(payload && payload.kind, payload || {})
   );
-  ipcMain.handle('sarn:library:delete', (_event, payload) =>
+  ipcMain.handle('nyxih:library:delete', (_event, payload) =>
     library.remove(payload && payload.kind, payload && payload.id)
   );
-  ipcMain.handle('sarn:library:copy', (_event, text) => {
+  ipcMain.handle('nyxih:library:copy', (_event, text) => {
     clipboard.writeText(String(text || ''));
     return true;
   });
-  ipcMain.handle('sarn:library:folder', async (_event, kind) => {
+  ipcMain.handle('nyxih:library:folder', async (_event, kind) => {
     const dir = library.folder(kind);
     const error = await shell.openPath(dir);
     return { ok: !error, path: dir, error: error || null };
   });
 
-  ipcMain.handle('sarn:library:root', () => ({ path: library.root() }));
+  ipcMain.handle('nyxih:library:root', () => ({ path: library.root() }));
 
-  ipcMain.handle('sarn:regex:list', () => library.list('regex'));
-  ipcMain.handle('sarn:regex:paste', (_event, id) =>
+  ipcMain.handle('nyxih:regex:list', () => library.list('regex'));
+  ipcMain.handle('nyxih:regex:paste', (_event, id) =>
     ctx.regexPaste ? ctx.regexPaste(String(id || '')) : { ok: false, reason: 'unavailable' }
   );
-  ipcMain.handle('sarn:regex:hide', () => {
+  ipcMain.handle('nyxih:regex:hide', () => {
     ctx.regexHide?.();
     return true;
   });
 
-  ipcMain.handle('sarn:library:choose', async () => {
+  ipcMain.handle('nyxih:library:choose', async () => {
     const settings = ctx.settings.get();
     ctx.beginExternalFocus?.();
     try {
       // In overlay mode getWindow() is a DomSurface, not a BrowserWindow; passing
       // it to showOpenDialog throws. Let the OS parent the picker instead.
       const result = await dialog.showOpenDialog({
-        title: 'Choose the Sarn notes and regex folder',
+        title: 'Choose the Nyxih notes and regex folder',
         defaultPath: settings.libraryPath || library.root(),
         properties: ['openDirectory', 'createDirectory']
       });
@@ -330,22 +330,22 @@ function registerIpc(ctx) {
 
   watchLibraries();
 
-  ipcMain.handle('sarn:note:open', (_event, payload) => {
+  ipcMain.handle('nyxih:note:open', (_event, payload) => {
     ctx.openNote?.(payload || {});
     return true;
   });
-  ipcMain.handle('sarn:note:close', () => {
+  ipcMain.handle('nyxih:note:close', () => {
     ctx.closeNote?.();
     return true;
   });
-  ipcMain.handle('sarn:window:close', (event) => {
+  ipcMain.handle('nyxih:window:close', (event) => {
     // One-DOM overlay: never let a surface close the host window itself.
     if (String(event.senderFrame?.url || '').includes('overlay-host.html')) return false;
     const win = BrowserWindow.fromWebContents(event.sender);
     if (win && !win.isDestroyed()) win.close();
     return true;
   });
-  ipcMain.handle('sarn:window:toggle-max', (event) => {
+  ipcMain.handle('nyxih:window:toggle-max', (event) => {
     if (String(event.senderFrame?.url || '').includes('overlay-host.html')) return false;
     const win = BrowserWindow.fromWebContents(event.sender);
     if (!win || win.isDestroyed()) return false;
@@ -354,21 +354,21 @@ function registerIpc(ctx) {
     return win.isMaximized();
   });
 
-  ipcMain.on('sarn:icon:move', (_event, position) => ctx.moveIcon?.(position));
-  ipcMain.on('sarn:icon:drag', (_event, payload) => ctx.iconDrag?.(payload || {}));
+  ipcMain.on('nyxih:icon:move', (_event, position) => ctx.moveIcon?.(position));
+  ipcMain.on('nyxih:icon:drag', (_event, payload) => ctx.iconDrag?.(payload || {}));
 
-  ipcMain.handle('sarn:app:info', () => ({
+  ipcMain.handle('nyxih:app:info', () => ({
     version: app.getVersion(),
     electron: process.versions.electron,
     chrome: process.versions.chrome,
     userData: app.getPath('userData')
   }));
 
-  ipcMain.on('sarn:renderer-error', (_event, payload) => {
+  ipcMain.on('nyxih:renderer-error', (_event, payload) => {
     onRendererError?.(payload);
   });
 
-  ipcMain.handle('sarn:trade:price-check', async (_event, payload = {}) => {
+  ipcMain.handle('nyxih:trade:price-check', async (_event, payload = {}) => {
     const settings = ctx.settings.get();
     const itemText = typeof payload.itemText === 'string' ? payload.itemText : await readClipboardText();
     priceDebug('start', {
@@ -449,7 +449,7 @@ function registerIpc(ctx) {
           onProgress: (stage, extra = {}) => priceDebug('progress', { stage, ...extra }),
           onParsed: (preview) => {
             if (event.sender && !event.sender.isDestroyed()) {
-              event.sender.send('sarn:price:parsed', { ...preview, requestId: payload.requestId });
+              event.sender.send('nyxih:price:parsed', { ...preview, requestId: payload.requestId });
             }
           }
         }),
@@ -470,7 +470,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:search', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:search', (_event, payload = {}) => {
     const query = typeof payload.query === 'string' ? payload.query.slice(0, 80) : '';
     const game = ctx.settings.get().gameProfile;
     try {
@@ -480,7 +480,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:bases', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:bases', (_event, payload = {}) => {
     const query = typeof payload.query === 'string' ? payload.query.slice(0, 80) : '';
     const game = ctx.settings.get().gameProfile;
     try {
@@ -490,7 +490,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:gems', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:gems', (_event, payload = {}) => {
     const query = typeof payload.query === 'string' ? payload.query.slice(0, 80) : '';
     const game = ctx.settings.get().gameProfile;
     try {
@@ -500,7 +500,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:mods', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:mods', (_event, payload = {}) => {
     const query = typeof payload.query === 'string' ? payload.query.slice(0, 80) : '';
     const game = ctx.settings.get().gameProfile;
     try {
@@ -510,7 +510,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:unique', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:unique', (_event, payload = {}) => {
     const id = Number(payload.id);
     if (!Number.isInteger(id) || id === 0) return { ok: false, reason: 'bad-id' };
     const game = ctx.settings.get().gameProfile;
@@ -522,7 +522,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:manual:corruptions', (_event, payload = {}) => {
+  ipcMain.handle('nyxih:manual:corruptions', (_event, payload = {}) => {
     const query = typeof payload.query === 'string' ? payload.query.slice(0, 80) : '';
     const game = ctx.settings.get().gameProfile;
     try {
@@ -532,7 +532,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:trade:leagues', async () => {
+  ipcMain.handle('nyxih:trade:leagues', async () => {
     if (ctx.mockPrice) {
       return {
         ok: true,
@@ -555,7 +555,7 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:trade:listing-url', async (_event, payload = {}) => {
+  ipcMain.handle('nyxih:trade:listing-url', async (_event, payload = {}) => {
     const settings = ctx.settings.get();
     const requestedLeague =
       typeof payload.league === 'string' && payload.league.length <= 64 ? payload.league : null;
@@ -574,12 +574,12 @@ function registerIpc(ctx) {
     }
   });
 
-  ipcMain.handle('sarn:trade:cooldown', () => ({
+  ipcMain.handle('nyxih:trade:cooldown', () => ({
     search: cooldownFor('search'),
     fetch: cooldownFor('fetch')
   }));
 
-  ipcMain.handle('sarn:trade:limits', () => ({
+  ipcMain.handle('nyxih:trade:limits', () => ({
     search: describePolicy('search'),
     fetch: describePolicy('fetch')
   }));

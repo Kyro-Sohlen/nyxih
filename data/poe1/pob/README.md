@@ -26,7 +26,7 @@ Source: `repoe-fork/pob-data` (Path of Building's current data export).
 
 ## Runtime matrix
 
-`data/poe1/db/sarn-poe1.sqlite` is the canonical relational database used by
+`data/poe1/db/nyxih-poe1.sqlite` is the canonical relational database used by
 `src/main/data/matrix/engine.js`. Tables and the recognition algorithm are
 documented in `docs/matrix-database.md`.
 

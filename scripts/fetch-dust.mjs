@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = 'https://poedb.tw/us/Kingsmarch';
-const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 Sarn data import' } });
+const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 Nyxih data import' } });
 const html = await response.text();
 
 const decode = (value) =>

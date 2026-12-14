@@ -2,7 +2,7 @@
 
 - `pob/` — Path of Building source data, used for unique definitions, modifiers,
   cluster rules and trade hashes
-- `db/sarn-poe1.sqlite` — the installed matrix
+- `db/nyxih-poe1.sqlite` — the installed matrix
 - `db/build-manifest.json` — source, game version, counts and DB hash
 - `db/unique-catalog.json` — trade-derived unique fallback
 - Actual game data defaults to `data/poe1/game/`, overridable with
@@ -34,6 +34,6 @@ hashes and cluster templates.
 - game unique names absent from the DB/catalog
 - source and DB counts
 
-The build is atomic: it writes `sarn-poe1.build.sqlite`, then swaps it after
+The build is atomic: it writes `nyxih-poe1.build.sqlite`, then swaps it after
 completing all inserts. `build-manifest.json` records source and game versions,
 counts and a SHA-256 hash.

@@ -48,7 +48,7 @@ function bundledIcon(kind, name, game = 'poe1') {
   const key = String(name || '').trim().toLowerCase();
   if (!key) return null;
   const file = bundledIcons(game)[kind]?.[key];
-  return file ? `sarn-icon://base/${encodeURIComponent(file)}` : null;
+  return file ? `nyxih-icon://base/${encodeURIComponent(file)}` : null;
 }
 
 const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
@@ -3455,7 +3455,7 @@ async function priceCheck({
       throw error;
     }
   }
-  // No fallback to "any": Sarn only ever searches Instant Buyout and In Person.
+  // No fallback to "any": Nyxih only ever searches Instant Buyout and In Person.
   const offlineFallback = false;
   const usedMins = new Map(specs.map((spec) => [spec.id, spec.min]));
   const chosen = { search, ...attempt };

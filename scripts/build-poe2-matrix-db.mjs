@@ -6,8 +6,8 @@ import { normalizeStat } from '../src/main/data/matrix/normalize.js';
 
 const ROOT = path.resolve('data/poe2/pob');
 const OUT_DIR = path.resolve('data/poe2/db');
-const FINAL_DB = path.join(OUT_DIR, 'sarn-poe2.sqlite');
-const DB_FILE = path.join(OUT_DIR, 'sarn-poe2.build.sqlite');
+const FINAL_DB = path.join(OUT_DIR, 'nyxih-poe2.sqlite');
+const DB_FILE = path.join(OUT_DIR, 'nyxih-poe2.build.sqlite');
 const MANIFEST_FILE = path.join(OUT_DIR, 'build-manifest.json');
 const EXPECTED_FILE = path.resolve('data/poe2/expected/1.0-uniques.json');
 const GAME_DATA_DIR = path.resolve(process.env.POE2_GAME_DATA_DIR || 'data/poe2/game');
@@ -20,7 +20,7 @@ const GAME_META = (() => {
     return {};
   }
 })();
-const CACHE = path.join(process.env.APPDATA || '', 'Sarn', 'cache');
+const CACHE = path.join(process.env.APPDATA || '', 'Nyxih', 'cache');
 const DATA_ERA_OVERRIDE = process.env.POE2_DATA_ERA || '';
 
 if (!fs.existsSync(path.join(GAME_DATA_DIR, 'base_items.json'))) {
@@ -67,7 +67,7 @@ async function readCacheOrFetch(file, url, maxAge = 12 * 60 * 60 * 1000) {
     /* fall through to a fresh request */
   }
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'Sarn data build', Accept: 'application/json' }
+    headers: { 'User-Agent': 'Nyxih data build', Accept: 'application/json' }
   });
   if (!response.ok) throw new Error(`${url} returned ${response.status}`);
   return response.json();

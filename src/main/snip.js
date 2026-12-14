@@ -43,7 +43,7 @@ function waitForModifiersReleased(timeoutMs = 2500) {
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnKeys {
+public class NyxihKeys {
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
 }
 "@
@@ -51,7 +51,7 @@ $deadline = [DateTime]::UtcNow.AddMilliseconds(${Number(timeoutMs)})
 while ([DateTime]::UtcNow -lt $deadline) {
   $held = $false
   foreach ($key in @(0x12, 0x10, 0x11)) {
-    if (([SarnKeys]::GetAsyncKeyState($key) -band 0x8000) -ne 0) { $held = $true }
+    if (([NyxihKeys]::GetAsyncKeyState($key) -band 0x8000) -ne 0) { $held = $true }
   }
   if (-not $held) { 'ok'; exit 0 }
   Start-Sleep -Milliseconds 40
@@ -164,7 +164,7 @@ function copyDebugFiles(files, debugDir) {
 async function readSnipItemText() {
   const files = await captureSnipFiles();
   const debugDir = path.join(debugRoot(), new Date().toISOString().replace(/[:.]/g, '-'));
-  const keepDebug = process.env.SARN_OCR_DEBUG === '1';
+  const keepDebug = process.env.NYXIH_OCR_DEBUG === '1';
   try {
     const text = await ocr.readImageItemTexts(files, { debugDir });
     if (keepDebug) {

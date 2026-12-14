@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const DB = path.resolve('data/poe1/db/sarn-poe1.sqlite');
+const DB = path.resolve('data/poe1/db/nyxih-poe1.sqlite');
 const db = new DatabaseSync(DB, { readOnly: true });
 const one = (sql, ...args) => db.prepare(sql).get(...args);
 const all = (sql, ...args) => db.prepare(sql).all(...args);

@@ -1,9 +1,9 @@
-# Sarn — project instructions
+# Nyxih — project instructions
 
 Canonical global rules: `C:\AI\AI_Memory\AGENTS.md` (via `C:\AI\AGENTS.md`).
-This file adds only what is specific to Sarn.
+This file adds only what is specific to Nyxih.
 
-**Location:** `C:\AI\Projects\Sarn`
+**Location:** `C:\AI\Projects\Nyxih`
 **Purpose:** an Electron overlay for Path of Exile 1 & 2 — campaign companion plus item price
 checker. Ad-free, GPL-3.0, nothing read or written that the player did not ask for.
 **Stack:** Electron 45 (CJS main/preload) + vanilla ES modules in the renderer. No bundler, no
@@ -19,7 +19,7 @@ framework, no build step.
    Nothing else is ever sent to the game.
 3. **Logs and clipboard only.** Never read game memory, game files, `Content.ggpk`, or process
    state. Never scrape the trade website.
-4. **Settings and downloaded data live in `%APPDATA%\Sarn`.** Never write next to the
+4. **Settings and downloaded data live in `%APPDATA%\Nyxih`.** Never write next to the
    executable or inside the asar.
 5. **The disclaimer stays visible**: "This product isn't affiliated with or endorsed by
    Grinding Gear Games in any way."

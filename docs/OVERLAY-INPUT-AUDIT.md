@@ -1,7 +1,7 @@
 # Overlay input architecture audit
 
-Audit loop comparing Sarn with the proven overlay models in Awakened PoE Trade
-and PoE Overlay. Each round: research the external implementation, audit Sarn
+Audit loop comparing Nyxih with the proven overlay models in Awakened PoE Trade
+and PoE Overlay. Each round: research the external implementation, audit Nyxih
 against it, fix concrete findings, re-run the mechanical audit.
 
 ## External reference models
@@ -39,7 +39,7 @@ against it, fix concrete findings, re-run the mechanical audit.
 | --- | --- |
 | Every forwarded mousemove re-applied game-window ownership and native ignore styles through the PowerShell helper. Hundreds of native style writes per second raced click hit-testing. | `hoverInteractive()` is transition-gated and no longer re-applies ownership. |
 | Forwarded hover only re-activated when the surface **changed**. After a focus transition passivated the host with the cursor already inside the panel, the panel stayed click-dead. | `overlay-host.js` reasserts `overlayHover()` on every forwarded move (throttled to 40 ms). |
-| Game-focus watcher passivated the host even while a panel was open. | `sarnPanelsOpen()` gates the watcher; added missing `marketWindow` and `regexBuilderWindow`. |
+| Game-focus watcher passivated the host even while a panel was open. | `nyxihPanelsOpen()` gates the watcher; added missing `marketWindow` and `regexBuilderWindow`. |
 | Hook gestures classified with the live cursor instead of the event's own coordinates; fast move-to-S clicks were evaluated after the pointer had already left the lens. | Added `hookPointer(event)` using `uiohook` event coordinates converted to DIP. |
 | `targetBounds`/`syncHostBounds` mixed the library's physical-pixel target rect with DIP surface coordinates. | Convert with `screen.screenToDipRect()` exactly like electron-overlay-window. |
 | Guide click-through override survived `setPassive()`, leaving the whole host click-through. | `setPassive()` clears `mousePassthrough`. |
@@ -54,7 +54,7 @@ against it, fix concrete findings, re-run the mechanical audit.
 | Re-clicking the active nav tab re-rendered the entire view (including duplicate/replayed clicks). | `setView()` is idempotent for the current tab. |
 | Boot awaited `getCampaign()` + `campaignState()` before binding the nav. | Navigation binds and paints first; campaign/tracker load asynchronously. |
 | Library tabs re-rendered unconditionally after an IPC listing refresh. | Only re-render when the listing actually changed. |
-| Dialogs never entered a real interactive state; Sarn relied on synthetic clicks into an unfocused window. | Companion opens with `activateHost()` (focus + foreground-lock helper), and returns foreground to the game on close. |
+| Dialogs never entered a real interactive state; Nyxih relied on synthetic clicks into an unfocused window. | Companion opens with `activateHost()` (focus + foreground-lock helper), and returns foreground to the game on close. |
 
 ## Audit rounds
 
@@ -66,9 +66,9 @@ windows inspected. Its UIs are **separate declared windows**: `ingame-guide`,
 has its own transparent/click-through/keyboard-focus configuration and is mixed
 into the game by Overwolf's overlay runtime. It is not one full-screen DOM host.
 
-Consequence for Sarn: the stable path is one frameless native BrowserWindow per
+Consequence for Nyxih: the stable path is one frameless native BrowserWindow per
 panel (Companion, lens, area guide, timer, trade, market, notes), exactly what
-Sarn already had before the single-DOM experiment. `initOverlay()` now only
+Nyxih already had before the single-DOM experiment. `initOverlay()` now only
 creates the DOM host when `--one-dom` is passed explicitly; the native window
 path is the default.
 
@@ -77,9 +77,9 @@ path is the default.
 The live PoE Overlay II guide shows the required lifetime: visible over the game
 even after alt-tabbing, never over the desktop, independent of game foreground.
 
-Sarn now applies that to every native panel:
+Nyxih now applies that to every native panel:
 
-- each Sarn window's Win32 owner is the Path of Exile HWND;
+- each Nyxih window's Win32 owner is the Path of Exile HWND;
 - `WS_EX_TOPMOST` is cleared (normal z-order: above the game, below normal apps);
 - minimizing the game hides its owned windows with it;
 - the S lens and area guide stay attached to the game surface, not the desktop;
@@ -98,9 +98,9 @@ event, dispatching `onTerminated()` without destroying its window map. Its
 in-game windows are managed by the Overwolf overlay runtime, so game exit does
 not destroy them.
 
-Sarn's native windows are real Win32 windows owned by the game HWND; Windows
+Nyxih's native windows are real Win32 windows owned by the game HWND; Windows
 destroys owned windows when the owner is destroyed. To match the reference
-lifetime, Sarn now has an unowned keeper window (so all game-owned panels closing
+lifetime, Nyxih now has an unowned keeper window (so all game-owned panels closing
 does not quit the app) and recreates the lens/guide/Companion when the game
 launches again. This is the native-Electron equivalent of PoE Overlay's empty
 `window-all-closed` handler plus runtime-managed panels.

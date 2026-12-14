@@ -12,7 +12,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
   };
 
   async function reload() {
-    state.items = await window.sarn.libraryList(kind);
+    state.items = await window.nyxih.libraryList(kind);
     if (state.armDelete && !state.items.some((entry) => entry.id === state.armDelete)) {
       state.armDelete = null;
     }
@@ -48,7 +48,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
 
   function openModal(item = null) {
     if (externalEditor) {
-      window.sarn.openNote({
+      window.nyxih.openNote({
         id: item ? item.id : null,
         name: item ? item.name : '',
         body: item ? item.body : ''
@@ -72,7 +72,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
   async function save(ctx) {
     state.busy = true;
     try {
-      await window.sarn.librarySave({
+      await window.nyxih.librarySave({
         kind,
         id: state.editingId,
         name: state.name || singular,
@@ -97,7 +97,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
     }
     state.busy = true;
     try {
-      await window.sarn.libraryDelete({ kind, id });
+      await window.nyxih.libraryDelete({ kind, id });
       state.armDelete = null;
       await reload();
       toast(`${singular} deleted.`, 'good');
@@ -110,7 +110,7 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
   }
 
   async function copy(text) {
-    await window.sarn.libraryCopy(text);
+    await window.nyxih.libraryCopy(text);
     toast('Copied to clipboard.', 'good');
   }
 
@@ -202,10 +202,10 @@ function createLibraryView({ kind, title, singular, placeholder, folderLabel, ex
       panel.querySelector('#library-modal-name')?.focus();
     });
     panel.querySelector('[data-action="regex-builder"]')?.addEventListener('click', () => {
-      window.sarn.openRegexBuilder();
+      window.nyxih.openRegexBuilder();
     });
     panel.querySelector('[data-action="library-folder"]')?.addEventListener('click', async () => {
-      const result = await window.sarn.libraryFolder(kind);
+      const result = await window.nyxih.libraryFolder(kind);
       toast(result.ok ? `Opened ${folderLabel}` : result.error || 'Could not open folder.', result.ok ? 'info' : 'error');
     });
 

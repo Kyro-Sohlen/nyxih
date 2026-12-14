@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11
 **Scope:** Freshly extracted Path of Exile 2 1.0 client files from the Steam install.
-**Rule:** No PoB, trade API, community database, or existing Sarn data was used to fill gaps.
+**Rule:** No PoB, trade API, community database, or existing Nyxih data was used to fill gaps.
 
 ## Inputs
 
@@ -154,7 +154,7 @@ No hidden structured unique layout was found in the client files.
 | Variant → modifier layout | **absent** | — |
 | Complete unique catalogue with rolls | **not derivable from client data alone** | — |
 
-## What this means for Sarn
+## What this means for Nyxih
 
 The previous assumption that client data contains complete unique layouts is
 false. The correct no-fallback position is:

@@ -19,7 +19,7 @@ function statusLabel(status) {
 }
 
 function tooltip(status) {
-  return `Sarn ${app.getVersion()} — ${statusLabel(status)}`;
+  return `Nyxih ${app.getVersion()} — ${statusLabel(status)}`;
 }
 
 function rebuildMenu(onOpen, onExit) {
@@ -28,9 +28,9 @@ function rebuildMenu(onOpen, onExit) {
     Menu.buildFromTemplate([
       { label: statusLabel(lastStatus), enabled: false },
       { type: 'separator' },
-      { label: 'Open Sarn', click: onOpen },
+      { label: 'Open Nyxih', click: onOpen },
       { type: 'separator' },
-      { label: 'Exit Sarn', click: onExit }
+      { label: 'Exit Nyxih', click: onExit }
     ])
   );
 }

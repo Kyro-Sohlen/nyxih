@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Sarn — campaign companion & price lens for Path of Exile 1 & 2.
+ * Nyxih — campaign companion & price lens for Path of Exile 1 & 2.
  *
  * Three windows: a small always-visible lens (icon), the companion panel it
  * opens, and a price popup that only exists while the price-check hotkey is in
@@ -24,19 +24,19 @@ const clickthrough = require('./clickthrough');
 // Some Windows/driver combinations still reset the GPU when transparent
 // always-on-top windows go through DirectComposition. Opt-in compatibility mode
 // removes that path entirely.
-const COMPAT = process.argv.includes('--compat') || process.env.SARN_COMPAT === '1';
+const COMPAT = process.argv.includes('--compat') || process.env.NYXIH_COMPAT === '1';
 if (COMPAT) {
   app.commandLine.appendSwitch('disable-gpu');
   app.commandLine.appendSwitch('disable-gpu-compositing');
   app.commandLine.appendSwitch('disable-direct-composition');
   app.commandLine.appendSwitch('disable-features', 'DirectComposition');
-  console.log('[sarn] compatibility mode: GPU/DirectComposition disabled');
+  console.log('[nyxih] compatibility mode: GPU/DirectComposition disabled');
 }
 
 // Custom scheme for locally cached item icons (see trade/icon-store.js). It must be
 // registered before the app is ready, and only the icon cache directory is served.
 protocol.registerSchemesAsPrivileged([
-  { scheme: 'sarn-icon', privileges: { standard: true, secure: true, supportFetchAPI: true } }
+  { scheme: 'nyxih-icon', privileges: { standard: true, secure: true, supportFetchAPI: true } }
 ]);
 
 const settingsStore = require('./settings');
@@ -100,7 +100,7 @@ const SMOKE_DIR = (() => {
     fs.mkdirSync(dir, { recursive: true });
     return dir;
   } catch {
-    return path.join(app.getPath('temp'), 'sarn-smoke');
+    return path.join(app.getPath('temp'), 'nyxih-smoke');
   }
 })();
 
@@ -179,7 +179,7 @@ function windowHwndString(win) {
  */
 function applyNativeGameOwnership() {
   for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.__sarnGameWindow || win.isDestroyed()) continue;
+    if (!win.__nyxihGameWindow || win.isDestroyed()) continue;
     if (win === tradeLoginWindow) continue;
     const hwnd = windowHwndString(win);
     // Once owning has failed, keep the visibility fallback; retry ownership but
@@ -193,7 +193,7 @@ function applyNativeGameOwnership() {
     }
     if (!nativeGameOwnerHwnd) continue;
     if (!hwnd) continue;
-    if (win.__sarnOwnerHwnd === nativeGameOwnerHwnd && !nativeOwnerWarnings.has(hwnd)) {
+    if (win.__nyxihOwnerHwnd === nativeGameOwnerHwnd && !nativeOwnerWarnings.has(hwnd)) {
       continue;
     }
     clickthrough
@@ -201,7 +201,7 @@ function applyNativeGameOwnership() {
       .then((ok) => {
         if (ok) {
           nativeOwnerWarnings.delete(hwnd);
-          win.__sarnOwnerHwnd = nativeGameOwnerHwnd;
+          win.__nyxihOwnerHwnd = nativeGameOwnerHwnd;
           try {
             win.setAlwaysOnTop(false);
           } catch {
@@ -227,13 +227,13 @@ function applyNativeGameOwnership() {
 
 /** Await ownership before first show so a new window cannot flash in the taskbar. */
 async function ensureNativeOwnership(win) {
-  if (!win || win.isDestroyed() || !win.__sarnGameWindow || !nativeGameOwnerHwnd) return false;
-  if (win.__sarnOwnerHwnd === nativeGameOwnerHwnd) return true;
+  if (!win || win.isDestroyed() || !win.__nyxihGameWindow || !nativeGameOwnerHwnd) return false;
+  if (win.__nyxihOwnerHwnd === nativeGameOwnerHwnd) return true;
   const hwnd = windowHwndString(win);
   if (!hwnd) return false;
   const ok = await clickthrough.setOwner(hwnd, nativeGameOwnerHwnd).catch(() => false);
   if (ok) {
-    win.__sarnOwnerHwnd = nativeGameOwnerHwnd;
+    win.__nyxihOwnerHwnd = nativeGameOwnerHwnd;
     try {
       win.setAlwaysOnTop(false);
     } catch {
@@ -349,11 +349,11 @@ function broadcast() {
   // enough and avoids five identical state renders per change.
   if (overlay.isAttached()) {
     const first = liveWindows()[0];
-    if (first) first.webContents.send('sarn:state', state);
+    if (first) first.webContents.send('nyxih:state', state);
     return;
   }
   for (const win of liveWindows()) {
-    win.webContents.send('sarn:state', state);
+    win.webContents.send('nyxih:state', state);
   }
 }
 
@@ -377,7 +377,7 @@ function reportRendererError(payload) {
   const entry = { at: new Date().toISOString(), ...payload };
   rendererErrors.push(entry);
   if (rendererErrors.length > 100) rendererErrors.splice(0, rendererErrors.length - 100);
-  console.error('[sarn] renderer error:', JSON.stringify(entry));
+  console.error('[nyxih] renderer error:', JSON.stringify(entry));
   try {
     const file = path.join(app.getPath('userData'), 'renderer-errors.log');
     fs.appendFileSync(file, `${JSON.stringify(entry)}\n`, 'utf8');
@@ -462,7 +462,7 @@ function setClickThrough(value, { focus = true } = {}) {
     presentCompanion();
   // Opening S always lands on the Companion, never a panel the user left open.
   if (companionWindow && !companionWindow.isDestroyed()) {
-    companionWindow.webContents.send('sarn:companion:home');
+    companionWindow.webContents.send('nyxih:companion:home');
   }
     companionWindow.focus();
   }
@@ -498,8 +498,8 @@ async function returnFocusToGame() {
  * cannot be focused cannot steal the game's foreground.
  */
 function beginExternalFocus() {
-  // A browser/file picker now owns the foreground. Keep this latched until Sarn
-  // or the game is deliberately activated, so closing Sarn cannot reclaim focus.
+  // A browser/file picker now owns the foreground. Keep this latched until Nyxih
+  // or the game is deliberately activated, so closing Nyxih cannot reclaim focus.
   externalFocusHold = 1;
   // The full-screen overlay host must never stay mouse-interactive while another
   // app owns the foreground, or it blocks the desktop with an invisible sheet.
@@ -528,7 +528,7 @@ function overlayVisible() {
   );
 }
 
-function sarnPanelsOpen() {
+function nyxihPanelsOpen() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
     compareWindow, marketWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
@@ -565,7 +565,7 @@ function hookPointer(event) {
 
 /**
  * The lens/i are game-owned windows: when another app is foreground they can be
- * covered, so a rectangle test alone would toggle Sarn through Chrome.
+ * covered, so a rectangle test alone would toggle Nyxih through Chrome.
  */
 function lensInputAllowed() {
   return gameFocused || Boolean(BrowserWindow.getFocusedWindow());
@@ -671,7 +671,7 @@ function updateSurfaceDrag(cursor) {
 let lensHideTimer = null;
 let gameBlurTimer = null;
 
-function sarnWindowFocused() {
+function nyxihWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
@@ -688,16 +688,16 @@ function clearGameBlurTimer() {
 }
 
 function hideSurfacesForGameBlur() {
-  // Keep the host mouse-interactive while a Sarn panel is open. Otherwise the
+  // Keep the host mouse-interactive while a Nyxih panel is open. Otherwise the
   // game-blur event makes the whole DOM overlay click-through for a moment and
-  // Sarn appears to ignore clicks.
-  if (!overlay.isKeyboardActive() && !sarnPanelsOpen()) overlay.setPassive();
+  // Nyxih appears to ignore clicks.
+  if (!overlay.isKeyboardActive() && !nyxihPanelsOpen()) overlay.setPassive();
   // Another application owns the foreground: drop the always-on-top host so it
   // does not sit over the browser/desktop. Surface visibility is preserved, so
   // the existing game-focus path can showHost() again without rebuilding panels.
-  // Keep it while the user is actively using a Sarn surface.
+  // Keep it while the user is actively using a Nyxih surface.
   if (!overlay.isAttached()) return;
-  if (overlay.isKeyboardActive() || sarnPanelsOpen() || sarnWindowFocused()) return;
+  if (overlay.isKeyboardActive() || nyxihPanelsOpen() || nyxihWindowFocused()) return;
   setGuidePassthrough(false);
   // The host is owned by the game window in normal (non-topmost) z-order, so
   // other apps already cover it when appropriate. Nothing to hide here.
@@ -721,7 +721,7 @@ function hideLensNow() {
 }
 
 // Windows' snipping overlay must own the mouse. While a capture front end is
-// foreground, suspend every Sarn surface so neither the lens nor the companion
+// foreground, suspend every Nyxih surface so neither the lens nor the companion
 // can eat the click that starts the snip.
 let captureSuspended = null;
 let captureFrontActive = false;
@@ -731,7 +731,7 @@ function suspendForCapture() {
   if (captureSuspended) return;
   captureSuspended = {};
   overlay.setCaptureMode(true);
-  // A screenshot must contain Sarn exactly as it looks. Do not hide, reshape,
+  // A screenshot must contain Nyxih exactly as it looks. Do not hide, reshape,
   // fade or re-order any window here. Only global input handling is gated.
 }
 
@@ -739,13 +739,13 @@ function resumeAfterCapture() {
   if (!captureSuspended) return;
   captureSuspended = null;
   overlay.setCaptureMode(false);
-  // Do not show/reveal anything here. Sarn was never hidden or reshaped for
+  // Do not show/reveal anything here. Nyxih was never hidden or reshaped for
   // capture mode; forcing a show/repaint here is what looked like a reload on
   // every Print Screen press and release.
 }
 
 /**
- * The lens lives while the game is focused or while a Sarn panel is open. It must
+ * The lens lives while the game is focused or while a Nyxih panel is open. It must
  * never disappear simply because opening the companion took focus from the game.
  */
 function keepLensOnTop() {
@@ -946,7 +946,7 @@ function revealLens(force = false) {
 }
 
 /**
- * Hide only when the game is not active and no Sarn surface is open. The short
+ * Hide only when the game is not active and no Nyxih surface is open. The short
  * delay absorbs stash/loading focus blips without leaving the S on the desktop.
  */
 function syncLensVisibility({ delayHide = 0 } = {}) {
@@ -958,7 +958,7 @@ function syncLensVisibility({ delayHide = 0 } = {}) {
     lensHideTimer = null;
   }
   // While a game session is running the lens is the persistent way back in.
-  // Closing a panel moves focus to Sarn for a moment; that must never hide the
+  // Closing a panel moves focus to Nyxih for a moment; that must never hide the
   // lens (and with it the shaped host) just because the game is not foreground.
   if (gameRunning || overlayVisible()) {
     revealLens();
@@ -1024,7 +1024,7 @@ function hideCompanion({ refocusGame = true } = {}) {
   }
   // Closing the panel always hands focus back to the game when it is running.
   // Click-away used to pass refocusGame:false, but the click can be consumed before
-  // Windows gives the game focus, leaving an invisible Sarn window as foreground
+  // Windows gives the game focus, leaving an invisible Nyxih window as foreground
   // and the lens hidden forever.
   if (refocusGame && !SMOKE && gameRunning) {
     void returnFocusToGame();
@@ -1043,7 +1043,7 @@ function openNoteWindow(payload = {}) {
 
   if (noteWindow && !noteWindow.isDestroyed()) {
     if (noteWindow.isMinimized()) noteWindow.restore();
-    noteWindow.webContents.send('sarn:note:data', note);
+    noteWindow.webContents.send('nyxih:note:data', note);
     revealWindow(noteWindow, { focus: false });
     externalFocusHold = 0;
     overlay.reactivate();
@@ -1074,7 +1074,7 @@ function openNoteWindow(payload = {}) {
     overlay.reactivate();
   });
   noteWindow.webContents.once('did-finish-load', () => {
-    if (noteWindow && !noteWindow.isDestroyed()) noteWindow.webContents.send('sarn:note:data', note);
+    if (noteWindow && !noteWindow.isDestroyed()) noteWindow.webContents.send('nyxih:note:data', note);
   });
   noteWindow.on('closed', () => {
     noteWindow = null;
@@ -1254,7 +1254,7 @@ function closeCompareWindow() {
   // Drop the captured items while hidden: no need to keep two parsed items and
   // their DOM cards resident between comparisons.
   try {
-    compareWindow.webContents.send('sarn:compare:reset');
+    compareWindow.webContents.send('nyxih:compare:reset');
   } catch {
     /* surface */
   }
@@ -1318,7 +1318,7 @@ let compareCaptureInFlight = false;
 async function openCompareAndCapture() {
   if (compareCaptureInFlight) {
     const busy = compareWindow && !compareWindow.isDestroyed() ? compareWindow : ensureCompareWindow();
-    busy?.webContents.send('sarn:compare:error', {
+    busy?.webContents.send('nyxih:compare:error', {
       message: 'Still capturing the previous item…'
     });
     return;
@@ -1336,13 +1336,13 @@ async function openCompareAndCapture() {
       await new Promise((resolve) => win.webContents.once('did-finish-load', resolve));
     }
     if (!wasVisible) {
-      win.webContents.send('sarn:compare:reset');
+      win.webContents.send('nyxih:compare:reset');
       revealWindow(win, { focus: false });
       overlay.reactivate();
     }
     const result = await captureCompareItem({ forceGameFocus: true });
     win.webContents.send(
-      result.ok ? 'sarn:compare:item' : 'sarn:compare:error',
+      result.ok ? 'nyxih:compare:item' : 'nyxih:compare:error',
       result.ok ? { item: result.item } : { message: result.message }
     );
   } finally {
@@ -1362,7 +1362,7 @@ function pushTasksState() {
   // alt-tab/second-monitor click, which looked like a refresh flash.
   if (serialized === lastTasksStateJson) return;
   lastTasksStateJson = serialized;
-  tasksWindow.webContents.send('sarn:campaign:changed', state);
+  tasksWindow.webContents.send('nyxih:campaign:changed', state);
 }
 
 function showTasks() {
@@ -1398,7 +1398,7 @@ function showTimer() {
     });
   }
   try {
-    timerWindow.webContents.send('sarn:mini:state', mini.state());
+    timerWindow.webContents.send('nyxih:mini:state', mini.state());
   } catch {
     /* surface */
   }
@@ -1511,7 +1511,7 @@ function pushMiniState() {
   for (const win of [companionWindow, timerWindow, tasksWindow]) {
     if (!win || win.isDestroyed()) continue;
     try {
-      win.webContents.send('sarn:mini:state', state);
+      win.webContents.send('nyxih:mini:state', state);
     } catch {
       /* surface */
     }
@@ -1557,9 +1557,27 @@ function toggleCompanion() {
   if (now - lastCompanionToggleAt < 300) return;
   lastCompanionToggleAt = now;
   if (!companionWindow || companionWindow.isDestroyed()) return;
-  // With the task panel pinned, the lens toggles between the full panel and the mini.
-  if (companionWindow.isVisible()) hideCompanion();
-  else showCompanion();
+  // A note/search/price panel can be focused while the Companion is still
+  // technically visible underneath it. In that case the lens must bring the
+  // Companion forward, not toggle it hidden (the "N does nothing after
+  // opening a note" bug).
+  const focused = BrowserWindow.getFocusedWindow();
+  const otherPanelFocused =
+    Boolean(focused) && focused !== companionWindow && focused !== iconWindow;
+  if (companionWindow.isVisible() && !otherPanelFocused) {
+    hideCompanion();
+    return;
+  }
+  showCompanion();
+  if (otherPanelFocused && companionWindow.isVisible() && !companionWindow.isFocused()) {
+    companionWindow.focus();
+  }
+  writeHotkeyDebug({
+    event: 'lens-toggle',
+    otherPanelFocused,
+    visible: companionWindow.isVisible(),
+    focused: companionWindow.isFocused()
+  });
 }
 
 /* ---------------- price popup ---------------- */
@@ -1610,7 +1628,7 @@ async function openPriceCheck(options = {}) {
   if (!fromScreen && !itemText && settings.trade && !SMOKE) {
     // On the normal Alt+D path the game is already foreground; calling the Win32
     // focus helper anyway costs ~100ms. Only focus when the watcher says the game
-    // is not focused (or a Sarn window is active, e.g. after Alt+S).
+    // is not focused (or a Nyxih window is active, e.g. after Alt+S).
     let restored = { ok: false, skipped: false };
     try {
       restored =
@@ -1623,7 +1641,7 @@ async function openPriceCheck(options = {}) {
     writeHotkeyDebug({ event: 'focus-game', restored: restored.ok, skipped: Boolean(restored.skipped) });
 
     if (ownWindow) {
-      // A Sarn window was focused; blur it before sending Ctrl+C.
+      // A Nyxih window was focused; blur it before sending Ctrl+C.
       focused.blur();
       await new Promise((resolve) => setTimeout(resolve, 120));
     }
@@ -1655,7 +1673,7 @@ async function openPriceCheck(options = {}) {
       if (!restored.ok) {
         options.errorText =
           options.errorText ||
-          'Sarn could not bring the game to the foreground. Click the game window, hover the item, and press the hotkey again.';
+          'Nyxih could not bring the game to the foreground. Click the game window, hover the item, and press the hotkey again.';
       }
     }
     writeCopyDebug({
@@ -1684,17 +1702,17 @@ async function openPriceCheck(options = {}) {
   // window never appears empty and then re-draws (that read as "opening twice").
   const painted = new Promise((resolve) => {
     const done = () => {
-      ipcMain.removeListener('sarn:price-ready', done);
+      ipcMain.removeListener('nyxih:price-ready', done);
       resolve();
     };
-    ipcMain.once('sarn:price-ready', done);
+    ipcMain.once('nyxih:price-ready', done);
     setTimeout(done, 600);
   });
 
   // A visible popup still shows the previous item until the renderer paints the
   // new one. It was hidden at the top of the hotkey; handing over the new item
   // now keeps the copy/search path unblocked.
-  win.webContents.send('sarn:price-begin', {
+  win.webContents.send('nyxih:price-begin', {
     itemText,
     copyFailed: copyFailed || (fromScreen && !itemText),
     errorText: options.errorText || null,
@@ -1754,7 +1772,7 @@ function closePrice() {
   if (!priceWindow || priceWindow.isDestroyed()) return;
   clearGameBlurTimer();
   try {
-    priceWindow.webContents.send('sarn:price:reset');
+    priceWindow.webContents.send('nyxih:price:reset');
   } catch {
     /* surface */
   }
@@ -1813,7 +1831,7 @@ function openRegexPalette() {
   revealWindow(win, { focus: false });
   externalFocusHold = 0;
   overlay.reactivate();
-  win.webContents.send('sarn:regex:refresh');
+  win.webContents.send('nyxih:regex:refresh');
   writeHotkeyDebug({ event: 'regex-palette' });
 }
 
@@ -1900,7 +1918,7 @@ function openTradeLogin() {
     minHeight: 500,
     alwaysOnTop: true,
     skipTaskbar: true,
-    title: 'Sarn — Path of Exile login',
+    title: 'Nyxih — Path of Exile login',
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -1960,7 +1978,7 @@ function openTradeLogin() {
 
 function noteTradeLogin() {
   if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
-    searchWindow.webContents.send('sarn:trade-search:login-ok');
+    searchWindow.webContents.send('nyxih:trade-search:login-ok');
   }
 }
 
@@ -1991,7 +2009,7 @@ async function openSearchWindow() {
   // so Windows cannot flash a taskbar entry.
   await showNativeGameWindow(searchWindow);
   // Ask the surface to initialize only when it is first shown.
-  sendWhenReady(searchWindow, 'sarn:trade-search:open');
+  sendWhenReady(searchWindow, 'nyxih:trade-search:open');
 }
 
 async function openMarketWindow() {
@@ -2006,7 +2024,7 @@ async function openMarketWindow() {
     });
   }
   await showNativeGameWindow(marketWindow);
-  sendWhenReady(marketWindow, 'sarn:market:open');
+  sendWhenReady(marketWindow, 'nyxih:market:open');
   overlay.armActivationClick();
 }
 
@@ -2032,7 +2050,7 @@ async function openMarketFavorites() {
     });
   }
   await showNativeGameWindow(marketFavoritesWindow);
-  sendWhenReady(marketFavoritesWindow, 'sarn:market:favorites-open');
+  sendWhenReady(marketFavoritesWindow, 'nyxih:market:favorites-open');
 }
 
 function closeMarketFavorites() {
@@ -2225,7 +2243,7 @@ function registerHotkeys() {
   const actions = {
     toggleClickThrough: () => setClickThrough(!clickThrough),
     toggleVisibility: toggleCompanion,
-    refresh: () => companionWindow?.webContents.send('sarn:refresh'),
+    refresh: () => companionWindow?.webContents.send('nyxih:refresh'),
     priceCheck: () => {
       writeHotkeyDebug({ event: 'fired', action: 'priceCheck' });
       openPriceCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
@@ -2296,9 +2314,9 @@ function registerHotkeys() {
     }
   }
 
-  if (hotkeyFailures.length) console.warn('[sarn] hotkey conflicts:', hotkeyFailures);
+  if (hotkeyFailures.length) console.warn('[nyxih] hotkey conflicts:', hotkeyFailures);
   if (hotkeyFailures.length && !hotkeyRetryPending) {
-    // A previous Sarn instance can still own the OS registration for a moment
+    // A previous Nyxih instance can still own the OS registration for a moment
     // during restart. Retry once after it has exited.
     hotkeyRetryPending = true;
     setTimeout(() => {
@@ -2316,7 +2334,7 @@ let hotkeyCaptureUnsubscribe = null;
 
 function emitHotkeyCapture(result) {
   try {
-    companionWindow?.webContents.send('sarn:hotkeys:captured', result);
+    companionWindow?.webContents.send('nyxih:hotkeys:captured', result);
   } catch {
     /* renderer gone */
   }
@@ -2412,7 +2430,7 @@ function setHotkeyCapture(active, target = null) {
   }
 }
 
-ipcMain.on('sarn:hotkeys:capture', (_event, payload) => {
+ipcMain.on('nyxih:hotkeys:capture', (_event, payload) => {
   if (payload && typeof payload === 'object' && payload.active) {
     setHotkeyCapture(true, payload.target);
   } else {
@@ -2466,7 +2484,7 @@ function shutdownCleanly() {
     /* stopping is best effort */
   }
   try {
-    protocol.unhandle('sarn-icon');
+    protocol.unhandle('nyxih-icon');
   } catch {
     /* not registered */
   }
@@ -2478,7 +2496,7 @@ function shutdownCleanly() {
 }
 
 function registerIconProtocol() {  const { iconsDir } = require('./trade/icon-store');
-  protocol.handle('sarn-icon', async (request) => {
+  protocol.handle('nyxih-icon', async (request) => {
     try {
       const parsed = new URL(request.url);
       const name = path.basename(decodeURIComponent(parsed.pathname));
@@ -2492,7 +2510,7 @@ function registerIconProtocol() {  const { iconsDir } = require('./trade/icon-st
         headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' }
       });
     } catch (error) {
-      console.error('[sarn-icon] failed', request.url, error.message);
+      console.error('[nyxih-icon] failed', request.url, error.message);
       return new Response('not found', { status: 404 });
     }
   });
@@ -2558,7 +2576,7 @@ function startCursorPoll() {
     // Last-resort focus self-heal: the host must only own foreground while a
     // text field is being edited. If focus is left behind after a blur/missed
     // IPC, release it and give the game foreground back.
-    if (overlay.isOverlayFocused() && !overlay.isTextFocusActive() && !sarnPanelsOpen()) {
+    if (overlay.isOverlayFocused() && !overlay.isTextFocusActive() && !nyxihPanelsOpen()) {
       overlay.setPassive({ focusGame: true });
       return;
     }
@@ -2589,7 +2607,7 @@ function startCursorPoll() {
 }
 
 async function start() {
-  app.setAppUserModelId('net.sarn.overlay');
+  app.setAppUserModelId('net.nyxih.overlay');
   mini.on('change', () => {
     const state = mini.state();
     if (lastMapActive && state.mapTimer) {
@@ -2618,7 +2636,7 @@ async function start() {
   });
   mini.on('tick', () => pushMiniState());
   mini.init(app.getPath('userData'));
-  // The host renderer must know sarn-icon:// before its first navigation.
+  // The host renderer must know nyxih-icon:// before its first navigation.
   registerIconProtocol();
   // One DOM host must exist before the game title is available.
   overlayHostEnabled = initOverlay(PRELOAD);
@@ -2654,7 +2672,7 @@ async function start() {
   writeHotkeyDebug({ event: 'input-init', ready: prepareInput() });
 
   // Print Screen can open the Windows snipping front end without a detectable
-  // process in time. Suspend Sarn immediately; the watcher extends the suspension
+  // process in time. Suspend Nyxih immediately; the watcher extends the suspension
   // while the snipping UI is actually foreground.
   onKeyDown((event) => {
     try {
@@ -2680,7 +2698,7 @@ async function start() {
   // outside its bounds dismisses it, exactly like clicking away from a tooltip.
   onMouseDown((event) => {
     if (SMOKE) return;
-    // Windows snipping/recording UI owns the screen and mouse. Any Sarn
+    // Windows snipping/recording UI owns the screen and mouse. Any Nyxih
     // click-away logic here would cancel the capture.
     if (captureSuspended || captureFrontActive) return;
     // The game can hold the mouse capture while focused, so Chromium sees hover
@@ -2737,11 +2755,11 @@ async function start() {
     }
     const insideWindow = (win, pad = 0) => pointInWindow(win, cursor, pad);
 
-    // Any click inside a Sarn window activates it; clicks on the S lens are
+    // Any click inside a Nyxih window activates it; clicks on the S lens are
     // handled by the drag/up path. A click outside every main window closes the
     // active windows without focusing the game. Regex mini and mini guide are
     // exempt: they stay until their own X.
-    const insideSarn =
+    const insideNyxih =
       insideWindow(companionWindow, 2) ||
       insideWindow(priceWindow, 2) ||
       insideWindow(noteWindow, 2) ||
@@ -2753,15 +2771,15 @@ async function start() {
       insideWindow(marketWindow, 2) ||
       insideWindow(regexBuilderWindow, 2) ||
       insideWindow(iconWindow, 2);
-    if (insideSarn) {
+    if (insideNyxih) {
       const wasInteractive = overlay.isInteractive();
       const wasFocused = overlay.isOverlayFocused();
       const isLeftClick = event.button === 0 || event.button === 1;
       writeOverlayDebug({ event: 'mousedown-inside', wasInteractive, wasFocused, button: event.button });
       externalFocusHold = 0;
-      // A dialog is visible: make Sarn the real interactive window before this
+      // A dialog is visible: make Nyxih the real interactive window before this
       // click is dispatched. Otherwise every click starts a game-focus round-trip.
-      if (sarnPanelsOpen() && !overlay.isOverlayFocused()) overlay.activateHost();
+      if (nyxihPanelsOpen() && !overlay.isOverlayFocused()) overlay.activateHost();
       // Hover normally already makes the host mouse-interactive. Assert it
       // without activating the overlay, because activateOverlay can steal the
       // game's foreground.
@@ -2786,15 +2804,15 @@ async function start() {
     surfaceDrag = null;
     guideTogglePress = false;
     overlay.setShapeSuppressed(false);
-    // A click outside every Sarn surface must immediately make the full-screen
+    // A click outside every Nyxih surface must immediately make the full-screen
     // host click-through, even if no window is currently marked visible. This is
     // the last line of defence against an invisible overlay blocking the desktop.
     overlay.setPassive();
-    // Outside clicks never close Sarn windows. Panels stay where the user put
+    // Outside clicks never close Nyxih windows. Panels stay where the user put
     // them until their own X is pressed; the click is still handed to whatever
     // is underneath (game/desktop) by making the shaped host passive.
-    const sarnOwnedMouse = overlay.isOverlayFocused() || overlay.isKeyboardActive();
-    if (sarnOwnedMouse && externalFocusHold === 0) {
+    const nyxihOwnedMouse = overlay.isOverlayFocused() || overlay.isKeyboardActive();
+    if (nyxihOwnedMouse && externalFocusHold === 0) {
       setTimeout(() => {
         if (overlay.isOverlayFocused() || overlay.isKeyboardActive()) {
           overlay.releaseHostFocus();
@@ -2951,7 +2969,7 @@ async function start() {
     openMini: () => {
       showCompanion();
       if (companionWindow && !companionWindow.isDestroyed()) {
-        companionWindow.webContents.send('sarn:mini:open');
+        companionWindow.webContents.send('nyxih:mini:open');
       }
     },
     tradeSearchMeta: async () => {
@@ -3005,7 +3023,7 @@ async function start() {
         if (payload.rawFilters || payload.weightStats) {
           try {
             fs.appendFileSync(
-              path.join(process.env.APPDATA || '', 'Sarn', 'trade-deep-debug.log'),
+              path.join(process.env.APPDATA || '', 'Nyxih', 'trade-deep-debug.log'),
               `${JSON.stringify({
                 at: new Date().toISOString(),
                 game,
@@ -3060,7 +3078,7 @@ async function start() {
   });
 
   // Unowned keeper window: game-owned panels can be destroyed with the game
-  // window; this keeps Sarn's tray/hotkeys alive so the UI can be recreated on
+  // window; this keeps Nyxih's tray/hotkeys alive so the UI can be recreated on
   // the next game launch.
   keeperWindow = new BrowserWindow({
     show: false,
@@ -3082,7 +3100,7 @@ async function start() {
     onChanged: (state) => {
       applyCampaignMapMode(state);
       if (companionWindow && !companionWindow.isDestroyed()) {
-        companionWindow.webContents.send('sarn:campaign:changed', state);
+        companionWindow.webContents.send('nyxih:campaign:changed', state);
       }
       pushTasksState();
     }
@@ -3131,8 +3149,8 @@ async function start() {
       }
       // Another app owns the foreground: immediately stop the fullscreen host
       // from intercepting desktop/taskbar clicks. Text editing is the one time
-      // Sarn intentionally needs focus.
-      if (!status.focused && !overlay.isKeyboardActive() && !sarnPanelsOpen()) {
+      // Nyxih intentionally needs focus.
+      if (!status.focused && !overlay.isKeyboardActive() && !nyxihPanelsOpen()) {
         overlay.setPassive();
       }
       applyMiniSurfaces();
@@ -3163,13 +3181,13 @@ async function start() {
         // leaves a game-owned window floating with no owner.
         if (compareWindow && !compareWindow.isDestroyed() && compareWindow.isVisible()) {
           try {
-            compareWindow.webContents.send('sarn:compare:reset');
+            compareWindow.webContents.send('nyxih:compare:reset');
           } catch {
             /* surface */
           }
         }
         for (const win of BrowserWindow.getAllWindows()) {
-          if (!win.__sarnGameWindow || win.isDestroyed() || !win.isVisible()) continue;
+          if (!win.__nyxihGameWindow || win.isDestroyed() || !win.isVisible()) continue;
           try {
             win.hide();
           } catch {
@@ -3215,6 +3233,8 @@ async function runSmoke() {
   let compareThemeOk = false;
   let themeVariantsOk = true;
   let priceLocked = false;
+  let noteLensOk = false;
+  let brandLogosOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3225,7 +3245,7 @@ async function runSmoke() {
       if (bitmap[i] > 8) opaquePixels += 1;
     }
     fs.mkdirSync(SMOKE_DIR, { recursive: true });
-    const file = path.join(SMOKE_DIR, `sarn-${name}.png`);
+    const file = path.join(SMOKE_DIR, `nyxih-${name}.png`);
     fs.writeFileSync(file, image.toPNG());
     const shot = { name, file, size, opaquePixels };
     shots.push(shot);
@@ -3256,12 +3276,12 @@ async function runSmoke() {
 
     // Manual tick path: IPC toggle must round-trip and persist, then be undone.
     taskToggleWorks = await companionWindow.webContents.executeJavaScript(`(async () => {
-      const before = await window.sarn.campaignState();
+      const before = await window.nyxih.campaignState();
       const target = (before.here || []).find((objective) => !objective.done) || before.next;
       if (!target) return true;
-      const after = await window.sarn.campaignToggle({ objectiveId: target.id, done: true });
+      const after = await window.nyxih.campaignToggle({ objectiveId: target.id, done: true });
       const worked = Boolean(after.character && after.character.done > before.character.done);
-      await window.sarn.campaignToggle({ objectiveId: target.id, done: false });
+      await window.nyxih.campaignToggle({ objectiveId: target.id, done: false });
       return worked;
     })()`);
 
@@ -3296,14 +3316,14 @@ async function runSmoke() {
     closeRegexPalette();
     await wait(150);
 
-    await companionWindow.webContents.executeJavaScript('window.sarn.inspectLog()');
+    await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'refreshed');
 
-    await companionWindow.webContents.executeJavaScript('window.sarn.setClickThrough(true)');
+    await companionWindow.webContents.executeJavaScript('window.nyxih.setClickThrough(true)');
     await wait(350);
     await capture(companionWindow, 'clickthrough');
-    await companionWindow.webContents.executeJavaScript('window.sarn.setClickThrough(false)');
+    await companionWindow.webContents.executeJavaScript('window.nyxih.setClickThrough(false)');
     await wait(250);
 
     await click(companionWindow, '[data-view="settings"]');
@@ -3335,7 +3355,7 @@ async function runSmoke() {
     await wait(700);
     await click(companionWindow, '[data-view="feed"]');
     await wait(300);
-    await companionWindow.webContents.executeJavaScript('window.sarn.inspectLog()');
+    await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
     await wait(900);
     await capture(companionWindow, 'poe2');
     await click(companionWindow, '[data-view="settings"]');
@@ -3388,9 +3408,9 @@ async function runSmoke() {
     const chaosIconFile = path.join(app.getPath('userData'), 'cache', 'icons', 'chaos.png');
     if (fs.existsSync(chaosIconFile)) {
       const served = await priceWin.webContents.executeJavaScript(
-        "new Promise((resolve) => { const img = new Image(); img.onload = () => resolve(img.naturalWidth > 0); img.onerror = () => resolve(false); img.src = 'sarn-icon://icons/chaos.png'; })"
+        "new Promise((resolve) => { const img = new Image(); img.onload = () => resolve(img.naturalWidth > 0); img.onerror = () => resolve(false); img.src = 'nyxih-icon://icons/chaos.png'; })"
       );
-      if (!served) throw new Error('sarn-icon protocol did not serve chaos.png');
+      if (!served) throw new Error('nyxih-icon protocol did not serve chaos.png');
     }
 
 
@@ -3480,7 +3500,7 @@ async function runSmoke() {
     openRegexPalette();
     await wait(700);
     await companionWindow.webContents.executeJavaScript(
-      "window.sarn.updateSettings({ ui: { theme: 'light' } })"
+      "window.nyxih.updateSettings({ ui: { theme: 'light' } })"
     );
     showCompanion();
     await wait(600);
@@ -3495,7 +3515,7 @@ async function runSmoke() {
     }
     await wait(800);
     const compareThemeState = await compareWindow.webContents.executeJavaScript(
-      "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.sarn.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
+      "(async () => { const shell = document.querySelector('.compare-shell'); let stateTheme = null; let stateError = null; try { stateTheme = (await window.nyxih.getState()).settings.ui.theme; } catch (error) { stateError = error.message; } return { cls: document.body.className, theme: document.documentElement.dataset.theme, stateTheme, stateError, bg: shell ? getComputedStyle(shell).backgroundColor : null, vars: getComputedStyle(document.body).getPropertyValue('--glass').trim() }; })()"
     );
     console.log('COMPARE_THEME_STATE ' + JSON.stringify(compareThemeState));
     compareThemeOk = String(compareThemeState.bg || '').includes('249');
@@ -3503,7 +3523,7 @@ async function runSmoke() {
     compareWindow.hide();
     for (const theme of ['wraeclast', 'graphite', 'brass']) {
       await companionWindow.webContents.executeJavaScript(
-        `window.sarn.updateSettings({ ui: { theme: '${theme}' } })`
+        `window.nyxih.updateSettings({ ui: { theme: '${theme}' } })`
       );
       showCompanion();
       await wait(450);
@@ -3525,11 +3545,59 @@ async function runSmoke() {
     }
     hideCompanion();
     await companionWindow.webContents.executeJavaScript(
-      "window.sarn.updateSettings({ ui: { theme: 'blue' } })"
+      "window.nyxih.updateSettings({ ui: { theme: 'blue' } })"
     );
     closeRegexPalette();
     setTasksPinned(false);
     await wait(300);
+
+    // Brand marks in every secondary window must be the N logo, and a focused
+    // note must not make the lens toggle the Companion off behind it.
+    const noteWin = openNoteWindow({ name: 'Smoke note', body: 'Smoke note body' });
+    await wait(650);
+    const noteLogoOk = await noteWin.webContents.executeJavaScript(
+      "(() => { const i = document.querySelector('.note-brand img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    await capture(noteWin, 'note-brand');
+    noteWin.focus();
+    await wait(400);
+    const noteWasFocused = noteWin.isFocused();
+    showCompanion();
+    await wait(350);
+    toggleCompanion();
+    await wait(450);
+    noteLensOk = Boolean(noteWasFocused) && companionWindow.isVisible() && companionWindow.isFocused();
+    noteWin.hide();
+    hideCompanion();
+    await wait(250);
+
+    await openSearchWindow();
+    await wait(900);
+    const searchLogoOk = await searchWindow.webContents.executeJavaScript(
+      "(() => { const i = document.querySelector('.search-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    await capture(searchWindow, 'search-brand');
+    closeSearchWindow({ focusGame: false });
+    await wait(350);
+
+    await openMarketWindow();
+    await wait(900);
+    const marketLogoOk = await marketWindow.webContents.executeJavaScript(
+      "(() => { const i = document.querySelector('.market-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    await capture(marketWindow, 'market-brand');
+    closeMarketWindow();
+    await wait(350);
+
+    await openRegexBuilderWindow();
+    await wait(900);
+    const regexLogoOk = await regexBuilderWindow.webContents.executeJavaScript(
+      "(() => { const i = document.querySelector('.rb-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    await capture(regexBuilderWindow, 'regex-builder-brand');
+    closeRegexBuilderWindow();
+    await wait(250);
+    brandLogosOk = Boolean(noteLogoOk && searchLogoOk && marketLogoOk && regexLogoOk);
 
     const report = {
       shots,
@@ -3550,6 +3618,8 @@ async function runSmoke() {
       compareThemeOk,
       themeVariantsOk,
       priceLocked,
+      noteLensOk,
+      brandLogosOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -3588,6 +3658,8 @@ async function runSmoke() {
     if (!compareThemeOk) throw new Error('Compare window did not inherit the theme');
     if (!themeVariantsOk) throw new Error('theme variant did not apply');
     if (!priceLocked) throw new Error('price window should be fixed-size again');
+    if (!noteLensOk) throw new Error('lens did not raise the Companion while a note had focus');
+    if (!brandLogosOk) throw new Error('a secondary window still shows a missing/wrong brand logo');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');
@@ -3637,7 +3709,7 @@ if (!app.requestSingleInstanceLock()) {
     } catch {
       /* best effort */
     }
-    console.error('[sarn] fatal startup error:', error);
+    console.error('[nyxih] fatal startup error:', error);
     app.exit(1);
   });
 }

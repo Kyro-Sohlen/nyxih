@@ -1,4 +1,4 @@
-# Sarn Item & Modifier Matrix Database
+# Nyxih Item & Modifier Matrix Database
 
 This document is the contract for the local PoE database and the recognition
 engine. It exists so data updates are inserted into defined tables instead of
@@ -18,8 +18,8 @@ becoming another pile of downloaded JSON.
 
 | Game | Canonical database |
 | --- | --- |
-| Path of Exile 1 | `data/poe1/db/sarn-poe1.sqlite` |
-| Path of Exile 2 | `data/poe2/db/sarn-poe2.sqlite` |
+| Path of Exile 1 | `data/poe1/db/nyxih-poe1.sqlite` |
+| Path of Exile 2 | `data/poe2/db/nyxih-poe2.sqlite` |
 
 Schema: `src/main/data/matrix/schema.sql` (shared shape, separate files and
 game-scoped rows). See [game-data.md](game-data.md) for the authority and
@@ -215,7 +215,7 @@ throwaway stat filter.
 - The source contains one malformed unique entry (`Item Class: Jewels`); it is
   skipped during ingestion.
 - PoE 2 data is not ingested yet. The schema is game-scoped; PoE 2 will use a
-  separate `sarn-poe2.sqlite` with the same tables.
+  separate `nyxih-poe2.sqlite` with the same tables.
 
 ## Tests
 

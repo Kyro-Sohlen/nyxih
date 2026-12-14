@@ -1,6 +1,6 @@
 # Item coverage
 
-A checkbox list of what Sarn can read from an item and what can be searched.
+A checkbox list of what Nyxih can read from an item and what can be searched.
 This is internal; public release notes stay player-facing.
 
 ## Parsed from the clipboard

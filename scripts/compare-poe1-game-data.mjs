@@ -3,7 +3,7 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const gameDir = path.resolve(process.argv[2] || '.tools/poe1-data-current');
-const db = new DatabaseSync(path.resolve('data/poe1/db/sarn-poe1.sqlite'), { readOnly: true });
+const db = new DatabaseSync(path.resolve('data/poe1/db/nyxih-poe1.sqlite'), { readOnly: true });
 const read = (name) => JSON.parse(fs.readFileSync(path.join(gameDir, name), 'utf8'));
 
 const baseItems = read('base_items.min.json');

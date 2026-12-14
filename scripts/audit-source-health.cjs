@@ -44,7 +44,7 @@ const exposed = new Set([...preload.matchAll(/^\s{2}([A-Za-z_$][\w$]*):/gm)].map
 const calls = new Map();
 for (const file of walk('src/renderer', (name) => name.endsWith('.js') && !name.endsWith('overlay-bundles.js'))) {
   const text = read(file);
-  for (const match of text.matchAll(/window\.sarn\.([A-Za-z_$][\w$]*)/g)) {
+  for (const match of text.matchAll(/window\.nyxih\.([A-Za-z_$][\w$]*)/g)) {
     if (!calls.has(match[1])) calls.set(match[1], new Set());
     calls.get(match[1]).add(file);
   }

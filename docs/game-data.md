@@ -1,6 +1,6 @@
 # Game data and separation
 
-Final architecture rules for Sarn's Path of Exile 1 and Path of Exile 2 data.
+Final architecture rules for Nyxih's Path of Exile 1 and Path of Exile 2 data.
 
 ## Authority
 
@@ -18,8 +18,8 @@ Final architecture rules for Sarn's Path of Exile 1 and Path of Exile 2 data.
 
 | Game | Database | Engine key |
 | --- | --- | --- |
-| Path of Exile 1 | `data/poe1/db/sarn-poe1.sqlite` | `poe1` |
-| Path of Exile 2 | `data/poe2/db/sarn-poe2.sqlite` | `poe2` |
+| Path of Exile 1 | `data/poe1/db/nyxih-poe1.sqlite` | `poe1` |
+| Path of Exile 2 | `data/poe2/db/nyxih-poe2.sqlite` | `poe2` |
 
 Also game-scoped:
 
@@ -95,5 +95,5 @@ announced 1.0 uniques have complete modifier definitions.
 
 ## Installer builds
 
-`npm run build:installer` / `scripts/build-installer.ps1` closes Sarn first, clears only
+`npm run build:installer` / `scripts/build-installer.ps1` closes Nyxih first, clears only
 the current version's partial NSIS artifacts, and retries after a Windows/Defender lock.

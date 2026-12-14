@@ -9,7 +9,7 @@ const { parseItem } = require('../src/main/trade/item-parser.js');
 const { uniqueDefaultMin } = require('../src/main/trade/client.js');
 
 test('the PoE2 matrix is a separate database', () => {
-  assert.equal(fs.existsSync('data/poe2/db/sarn-poe2.sqlite'), true);
+  assert.equal(fs.existsSync('data/poe2/db/nyxih-poe2.sqlite'), true);
   const engine = getEngine('poe2');
   assert.equal(engine.meta().game, 'poe2');
   assert.ok(Number(engine.meta().count_items) > 3000);

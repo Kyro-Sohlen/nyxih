@@ -5,7 +5,7 @@
   "league": "Covens",
   "verified": false,
   "updated": "2026-12-08",
-  "notes": "Zone route and steps parsed from Exile Companion act walkthroughs (data/poe1-act-steps.json). Zone names canonicalised against the Path of Exile wiki act zone lists; trials from the wiki Trial of Ascendancy page. Overridable from %APPDATA%/Sarn/data/poe1-campaign.json.",
+  "notes": "Zone route and steps parsed from Exile Companion act walkthroughs (data/poe1-act-steps.json). Zone names canonicalised against the Path of Exile wiki act zone lists; trials from the wiki Trial of Ascendancy page. Overridable from %APPDATA%/Nyxih/data/poe1-campaign.json.",
   "labs": [
     {
       "id": "normal",
@@ -390,7 +390,7 @@
           "name": "The Sarn Encampment",
           "objectives": [
             {
-              "id": "a3-the-sarn-encampment-turn-in-victarios-secrets-3-busts-0",
+              "id": "a3-the-nyxih-encampment-turn-in-victarios-secrets-3-busts-0",
               "type": "skill",
               "text": "Turn in Victario's Secrets (3 busts) — 1 skill point · 2 respec points",
               "optional": true,

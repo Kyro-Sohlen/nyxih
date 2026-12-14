@@ -21,7 +21,7 @@ const { request } = require('../src/main/trade/http');
 const { parseItem } = require('../src/main/trade/item-parser');
 const { buildQuery } = require('../src/main/trade/query');
 
-const CACHE = `${process.env.APPDATA}\\Sarn\\cache\\trade-items-poe1.json`;
+const CACHE = `${process.env.APPDATA}\\Nyxih\\cache\\trade-items-poe1.json`;
 const TTL = 24 * 60 * 60 * 1000;
 const refresh = process.argv.includes('--refresh');
 
@@ -175,7 +175,7 @@ const fixtures = [
 
 // Magic names hide the base: "<prefix> <base>". Resolve it the way the app does.
 const { loadItems: loadItemIndex, baseFromName } = require('../src/main/trade/items-data');
-const items = await loadItemIndex({ cacheDir: `${process.env.APPDATA}\\Sarn\\cache` });
+const items = await loadItemIndex({ cacheDir: `${process.env.APPDATA}\\Nyxih\\cache` });
 if (baseFromName('Flaring Ezomyte Dagger', items.bases) !== 'Ezomyte Dagger') {
   problems.push('base resolver: Flaring Ezomyte Dagger did not resolve to Ezomyte Dagger');
 }
@@ -197,7 +197,7 @@ for (const [file, check] of fixtures) {
 // Damage" is implicit.stat_3336890334 (Local), not the global twin.
 const { loadStats, resolveMod } = require('../src/main/trade/stats');
 const { isEquipment } = require('../src/main/trade/categories');
-const statData = await loadStats({ cacheDir: `${process.env.APPDATA}\\Sarn\\cache` });
+const statData = await loadStats({ cacheDir: `${process.env.APPDATA}\\Nyxih\\cache` });
 const wand = parseItem(readFileSync(new URL('../test/fixtures/storm-prison.txt', import.meta.url), 'utf8')).item;
 const wandImplicit = wand.mods.find((mod) => mod.type === 'implicit' && /Lightning Damage/.test(mod.text));
 const resolvedImplicit = wandImplicit

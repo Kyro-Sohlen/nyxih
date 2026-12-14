@@ -116,7 +116,7 @@ check(
 );
 
 /* ---------- tracker: act 1 → act 2 ---------- */
-const dir = mkdtempSync(join(tmpdir(), 'sarn-campaign-'));
+const dir = mkdtempSync(join(tmpdir(), 'nyxih-campaign-'));
 const storePath = join(dir, 'progress.json');
 const tracker = new CampaignTracker({ storePath, campaign: data });
 

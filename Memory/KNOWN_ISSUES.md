@@ -7,7 +7,7 @@
   be added manually from the Companion ("＋").
 - PoE 2 has no watcher patterns beyond `[SCENE] Set Source` and its campaign data is still
   the skeleton.
-- A log cleared before Sarn's first run leaves no sequence; the level band then picks the
+- A log cleared before Nyxih's first run leaves no sequence; the level band then picks the
   act, and the catch-up button is the escape hatch.
 - The campaign dataset is marked `verified: false` (facts sourced from the wiki/guide,
   but not yet checked zone-by-zone in game).
@@ -24,7 +24,7 @@ Status: open / watching / fixed. Keep the list short and honest.
 | 6 | No icon / no code signing | open | M5. Unsigned builds will trigger SmartScreen |
 | 7 | Mercenary supports de-duplicated | by design | The same support under two skills appears once; our query is one flat AND group, so a second row would change nothing and risk the complexity cap |
 | 8 | "Too complex" degradation | watching | GGG refused queries around 6–8 filters. The client halves and retries, showing a `reduced` chip; the threshold may shift with GGG's backend |
-| 9 | Long rate-limit bans from probing | fixed | Scripts used to start with an empty limiter history. They now share `%APPDATA%\Sarn\rate-limit.json` (D-022) |
+| 9 | Long rate-limit bans from probing | fixed | Scripts used to start with an empty limiter history. They now share `%APPDATA%\Nyxih\rate-limit.json` (D-022) |
 | 10 | League list realms | fixed | `/data/leagues` returns pc/xbox/sony duplicates; filtered to PC and de-duplicated |
 | 11 | Lens disappears after one click | fixed | Hiding then restoring an always-on-top `focusable:false` window is unreliable on Windows; the lens is never hidden now (D-030) |
 | 12 | Panel goes behind the game / first click seems to close it | fixed | Companion now `screen-saver` topmost, re-asserts on focus, and S re-presents an unfocused panel |
@@ -45,7 +45,7 @@ Status: open / watching / fixed. Keep the list short and honest.
 | 17 | Release workflow untested on GitHub Actions | open | Built locally with `npm run dist`; the `v*` tag path has not run once |
 | 18 | No application icon for the exe/installer | open | Window and lens have art; `build/icon.ico` does not exist yet |
 | 19 | Never build while npm is writing | watching | A background `npm install` rewrote `package.json` mid-pack; the asar shipped a corrupt `package.json` that only failed at launch. `npm run dist` must not overlap dependency changes |
-| 20 | Packaged smoke writes screenshots to `%TEMP%\sarn-smoke` | by design | The asar is read-only; `SMOKE_DIR` falls back to temp when the app dir is not writable |
+| 20 | Packaged smoke writes screenshots to `%TEMP%\nyxih-smoke` | by design | The asar is read-only; `SMOKE_DIR` falls back to temp when the app dir is not writable |
 | 21 | Electron 45 clipboard is async | fixed | `readText()` returns a Promise; `readClipboardText()` awaits either shape |
 | 22 | `executeJavaScript` polling can starve a pending IPC invoke | fixed | Smoke harness no longer polls while price-check is in flight |
 | 23 | Global fetch POST stalls inside the app | fixed | Transport switched to `net.request`; see D-015 |

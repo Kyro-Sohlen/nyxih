@@ -2,9 +2,9 @@
 'use strict';
 
 /**
- * Static contract audit for Sarn's overlay input/window model.
+ * Static contract audit for Nyxih's overlay input/window model.
  *
- * These checks encode the failures found while comparing Sarn with Awakened PoE
+ * These checks encode the failures found while comparing Nyxih with Awakened PoE
  * Trade and PoE Overlay: native state churn on every mouse move, live-cursor
  * gesture classification, missing dialog interactive state, stale click-through
  * overrides, and renderer rebuilds that detach buttons mid-click.
@@ -127,15 +127,15 @@ check(
 );
 
 // 4. Every full overlay panel must keep the host interactive on game blur.
-const panels = main.slice(main.indexOf('function sarnPanelsOpen'), main.indexOf('function pointInWindow'));
+const panels = main.slice(main.indexOf('function nyxihPanelsOpen'), main.indexOf('function pointInWindow'));
 for (const name of ['marketWindow', 'regexBuilderWindow', 'searchWindow', 'compareWindow']) {
-  check(`sarnPanelsOpen includes ${name}`, panels.includes(name), `${name} missing from sarnPanelsOpen()`);
+  check(`nyxihPanelsOpen includes ${name}`, panels.includes(name), `${name} missing from nyxihPanelsOpen()`);
 }
 
 // 5. Forwarded moves must reassert hover, not only on surface change.
 check(
   'forwarded mousemove reasserts hover',
-  host.includes('now - lastHoverAssert > 40') && host.includes('window.sarn.overlayHover?.()'),
+  host.includes('now - lastHoverAssert > 40') && host.includes('window.nyxih.overlayHover?.()'),
   'overlay-host must reassert overlayHover while over a surface'
 );
 
@@ -187,7 +187,7 @@ check(
 );
 check(
   'native ownership is cleared without a game owner',
-  main.includes('win.__sarnOwnerHwnd') && main.includes('nativeOwnerWarnings'),
+  main.includes('win.__nyxihOwnerHwnd') && main.includes('nativeOwnerWarnings'),
   'topmost must be cleared even before a game HWND exists'
 );
 check(
@@ -225,15 +225,15 @@ check(
 
 check(
   'trade window allows local and remote item/currency icons',
-  read('src/renderer/search.html').includes('sarn-icon:') &&
+  read('src/renderer/search.html').includes('nyxih-icon:') &&
     !read('src/renderer/search.html').includes("img-src 'self' data: https:;"),
-  'search.html CSP must allow sarn-icon: for PoE2 currency icons'
+  'search.html CSP must allow nyxih-icon: for PoE2 currency icons'
 );
 check(
   'stat filters show type badges and results load more explicitly',
   read('src/renderer/js/search.js').includes('stat-kind') &&
     read('src/renderer/js/search.js').includes('results-footer') &&
-    read('src/renderer/js/search.js').includes('sarn-select-search'),
+    read('src/renderer/js/search.js').includes('nyxih-select-search'),
   'trade UI needs searchable dropdowns, stat badges and load-more'
 );
 check(
@@ -309,6 +309,50 @@ check(
   read('src/renderer/js/views/market.js').includes('<strong>Market Info</strong>') &&
     !read('src/renderer/js/views/market.js').includes('Market Exchange'),
   'Market Exchange was a misleading name'
+);
+check(
+  'product identity is Nyxih everywhere current',
+  read('package.json').includes('"name": "nyxih"') &&
+    read('package.json').includes('"productName": "Nyxih"') &&
+    read('package.json').includes('"appId": "net.nyxih.overlay"') &&
+    read('package.json').includes('"repo": "nyxih"') &&
+    read('src/renderer/icon.html').includes('./assets/nyxih-logo.png') &&
+    read('src/renderer/index.html').includes('./assets/nyxih-logo.png') &&
+    read('src/renderer/index.html').includes('./assets/div.png') &&
+    read('src/renderer/js/views/settings.js').includes('./assets/nyxih-banner.png'),
+  'package/app identity, repo, lens mark, divider and About banner must be Nyxih'
+);
+check(
+  'old IPC namespace is gone',
+  !read('src/main/ipc.js').includes("'sarn:") &&
+    !read('src/preload/preload.js').includes("'sarn:") &&
+    read('src/preload/preload.js').includes("'nyxih:get-state'"),
+  'IPC channels must use the nyxih namespace after the clean rename'
+);
+check(
+  'Path of Exile Sarn place names are preserved',
+  read('data/poe1-campaign.json').includes('The Sarn Encampment') &&
+    read('data/poe1-campaign.json').includes('The City of Sarn') &&
+    !read('data/poe1-campaign.json').includes('Nyxih Encampment'),
+  'game lore (Sarn Encampment / City of Sarn) must not be renamed'
+);
+check(
+  'every secondary window uses the N brand mark',
+  ['market.html', 'note.html', 'search.html', 'regex-builder.html'].every((file) =>
+    read(`src/renderer/${file}`).includes('./assets/nyxih-logo.png')
+  ) &&
+    !read('src/renderer/market.html').includes('>S<') &&
+    !read('src/renderer/note.html').includes('>S<') &&
+    !read('src/renderer/search.html').includes('>S<') &&
+    !read('src/renderer/regex-builder.html').includes('>.*<'),
+  'Trade Search, Market Info, Note and Regex Builder must show the N logo'
+);
+check(
+  'lens raises the Companion when another panel has focus',
+  read('src/main/main.js').includes('otherPanelFocused') &&
+    read('src/main/main.js').includes('noteLensOk') &&
+    read('src/main/main.js').includes('brandLogosOk'),
+  'a focused Note must not make N toggle the Companion off behind it'
 );
 check(
   'Companion close button is a normal topbar control',

@@ -7,12 +7,12 @@ const SCRIPT = `
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnForeground {
+public class NyxihForeground {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
 }
 "@
-function SarnGame($proc) {
+function NyxihGame($proc) {
   if (-not $proc) { return '' }
   $name = [string]$proc.ProcessName
   if ($name -match 'Launcher|CrashHandler') { return '' }
@@ -25,7 +25,7 @@ function SarnGame($proc) {
   if ($name -match '^PathOfExile' -or $path -match 'Path of Exile') { return 'poe1' }
   return ''
 }
-function SarnCapture($proc) {
+function NyxihCapture($proc) {
   if (-not $proc) { return 0 }
   $name = [string]$proc.ProcessName
   $title = [string]$proc.MainWindowTitle
@@ -34,19 +34,19 @@ function SarnCapture($proc) {
   return 0
 }
 while ($true) {
-  $handle = [SarnForeground]::GetForegroundWindow()
+  $handle = [NyxihForeground]::GetForegroundWindow()
   $procId = [uint32]0
-  [void][SarnForeground]::GetWindowThreadProcessId($handle, [ref]$procId)
+  [void][NyxihForeground]::GetWindowThreadProcessId($handle, [ref]$procId)
   $focusProc = $null
   try { $focusProc = Get-Process -Id $procId -ErrorAction Stop } catch {}
   $procs = @(Get-Process -Name 'PathOfExile*' -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -notmatch 'Launcher|CrashHandler' })
   $running = $procs.Count -gt 0
-  $focusGame = SarnGame $focusProc
+  $focusGame = NyxihGame $focusProc
   $focused = $running -and [bool]$focusGame
-  $runningGames = @($procs | ForEach-Object { SarnGame $_ } | Where-Object { $_ } | Select-Object -Unique)
+  $runningGames = @($procs | ForEach-Object { NyxihGame $_ } | Where-Object { $_ } | Select-Object -Unique)
   $game = if ($running) { $focusGame } else { '' }
   if (-not $game -and $runningGames.Count -eq 1) { $game = $runningGames[0] }
-  $capture = SarnCapture $focusProc
+  $capture = NyxihCapture $focusProc
   $gameHandle = 0
   if ($focusGame) {
     $gameHandle = $handle.ToInt64()
@@ -85,7 +85,7 @@ function captureForProcess(processName, title = '') {
 /**
  * Persistent foreground watcher: emits { running, focused, game } when any
  * changes. The game is whichever client has focus, or the only running client
- * when Sarn itself has focus. Returns a stop function.
+ * when Nyxih itself has focus. Returns a stop function.
  */
 function startGameWatch(onChange) {
   let stopped = false;

@@ -12,7 +12,7 @@ const { priceCheck } = require('../src/main/trade/client');
 const { cooldownFor } = require('../src/main/trade/http');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const cacheDir = `${process.env.APPDATA}\\Sarn\\cache`;
+const cacheDir = `${process.env.APPDATA}\\Nyxih\\cache`;
 const league = process.argv[2] || 'Covens';
 
 const cases = [

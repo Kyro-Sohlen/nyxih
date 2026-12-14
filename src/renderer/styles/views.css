@@ -2407,7 +2407,7 @@
   color: var(--text);
 }
 
-/* Sarn Mini */
+/* Nyxih Mini */
 .mini-clock {
   margin-top: 10px;
   color: var(--text);
@@ -3142,4 +3142,14 @@
 .popup-shell .item-thumb {
   width: 40px;
   height: 40px;
+}
+
+/* Nyxih brand banner in Settings → About. */
+.about-banner {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 0 8px;
+  object-fit: contain;
 }

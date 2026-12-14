@@ -9,7 +9,7 @@ const { loadStats } = require('../src/main/trade/stats');
 const { buildClusterPlan } = require('../src/main/trade/cluster');
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
-const stats = await loadStats({ cacheDir: path.join(process.env.APPDATA, 'Sarn', 'cache') });
+const stats = await loadStats({ cacheDir: path.join(process.env.APPDATA, 'Nyxih', 'cache') });
 
 const plan = (file) =>
   buildClusterPlan(

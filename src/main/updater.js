@@ -18,7 +18,7 @@ let state = {
 
 function broadcast() {
   for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.isDestroyed()) win.webContents.send('sarn:update:state', state);
+    if (!win.isDestroyed()) win.webContents.send('nyxih:update:state', state);
   }
 }
 
@@ -34,10 +34,10 @@ function setState(patch) {
 function registerIpc() {
   if (registered) return;
   registered = true;
-  ipcMain.handle('sarn:update:get', () => state);
-  ipcMain.handle('sarn:update:check', () => checkForUpdates(true));
-  ipcMain.handle('sarn:update:download', () => downloadUpdate());
-  ipcMain.handle('sarn:update:install', () => installUpdate());
+  ipcMain.handle('nyxih:update:get', () => state);
+  ipcMain.handle('nyxih:update:check', () => checkForUpdates(true));
+  ipcMain.handle('nyxih:update:download', () => downloadUpdate());
+  ipcMain.handle('nyxih:update:install', () => installUpdate());
 }
 
 async function checkForUpdates(manual = false) {
@@ -78,7 +78,7 @@ async function downloadUpdate() {
 
 function installUpdate() {
   if (!updater || state.status !== 'downloaded') return state;
-  // Updates are requested from inside Sarn: install silently and relaunch.
+  // Updates are requested from inside Nyxih: install silently and relaunch.
   setImmediate(() => updater.quitAndInstall(true, true));
   return state;
 }
@@ -132,7 +132,7 @@ function initUpdater() {
       status: 'downloaded',
       availableVersion: info.version,
       percent: 100,
-      message: `Update ${info.version} is ready — restart Sarn to install it.`,
+      message: `Update ${info.version} is ready — restart Nyxih to install it.`,
       checkedAt: new Date().toISOString()
     });
     if (installWanted) {
@@ -141,7 +141,7 @@ function initUpdater() {
         status: 'downloaded',
         availableVersion: info.version,
         percent: 100,
-        message: `Installing ${info.version}… Sarn will restart.`,
+        message: `Installing ${info.version}… Nyxih will restart.`,
         checkedAt: new Date().toISOString()
       });
       setTimeout(() => installUpdate(), 1200);

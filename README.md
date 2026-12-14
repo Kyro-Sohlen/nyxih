@@ -1,39 +1,40 @@
-# Sarn
+# Nyxih
+
+<p align="center">
+  <img src="Documentation/media/nyxih-banner.png" width="560" alt="Nyxih">
+</p>
 
 **Campaign companion & price lens for Path of Exile 1 & 2.** A frameless overlay pinned
 above the game in normal window order — so it stays visible on the game monitor without
 covering your browser or other apps.
 
-**Repo:** https://github.com/Kyro-Sohlen/sarn · **Licence:** GPL-3.0
+**Repo:** https://github.com/Kyro-Sohlen/nyxih · **Licence:** GPL-3.0
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) — the authoritative list of what Sarn does and does not do.
+> Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-<p align="center">
-  <img src="Documentation/media/icon.png" width="56" alt="Sarn lens">
-</p>
-
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
-Sarn is unsigned — no code-signing certificate yet — so Windows SmartScreen will
+Nyxih is unsigned — no code-signing certificate yet — so Windows SmartScreen will
 show **“Windows protected your PC”** on every release. Click **More info**, then
 **Run anyway**. This is expected for a new unsigned app.
 
-Download the latest `Sarn-x.y.z-setup.exe` from
-[GitHub Releases](https://github.com/Kyro-Sohlen/sarn/releases/latest).
+Download the latest `Nyxih-x.y.z-setup.exe` from
+[GitHub Releases](https://github.com/Kyro-Sohlen/nyxih/releases/latest).
 ## The windows
 
 | Window | When | Size | Behaviour |
 | --- | --- | --- | --- |
-| **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the S to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
-| **Tray** | always | — | Tray icon with **Open Sarn** and **Exit Sarn**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 443×682 | Opens on **Sarn Mini** (stopwatch, map timer and always-on guide options); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
-| **Mini guide** | while a campaign is tracked | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. Click-through is controlled from Sarn Mini; it only passes clicks to the game while enabled. |
-| **Price check** | on `Alt+Q` | 460 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters, summary and listings. Closes when you click away or press `Esc`. |
+| **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
+| **Tray** | always | — | Tray icon with **Open Nyxih** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
+| **Companion** | on demand | 443×682 | Opens on **Nyxih Mini** (stopwatch, map timer and always-on guide options); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Mini guide** | while a campaign is tracked | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. Click-through is controlled from Nyxih Mini; it only passes clicks to the game while enabled. |
+| **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 300×390 | Small list of saved regex names. Click one to copy it and paste it into the game's focused search field. |
 
-Every window position is stored per user in `%APPDATA%\Sarn\settings.json`.
+Every window position is stored per user in `%APPDATA%\Nyxih\settings.json`.
 
 ## Updates
 
@@ -41,10 +42,10 @@ Installed builds check the GitHub releases feed on startup. **Settings → Updat
 whether a newer version exists, downloads it in the background, and offers
 **Restart & update** when it is ready.
 
-## Current architecture (0.92.3)
+## Current architecture
 
-- **Two completely separate databases:** `data/poe1/db/sarn-poe1.sqlite` and
-  `data/poe2/db/sarn-poe2.sqlite`, each with its own engine key, caches and catalogs.
+- **Two completely separate databases:** `data/poe1/db/nyxih-poe1.sqlite` and
+  `data/poe2/db/nyxih-poe2.sqlite`, each with its own engine key, caches and catalogs.
 - **One shared UI and layout** for both games. The visual modifier palette follows PoE2:
   explicit/implicit/unique blue, rune/corruption cyan, crafted/enchant violet, fractured
   brown, corrupted labels red.
@@ -57,14 +58,14 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.92.3
+## Status: 0.97.0
 
-- Sarn Mini is the first Companion page and the default view: always-on area guide,
+- Nyxih Mini is the first Companion page and the default view: always-on area guide,
   optional map timer, stopwatch, timer categories and saved timers.
 - The overlay is **owned by the game window in normal z-order**, not globally topmost:
   it stays visible over the game on its monitor, while browsers and other apps cover it
   normally.
-- The campaign mini guide has a persistent **click-through** setting in Sarn Mini; when
+- The campaign mini guide has a persistent **click-through** setting in Nyxih Mini; when
   enabled the whole guide, including its title and header, passes clicks to the game.
 - Campaign guide text is larger and readable in motion, with optional steps, gold passive
   rewards and blue spirit rewards called out.
@@ -72,13 +73,13 @@ whether a newer version exists, downloads it in the background, and offers
   same overlay.
 
 - Lens, companion and price popup as separate overlay surfaces, positions persisted
-  per display. **The lens only shows while a PoE client is running**; drag the S itself to
+  per display. **The lens only shows while a PoE client is running**; drag the N mark itself to
   move it (position remembered), click it to open the panel, opacity slider in Settings.
-  A tray icon provides **Open Sarn** / **Exit Sarn** when the lens is hidden.
+  A tray icon provides **Open Nyxih** / **Exit Nyxih** when the lens is hidden.
 - Companion: zone progress from `Client.txt` (manual refresh only), quest checklist,
   build notes, settings. Opens **without taking focus** from the game; clicking in the
   game closes it again unless *Close when clicking away* is switched off.
-- Price check: hover an item, press `Alt+Q`. Sarn sends the game's own copy shortcut, reads
+- Price check: hover an item, press `Alt+Q`. Nyxih sends the game's own copy shortcut, reads
   the clipboard once, searches, and returns the cheapest listings as expandable item cards
   with per-mod deltas against your item.
 - Screen check: press `Alt+S` and drag a box around a tooltip that cannot be copied
@@ -119,13 +120,13 @@ whether a newer version exists, downloads it in the background, and offers
   effect bases. Cluster passives are exact: Large 8 = 8..8, 9 = 9..9, 12 = 12..12;
   Medium 4/5 = 4..5; Small 2 = 2..2; Voices pins its “grant nothing” count.
 - **Overlay troubleshooting:** Path of Exile must run in **Windowed** or **Windowed Fullscreen**.
-  An exclusive-fullscreen game can cover Sarn's windows and flash the displays black when focus
-  changes; Sarn cannot draw over that mode.
+  An exclusive-fullscreen game can cover Nyxih's windows and flash the displays black when focus
+  changes; Nyxih cannot draw over that mode.
 - **Affix filters** use numeric **min** and **MAX** boxes (Awakened-style). Min is
   prefilled with a relaxed floor, MAX is empty by default and means unlimited, so
   better/higher-tier items are never hidden by a default ceiling.
 - **Open in browser** lands on the exact search on the official trade site.
-- Item and currency icons are **downloaded once** into `%APPDATA%\Sarn\cache\icons` and
+- Item and currency icons are **downloaded once** into `%APPDATA%\Nyxih\cache\icons` and
   served locally, so the UI does not depend on the CDN (refreshed monthly).
 - Requests are paced by a sliding-window limiter that tracks GGG's published buckets
   (5/10s, 15/60s, 30/300s for search; 12/4s for fetch) and remembers a 429 block across
@@ -151,7 +152,7 @@ npm install
 npm start              # lens appears, companion hidden
 npm run smoke          # verification run, writes .smoke/*.png
 npm run validate:data  # campaign JSON shape
-npm run build:installer # closes Sarn, packages NSIS, retries a Windows file lock
+npm run build:installer # closes Nyxih, packages NSIS, retries a Windows file lock
 npm run dist           # portable + NSIS installer into dist/
 ```
 
@@ -168,7 +169,7 @@ guide coverage is still incomplete.
 ## Updates
 
 `version.json` at the repo root is the manifest (data version, download URLs). Data updates
-replace files in `%APPDATA%\Sarn\data\`; binary updates only ever *notify*. See
+replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

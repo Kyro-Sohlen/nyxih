@@ -438,7 +438,7 @@ function bindMain() {
     const regex = buildRegex();
     if (!regex) return note('Nothing to copy yet.', 'bad');
     if (regex.length > 250) return note('Search string is over 250 characters.', 'bad');
-    await window.sarn.libraryCopy(regex);
+    await window.nyxih.libraryCopy(regex);
     note('Copied.', 'good');
   });
   document.getElementById('rb-save')?.addEventListener('click', async () => {
@@ -446,7 +446,7 @@ function bindMain() {
     if (!regex) return note('Nothing to save yet.', 'bad');
     if (regex.length > 250) return note('Search string is over 250 characters.', 'bad');
     try {
-      await window.sarn.librarySave({ kind: 'regex', name: (state.name.trim() || autoName() || 'Regex').slice(0, 80), body: regex });
+      await window.nyxih.librarySave({ kind: 'regex', name: (state.name.trim() || autoName() || 'Regex').slice(0, 80), body: regex });
       state.name = '';
       const nameInput = document.getElementById('rb-name');
       if (nameInput) nameInput.value = '';
@@ -468,5 +468,5 @@ function renderAll() {
   renderMain();
 }
 
-document.getElementById('rb-close').addEventListener('click', () => window.sarn.closeRegexBuilder());
+document.getElementById('rb-close').addEventListener('click', () => window.nyxih.closeRegexBuilder());
 renderAll();

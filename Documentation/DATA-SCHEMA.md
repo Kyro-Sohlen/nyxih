@@ -2,7 +2,7 @@
 
 Two files, one per game, in `data/`. Loaded by `src/main/data/campaigns.js`:
 
-1. `%APPDATA%\Sarn\data\<file>` — downloaded by the updater, wins
+1. `%APPDATA%\Nyxih\data\<file>` — downloaded by the updater, wins
 2. `<app>/data/<file>` — bundled fallback
 
 A broken override falls back to the bundled copy instead of blanking the app.
@@ -75,4 +75,4 @@ and an empty PoE 2 file. Exit code 1 on error.
 ## Versioning and updates (M5)
 
 `version.json` will carry `dataVersion` plus per-game URLs and sha256 sums. Downloaded files are
-written to `%APPDATA%\Sarn\data\`, never into the application directory.
+written to `%APPDATA%\Nyxih\data\`, never into the application directory.

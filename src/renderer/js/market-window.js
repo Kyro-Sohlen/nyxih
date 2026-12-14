@@ -1,7 +1,7 @@
 'use strict';
 
-const FAV_KEY = 'sarn.market.favorites';
-const PAIR_KEY = 'sarn.market.pair';
+const FAV_KEY = 'nyxih.market.favorites';
+const PAIR_KEY = 'nyxih.market.pair';
 const state = { data: null, loading: false, error: '', item: '', query: '', have: '', want: '', expandedId: '', range: '12h', sortMode: 'common' };
 
 try {
@@ -44,8 +44,8 @@ function closeOpenSelect() {
   openSelect = null;
 }
 function enhanceSelect(select) {
-  if (!select || select.dataset.sarnSelect === '1') return;
-  select.dataset.sarnSelect = '1';
+  if (!select || select.dataset.nyxihSelect === '1') return;
+  select.dataset.nyxihSelect = '1';
   const wrap = document.createElement('div');
   wrap.className = 'market-select';
   select.parentNode.insertBefore(wrap, select);
@@ -68,7 +68,7 @@ function enhanceSelect(select) {
       closeOpenSelect();
     }));
   };
-  select._sarnSync = sync;
+  select._nyxihSync = sync;
   button.addEventListener('click', () => {
     if (openSelect && openSelect.menu === menu) { closeOpenSelect(); return; }
     closeOpenSelect();
@@ -93,13 +93,13 @@ function favorites() {
 }
 function saveFavorites(list) {
   localStorage.setItem(FAV_KEY, JSON.stringify([...new Set(list)]));
-  window.dispatchEvent(new CustomEvent('sarn:market-favorites'));
+  window.dispatchEvent(new CustomEvent('nyxih:market-favorites'));
 }
 function toggleFavorite(id) {
   const list = favorites();
   const next = list.includes(id) ? list.filter((entry) => entry !== id) : [...list, id];
   saveFavorites(next);
-  window.sarn.closeMarketFavorites?.();
+  window.nyxih.closeMarketFavorites?.();
   renderFavorites();
   renderList();
 }
@@ -375,7 +375,7 @@ async function load(force = false, nextRange = state.range) {
   state.error = '';
   syncRangeButtons();
   try {
-    state.data = await window.sarn.marketData({ range: state.range });
+    state.data = await window.nyxih.marketData({ range: state.range });
     state.range = state.data.range || state.range;
     state.item = '';
     document.getElementById('market-league').textContent = state.data.league || '—';
@@ -386,7 +386,7 @@ async function load(force = false, nextRange = state.range) {
     renderItems();
     renderFavorites();
     renderList();
-    window.sarn.closeMarketFavorites?.();
+    window.nyxih.closeMarketFavorites?.();
   } catch (error) {
     state.error = error?.message || 'Could not load market data.';
     renderList();
@@ -400,8 +400,8 @@ let initialized = false;
 function init() {
   if (initialized) return;
   initialized = true;
-  document.getElementById('market-close').addEventListener('click', () => window.sarn.closeMarket());
-  document.getElementById('market-trader').addEventListener('click', () => window.sarn.openTrader());
+  document.getElementById('market-close').addEventListener('click', () => window.nyxih.closeMarket());
+  document.getElementById('market-trader').addEventListener('click', () => window.nyxih.openTrader());
   document.getElementById('market-refresh').addEventListener('click', () => load(true));
   setupCombos();
   document.getElementById('market-swap').addEventListener('click', () => {
@@ -444,8 +444,8 @@ function init() {
   load();
 }
 
-if (window.sarn.onMarketOpen) window.sarn.onMarketOpen(() => init());
-window.addEventListener('sarn:market-favorites', () => {
+if (window.nyxih.onMarketOpen) window.nyxih.onMarketOpen(() => init());
+window.addEventListener('nyxih:market-favorites', () => {
   renderFavorites();
   renderList();
 });

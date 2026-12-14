@@ -13,7 +13,7 @@ Push-Location $root
 try {
   if (-not (Test-Path $Tool)) {
     New-Item -ItemType Directory -Force .tools | Out-Null
-    $release = Invoke-RestMethod "https://api.github.com/repos/juddisjudd/ggpk-explorer/releases/latest" -Headers @{ "User-Agent" = "Sarn" }
+    $release = Invoke-RestMethod "https://api.github.com/repos/juddisjudd/ggpk-explorer/releases/latest" -Headers @{ "User-Agent" = "Nyxih" }
     $asset = $release.assets | Where-Object { $_.name -match 'windows-x64\.exe$' } | Select-Object -First 1
     if (-not $asset) { throw "No Windows x64 ggpk-explorer asset found in latest release." }
     Write-Host "Downloading $($asset.name)"

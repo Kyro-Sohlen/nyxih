@@ -9,15 +9,15 @@
 
 ## 2026-12-11 — restored canonical location
 
-- Moved the complete repo back to `C:\AI\Projects\Sarn`.
+- Moved the complete repo back to `C:\AI\Projects\Nyxih`.
 - The DSH GUI workspace is just a grouping; it will point at this path.
-- 90/90 matrix tests pass; installed app and `%APPDATA%\Sarn` unchanged.
+- 90/90 matrix tests pass; installed app and `%APPDATA%\Nyxih` unchanged.
 
 ## 2026-12-11 — moved into the Deepseek workspace (reverted)
 
-- Moved the complete repo to `C:\Deepseek general\projects\sarn`.
+- Moved the complete repo to `C:\Deepseek general\projects\nyxih`.
 - `.git`, data, `.tools`, `node_modules` and build output moved intact; old path removed.
-- 90/90 matrix tests pass from the new path; installed app and `%APPDATA%\Sarn` unchanged.
+- 90/90 matrix tests pass from the new path; installed app and `%APPDATA%\Nyxih` unchanged.
 
 ## 2026-12-08 (late) — stages and proofs
 
@@ -130,7 +130,7 @@ objects with `description`).
 
 **Corrected:** I claimed Awakened PoE Trade uses `POESESSID` for account limits. Its source
 has zero occurrences. What it actually does: `RateLimiter(max, window)` seeded at 1/5 s and
-rebuilt from headers, a queue, and a 300 s cache. Sarn now has the cache too; second check
+rebuilt from headers, a queue, and a 300 s cache. Nyxih now has the cache too; second check
 of the same item is 58 ms with no request.
 
 **Lesson recorded:** verify third-party implementation claims in their source before
@@ -238,7 +238,7 @@ cooldown), league picker in Settings, gems/currency.
 
 ## 2026-12-07 — M0: scaffold to a verified overlay
 
-**Built:** Electron 45 app at `C:\AI\Projects\Sarn`. Main/preload/renderer split, frameless
+**Built:** Electron 45 app at `C:\AI\Projects\Nyxih`. Main/preload/renderer split, frameless
 transparent always-on-top window, rail navigation (Companion / Price check / Settings), settings
 persistence in userData, global hotkeys with conflict reporting, click-through toggle with `Esc`
 escape, Client.txt tail reader with per-game zone detection, campaign JSON loader with userData
@@ -329,7 +329,7 @@ objects with `description`).
 
 **Corrected:** I claimed Awakened PoE Trade uses `POESESSID` for account limits. Its source
 has zero occurrences. What it actually does: `RateLimiter(max, window)` seeded at 1/5 s and
-rebuilt from headers, a queue, and a 300 s cache. Sarn now has the cache too; second check
+rebuilt from headers, a queue, and a 300 s cache. Nyxih now has the cache too; second check
 of the same item is 58 ms with no request.
 
 **Lesson recorded:** verify third-party implementation claims in their source before
@@ -437,7 +437,7 @@ cooldown), league picker in Settings, gems/currency.
 
 ## 2026-12-07 — M0: scaffold to a verified overlay
 
-**Built:** Electron 45 app at `C:\AI\Projects\Sarn`. Main/preload/renderer split, frameless
+**Built:** Electron 45 app at `C:\AI\Projects\Nyxih`. Main/preload/renderer split, frameless
 transparent always-on-top window, rail navigation (Companion / Price check / Settings), settings
 persistence in userData, global hotkeys with conflict reporting, click-through toggle with `Esc`
 escape, Client.txt tail reader with per-game zone detection, campaign JSON loader with userData

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.97.0 - 2026-12-14 - Nyxih
+
+- **Sarn is now Nyxih.** Product name, executable, installer, app ID, user data folder, repo and all visible text renamed; old Sarn tags/releases remain in git history.
+- Fixed the brand mark in Trade Search, Market Info, Notes and Regex Builder: all now use the N logo instead of the old S circle / `.*`.
+- Opening a Note no longer breaks the N lens: if another Nyxih panel has focus, clicking N brings/focuses the Companion instead of toggling the Companion off behind it.
+- New Nyxih N-mark app/tray/lens icon, gradient brand divider and Settings About banner.
+- Price check: fixed-size 520px popup with one 13px text size (16px title); startup warmup and parallel listing fetches; exchange-rate ordering capped at 900ms and cached.
+- Themes: Blue, Brass, Wraeclast, Ivory, Graphite; all windows including Compare, mini guide and regex palette switch live.
+- Trade/Market/regex panels wait for game ownership before showing (no taskbar flash). Market Exchange renamed Market Info.
+- S lens starts at the middle-left edge; Companion Mini button removed and X moved to the true top-right corner.
+
 ## 0.96.9 - 2026-12-14 - first-check speed, taskbar, lens placement
 
 - First price check after launch: trade stats/items and matrix data are warmed in the background, the price window is pre-created hidden, listing chunks fetch in parallel, and the live exchange-rate ordering wait is capped at 900 ms (rates are cached on disk for later checks).
@@ -53,7 +64,7 @@
 - Added Wraeclast: soot/leather surfaces with old-gold borders and blood-red accents, using the in-game menu palette.
 - Added Ivory: matte warm white with black structure and deep red accents.
 - Added Graphite: layered neutral dark greys with a cool silver accent.
-- Existing Sarn blue and Warm brass remain.
+- Existing Nyxih blue and Warm brass remain.
 - Theme selection now offers all five palettes; native window backgrounds follow the palette.
 ## 0.95.5 - 2026-12-14 - price header and label polish
 
@@ -84,14 +95,14 @@
 - Removed the redundant drag-grip button from the mini guide; the title remains the drag handle.
 ## 0.95.0 - 2026-12-14 - trade search usability
 
-- Fixed missing item/currency icons: search CSP now allows the sarn-icon scheme (PoE2 currency icons).
+- Fixed missing item/currency icons: search CSP now allows the nyxih-icon scheme (PoE2 currency icons).
 - Every custom dropdown (item category, rarity, league, status, filters, save category) is now type-to-filter with live results.
 - Stat suggestions and selected stat rows show type badges (PSEUDO/EXPLICIT/CRAFTED/etc), matching the trade site.
 - Result mods show the same type badges.
 - Listings now show explicit "N of M loaded" with a Load more button; scrolling forces the next page instead of silently stopping at the rate limit.
 ## 0.94.10 - 2026-12-14 - async window animation setup
 
-- DWM animation disabling is now fire-and-forget instead of a synchronous PowerShell spawn per new panel, removing main-thread hitches when opening Sarn windows.
+- DWM animation disabling is now fire-and-forget instead of a synchronous PowerShell spawn per new panel, removing main-thread hitches when opening Nyxih windows.
 
 ## 0.94.9 - 2026-12-14 - game-exit research
 
@@ -170,7 +181,7 @@
 
 ## 0.92.9 - 2026-12-13 - responsive panel clicks
 
-- The game-focus watcher no longer passives the overlay host while a Sarn panel is open.
+- The game-focus watcher no longer passives the overlay host while a Nyxih panel is open.
 - This removes the multi-second dead time before Companion/menu clicks are delivered.
 
 ## 0.92.8 - 2026-12-13 - forgiving S clicks
@@ -193,7 +204,7 @@
 
 ## 0.92.5 - 2026-12-13 - panel input reliability
 
-- Game-blur no longer forces the overlay click-through while a Sarn panel is open.
+- Game-blur no longer forces the overlay click-through while a Nyxih panel is open.
 - This fixes Companion/menu clicks being ignored until the mouse moved again.
 
 ## 0.92.3 - 2026-12-13 - S behaves like a game control
@@ -213,13 +224,13 @@
 - Use the game-watcher's window title directly instead of depending on a separate PowerShell lookup.
 - Hide the S while the overlay is not attached, so it can never sit click-through over the Windows desktop.
 
-## 0.92.0 — 2026-12-13 — Sarn Mini, pinned guide, game-owned overlay
+## 0.92.0 — 2026-12-13 — Nyxih Mini, pinned guide, game-owned overlay
 
-- Sarn Mini is now the first Companion navigation item and the default page: stopwatch,
+- Nyxih Mini is now the first Companion navigation item and the default page: stopwatch,
   map timer, timer categories, saved timers and always-on guide options.
 - The campaign mini guide is a pinned, content-sized panel with larger optional/reward
   text and per-zone campaign review check-offs.
-- Click-through is a persistent Sarn Mini setting and covers the **whole** guide,
+- Click-through is a persistent Nyxih Mini setting and covers the **whole** guide,
   including its title and header; it is no longer a duplicate header button.
 - The overlay is owned by the game window in normal z-order. It stays visible over the
   game monitor while other apps keep their normal z-order, and returns to non-topmost
@@ -291,7 +302,7 @@
 - `Alt+S` now waits for Alt/Ctrl/Shift release, then **1 second** before opening the
   snipping overlay; after selection it waits **0.7 seconds** before OCR. No more instant
   race between the hotkey, the overlay and the clipboard.
-- Removed the automatic OCR fallback — if the selected image cannot be read, Sarn says so
+- Removed the automatic OCR fallback — if the selected image cannot be read, Nyxih says so
   instead of pricing a guessed screen region.
 - Selected images are upscaled 3× instead of 2×.
 - Numberless unique modifiers are parsed: the Ceinture of Benevolence line
@@ -322,7 +333,7 @@
 ## 0.63.0 — 2026-12-09 — lens icon, tray, game-aware visibility
 
 - App and installer now use the same circular S lens icon (`build/icon.ico`).
-- A tray icon is always present: **Open Sarn** and **Exit Sarn**, with a tooltip that
+- A tray icon is always present: **Open Nyxih** and **Exit Nyxih**, with a tooltip that
   shows whether Path of Exile is running. This is also the exit path when the lens is
   hidden.
 - The lens is visible **only while a `PathOfExile*` client process is running**; when the
@@ -384,7 +395,7 @@
   `Alt+D` sent Ctrl+C to the desktop and reported “nothing copied”.
 - The price popup was calling `moveTop()` after `showInactive()`, which can activate the
   popup on Windows. Removed — always-on-top already keeps it over the game.
-- Before every auto-copy and after OCR, Sarn now activates the game window explicitly
+- Before every auto-copy and after OCR, Nyxih now activates the game window explicitly
   (WScript `AppActivate` on `Path of Exile` / `Path of Exile 2`).
 - OCR retries widen progressively: cursor crop → full-width band → full display, each
   upscaled, keeping the read with the most name/mods. This covers wide unique tooltips.
@@ -416,7 +427,7 @@
 
 - `Alt+S` no longer OCRs the whole monitor. It captures a **1300×1000 crop around the
   cursor, biased upward** (where PoE opens tooltips), **upscales it 2×**, and OCRs that.
-- If the crop misses the tooltip, Sarn retries the full display and keeps whichever read
+- If the crop misses the tooltip, Nyxih retries the full display and keeps whichever read
   produced more real mods.
 - Fewer HUD/stash lines in frame, better recognition of the gold item name and stat text.
 - Verified against a displayed tooltip: name, base, class and mods come through the real
@@ -428,7 +439,7 @@
   swallowed them (`Item Class: Map Fragments`), returning `unsupported-kind`. Warrants
   are now excluded from currency routing via `shouldPriceAsCurrency()`, and
   `npm run warrant:test` locks the behaviour.
-- `Alt+D` while a Sarn window has focus now blurs it and retries the copy instead of
+- `Alt+D` while a Nyxih window has focus now blurs it and retries the copy instead of
   silently reading an old/empty clipboard; external focus produces a clear message, and
   an empty clipboard says so instead of “Unknown reason”.
 - OCR block selection: picks the base occurrence surrounded by real mods, not the price
@@ -468,7 +479,7 @@
 - Compact hero: full character name, level/class, area and act in one tight card.
 - Eye/pin status icons instead of text labels; grey when inactive, green when active,
   tooltips on hover.
-- Character add/remove removed from the hero; Sarn follows the character in the log.
+- Character add/remove removed from the hero; Nyxih follows the character in the log.
 - Tighter task rows, no repeated “quest” meta.
 - Mini panel checkbox is empty until the task is actually done.
 - Listing prices use brass body text instead of the heavy display-serif number.
@@ -498,7 +509,7 @@ Client.txt**:
 ...
 ```
 
-Sarn now parses those lines and ticks the **exact** quest objectives, not a guessed next
+Nyxih now parses those lines and ticks the **exact** quest objectives, not a guessed next
 one. It also replays them on startup. Nothing else needs to be typed.
 
 - Quest names from `/passives` are matched to objectives via a `quest` field generated
@@ -550,7 +561,7 @@ NPC dialogue is in Client.txt, so it is now a first-class progress source:
   Nessa, Yeena, Lani, Irasha, …). Boss intro taunts are deliberately not used: they do not
   prove a kill.
 - **Startup replay**: the log tail is replayed for dialogue and point lines, so quests
-  finished before Sarn started still tick.
+  finished before Nyxih started still tick.
 - **Passive points**: "You have received a Passive Skill Point / 2 Passive Respec Points."
   ticks the next matching quest objective in the current act.
 - **Harvest split** into *Defeat Piety (Abomination)* → *Collect the organs to open the path
@@ -651,7 +662,7 @@ autosave, same field).
   a repeated zone name stays in the current act; the level band is only a tiebreak when a
   character has no position yet (fresh install/cleared log). A stored position that the
   level makes impossible is repaired on load.
-- **"Mark earlier objectives done"** button: for players who install Sarn mid-campaign
+- **"Mark earlier objectives done"** button: for players who install Nyxih mid-campaign
   (or on maps), one confirmation marks everything before the current area done. Earlier
   acts are never shown as a to-do list.
 - **Class is parsed** from level lines ("Kyhro (Warden) is now level 40") and shown next
@@ -680,7 +691,7 @@ Refresh:
 - **Campaign data v1**: 10 acts, 45 objectives — 22 skill-point quests worth 24 points,
   6 normal / 3 cruel / 3 merciless trials, 3 labs, respec quests and act-gating quests.
   Facts from the PoE Wiki trial table and the Exile Companion campaign guide; the file is
-  overridable from `%APPDATA%/Sarn/data/poe1-campaign.json`.
+  overridable from `%APPDATA%/Nyxih/data/poe1-campaign.json`.
 - The feed's old manual checklist is gone; it now shows the live campaign summary and
   links to the Campaign tab. The one-off "Read log" button remains as a health check.
 
@@ -890,7 +901,7 @@ wand, body armour, jewel, boots and the real Sharktooth quiver.
 `0.40.6` was premature: the abort returned on the next run. Two changes since, five
 consecutive smoke runs exit 0:
 
-- the `sarn-icon` handler serves icons from a **buffered file read** instead of
+- the `nyxih-icon` handler serves icons from a **buffered file read** instead of
   `net.fetch(file://…)`, so no network-file fetch can be in flight during teardown;
 - smoke leaves with **`app.quit()`** (windows close, renderer work drains) plus a 4 s
   `app.exit()` fallback, instead of `app.exit()` immediately after `SMOKE_OK`.
@@ -898,7 +909,7 @@ consecutive smoke runs exit 0:
 ## 0.40.6 — 2026-12-08 — quiet exit (superseded)
 
 Smoke sometimes aborted with `exit 134` *after* printing `SMOKE_OK`. The harness calls
-`app.exit()` directly, which skips `before-quit` — so the `sarn-icon` protocol handler
+`app.exit()` directly, which skips `before-quit` — so the `nyxih-icon` protocol handler
 was still registered while Node tore the environment down. Shutdown is now one
 `shutdownCleanly()` routine used by `before-quit` **and** by the smoke exit paths
 (unhandle protocol, flush icon manifests).
@@ -957,7 +968,7 @@ window moved (`moveIconWorks`), so the drag path cannot rot untested again.
 
 ## 0.39.1 — 2026-12-08 — the S never leaves
 
-The lens is the only way into Sarn, and hiding it depended on `showInactive()`
+The lens is the only way into Nyxih, and hiding it depended on `showInactive()`
 resurrecting an always-on-top, `focusable: false` window later. That path failed on a
 real machine: click once → panel opens, lens gone; close the panel → lens never comes
 back. `0.39.0` fixed one trigger (click-through) but not the design.
@@ -1011,7 +1022,7 @@ successful run:
 
 - the icon manifest was written from a `process.on('exit')` handler, i.e. during Node
   teardown;
-- the `sarn-icon` protocol handler was still registered while the environment went away.
+- the `nyxih-icon` protocol handler was still registered while the environment went away.
 
 Both now happen in `before-quit` instead (flush manifests, `protocol.unhandle`), and
 smoke runs skip icon warming entirely so a test does not fight 635 background downloads
@@ -1077,15 +1088,15 @@ the smoke assertion ran against an existing icon:
 - the handler now returns `net.fetch(file://…)` instead of hand-built responses, which
   gives the renderer a proper content type.
 
-`npm start -- --smoke` now fails if `sarn-icon://icons/chaos.png` is not served when the
+`npm start -- --smoke` now fails if `nyxih-icon://icons/chaos.png` is not served when the
 file is cached, so this cannot regress silently.
 
-## 0.35.0 — 2026-12-08 — icons live in Sarn, not on the CDN
+## 0.35.0 — 2026-12-08 — icons live in Nyxih, not on the CDN
 
 Every currency, fragment, card and oil icon from GGG's static data is now downloaded
-into `%APPDATA%\Sarn\cache\icons\` and served locally.
+into `%APPDATA%\Nyxih\cache\icons\` and served locally.
 
-- A privileged `sarn-icon://` protocol serves only that directory (`Content-Type:
+- A privileged `nyxih-icon://` protocol serves only that directory (`Content-Type:
   image/png`, immutable-ish caching), and the price window's CSP allows the scheme.
 - 635 icons, three downloads at a time, warmed in the background as soon as the static
   catalogue loads; entries refresh monthly.
@@ -1386,7 +1397,7 @@ Still unknown: how a warrant with supports prints them. One raw paste will settl
 ## 0.21.1 — 2026-12-07 — one stat group, permanently
 
 The trade site's "+ Add Stat Filter" panel is a single `and` group; the extra AND / OR /
-NOT groups are what tips a query over GGG's complexity line. Sarn already worked that
+NOT groups are what tips a query over GGG's complexity line. Nyxih already worked that
 way — the audit now asserts it:
 
 ```js
@@ -1424,7 +1435,7 @@ without persisted limiter history, so every script run started with an empty bud
 fired bursts that the app itself would never send.
 
 - The limiter history now loads by default in **every** process that uses the trade
-  client, from `%APPDATA%\Sarn\rate-limit.json` — app and scripts share one budget.
+  client, from `%APPDATA%\Nyxih\rate-limit.json` — app and scripts share one budget.
 - Automatic follow-up queries (base retry, rarity retry, offline retry) are skipped when
   the search budget has less than 2 s of headroom, instead of spending the slot that the
   next user action needs.
@@ -1447,7 +1458,7 @@ mods resolved before the search, so now that work is kept:
 ## 0.19.1 — 2026-12-07 — surviving GGG's "too complex"
 
 GGG caps query complexity; the trade site itself works around it by grouping each
-mercenary skill with its supports ("Mercenary Skill Group"). Sarn now degrades instead
+mercenary skill with its supports ("Mercenary Skill Group"). Nyxih now degrades instead
 of failing:
 
 - The full filter set is tried first. If GGG answers "too complex", the query is
@@ -1461,7 +1472,7 @@ No API calls were made while building this (the previous block is still running)
 ## 0.19.0 — 2026-12-07 — mercenary skills as filters
 
 A Mercenary Warrant has no affixes; its skills and support gems are the thing being
-bought and sold. Sarn now reads them out of the clipboard and offers them as filter
+bought and sold. Nyxih now reads them out of the clipboard and offers them as filter
 rows:
 
 ```
@@ -1491,7 +1502,7 @@ Scrule · Flamehand · Mercenary Lv 68` in the header.
 
 **"Search is too complex"** is the other tools ANDing every mercenary skill as its own
 stat filter — a warrant prints six skills, and each one becomes a separate stat.
-Sarn does not do that: the warrant's skill lines are not sent as filters, so the query
+Nyxih does not do that: the warrant's skill lines are not sent as filters, so the query
 stays simple and returns the market instead of an error.
 
 ## 0.18.0 — 2026-12-07 — the item is the base type, not the affixed name
@@ -1533,7 +1544,7 @@ regression for this name shape.
 
 ## 0.17.4 — 2026-12-07 — lens restored on any hide path
 
-- The generic `sarn:window:hide` IPC went through `win.hide()` directly, bypassing the
+- The generic `nyxih:window:hide` IPC went through `win.hide()` directly, bypassing the
   companion hide path that restores the lens. It now routes through `hideCompanion()`.
 
 ## 0.17.3 — 2026-12-07 — hotkey trace, popup above the game, lens tidy-up
@@ -1569,7 +1580,7 @@ events) in the surrounding hours. That points at compositing or the OS rearrangi
 displays, not a driver crash.
 
 - **Hardware acceleration disabled.** Transparent always-on-top windows plus D3D swap
-  chains are the classic way to make a fullscreen game flip display modes; Sarn has no
+  chains are the classic way to make a fullscreen game flip display modes; Nyxih has no
   GPU-heavy content.
 - **Always-on-top level lowered** from `screen-saver` to the default floating level —
   the highest level can push a fullscreen-exclusive game out of its mode.
@@ -1655,7 +1666,7 @@ The site's 1,144 "matched" was not a hidden status filter: its panel had
 **Foulborn: Yes**, because the item was a Foulborn Berek's Respite. Different query,
 different number.
 
-- Sarn now always searches `status: available` — **Instant Buyout and In Person**.
+- Nyxih now always searches `status: available` — **Instant Buyout and In Person**.
   `any` and the online-only modes are gone: no toggle, no fallback, no exceptions.
   Offline sellers trade through Faustus, so those modes are obsolete.
 - Normal uniques send `foulborn_item: false` (variant items send `true`), matching the
@@ -1674,7 +1685,7 @@ onlineleague  In Person (Online in League)
 any           Any
 ```
 
-- Sarn now sends `status.option: 'available'` by default instead of `online`.
+- Nyxih now sends `status.option: 'available'` by default instead of `online`.
 - The chip cycles available → in person → any, and the footer reads "buyable now"
   versus "listed" for `any`.
 - Fallback to `any` still happens only when the chosen status returns nothing.
@@ -1686,7 +1697,7 @@ display cap ("10,000+"). Switch the chip to **in person** for a precise count
 ## 0.12.1 — 2026-12-07 — valuable stats preselected
 
 Awakened checks every stat the item actually has (its panel lists all possible stats
-for the base). Sarn lists only present mods, and now preselects the ones that matter:
+for the base). Nyxih lists only present mods, and now preselects the ones that matter:
 
 - **Rares**: up to two affixes, scored by family (life / resistances / attack speed
   1.0, added & increased damage 0.8, attributes & defences 0.5, leech/stun 0.3)
@@ -1873,7 +1884,7 @@ The quiver test exposed the real reason other tools find hundreds where we found
 - "Open in browser" moved to a small pinned footer button; "Search wider" sits beside
   it only when the result is empty.
 - Magic items no longer use their affixed name as the trade base type.
-- Last query written to `%APPDATA%\Sarn\cache\last-query.json` for diagnosis.
+- Last query written to `%APPDATA%\Nyxih\cache\last-query.json` for diagnosis.
 
 ## 0.6.3 — 2026-12-07 — calmer limits indicator
 
@@ -1884,7 +1895,7 @@ The quiver test exposed the real reason other tools find hundreds where we found
 
 - Input hook starts at boot; one automatic retry when nothing is copied; the Alt-key
   wait removed (Awakened does not need it either).
-- `%APPDATA%\Sarn\copy-debug.log` records attempt count and timing, never clipboard text.
+- `%APPDATA%\Nyxih\copy-debug.log` records attempt count and timing, never clipboard text.
 
 ## 0.6.2 — 2026-12-07 — formats from real items
 
@@ -2041,7 +2052,7 @@ Tested against four real clipboard samples (unique belt, life flask, currency, V
 - Full budget math in `Documentation/TRADE-API.md`: the 5-minute bucket is the real
   ceiling (≈6 searches/minute sustained), and why Awakened PoE Trade can search more —
   account-scoped limits via `POESESSID`, plus one search per item.
-- Sarn does not store a `POESESSID`; if that ever changes it must be opt-in and encrypted
+- Nyxih does not store a `POESESSID`; if that ever changes it must be opt-in and encrypted
   with Electron `safeStorage`.
 
 ## 0.3.1 — 2026-12-07 — real rate limiting, live price check verified
@@ -2051,7 +2062,7 @@ Tested against four real clipboard samples (unique belt, life flask, currency, V
 - `RateLimiter` (`src/main/trade/limiter.js`): sliding-window accounting against GGG's
   published buckets, corrected from response headers on every call, with a politeness
   floor, hard blocks from `x-rate-limit-ip-state` / 429, and block persistence to
-  `%APPDATA%\Sarn\rate-limit.json`.
+  `%APPDATA%\Nyxih\rate-limit.json`.
 - `npm run rate:test` — 11 unit tests with a simulated clock (window drain, the
   15-per-60s bucket, floors, 429 blocks, restart persistence, policy isolation).
 - Price check refuses to start when the next legal search is more than 5 s away, and
@@ -2121,7 +2132,7 @@ Tested against four real clipboard samples (unique belt, life flask, currency, V
   type, ilvl, quality, sockets, corruption, and mods split by type
   (implicit / explicit / crafted / enchant / fractured).
 - Trade stat index built from `/api/trade/data/stats`, cached in
-  `%APPDATA%\Sarn\cache\`, exact-match first, token-overlap fuzzy fallback, with a
+  `%APPDATA%\Nyxih\cache\`, exact-match first, token-overlap fuzzy fallback, with a
   per-mod confidence shown in the UI.
 - Query builder: AND stats at a 10% margin, base type + rarity, online only,
   price ascending. Uniques search by name.
@@ -2162,7 +2173,7 @@ to show.
 - Global hotkeys: `Ctrl+Shift+Space` click-through, `Ctrl+Shift+H` show/hide,
   `Ctrl+Shift+R` refresh, `Alt+D` price check (reserved). Conflicts are detected and reported.
 - Click-through mode (`setIgnoreMouseEvents(..., { forward: true })`) with `Esc` as escape.
-- Settings persistence in `%APPDATA%\Sarn\settings.json` — sanitised, atomically written,
+- Settings persistence in `%APPDATA%\Nyxih\settings.json` — sanitised, atomically written,
   materialised on first launch.
 - Manual-only `Client.txt` tail read (96 KB), zone detection per game:
   `You have entered X` for PoE 1, `[SCENE] Set Source [X]` for PoE 2.
@@ -2180,6 +2191,8 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
+
 
 
 

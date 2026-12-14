@@ -24,7 +24,7 @@ function format(ms) {
 }
 
 function command(action, extra = {}) {
-  return window.sarn.miniCommand({ action, ...extra }).then((result) => {
+  return window.nyxih.miniCommand({ action, ...extra }).then((result) => {
     if (result && result.state) apply(result.state);
     return result;
   }).catch(() => {});
@@ -82,7 +82,7 @@ controlsEl.addEventListener('click', (event) => {
   if (!button) return;
   const action = button.dataset.action;
   if (action === 'open-mini') {
-    window.sarn.openMini();
+    window.nyxih.openMini();
     return;
   }
   if (action === 'save') {
@@ -96,5 +96,5 @@ document.querySelector('[data-action="close"]').addEventListener('click', () => 
   command('timer', { value: false });
 });
 
-window.sarn.onMiniState(apply);
-window.sarn.miniState().then(apply).catch(() => {});
+window.nyxih.onMiniState(apply);
+window.nyxih.miniState().then(apply).catch(() => {});

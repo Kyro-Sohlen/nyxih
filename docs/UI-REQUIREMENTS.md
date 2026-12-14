@@ -1,4 +1,4 @@
-# Sarn UI requirements (user-authored, treat as source of truth)
+# Nyxih UI requirements (user-authored, treat as source of truth)
 
 Reference implementation: the live **PoE Overlay II Standalone** windows.
 

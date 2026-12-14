@@ -1,6 +1,6 @@
 'use strict';
 
-const FAV_KEY = 'sarn.market.favorites';
+const FAV_KEY = 'nyxih.market.favorites';
 let initialized = false;
 let data = null;
 
@@ -38,7 +38,7 @@ async function load() {
   const ids = favorites();
   if (!ids.length) { render(); return; }
   try {
-    data = await window.sarn.marketData({ hours: 12 });
+    data = await window.nyxih.marketData({ hours: 12 });
   } catch {
     data = null;
   }
@@ -47,8 +47,8 @@ async function load() {
 function init() {
   if (initialized) return;
   initialized = true;
-  document.getElementById('fav-close').addEventListener('click', () => window.sarn.closeMarketFavorites());
-  window.addEventListener('sarn:market-favorites', load);
+  document.getElementById('fav-close').addEventListener('click', () => window.nyxih.closeMarketFavorites());
+  window.addEventListener('nyxih:market-favorites', load);
   load();
 }
-if (window.sarn.onMarketFavoritesOpen) window.sarn.onMarketFavoritesOpen(() => init());
+if (window.nyxih.onMarketFavoritesOpen) window.nyxih.onMarketFavoritesOpen(() => init());

@@ -16,10 +16,10 @@ const fs = require('node:fs');
 const { DatabaseSync } = require('node:sqlite');
 const { normalizeStat } = require('./normalize');
 
-const PACKED_DB = path.join(__dirname, '..', '..', '..', '..', 'data', 'poe1', 'db', 'sarn-poe1.sqlite');
+const PACKED_DB = path.join(__dirname, '..', '..', '..', '..', 'data', 'poe1', 'db', 'nyxih-poe1.sqlite');
 const UNPACKED_DB = PACKED_DB.replace('app.asar', 'app.asar.unpacked');
 const DEFAULT_DB = fs.existsSync(UNPACKED_DB) ? UNPACKED_DB : PACKED_DB;
-const PACKED_POE2_DB = path.join(__dirname, '..', '..', '..', '..', 'data', 'poe2', 'db', 'sarn-poe2.sqlite');
+const PACKED_POE2_DB = path.join(__dirname, '..', '..', '..', '..', 'data', 'poe2', 'db', 'nyxih-poe2.sqlite');
 const UNPACKED_POE2_DB = PACKED_POE2_DB.replace('app.asar', 'app.asar.unpacked');
 const POE2_DB = fs.existsSync(UNPACKED_POE2_DB) ? UNPACKED_POE2_DB : PACKED_POE2_DB;
 const DB_FILES = { poe1: DEFAULT_DB, poe2: POE2_DB };

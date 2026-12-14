@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
 
-const cache = process.env.SARN_TRADE_ITEMS || path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Sarn', 'cache', 'trade-items-poe1.json');
+const cache = process.env.NYXIH_TRADE_ITEMS || path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Nyxih', 'cache', 'trade-items-poe1.json');
 const output = path.resolve('data/poe1/db/unique-catalog.json');
 const data = JSON.parse(fs.readFileSync(cache, 'utf8'));
 const entries = [];

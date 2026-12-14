@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const db = new DatabaseSync('data/poe1/db/sarn-poe1.sqlite', { readOnly: true });
+const db = new DatabaseSync('data/poe1/db/nyxih-poe1.sqlite', { readOnly: true });
 const dbKeys = new Set(
   db.prepare(`SELECT u.name, b.name AS base FROM unique_items u
               LEFT JOIN item_bases b ON b.id = u.base_id`).all()

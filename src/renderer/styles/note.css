@@ -23,11 +23,14 @@
   height: 24px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(178, 150, 104, 0.5);
+  border: 1px solid rgba(150, 215, 205, 0.5);
   border-radius: 50%;
-  color: var(--brass-bright);
-  font-family: var(--font-display);
-  font-size: 13px;
+}
+.note-brand img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
 }
 
 .note-heading {

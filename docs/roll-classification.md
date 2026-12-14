@@ -66,10 +66,10 @@ rows in this 1.0 export.
 ## Confirmed gaps / limits
 
 1. **Soul cores have no separate GGG modifier domain in the exported data.**
-   Socketed soul-core rolls are stored under the `rune` domain. Sarn now gives them
+   Socketed soul-core rolls are stored under the `rune` domain. Nyxih now gives them
    the `soulcore` label when the clipboard header or `(soul core)` marker says so,
    but the actual query remains the rune group.
-2. **No advanced headers:** when the client prints plain lines, Sarn can identify
+2. **No advanced headers:** when the client prints plain lines, Nyxih can identify
    suffix-marked rolls but cannot prove ordinary prefix vs suffix. It treats the
    first mod block as implicit and the rest as explicit.
 3. **Unknown future headers:** unknown headers remain `unknown`, never silently
@@ -77,7 +77,7 @@ rows in this 1.0 export.
 4. PoE2 currently has no rows for `fractured` or `sanctified`; the header rules
    exist for when they appear.
 5. A socketed line without a header or suffix is indistinguishable from a normal
-   implicit. Sarn does not guess.
+   implicit. Nyxih does not guess.
 
 ## Verification
 

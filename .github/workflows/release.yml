@@ -38,14 +38,14 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path dist/latest.yml)) { throw "latest.yml missing" }
-          if (-not (Get-ChildItem dist -Filter "Sarn-*-setup.exe.blockmap")) { throw "installer blockmap missing" }
+          if (-not (Get-ChildItem dist -Filter "Nyxih-*-setup.exe.blockmap")) { throw "installer blockmap missing" }
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/Sarn-*-portable.exe
-            dist/Sarn-*-setup.exe
-            dist/Sarn-*-setup.exe.blockmap
+            dist/Nyxih-*-portable.exe
+            dist/Nyxih-*-setup.exe
+            dist/Nyxih-*-setup.exe.blockmap
             dist/latest.yml
           generate_release_notes: true

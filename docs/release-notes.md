@@ -19,7 +19,7 @@ Those belong in internal notes under `.smoke/` or `docs/`.
 
 ## Format
 
-- Title: `Sarn <version>` or `Sarn <version> — <short feature>`
+- Title: `Nyxih <version>` or `Nyxih <version> — <short feature>`
 - 2–5 short bullets
 - Plain language, no numbers unless they describe the game
 - No installation instructions, no test results, no internal names
@@ -29,7 +29,7 @@ Those belong in internal notes under `.smoke/` or `docs/`.
 Good:
 
 ```text
-Sarn 0.79.8
+Nyxih 0.79.8
 
 - Refreshed Path of Exile 1 item coverage with current base items and names.
 - More Path of Exile 2 items, gems and modifiers are now recognised.

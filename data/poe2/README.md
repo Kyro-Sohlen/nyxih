@@ -7,7 +7,7 @@ is read by the PoE1 matrix engine.
   hand-maintained modifier trade hashes
 - `game/` — normalized actual-game export (`base_items`, `item_classes`,
   `uniques`, `mods`); this is authoritative for base items and ordinary mods
-- `db/sarn-poe2.sqlite` — the installed matrix
+- `db/nyxih-poe2.sqlite` — the installed matrix
 - `db/build-manifest.json` — source, counts, data era and database hash
 - `expected/1.0-uniques.json` — the new unique names announced for 1.0
 - `poe2_game_ids` — original game IDs for bases, mods, uniques and stats
@@ -20,7 +20,7 @@ npm run data:poe2
 npm run test:matrix
 ```
 
-The build writes to `sarn-poe2.build.sqlite`, verifies integrity and coverage,
+The build writes to `nyxih-poe2.build.sqlite`, verifies integrity and coverage,
 then swaps it over the live database. A failed build leaves the previous
 database untouched.
 

@@ -20,7 +20,7 @@ League ids are not display names: the current softcore league is id `Covens`
 
 - Stat list: **2,152,851 bytes**, **18,680** entries in 14 groups
   (`explicit` 7,912, `enchant` 2,523, `crucible` 2,311, `implicit` 2,040, …).
-  Cached to `%APPDATA%\Sarn\cache\trade-stats-poe1.json`, refreshed weekly.
+  Cached to `%APPDATA%\Nyxih\cache\trade-stats-poe1.json`, refreshed weekly.
 - Search, re-read 2026-12-07 19:0x with `x-rate-limit-rules: Ip`:
 
   ```
@@ -65,7 +65,7 @@ Checked on 2026-12-07 against `SnosMe/awakened-poe-trade`:
   keyed by the query body and the id set, so re-checking the same item costs nothing.
 
 So the working recipe is: sliding windows from headers + a queue + a 5-minute cache +
-one search per item. Sarn now does all four. The session support described below is an
+one search per item. Nyxih now does all four. The session support described below is an
 extra for heavy users, not the standard path.
 
 ## Sessions and account-scoped limits (optional extra)
@@ -74,12 +74,12 @@ Anonymous requests get `x-rate-limit-rules: Ip` only — one bucket shared by ev
 on that IP, including the user's browser. A `POESESSID` makes requests account-scoped;
 GGG then reports `Ip,Account`, and the account bucket belongs to that user alone.
 
-Sarn supports it as an **optional, encrypted** setting. It is not required: by default
+Nyxih supports it as an **optional, encrypted** setting. It is not required: by default
 the app runs on the IP bucket exactly like Awakened, with the cache and limiter doing the
 work.
 
 - Stored via Electron `safeStorage` (DPAPI on Windows) in
-  `%APPDATA%\Sarn\trade-session.bin`, mode 0600. Never in `settings.json`, never logged.
+  `%APPDATA%\Nyxih\trade-session.bin`, mode 0600. Never in `settings.json`, never logged.
 - Decrypted into memory once at startup; only ever sent as `Cookie: POESESSID=…` to
   `www.pathofexile.com` (host is checked, not just the scheme).
 - Removable in one click; the file is deleted and the in-memory copy dropped.
@@ -141,7 +141,7 @@ filters — their mods are fixed, rolls are compared in the UI instead.
   wait for every bucket (5/10s, 15/60s, 30/300s for search; 12/4s, 16/12s for fetch),
   so a burst of filter toggling cannot walk into the 15-per-minute wall.
 - A `restricted` value in `x-rate-limit-ip-state`, or a 429, sets a hard block that is
-  **persisted** to `%APPDATA%\Sarn\rate-limit.json` — a cooldown survives a restart.
+  **persisted** to `%APPDATA%\Nyxih\rate-limit.json` — a cooldown survives a restart.
 - If the next legal slot is more than 90 s away, the call fails fast with
   `rate-limited` and the remaining seconds instead of parking a promise. Above 5 s the
   price check refuses to start at all.
@@ -183,7 +183,7 @@ de-duplicated to one filter because our query is a single flat `and` group.
 ## League list
 
 `/api/trade/data/leagues` returns every platform realm (pc, xbox, sony): 24 rows for 8
-leagues. Sarn keeps `realm === 'pc'` and de-duplicates by id. The popup's league dropdown
+leagues. Nyxih keeps `realm === 'pc'` and de-duplicates by id. The popup's league dropdown
 searches the chosen league in one request and persists it as the default.
 
 ## Pseudo aggregation of resistances

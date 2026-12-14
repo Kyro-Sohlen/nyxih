@@ -3,7 +3,7 @@
 /**
  * Settings store.
  *
- * Lives in %APPDATA%/Sarn/settings.json — never next to the executable, because
+ * Lives in %APPDATA%/Nyxih/settings.json — never next to the executable, because
  * Program Files is read-only and the app may be packed into an asar archive.
  * Writes are atomic (tmp file + rename) so a crash mid-write cannot corrupt the
  * user's configuration.
@@ -38,7 +38,7 @@ const DEFAULTS = {
   companion: { closeOnClickAway: true, tasksPinned: false },
   // Pinned mini task panel position (per machine).
   tasks: { x: null, y: null },
-  // Standalone Sarn Mini timer window position.
+  // Standalone Nyxih Mini timer window position.
   miniTimer: { x: null, y: null },
   // Native trade-search window position.
   searchWindow: { x: null, y: null, width: 1400, height: 900 },
@@ -340,7 +340,7 @@ function save() {
     fs.renameSync(tmp, target);
     return true;
   } catch (error) {
-    console.error('[sarn] could not persist settings:', error.message);
+    console.error('[nyxih] could not persist settings:', error.message);
     return false;
   }
 }

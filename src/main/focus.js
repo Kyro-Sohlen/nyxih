@@ -7,7 +7,7 @@ const SCRIPT = `
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnFocus {
+public class NyxihFocus {
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
@@ -22,16 +22,16 @@ while ($true) {
   if ($null -eq $line -or $line -eq 'exit') { break }
   if ($line.StartsWith('overlay ')) {
     $overlay = [IntPtr]([long]($line.Substring(8)))
-    [void][SarnFocus]::ShowWindow($overlay, 9)
-    $foreground = [SarnFocus]::GetForegroundWindow()
+    [void][NyxihFocus]::ShowWindow($overlay, 9)
+    $foreground = [NyxihFocus]::GetForegroundWindow()
     $foregroundPid = [uint32]0
-    $foregroundThread = [SarnFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
-    $currentThread = [SarnFocus]::GetCurrentThreadId()
-    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
-    [void][SarnFocus]::SetForegroundWindow($overlay)
-    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
+    $foregroundThread = [NyxihFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
+    $currentThread = [NyxihFocus]::GetCurrentThreadId()
+    [void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
+    [void][NyxihFocus]::SetForegroundWindow($overlay)
+    [void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
     Start-Sleep -Milliseconds 90
-    if ([SarnFocus]::GetForegroundWindow() -eq $overlay) { 'ok' } else { 'no' }
+    if ([NyxihFocus]::GetForegroundWindow() -eq $overlay) { 'ok' } else { 'no' }
     continue
   }
   $parts = $line.Split(' ')
@@ -49,21 +49,21 @@ while ($true) {
   $handle = $p.MainWindowHandle
   # Windows foreground lock rejects SetForegroundWindow from a background process.
   # A harmless Alt tap is the documented unlock and is what the working build used.
-  [void][SarnFocus]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
-  [void][SarnFocus]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
-  [void][SarnFocus]::ShowWindow($handle, 9)
+  [void][NyxihFocus]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)
+  [void][NyxihFocus]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
+  [void][NyxihFocus]::ShowWindow($handle, 9)
 
   $ok = $false
   for ($attempt = 0; $attempt -lt 3 -and -not $ok; $attempt++) {
-    $foreground = [SarnFocus]::GetForegroundWindow()
+    $foreground = [NyxihFocus]::GetForegroundWindow()
     $foregroundPid = [uint32]0
-    $foregroundThread = [SarnFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
-    $currentThread = [SarnFocus]::GetCurrentThreadId()
-    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
-    [void][SarnFocus]::SetForegroundWindow($handle)
-    [void][SarnFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
+    $foregroundThread = [NyxihFocus]::GetWindowThreadProcessId($foreground, [ref]$foregroundPid)
+    $currentThread = [NyxihFocus]::GetCurrentThreadId()
+    [void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $true)
+    [void][NyxihFocus]::SetForegroundWindow($handle)
+    [void][NyxihFocus]::AttachThreadInput($currentThread, $foregroundThread, $false)
     Start-Sleep -Milliseconds 70
-    $ok = ([SarnFocus]::GetForegroundWindow() -eq $handle)
+    $ok = ([NyxihFocus]::GetForegroundWindow() -eq $handle)
     if (-not $ok) { Start-Sleep -Milliseconds 70 }
   }
 

@@ -19,11 +19,11 @@ Source: <https://www.pathofexile.com/developer/docs/index#policy> (read 2026-12-
 
 Also mandatory: an identifiable User-Agent on API calls, and a visible statement that the tool
 is not affiliated with or endorsed by Grinding Gear Games. New OAuth application registrations
-are currently closed, so Sarn uses no OAuth and no account data.
+are currently closed, so Nyxih uses no OAuth and no account data.
 
-## How Sarn maps to that
+## How Nyxih maps to that
 
-| Rule | How Sarn complies |
+| Rule | How Nyxih complies |
 | --- | --- |
 | User aware of what is read | The feed states it in plain words; Settings repeats it in About; the read only happens on an explicit press |
 | One read per manual key press | Refresh button / `Ctrl+Shift+R` → exactly one tail read. `Alt+Q` → one clipboard read; `Alt+S` → one user-selected snipping capture for OCR |
@@ -50,7 +50,7 @@ these lines plus zone transitions, not `/passives`.
 ## Auto-copy on hotkey (0.5.0)
 
 Pressing `Alt+Q` sends **one** synthetic `Ctrl+C` to the game, then reads the clipboard
-once. That is the only input Sarn ever sends.
+once. That is the only input Nyxih ever sends.
 
 Why this is acceptable under the overlay rules:
 
@@ -60,17 +60,17 @@ Why this is acceptable under the overlay rules:
 - It is the pattern Awakened PoE Trade has used for years (`uiohook-napi` keyTap), which
   is the de facto reference for tolerated tools.
 - It is one keystroke pair per press, not a macro.
-- Toggleable in Settings; with it off, Sarn only reads a clipboard the user filled.
+- Toggleable in Settings; with it off, Nyxih only reads a clipboard the user filled.
 
 Guard rails in the implementation (`src/main/input.js`):
 
-- Only when the game has focus — never when one of Sarn's own windows is focused.
+- Only when the game has focus — never when one of Nyxih's own windows is focused.
 - Polls for item text for at most 800 ms, then gives up.
 - Restores the previous clipboard afterwards (optional), so a password is not left
   sitting in the clipboard.
 - Disabled in automated test runs.
 
-## What Sarn still never does
+## What Nyxih still never does
 
 - Read game memory, process state, or any file other than `logs/Client.txt`.
 - Send anything other than that single Ctrl+C: no movement, no clicks, no chat, no macros.

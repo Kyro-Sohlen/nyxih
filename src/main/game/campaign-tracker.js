@@ -739,7 +739,7 @@ class CampaignTracker {
   }
 
   /**
-   * "I started using Sarn mid-campaign": mark everything before the current position
+   * "I started using Nyxih mid-campaign": mark everything before the current position
    * done, so the checklist starts from here instead of listing old acts.
    */
   completeBefore(characterId = null) {

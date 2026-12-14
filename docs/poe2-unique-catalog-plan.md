@@ -134,7 +134,7 @@ Acceptance:
 
 - It only exposes listings, not every base/mod/roll.
 - It is biased toward what is currently for sale.
-- Bulk harvesting violates Sarn's on-demand design.
+- Bulk harvesting violates Nyxih's on-demand design.
 - A targeted lookup for 65 names is acceptable; a catalog scrape is not.
 
 ## Immediate next action

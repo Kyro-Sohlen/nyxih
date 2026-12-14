@@ -16,7 +16,7 @@ const SCRIPT = `
 Add-Type -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
-public class SarnHitTest {
+public class NyxihHitTest {
   [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr hWnd, int nIndex);
   [DllImport("user32.dll")] public static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
   [DllImport("user32.dll", EntryPoint="GetWindowLongPtrW")] public static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int nIndex);
@@ -36,26 +36,26 @@ while ($true) {
   if ($parts.Count -lt 3) { continue }
   $result = 'ok'
   if ($parts[0] -eq 'lbutton') {
-    $down = ([SarnHitTest]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0
+    $down = ([NyxihHitTest]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0
     Write-Output ("state " + $(if ($down) { '1' } else { '0' }))
     continue
   }
   $hwnd = [IntPtr]([long]$parts[1])
-  $ex = [SarnHitTest]::GetWindowLong($hwnd, -20)
+  $ex = [NyxihHitTest]::GetWindowLong($hwnd, -20)
   if ($parts[0] -eq 'ignore') {
     if ($parts[2] -eq '1') { $ex = $ex -bor $TRANSPARENT } else { $ex = $ex -band (-bnot $TRANSPARENT) }
   } elseif ($parts[0] -eq 'tool') {
     $ex = ($ex -bor $TOOLWINDOW) -band (-bnot $APPWINDOW)
   } elseif ($parts[0] -eq 'owner') {
     $owner = [IntPtr]([long]$parts[2])
-    [void][SarnHitTest]::SetWindowLongPtr($hwnd, -8, $owner)
+    [void][NyxihHitTest]::SetWindowLongPtr($hwnd, -8, $owner)
     # HWND_NOTOPMOST: owned window above the game, below other apps.
-    [void][SarnHitTest]::SetWindowPos($hwnd, [IntPtr](-2), 0, 0, 0, 0, 0x13)
-    $actual = [SarnHitTest]::GetWindowLongPtr($hwnd, -8)
+    [void][NyxihHitTest]::SetWindowPos($hwnd, [IntPtr](-2), 0, 0, 0, 0, 0x13)
+    $actual = [NyxihHitTest]::GetWindowLongPtr($hwnd, -8)
     if ($actual -eq $owner) { $result = 'owner-ok' } else { $result = 'owner-fail' }
   }
-  [void][SarnHitTest]::SetWindowLong($hwnd, -20, $ex)
-  [void][SarnHitTest]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 0, 0, $SWP)
+  [void][NyxihHitTest]::SetWindowLong($hwnd, -20, $ex)
+  [void][NyxihHitTest]::SetWindowPos($hwnd, [IntPtr]::Zero, 0, 0, 0, 0, $SWP)
   $result
 }
 `;

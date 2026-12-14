@@ -56,7 +56,7 @@ Goal: clipboard → stat filters → live listings → side-by-side item cards.
 - Update checker: `version.json` on GitHub, compare `dataVersion`, download JSON to userData
   with sha256 verification and rollback, plus a note when a newer binary exists. **Manifest + workflow done; in-app checker open**
 - First-run wizard: pick game, confirm log path, show the ToS summary once. **Open**
-- Repo: https://github.com/Kyro-Sohlen/sarn — public, GPL-3.0, release workflow on `v*` tags.
+- Repo: https://github.com/Kyro-Sohlen/nyxih — public, GPL-3.0, release workflow on `v*` tags.
 
 ## Deliberately out of scope
 

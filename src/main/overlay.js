@@ -4,7 +4,7 @@
  * Attached DOM overlay host.
  *
  * Awakened-style model: exactly one transparent BrowserWindow is attached to the
- * game. Every Sarn screen is a same-document iframe inside that one window, not
+ * game. Every Nyxih screen is a same-document iframe inside that one window, not
  * a child native window or WebContentsView. Focus/activation belongs to the one
  * host; hover enters a surface -> activate, hover leaves -> focus the game.
  */
@@ -95,7 +95,7 @@ function reassertGameOwner() {
 }
 
 /**
- * Native window shape = only visible Sarn surfaces are part of the window.
+ * Native window shape = only visible Nyxih surfaces are part of the window.
  * This is the hard guarantee that the game keeps every pixel outside a panel,
  * independent of WS_EX_TRANSPARENT quirks after focus transitions.
  */
@@ -277,7 +277,7 @@ function createHost(preloadPath) {
   return hostReady;
 }
 
-ipcMain.on('sarn:overlay:host-ready', () => {
+ipcMain.on('nyxih:overlay:host-ready', () => {
   hostPageReady = true;
   host.setSkipTaskbar(true);
   flushSurfaces();
@@ -286,7 +286,7 @@ ipcMain.on('sarn:overlay:host-ready', () => {
   setTimeout(flushSurfaces, 350);
 });
 
-ipcMain.handle('sarn:overlay:debug', () => ({
+ipcMain.handle('nyxih:overlay:debug', () => ({
   target: OverlayController.targetBounds,
   host: host && !host.isDestroyed() ? host.getBounds() : null,
   visible: Boolean(host && !host.isDestroyed() && host.isVisible()),
@@ -294,14 +294,14 @@ ipcMain.handle('sarn:overlay:debug', () => ({
   attached
 }));
 
-ipcMain.on('sarn:overlay:surface-bounds', (_event, payload) => {
+ipcMain.on('nyxih:overlay:surface-bounds', (_event, payload) => {
   if (!payload || !payload.name || !payload.bounds) return;
   const target = [...surfaces].find((surface) => surface.name === payload.name);
   if (!target) return;
   target.setBounds(payload.bounds);
 });
 
-ipcMain.on('sarn:overlay:dragging', (_event, active) => {
+ipcMain.on('nyxih:overlay:dragging', (_event, active) => {
   domDragging = Boolean(active);
   if (dragShapeTimer) clearTimeout(dragShapeTimer);
   dragShapeTimer = null;
@@ -317,13 +317,13 @@ ipcMain.on('sarn:overlay:dragging', (_event, active) => {
   applyHostShape();
 });
 
-ipcMain.on('sarn:overlay:text-focus', () => {
+ipcMain.on('nyxih:overlay:text-focus', () => {
   textFocusActive = true;
   focusHostForText();
 });
-ipcMain.on('sarn:overlay:text-blur', () => releaseHostFocus());
-ipcMain.on('sarn:overlay:hover', () => hoverInteractive(true));
-ipcMain.on('sarn:overlay:dom-mouse', () => {
+ipcMain.on('nyxih:overlay:text-blur', () => releaseHostFocus());
+ipcMain.on('nyxih:overlay:hover', () => hoverInteractive(true));
+ipcMain.on('nyxih:overlay:dom-mouse', () => {
   domMouseCount += 1;
 });
 
@@ -404,14 +404,14 @@ function attachToTitle(title) {
   try {
     OverlayController.attachByTitle(host, title);
     // electron-overlay-window hides the whole overlay window on the game's blur
-    // event. That makes every Sarn surface disappear/reappear whenever the user
+    // event. That makes every Nyxih surface disappear/reappear whenever the user
     // clicks another monitor or app. Keep the library's focus bookkeeping but
-    // drop its hide handler: Sarn surfaces stay pinned until their own X.
+    // drop its hide handler: Nyxih surfaces stay pinned until their own X.
     OverlayController.events.removeAllListeners('blur');
     OverlayController.events.on('blur', () => {
       OverlayController.targetHasFocus = false;
     });
-    // The library hides the whole host when focus leaves. Sarn windows must stay
+    // The library hides the whole host when focus leaves. Nyxih windows must stay
     // open until an outside click, so replace that handler with a passive state.
     host.removeAllListeners('blur');
     host.on('blur', () => {
@@ -432,7 +432,7 @@ function attachToTitle(title) {
     applyGameOwner();
     return true;
   } catch (error) {
-    console.error('[sarn] overlay attach failed:', error.message);
+    console.error('[nyxih] overlay attach failed:', error.message);
     return false;
   }
 }
@@ -626,7 +626,7 @@ function focusHostForText() {
 function restoreHostFocusability() {
   if (!host || host.isDestroyed() || !host.isFocusable()) return;
   // Returning foreground to the game is enough. Do NOT clear the focusable
-  // window style here: toggling WS_EX_NOACTIVATE immediately after Sarn was
+  // window style here: toggling WS_EX_NOACTIVATE immediately after Nyxih was
   // foreground is what wedged mouse input and required a reboot. Keeping the
   // host focusable while the game is foreground does not cost idle FPS.
   if (attached) OverlayController.focusTarget();
@@ -641,7 +641,7 @@ function releaseHostFocus() {
   interactive = false;
   setHostIgnoreMouse(true);
   // A text field made the host focusable and took foreground. When that field
-  // blurs, give foreground back to the game — but only if Sarn still owns it.
+  // blurs, give foreground back to the game — but only if Nyxih still owns it.
   // If the user clicked another app, hostHadFocus is false and we leave it alone.
   if (wasKeyboard && hostHadFocus && attached) {
     try {
@@ -671,7 +671,7 @@ function releaseToGame() {
   keyboardActive = false;
   interactive = false;
   setHostIgnoreMouse(false);
-  // This is Awakened's assertGameActive(). Calling Sarn's separate Win32 focus
+  // This is Awakened's assertGameActive(). Calling Nyxih's separate Win32 focus
   // helper here causes the overlay library to treat the host blur as a hide.
   OverlayController.focusTarget();
   restoreHostFocusability();
@@ -679,7 +679,7 @@ function releaseToGame() {
 
 /**
  * A click that landed while the host was click-through belongs to the game, not
- * the DOM. Once a global-hook click proves it was inside Sarn, replay that click
+ * the DOM. Once a global-hook click proves it was inside Nyxih, replay that click
  * into the host so the first press actually hits the panel button/field.
  */
 function replayClickAtScreen(screenX, screenY) {
@@ -802,7 +802,7 @@ class DomSurface extends EventEmitter {
     if (!host || host.isDestroyed() || !this.visible) return;
     const bounds = toLocal(this.screenBounds);
     try {
-      host.webContents.send('sarn:overlay:surface', {
+      host.webContents.send('nyxih:overlay:surface', {
         name: this.name,
         visible: true,
         z: this.z,
@@ -898,7 +898,7 @@ class DomSurface extends EventEmitter {
     this.visible = false;
     if (host && !host.isDestroyed()) {
       try {
-        host.webContents.send('sarn:overlay:surface', { name: this.name, visible: false });
+        host.webContents.send('nyxih:overlay:surface', { name: this.name, visible: false });
       } catch {
         /* host gone */
       }

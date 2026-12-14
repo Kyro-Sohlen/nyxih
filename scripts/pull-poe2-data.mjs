@@ -6,7 +6,7 @@ const ROOT = 'pob-data/poe2';
 const OUT = path.resolve('data/poe2/pob');
 
 const treeResponse = await fetch(`https://api.github.com/repos/${REPO}/git/trees/master?recursive=1`, {
-  headers: { 'User-Agent': 'Sarn' }
+  headers: { 'User-Agent': 'Nyxih' }
 });
 const tree = await treeResponse.json();
 const wanted = (tree.tree || []).filter((entry) => {
@@ -20,7 +20,7 @@ const wanted = (tree.tree || []).filter((entry) => {
 fs.mkdirSync(OUT, { recursive: true });
 const meta = { source: REPO, commit: null, downloaded: new Date().toISOString(), files: [] };
 const commit = await fetch(`https://api.github.com/repos/${REPO}/commits?path=${ROOT}&per_page=1`, {
-  headers: { 'User-Agent': 'Sarn' }
+  headers: { 'User-Agent': 'Nyxih' }
 }).then((response) => response.json());
 meta.commit = commit?.[0]?.sha || null;
 meta.commitDate = commit?.[0]?.commit?.committer?.date || null;
@@ -30,7 +30,7 @@ for (const entry of wanted) {
   const local = path.join(OUT, relative);
   fs.mkdirSync(path.dirname(local), { recursive: true });
   const response = await fetch(`https://raw.githubusercontent.com/${REPO}/master/${entry.path}`, {
-    headers: { 'User-Agent': 'Sarn' }
+    headers: { 'User-Agent': 'Nyxih' }
   });
   if (!response.ok) {
     console.log('skip', entry.path, response.status);
