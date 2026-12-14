@@ -62,7 +62,7 @@ const ICON_SIZE = 56;
 const GUIDE_TOGGLE_SIZE = 26;
 // First-run mini layout: guide sits bottom-left above the PoE chat, lens above it.
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
-const PRICE = { width: 460, height: 840, minHeight: 560 };
+const PRICE = { width: 520, height: 840, minWidth: 380, minHeight: 560 };
 const REGEX_PALETTE = { width: 300, height: 390, minWidth: 210, minHeight: 150 };
 const COMPARE = { width: 940, height: 760, minWidth: 760, minHeight: 560 };
 
@@ -512,34 +512,38 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
 
 function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
   const stored = settings.price || {};
+  const width = clamp(Math.round(stored.width || PRICE.width), PRICE.minWidth, 1400);
+  const height = clamp(Math.round(stored.height || PRICE.height), PRICE.minHeight, 1600);
   const position =
     Number.isFinite(stored.x) && Number.isFinite(stored.y)
       ? placeOnDisplay({
           x: stored.x,
           y: stored.y,
-          width: PRICE.width,
-          height: PRICE.height
+          width,
+          height
         })
       : {};
   if (overlayEnabled) {
     const win = surface(
       'price.html',
       preloadPath,
-      { x: 0, y: 0, ...position, width: PRICE.width, height: PRICE.height },
+      { x: 0, y: 0, ...position, width, height },
       'price'
     );
     if (onBoundsChange) rememberPosition(win, onBoundsChange);
     return win;
   }
   const win = nativeWindow({
-    width: PRICE.width,
-    height: PRICE.height,
+    width,
+    height,
+    minWidth: PRICE.minWidth,
+    minHeight: PRICE.minHeight,
     ...position,
     frame: false,
     transparent: false,
     backgroundColor: '#0b0e13',
     hasShadow: false,
-    resizable: false,
+    resizable: true,
     minimizable: false,
     maximizable: false,
     fullscreenable: false,
@@ -556,13 +560,24 @@ function createPriceWindow({ preloadPath, settings = {}, onBoundsChange = null }
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
+  win.__priceUserSized = Number.isFinite(stored.width) && Number.isFinite(stored.height);
   if (onBoundsChange) {
     const remember = () => {
-      const [x, y] = win.getPosition();
-      onBoundsChange({ x, y });
+      const bounds = win.getBounds();
+      const next = { x: bounds.x, y: bounds.y };
+      if (win.__priceUserSized) {
+        next.width = bounds.width;
+        next.height = bounds.height;
+      }
+      onBoundsChange(next);
     };
     win.on('move', remember);
     win.on('moved', remember);
+    win.on('will-resize', () => {
+      win.__priceUserSized = true;
+    });
+    win.on('resize', remember);
+    win.on('resized', remember);
   }
 
   return win;
@@ -670,6 +685,7 @@ function positionNearCursor(win, margin = 24) {
  * mode is a work area smaller than our preferred minimums.
  */
 function fitPriceWindow(win, compact = false) {
+  if (win.__priceUserSized) return;
   const point = screen.getCursorScreenPoint();
   const { workArea } = screen.getDisplayNearestPoint(point);
   const available = Math.max(320, workArea.height - 72);

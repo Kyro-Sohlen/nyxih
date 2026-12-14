@@ -3078,7 +3078,7 @@
 
 /* ---------- price popup: one universal text size ---------- */
 .popup-shell {
-  --price-text: 14px;
+  --price-text: 13px;
   font-size: var(--price-text);
 }
 .popup-shell *:not(svg):not(svg *) {
@@ -3086,8 +3086,25 @@
   line-height: 1.4;
 }
 .popup-shell .item-title {
-  font-size: 17px !important;
+  font-size: 16px !important;
   line-height: 1.25;
+}
+.popup-shell .stat-number {
+  height: 24px;
+  min-width: 46px;
+  max-width: 76px;
+  padding: 1px 5px;
+}
+.popup-shell .property-grid .stat-number {
+  height: 23px;
+  min-width: 40px;
+  max-width: 64px;
+}
+.popup-shell .stat-row {
+  min-height: 24px;
+}
+.popup-shell .property-grid .stat-row {
+  min-height: 23px;
 }
 .popup-shell .chip {
   height: auto;
@@ -3096,7 +3113,7 @@
 }
 .popup-shell .btn,
 .popup-shell .mode-option {
-  min-height: 30px;
+  min-height: 28px;
 }
 .popup-shell .listing-head > .price {
   flex-basis: 82px;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.5 - 2026-12-14 - resizable price popup
+
+- Price popup is resizable and remembers its width/height; auto-fit no longer snaps back a size the user chose.
+- Settled the typography at 13px base with a 16px item title; inputs are slimmer (24px tall) and no longer chunky.
+- Default price window widened from 460px to 520px to reduce wrapping and give filters room.
 ## 0.96.4 - 2026-12-14 - unified price typography
 
 - Price popup now uses one base text size (14px) for labels, stats, values, mods, listings, buttons and chips; only the item title is slightly larger (17px).
@@ -2154,6 +2159,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

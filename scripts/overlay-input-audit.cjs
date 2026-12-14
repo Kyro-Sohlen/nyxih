@@ -259,10 +259,17 @@ check(
 );
 check(
   'price popup uses one text size',
-  read('src/renderer/styles/views.css').includes('--price-text: 14px') &&
+  read('src/renderer/styles/views.css').includes('--price-text: 13px') &&
     read('src/renderer/styles/views.css').includes('.popup-shell .item-title') &&
-    read('src/renderer/styles/views.css').includes('font-size: 17px !important'),
-  'universal 14px text with only the item title larger'
+    read('src/renderer/styles/views.css').includes('font-size: 16px !important'),
+  'universal 13px text with only the item title larger'
+);
+check(
+  'price window is resizable and remembers its size',
+  read('src/main/window.js').includes('__priceUserSized') &&
+    read('src/main/window.js').includes('minWidth: PRICE.minWidth') &&
+    read('src/main/settings.js').includes("['x', 'y', 'width', 'height']"),
+  'resizable price popup must persist width/height'
 );
 check(
   'Companion close button is a normal topbar control',
