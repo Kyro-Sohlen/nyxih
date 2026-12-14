@@ -7,7 +7,7 @@
  * HWND. Electron gives us the real native handle even while the window is hidden.
  */
 
-const { spawnSync } = require('node:child_process');
+const { spawn } = require('node:child_process');
 
 const SCRIPT = `
 Add-Type -TypeDefinition @"
@@ -30,16 +30,17 @@ function disableWindowAnimations(nativeHandle) {
       nativeHandle.length >= 8
         ? nativeHandle.readBigUInt64LE(0)
         : BigInt(nativeHandle.readUInt32LE(0));
-    spawnSync(
+    const child = spawn(
       'powershell.exe',
       ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', SCRIPT],
       {
         windowsHide: true,
         stdio: 'ignore',
-        timeout: 8000,
         env: { ...process.env, SARN_DWM_HWND: hwnd.toString() }
       }
     );
+    child.on('error', () => {});
+    child.unref?.();
   } catch {
     /* an animation is not worth failing a window over */
   }

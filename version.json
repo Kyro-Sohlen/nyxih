@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.94.9",
+  "latestAppVersion": "0.94.10",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.94.9: documented PoE Overlay game-exit lifetime in the audit; keeper/recreate checks.",
+  "notes": "Sarn 0.94.10: async DWM animation disable removes panel-open main-thread stalls.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"

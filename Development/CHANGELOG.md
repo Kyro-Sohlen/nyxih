@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.94.10 - 2026-12-14 - async window animation setup
+
+- DWM animation disabling is now fire-and-forget instead of a synchronous PowerShell spawn per new panel, removing main-thread hitches when opening Sarn windows.
+
 ## 0.94.9 - 2026-12-14 - game-exit research
 
 - Verified PoE Overlay II's empty window-all-closed handler and game-exit event handling; documented the native-Electron keeper/recreate equivalent.
@@ -2087,6 +2091,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
