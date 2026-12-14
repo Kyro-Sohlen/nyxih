@@ -83,6 +83,26 @@ function cleanValue(field, value) {
   return null;
 }
 
+function statFilter(stat) {
+  if (!stat || typeof stat.id !== 'string') return null;
+  const rawId = stat.id;
+  const pipe = rawId.indexOf('|');
+  const option = pipe > 0 ? Number(rawId.slice(pipe + 1)) : NaN;
+  if (Number.isFinite(option)) {
+    // Option stats carry the base id and value.option; min/max do not apply.
+    return {
+      id: rawId.slice(0, pipe),
+      value: { option },
+      disabled: false,
+      hide: false
+    };
+  }
+  const value = {};
+  if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
+  if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
+  return { id: rawId, value, disabled: false, hide: false };
+}
+
 function buildBody(payload, meta) {
   const fields = new Map();  for (const group of meta.filters) {
     for (const field of group.filters || []) fields.set(`${group.id}|${field.id}`, { group, field });
@@ -96,18 +116,12 @@ function buildBody(payload, meta) {
   if (String(payload.type || '').trim()) query.type = String(payload.type).trim();
 
   for (const stat of Array.isArray(payload.stats) ? payload.stats : []) {
-    if (!stat || typeof stat.id !== 'string') continue;
-    const value = {};
-    if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
-    if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
-    query.stats[0].filters.push({ id: stat.id, value, disabled: false, hide: false });
+    const filter = statFilter(stat);
+    if (filter) query.stats[0].filters.push(filter);
   }
   for (const stat of Array.isArray(payload.rawStats) ? payload.rawStats : []) {
-    if (!stat || typeof stat.id !== 'string') continue;
-    const value = {};
-    if (Number.isFinite(Number(stat.min)) && stat.min !== '') value.min = Number(stat.min);
-    if (Number.isFinite(Number(stat.max)) && stat.max !== '') value.max = Number(stat.max);
-    query.stats[0].filters.push({ id: stat.id, value, disabled: false, hide: false });
+    const filter = statFilter(stat);
+    if (filter) query.stats[0].filters.push(filter);
   }
   if (!query.stats[0].filters.length) delete query.stats;
 

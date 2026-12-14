@@ -461,10 +461,13 @@ function renderFilters() {
 function renderStats() {
   selectedStatsEl.innerHTML = state.stats.map((stat, index) => {
     const type = stat.type || String(stat.id || '').split('.')[0] || 'stat';
-    return `<div class="stat-row" data-stat-index="${index}">
+    const isOption = String(stat.id || '').includes('|');
+    return `<div class="stat-row${isOption ? ' is-option' : ''}" data-stat-index="${index}">
     <span class="stat-row-main"><span class="stat-kind kind-${esc(kindClass(type))}">${esc(String(type).toUpperCase())}</span><span class="stat-row-label" title="${esc(stat.text)}">${esc(stat.text)}</span></span>
-    <input type="number" placeholder="MIN" data-stat-min="${index}" value="${esc(stat.min ?? '')}" />
-    <input type="number" placeholder="MAX" data-stat-max="${index}" value="${esc(stat.max ?? '')}" />
+    ${isOption
+      ? '<span class="stat-row-option" title="This stat is a fixed option; no roll value is sent">option</span>'
+      : `<input type="number" placeholder="MIN" data-stat-min="${index}" value="${esc(stat.min ?? '')}" />
+    <input type="number" placeholder="MAX" data-stat-max="${index}" value="${esc(stat.max ?? '')}" />`}
     <button type="button" data-stat-remove="${index}" title="Remove">×</button>
   </div>`;
   }).join('');

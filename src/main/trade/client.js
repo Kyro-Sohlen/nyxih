@@ -30,6 +30,46 @@ const { getEngine: getMatrixEngine, normalizeStat } = require('../data/matrix/en
 const { gameConfig, normalizeGame } = require('./game');
 
 const bundledIconManifests = new Map();
+
+const LOCAL_DEFENCE_RE = /Armour|Evasion|Energy Shield|Block chance|Ward/i;
+const NON_LOCAL_ARMOUR_RE = /Attack Speed|Cast Speed|Accuracy Rating|Damage|Leech|Poison/i;
+
+/**
+ * Extract the printed numbers that correspond to the trade stat's "#" slots.
+ *
+ * Trade texts can contain literal constants next to placeholders ("Adds # to #
+ * Lightning Damage to Attacks per 20 Intelligence", "Alternating every 5
+ * seconds: Take #%…"). Averaging every digit would include the 20/5 and send a
+ * value the trade site does not use. Match the printed line against the resolved
+ * template and take only the captured placeholder values; callers fall back to
+ * their existing values when the wording differs (aliases/fuzzy OCR).
+ */
+function tradeStatRolls(printedText, statText) {
+  let template = String(statText || '').trim();
+  if (!template.includes('#')) return [];
+  template = template.replace(/\s*\(Local\)\s*$/i, '');
+  const escaped = template.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = escaped.replace(/#/g, '(-?\\d+(?:\\.\\d+)?)');
+  const match = new RegExp(`^\\s*${pattern}\\s*$`, 'i').exec(String(printedText || '').trim());
+  if (!match) return [];
+  return match.slice(1).map(Number).filter((value) => Number.isFinite(value));
+}
+
+/**
+ * Which trade stat twin an item's printed mod belongs to.
+ *
+ * Weapons use the "(Local)" trade stat for their own damage, attack/cast speed,
+ * accuracy, leech and poison rolls. Armour, shields, foci and quivers only use
+ * local twins for their own defences/block; attack speed and accuracy printed on
+ * those items are global. Jewellery, flasks and jewels are never local.
+ */
+function preferLocalStat(itemClass, text, modType = 'explicit', game = 'poe1') {
+  if (!isEquipment(itemClass, game)) return false;
+  const category = String(categoryFor(itemClass, null, game) || '');
+  if (category.startsWith('weapon.')) return true;
+  const value = String(text || '');
+  return LOCAL_DEFENCE_RE.test(value) && !NON_LOCAL_ARMOUR_RE.test(value);
+}
 function bundledIcons(game = 'poe1') {
   const normalized = normalizeGame(game);
   if (normalized !== 'poe2') return { base: {}, unique: {} };
@@ -929,6 +969,13 @@ async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {
   game = normalizeGame(game);
   const stats = await loadStats({ cacheDir, game });
   const baseInfo = game === 'poe1' ? poeDb.baseInfo(listing.baseType || listing.typeLine) : null;
+  let baseGroup = null;
+  try {
+    const items = await loadItems({ cacheDir, game });
+    baseGroup = items.meta?.get(String(listing.baseType || listing.typeLine || '').toLowerCase())?.group || null;
+  } catch {
+    /* item index is optional; class may already be present */
+  }
   const item = {
     itemClass: normalizeClass(listing.itemClass || baseInfo?.type || ''),
     rarity: listing.rarity || 'rare',
@@ -937,40 +984,15 @@ async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {
     tradeBase: listing.baseType || listing.typeLine,
     game
   };
-  const filters = [];
-  const seen = new Set();
-  for (const mod of (listing.mods || []).slice(0, 24)) {
-    if (!mod || !mod.text) continue;
-    const type = mod.type === 'enchant' || mod.type === 'implicit' || mod.type === 'fractured' || mod.type === 'crafted'
-      ? mod.type
-      : 'explicit';
-    const value = Number(mod.value);
-    const resolved = resolveMod(
-      {
-        text: mod.text,
-        type,
-        values: Number.isFinite(value) ? [value] : []
-      },
-      stats.index,
-      type,
-      { preferLocal: isEquipment(item.itemClass, game), game }
-    );
-    if (!resolved) continue;
-    let id = resolved.id;
-    let filterValue = {};
-    const pipe = String(id).indexOf('|');
-    if (pipe > 0) {
-      const option = Number(id.slice(pipe + 1));
-      id = id.slice(0, pipe);
-      if (Number.isFinite(option)) filterValue.option = option;
-    } else if (Number.isFinite(value)) {
-      filterValue = { min: value, max: value };
+  const preferLocal = (text, type) => {
+    if (item.itemClass) return preferLocalStat(item.itemClass, text, type, game);
+    if (baseGroup === 'weapon') return true;
+    if (baseGroup === 'armour') {
+      return LOCAL_DEFENCE_RE.test(String(text || '')) && !NON_LOCAL_ARMOUR_RE.test(String(text || ''));
     }
-    const key = `${id}|${JSON.stringify(filterValue)}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    filters.push({ id, disabled: false, hide: false, ...(Object.keys(filterValue).length ? { value: filterValue } : {}) });
-  }
+    return false;
+  };
+  const filters = listingQueryFilters(listing, stats, { game, preferLocal });
 
   const query = {
     status: { option: 'available' },
@@ -984,6 +1006,63 @@ async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {
     game
   });
   return tradeUrl(league, search.id, game);
+}
+
+/**
+ * Build the stat filters for one listing's "Open in trade" query.
+ *
+ * Equipment rolls must resolve to the "(Local)" trade stat twins (weapon attack
+ * speed, accuracy, physical damage, defences). Numberless stats — most
+ * implicits — must stay without min/max; sending 0/0 makes the trade site
+ * require a numeric roll that does not exist, so nothing matches.
+ */
+function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = false } = {}) {
+  const filters = [];
+  const seen = new Set();
+  for (const mod of (listing.mods || []).slice(0, 24)) {
+    if (!mod || !mod.text) continue;
+    const type =
+      mod.type === 'enchant' || mod.type === 'implicit' || mod.type === 'fractured' || mod.type === 'crafted'
+        ? mod.type
+        : 'explicit';
+    const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+    const rawValue = Number(mod.value);
+    const local = typeof preferLocal === 'function' ? preferLocal(mod.text, type) : Boolean(preferLocal);
+    const resolved = resolveMod(
+      {
+        text: mod.text,
+        type,
+        values: Number.isFinite(rawValue) ? [rawValue] : numbers
+      },
+      stats.index,
+      type,
+      { preferLocal: local, game }
+    );
+    if (!resolved) continue;
+    const rolls = tradeStatRolls(mod.text, resolved.text);
+    const value = rolls.length
+      ? averageValue(rolls)
+      : Number.isFinite(rawValue)
+        ? rawValue
+        : averageValue(numbers);
+    let id = resolved.id;
+    let filterValue = {};
+    const pipe = String(id).indexOf('|');
+    if (pipe > 0) {
+      const option = Number(id.slice(pipe + 1));
+      id = id.slice(0, pipe);
+      if (Number.isFinite(option)) filterValue.option = option;
+    } else if (Number.isFinite(value) && /#/.test(String(resolved.text || ''))) {
+      // Only stats with a numeric template can carry a value. "Impales inflicted
+      // with this Weapon are Electrified" has no #, so min/max must stay absent.
+      filterValue = { min: value, max: value };
+    }
+    const key = `${id}|${JSON.stringify(filterValue)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    filters.push({ id, disabled: false, hide: false, ...(Object.keys(filterValue).length ? { value: filterValue } : {}) });
+  }
+  return filters;
 }
 
 /* ---------------- listings ---------------- */
@@ -1131,6 +1210,7 @@ function mapListing(entry, userModsByText, influenceLabels = null, game = 'poe1'
   const item = entry.item || {};
   if (!listing.price) return null;
   const parsedItem = decodeListingItem(item, game);
+  const baseInfo = game === 'poe1' ? poeDb.baseInfo(item.baseType || item.typeLine) : null;
 
   const qualityProperty = (item.properties || []).find((property) => /^Quality$/i.test(property.name || ''));
   const qualityMatch = qualityProperty
@@ -1154,6 +1234,7 @@ function mapListing(entry, userModsByText, influenceLabels = null, game = 'poe1'
     account: listing.account?.name || '',
     indexed: listing.indexed || null,
     rarity: isGem ? 'gem' : item.rarity || 'rare',
+    itemClass: parsedItem?.itemClass || item.itemClass || baseInfo?.type || '',
     gem: isGem,
     name: item.name || '',
     typeLine: item.typeLine || '',
@@ -1504,7 +1585,12 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
 
     // "Adds 4 to 73 Lightning Damage" is one stat whose trade value is the
     // average roll (this is how the site compares it), not the high number.
-    const values = Array.isArray(mod.values) ? mod.values : [];
+    const matchedRolls = tradeStatRolls(mod.text, stat.text);
+    const values = matchedRolls.length
+      ? matchedRolls
+      : Array.isArray(mod.values)
+        ? mod.values
+        : [];
     const roll = values.length
       ? Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length)
       : 0;
@@ -2922,13 +3008,7 @@ async function priceCheck({
               : mod.type === 'fractured' || mod.type === 'crafted'
                 ? { ...mod, type: 'explicit', label: mod.type, sourceType: mod.type }
                 : mod;
-          const localSpeedOnArmour =
-            /gloves|boots|helmet|body|armour|quiver/i.test(item.itemClass || '') &&
-            /Attack Speed|Cast Speed/i.test(effective.text);
-          const preferLocal =
-            isEquipment(item.itemClass, game) &&
-            (effective.type === 'explicit' || effective.type === 'implicit') &&
-            !localSpeedOnArmour;
+          const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
 
           if (effective.condition) {
             return { mod: effective, stat: null };
@@ -2951,7 +3031,7 @@ async function priceCheck({
             !(baseImplicitText && baseImplicitKey(effective.text) === baseImplicitText)
           ) {
             const runeStat = resolveMod(effective, stats.index, 'rune', {
-              preferLocal: false,
+              preferLocal: preferLocalStat(item.itemClass, effective.text, 'rune', game),
               game,
               ocr: fromOcr,
               fuzzyPool: ocrFuzzyPool
@@ -3662,6 +3742,9 @@ module.exports = {
   resolveLeague,
   pickDefaultLeague,
   listingSearchUrl,
+  listingQueryFilters,
+  preferLocalStat,
+  tradeStatRolls,
   propertyFilterRows,
   mapListing,
   widenSteps,

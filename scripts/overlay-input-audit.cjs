@@ -374,6 +374,30 @@ check(
   'Exit must close windows and force exit if Electron quit stalls'
 );
 check(
+  'Open in trade builds type-aware local stat queries',
+  read('src/main/trade/client.js').includes('function listingQueryFilters') &&
+    read('src/main/trade/client.js').includes('preferLocalStat(') &&
+    read('src/main/trade/client.js').includes('tradeStatRolls(') &&
+    read('src/main/trade/stats.js').includes('localTwinFor(') &&
+    read('src/main/trade/client.js').includes("itemClass: parsedItem?.itemClass"),
+  'listing queries must resolve local twins, keep stat types and omit numberless values'
+);
+check(
+  'option stats use base id + value.option in every search path',
+  read('src/main/trade/query.js').includes('value: { option }') &&
+    read('src/main/trade/search-service.js').includes('function statFilter') &&
+    read('src/main/trade/client.js').includes('filterValue.option = option') &&
+    read('src/renderer/js/search.js').includes('isOption'),
+  'price, Trade Search and listing queries must all convert |N stat ids to value.option'
+);
+check(
+  'stat-handling audit is documented and reproducible',
+  read('docs/STAT-HANDLING-AUDIT.md').includes('Live proof') &&
+    read('scripts/audit-stat-mapping.mjs').includes('local preference matches every real local stat') &&
+    read('package.json').includes('audit:stats'),
+  'the stat audit and its offline checker must stay in the repo'
+);
+check(
   'Companion close button is a normal topbar control',
   read('src/renderer/index.html').includes('window-close-inline') &&
     !read('src/renderer/index.html').includes('class="window-close"') &&

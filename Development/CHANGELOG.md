@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.97.3 - 2026-12-14 - stat handling audit
+
+- **Open in trade** now resolves weapon Accuracy/Attack Speed as `(Local)` stats and leaves numberless implicits without min/max 0. Live check: the Charged Dirk query returns the exact listing (`PantyPastrami#6568`); the old query returned 0.
+- Local twin resolution now preserves the requested stat type (implicit/rune/enchant/fractured/crafted/desecrated, etc.) and fixed local-only stats resolving to `explicit.*`.
+- Price searches now apply class-aware local preference to all roll types (including fractured/crafted and PoE2 runes), not only explicit/implicit.
+- Multi-`#` values average only real placeholder rolls; literal constants (e.g. “per 20 Intelligence”, “every 5 seconds”) are excluded.
+- Option stats (`|N` ids) are sent as base id + `value.option` in price queries, Trade Search and listing queries; Trade Search hides meaningless MIN/MAX boxes for them.
+- Added `docs/STAT-HANDLING-AUDIT.md`, `npm run audit:stats`, and 12 stat/query regression tests.
 ## 0.97.2 - 2026-12-14 - Mini copy fix
 
 - Mini guide hint now says “with the N lens” instead of “with S”.
@@ -2200,6 +2208,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

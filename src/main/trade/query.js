@@ -82,6 +82,20 @@ function buildQuery(
         !/^(armour|weapon|socket)\./.test(filter.id)
     )
     .map((filter) => {
+      const pipe = String(filter.id).indexOf('|');
+      if (pipe > 0) {
+        // Option stats (cluster small-passive grants, radius upgrades, …) use
+        // the base stat id plus value.option; a "|N" id is display-only.
+        const option = Number(String(filter.id).slice(pipe + 1));
+        if (Number.isFinite(option)) {
+          return {
+            id: String(filter.id).slice(0, pipe),
+            value: { option },
+            disabled: false,
+            hide: false
+          };
+        }
+      }
       const entry = { id: filter.id, disabled: false, hide: false };
       const value = {};
       if (filter.negated) {

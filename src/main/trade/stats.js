@@ -261,15 +261,39 @@ function signVariants(text) {
  * "Adds # to # Lightning Damage (Local)" — a different stat id from the global
  * version of the same text. 93 stats have such a local twin.
  */
-function preferLocalVariant(hit, index) {
+function preferLocalVariant(hit, index, requestedType = null) {
   if (!hit || !hit.text || /\(Local\)/i.test(hit.text)) return hit;
   const localKey = normalizeText(`${hit.text} (Local)`);
   const candidates = index.get(localKey);
   if (!candidates || !candidates.length) return hit;
 
+  const wanted = requestedType ? candidates.find((entry) => entry.type === requestedType) : null;
+  if (wanted) return { ...wanted, confidence: hit.confidence };
   const sameType = candidates.find((entry) => entry.type === hit.type);
   if (sameType) return { ...sameType, confidence: hit.confidence };
-  return { ...candidates[0], confidence: hit.confidence };
+  // Never move a stat into a different type bucket just to get a local twin.
+  return requestedType ? hit : { ...candidates[0], confidence: hit.confidence };
+}
+
+/**
+ * Direct lookup of the requested type's "(Local)" twin.
+ *
+ * Resolving the global text first loses the requested type whenever the local
+ * twin only exists for that type (implicit Armour, rune/enchant/crafted rolls):
+ * the global hit is `explicit.*`, so swapping to "(Local)" kept `explicit.*`.
+ */
+function localTwinFor(text, index, requestedType) {
+  if (!requestedType) return null;
+  const variants = signVariants(text);
+  const plain = normalizeText(text).replace(/\s*\(local\)$/i, '');
+  variants.push(plain);
+  for (const key of new Set(variants)) {
+    const localKey = `${key.replace(/\s*\(local\)$/i, '')} (local)`;
+    const candidates = index.get(localKey) || [];
+    const hit = candidates.find((entry) => entry.type === requestedType);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /**
@@ -281,7 +305,13 @@ function preferLocalVariant(hit, index) {
 function resolveMod(mod, index, prefer = null, options = {}) {
   const local = Boolean(options.preferLocal);
   const preferred = TYPE_PREFERENCE[prefer || mod.type] || TYPE_PREFERENCE.explicit;
-  const finish = (hit) => (local ? preferLocalVariant(hit, index) : hit);
+  const requestedType = prefer || mod.type || 'explicit';
+  const finish = (hit) => (local ? preferLocalVariant(hit, index, requestedType) : hit);
+
+  if (local) {
+    const direct = localTwinFor(String(mod.text || ''), index, requestedType);
+    if (direct) return { ...direct, confidence: 'exact' };
+  }
 
   // The game prints some integer mods as words. The trade site indexes the
   // numeric template, so "an additional Target" is "# additional Targets" (1).
