@@ -272,6 +272,12 @@ check(
   'resizable price popup must persist width/height'
 );
 check(
+  'stats/base toggle is centered and light-weight',
+  read('src/renderer/styles/views.css').includes('.popup-shell .mode-option') &&
+    read('src/renderer/styles/views.css').includes('font-weight: 300'),
+  'mode toggle text must be centered and normal-weight'
+);
+check(
   'Companion close button is a normal topbar control',
   read('src/renderer/index.html').includes('window-close-inline') &&
     !read('src/renderer/index.html').includes('class="window-close"') &&

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.96.6 - 2026-12-14 - stats/base toggle polish
+
+- Stats/base toggle text centered (verified: button center and text center align) and set to light 300 weight instead of heavier lettering.
+- Kept the 24px-tall compact inputs and 13px base typography from 0.96.5.
 ## 0.96.5 - 2026-12-14 - resizable price popup
 
 - Price popup is resizable and remembers its width/height; auto-fit no longer snaps back a size the user chose.
@@ -2159,6 +2163,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

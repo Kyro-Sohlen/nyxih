@@ -3111,9 +3111,20 @@
   min-height: 20px;
   padding: 1px 7px;
 }
-.popup-shell .btn,
-.popup-shell .mode-option {
+.popup-shell .btn {
   min-height: 28px;
+}
+.popup-shell .mode-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 1px;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1;
+  text-align: center;
 }
 .popup-shell .listing-head > .price {
   flex-basis: 82px;
