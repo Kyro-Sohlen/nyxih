@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.7 - 2026-12-14 - stable price popup open
+
+- Price popup now waits for its hidden auto-fit to finish before the first visible frame, stopping the open vibration introduced by the resizable popup.
+- Game ownership and skipTaskbar are verified before the popup is revealed, preventing the brief OS taskbar flash.
+- Window model unchanged: game-owned native panels (Overwolf/PoE Overlay style), not topmost, no desktop presence.
 ## 0.96.6 - 2026-12-14 - stats/base toggle polish
 
 - Stats/base toggle text centered (verified: button center and text center align) and set to light 300 weight instead of heavier lettering.
@@ -2163,6 +2168,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

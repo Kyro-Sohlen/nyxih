@@ -89,14 +89,17 @@ const ctx = {
 };
 
 function signalPriceReady() {
-  // The window was hidden before the new item was sent, so one frame is enough
-  // to schedule the new DOM and reveal it without a stale cached frame.
+  // Let the debounced auto-fit (80 ms) resize the still-hidden window before we
+  // tell main it is ready to show. Otherwise a resizable window shows at the
+  // default height and visibly jumps/vibrates when fit arrives.
   requestAnimationFrame(() => {
-    try {
-      window.sarn.priceReady();
-    } catch {
-      /* older preload */
-    }
+    setTimeout(() => {
+      try {
+        window.sarn.priceReady();
+      } catch {
+        /* older preload */
+      }
+    }, 150);
   });
 }
 

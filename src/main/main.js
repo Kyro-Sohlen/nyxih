@@ -224,6 +224,24 @@ function applyNativeGameOwnership() {
   }
 }
 
+/** Await ownership before first show so a new window cannot flash in the taskbar. */
+async function ensureNativeOwnership(win) {
+  if (!win || win.isDestroyed() || !win.__sarnGameWindow || !nativeGameOwnerHwnd) return false;
+  if (win.__sarnOwnerHwnd === nativeGameOwnerHwnd) return true;
+  const hwnd = windowHwndString(win);
+  if (!hwnd) return false;
+  const ok = await clickthrough.setOwner(hwnd, nativeGameOwnerHwnd).catch(() => false);
+  if (ok) {
+    win.__sarnOwnerHwnd = nativeGameOwnerHwnd;
+    try {
+      win.setAlwaysOnTop(false);
+    } catch {
+      /* closing */
+    }
+  }
+  return Boolean(ok);
+}
+
 function startNativeOwnershipWatch() {
   if (nativeOwnershipTimer) return;
   nativeOwnershipTimer = setInterval(applyNativeGameOwnership, 500);
@@ -1616,6 +1634,17 @@ async function openPriceCheck(options = {}) {
   });
   writeHotkeyDebug({ event: 'begin-sent', itemChars: itemText ? itemText.length : 0, copyFailed });
   await painted;
+  // Make sure the native owner is applied (and taskbar suppressed) before the
+  // first visible frame; otherwise Windows can flash a taskbar entry for a frame.
+  try {
+    win.setSkipTaskbar(true);
+  } catch {
+    /* closing */
+  }
+  await Promise.race([
+    ensureNativeOwnership(win),
+    new Promise((resolve) => setTimeout(resolve, 250))
+  ]);
   // Awakened/EE2 price widget opens inactive; the track area activates it when
   // the pointer enters. Taking focus here causes the game/overlay flicker.
   revealWindow(win, { focus: false });

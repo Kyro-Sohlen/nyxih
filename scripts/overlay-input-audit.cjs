@@ -278,6 +278,13 @@ check(
   'mode toggle text must be centered and normal-weight'
 );
 check(
+  'price popup settles fit and ownership before showing',
+  read('src/renderer/js/price-window.js').includes('150') &&
+    read('src/main/main.js').includes('ensureNativeOwnership(win)') &&
+    read('src/main/main.js').includes('win.setSkipTaskbar(true)'),
+  'resizable price popup must fit while hidden and be game-owned before reveal'
+);
+check(
   'Companion close button is a normal topbar control',
   read('src/renderer/index.html').includes('window-close-inline') &&
     !read('src/renderer/index.html').includes('class="window-close"') &&
