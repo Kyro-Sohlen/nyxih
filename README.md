@@ -58,15 +58,19 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.98.7
+## Status: 0.98.8
 
 - **Path of Exile 2 1.0 support:** the item/modifier/unique pool was rebuilt for
   Conquerors of Wraeclast (1.0 uniques incl. Aegis Aurora, 1.0 wand/staff/focus
   prefixes, 5,067 base items, 2,541 gems and 858 unique identities). See
   `docs/POE2-DATA-AUDIT.md` and `docs/POE2-PRICE-AUDIT.md`.
-- **Live guide and timer:** the pinned guide follows the real zone/map from the
-  log even without a saved character, shows mapping/act/leveling tips in every
-  area and stays visible in maps. Map entry auto-starts the timer; the mini
+- **Guide and timer:** the pinned guide keeps its original objectives-only
+  layout — hideout shows *Home sweet home*, maps show *You are mapping*, and
+  campaign areas show their area objectives/rewards. No leveling tips, area
+  tips or campaign reminders were added to it. PoE1 maps without a "Map"
+  suffix and characters whose level predates the install are now recognised,
+  so map entry starts the timer instead of falling back to "No known side
+  objective"; the guide hides while the map timer runs as before. The mini
   timer is clickable.
 - **Two separate games, two separate pools:** PoE1 and PoE2 databases never
   share a profile; the active pool comes only from the running game (or the
@@ -188,7 +192,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

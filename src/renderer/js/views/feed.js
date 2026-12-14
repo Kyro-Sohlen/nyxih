@@ -1,5 +1,5 @@
 import { esc } from '../lib.js';
-import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS, actQuickTips, mapTips } from '../guide-tips.js';
+import { POE1_LEVELING_TIPS, POE2_LEVELING_TIPS, actQuickTips } from '../guide-tips.js';
 
 const TYPE_LABEL = {
   skill: 'skill point',
@@ -112,17 +112,11 @@ function areaCard(tracker, gameProfile) {
   } else if (hideout) {
     body = `<p class="guide-hint">Home sweet home. Stash, vendors and portals are all here.</p>`;
   } else if (map) {
-    body = `<div class="guide-section-label">Mapping tips</div>
-      <ul class="guide-list">
-        ${mapTips(gameProfile)
-          .map(
-            (text) => `<li class="guide-objective">
-              <span class="guide-dot" aria-hidden="true"></span>
-              <div class="guide-objective-body"><span class="guide-objective-text">${esc(text)}</span></div>
-            </li>`
-          )
-          .join('')}
-      </ul>`;
+    body = `<p class="guide-hint">${
+      gameProfile === 'poe1'
+        ? 'You are mapping. Campaign guidance is hidden here. Check mods before opening — Thorns, cannot regenerate and reduced aura effect can brick a run. Use Regex Builder → Maps to filter stash maps by Atlas Drops, pack size and rarity.'
+        : 'You are mapping. Campaign guidance is hidden here.'
+    }</p>`;
   } else if (actTips.length) {
     body = `
       <div class="guide-section-label">${esc(actLabel)} quick guide</div>
@@ -222,6 +216,12 @@ function campaignChecklist(tracker, gameProfile) {
 }
 
 function levelingTipsCard(tracker, gameProfile) {
+  const zone = tracker.zone;
+  const name = (zone && zone.name) || '';
+  const hideout = /Hideout$/i.test(name);
+  const mapZone = Boolean(tracker.isMap) || /(?:^|\s)Map$/i.test(name) || /Maven's Invitation/i.test(name);
+  if (mapZone) return '';
+  if (hideout && tracker.endgameSeen) return '';
   const game = gameProfile || 'poe1';
   const tips = game === 'poe2' ? POE2_LEVELING_TIPS : POE1_LEVELING_TIPS;
   const groups = tips.groups

@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { actQuickTips, mapTips } from '../src/renderer/js/guide-tips.js';
 
 const require = createRequire(import.meta.url);
 const { CampaignTracker } = require('../src/main/game/campaign-tracker.js');
@@ -68,23 +67,16 @@ test('live map zones expose the fields the pinned guide and timer consume', () =
   assert.equal(Array.isArray(state.guide), true);
 });
 
-test('guide tips cover every area, including maps, for both games', () => {
-  for (const game of ['poe1', 'poe2']) {
-    assert.ok(mapTips(game).length >= 4);
-    assert.ok(actQuickTips(game, 'act1').length >= 1);
-  }
-  const tips = fs.readFileSync(new URL('../src/renderer/js/tasks-tips.js', import.meta.url), 'utf8');
-  assert.match(tips, /NYXIH_TASKS_TIPS/);
-  assert.match(tips, /POE1_MAP_TIPS/);
-  assert.match(tips, /POE2_LEVELING_TIPS/);
+test('pinned guide shows area state only — no area tips or campaign reminders', () => {
   const tasksHtml = fs.readFileSync(new URL('../src/renderer/tasks.html', import.meta.url), 'utf8');
-  assert.ok(tasksHtml.indexOf('./js/tasks-tips.js') > 0);
-  assert.ok(tasksHtml.indexOf('./js/tasks-tips.js') < tasksHtml.indexOf('./js/tasks.js'));
+  assert.doesNotMatch(tasksHtml, /tasks-tips/);
   const tasks = fs.readFileSync(new URL('../src/renderer/js/tasks.js', import.meta.url), 'utf8');
   assert.match(tasks, /state\.isMap/);
-  assert.match(tasks, /Mapping tips/);
-  assert.match(tasks, /Area tips/);
+  assert.match(tasks, /Home sweet home\./);
+  assert.match(tasks, /You are mapping\./);
+  assert.match(tasks, /No known side objective/);
+  assert.doesNotMatch(tasks, /Area tips|Mapping tips|NYXIH_TASKS_TIPS|leveling tips/i);
   const feed = fs.readFileSync(new URL('../src/renderer/js/views/feed.js', import.meta.url), 'utf8');
-  assert.match(feed, /mapTips/);
-  assert.doesNotMatch(feed, /Campaign guidance is hidden here/);
+  assert.match(feed, /Campaign guidance is hidden here/);
+  assert.doesNotMatch(feed, /mapTips/);
 });

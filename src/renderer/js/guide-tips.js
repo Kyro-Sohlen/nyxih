@@ -172,28 +172,6 @@ export const POE2_ACT_TIPS = {
   ]
 };
 
-// Shown in the area guide whenever the player is in a map/waystone area, so
-// traveling into an endgame area still surfaces useful tips instead of nothing.
-export const POE1_MAP_TIPS = [
-  'Read the map mods before opening: Thorns, cannot regenerate, reduced aura effect and less recovery can brick a build.',
-  'Regex Builder → Maps: 192 modifier lines, quick-avoid presets, Hide T17-only and Want/Avoid per row.',
-  'Juicy baseline: 50%+ rarity and 20%+ pack size; More Maps / More Currency / More Scarabs are the reward rolls on Nightmare/T17 maps.',
-  'Atlas Drops (or legacy Item Quantity), pack size and rarity are thresholds in the builder; unidentified maps add bonus Atlas Drops.',
-  'Blighted, Blight-ravaged, Corrupted and Nightmare maps are separate states — tick the state you are farming.'
-];
-
-export const POE2_MAP_TIPS = [
-  'Waystones: Tier, Item Rarity, Pack Size, Monster Effectiveness, Monster Rarity and Waystone Drop Chance are the top properties.',
-  'Regex Builder → Waystones: 82 Want/Avoid modifier lines, quick-avoid presets and Unidentified / Corrupted / Delirious states.',
-  'Tablets: pick the mechanic (Breach, Expedition, Ritual, Delirium, Abyss, Temple, Overseer, Irradiated), uses remaining and 109 Want/Avoid modifiers.',
-  'Expedition Logbooks: area level, rarity/pack/effectiveness, remnants and markers; Relics: honour, life and reward modifiers.',
-  'Check the item level, sockets and open prefixes/suffixes before pricing a rare; granted skills are part of the base identity.'
-];
-
-export function mapTips(game) {
-  return game === 'poe2' ? POE2_MAP_TIPS : POE1_MAP_TIPS;
-}
-
 export function actQuickTips(game, actId) {
   const number = Number(String(actId || '').replace(/^act/i, ''));
   const table = game === 'poe2' ? POE2_ACT_TIPS : POE1_ACT_TIPS;

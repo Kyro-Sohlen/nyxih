@@ -374,19 +374,23 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   `state.mapHint` are exposed, and `isMapZone` honours the hint. `state()` now
   resolves `zoneEntry` for the live zone so campaign objectives/acts appear
   without a character.
-- **Pinned guide (`tasks.js`):** uses `state.isMap`, shows mapping tips in map
-  areas, act quick tips in unguided campaign areas, town/hideout guidance, and
-  a collapsed "Area tips" section with the leveling tips for the current game.
-  It no longer depends on `...Map$` and stays visible in maps alongside the
-  timer. The header shows the active game profile for orientation only.
-- **Guide in the main window:** the map card now renders mapping tips for both
-  games (instead of "Campaign guidance is hidden here"), and the Leveling tips
-  card also renders in maps. `guide-tips.js` gained `POE1_MAP_TIPS`,
-  `POE2_MAP_TIPS` and `mapTips()`.
+- **Pinned guide (`tasks.js`):** restored in 0.98.8 to the original
+  objectives-only behaviour: town = "In town — vendors, stash and waypoint",
+  hideout = "Home sweet home", map = "You are mapping", campaign = area
+  objectives/rewards (or the original next-zone/exit fallback). `state.isMap`
+  is now also consulted for the map branch, so PoE1 maps without a "Map"
+  suffix are recognised instead of falling through to "No known side
+  objective". No area tips, leveling reminders, mapping tips or game-switch
+  button are added to the guide.
+- **Guide in the main window:** restored to the pre-0.98.6 map text
+  ("You are mapping. Campaign guidance is hidden here…") and the leveling-tips
+  card is hidden in maps/hideout again. `guide-tips.js` map-tips exports and
+  `tasks-tips.js` were removed.
 - **Timer:** map entry detected from the log signal starts the map run without
-  needing a character; the pinned guide is no longer hidden when the timer
-  shows. The timer window is focusable and explicitly accepts mouse events so
-  its buttons work; `showInactive()` still avoids stealing focus on auto-open.
+  needing a character. The pinned guide is again hidden while the map timer is
+  active (except campaign review), matching pre-0.98.6 behaviour. The timer
+  window is focusable and explicitly accepts mouse events so its buttons work;
+  `showInactive()` still avoids stealing focus on auto-open.
 - **Game pool selection (0.98.7):** the active profile is set only by the
   running game (`game-watch` → `adoptDetectedGame`) or the user's Settings;
   `ipc.js` prices with `settings.gameProfile` and its league. No item base,
@@ -425,8 +429,8 @@ the PoE2 research are in [GUIDE-RESEARCH.md](GUIDE-RESEARCH.md).
   Logbooks/Invitations), `regex-parity` (full online mod lists, T17/Nightmare,
   map conversions, Heist, vendor sockets, PoE2 waystone/tablet Want/Avoid),
   `price-relax` (tick-preserving widened searches), `poe2-stats` (duplicate
-  trade IDs, item-game detection, 1.0 DB integrity), `guide-timer` (live
-  zones, map log hints, area tips).
+  trade IDs, 1.0 DB integrity), `guide-timer` (live zones, map log hints,
+  restored hideout/map/campaign guide states).
 - Electron/CDP run:
   - PoE1 log zone `The Coast` → campaign state `Hero lvl 90`, guide step present.
   - Append `Cemetery Map` → campaign zone updates, timer auto-starts with

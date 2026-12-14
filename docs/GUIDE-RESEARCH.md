@@ -110,7 +110,8 @@ Sources:
   separate and the active pool follows the running game/profile. See
   [POE2-PRICE-AUDIT.md](POE2-PRICE-AUDIT.md).
 - **Live guide/timer:** the pinned guide now uses the live zone/map hint from
-  the log (even with no character), shows mapping/leveling/act tips in every
-  area including maps, and stays visible in maps. The mini timer is focusable
-  so its buttons work; the yellow widen note and "not applied" badges were
-  removed.
+  the log (even with no character), and uses the original objectives-only
+  guide layout (hideout/town/map/campaign states) with no added area tips or
+  campaign reminders; the guide is hidden while the map timer runs as before.
+  The mini timer is focusable so its buttons work; the yellow widen note and
+  "not applied" badges were removed.

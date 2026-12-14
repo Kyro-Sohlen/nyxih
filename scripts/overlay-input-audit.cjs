@@ -607,7 +607,7 @@ check(
   'numberless corruption outcomes must stay implicit/corrupt and Twice Corrupted must follow the applied corruption rows'
 );
 check(
-  'leveling zones always show guidance and maps always trigger the timer',
+  'PoE1 map entry is recognised and starts the timer while campaign guidance stays intact',
   read('src/main/game/map-zone.js').includes('POE2_MAP_NAMES') &&
     read('src/main/game/map-zone.js').includes('The Molten Vault') &&
     read('src/main/game/map-zone.js').includes('UNIQUE_MAP_NAMES.has(normalized)') &&
@@ -617,30 +617,33 @@ check(
     read('src/renderer/js/views/feed.js').includes('actQuickTips') &&
     read('src/renderer/js/views/feed.js').includes('quick guide') &&
     read('src/renderer/js/views/feed.js').includes('Boolean(tracker.isMap)') &&
-    read('src/renderer/js/views/feed.js').includes('mapTips') &&
     read('src/renderer/js/guide-tips.js').includes('POE1_ACT_TIPS') &&
-    read('src/renderer/js/guide-tips.js').includes('POE1_MAP_TIPS') &&
     read('src/main/game/campaign-tracker.js').includes('Generating level') &&
     read('src/main/game/campaign-tracker.js').includes('liveZone') &&
     read('src/main/game/map-zone.js').includes('mapHint') &&
-    read('src/main/main.js').includes('if (active && (state.guideOn || reviewPending)) showTasks()') &&
+    read('src/main/main.js').includes('if (state.guideOn && active && (!mapMode || reviewPending)) showTasks()') &&
     read('test/poe1-companion.test.mjs').includes('PoE2 endgame maps work even when they collide') &&
     read('test/guide-timer.test.mjs').includes('follow live areas without an active character') &&
     read('test/guide-tips.test.mjs').includes('unknown and high-level leveling zones still show act guidance'),
-  'campaign/unknown/map areas must show tips regardless of level/character; map entry must start the timer'
+  'PoE1 maps with no "Map" suffix and no active character must set state.isMap and trigger the timer without changing PoE2 guide behaviour'
 );
 check(
-  'pinned guide and mini timer stay usable in maps',
+  'pinned guide is objectives-only (no added area tips/reminders) and the mini timer is clickable',
   read('src/renderer/js/tasks.js').includes('state.isMap') &&
-    read('src/renderer/js/tasks.js').includes('Mapping tips') &&
-    read('src/renderer/js/tasks.js').includes('Area tips') &&
-    read('src/renderer/tasks.html').includes('./js/tasks-tips.js') &&
+    read('src/renderer/js/tasks.js').includes('Home sweet home.') &&
+    read('src/renderer/js/tasks.js').includes('You are mapping.') &&
+    read('src/renderer/js/tasks.js').includes('No known side objective') &&
+    read('src/renderer/js/tasks.js').includes('Area tips') === false &&
+    read('src/renderer/js/tasks.js').includes('Mapping tips') === false &&
+    read('src/renderer/js/views/feed.js').includes('Campaign guidance is hidden here') &&
+    read('src/renderer/js/views/feed.js').includes('mapTips') === false &&
+    read('src/renderer/tasks.html').includes('tasks-tips') === false &&
+    read('src/renderer/tasks.html').includes('id="tasks-game"') === false &&
     read('src/main/window.js').includes("title: 'Nyxih — Timer'") &&
     read('src/main/window.js').includes('focusable: true') &&
     read('src/main/window.js').includes('setIgnoreMouseEvents(false)') &&
-    read('scripts/build-overlay-bundles.mjs').includes('page.scripts.length > 1') &&
-    read('test/guide-timer.test.mjs').includes('guide tips cover every area'),
-  'tasks must show area/mapping tips in every area, stay visible in maps, and allow mini timer clicks'
+    read('test/guide-timer.test.mjs').includes('no area tips or campaign reminders'),
+  'hideout must show only Home sweet home, maps only You are mapping, campaign only objectives; no leveling/area reminders in the pinned guide; mini timer clicks work'
 );
 check(
   'PoE2 1.0 item pool, unique coverage and trade mapping are rebuilt from 1.0 data',

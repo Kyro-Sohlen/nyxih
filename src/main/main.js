@@ -1544,9 +1544,7 @@ function applyMiniSurfaces() {
       Array.isArray(review.permanentMisses) &&
       review.permanentMisses.length
   );
-  // The guide stays available in every area, including maps. The map timer is
-  // an additional surface, not a replacement for the area guide.
-  if (active && (state.guideOn || reviewPending)) showTasks();
+  if (state.guideOn && active && (!mapMode || reviewPending)) showTasks();
   else hideTasks();
   // Default: normal interactive window, matching PoE Overlay's guide. Optional
   // setting: one cached window-level click-through toggle.

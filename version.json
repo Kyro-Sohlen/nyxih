@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.98.7",
+  "latestAppVersion": "0.98.8",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.98.7 — PoE1/PoE2 pools stay separate; removed item-based game switching, fixed corruption fallback so Twice Corrupted matches the rows searched, kept PoE2 1.0 data and guide/timer fixes.",
+  "notes": "Nyxih 0.98.8 — restored the original pinned guide (objectives only; hideout/home, mapping state, no added area tips or campaign reminders) while keeping the PoE1 map/timer recognition fix, PoE2 1.0 data, separate game pools and pricing fixes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.7-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.7-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.8-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.98.8-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

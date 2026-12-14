@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.98.8 - 2026-12-14 - restore original pinned guide; keep PoE1 map/timer fix
+
+- **Pinned guide restored to its original objectives-only behaviour.** Removed
+  the 0.98.6 additions: "Area tips" / leveling reminders, act quick guides in
+  hideout/unguided areas, mapping tips and the game-profile button. Hideout
+  shows only *Home sweet home*, town shows *In town — vendors, stash and
+  waypoint*, maps show *You are mapping*, and campaign areas show their
+  objectives/rewards (or the original next-zone/exit fallback).
+- **Feed restored:** the map card returns to its original "You are mapping.
+  Campaign guidance is hidden here" text and the leveling-tips card is hidden
+  in maps/hideout again as before 0.98.6. `guide-tips.js` map-tips exports and
+  `tasks-tips.js` were removed.
+- **Guide/timer visibility restored:** the pinned guide is hidden while the map
+  timer is active (except campaign review), as it was before 0.98.6.
+- **PoE1 fix kept:** live zone tracking and the `Generating level N area
+  "MapWorlds..."` map hint still set `state.isMap` without requiring a saved
+  character or a "Map" suffix; PoE1 map entry now starts the timer and the
+  guide no longer falls back to "No known side objective" for maps.
+- PoE2 1.0 data, duplicate spell-damage stat resolution, Aegis/Corruption
+  fallback, separate PoE1/PoE2 pools, mini-timer clickability and the cleaner
+  price result UI remain from 0.98.6–0.98.7.
+- Tests: 173/173; overlay audit 76/76.
+
 ## 0.98.7 - 2026-12-14 - remove item-based game switching; Aegis/corruption fallback
 
 - **Reverted the 0.98.6 cross-game routing.** PoE1 and PoE2 remain two fully
@@ -27,10 +50,10 @@
   and Glancing Blows); the fallback that drops the 4% Life row now searches
   `Glancing Blows + unique mods + defence properties` with `corrupted=true`
   only — 7 listings, no forced `twice_corrupted=true`.
-- All other 0.98.6 changes remain: PoE2 1.0 data rebuild, wand/staff/focus
-  duplicate-stat resolution, guide live-zone/map-hint tracking and area tips,
-  mini timer clickability, removal of the yellow widen note/not-applied badges,
-  and property-preserving unique fallback.
+- All other 0.98.6 changes remain (pinned-guide additions were reverted in
+  0.98.8): PoE2 1.0 data rebuild, wand/staff/focus duplicate-stat resolution,
+  live-zone/map-hint tracking, mini timer clickability, removal of the yellow
+  widen note/not-applied badges, and property-preserving unique fallback.
 - Tests: 173/173 (two Aegis corruption/fallback tests added; cross-game detector
   test removed); overlay audit 76/76.
 
@@ -74,10 +97,10 @@
   instead of being dropped. Removed the yellow `relax-note` and per-row
   `not applied` badges (ticked rows stay ticked; the `stats relaxed` chip
   remains).
-- **PoE1 guide/timer and pinned guide.** `CampaignTracker` follows the live
+- **PoE1 guide/timer and pinned guide (guide additions reverted in 0.98.8).** `CampaignTracker` follows the live
   zone and a `Generating level N area "MapWorlds..."` map hint without needing
   a character; zones after a level-up are no longer required. `tasks.js` uses
-  `state.isMap`, shows mapping tips in maps, act quick tips in unguided areas,
+  `state.isMap`, shows mapping tips in maps, act quick tips in unguided areas (all reverted in 0.98.8),
   town/hideout guidance and an Area tips section with leveling tips; it stays
   visible in maps alongside the timer and has a PoE1/PoE2 switch button.
   Mapping/leveling tips also render in the feed's map card. The mini timer is
@@ -2363,9 +2386,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
-
 
 
 

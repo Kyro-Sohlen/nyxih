@@ -1075,7 +1075,7 @@ the fix that must remain intact.
   `version.txt` when `meta.gameVersion` is absent.
 - **Guide/timer:** the pinned guide now uses
   live zone/map data without requiring a character, map hints from
-  `Generating level N area "MapWorlds..."`, shows mapping + leveling tips in
-  every area (including maps), and stays visible in maps alongside the timer.
-  The mini timer window is focusable so its pause/stop/save buttons receive
-  clicks. The 0.98.6 guide PoE1/PoE2 switch button was removed in 0.98.7.
+  `Generating level N area "MapWorlds..."`, and keeps its original
+  objectives-only layout (hideout/town/map/campaign states); the added area
+  tips/reminders and switch button were reverted in 0.98.8. The mini timer
+  window is focusable so its pause/stop/save buttons receive clicks.
