@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.96.1 - 2026-12-14 - corrected Wraeclast palette
+
+- Reworked Wraeclast from leather-brown to the actual GGG in-game look: near-black warm stone surfaces, desaturated olive-gold trim, parchment text and blood-red accents.
+- Cards get a thin antique-gold top light and an inset stone frame.
+- Compare already uses the same tokens, so it follows Wraeclast too.
 ## 0.96.0 - 2026-12-14 - themes
 
 - Every window now follows the active theme, including Item Compare (fixed hardcoded blue-black shell and window backing colour).
@@ -2133,6 +2138,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

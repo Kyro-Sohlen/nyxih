@@ -88,39 +88,39 @@
 
 /* Wraeclast — GGG in-game menu palette: soot, leather, old gold, blood red. */
 .theme-wraeclast {
-  --bg: #0c0906;
-  --glass: rgba(22, 17, 11, 0.90);
-  --glass-2: rgba(34, 26, 17, 0.62);
-  --glass-3: rgba(41, 31, 20, 0.48);
-  --surface-input: #100c07;
-  --surface-panel: #17110a;
-  --surface-solid: #0e0a06;
-  --surface-top: #22190f;
-  --surface-bottom: #0b0805;
-  --surface-well: #080604;
-  --surface-panel-2: #1c150d;
-  --surface-panel-3: #241b11;
-  --surface-deep: #120d08;
-  --surface-brand-well: #2b2113;
-  --surface-glow: rgba(214, 181, 112, 0.09);
-  --surface-glow-2: rgba(145, 104, 58, 0.06);
-  --surface-head-rgb: 35 27 17;
-  --surface-tail-rgb: 14 10 6;
-  --surface-side-rgb: 30 23 14;
-  --surface-side-tail-rgb: 10 7 4;
-  --surface-toast-rgb: 24 18 11;
-  --stroke: rgba(214, 181, 112, 0.14);
-  --stroke-strong: rgba(214, 181, 112, 0.26);
-  --text: #e8ddc7;
-  --muted: #b3a48d;
-  --faint: #857860;
-  --brass: #d6b56a;
-  --brass-bright: #f0d596;
-  --brass-soft: rgba(214, 181, 112, 0.13);
-  --brass-line: rgba(214, 181, 112, 0.36);
-  --good: #8faa6a;
-  --warn: #e0b36a;
-  --danger: #b84638;
+  --bg: #080807;
+  --glass: rgba(16, 16, 14, 0.92);
+  --glass-2: rgba(27, 26, 22, 0.68);
+  --glass-3: rgba(35, 34, 30, 0.54);
+  --surface-input: #0c0c0b;
+  --surface-panel: #131311;
+  --surface-solid: #0d0d0c;
+  --surface-top: #24221d;
+  --surface-bottom: #090908;
+  --surface-well: #060606;
+  --surface-panel-2: #191814;
+  --surface-panel-3: #22211c;
+  --surface-deep: #11110f;
+  --surface-brand-well: #2b2820;
+  --surface-glow: rgba(147, 133, 101, 0.10);
+  --surface-glow-2: rgba(90, 82, 64, 0.06);
+  --surface-head-rgb: 36 34 28;
+  --surface-tail-rgb: 12 12 10;
+  --surface-side-rgb: 24 23 19;
+  --surface-side-tail-rgb: 8 8 7;
+  --surface-toast-rgb: 20 19 16;
+  --stroke: rgba(147, 133, 101, 0.20);
+  --stroke-strong: rgba(166, 150, 114, 0.34);
+  --text: #d6cdbb;
+  --muted: #a49a88;
+  --faint: #756e60;
+  --brass: #97855e;
+  --brass-bright: #c4b184;
+  --brass-soft: rgba(151, 133, 94, 0.13);
+  --brass-line: rgba(166, 150, 114, 0.34);
+  --good: #7d8f62;
+  --warn: #c5a76a;
+  --danger: #9c4a38;
 }
 
 /* Ivory — matte warm white with black structure and deep red accents. */

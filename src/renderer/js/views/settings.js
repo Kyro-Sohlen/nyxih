@@ -83,7 +83,7 @@ export function render(ctx) {
           <button class="seg" type="button" data-theme="light" aria-selected="${settings.ui?.theme === 'light'}">Ivory</button>
           <button class="seg" type="button" data-theme="graphite" aria-selected="${settings.ui?.theme === 'graphite'}">Graphite</button>
         </div>
-        <p class="muted small" style="margin:8px 0 0">Wraeclast uses the game's leather/gold/red menu palette. Ivory is off-white with red and black. Graphite is neutral dark grey.</p>
+        <p class="muted small" style="margin:8px 0 0">Wraeclast uses the game's near-black stone panels, olive-gold trim, parchment text and blood-red accents. Ivory is off-white with red and black. Graphite is neutral dark grey.</p>
       </section>
 
       <section class="card">

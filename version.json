@@ -1,10 +1,10 @@
 {
   "app": "sarn",
-  "latestAppVersion": "0.96.0",
+  "latestAppVersion": "0.96.1",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-14",
   "minSupportedVersion": "0.1.0",
-  "notes": "Sarn 0.96.0: full theme system - Wraeclast, Ivory (white/red/black), Graphite plus existing blue/brass; Compare now follows the active theme.",
+  "notes": "Sarn 0.96.1: Wraeclast rebuilt to the actual GGG menu palette - near-black stone, olive-gold trim, parchment text, blood red.",
   "downloads": {
     "portable": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-portable.exe",
     "installer": "https://github.com/Kyro-Sohlen/sarn/releases/latest/download/Sarn-setup.exe"
