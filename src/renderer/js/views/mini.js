@@ -100,7 +100,7 @@ export function render(ctx) {
         </label>
       </div>
       <p class="muted small" style="margin:8px 0 0">
-        Pin the old Mini Guide area checklist while you play. It hides outside the game with S.
+        Pin the old Mini Guide area checklist while you play. It hides outside the game with the N lens.
       </p>
       <div class="mini-map-options">
         <label class="mini-map-row">

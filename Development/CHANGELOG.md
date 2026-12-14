@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.97.2 - 2026-12-14 - Mini copy fix
+
+- Mini guide hint now says “with the N lens” instead of “with S”.
+- Carries 0.97.1: full-width brand divider, guarded tray Exit, lighter first Companion paint.
 ## 0.97.1 - 2026-12-14 - divider, exit and startup polish
 
 - Brand divider is now full-width under the Companion top bar and under the headers of Trade Search, Market Info, Notes, Regex Builder and Compare, replacing their old thin header lines.
@@ -2196,6 +2200,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 
