@@ -50,22 +50,6 @@ function priceHtml(price) {
   return `<span class="price"><span class="price-amount">${esc(rounded)}</span>${icon}${text}</span>`;
 }
 
-function priceSummaryHtml(result) {
-  const summary = result.priceSummary;
-  if (!summary) return '';
-  const amount = Number.isInteger(summary.amount)
-    ? String(summary.amount)
-    : Number(summary.amount).toFixed(2).replace(/0$/, '');
-  const unit = `<span class="item-median-currency">${esc(currency(summary.currency))}</span>`;
-  return `<span class="item-median" title="Lowest of ${summary.count} listings from ${summary.sellers} seller${
-    summary.sellers === 1 ? '' : 's'
-  } in ${esc(summary.currency)} · range ${summary.low}–${summary.high} · median ${summary.median}${
-    summary.ignored
-      ? ` · ${summary.ignored} duplicate/low listing${summary.ignored === 1 ? '' : 's'} ignored`
-      : ''
-  }"><span class="from">from</span> <strong class="item-median-amount">${esc(amount)}</strong>${unit}</span>`;
-}
-
 function deltaClass(delta) {
   if (delta === null || delta === 0) return 'flat';
   return delta > 0 ? 'up' : 'down';
@@ -591,7 +575,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
             <span class="header-progress" aria-live="polite">${ctx.busy && ctx.busy.all ? '<span class="spinner stat-spinner" title="Updating…"></span>' : ''}</span>
             ${modeSwitch}
           </div>
-          <div class="filter-top-price">${priceSummaryHtml(result)}</div>
           ${topChips ? `<div class="filter-top-chips">${topChips}</div>` : ''}
         </div>
       </div>
@@ -761,7 +744,6 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     ? `<img class="item-thumb" src="${esc(result.icon)}" alt="" title="${esc(title)}" />`
     : '';
   const summary = result.priceSummary;
-  const median = embedded ? '' : priceSummaryHtml(result);
   const stackSize = Number(result.stack?.size || item.stackSize);
   const stackTotal =
     summary && Number.isFinite(stackSize) && stackSize > 0 && Number.isFinite(Number(summary.amount))
@@ -778,7 +760,6 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
         <div class="item-title-copy">
           <div class="item-title-line">
             <div class="item-title rarity-${esc(item.rarity)}" title="Base type: ${esc(item.baseType || title)}">${esc(title)}</div>
-            ${median}
           </div>
           <div class="muted small item-subtitle">${subtitle}</div>
         </div>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.96.4 - 2026-12-14 - unified price typography
+
+- Price popup now uses one base text size (14px) for labels, stats, values, mods, listings, buttons and chips; only the item title is slightly larger (17px).
+- Removed the top-right `from N currency` price completely — listings below already show prices.
+- Stat fields keep their tall controls; listing meta/age columns were widened for the larger type.
+- Trade type labels remain compact from 0.96.2.
 ## 0.96.3 - 2026-12-14 - Companion header and Wraeclast polish
 
 - Removed the redundant Mini button from the Companion top bar; the mini guide is still available from the rail.
@@ -2148,6 +2154,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

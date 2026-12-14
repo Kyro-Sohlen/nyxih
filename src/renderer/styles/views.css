@@ -3075,3 +3075,43 @@
 .item-median .coin { display: none; }
 .price .coin { width: 26px; height: 26px; }
 .price-amount { font-size: 22px; }
+
+/* ---------- price popup: one universal text size ---------- */
+.popup-shell {
+  --price-text: 14px;
+  font-size: var(--price-text);
+}
+.popup-shell *:not(svg):not(svg *) {
+  font-size: var(--price-text) !important;
+  line-height: 1.4;
+}
+.popup-shell .item-title {
+  font-size: 17px !important;
+  line-height: 1.25;
+}
+.popup-shell .chip {
+  height: auto;
+  min-height: 20px;
+  padding: 1px 7px;
+}
+.popup-shell .btn,
+.popup-shell .mode-option {
+  min-height: 30px;
+}
+.popup-shell .listing-head > .price {
+  flex-basis: 82px;
+}
+.popup-shell .listing-ilvl {
+  flex-basis: 62px;
+}
+.popup-shell .listing-age {
+  flex-basis: 96px;
+}
+.popup-shell .price .coin {
+  width: 24px;
+  height: 24px;
+}
+.popup-shell .item-thumb {
+  width: 40px;
+  height: 40px;
+}

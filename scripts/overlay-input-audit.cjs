@@ -252,9 +252,17 @@ check(
 check(
   'price header wraps without hidden inline icons',
   !read('src/renderer/js/views/price.js').includes('socket-check') &&
-    read('src/renderer/js/views/price.js').includes('item-median-currency') &&
+    !read('src/renderer/js/views/price.js').includes('filter-top-price') &&
+    !read('src/renderer/js/views/price.js').includes('priceSummaryHtml') &&
     read('src/renderer/styles/views.css').includes('text-overflow: clip'),
   'base/ilvl/socket icons and the header coin were removed; subtitle wraps'
+);
+check(
+  'price popup uses one text size',
+  read('src/renderer/styles/views.css').includes('--price-text: 14px') &&
+    read('src/renderer/styles/views.css').includes('.popup-shell .item-title') &&
+    read('src/renderer/styles/views.css').includes('font-size: 17px !important'),
+  'universal 14px text with only the item title larger'
 );
 check(
   'Companion close button is a normal topbar control',
