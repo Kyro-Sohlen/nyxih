@@ -7,6 +7,8 @@
       content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Nyxih</title>
+    <link rel="preload" as="image" href="./assets/nyxih-logo.png" />
+    <link rel="preload" as="image" href="./assets/div.png" />
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/components.css" />
@@ -102,7 +104,7 @@
 
     <div class="shell">
       <aside class="rail">
-        <div class="rail-brand" aria-hidden="true"><img src="./assets/nyxih-logo.png" alt="" draggable="false" /></div>
+        <div class="rail-brand" aria-hidden="true"><img src="./assets/nyxih-logo.png" alt="" draggable="false" decoding="sync" /></div>
         <nav class="rail-nav" aria-label="Views">
           <button class="rail-btn is-active" data-view="mini" title="Nyxih Mini" aria-label="Nyxih Mini">
             <svg class="icon"><use href="#i-timer" /></svg>
@@ -132,7 +134,7 @@
 
       <main class="stage">
         <header class="topbar">
-          <img class="topbar-rule" src="./assets/div.png" alt="" aria-hidden="true" draggable="false" />
+          <img class="topbar-rule" src="./assets/div.png" alt="" aria-hidden="true" draggable="false" decoding="sync" />
           <div class="topbar-meta">
             <span class="eyebrow" id="game-label">POE 1</span>
             <h1 class="title" id="view-title">Companion</h1>

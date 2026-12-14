@@ -199,3 +199,14 @@ html[data-theme='light'] { color-scheme: light; }
   --warn: #d4b273;
   --danger: #cf7b78;
 }
+
+/* Full-width Nyxih brand rule under window headers. */
+.brand-rule {
+  display: block;
+  width: 100%;
+  height: 2px;
+  flex: none;
+  object-fit: fill;
+  opacity: 0.9;
+  pointer-events: none;
+}

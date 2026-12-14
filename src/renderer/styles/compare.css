@@ -27,8 +27,13 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 0;
   -webkit-app-region: drag;
+}
+
+.compare-shell > .brand-rule {
+  width: calc(100% + 28px);
+  margin: 0 -14px 10px;
 }
 
 .compare-head button,

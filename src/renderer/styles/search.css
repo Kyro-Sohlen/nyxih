@@ -13,13 +13,9 @@ button, input, select { font-family: var(--font); }
     linear-gradient(180deg, var(--surface-top) 0%, var(--surface-deep) 58%, var(--surface-bottom) 100%);
   box-shadow: 0 22px 60px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .04);
 }
-.search-shell::before {
-  content: ''; display: block; height: 1px; flex: none;
-  background: linear-gradient(90deg, transparent, rgba(180, 195, 215, .35), transparent);
-}
 .search-top {
   display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 12px;
-  border-bottom: 1px solid var(--stroke);
+  border-bottom: 0;
   background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .96), rgb(var(--surface-tail-rgb) / .96));
   -webkit-app-region: drag; flex: none;
 }

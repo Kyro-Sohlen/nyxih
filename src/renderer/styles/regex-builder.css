@@ -9,7 +9,7 @@ button, input { font-family: var(--font); }
 }
 .rb-top {
   display: flex; align-items: center; gap: 10px; height: 56px; flex: none; padding: 0 12px;
-  border-bottom: 1px solid var(--stroke);
+  border-bottom: 0;
   background: linear-gradient(180deg, rgb(var(--surface-head-rgb) / .97), rgb(var(--surface-tail-rgb) / .97));
   cursor: move;
   -webkit-app-region: drag;

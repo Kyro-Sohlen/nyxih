@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.97.1 - 2026-12-14 - divider, exit and startup polish
+
+- Brand divider is now full-width under the Companion top bar and under the headers of Trade Search, Market Info, Notes, Regex Builder and Compare, replacing their old thin header lines.
+- Tray **Exit Nyxih** now shuts down through a guarded quit path: windows are closed explicitly, shutdown errors are contained, and a 900ms fallback forces exit if Electron stalls.
+- First Companion open is lighter: the brand logo, divider and About banner were downscaled (logo ~7 KB, divider ~3 KB, banner ~9 KB), key art is preloaded/decoded, and the price-data warmup no longer pre-creates the price window during startup.
 ## 0.97.0 - 2026-12-14 - Nyxih
 
 - **Sarn is now Nyxih.** Product name, executable, installer, app ID, user data folder, repo and all visible text renamed; old Sarn tags/releases remain in git history.
@@ -2191,6 +2196,7 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
 
 
 

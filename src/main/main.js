@@ -1175,14 +1175,15 @@ let priceWarmupScheduled = false;
  * first hotkey after launch used to pay for SQLite matrix setup and any stale
  * trade stats/items download, which made it take several seconds.
  */
-function schedulePriceWarmup(delay = 900) {
+function schedulePriceWarmup(delay = 2500) {
   if (SMOKE || priceWarmupScheduled) return;
   priceWarmupScheduled = true;
   const timer = setTimeout(() => {
     const game = settingsStore.get().gameProfile || 'poe2';
     const cacheDir = path.join(app.getPath('userData'), 'cache');
     const started = Date.now();
-    void ensurePriceWindow().catch(() => {});
+    // Metadata only: pre-creating the price window here competed with the first
+    // Companion paint on cold launches, making the UI look unloaded for seconds.
     Promise.allSettled([
       warmPriceData({ game, cacheDir }),
       searchService.loadMeta(game),
@@ -2461,13 +2462,29 @@ function watchRenderer(win, label) {
   });
 }
 
+let shuttingDown = false;
+
 function shutdownCleanly() {
-  if (cursorPollTimer) clearInterval(cursorPollTimer);
-  if (overlayDebugTimer) clearInterval(overlayDebugTimer);
-  cursorPollTimer = null;
-  overlayDebugTimer = null;
-  overlay.stopNativeHitTest();
-  mini.shutdown();
+  if (shuttingDown) return;
+  shuttingDown = true;
+  try {
+    if (cursorPollTimer) clearInterval(cursorPollTimer);
+    if (overlayDebugTimer) clearInterval(overlayDebugTimer);
+    cursorPollTimer = null;
+    overlayDebugTimer = null;
+  } catch {
+    /* timers */
+  }
+  try {
+    overlay.stopNativeHitTest();
+  } catch {
+    /* hit-test bridge */
+  }
+  try {
+    mini.shutdown();
+  } catch {
+    /* stopwatch */
+  }
   try {
     if (tasksWindow && !tasksWindow.isDestroyed()) tasksWindow.destroy();
   } catch {
@@ -2493,6 +2510,39 @@ function shutdownCleanly() {
   } catch {
     /* best effort */
   }
+}
+
+let quitRequested = false;
+
+/** Tray/menu Exit: shutdown may race with game-owned windows; force exit as a fallback. */
+function quitNyxih(reason = 'tray', exitCode = 0) {
+  if (quitRequested) return;
+  quitRequested = true;
+  writeHotkeyDebug({ event: 'quit-requested', reason });
+  try {
+    shutdownCleanly();
+  } catch (error) {
+    writeHotkeyDebug({ event: 'quit-shutdown-error', error: error.message || String(error) });
+  }
+  try {
+    for (const win of BrowserWindow.getAllWindows()) {
+      if (!win.isDestroyed()) win.close();
+    }
+  } catch {
+    /* closing is best effort */
+  }
+  try {
+    app.quit();
+  } catch {
+    /* forced below */
+  }
+  // A game-owned window or a stuck native helper must never keep Nyxih alive
+  // after the user chose Exit.
+  const timer = setTimeout(() => {
+    writeHotkeyDebug({ event: 'quit-force-exit' });
+    app.exit(exitCode);
+  }, 900);
+  timer.unref?.();
 }
 
 function registerIconProtocol() {  const { iconsDir } = require('./trade/icon-store');
@@ -2902,6 +2952,7 @@ async function start() {
     settings: settingsStore,
     getState: snapshot,
     broadcast,
+    quitApp: () => quitNyxih('ipc'),
     getWindow: () => companionWindow,
     getPriceWindow: () => priceWindow,
     setClickThrough,
@@ -3109,7 +3160,7 @@ async function start() {
   ensureLensPlacementMigration();
   ensureIconWindow();
   ensureGuideToggleWindow();
-  schedulePriceWarmup();
+  schedulePriceWarmup(2500);
   if (gameRunning) {
     placeGuideToggle();
     if (iconWindow.isVisible()) showGuideToggle();
@@ -3167,7 +3218,7 @@ async function start() {
         capture: Boolean(status.capture),
         profile: settingsStore.get().gameProfile
       });
-      updateTray(status, { onOpen: showCompanion, onExit: () => app.quit() });
+      updateTray(status, { onOpen: showCompanion, onExit: () => quitNyxih('tray') });
       if (campaignService) applyCampaignMapMode(campaignService.state());
 
       if (gameRunning && !gameFocused) {
@@ -3202,7 +3253,7 @@ async function start() {
     });
     createTray({
       onOpen: showCompanion,
-      onExit: () => app.quit(),
+      onExit: () => quitNyxih('tray'),
       getStatus: () => ({ running: gameRunning, focused: gameFocused })
     });
   }
@@ -3235,6 +3286,8 @@ async function runSmoke() {
   let priceLocked = false;
   let noteLensOk = false;
   let brandLogosOk = false;
+  let dividerOk = false;
+  let compareRuleOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3265,6 +3318,9 @@ async function runSmoke() {
 
     showCompanion();
     await wait(600);
+    const companionRuleOk = await companionWindow.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.topbar-rule'); const h = document.querySelector('.topbar'); return !!r && !!h && r.complete && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
+    );
 
     await click(companionWindow, '[data-view="feed"]');
     await wait(250);
@@ -3519,6 +3575,9 @@ async function runSmoke() {
     );
     console.log('COMPARE_THEME_STATE ' + JSON.stringify(compareThemeState));
     compareThemeOk = String(compareThemeState.bg || '').includes('249');
+    compareRuleOk = await compareWindow.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.brand-rule'); const s = document.querySelector('.compare-shell'); return !!r && !!s && Math.abs(r.getBoundingClientRect().width - (s.getBoundingClientRect().width - 2)) < 4; })()"
+    );
     await capture(compareWindow, 'compare-ivory');
     compareWindow.hide();
     for (const theme of ['wraeclast', 'graphite', 'brass']) {
@@ -3558,6 +3617,9 @@ async function runSmoke() {
     const noteLogoOk = await noteWin.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.note-brand img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
+    const noteRuleOk = await noteWin.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.note-head'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
+    );
     await capture(noteWin, 'note-brand');
     noteWin.focus();
     await wait(400);
@@ -3576,6 +3638,9 @@ async function runSmoke() {
     const searchLogoOk = await searchWindow.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.search-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
+    const searchRuleOk = await searchWindow.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.search-top'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
+    );
     await capture(searchWindow, 'search-brand');
     closeSearchWindow({ focusGame: false });
     await wait(350);
@@ -3584,6 +3649,9 @@ async function runSmoke() {
     await wait(900);
     const marketLogoOk = await marketWindow.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.market-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    const marketRuleOk = await marketWindow.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.market-top'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
     await capture(marketWindow, 'market-brand');
     closeMarketWindow();
@@ -3594,10 +3662,16 @@ async function runSmoke() {
     const regexLogoOk = await regexBuilderWindow.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.rb-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
+    const regexRuleOk = await regexBuilderWindow.webContents.executeJavaScript(
+      "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.rb-top'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
+    );
     await capture(regexBuilderWindow, 'regex-builder-brand');
     closeRegexBuilderWindow();
     await wait(250);
     brandLogosOk = Boolean(noteLogoOk && searchLogoOk && marketLogoOk && regexLogoOk);
+    dividerOk = Boolean(
+      companionRuleOk && noteRuleOk && searchRuleOk && marketRuleOk && regexRuleOk && compareRuleOk
+    );
 
     const report = {
       shots,
@@ -3620,6 +3694,7 @@ async function runSmoke() {
       priceLocked,
       noteLensOk,
       brandLogosOk,
+      dividerOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -3660,20 +3735,18 @@ async function runSmoke() {
     if (!priceLocked) throw new Error('price window should be fixed-size again');
     if (!noteLensOk) throw new Error('lens did not raise the Companion while a note had focus');
     if (!brandLogosOk) throw new Error('a secondary window still shows a missing/wrong brand logo');
+    if (!dividerOk) throw new Error('brand divider is not full-width in one of the window headers');
     if (!hotkeyStored || !hotkeyRegistered) throw new Error('hotkey rebind did not apply');
     if (!lensRestored) throw new Error('lens did not come back after the panel closed');
     if (!clickThroughRecovered) throw new Error('opening the panel left click-through on');
 
     console.log('SMOKE_OK');
-    shutdownCleanly();
-    setTimeout(() => app.exit(0), 4000).unref();
-    app.quit();
+    quitNyxih('smoke');
   } catch (error) {
     console.error('SMOKE_FAIL ' + error.message);
     console.error(error.stack);
-    shutdownCleanly();
-    setTimeout(() => app.exit(1), 4000).unref();
-    app.quit();
+    quitRequested = false;
+    quitNyxih('smoke-failure', 1);
   }
 }
 

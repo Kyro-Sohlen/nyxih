@@ -125,6 +125,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   readClipboard: () => ipcRenderer.invoke('nyxih:clipboard:read'),
   openExternal: (url) => ipcRenderer.invoke('nyxih:open-external', url),
   hideWindow: () => ipcRenderer.invoke('nyxih:window:hide'),
+  quitApp: () => ipcRenderer.invoke('nyxih:app:quit'),
   toggleCompanion: () => ipcRenderer.invoke('nyxih:companion:toggle'),
   moveIcon: (position) => ipcRenderer.send('nyxih:icon:move', position),
   iconDrag: (payload) => ipcRenderer.send('nyxih:icon:drag', payload || {}),

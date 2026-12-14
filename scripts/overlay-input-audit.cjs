@@ -351,8 +351,27 @@ check(
   'lens raises the Companion when another panel has focus',
   read('src/main/main.js').includes('otherPanelFocused') &&
     read('src/main/main.js').includes('noteLensOk') &&
-    read('src/main/main.js').includes('brandLogosOk'),
+    read('src/main/main.js').includes('brandLogosOk') &&
+    read('src/main/main.js').includes('dividerOk'),
   'a focused Note must not make N toggle the Companion off behind it'
+);
+check(
+  'brand divider is full-width in every window header',
+  ['search.html', 'market.html', 'note.html', 'regex-builder.html', 'compare.html'].every((file) =>
+    read(`src/renderer/${file}`).includes('class="brand-rule"')
+  ) &&
+    read('src/renderer/styles/tokens.css').includes('.brand-rule') &&
+    read('src/renderer/styles/base.css').includes('width: 100%') &&
+    read('src/renderer/index.html').includes('topbar-rule'),
+  'Companion and secondary windows must use the full-width gradient rule'
+);
+check(
+  'tray Exit has a guarded quit path',
+  read('src/main/main.js').includes('function quitNyxih') &&
+    read('src/main/main.js').includes("onExit: () => quitNyxih('tray')") &&
+    read('src/main/main.js').includes('app.exit(exitCode)') &&
+    read('src/main/ipc.js').includes("'nyxih:app:quit'"),
+  'Exit must close windows and force exit if Electron quit stalls'
 );
 check(
   'Companion close button is a normal topbar control',

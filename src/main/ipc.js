@@ -183,6 +183,11 @@ function registerIpc(ctx) {
     return true;
   });
 
+  ipcMain.handle('nyxih:app:quit', () => {
+    ctx.quitApp?.();
+    return true;
+  });
+
   ipcMain.handle('nyxih:mini:get', () => ctx.miniState?.() || null);
   ipcMain.handle('nyxih:mini:command', (_event, payload) => ctx.miniCommand?.(payload) || null);
   ipcMain.handle('nyxih:mini:open', () => {

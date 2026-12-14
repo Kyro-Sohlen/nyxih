@@ -220,14 +220,14 @@ body.transparent-window {
 
 .topbar-rule {
   position: absolute;
-  left: 16px;
-  right: 16px;
+  left: 0;
+  right: auto;
   bottom: 0;
+  width: 100%;
   height: 2px;
-  width: auto;
-  border-radius: 2px;
+  border-radius: 0;
   object-fit: fill;
-  opacity: 0.55;
+  opacity: 0.9;
   pointer-events: none;
 }
 

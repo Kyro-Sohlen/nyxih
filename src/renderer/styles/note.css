@@ -13,7 +13,7 @@
   align-items: center;
   gap: 9px;
   padding: 9px 11px;
-  border-bottom: 1px solid var(--stroke);
+  border-bottom: 0;
   background: var(--surface-panel-2);
   -webkit-app-region: drag;
 }
