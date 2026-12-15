@@ -1,0 +1,287 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.live-popup-body {
+  color: #e8e1d2;
+  font: 11px/1.2 "Segoe UI", "Inter", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.live-popup {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 5px 6px;
+  border: 1px solid rgba(143, 220, 201, 0.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(22, 28, 34, 0.97), rgba(9, 12, 16, 0.97));
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.live-popup[data-status="error"] {
+  border-color: rgba(255, 178, 122, 0.48);
+}
+
+.live-popup[data-status="waiting"] {
+  border-color: rgba(232, 207, 152, 0.42);
+}
+
+.lp-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+}
+
+.lp-drag {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 24px;
+  color: #6f7a80;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lp-drag:active {
+  cursor: grabbing;
+}
+
+.lp-drag svg {
+  width: 9px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.lp-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin: 0 1px 0 0;
+  border-radius: 50%;
+  background: #7fe3c8;
+  box-shadow: 0 0 0 2px rgba(127, 227, 200, 0.12);
+  animation: lp-pulse 1.6s ease-in-out infinite;
+}
+
+.live-popup[data-status="connecting"] .lp-dot,
+.live-popup[data-status="searching"] .lp-dot {
+  background: #7fe3c8;
+  animation: lp-pulse 1.6s ease-in-out infinite;
+}
+
+.live-popup[data-status="waiting"] .lp-dot {
+  background: #e8cf98;
+  box-shadow: 0 0 0 2px rgba(232, 207, 152, 0.12);
+  animation: lp-pulse 1.2s ease-in-out infinite;
+}
+
+.live-popup[data-status="error"] .lp-dot,
+.live-popup[data-status="login-required"] .lp-dot {
+  background: #ffb27a;
+  box-shadow: 0 0 0 2px rgba(255, 178, 122, 0.12);
+  animation: none;
+}
+
+.live-popup[data-status="idle"] .lp-dot {
+  background: #6f7a80;
+  box-shadow: none;
+  animation: none;
+}
+
+.lp-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #d8e8e2;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-spacer {
+  flex: 0 0 2px;
+}
+
+.lp-icon,
+.lp-text-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #b7c2c4;
+  font: 600 10px/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.lp-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.lp-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lp-icon#lp-sound .lp-sound-on,
+.lp-icon#lp-sound.is-off .lp-sound-off {
+  display: block;
+}
+
+.lp-icon#lp-sound .lp-sound-off,
+.lp-icon#lp-sound.is-off .lp-sound-on {
+  display: none;
+}
+
+.lp-icon#lp-stop svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.lp-text-btn {
+  height: 21px;
+  padding: 0 5px;
+  color: #b6eddd;
+  border-color: rgba(127, 227, 200, 0.22);
+  background: rgba(80, 180, 160, 0.1);
+}
+
+.lp-icon:hover,
+.lp-text-btn:hover {
+  color: #f2fbff;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.lp-icon.is-off {
+  color: #7c8487;
+}
+
+.lp-icon#lp-hide:hover {
+  color: #ffd2c2;
+}
+
+.lp-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 28px;
+  min-width: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.lp-row:last-child {
+  border-bottom: 0;
+}
+
+.lp-row.is-new .lp-name {
+  animation: lp-new-glow 1.4s ease-out;
+}
+
+.lp-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #f2ead8;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-price {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 86px;
+  overflow: hidden;
+  color: #e8cf98;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-coin {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.lp-open {
+  flex: 0 0 auto;
+  height: 21px;
+  padding: 0 6px;
+  border: 1px solid rgba(143, 220, 201, 0.34);
+  border-radius: 4px;
+  background: rgba(80, 180, 160, 0.13);
+  color: #bdf4e5;
+  font: 600 9.5px/1 "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lp-open:hover {
+  border-color: rgba(143, 220, 201, 0.7);
+  background: rgba(80, 180, 160, 0.24);
+  color: #f2fffb;
+}
+
+.lp-open:active {
+  transform: scale(0.97);
+}
+
+.lp-empty {
+  justify-content: center;
+  color: #8c9899;
+  font-size: 10.5px;
+  font-style: italic;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes lp-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lp-new-glow {
+  0% { color: #9ff6e0; text-shadow: 0 0 8px rgba(127, 227, 200, 0.65); }
+  100% { color: #f2ead8; text-shadow: none; }
+}

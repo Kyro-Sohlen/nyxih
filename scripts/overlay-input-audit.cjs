@@ -72,10 +72,19 @@ check(
     read('src/main/trade/live-search.js').includes('code === 1013') &&
     read('src/main/main.js').includes("pathofexile2.com/login") &&
     read('src/main/main.js').includes('liveSearch.stopAll()') &&
+    read('src/main/main.js').includes('sendLiveEvent') &&
+    read('src/main/main.js').includes('livePopupOpenListing') &&
+    read('src/main/live-popup-data.js').includes('DEFAULT_X_FRACTION = 0.688') &&
+    read('src/main/live-popup-data.js').includes('MAX_ROWS = 3') &&
+    read('src/main/window.js').includes('createLivePopupWindow') &&
+    read('src/renderer/live-popup.html').includes('id="lp-sound"') &&
+    read('src/renderer/js/live-popup.js').includes('Open in trade') &&
     read('src/renderer/js/search.js').includes('tradeSearchLiveStart') &&
+    read('src/renderer/js/search.js').includes('revealLiveListing') &&
     read('src/renderer/search.html').includes('id="live-bar"') &&
-    read('test/live-search.test.mjs').includes('live search stays inside GGG-safe limits'),
-  'live sockets must use the verified authenticated endpoints, stay within 2 watches, fetch short-lived tokens singly, and close with the panel/app'
+    read('test/live-search.test.mjs').includes('live search stays inside GGG-safe limits') &&
+    read('test/live-search.test.mjs').includes('compact Live Search popup shows the latest 3 hits'),
+  'live sockets must use the verified endpoints, fetch tokens singly, and feed a compact 3-hit popup with sound/popup controls, drag and Open in trade'
 );
 check(
   'trade search is not excluded from game ownership',

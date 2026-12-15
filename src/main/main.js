@@ -8,7 +8,7 @@
  * use. All state lives here; renderers get snapshots.
  */
 
-const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, Notification, protocol, screen, session } = require('electron');
+const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, screen, session } = require('electron');
 const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
@@ -73,6 +73,7 @@ const {
   createTimerWindow,
   createNoteWindow,
   createSearchWindow,
+  createLivePopupWindow,
   createMarketWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
@@ -82,8 +83,10 @@ const {
   fitPriceWindow,
   placeOnDisplay,
   revealWindow,
-  ICON_SIZE
+  ICON_SIZE,
+  livePopupHeight
 } = require('./window');
+const { MAX_ROWS: LIVE_POPUP_MAX_ROWS, pickLatestHits, popupRow } = require('./live-popup-data');
 const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
@@ -155,9 +158,11 @@ let searchWindowRestore = null;
 let tradeLoginWindow = null;
 let tradeLoginPoll = null;
 let tradeLoginGame = 'poe1';
-let liveNotifyTimer = null;
-let liveNotifyPending = null;
-let liveNotifyLastAt = 0;
+let livePopupWindow = null;
+let livePopupWatch = null;
+let livePopupRecent = [];
+let livePopupDrag = null;
+let livePopupShowPending = false;
 let marketWindow = null;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
@@ -2168,65 +2173,194 @@ function noteTradeLogin(game = 'poe1') {
   }
 }
 
-function sendLiveEvent(payload) {
+function getLiveSettings() {
+  const stored = settingsStore.get().liveSearch || {};
+  return {
+    sound: stored.sound !== false,
+    popup: stored.popup !== false
+  };
+}
+
+function broadcastLiveSettings(settings = getLiveSettings()) {
   if (!searchWindow || searchWindow.isDestroyed()) return;
   try {
-    searchWindow.webContents.send('nyxih:trade-search:live', payload);
+    searchWindow.webContents.send('nyxih:trade-search:live-settings', settings);
   } catch {
     /* window is going away */
   }
 }
 
-function showLiveNotification({ watch, listings = [], count = 0 } = {}) {
+function livePopupSnapshot() {
+  return {
+    watch: livePopupWatch ? { ...livePopupWatch } : null,
+    recent: livePopupRecent.map(popupRow),
+    settings: getLiveSettings()
+  };
+}
+
+function sendLivePopupState() {
+  if (!livePopupWindow || livePopupWindow.isDestroyed()) return;
   try {
-    const focused = searchWindow && !searchWindow.isDestroyed()
-      && searchWindow.isVisible() && searchWindow.isFocused();
-    if (focused) return;
-    if (!Notification.isSupported()) return;
-    const first = listings[0] || {};
-    const label = watch?.label || watch?.league || 'Trade Search';
-    const amount = count > 1 ? `${count} new listings` : 'New listing';
-    const detail = count > 1
-      ? label
-      : `${first.name || first.typeLine || 'New listing'}${Number.isFinite(Number(first.price?.amount)) && first.price?.currency ? ` — ${first.price.amount} ${first.price.currency}` : ''}`;
-    const notification = new Notification({
-      title: `Nyxih Live Search — ${label}`.slice(0, 120),
-      body: `${amount}${detail ? ` · ${detail}` : ''}`.slice(0, 200),
-      silent: true
-    });
-    notification.on('click', () => {
-      void openSearchWindow();
-      if (searchWindow && !searchWindow.isDestroyed()) {
-        searchWindow.show();
-        searchWindow.focus();
-      }
-    });
-    notification.show();
+    livePopupWindow.webContents.send('nyxih:live-popup:state', livePopupSnapshot());
   } catch {
-    /* notifications are best effort */
+    /* popup may be reloading/closing */
   }
 }
 
-function notifyLiveHits({ watch, listings = [], count = 0 } = {}) {
-  // High-volume searches can produce several hits per second; coalesce desktop
-  // notifications into at most one every 2.5 seconds.
-  if (!liveNotifyPending) {
-    liveNotifyPending = { watch, listings: [], count: 0 };
+function ensureLivePopupWindow() {
+  if (livePopupWindow && !livePopupWindow.isDestroyed()) return livePopupWindow;
+  livePopupWindow = createLivePopupWindow({
+    preloadPath: PRELOAD,
+    settings: settingsStore.get(),
+    onBoundsChange: (bounds) => settingsStore.update({ livePopup: { x: bounds.x, y: bounds.y } })
+  });
+  livePopupWindow.on('closed', () => {
+    livePopupWindow = null;
+    livePopupShowPending = false;
+    livePopupDrag = null;
+  });
+  return livePopupWindow;
+}
+
+function resizeLivePopup() {
+  if (!livePopupWindow || livePopupWindow.isDestroyed()) return;
+  const bounds = livePopupWindow.getBounds();
+  const display = screen.getDisplayNearestPoint({ x: bounds.x + 10, y: bounds.y + 10 });
+  const height = Math.min(livePopupHeight(livePopupRecent.length), display.workArea.height);
+  const x = Math.max(display.workArea.x, Math.min(bounds.x, display.workArea.x + display.workArea.width - bounds.width));
+  const y = Math.max(display.workArea.y, Math.min(bounds.y, display.workArea.y + display.workArea.height - height));
+  if (bounds.height !== height || bounds.x !== x || bounds.y !== y) {
+    livePopupWindow.setBounds({ x: Math.round(x), y: Math.round(y), width: bounds.width, height });
   }
-  liveNotifyPending.watch = watch || liveNotifyPending.watch;
-  liveNotifyPending.count += Number(count) || 0;
-  liveNotifyPending.listings.push(...(Array.isArray(listings) ? listings : []));
-  if (liveNotifyPending.listings.length > 5) liveNotifyPending.listings = liveNotifyPending.listings.slice(0, 5);
-  if (liveNotifyTimer) return;
-  const wait = Math.max(0, 2500 - (Date.now() - liveNotifyLastAt));
-  liveNotifyTimer = setTimeout(() => {
-    liveNotifyTimer = null;
-    const pending = liveNotifyPending;
-    liveNotifyPending = null;
-    liveNotifyLastAt = Date.now();
-    if (pending) showLiveNotification(pending);
-  }, wait);
-  liveNotifyTimer.unref?.();
+}
+
+function revealLivePopupWindow() {
+  if (!livePopupWindow || livePopupWindow.isDestroyed()) return;
+  resizeLivePopup();
+  sendLivePopupState();
+  void showNativeGameWindow(livePopupWindow);
+}
+
+function showLivePopup() {
+  if (!getLiveSettings().popup) return;
+  if (!livePopupWatch || livePopupWatch.status === 'stopped') return;
+  const win = ensureLivePopupWindow();
+  resizeLivePopup();
+  if (win.webContents.isLoadingMainFrame?.()) {
+    if (!livePopupShowPending) {
+      livePopupShowPending = true;
+      win.webContents.once('did-finish-load', () => {
+        livePopupShowPending = false;
+        if (livePopupWindow === win && !win.isDestroyed()) revealLivePopupWindow();
+      });
+    }
+    return;
+  }
+  if (!win.isVisible()) {
+    void showNativeGameWindow(win);
+  }
+  sendLivePopupState();
+}
+
+function hideLivePopup() {
+  if (livePopupWindow && !livePopupWindow.isDestroyed() && livePopupWindow.isVisible()) {
+    livePopupWindow.hide();
+  }
+}
+
+function setLiveSetting(key, value) {
+  if (key !== 'sound' && key !== 'popup') return getLiveSettings();
+  const next = { ...getLiveSettings(), [key]: Boolean(value) };
+  settingsStore.update({ liveSearch: next });
+  broadcastLiveSettings(next);
+  if (key === 'popup') {
+    if (next.popup) showLivePopup();
+    else hideLivePopup();
+  }
+  sendLivePopupState();
+  return next;
+}
+
+function sendLiveEvent(payload) {
+  if (!payload) return;
+  const watch = payload.watch || null;
+  if (watch) {
+    if (watch.id !== livePopupWatch?.id) livePopupRecent = [];
+    if (payload.type === 'listings') {
+      livePopupRecent = pickLatestHits(livePopupRecent, payload.listings || [], LIVE_POPUP_MAX_ROWS);
+    }
+    livePopupWatch = watch;
+    if (watch.status === 'stopped') livePopupRecent = [];
+  }
+  if (searchWindow && !searchWindow.isDestroyed()) {
+    try {
+      searchWindow.webContents.send('nyxih:trade-search:live', payload);
+    } catch {
+      /* window is going away */
+    }
+  }
+  if (!watch) return;
+  if (watch.status === 'stopped') {
+    hideLivePopup();
+    sendLivePopupState();
+    return;
+  }
+  if (payload.type === 'listings') resizeLivePopup();
+  if (getLiveSettings().popup) showLivePopup();
+  else hideLivePopup();
+  sendLivePopupState();
+}
+
+async function revealLiveListingInTrade(payload = {}) {
+  const listingId = String(payload.listingId || '');
+  const listing = livePopupRecent.find((entry) => String(entry.id) === listingId);
+  if (!listing) return { ok: false, message: 'That live listing is no longer available.' };
+  await openSearchWindow({
+    liveListing: listing,
+    liveWatch: livePopupWatch
+      ? {
+          id: livePopupWatch.id,
+          game: livePopupWatch.game,
+          league: livePopupWatch.league,
+          searchId: livePopupWatch.searchId,
+          label: livePopupWatch.label
+        }
+      : null
+  });
+  return { ok: true };
+}
+
+function handleLivePopupDrag(payload = {}) {
+  if (!livePopupWindow || livePopupWindow.isDestroyed()) return;
+  const phase = String(payload.phase || '');
+  const point = { x: Number(payload.x), y: Number(payload.y) };
+  const hasPoint = Number.isFinite(point.x) && Number.isFinite(point.y);
+  if (phase === 'start') {
+    const bounds = livePopupWindow.getBounds();
+    const cursor = screen.getCursorScreenPoint();
+    livePopupDrag = {
+      winX: bounds.x,
+      winY: bounds.y,
+      startX: hasPoint ? point.x : cursor.x,
+      startY: hasPoint ? point.y : cursor.y
+    };
+    return;
+  }
+  if (!livePopupDrag || (phase !== 'move' && phase !== 'end')) return;
+  const cursor = hasPoint ? point : screen.getCursorScreenPoint();
+  const bounds = livePopupWindow.getBounds();
+  const targetX = livePopupDrag.winX + (cursor.x - livePopupDrag.startX);
+  const targetY = livePopupDrag.winY + (cursor.y - livePopupDrag.startY);
+  const display = screen.getDisplayNearestPoint({ x: targetX + bounds.width / 2, y: targetY + bounds.height / 2 });
+  const area = display.workArea;
+  const x = Math.max(area.x, Math.min(targetX, area.x + area.width - bounds.width));
+  const y = Math.max(area.y, Math.min(targetY, area.y + area.height - bounds.height));
+  livePopupWindow.setBounds({ x: Math.round(x), y: Math.round(y), width: bounds.width, height: bounds.height });
+  if (phase === 'end') {
+    const finalBounds = livePopupWindow.getBounds();
+    settingsStore.update({ livePopup: { x: finalBounds.x, y: finalBounds.y } });
+    livePopupDrag = null;
+  }
 }
 
 function sendWhenReady(win, channel, payload) {
@@ -2331,9 +2465,6 @@ function closeRegexBuilderWindow() {
 }
 
 function closeSearchWindow({ focusGame = true } = {}) {  if (!searchWindow || searchWindow.isDestroyed()) return;
-  // Live search sockets are tied to the Trade Search panel; never leave one
-  // running after the panel is hidden.
-  liveSearch.stopAll();
   // A login window is a deliberate external foreground window. Do not pull
   // focus back to the game while the user is logging in.
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) focusGame = false;
@@ -3326,11 +3457,28 @@ async function start() {
     tradeSearchLiveStart: (payload = {}) => liveSearch.start({
       ...payload,
       cacheDir: path.join(app.getPath('userData'), 'cache'),
-      onEvent: sendLiveEvent,
-      onNotify: notifyLiveHits
+      onEvent: sendLiveEvent
     }),
     tradeSearchLiveStop: (payload = {}) => liveSearch.stop(payload?.id),
     tradeSearchLiveStatus: () => liveSearch.getState(),
+    tradeSearchLiveSettings: () => getLiveSettings(),
+    tradeSearchLiveSetSetting: (payload = {}) => setLiveSetting(payload.key, payload.value),
+    livePopupState: () => livePopupSnapshot(),
+    livePopupSetSetting: (key, value) => setLiveSetting(key, value),
+    livePopupOpenTrade: async () => {
+      await openSearchWindow();
+      return { ok: true };
+    },
+    livePopupOpenListing: (payload = {}) => revealLiveListingInTrade(payload),
+    livePopupStop: () => {
+      liveSearch.stopAll();
+      return { ok: true };
+    },
+    livePopupHide: () => {
+      setLiveSetting('popup', false);
+      return { ok: true };
+    },
+    livePopupDrag: (payload = {}) => handleLivePopupDrag(payload),
     marketData: (payload = {}) => getMarketData(app, {
       game: settingsStore.get().gameProfile || 'poe2',
       league: settingsStore.get().trade?.league || '',

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.100.0",
+  "latestAppVersion": "0.101.0",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.100.0 — Live Search for Path of Exile 1 and Path of Exile 2. Watch a Trade Search for new listings with NEW badges, chime and desktop notifications, one live search at a time and safe rate-limit handling. Includes 0.99.7's i-button pointer fix, smoother N lens dragging and 0.99.5's startup and multi-monitor fixes.",
+  "notes": "Nyxih 0.101.0 — compact Live Search popup at the top of the screen: latest 3 listings (item, price, Open in trade), sound and pop-up toggles, draggable and remembered. Live keeps running when Trade Search is hidden. Includes 0.100.0's Live Search for PoE 1 and the new PoE 2 trade site.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.100.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.100.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.101.0-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.101.0-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -767,6 +767,15 @@
 .live-hits.is-zero { color: var(--muted); background: rgba(255, 255, 255, 0.05); }
 .live-spacer { flex: 1 1 auto; }
 .live-bar .btn { flex: 0 0 auto; }
+.live-opt[aria-pressed="true"] {
+  border-color: rgba(127, 227, 200, 0.42);
+  color: #c8fff2;
+  background: rgba(80, 180, 160, 0.12);
+}
+.live-opt[aria-pressed="false"] {
+  color: var(--faint, var(--muted));
+  opacity: 0.72;
+}
 @keyframes live-pulse {
   0%, 100% { opacity: 0.45; transform: scale(0.9); }
   50% { opacity: 1; transform: scale(1); }
@@ -774,6 +783,17 @@
 .ggg-card.is-live-new {
   border-color: rgba(127, 227, 200, 0.42);
   box-shadow: inset 0 0 0 1px rgba(127, 227, 200, 0.14);
+}
+.ggg-card.is-live-focus {
+  border-color: rgba(143, 220, 201, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(143, 220, 201, 0.55),
+    0 0 22px rgba(80, 180, 160, 0.35);
+  animation: live-focus-flash 2.2s ease-out;
+}
+@keyframes live-focus-flash {
+  0% { box-shadow: 0 0 0 2px rgba(143, 220, 201, 0.95), 0 0 28px rgba(80, 180, 160, 0.55); }
+  100% { box-shadow: 0 0 0 1px rgba(143, 220, 201, 0.55), 0 0 22px rgba(80, 180, 160, 0.35); }
 }
 .ggg-live-badge {
   display: inline-block;

@@ -58,6 +58,9 @@ const DEFAULTS = {
   window: { width: 420, height: 780, x: null, y: null },
   // Where the always-visible lens button sits. Per-machine, per-user.
   icon: { x: null, y: null },
+  // Compact Live Search popup position and its two switches.
+  livePopup: { x: null, y: null },
+  liveSearch: { sound: true, popup: true },
   ui: { notes: '', lastView: 'mini', theme: 'blue', lensPlacement: 1 },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
@@ -282,7 +285,8 @@ function sanitize(patch) {
     marketWindow: ['x', 'y', 'width', 'height'],
     marketFavorites: ['x', 'y', 'width', 'height'],
     compare: ['x', 'y', 'width', 'height'],
-    regexBuilder: ['x', 'y', 'width', 'height']
+    regexBuilder: ['x', 'y', 'width', 'height'],
+    livePopup: ['x', 'y']
   })) {
     if (!patch[section] || typeof patch[section] !== 'object') continue;
     const bounds = {};
@@ -291,6 +295,13 @@ function sanitize(patch) {
       if (typeof value === 'number' && Number.isFinite(value)) bounds[key] = Math.round(value);
     }
     if (Object.keys(bounds).length) clean[section] = bounds;
+  }
+
+  if (patch.liveSearch && typeof patch.liveSearch === 'object') {
+    const liveSearch = {};
+    if (typeof patch.liveSearch.sound === 'boolean') liveSearch.sound = patch.liveSearch.sound;
+    if (typeof patch.liveSearch.popup === 'boolean') liveSearch.popup = patch.liveSearch.popup;
+    if (Object.keys(liveSearch).length) clean.liveSearch = liveSearch;
   }
 
   return clean;

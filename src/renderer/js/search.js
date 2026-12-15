@@ -23,6 +23,8 @@ const liveBar = document.getElementById('live-bar');
 const liveStatusEl = document.getElementById('live-status');
 const liveLeagueEl = document.getElementById('live-league');
 const liveHitsEl = document.getElementById('live-hits');
+const liveSoundBtn = document.getElementById('live-sound');
+const livePopupBtn = document.getElementById('live-popup');
 const liveLoginBtn = document.getElementById('live-login');
 const liveRetryBtn = document.getElementById('live-retry');
 const liveStopBtn = document.getElementById('live-stop');
@@ -216,7 +218,9 @@ const state = {
     unread: 0,
     pendingStart: false
   },
-  liveHitIds: new Set()
+  liveHitIds: new Set(),
+  liveFocus: null,
+  liveSettings: { sound: true, popup: true }
 };
 
 try {
@@ -921,7 +925,7 @@ function renderResults(result) {
           .join('')}</div>`
       : '';
     const isLiveNew = state.liveHitIds.has(listing.id);
-    return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}${isLiveNew ? ' is-live-new' : ''}">
+    return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}${isLiveNew ? ' is-live-new' : ''}" data-listing-id="${esc(listing.id || '')}">
       <div class="ggg-layout">
         <div class="ggg-item${artClass ? ` art-${artClass}` : ''}"><div class="ggg-art">${icon}${socketsRow}</div></div>
         <div class="ggg-info">
@@ -1069,6 +1073,20 @@ function renderResults(result) {
     }, 60);
   }
   resultsEl.scrollTop = restoreScroll;
+  // Keep a listing opened from the live popup focused and visible while new
+  // hits continue to arrive; otherwise the next live re-render would discard
+  // the highlight and shift it out of view.
+  if (state.liveFocus && state.liveFocus.until > Date.now()) {
+    const focusedCard = resultsEl.querySelector(
+      `[data-listing-id="${CSS.escape(String(state.liveFocus.id))}"]`
+    );
+    if (focusedCard) {
+      focusedCard.classList.add('is-live-focus');
+      requestAnimationFrame(() => {
+        if (focusedCard.isConnected) focusedCard.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    }
+  }
 }
 
 function payloadState() {
@@ -1538,6 +1556,7 @@ function closeCategoryDialog() {
 /* ---------------- live search ---------------- */
 
 let liveAudio = null;
+let liveFocusTimer = null;
 
 function primeLiveAudio() {
   try {
@@ -1606,6 +1625,14 @@ function setLiveUi() {
   liveLeagueEl.textContent = live.league || '';
   liveHitsEl.textContent = `${Number(live.hits) || 0} new`;
   liveHitsEl.classList.toggle('is-zero', !Number(live.hits));
+  const soundOn = state.liveSettings?.sound !== false;
+  const popupOn = state.liveSettings?.popup !== false;
+  liveSoundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  liveSoundBtn.title = soundOn ? 'Live chime is on' : 'Live chime is off';
+  livePopupBtn.setAttribute('aria-pressed', popupOn ? 'true' : 'false');
+  livePopupBtn.title = popupOn
+    ? 'Small live pop-up is on — click to hide it'
+    : 'Small live pop-up is off — click to show it';
   liveLoginBtn.hidden = live.status !== 'login-required';
   liveRetryBtn.hidden = !(live.active && live.status === 'error');
   liveStopBtn.textContent = live.active ? 'Stop' : 'Dismiss';
@@ -1702,6 +1729,7 @@ async function liveLogin() {
 }
 
 function playLiveChime(count = 1) {
+  if (state.liveSettings?.sound === false) return;
   try {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return;
@@ -1772,7 +1800,11 @@ function handleLiveEvent(event) {
     renderResults();
     playLiveChime(accepted.length);
     setLiveUi();
-    note(`${accepted.length} new listing${accepted.length === 1 ? '' : 's'} — Live Search.`);
+    // Don't stomp the "Opened live listing" note while a popup-open listing is
+    // being highlighted; the live bar still shows the new-hit count.
+    if (!state.liveFocus || state.liveFocus.until <= Date.now()) {
+      note(`${accepted.length} new listing${accepted.length === 1 ? '' : 's'} — Live Search.`);
+    }
     return;
   }
   if (watch.status === 'stopped') {
@@ -1806,6 +1838,26 @@ async function syncLiveFromBackend() {
 
 if (window.nyxih.onTradeSearchLive) {
   window.nyxih.onTradeSearchLive((event) => handleLiveEvent(event));
+}
+
+function applyLiveSettings(next = {}) {
+  state.liveSettings = {
+    sound: next?.sound !== false,
+    popup: next?.popup !== false
+  };
+  setLiveUi();
+}
+
+async function loadLiveSettings() {
+  try {
+    applyLiveSettings(await window.nyxih.tradeSearchLiveSettings());
+  } catch {
+    /* defaults */
+  }
+}
+
+if (window.nyxih.onTradeSearchLiveSettings) {
+  window.nyxih.onTradeSearchLiveSettings((settings) => applyLiveSettings(settings));
 }
 
 async function runSearch() {
@@ -2070,6 +2122,24 @@ toggleLiveBtn.addEventListener('click', async () => {
 liveStopBtn.addEventListener('click', () => { void stopLive(); });
 liveRetryBtn.addEventListener('click', () => { void restartLive(); });
 liveLoginBtn.addEventListener('click', () => { void liveLogin(); });
+liveSoundBtn.addEventListener('click', async () => {
+  const next = !(state.liveSettings?.sound !== false);
+  applyLiveSettings({ ...state.liveSettings, sound: next });
+  try {
+    applyLiveSettings(await window.nyxih.tradeSearchLiveSetSetting({ key: 'sound', value: next }));
+  } catch {
+    /* keep local state */
+  }
+});
+livePopupBtn.addEventListener('click', async () => {
+  const next = !(state.liveSettings?.popup !== false);
+  applyLiveSettings({ ...state.liveSettings, popup: next });
+  try {
+    applyLiveSettings(await window.nyxih.tradeSearchLiveSetSetting({ key: 'popup', value: next }));
+  } catch {
+    /* keep local state */
+  }
+});
 document.getElementById('clear-filters').addEventListener('click', async () => {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   state.liveHitIds.clear();
@@ -2165,7 +2235,72 @@ async function runImportedQuery(payload) {
   }
 }
 
+function revealLiveListing(listing, watch = null) {
+  if (!listing || !listing.id) return;
+  const needsResult = !state.lastResult
+    || (watch?.searchId && String(state.lastResult.id) !== String(watch.searchId));
+  if (needsResult) {
+    if (!watch?.game || !watch?.league || !watch?.searchId) {
+      note('Run the search again to open live listings.');
+      return;
+    }
+    state.lastResult = {
+      id: watch.searchId,
+      total: 1,
+      idsTotal: 1,
+      nextOffset: 1,
+      url: null,
+      league: watch.league,
+      game: watch.game,
+      listings: [listing],
+      travelReady: listing.hideoutToken ? 1 : 0
+    };
+    state.lastSearchLabel = watch.label || '';
+    state.liveHitIds.clear();
+    state.sortKey = '';
+    state.sortDir = -1;
+    state.sortModKey = '';
+    state.live = {
+      ...state.live,
+      active: true,
+      visible: true,
+      watchId: watch.id || state.live.watchId,
+      game: watch.game,
+      league: watch.league,
+      searchId: watch.searchId,
+      label: watch.label || '',
+      status: 'searching',
+      message: 'Live — watching for new listings'
+    };
+  } else if (!(state.lastResult.listings || []).some((entry) => String(entry.id) === String(listing.id))) {
+    state.lastResult.listings = [listing, ...(state.lastResult.listings || [])];
+    state.lastResult.total = (Number(state.lastResult.total) || 0) + 1;
+  }
+  state.liveHitIds.add(listing.id);
+  // Pin the opened live listing at the top even if a sort had been active.
+  state.sortKey = '';
+  state.sortDir = -1;
+  state.sortModKey = '';
+  state.liveFocus = { id: listing.id, until: Date.now() + 3600 };
+  if (liveFocusTimer) clearTimeout(liveFocusTimer);
+  liveFocusTimer = setTimeout(() => {
+    liveFocusTimer = null;
+    if (state.liveFocus?.id !== listing.id) return;
+    state.liveFocus = null;
+    const card = resultsEl.querySelector(`[data-listing-id="${CSS.escape(String(listing.id))}"]`);
+    card?.classList.remove('is-live-focus');
+  }, 3700);
+  renderResults();
+  updateDirtyIndicator();
+  setLiveUi();
+  note('Opened live listing in Trade Search.');
+}
+
 async function handleTradeOpen(payload) {
+  if (payload?.liveListing) {
+    revealLiveListing(payload.liveListing, payload.liveWatch || null);
+    return;
+  }
   if (!payload) {
     await syncLiveFromBackend();
     return;
@@ -2217,6 +2352,7 @@ async function initializeSearch(payload = null) {
     } catch {
       setLoggedIn(false);
     }
+    await loadLiveSettings();
     setLiveUi();
     await syncLiveFromBackend();
     document.getElementById('add-stat-group').disabled = false;

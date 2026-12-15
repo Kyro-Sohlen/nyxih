@@ -61,7 +61,19 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.100.0
+## Status: 0.101.0
+
+- **Compact Live Search popup (0.101.0).** Clicking Live opens a tiny
+  non-activating overlay at the top of the primary screen (default at the user's
+  marked spot, around 69% across, 8 px down), draggable with its position
+  remembered. It shows the latest 3 new listings, newest first — item name,
+  price, **Open in trade** — and grows from one to three rows (360 px wide,
+  64–120 px tall). The header has sound on/off, Trade, Stop and Hide. Trade
+  Search's live bar gains **Sound** and **Pop-up** toggles, both persisted;
+  hiding the popup keeps live search running, and closing Trade Search leaves
+  the popup and live socket alive. Open in trade brings Trade Search forward
+  and highlights that listing card. The popup replaces the Windows toasts from
+  0.100.0.
 
 - **Live Search (0.100.0).** Trade Search can watch a search for new listings,
   for Path of Exile 1 and for the new `pathofexile2.com` PoE2 trade site. New
@@ -287,7 +299,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

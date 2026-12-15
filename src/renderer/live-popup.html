@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: nyxih-icon:; font-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nyxih — Live Search</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/live-popup.css" />
+  </head>
+  <body class="live-popup-body">
+    <div class="live-popup" id="live-popup" data-status="idle">
+      <header class="lp-head">
+        <span class="lp-drag" id="lp-drag" title="Drag to move">
+          <svg viewBox="0 0 12 16" aria-hidden="true">
+            <circle cx="3" cy="3" r="1.2" /><circle cx="9" cy="3" r="1.2" />
+            <circle cx="3" cy="8" r="1.2" /><circle cx="9" cy="8" r="1.2" />
+            <circle cx="3" cy="13" r="1.2" /><circle cx="9" cy="13" r="1.2" />
+          </svg>
+        </span>
+        <span class="lp-dot" id="lp-dot" aria-hidden="true"></span>
+        <span class="lp-label" id="lp-label">Live</span>
+        <span class="lp-spacer"></span>
+        <button class="lp-icon" id="lp-sound" type="button" title="Sound on" aria-label="Toggle sound" aria-pressed="true">
+          <svg class="lp-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16 8.5a5 5 0 0 1 0 7M18.7 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <svg class="lp-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="m17 9 4 6M21 9l-4 6" />
+          </svg>
+        </button>
+        <button class="lp-text-btn" id="lp-trade" type="button" title="Open Trade Search">Trade</button>
+        <button class="lp-icon" id="lp-stop" type="button" title="Stop Live Search" aria-label="Stop Live Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>
+        </button>
+        <button class="lp-icon lp-hide" id="lp-hide" type="button" title="Hide this pop-up (re-enable in Trade Search)" aria-label="Hide live pop-up">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <div class="lp-rows" id="lp-rows" role="list"></div>
+    </div>
+    <script src="./js/live-popup.js"></script>
+  </body>
+</html>

@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.101.0 - 2026-12-15 - compact Live Search popup
+
+- **Live popup window** (`live-popup.html`, `live-popup.js`, `live-popup.css`,
+  `window.js: createLivePopupWindow`):
+  - Non-activating, game-owned native window (focusable:false), 360 px wide,
+    1–3 rows tall (64/92/120 px). Default position: primary display at 68.8% of
+    the width, 8 px from the top (matches the user's red marking on 2560×1440:
+    x=1581, y=8). Draggable via pointer → IPC; position saved under
+    `settings.livePopup`; clamped to the target display.
+  - Shows newest 3 unique hits from `src/main/live-popup-data.js`
+    (`pickLatestHits`, `popupRow`); each row is item name + price (coin icon or
+    short currency) + `Open in trade`. Empty state/status uses one row; past
+    three hits only the newest three remain. Row-open calls
+    `livePopupOpenListing` → opens Trade Search with `{liveListing, liveWatch}`;
+    `revealLiveListing()` inserts/pins the card, clears sort, scrolls it into
+    view and keeps an `is-live-focus` highlight alive across live re-renders
+    for ~3.6 s (fixes new hits stealing focus/scroll immediately after open).
+  - Header controls: sound toggle, **Trade** (open Trade Search), square stop
+    (stop all live), and × hide (sets popup off). The popup stays visible when
+    Trade Search is hidden and when live hits arrive; it hides on stop/error
+    teardown or when the popup setting is off. Errors/login-required show a
+    status line/empty text and can be stopped from the header.
+- **Sound / Pop-up settings**: added `liveSearch: {sound, popup}` (default true)
+  and `livePopup: {x,y}` to settings defaults **and sanitize** (previously
+  unknown top-level keys were silently dropped, which is why persisted toggles
+  and positions must be whitelisted in `sanitize`). Both persist. Trade Search
+  live bar has Sound and Pop-up toggles; popup header has sound and hide; all
+  sync via `nyxih:trade-search:live-settings` / `nyxih:live-popup:state`.
+  Turning Pop-up off hides the window; re-enabling shows it with the latest 3
+  hits retained in main (`livePopupRecent`).
+- **Popup lifecycle**: live search now continues when Trade Search is hidden
+  (removed `stopAll` from `closeSearchWindow`); it still stops on search-window
+  destroy/quit, logout, popup Stop, Trade Search Stop, new search/server
+  sort/imported query/clear filters, and live errors. `sendLiveEvent` now feeds
+  both the Trade Search renderer and the popup, keeping the latest 3 full
+  listings in main for Open in trade and re-showing.
+- **Notifications replaced**: removed the Windows toast/Notification path from
+  0.100.0; the compact popup + optional chime are the alert. AudioContext is
+  primed on Live click and respects the persisted Sound toggle.
+- Tests: new popup/helper/persistence checks in `test/live-search.test.mjs`
+  (6 tests total there); full matrix 250 tests, audit 88 checks, smoke green.
+  Verified in dev: popup default bounds 1581,8 360×64 → 360×120; 3 newest rows;
+  sound/hide/re-enable sync + settings file persistence; drag 1581,8 →
+  1431,108 → back, saved; live continues while Trade Search hidden and popup
+  updates; Open in trade shows/highlights listing; popup Stop clears watchers
+  and hides popup.
+
 ## 0.100.0 - 2026-12-15 - Live Search for PoE 1 and PoE 2
 
 - **Live Search backend** (`src/main/trade/live-search.js`,
@@ -2751,8 +2798,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 

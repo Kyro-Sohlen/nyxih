@@ -211,6 +211,16 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:live-start', (_event, payload) => ctx.tradeSearchLiveStart?.(payload || {}) || { ok: false, reason: 'unavailable' });
   ipcMain.handle('nyxih:trade-search:live-stop', (_event, payload) => ctx.tradeSearchLiveStop?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:trade-search:live-status', () => ctx.tradeSearchLiveStatus?.() || []);
+  ipcMain.handle('nyxih:trade-search:live-settings', () => ctx.tradeSearchLiveSettings?.() || { sound: true, popup: true });
+  ipcMain.handle('nyxih:trade-search:live-setting', (_event, payload) => ctx.tradeSearchLiveSetSetting?.(payload || {}) || { sound: true, popup: true });
+  ipcMain.handle('nyxih:live-popup:state', () => ctx.livePopupState?.() || { watch: null, recent: [], settings: { sound: true, popup: true } });
+  ipcMain.handle('nyxih:live-popup:set-sound', (_event, value) => ctx.livePopupSetSetting?.('sound', Boolean(value)) || { sound: true, popup: true });
+  ipcMain.handle('nyxih:live-popup:set-popup', (_event, value) => ctx.livePopupSetSetting?.('popup', Boolean(value)) || { sound: true, popup: true });
+  ipcMain.handle('nyxih:live-popup:open-trade', () => ctx.livePopupOpenTrade?.() || { ok: false });
+  ipcMain.handle('nyxih:live-popup:open-listing', (_event, payload) => ctx.livePopupOpenListing?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:live-popup:stop', () => ctx.livePopupStop?.() || { ok: false });
+  ipcMain.handle('nyxih:live-popup:hide', () => ctx.livePopupHide?.() || { ok: false });
+  ipcMain.on('nyxih:live-popup:drag', (_event, payload) => ctx.livePopupDrag?.(payload || {}));
   ipcMain.handle('nyxih:market:data', (_event, payload) => ctx.marketData?.(payload) || null);
   ipcMain.handle('nyxih:market:open', () => { ctx.openMarket?.(); return true; });
   ipcMain.handle('nyxih:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });

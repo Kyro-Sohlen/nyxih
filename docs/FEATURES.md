@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.100.0 (2026-12-15)
+**Status:** current as of 0.101.0 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -58,13 +58,20 @@
 - Instant Buyout default, saved searches, stat filters, server-side sorting,
   hide filters, open on site and load more.
 - **Live Search** for both games: press **Live** to watch the current search.
-  New listings arrive with a NEW badge pinned at the top, with a chime and a
-  desktop notification when Trade Search is not focused. The live bar shows
-  connection state, league and new-hit count with Stop / Retry live / Log in.
+  New listings arrive with a NEW badge pinned at the top, and a compact overlay
+  popup appears at the top of the primary screen (default
+  ~69% across, 8 px down, draggable and remembered). It stays as small as
+  possible: latest **3** listings, newest first, each **item name — price —
+  Open in trade**, 360 px wide and 64–120 px tall. The header has sound on/off,
+  **Trade**, Stop and Hide; the Trade Search live bar has **Sound** and
+  **Pop-up** toggles (both remembered). Hiding the popup keeps live running;
+  closing Trade Search leaves live and the popup alive. **Open in trade** opens
+  Trade Search on that listing and highlights it. The live bar shows connection
+  state, league and new-hit count with Stop / Retry live / Log in.
   PoE2 uses the new `pathofexile2.com` site session (one-time Login); PoE1 uses
   the existing pathofexile.com session. One live search runs at a time (hard cap
   of two), auth/rate-limit failures stop instead of looping, and starting a new
-  search or closing Trade Search closes the socket.
+  search or stopping closes the socket.
 - The maximize button toggles between the remembered windowed size and a large
   view without losing the windowed bounds.
 

@@ -16,6 +16,14 @@ const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
 const { placeWindow } = require('./window-placement');
+const {
+  WIDTH: LIVE_POPUP_WIDTH,
+  CHROME_HEIGHT: LIVE_POPUP_CHROME_HEIGHT,
+  ROW_HEIGHT: LIVE_POPUP_ROW_HEIGHT,
+  defaultPopupPosition,
+  defaultPopupOffset,
+  popupHeight: livePopupHeight
+} = require('./live-popup-data');
 const overlay = require('./overlay');
 
 let overlayEnabled = false;
@@ -728,6 +736,75 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
   return win;
 }
 
+/* ---------------- Live Search popup ---------------- */
+
+/**
+ * Compact 3-row live-hit window. Non-activating like the lens so clicking its
+ * buttons/drag grip never pulls focus away from the game. Native ownership
+ * places it above the game at the top of the primary screen by default.
+ */
+function createLivePopupWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
+  const width = LIVE_POPUP_WIDTH;
+  const height = livePopupHeight(1);
+  const stored = settings.livePopup || {};
+  let position;
+  if (Number.isFinite(stored.x) && Number.isFinite(stored.y)) {
+    position = placeOnDisplay({
+      x: stored.x,
+      y: stored.y,
+      width,
+      height,
+      fallback: (area) => defaultPopupOffset(area, width)
+    });
+  } else {
+    position = defaultPopupPosition(screen.getPrimaryDisplay().workArea, width);
+  }
+
+  const win = nativeWindow({
+    ...position,
+    width,
+    height,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    roundedCorners: false,
+    hasShadow: false,
+    resizable: false,
+    movable: true,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: false,
+    // WS_EX_NOACTIVATE: live hits must not pull focus away from the game.
+    focusable: false,
+    show: false,
+    title: 'Nyxih — Live Search',
+    webPreferences: webPreferences(preloadPath)
+  });
+  disableWindowAnimations(win.getNativeWindowHandle());
+  win.setAlwaysOnTop(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'live-popup.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  win.webContents.setVisualZoomLevelLimits(1, 1).catch(() => {});
+
+  if (onBoundsChange) {
+    let timer = null;
+    const remember = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (win.isDestroyed()) return;
+        const [x, y] = win.getPosition();
+        onBoundsChange({ x, y });
+      }, 300);
+    };
+    win.on('move', remember);
+    win.on('moved', remember);
+  }
+  return win;
+}
+
 /* ---------------- market windows ---------------- */
 
 function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null }) {
@@ -910,6 +987,7 @@ module.exports = {
   createTimerWindow,
   createNoteWindow,
   createSearchWindow,
+  createLivePopupWindow,
   createMarketWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,
@@ -923,5 +1001,9 @@ module.exports = {
   revealWindow,
   COMPANION,
   PRICE,
-  ICON_SIZE
+  ICON_SIZE,
+  LIVE_POPUP_WIDTH,
+  LIVE_POPUP_CHROME_HEIGHT,
+  LIVE_POPUP_ROW_HEIGHT,
+  livePopupHeight
 };
