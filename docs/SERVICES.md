@@ -1,6 +1,8 @@
 # Nyxih Services — design draft
 
-**Status:** draft for review (2026-12-15). Not implemented yet.
+**Status:** design draft (2026-12-15). Phase 0 local backend is scaffolded,
+tested and committed under [`services/`](../services/README.md); Nyxih UI/game
+integration and Cloudflare deployment are not built yet.
 
 Presence-aware listing board for in-game services: boss carries, trials, group
 runs, and bulk exchanges. Nyxih is a **listing board only** — no payments,
@@ -104,44 +106,70 @@ escrow, chat, account access, or real-money trading.
 
 Game-aware fields (PoE 1 and PoE 2 differ). Common columns: game, league,
 region (`EU`, `NA`, `ASIA`, `OCE`, `OTHER`), price + in-game currency, contact,
-availability, expiry, `details_json` validated per kind.
+availability, expiry, `details_json` validated per subtype.
 
-Categories are **admin-defined templates** (`kind` + field schema). Players
-create listings inside them; there are no user-created categories in v1. New
-categories are added after the rules/fields are agreed.
+The tree below is fixed; each category/subtype has a validated field schema.
+Players create listings inside the tree; users cannot create categories.
 
-### v1 (safe categories)
+### Category tree (locked)
 
-- **Boss carries / pinnacle encounters**
-  - boss/encounter (game-specific list + custom), loot rule
-    (`your_loot` / `carry_keeps_loot` / `split`), spots, region, price.
-  - PoE 1: Voidstones, Maven, Uber bosses, etc.; PoE 2: pinnacle bosses and
-    trials. Do not mix game-specific options.
-- **Trials / ascendancy**
-  - trial type (PoE 1 labs, PoE 2 Trial of the Sekhemas / Trial of Chaos),
-    spots, service character level, price, region.
-- **Group runs / rota / XP**
-  - activity (5-way, breach/rota, group XP, etc.), spots open, runs per batch,
-    price per set/run, region, optional support/aura role.
-  - **Group play only.** No account piloting, no bots, no "aurabot"/resetter
-    automation services.
-- **Bulk sets / bulk exchange**
-  - item/set type, quantity/unit, price, league, region; preview text or regex
-    for maps/bulk items; optional "must buy full set".
-  - Cap preview size (e.g. 1,000 characters) and keep it plain text. No images
-    at launch.
+1. **Carries**
+   - Boss carry
+   - Trial carry
+   - Leveling carry
+   - Map carry
+   - Challenges
+   - Other
+2. **Crafting services**
+3. **Bulk exchange**
 
-### Deferred / disallowed
+The tree is fixed UI/API structure (`category` + `subtype`); players create
+listings inside it. Categories are not user-created.
 
-- Account sharing, account piloting, "leveling" someone's account, RMT.
-- Automation/botting services ("aurabot", automated resetters, scripted play).
-- Crafting/bench services that need account access, and collateral-based
-  crafting at launch — high scam/chargeback risk. If added later: no account
-  access, explicit collateral rule, mod approval or a separate high-risk flag.
-- Full-tab sales with images or huge item dumps at launch; start with capped
-  bulk sets/preview text and revisit.
-- Arbitrary links, HTML, Discord invite links, or "other" free-text categories
-  at launch. Report/ban anyone attempting banned services.
+### Structured fields
+
+Common: `game`, `league`, `region` (`EU`/`NA`/`ASIA`/`OCE`/`OTHER`), price
+amount + in-game currency, title (≤ 80), description (≤ 500), contact
+(Discord/IGN), expiry, `details_json` validated per subtype. No links/HTML.
+
+- **Carries** — `target` (required, ≤ 80: boss/encounter, trial, level range,
+  map/waystone, challenge, or "Other" label), `lootRule`
+  (`your_loot` / `carry_keeps` / `split`; required for boss/trial, otherwise
+  `not_applicable`), `spots` (1–6, optional).
+  - Boss carry: target boss/encounter; loot rule; spots.
+  - Trial carry: target trial (PoE 1 lab / PoE 2 Sekhemas or Chaos); loot rule;
+    spots.
+  - **Leveling carry: group play only** — buyer joins the party and plays or
+    travels with the seller (campaign/XP runs). Never log into the buyer's
+    account, never "level while offline", no piloting. `target` = level
+    range/content; `lootRule = not_applicable`; optional spots.
+  - Map carry: target map/waystone/tier; `lootRule` optional
+    (`not_applicable` default); spots.
+  - Challenges: target challenge set/name; `lootRule = not_applicable`;
+    optional challenge count; spots.
+  - Other: target/label + description; `lootRule = not_applicable`; reportable
+    and reviewed more closely; still no links/banned services.
+- **Crafting services** — `craft` (required, ≤ 80: bench/specific craft),
+  `collateral` (`none` / `seller` / `buyer` / `negotiable`),
+  `materials` (`buyer` / `seller` / `split`), optional `item` (≤ 80).
+  - **No account access, ever.** Trades/items/collateral happen in game.
+    Accounts asking for login/remote access are banned.
+  - Collateral/materials terms are seller-declared and not enforced by Nyxih;
+    high-risk category, reportable. No "success guarantee" promises by Nyxih.
+- **Bulk exchange** — `bulkType` (currency / fragments / maps / items / sets /
+  other), `quantity` (required positive number), `unit` (e.g. sets, items,
+  tabs), optional `minQuantity`, optional `preview` (≤ 1,000 chars plain text)
+  and `regex` (≤ 200 chars). No images or full item dumps in v1.
+
+### Disallowed (report/ban)
+
+- Account sharing, account piloting, buying/selling accounts, RMT.
+- Automation/botting services ("aurabot", automated resetters, scripts,
+  exploits), or any listing that automates gameplay.
+- Crafting/leveling services that require the buyer's account credentials or
+  remote access.
+- Links/Discord invites/HTML, images, full-tab dumps, and "Other" listings
+  used to advertise banned services.
 
 ## 5. Trust and scam reduction
 
@@ -228,7 +256,7 @@ automatically in the game.
 5. **Buyer's Nyxih** recognises the seller's reply whisper (matching code)
    and/or polls the active request; it shows **Accepted — party invite coming**
    or **Invited**. The buyer accepts the in-game invite manually; no auto-join.
-6. Request states: `pending → whispered → seen → accepted → invited →
+6. Request states: `pending → seen → accepted → invited →
    completed` (or `declined`, `cancelled`, `expired`). Pending expires in ~5
    min. Once accepted/invited, the seller can mark **Done** (prompts the
    buyer); the **buyer confirms the service was received**, which is the only
@@ -261,10 +289,12 @@ automatically in the game.
   names and the generated listing summary. Arbitrary buyer text is not stored
   in v1; an optional capped note can be added later.
 
-## 7. Data model (D1 / SQLite sketch)
+## 7. Data model (D1 / SQLite)
 
 All times are Unix seconds. Text is plain text, stripped and length-capped
 server-side. No images, chat, payments, PoE tokens, or IP history stored.
+The implemented schema is
+[`services/migrations/0001_init.sql`](../services/migrations/0001_init.sql).
 
 ```sql
 users (
@@ -274,14 +304,13 @@ users (
   poe_character TEXT,               -- PoE 2 character / IGN, nullable
   display_name TEXT NOT NULL,       -- character name or chosen display name
   contact_discord TEXT, contact_ign TEXT, region TEXT,
-  accepting INTEGER NOT NULL DEFAULT 0,
-  show_character INTEGER NOT NULL DEFAULT 1, show_level INTEGER NOT NULL DEFAULT 1,
-  banned_at INTEGER, banned_reason TEXT, last_seen_at INTEGER
+  show_level INTEGER NOT NULL DEFAULT 1,
+  banned_at INTEGER, banned_reason TEXT
 );
 
 listings (
   id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  game TEXT NOT NULL, league TEXT NOT NULL, kind TEXT NOT NULL,
+  game TEXT NOT NULL, league TEXT NOT NULL, category TEXT NOT NULL, subtype TEXT NOT NULL,
   title TEXT NOT NULL, description TEXT NOT NULL,
   price_amount REAL, price_currency TEXT, region TEXT,
   status TEXT NOT NULL DEFAULT 'open',   -- open | paused | removed | expired
@@ -289,7 +318,7 @@ listings (
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
   bumped_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, removed_at INTEGER
 );
-CREATE INDEX listings_feed ON listings(status, game, league, kind, expires_at, bumped_at);
+CREATE INDEX listings_feed ON listings(status, game, league, category, subtype, expires_at, bumped_at);
 CREATE INDEX listings_user ON listings(user_id, status);
 
 presence (                             -- one row per user, overwritten; no history
@@ -305,7 +334,7 @@ requests (                             -- one service request per buyer/listing
   buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL,
   listing_id TEXT NOT NULL,
   buyer_character TEXT NOT NULL, seller_character TEXT NOT NULL,
-  game TEXT, league TEXT, summary TEXT NOT NULL,
+  game TEXT NOT NULL, league TEXT NOT NULL, summary TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending', -- pending|seen|accepted|invited|declined|cancelled|completed|expired
   created_at INTEGER NOT NULL, whispered_at INTEGER, seen_at INTEGER,
   accepted_at INTEGER, invited_at INTEGER, seller_done_at INTEGER, completed_at INTEGER,
@@ -315,7 +344,7 @@ CREATE INDEX requests_buyer ON requests(buyer_user_id, created_at);
 CREATE INDEX requests_seller ON requests(seller_user_id, status, created_at);
 
 reviews (                              -- buyer→seller, one per completed request
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT PRIMARY KEY,
   request_id TEXT NOT NULL UNIQUE REFERENCES requests(id) ON DELETE CASCADE,
   buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL, listing_id TEXT,
   value INTEGER NOT NULL CHECK (value IN (-1, 1)),
@@ -327,15 +356,19 @@ reviews (                              -- buyer→seller, one per completed requ
 CREATE INDEX reviews_seller ON reviews(seller_user_id, removed_at, created_at);
 
 reports (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, listing_id TEXT, reporter_user_id TEXT,
-  seller_user_id TEXT, reason TEXT NOT NULL, note TEXT,
+  id TEXT PRIMARY KEY, target_type TEXT NOT NULL, target_id TEXT NOT NULL,
+  reporter_user_id TEXT NOT NULL, reason TEXT NOT NULL, note TEXT,
   created_at INTEGER NOT NULL, resolved_at INTEGER, resolved_by TEXT, action TEXT
 );
 
 mod_actions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, mod_id TEXT NOT NULL,
+  id TEXT PRIMARY KEY, mod_id TEXT NOT NULL,
   target_type TEXT NOT NULL, target_id TEXT NOT NULL, action TEXT NOT NULL,
   note TEXT, created_at INTEGER NOT NULL
+);
+
+rate_limits (
+  key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL
 );
 ```
 
@@ -355,8 +388,10 @@ Notes:
   denormalized counters to keep in sync.
 - D1 Time Travel + a periodic export for backups (no R2/image billing needed
   for v1).
+- Presence is the only source of `online` / `afk` / `available`; user rows do
+  not store a duplicate accepting flag or last-seen timestamp.
 
-## 8. API surface (Worker, `/v1`)
+## 8. API surface (implemented locally, root paths)
 
 All JSON, bearer service token except public board read. Renderer never calls
 this directly; the main process does, so no secrets/CSP surface is added to the
@@ -365,24 +400,29 @@ window.
 - `POST /auth/link` — create/attach a Services identity from the local trade
   login; body: linked PoE 1 account (optional), IGN/character, contact, region;
   returns service token once.
-- `GET /me`, `PATCH /me` (contact, region, show-level/character, accepting),
-  `DELETE /me` (delete Services data).
+- `GET /me`, `PATCH /me` (display/character, contact, region, showLevel),
+  `DELETE /me` (delete Services data); `GET /me/listings`.
 - `POST /presence` — heartbeat/event: `{game, league, character, class, level,
-  inGame, afk, afkSince, accepting}`; server sets timestamps/TTL; returns
-  `{now, ttl, banned}`. Also `POST /presence/offline` for final event.
-- `GET /board?game=&league=&kind=&available=1&region=&q=&cursor=` — returns
-  open listings + computed presence + review summary/request counts; default
-  `available=1`; short edge cache (10–15 s).
+  inGame, afk, afkSince, accepting}`; server sets timestamps/TTL. An
+  `inGame:false` heartbeat is the final offline event. The heartbeat does not
+  write to the rate-limit table.
+- `GET /board?game=&league=&category=&subtype=&available=1&region=&q=&limit=&offset=` —
+  returns open listings + computed presence + review summary/request counts;
+  default `available=1`; 10 s public cache. A listing is available only when
+  the seller is fresh, in game, not AFK, accepting, and on the same game/league
+  as the listing.
 - `POST /listings` (max 5 active per account), `PATCH /listings/:id`,
   `DELETE /listings/:id`, `POST /listings/:id/bump`.
 - `POST /listings/:id/request` — create a request + code + whisper text;
-  validates buyer/seller presence, one pending request per buyer/listing, rate
-  limits. The buyer client sends the single whisper (or copies it).
-- `GET /requests/:code` — seller client validates an incoming whisper code and
-  gets request details; marks `seen` via `POST /requests/:id/seen`.
-- `GET /requests/active` — buyer/seller active request list for polling; seller
-  incoming-request fallback if log detection misses a whisper.
-- `POST /requests/:id/accept|decline|invite|done|complete|cancel` — state
+  validates buyer and seller are in game in the listing's league, seller is
+  available, one active request per buyer/listing, 10 s request cooldown and
+  hourly quota. The buyer client sends the single whisper (or copies it).
+- `GET /requests/code/:code` — seller client validates an incoming whisper
+  code and gets request details; a seller read marks `seen`.
+- `GET /requests/mine` — buyer/seller request list for polling and history;
+  `GET /requests/incoming` — seller's active requests, the fallback if log
+  detection misses a whisper.
+- `POST /requests/:id/seen|accept|decline|invite|done|complete|cancel` — state
   transitions; validates the acting side. `done` is seller-only and `complete`
   is buyer-only (confirms service received). The **client** performs at most one
   game action on the matching click (`Accept` reply whisper, `Invite`
@@ -393,20 +433,23 @@ window.
   `DELETE /reviews/:id` for the buyer's own review within 24 h.
 - `GET /sellers/:id/reviews` — recent public reviews for a seller/listing
   (excludes removed reviews).
-- `POST /reports` — listing/user report.
-- Admin routes under a separate secret/Cloudflare Access-protected path (queue,
-  hide, pause, ban); report alerts to a Discord webhook.
+- `POST /reports` — `{targetType: listing|user|review|request, targetId, reason,
+  note?}`.
+- Admin routes (`Authorization: Bearer <ADMIN_TOKEN>`): `GET /admin/reports`,
+  `POST /admin/reports/:id/resolve`, `POST /admin/users/:id/ban`,
+  `POST /admin/listings/:id/remove`, `POST /admin/reviews/:id/remove`.
+  Report alerts to a Discord webhook are planned for deployment.
 
 Validation/limits:
 
-- Allowlists for game, league, kind, currency, region, report reasons.
+- Allowlists for game, league, category/subtype, currency, region, report reasons.
 - Title ≤ 80, description ≤ 500, preview/details caps; reject HTML, URLs and
   unknown fields; strip/escape on render. Review body ≤ 200 chars, plain text;
   no links/HTML; reject or strip on write.
-- One active listing per user per **kind** (or at most 5 total), create/edit
-  rate limits, post cooldown, report limits; per-token and per-IP limits; one
-  pending request per buyer/listing and a request cooldown; one review per
-  completed request; review edit/delete window 24 h.
+- At most 5 active listings per user; hourly per-token quotas on link (hashed
+  IP), listing create/edit, request create, review and report; one active
+  request per buyer/listing; 10 s request cooldown; one bump per hour; one
+  review per completed request; review edit/delete window 24 h.
 - Board polling only while Services tab is open (20–30 s, plus manual refresh).
   Active requests / incoming-request fallback poll every ~5 s only while in
   game and Services is enabled. Heartbeat only while accepting/online. No
@@ -459,11 +502,18 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 ## 11. Phases and open decisions
 
-### Phase 0 — this draft + local prototype
+### Phase 0 — backend scaffolded; UI next
 
-- Spec, D1 schema/migrations, Worker skeleton + tests using local D1, mock
-  Services UI in Nyxih (sample online/AFK/offline sellers, Available now filter,
-  post form, request/incoming popup, Accept/Invite buttons, review prompt/counts).
+- **Done locally (no Cloudflare account):** D1 migration, domain validation,
+  Worker-compatible API, local Node SQLite server, admin routes, and tests in
+  [`services/`](../services/README.md) (6 integration tests covering auth,
+  categories, presence/board, request lifecycle, completion/reviews,
+  expiry/cooldown, reports/admin/bans). Category tree is the user's:
+  Carries (Boss/Trial/Leveling/Map/Challenges/Other), Crafting services, Bulk
+  exchange.
+- **Next:** mock Services UI in Nyxih (online/AFK/offline sellers, Available now,
+  post form, incoming-request popup, Accept/Invite buttons, completion/review
+  prompt) against `services/dev-server.mjs`; then game integration.
 
 ### Phase 1 — v1 launch
 
@@ -475,18 +525,19 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 ### Phase 2 — later
 
-- Verified GGG OAuth if registration reopens; crafting/collateral with
-  safeguards; heavier moderation/dispute tooling once usage shows what's
-  needed; seller replies to reviews; open endorsements; images (R2 + moderation)
-  only if worth the risk; WebSocket presence via Durable Object if load
-  warrants.
+- Verified GGG OAuth if registration reopens; heavier moderation/dispute
+  tooling once usage shows what's needed; seller replies to reviews; open
+  endorsements; images (R2 + moderation) only if worth the risk; WebSocket
+  presence via Durable Object if load warrants.
 
-### Open decisions before Phase 1 code
+### Open decisions before UI/game integration
 
 1. **Identity:** accept "linked via trade login" for now, with PoE 2 sellers
    confirming their IGN/character once? (Recommended; OAuth is closed.)
-2. **Categories:** launch without crafting/collateral and without any
-   botting/account-sharing services? (Recommended.)
+2. **Category guardrails:** use the tree above; leveling carry = group play
+   only; crafting services = in-game trades/collateral only, never account
+   access; report/ban account sharing, piloting, RMT and bots. Confirm these
+   safety definitions.
 3. **Board entry:** browse read-only without posting; posting/heartbeat requires
    the linked identity. Browsing requires no login.
 4. **Accept button:** mark accepted + send one prewritten reply whisper on the

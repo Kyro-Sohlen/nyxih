@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased — Services Phase 0 backend
+
+- Added a local, zero-dependency Services backend under `services/` (Cloudflare
+  Workers + D1 compatible): `migrations/0001_init.sql`, `src/domain.js`,
+  `src/app.js`, Worker entry and a local Node SQLite server (`dev-server.mjs` /
+  `npm run services:dev`). Full design: `docs/SERVICES.md`; runbook:
+  `services/README.md`.
+- Category tree locked to the user's list: **Carries** (Boss carry, Trial carry,
+  Leveling carry, Map carry, Challenges, Other), **Crafting services**, **Bulk
+  exchange**, with per-subtype structured `details` validation and plain-text /
+  no-link / no-HTML limits.
+- Guardrails: leveling carry = party/group XP play only; crafting = in-game
+  trades/collateral only, never account access; account sharing/piloting/RMT/
+  botting disallowed; report/ban tools included.
+- Implemented: service-token auth + local trade-login link payload, presence
+  heartbeat/TTL and computed online/AFK/available, cached board with filters,
+  listings CRUD/bump/delete, request codes + one-action Accept/Invite reply
+  templates + Done/buyer-complete, request-bound 👍/👎 + optional ≤200-char
+  reviews (one per completed request, 24h edit/delete), reports and admin
+  moderation/ban routes.
+- Verified locally: 6 services integration tests (Node SQLite D1 adapter) plus
+  local HTTP smoke (`/health`, `/meta`); full matrix **262/262**, overlay audit
+  **91** checks. Not deployed; no Cloudflare changes, no app version bump.
+- Next: mock Services UI in Nyxih, trade-login → service-token bridge,
+  heartbeat, Client.txt whisper watcher, one-action whisper/invite sending,
+  incoming-request popup, then deploy to `services.nyxih.com` and two-account
+  in-game test.
+
 ## 0.103.0 - 2026-12-15 - Trade Search working feedback
 
 - **Problem:** pressing Trade Search's Search while the website/API was slow
@@ -2905,7 +2933,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

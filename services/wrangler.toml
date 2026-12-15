@@ -1,0 +1,21 @@
+name = "nyxih-services"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+# Free Cloudflare plan: Workers + D1 + Cron. No paid add-ons are required.
+# The database id is filled in after creating the D1 database in the dashboard
+# (or `wrangler d1 create nyxih-services`). Never commit API tokens/secrets.
+[[d1_databases]]
+binding = "DB"
+database_name = "nyxih-services"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Deploy the Worker on the existing nyxih.com zone (free custom domain):
+# routes = [
+#   { pattern = "services.nyxih.com", custom_domain = true }
+# ]
+
+# Secrets (set with `wrangler secret put ADMIN_TOKEN`) are not stored here:
+# ADMIN_TOKEN protects /admin/* moderation routes.

@@ -9,6 +9,7 @@ dist-*/
 test/.cache/
 
 .tools/
+services/.local/
 data/poe1/game/
 data/poe2/game/
 data/poe2/pob/
