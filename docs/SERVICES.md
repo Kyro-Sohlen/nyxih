@@ -19,10 +19,21 @@ escrow, chat, account access, or real-money trading.
   field for the account.
   ([authorization](https://www.pathofexile.com/developer/docs/authorization),
   [reference](https://www.pathofexile.com/developer/docs/reference))
-- Do **not** reverse-engineer or add undocumented GGG endpoints, and do not
-  auto-send game input. GGG's third-party policy requires public OAuth clients
-  for independent executables that use its APIs, and treats automated input
-  beyond manual single-action macros as a violation.
+- **User-clicked macros are allowed, with limits.** GGG's policy: macros must be
+  manually invoked by the user; each invocation has one set function and may
+  perform **one action** that interacts with the game (sending a single chat
+  message or command counts as one action). Automated invocations — timers,
+  reacting to file changes, reading the screen — are not allowed. Therefore:
+  - one click may send **one** whisper or **one** `/invite` command;
+  - no auto-accept, auto-invite, auto-reply, retries, or chained actions
+    (Accept + Invite in one click is two actions);
+  - reading Client.txt to **display** an incoming request is passive; it must
+    never itself trigger game input;
+  - keep Copy as the fallback for every direct action, and only send when the
+    user explicitly clicks.
+  Independent executables using GGG APIs must use a public OAuth client;
+  Services itself does not call GGG APIs. See
+  [GGG API policies](https://www.pathofexile.com/developer/docs/index).
 - Our current trade login is a local website session: PoE 1 `/api/profile`
   gives the account name; the PoE 2 new-site login currently exposes only the
   session cookie. We will use that only to **link** the seller locally; we will
@@ -95,6 +106,10 @@ Game-aware fields (PoE 1 and PoE 2 differ). Common columns: game, league,
 region (`EU`, `NA`, `ASIA`, `OCE`, `OTHER`), price + in-game currency, contact,
 availability, expiry, `details_json` validated per kind.
 
+Categories are **admin-defined templates** (`kind` + field schema). Players
+create listings inside them; there are no user-created categories in v1. New
+categories are added after the rules/fields are agreed.
+
 ### v1 (safe categories)
 
 - **Boss carries / pinnacle encounters**
@@ -132,14 +147,28 @@ availability, expiry, `details_json` validated per kind.
 
 - **No account age or challenge verification** is available right now. Show
   only what we actually have: linked account/character, game, league, level,
-  region, current presence, listing history, and self-reported vouches.
-- **Vouch prompt:** after the buyer clicks **Copy whisper** (and the server
-  records a contact event), show a small local prompt later (5–10 min, or next
-  time they open Services): "Did your service with @Seller go smoothly?
-  Yes / Skip". One vouch per buyer account per listing, and one per buyer per
-  seller per 24 h. Only buyers with a recorded whisper click are eligible.
-  Label the count **self-reported**; no star ratings or free-text reviews in
-  v1. It is not proof and can still be farmed; it is a weak signal only.
+  region, current presence, listing history, request history, and
+  **request-bound votes**.
+- **Votes are tied to requests, not open to everyone.** A buyer can vote only
+  after a real Nyxih request to that seller reached accepted/invited (or
+  completed). This stops drive-by up/down votes, random review bombing and
+  fake accounts with no interaction. Rules:
+  - one vote per request (+1 / −1), buyer → seller in v1;
+  - no self-votes; buyer and seller must be different linked accounts;
+  - vote window ~24 h after the request becomes accepted/invited; closed
+    requests can no longer be voted on;
+  - show raw counts and positive percentage, e.g. `👍 12 · 👎 1`, plus the
+    number of Nyxih requests that reached accepted/invited;
+  - no free-text reviews or star ratings in v1 (moderation cost); report
+    abusive/scam behaviour separately;
+  - mods can nullify a vote/account; vote rows are kept against the request for
+    audit.
+  Votes are still **self-reported** and can be farmed with alt accounts; they
+  are a useful signal, not proof. If we later want open "endorsements" or
+  seller→buyer ratings, add them as separate, clearly labelled signals.
+- **Vote prompt:** once a request is accepted/invited, wait ~10 min (or next
+  time the buyer opens Services) and show a small local prompt: "How was your
+  service with @Seller?" 👍 / 👎 / Skip. Remember Skip; never nag.
 - **Reports** on listings and sellers; report reasons; mod queue; hide/remove,
   warn, suspend, ban. Repeated fake reports are rate-limited.
 - **Disclaimer** in the Services tab and on posts: Nyxih is a listing board,
@@ -148,7 +177,75 @@ availability, expiry, `details_json` validated per kind.
 - Start conservative: new accounts/categories can require mod approval until
   the rules settle.
 
-## 6. Data model (D1 / SQLite sketch)
+## 6. Requests, whisper detection and one-click actions
+
+The request loop is the core differentiator: the buyer clicks **Request**,
+Nyxih sends one preformatted whisper, the seller's Nyxih recognises it and
+shows an incoming request with **Accept / Invite** buttons. Nothing happens
+automatically in the game.
+
+### Flow
+
+1. **Buyer clicks Request** on an available listing. Nyxih calls
+   `POST /listings/:id/request`. The server checks buyer/seller are in game and
+   linked, not self, rate limits, one pending request per buyer/listing; it
+   creates an unguessable code (e.g. `NX-7K3F2A`) and returns the whisper text
+   plus the seller's current character. **Copy whisper** is always available as
+   a fallback.
+2. **Buyer's Nyxih sends one whisper** as a single game action on that click:
+   `/w SellerCharacter Nyxih request #NX-7K3F2A: <short listing summary>`.
+   No retries or timers; if direct send fails, fall back to clipboard and let
+   the user paste. Requests are only offered for sellers with a fresh in-game
+   heartbeat and a current character.
+3. **Seller's Nyxih tails Client.txt.** Observed locally in PoE 1: incoming
+   `@From <character>: <message>`, outgoing `@To <character>: <message>`;
+   global/local use `$`/`#` and are ignored. Verify the same whisper lines in
+   PoE 2 (expected to match; test both clients). A whisper containing
+   `Nyxih request #<code>` from the expected buyer character triggers
+   `GET /requests/:code`. Detection is passive: it shows UI and sends nothing.
+4. **Incoming request popup** (seller side): buyer character, class/level (if
+   shared), listing/service, price, short message, code, and buttons:
+   - **Accept** — marks accepted; on that same user click, optionally sends one
+     prewritten reply whisper (`/w Buyer Nyxih #NX-7K3F2A accepted — invite
+     coming`) so the buyer sees confirmation in game. One game action.
+   - **Invite** — on a separate click, sends exactly one
+     `/invite BuyerCharacter` command. The buyer accepts the in-game party
+     invite manually.
+   - **Decline** — marks declined; no game input (optional Copy reply).
+   - **Dismiss / Copy** — no game input.
+   No Accept+Invite combo, no auto-invite, no auto-accept. The seller must
+   click each action.
+5. **Buyer's Nyxih** recognises the seller's reply whisper (matching code)
+   and/or polls the active request; it shows **Accepted — party invite coming**
+   or **Invited**. The buyer accepts the in-game invite manually; no auto-join.
+6. Request states: `pending → whispered → seen → accepted → invited →
+   completed` (or `declined`, `cancelled`, `expired`). Pending expires in ~5
+   min; accepted/invited expires in ~30 min; either side can mark complete;
+   auto-close after a couple of hours. Votes open once accepted/invited.
+
+### Wire format and safety
+
+- The template is readable even without Nyxih, e.g.
+  `Nyxih request #NX-7K3F2A: T16 boss carry — 80c`; the code is the only magic
+  part. Seller replies include the same code and `accepted` / `declined`.
+- Codes are server-issued, single-use, unguessable and expiring. Validate the
+  whisper sender character against the request's buyer character, and the
+  seller's token/character; ignore arbitrary whispers, global/local/guild chat
+  and outgoing `@To` lines.
+- One active request per buyer/listing; create cooldown; request/send limits;
+  no requests to offline or AFK sellers; no automatic retry on send failure.
+- Fallback if a Client.txt format differs or a whisper is missed: while online
+  and Services is enabled, the seller's Nyxih can poll
+  `GET /requests/incoming` (e.g. 5 s) and show pending requests. This only
+  updates UI and never sends game input. The whisper remains the primary
+  instant signal.
+- If the seller changes character or leaves the game, pending requests expire;
+  the buyer can retry with one click later. No background spam.
+- No chat history: requests store structured fields, status, code, character
+  names and the generated listing summary. Arbitrary buyer text is not stored
+  in v1; an optional capped note can be added later.
+
+## 7. Data model (D1 / SQLite sketch)
 
 All times are Unix seconds. Text is plain text, stripped and length-capped
 server-side. No images, chat, payments, PoE tokens, or IP history stored.
@@ -187,19 +284,29 @@ presence (                             -- one row per user, overwritten; no hist
   updated_at INTEGER NOT NULL, expires_at INTEGER NOT NULL
 );
 
-contacts (                             -- whisper-copy events, enables vouch
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  buyer_user_id TEXT NOT NULL, listing_id TEXT NOT NULL, seller_user_id TEXT NOT NULL,
-  created_at INTEGER NOT NULL
-);
-CREATE INDEX contacts_buyer ON contacts(buyer_user_id, listing_id, created_at);
-
-vouches (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+requests (                             -- one service request per buyer/listing
+  id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE,
   buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL,
-  listing_id TEXT, created_at INTEGER NOT NULL,
-  UNIQUE (buyer_user_id, listing_id)
+  listing_id TEXT NOT NULL,
+  buyer_character TEXT NOT NULL, seller_character TEXT NOT NULL,
+  game TEXT, league TEXT, summary TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending', -- pending|seen|accepted|invited|declined|cancelled|completed|expired
+  created_at INTEGER NOT NULL, whispered_at INTEGER, seen_at INTEGER,
+  accepted_at INTEGER, invited_at INTEGER, completed_at INTEGER,
+  closed_at INTEGER, expires_at INTEGER NOT NULL
 );
+CREATE INDEX requests_buyer ON requests(buyer_user_id, created_at);
+CREATE INDEX requests_seller ON requests(seller_user_id, status, created_at);
+
+votes (                                -- buyer→seller, one per request
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  request_id TEXT NOT NULL UNIQUE REFERENCES requests(id) ON DELETE CASCADE,
+  buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL, listing_id TEXT,
+  value INTEGER NOT NULL CHECK (value IN (-1, 1)),
+  created_at INTEGER NOT NULL,
+  removed_at INTEGER, removed_by TEXT, remove_reason TEXT
+);
+CREATE INDEX votes_seller ON votes(seller_user_id, removed_at, created_at);
 
 reports (
   id INTEGER PRIMARY KEY AUTOINCREMENT, listing_id TEXT, reporter_user_id TEXT,
@@ -222,14 +329,16 @@ Notes:
   period (e.g. 7 days).
 - Listings: default expiry 48 h; seller can refresh/bump (rate-limited);
   archived/removed rows purged after 7–30 days. Reports kept ~90 days; mod
-  actions ~180 days. Account deletion removes listings, presence, contacts,
-  vouches; reports are anonymized.
-- Vouch count is computed with an indexed query; no denormalized counters to
-  keep in sync.
+  actions ~180 days. Closed requests kept ~90–180 days for vote/audit integrity;
+  pending/expired requests purged after ~7 days. Account deletion removes
+  listings, presence, requests and votes (or anonymizes them); reports are
+  anonymized.
+- Vote counts and positive percentage are computed with indexed queries; no
+  denormalized counters to keep in sync.
 - D1 Time Travel + a periodic export for backups (no R2/image billing needed
   for v1).
 
-## 7. API surface (Worker, `/v1`)
+## 8. API surface (Worker, `/v1`)
 
 All JSON, bearer service token except public board read. Renderer never calls
 this directly; the main process does, so no secrets/CSP surface is added to the
@@ -244,13 +353,24 @@ window.
   inGame, afk, afkSince, accepting}`; server sets timestamps/TTL; returns
   `{now, ttl, banned}`. Also `POST /presence/offline` for final event.
 - `GET /board?game=&league=&kind=&available=1&region=&q=&cursor=` — returns
-  open listings + computed presence + usable vouch count; default
+  open listings + computed presence + vote summary/request counts; default
   `available=1`; short edge cache (10–15 s).
 - `POST /listings` (max 5 active per account), `PATCH /listings/:id`,
   `DELETE /listings/:id`, `POST /listings/:id/bump`.
-- `POST /listings/:id/contact` — buyer clicked whisper copy (for vouch
-  eligibility; no message content).
-- `POST /listings/:id/vouch` — buyer vouch after a contact event; limits above.
+- `POST /listings/:id/request` — create a request + code + whisper text;
+  validates buyer/seller presence, one pending request per buyer/listing, rate
+  limits. The buyer client sends the single whisper (or copies it).
+- `GET /requests/:code` — seller client validates an incoming whisper code and
+  gets request details; marks `seen` via `POST /requests/:id/seen`.
+- `GET /requests/active` — buyer/seller active request list for polling; seller
+  incoming-request fallback if log detection misses a whisper.
+- `POST /requests/:id/accept|decline|invite|complete|cancel` — state
+  transitions; validates the acting side. The **client** performs at most one
+  game action on the matching click (`Accept` reply whisper, `Invite` `/invite`);
+  the server never triggers game input.
+- `POST /requests/:id/vote` — buyer vote `{value: 1 | -1}`; only after
+  accepted/invited/completed, once per request, vote window enforced; no
+  self-votes; returns updated summary.
 - `POST /reports` — listing/user report.
 - Admin routes under a separate secret/Cloudflare Access-protected path (queue,
   hide, pause, ban); report alerts to a Discord webhook.
@@ -261,13 +381,16 @@ Validation/limits:
 - Title ≤ 80, description ≤ 500, preview/details caps; reject HTML, URLs and
   unknown fields; strip/escape on render.
 - One active listing per user per **kind** (or at most 5 total), create/edit
-  rate limits, post cooldown, report/vouch limits; per-token and per-IP limits.
-- Polling only while Services tab is open (20–30 s, plus manual refresh);
-  heartbeat only while accepting/online. No WebSockets in v1.
+  rate limits, post cooldown, report limits; per-token and per-IP limits; one
+  pending request per buyer/listing and a request cooldown.
+- Board polling only while Services tab is open (20–30 s, plus manual refresh).
+  Active requests / incoming-request fallback poll every ~5 s only while in
+  game and Services is enabled. Heartbeat only while accepting/online. No
+  WebSockets in v1.
 - Graceful failure: if the Worker returns an error, the Services tab shows
   offline/retry; the rest of Nyxih works unchanged.
 
-## 8. Free hosting on the existing Cloudflare account
+## 9. Free hosting on the existing Cloudflare account
 
 Use the existing Cloudflare account + `nyxih.com`; **no paid plan, no card**:
 
@@ -298,7 +421,7 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
   deployment later uses the existing account. Never commit Cloudflare tokens
   or OAuth secrets.
 
-## 9. Moderation and bans
+## 10. Moderation and bans
 
 - Report reasons: scam/not delivered, banned service (account sharing, RMT,
   botting), abusive, spam, fake listing, other.
@@ -309,19 +432,20 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
   secret-protected page or Worker route. No full-time moderation is automated;
   reports and disputes still need a human eventually.
 
-## 10. Phases and open decisions
+## 11. Phases and open decisions
 
 ### Phase 0 — this draft + local prototype
 
 - Spec, D1 schema/migrations, Worker skeleton + tests using local D1, mock
   Services UI in Nyxih (sample online/AFK/offline sellers, Available now filter,
-  post form, whisper copy).
+  post form, request/incoming popup, Accept/Invite buttons, vote counts).
 
 ### Phase 1 — v1 launch
 
 - Trade-login linking, listings CRUD, heartbeat/presence, Available now,
-  whisper copy, reports/admin, expiry, categories above, vouch prompt (or defer
-  vouches if mod load is high), `services.nyxih.com` on the free plan.
+  request + whisper detection + one-action Accept/Invite, request-bound votes,
+  reports/admin, expiry, categories above, `services.nyxih.com` on the free
+  plan. Copy fallback is always present.
 
 ### Phase 2 — later
 
@@ -337,8 +461,13 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
    botting/account-sharing services? (Recommended.)
 3. **Board entry:** browse read-only without posting; posting/heartbeat requires
    the linked identity. Browsing requires no login.
-4. **Vouches:** enable the self-reported prompt in v1, or wait until after the
-   first mod tools/community? (Recommended: include it, clearly labelled.)
-5. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
+4. **Accept button:** mark accepted + send one prewritten reply whisper on the
+   same click, with **Invite** as a separate click? (Recommended; one game
+   action per click. State-only Accept is the alternative.)
+5. **Votes:** request-bound buyer→seller 👍/👎 in v1, one per request, no free
+   text/open voting? (Recommended; open votes are too easy to game.)
+6. **Request code flow:** direct one-click whisper + Client.txt detection, with
+   copy fallback and incoming-request polling as a safety net? (Recommended.)
+7. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
