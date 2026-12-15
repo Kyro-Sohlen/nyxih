@@ -74,7 +74,24 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.103.5 (`5caa4e7`, tag `v0.103.5`, workflow 49637491116,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.5). Auto-update
+  0.103.4 → 0.103.5 verified on first launch (~25 s).
+- Installed package verified: `markDirtyLight`, live `[data-min]`/`[data-max]`
+  updates, `Searching…` label, `LISTING_DEFAULT = 10`, `listingEntryCache`,
+  partial-missing-id fetch path, no `CHAOS_RATE_WAIT_MS`, parallel
+  icons/extras, and the rebuilt overlay bundle all present. Installed offline
+  check: `clampListingLimit(undefined) === 10`; two calls with different query
+  ids reused entry-cache payloads with one fake fetch request (`cached: true`).
+- Installed app left running (8 processes) with PoE2 / Automatic / Conquerors,
+  guideOn true, clean mini, window 24,540 (420×780), live popup 1581,8,
+  sound+popup true. Lens/Helper positions after the relaunch: 16,668 / 12,306
+  (both on the primary display; Companion 24,540). The installed app had to be
+  started via Explorer after repeated direct launches from the automation shell
+  were exited immediately by the environment; the 0.103.5 binary itself started
+  and registered hotkeys normally (launch logs at 20:29:54Z).
+- Rate-limit state file was not polluted by the controlled live check (the
+  script used a temporary state file); cooldowns returned to 0/0/0 afterwards.
 
 ## 0.103.4 - 2026-12-15 - Services round 2: readable UI, Send request, auto AFK/spots, item icons
 
