@@ -41,6 +41,15 @@
   dismissed; Price Check import showed `Opening search in Nyxih Trade…` and
   delivered 10/330 results.
 - Full matrix 256 tests, audit 91 checks, smoke green (`searchFeedbackOk`).
+  Released as 0.103.0 (`a40cb65`, tag `v0.103.0`, workflow 49592875625,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.0). Installed
+  0.102.0 → 0.103.0 auto-updated on the retry launch (the first launch right
+  after publish again did not pick the release up within 70 s; relaunch updated
+  by ~35 s). Packaged 0.103.0 search feedback re-verified under a debug port
+  (strip/button/loading card/spinner animation, then clean idle restore).
+  Installed 0.103.0 left running; state restored (PoE2 / Automatic /
+  Conquerors, guideOn true, clean timers/runs, icon 46,368, Helper 12,120,
+  window 24,540, livePopup 1581,8, sound+popup true).
 
 ## 0.102.0 - 2026-12-15 - centered banner, rebuilt Stopwatch, no map auto-start
 
@@ -2896,7 +2905,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
