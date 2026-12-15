@@ -890,7 +890,7 @@ function rectsOverlap(a, b, pad = 0) {
  * other: when the guide overlaps the lens, move the lens to the nearest free
  * edge (and keep the i toggle out of the guide too).
  */
-function resolveLensGuideOverlapInner() {
+function resolveLensGuideOverlapInner({ allowMoveLens = true } = {}) {
   if (!iconWindow || iconWindow.isDestroyed() || !iconWindow.isVisible()) return;
   if (!tasksWindow || tasksWindow.isDestroyed() || !tasksWindow.isVisible()) {
     placeGuideToggle();
@@ -899,6 +899,14 @@ function resolveLensGuideOverlapInner() {
   const guide = tasksWindow.getBounds();
   const icon = iconWindow.getBounds();
   if (!rectsOverlap(icon, guide, 6)) {
+    placeGuideToggle();
+    return;
+  }
+  // While the user is actively dragging the lens, never yank it away from the
+  // cursor because it crossed the Helper: let the drag track the pointer and
+  // settle on release. Moving it mid-drag looked like the lens was lagging or
+  // fighting the mouse.
+  if (!allowMoveLens) {
     placeGuideToggle();
     return;
   }
@@ -949,11 +957,11 @@ function resolveLensGuideOverlapInner() {
 }
 
 let resolvingLensOverlap = false;
-function resolveLensGuideOverlap() {
+function resolveLensGuideOverlap(options = {}) {
   if (resolvingLensOverlap) return;
   resolvingLensOverlap = true;
   try {
-    resolveLensGuideOverlapInner();
+    resolveLensGuideOverlapInner(options);
   } finally {
     resolvingLensOverlap = false;
   }
@@ -1676,7 +1684,10 @@ function moveIcon(position) {
   const nextX = Math.max(area.x, Math.min(x, area.x + area.width - ICON_SIZE));
   const nextY = Math.max(area.y, Math.min(y, area.y + area.height - ICON_SIZE));
   iconWindow.setPosition(nextX, nextY);
-  resolveLensGuideOverlap();
+  // Keep the i toggle with the lens, but do not push the lens away from the
+  // Helper while a drag is in progress.
+  const dragging = Boolean(lensDrag || iconDomDrag || surfaceDrag);
+  resolveLensGuideOverlap({ allowMoveLens: !dragging });
 }
 
 function toggleCompanion() {
@@ -2715,11 +2726,13 @@ function startCursorPoll() {
       overlay.isLeftButtonDown().then((down) => {
         if (down) return;
         const lensClick = lensDrag && !lensDrag.moved;
+        const lensMoved = Boolean(lensDrag && lensDrag.moved);
         const guideClick = guideTogglePress;
         lensDrag = null;
         surfaceDrag = null;
         guideTogglePress = false;
         if (lensClick) toggleCompanion();
+        if (lensMoved) resolveLensGuideOverlap();
         // In the default native-window mode the i button's own DOM click owns
         // the toggle; only the one-DOM experiment needs the global hook here.
         if (guideClick && overlayHostEnabled) toggleMiniGuide();
@@ -2886,6 +2899,10 @@ async function start() {
     if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor) && lensInputAllowed()) {
       writeHotkeyDebug({ event: 'lens-down', cursor, attached: overlay.isAttached() });
       const [winX, winY] = iconWindow.getPosition();
+      // The global hook is the reliable owner. If the DOM fallback already
+      // started for this press, take over (and ignore its later moves) rather
+      // than running two drag loops or blocking a real drag on stale DOM state.
+      iconDomDrag = null;
       lensDrag = {
         startX: cursor.x,
         startY: cursor.y,
@@ -3057,6 +3074,7 @@ async function start() {
       overlay.setShapeSuppressed(false);
       if (wasMoved) {
         lensDrag = null;
+        resolveLensGuideOverlap();
         return;
       }
     }
@@ -3074,6 +3092,7 @@ async function start() {
     lensDrag = null;
     writeHotkeyDebug({ event: 'lens-up', moved });
     if (!moved) toggleCompanion();
+    else resolveLensGuideOverlap();
   });
 
   registerIpc({
@@ -3097,15 +3116,23 @@ async function start() {
       const x = Number(payload.x);
       const y = Number(payload.y);
       if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-      if (payload.phase === 'start' || !iconDomDrag) {
+      if (payload.phase === 'start') {
+        // The global mouse hook already owns this gesture (normal in-game
+        // drag). Keep it: pointermove can be sparse while the window moves or
+        // the game holds the mouse, which made dragging follow the cursor
+        // slowly. DOM drag is only a fallback when the hook missed the press.
+        if (lensDrag) {
+          iconDomDrag = null;
+          return;
+        }
         const bounds = iconWindow.getBounds();
         iconDomDrag = { startX: x, startY: y, winX: bounds.x, winY: bounds.y };
-        // The DOM drag owns the gesture; stop the global-hook drag from moving
-        // the same window twice.
-        lensDrag = null;
+        return;
       }
+      if (!iconDomDrag) return;
       if (payload.phase === 'end') {
         iconDomDrag = null;
+        resolveLensGuideOverlap();
         return;
       }
       if (payload.phase !== 'move') return;

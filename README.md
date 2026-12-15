@@ -61,7 +61,13 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.5
+## Status: 0.99.6
+
+- **Smoother N lens dragging (0.99.6).** Once the game-aware mouse hook starts
+  a lens drag it now keeps ownership; the DOM pointer fallback only runs when
+  the hook missed the press. Overlap resolution no longer pushes the lens away
+  from the cursor while dragging across Nyxih Helper (the i toggle still
+  follows; the lens settles on release).
 
 - **Helper button + startup + multi-monitor (0.99.5).** The round **i** button
   under the lens now has a single click owner in the default native-window
@@ -269,7 +275,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

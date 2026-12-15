@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.99.5 (2026-12-15)
+**Status:** current as of 0.99.6 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -34,6 +34,9 @@
   independent of the Stopwatch and never hides because a timer is running.
 - The round **i** button under the lens toggles the Helper once per click; the
   Helper is hidden when off.
+- The **N** lens follows the cursor while dragged (the game-aware mouse hook
+  keeps the drag; the DOM fallback only takes over if the hook missed the
+  press) and is not pushed away by the Helper overlap check mid-drag.
 - **Stopwatch** is a separate Companion page: panel toggle, start-new timers,
   categories, saved timers, pause/resume/stop/save, and optional *Auto-start
   map runs*. Auto-start only fires for a positively identified map area while

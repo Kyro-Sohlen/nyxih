@@ -55,6 +55,15 @@ check(
   'placeOnDisplay adds area.x/area.y itself; fallbacks must return offsets or secondary windows land off-screen'
 );
 check(
+  'lens dragging has one owner and overlap resolution cannot yank it mid-drag',
+  main.includes("if (lensDrag) {") &&
+    main.includes('iconDomDrag = null;') &&
+    main.includes('allowMoveLens: !dragging') &&
+    main.includes('resolveLensGuideOverlap({ allowMoveLens: !dragging })') &&
+    read('test/lens-drag.test.mjs').includes('the global mouse hook keeps ownership of a lens drag once it starts'),
+  'the global hook must own in-game drags; DOM drag is a fallback, and the lens must follow the cursor across the Helper'
+);
+check(
   'trade search is not excluded from game ownership',
   !main.includes('win === searchWindow || win === tradeLoginWindow'),
   'trade search must not stay topmost over the desktop'

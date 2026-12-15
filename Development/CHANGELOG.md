@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.99.6 - 2026-12-15 - smoother N lens dragging
+
+- **DOM pointer drag no longer steals a global-hook lens drag.** The renderer's
+  pointer fallback sent `iconDrag start` and main cleared `lensDrag`, so
+  pointermove (which Chromium can throttle or lose while a window moves / the
+  game holds the mouse) became the only drag driver and the lens trailed the
+  cursor. `iconDrag start` now ignores the press when `lensDrag` already owns
+  it; if the DOM fallback started first, the global hook takes over on the
+  same press (clearing `iconDomDrag`) so there is never more than one move
+  loop. DOM drag remains the fallback when the hook missed the press.
+- **Overlap resolution cannot yank the lens mid-drag.** `moveIcon` now calls
+  `resolveLensGuideOverlap({ allowMoveLens: !dragging })`; while any drag is
+  active the Helper overlap check only repositions the i toggle, so the lens
+  follows the cursor across the Helper. Every release path (global hook,
+  cursor-poll fallback, DOM end, overlay surface drag) settles the overlap
+  once the drag ends.
+- **Tests:** 241/241, overlay audit 87/87, smoke green.
+
 ## 0.99.5 - 2026-12-15 - Helper i-button fix, faster startup, multi-monitor placement
 
 - **Helper i button toggled twice.** In the default native-window mode the
@@ -2687,8 +2705,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 
