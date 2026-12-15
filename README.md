@@ -39,11 +39,11 @@ Every window position is stored per user in `%APPDATA%\Nyxih\settings.json`.
 
 ## Updates
 
-Installed builds check the GitHub releases feed on startup. When a newer release exists,
-Nyxih downloads it in the background, shows a short **Updating Nyxih** window, then
-installs and relaunches itself; if there is no update, or the check/install fails, the
-current build starts normally. **Settings → Updates** also lets you check and install
-manually at any time.
+Installed builds check the GitHub releases feed on startup in the background, so the lens
+and hotkeys appear immediately. When a newer release exists, Nyxih downloads it, shows a
+short **Updating Nyxih** window, then installs and relaunches itself; if there is no
+update, or the check/install fails, the current build starts normally. **Settings →
+Updates** also lets you check and install manually at any time.
 
 ## Current architecture
 
@@ -61,7 +61,23 @@ manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.4
+## Status: 0.99.5
+
+- **Helper button + startup + multi-monitor (0.99.5).** The round **i** button
+  under the lens now has a single click owner in the default native-window
+  mode, so clicking it closes the Helper instead of toggling twice and
+  reloading it; toggling Nyxih Helper in Companion hides/shows it once. The
+  startup path no longer waits for the GitHub update check or clears renderer
+  styles on every launch (only once after a version change), price metadata
+  warms up sooner, and the price popup's ownership wait runs alongside its
+  first paint — the lens appears in roughly a second instead of 2–3 s on this
+  machine. Window fallbacks are now relative to the active screen, so
+  launching with the cursor on a left-side second monitor no longer places the
+  lens, Helper or Companion off-screen.
+- **Note:** after alt-tabbing back to the game, the **N** lens still requires
+  the game to be focused (one click in the game first). That focus gate is
+  deliberate; it is what prevents lens clicks from leaking to the desktop or
+  another app.
 
 - **Trade Search (0.99.4).** A full in-app market search for Path of Exile 1 and
   Path of Exile 2 with Path of Exile-style listing cards: item art drawn at its
@@ -253,7 +269,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

@@ -121,3 +121,21 @@ test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', (
   assert.match(stopwatch, /id="mini-runs-open"/);
   assert.doesNotMatch(stopwatch, /mini-guide-toggle|mini-click-through|companion-guide-content/);
 });
+
+test('the Helper i button has exactly one toggle owner in each window mode', () => {
+  const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  const guideToggle = fs.readFileSync(new URL('../src/renderer/js/guide-toggle.js', import.meta.url), 'utf8');
+  // Snapshot tells the renderer which mode it is in.
+  assert.match(main, /overlayHost: overlayHostEnabled/);
+  // Default native windows: the i button's DOM click toggles; the global hook
+  // must not toggle a second time.
+  assert.match(guideToggle, /if \(latest\.overlayHost\) return;/);
+  assert.match(main, /if \(guideClick && overlayHostEnabled\) toggleMiniGuide\(\);/);
+  assert.match(main, /if \(\(event\.button === 0 \|\| event\.button === 1\) && overlayHostEnabled\) toggleMiniGuide\(\);/);
+  assert.doesNotMatch(main, /if \(guideClick\) toggleMiniGuide\(\);/);
+  // The first visible Helper frame is forced after a hide so it cannot flash empty.
+  assert.match(main, /win\.webContents\.invalidate\(\)/);
+  // One-DOM experiment: the global hook owns the click, so the DOM handler
+  // backs off instead of toggling twice.
+  assert.match(guideToggle, /window\.nyxih\.miniCommand\(\{ action: 'guide', value: !latest\.mini\.guideOn \}\);/);
+});

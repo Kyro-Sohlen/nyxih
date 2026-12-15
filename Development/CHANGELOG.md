@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.99.5 - 2026-12-15 - Helper i-button fix, faster startup, multi-monitor placement
+
+- **Helper i button toggled twice.** In the default native-window mode the
+  button's DOM click toggled the guide AND the global mouse hook toggled it
+  again, so the Helper hid and immediately reappeared ("reloads instead of
+  closing", guide remained on). The renderer now owns the click in native
+  mode, and the global hook owns it only in the optional one-DOM overlay
+  experiment (`overlayHost` flag in the state snapshot). Real OS click verified
+  on the secondary monitor: one click -> `guideOn:false`, Helper hidden; next
+  click -> `guideOn:true`, Helper visible. Helper show now invalidates its
+  webContents before the first visible frame so a hidden transparent window
+  cannot flash an empty frame. Companion menu toggling traced at 8 ms: exactly
+  one hide on off, one show on on, no position/size/fit changes.
+- **Multi-monitor window placement fixed.** `placeOnDisplay` fallbacks already
+  included `area.x`/`area.y`, and `placeOnDisplay` added the work-area origin
+  again. With a secondary display left of primary (`x=-1920`) the icon ended
+  at -3824 (off-screen), Helper at -3828 and Companion at -3816. All fallbacks
+  are now offsets relative to the active work area and the placement math moved
+  to the pure, tested `window-placement.js`. Verified launching with the
+  cursor on the secondary monitor: icon -1904, Helper -1908, Companion -1904
+  (screenX includes DWM shadow), all on the secondary display.
+- **Startup latency (2.2 s -> ~1.0 s on this machine).** The lens, Helper and
+  hotkeys used to wait for `await autoUpdateOnStartup()` (GitHub check, up to
+  5 s) and an unconditional `session.clearCache()`. The update check now runs
+  in the background on every startup (splash/download/install/relaunch flow
+  unchanged), the renderer style cleanup runs only when the app version changes
+  (`renderer-cache-version` marker), price/search metadata warm-up starts at
+  600 ms instead of 2500 ms, and `ensureNativeOwnership` now runs in parallel
+  with the price popup's first paint. Measured packaged launch to first visible
+  window: 2194 ms -> 1085 ms (first launch) / 1004 ms (warm launch); price
+  warm-up completed ~520 ms after it started (~1.3 s after launch).
+- **N lens after alt-tab: deliberately unchanged.** After returning to the game
+  the lens still needs the game to be recognised as focused (GameWatch polls
+  every 800 ms and `lensInputAllowed()` requires game focus or a focused Nyxih
+  window). A "fix" would require reliable foreground hit-testing; allowing
+  clicks while another app covers the lens can toggle Nyxih through that app.
+  One click in the game first remains the safe trade-off; documented in the
+  0.99.5 release notes.
+- **Tests:** 239/239, overlay audit 86/86, smoke green; real-OS click and
+  multi-monitor placement verified on the installed build.
+
 ## 0.99.4 - 2026-12-15 - Trade Search, pseudo/exact-base price checks, automatic updates
 
 - **New Trade Search window.** A full in-app market search for Path of Exile 1
@@ -2646,7 +2687,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

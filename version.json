@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.99.4",
+  "latestAppVersion": "0.99.5",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.99.4 — Trade Search with Path of Exile-style listings, smarter price checks (pseudo total Elemental Resistance, Exact base checkbox, desecrated modifiers matching normal stats), sharp natural-size item art, a fixed Trade Search maximize toggle and automatic startup updates. Includes Companion/Helper/Stopwatch cleanup and PoE2 guide corrections from 0.99.2–0.99.3.",
+  "notes": "Nyxih 0.99.5 — faster startup (the lens and hotkeys no longer wait for the update check), the Helper i button now closes with one click, cleaner Helper off/on toggling, and corrected second-monitor window placement. Includes all 0.99.4 Trade Search and price-check features.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

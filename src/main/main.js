@@ -338,6 +338,7 @@ function snapshot() {
     hotkeyFailures,
     inputAvailable: inputAvailable(),
     mini: mini.state(),
+    overlayHost: overlayHostEnabled,
     platform: process.platform,
     poe2Matrix: POE2_MATRIX,
     gameWatch: {
@@ -1477,6 +1478,13 @@ function showTasks() {
   // Already pinned: only refresh the content. Re-revealing/reactivating on
   // every focus blip made the guide look like it reloaded when clicking away.
   if (win.isVisible()) return;
+  // Force a fresh frame before the first visible show; a hidden transparent
+  // window can otherwise present an empty frame for a moment (a flash).
+  try {
+    win.webContents.invalidate();
+  } catch {
+    /* paint invalidation is best effort */
+  }
   revealWindow(win, { focus: false });
   overlay.reactivate();
 }
@@ -1831,6 +1839,12 @@ async function openPriceCheck(options = {}) {
   // A visible popup still shows the previous item until the renderer paints the
   // new one. It was hidden at the top of the hotkey; handing over the new item
   // now keeps the copy/search path unblocked.
+  // Ownership and the first paint are independent waits; run them together so
+  // the popup is not held back by another ~250 ms after painting finishes.
+  const ownershipReady = Promise.race([
+    ensureNativeOwnership(win),
+    new Promise((resolve) => setTimeout(resolve, 250))
+  ]);
   win.webContents.send('nyxih:price-begin', {
     itemText,
     copyFailed: copyFailed || (fromScreen && !itemText),
@@ -1838,7 +1852,7 @@ async function openPriceCheck(options = {}) {
     fromScreen
   });
   writeHotkeyDebug({ event: 'begin-sent', itemChars: itemText ? itemText.length : 0, copyFailed });
-  await painted;
+  await Promise.all([painted, ownershipReady]);
   // Make sure the native owner is applied (and taskbar suppressed) before the
   // first visible frame; otherwise Windows can flash a taskbar entry for a frame.
   try {
@@ -1846,10 +1860,6 @@ async function openPriceCheck(options = {}) {
   } catch {
     /* closing */
   }
-  await Promise.race([
-    ensureNativeOwnership(win),
-    new Promise((resolve) => setTimeout(resolve, 250))
-  ]);
   // Awakened/EE2 price widget opens inactive; the track area activates it when
   // the pointer enters. Taking focus here causes the game/overlay flicker.
   revealWindow(win, { focus: false });
@@ -2710,7 +2720,9 @@ function startCursorPoll() {
         surfaceDrag = null;
         guideTogglePress = false;
         if (lensClick) toggleCompanion();
-        if (guideClick) toggleMiniGuide();
+        // In the default native-window mode the i button's own DOM click owns
+        // the toggle; only the one-DOM experiment needs the global hook here.
+        if (guideClick && overlayHostEnabled) toggleMiniGuide();
         overlay.setShapeSuppressed(false);
       }).catch(() => {});
     }
@@ -2791,19 +2803,31 @@ async function start() {
   registerIconProtocol();
   // One DOM host must exist before the game title is available.
   overlayHostEnabled = initOverlay(PRELOAD);
-  // Electron keeps file:// CSS/JS in its disk cache across updates. A new
-  // installer can then show the previous build's styles until the cache is
-  // manually cleared. Start each run with a clean renderer cache.
+  // Electron keeps file:// CSS/JS in its disk cache across updates. Clear it
+  // once after the app version changes, not on every launch: an unconditional
+  // clearCache() delayed the lens/hotkeys by a noticeable chunk of startup.
   try {
-    await session.defaultSession.clearCache();
+    const cacheMarker = path.join(app.getPath('userData'), 'renderer-cache-version');
+    let cachedVersion = '';
+    try {
+      cachedVersion = fs.readFileSync(cacheMarker, 'utf8').trim();
+    } catch {
+      /* first run */
+    }
+    if (cachedVersion !== app.getVersion()) {
+      await session.defaultSession.clearCache();
+      fs.writeFileSync(cacheMarker, app.getVersion(), 'utf8');
+    }
   } catch {
     /* cache cleanup is best effort */
   }
   Menu.setApplicationMenu(null);
   initUpdater();
-  // Automatic update on startup: if a newer build exists, download it behind a
-  // small "Updating Nyxih" window and relaunch before the app UI is created.
-  await autoUpdateOnStartup();
+  // Automatic update on startup runs in the background. A slow GitHub response
+  // (or the 5 s check timeout) must never delay the lens, Helper or hotkeys;
+  // if a newer build exists the "Updating Nyxih" window still appears, downloads
+  // and installs exactly as before.
+  void autoUpdateOnStartup();
   warmFocus();
 
   // Parse the 2 MB stat index and item catalog once, off the hotkey path. The
@@ -3041,7 +3065,7 @@ async function start() {
     if (event.button === 0 || event.button === 1) overlay.endDomDrag();
     if (guideTogglePress) {
       guideTogglePress = false;
-      if (event.button === 0 || event.button === 1) toggleMiniGuide();
+      if ((event.button === 0 || event.button === 1) && overlayHostEnabled) toggleMiniGuide();
       return;
     }
     if (!lensDrag) return;
@@ -3359,7 +3383,9 @@ async function start() {
   ensureLensPlacementMigration();
   ensureIconWindow();
   ensureGuideToggleWindow();
-  schedulePriceWarmup(2500);
+  // Start the metadata/league warm-up soon after the first paint so a price
+  // check or Trade Search opened shortly after launch does not wait for it.
+  schedulePriceWarmup(600);
   if (gameRunning) {
     placeGuideToggle();
     if (iconWindow.isVisible()) showGuideToggle();

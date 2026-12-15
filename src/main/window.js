@@ -15,6 +15,7 @@
 const { BrowserWindow, screen } = require('electron');
 const path = require('node:path');
 const { disableWindowAnimations } = require('./dwm');
+const { placeWindow } = require('./window-placement');
 const overlay = require('./overlay');
 
 let overlayEnabled = false;
@@ -85,29 +86,19 @@ function webPreferences(preloadPath) {
  */
 function placeOnDisplay({ x, y, width, height, fallback }) {
   const cursorDisplay = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
-  if (!Number.isFinite(x) || !Number.isFinite(y)) {
-    const { workArea } = cursorDisplay;
-    return {
-      x: Math.round(workArea.x + (fallback ? fallback(workArea).x : 24)),
-      y: Math.round(workArea.y + (fallback ? fallback(workArea).y : 48))
-    };
-  }
-
-  const savedDisplay = screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) });
-  if (savedDisplay.id !== cursorDisplay.id) {
-    // Old coordinates from another monitor must not throw the panel across the
-    // desktop. Treat them as a hint only; the Nyxih window follows the game/cursor.
-    const area = cursorDisplay.workArea;
-    return {
-      x: Math.round(area.x + (fallback ? fallback(area).x : (area.width - width) / 2)),
-      y: Math.round(area.y + (fallback ? fallback(area).y : (area.height - height) / 2))
-    };
-  }
-  const { workArea } = cursorDisplay;
-  return {
-    x: clamp(Math.round(x), workArea.x, workArea.x + workArea.width - width),
-    y: clamp(Math.round(y), workArea.y, workArea.y + workArea.height - height)
-  };
+  const numeric = Number.isFinite(x) && Number.isFinite(y);
+  const savedDisplay = numeric
+    ? screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) })
+    : null;
+  return placeWindow({
+    x,
+    y,
+    width,
+    height,
+    area: cursorDisplay.workArea,
+    fallback,
+    sameDisplay: !savedDisplay || savedDisplay.id === cursorDisplay.id
+  });
 }
 
 function rememberPosition(win, onChange, delay = 600) {
@@ -140,8 +131,8 @@ function createCompanionWindow({ preloadPath, settings, onBoundsChange }) {
     height,
     // Bottom-left corner: never sits under the S lens.
     fallback: (area) => ({
-      x: area.x + 24,
-      y: area.y + area.height - height - 24
+      x: 24,
+      y: area.height - height - 24
     })
   });
   if (overlayEnabled) {
@@ -217,8 +208,8 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     height: ICON_SIZE,
     // Default lens position: middle-left edge, where it is easy to find.
     fallback: (area) => ({
-      x: area.x + 16,
-      y: area.y + Math.round((area.height - ICON_SIZE) / 2)
+      x: 16,
+      y: Math.round((area.height - ICON_SIZE) / 2)
     })
   });
   if (overlayEnabled) {
@@ -356,8 +347,8 @@ function createTasksWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     height,
     // Area guide default: left edge, upper-middle of the screen.
     fallback: (area) => ({
-      x: area.x + 12,
-      y: area.y + Math.round(area.height * 0.22)
+      x: 12,
+      y: Math.round(area.height * 0.22)
     })
   });
 
@@ -423,11 +414,11 @@ function createTimerWindow({ preloadPath, settings, onBoundsChange, anchor }) {
     fallback: (area) => {
       if (anchor) {
         return {
-          x: Math.max(area.x + 8, Math.min(anchor.x + 68, area.x + area.width - width - 8)),
-          y: Math.max(area.y + 8, Math.min(anchor.y + 68, area.y + area.height - height - 8))
+          x: Math.max(8, Math.min(anchor.x - area.x + 68, area.width - width - 8)),
+          y: Math.max(8, Math.min(anchor.y - area.y + 68, area.height - height - 8))
         };
       }
-      return { x: area.x + 24, y: area.y + 24 };
+      return { x: 24, y: 24 };
     }
   });
   if (overlayEnabled) {
@@ -482,7 +473,7 @@ function createNoteWindow({ preloadPath, settings = {}, onBoundsChange = null })
     y: stored.y,
     width,
     height,
-    fallback: (area) => ({ x: area.x + 80, y: area.y + 80 })
+    fallback: () => ({ x: 80, y: 80 })
   });
   if (overlayEnabled) {
     const win = surface('note.html', preloadPath, { ...position, width, height }, 'note');
@@ -704,8 +695,8 @@ function createSearchWindow({ preloadPath, settings = {}, onBoundsChange = null 
     width,
     height,
     fallback: (area) => ({
-      x: Math.round(area.x + (area.width - width) / 2),
-      y: Math.round(area.y + (area.height - height) / 2)
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
     })
   });
   if (overlayEnabled) {
@@ -749,8 +740,8 @@ function createMarketWindow({ preloadPath, settings = {}, onBoundsChange = null 
     width,
     height,
     fallback: (area) => ({
-      x: Math.round(area.x + (area.width - width) / 2),
-      y: Math.round(area.y + (area.height - height) / 2)
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
     })
   });
   if (overlayEnabled) {
@@ -785,7 +776,7 @@ function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChang
     y: stored.y,
     width: stored.width || 250,
     height: stored.height || 260,
-    fallback: (area) => ({ x: area.x + area.width - 280, y: area.y + 80 })
+    fallback: (area) => ({ x: area.width - 280, y: 80 })
   });
   if (overlayEnabled) {
     const win = surface(
@@ -831,8 +822,8 @@ function createRegexBuilderWindow({ preloadPath, settings = {}, onBoundsChange =
     width,
     height,
     fallback: (area) => ({
-      x: Math.round(area.x + (area.width - width) / 2),
-      y: Math.round(area.y + (area.height - height) / 2)
+      x: Math.round((area.width - width) / 2),
+      y: Math.round((area.height - height) / 2)
     })
   });
   if (overlayEnabled) {

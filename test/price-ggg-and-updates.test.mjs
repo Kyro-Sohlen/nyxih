@@ -504,7 +504,13 @@ test('update check runs automatically on startup behind a small progress window'
   assert.match(updaterSrc, /update\.html/);
   assert.match(updaterSrc, /module\.exports = \{[^}]*autoUpdateOnStartup/);
   assert.match(mainSrc, /const \{ initUpdater, autoUpdateOnStartup \} = require\('\.\/updater'\)/);
-  assert.match(mainSrc, /initUpdater\(\);\s*\n[\s\S]*?await autoUpdateOnStartup\(\);/);
+  assert.match(mainSrc, /initUpdater\(\);\s*\n[\s\S]*?void autoUpdateOnStartup\(\);/);
+  assert.doesNotMatch(mainSrc, /await autoUpdateOnStartup\(\)/);
+  // Startup must not pay for a full cache clear or the update network check on
+  // every launch; both are now conditional/background work.
+  assert.match(mainSrc, /renderer-cache-version/);
+  assert.match(mainSrc, /schedulePriceWarmup\(600\)/);
+  assert.match(mainSrc, /Promise\.all\(\[painted, ownershipReady\]\)/);
   assert.match(html, /Updating Nyxih/);
   assert.match(html, /start automatically once it is up to date/i);
   assert.match(html, /window\.__updateSplash/);

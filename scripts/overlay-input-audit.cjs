@@ -47,6 +47,14 @@ check(
   'native windows must be owned by the game and never stay topmost'
 );
 check(
+  'window fallbacks are relative to the display work area (secondary monitors with negative x)',
+  windowSource.includes("window-placement") &&
+    windowSource.includes('return placeWindow({') &&
+    !/(?:x|y):\s*(?:Math\.(?:round|max)\()?area\.[xy]\s*\+/.test(windowSource) &&
+    read('test/window-placement.test.mjs').includes('fallback offsets are relative to a negative-x secondary display'),
+  'placeOnDisplay adds area.x/area.y itself; fallbacks must return offsets or secondary windows land off-screen'
+);
+check(
   'trade search is not excluded from game ownership',
   !main.includes('win === searchWindow || win === tradeLoginWindow'),
   'trade search must not stay topmost over the desktop'
@@ -293,8 +301,9 @@ check(
 );
 check(
   'lens defaults to the middle-left edge',
-  read('src/main/window.js').includes('x: area.x + 16') &&
+  read('src/main/window.js').includes('x: 16,') &&
     read('src/main/window.js').includes('Math.round((area.height - ICON_SIZE) / 2)') &&
+    read('src/main/window-placement.js').includes('area.x + offset.x') &&
     read('src/main/main.js').includes('ensureLensPlacementMigration'),
   'the S lens must open at the middle-left edge, not over the mana bar'
 );
@@ -769,7 +778,11 @@ check(
     read('src/main/updater.js').includes('async function autoUpdateOnStartup') &&
     read('src/main/updater.js').includes('Math.max(0, 5000 - elapsed)') &&
     read('src/main/updater.js').includes('createUpdateSplash') &&
-    read('src/main/main.js').includes('await autoUpdateOnStartup()') &&
+    read('src/main/main.js').includes('void autoUpdateOnStartup()') &&
+    read('src/main/main.js').includes('await autoUpdateOnStartup()') === false &&
+    read('src/main/main.js').includes('renderer-cache-version') &&
+    read('src/main/main.js').includes('schedulePriceWarmup(600)') &&
+    read('src/main/main.js').includes('Promise.all([painted, ownershipReady])') &&
     read('src/renderer/update.html').includes('Updating Nyxih') &&
     read('test/price-ggg-and-updates.test.mjs').includes('Obsidian Dagger base implicit is treated as base-guaranteed') &&
     read('test/price-ggg-and-updates.test.mjs').includes('price body stays compact') &&
@@ -891,6 +904,11 @@ check(
     stopwatch.includes('mini-runs-open') &&
     read('src/main/main.js').includes('const helperInfo = Boolean(review?.ok && review.hasInfo)') &&
     read('src/main/main.js').includes('if (state.guideOn && active && (helperInfo || reviewPending)) showTasks()') &&
+    read('src/main/main.js').includes('overlayHost: overlayHostEnabled') &&
+    read('src/main/main.js').includes('if (guideClick && overlayHostEnabled) toggleMiniGuide()') &&
+    read('src/main/main.js').includes('win.webContents.invalidate()') &&
+    read('src/renderer/js/guide-toggle.js').includes('if (latest.overlayHost) return;') &&
+    read('test/guide-timer.test.mjs').includes('the Helper i button has exactly one toggle owner in each window mode') &&
     read('src/main/main.js').includes('if (state.timerOn && active) showTimer()') &&
     read('src/main/main.js').includes('mapTimerDismissed') === false &&
     read('src/main/main.js').includes('mapMode') === false &&

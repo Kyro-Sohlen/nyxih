@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.99.4 (2026-12-15)
+**Status:** current as of 0.99.5 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -18,6 +18,10 @@
   (follow the running game) and manual **Path of Exile 1 / 2**; a manual choice
   persists and is never overwritten across restarts. New profiles with only a
   PoE2 log start on PoE2. See [GAME-DETECTION.md](GAME-DETECTION.md).
+- **Startup:** the lens, Helper and hotkeys appear without waiting for the
+  update check; updates still check and install automatically in the
+  background. Windows launched with the cursor on a secondary monitor are
+  placed relative to that monitor instead of off-screen.
 - Shows the current **area**, **act**, **town/hideout/map** state, and the next area.
 - **PoE1:** campaign objectives, quest guidance, per-character progress.
 - **PoE2:** all six 1.0 acts and 106 zones have guide steps (Acts 1–3 previous
@@ -28,6 +32,8 @@
   area has info (campaign guide steps, hideout *Home sweet home*, town note);
   maps, unknown areas and areas without info show no Helper panel. It is
   independent of the Stopwatch and never hides because a timer is running.
+- The round **i** button under the lens toggles the Helper once per click; the
+  Helper is hidden when off.
 - **Stopwatch** is a separate Companion page: panel toggle, start-new timers,
   categories, saved timers, pause/resume/stop/save, and optional *Auto-start
   map runs*. Auto-start only fires for a positively identified map area while
