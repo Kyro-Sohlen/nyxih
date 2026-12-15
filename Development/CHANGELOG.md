@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.103.1 - 2026-12-15 - normal affixes with influence-like names
+
+- **Bug:** `classifyModHeader` matched influence keywords (`Hunter`, `Shaper`,
+  `Elder`, `Crusader`, `Redeemer`, `Warlord`) against the whole advanced header,
+  including the quoted affix name, before checking `Prefix Modifier`/`Suffix
+  Modifier`. A normal PoE 2 prefix `{ Prefix Modifier "Hunter's" (Tier: 2) —
+  Attack }` was labelled `hunter`/implicit; Price Check showed `H2 / Hunter`,
+  and the trade query used `implicit.stat_...` for `# to Accuracy Rating`
+  instead of the explicit stat (wrong/zero results).
+- **Fix (`src/main/trade/mod-headers.js`):** strip quoted affix names before
+  matching source labels; move normal Prefix/Suffix/Unique rules ahead of the
+  influence rules; keep real influence implicit headers (e.g. `Hunter Implicit
+  Modifier`) and all special source labels (desecrated, crafted, fractured,
+  foulborn, enchant, rune, etc.) working. Added `test/prefix-source.test.mjs`
+  with the reported Crimson Amulet and all six influence-name families:
+  header classification, parse, `resolveMod`, `groupFilters` (P2 prefix,
+  `implicitOnly=false`), and `buildQuery` (explicit stat id, no implicit id).
+- **Verified offline** against cached PoE 2 trade stats/items: the amulet now
+  resolves `+237 to Accuracy Rating` → `explicit.stat_803737631`, label
+  `prefix`, `implicit=false`; `implicit.stat_3325883026` is the real Life
+  Regeneration implicit only. Matrix 264/264, audit 91 checks.
+
 ## Unreleased — Services Phase 0 backend
 
 - Added a local, zero-dependency Services backend under `services/` (Cloudflare
@@ -2933,7 +2955,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

@@ -61,7 +61,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.0
+## Status: 0.103.1
+
+- **Influence-like affix names fixed (0.103.1).** Normal prefixes/suffixes such
+  as `Hunter's` (+237 Accuracy), `Shaper's`, `Elder's`, `Crusader's`,
+  `Redeemer's` and `Warlord's` were being read as influence implicits because
+  the quoted affix name was matched as a source tag. Price Check now shows them
+  as normal prefixes/suffixes and Trade Search queries the explicit stat; real
+  influence implicits keep their labels.
 
 - **Trade Search working feedback (0.103.0).** Search, Price Check imports,
   server sorts, Load more and the initial filter download now show a spinner
@@ -319,7 +326,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

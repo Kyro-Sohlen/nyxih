@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.0",
+  "latestAppVersion": "0.103.1",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.0 — Trade Search now gives clear feedback while it works: spinner and elapsed time on Search, server sort, Price Check import, load more and initial loading, plus visible error feedback that restores results. Includes the 0.102.0 stopwatch rebuild, centered banner and Live Search popup.",
+  "notes": "Nyxih 0.103.1 — fixes normal affixes whose names contain influence words (Hunter's, Shaper's, Elder's, etc.) being treated as influence implicits in Price Check and Trade Search. Includes 0.103.0's Trade Search working feedback and the 0.102.0 stopwatch/banner changes.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.1-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.1-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

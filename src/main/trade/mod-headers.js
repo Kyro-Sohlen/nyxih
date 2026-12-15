@@ -11,17 +11,9 @@ const RULES = [
   // even though the item header calls them corruption.
   { match: /corruption enhancement/i, type: 'enchant', label: 'corrupted' },
   { match: /corruption implicit/i, type: 'implicit', label: 'corrupted' },
-  { match: /searing exarch/i, type: 'implicit', label: 'searing' },
-  { match: /eater of worlds/i, type: 'implicit', label: 'eater' },
-  { match: /\bshaper\b/i, type: 'implicit', label: 'shaper' },
-  { match: /\belder\b/i, type: 'implicit', label: 'elder' },
-  { match: /\bcrusader\b/i, type: 'implicit', label: 'crusader' },
-  { match: /\bredeemer\b/i, type: 'implicit', label: 'redeemer' },
-  { match: /\bhunter\b/i, type: 'implicit', label: 'hunter' },
-  { match: /\bwarlord\b/i, type: 'implicit', label: 'warlord' },
-  // Specific implicit families must win before the generic "implicit" rule.
-  { match: /\bsynthesised\b/i, type: 'implicit', label: 'synthesised' },
-  { match: /\bdelve\b/i, type: 'implicit', label: 'delve' },
+  // Explicit affix-source tags win before the generic prefix/suffix rules.
+  // Affix names are stripped before matching (see classifyModHeader), so a
+  // normal prefix named "Hunter's" cannot look like Hunter influence.
   { match: /\bfoulborn\b/i, type: 'explicit', label: 'foulborn' },
   { match: /\bcluster\b.*\bnotable\b/i, type: 'explicit', label: 'cluster' },
   { match: /\bcluster\b.*\benchant\b/i, type: 'enchant', label: 'enchant' },
@@ -35,15 +27,33 @@ const RULES = [
   { match: /\bdesecrated\b/i, type: 'desecrated', label: 'desecrated' },
   { match: /\bsanctified\b/i, type: 'sanctified', label: 'sanctified' },
   { match: /\bscourge\b/i, type: 'scourge', label: 'scourge' },
-  { match: /\bimplicit\b/i, type: 'implicit', label: 'implicit' },
   { match: /\bessence\b/i, type: 'essence', label: 'essence' },
+  // Normal affixes. These must come before the influence rules: "Hunter's",
+  // "Shaper's", "of the Elder" etc. are ordinary affix names in PoE 1/2.
   { match: /\bprefix modifier\b/i, type: 'explicit', label: 'prefix' },
   { match: /\bsuffix modifier\b/i, type: 'explicit', label: 'suffix' },
-  { match: /\bunique modifier\b/i, type: 'explicit', label: 'unique' }
+  { match: /\bunique modifier\b/i, type: 'explicit', label: 'unique' },
+  // Influence labels only apply to implicit headers or unquoted influence
+  // headers. Specific implicit families win before the generic rule.
+  { match: /searing exarch/i, type: 'implicit', label: 'searing' },
+  { match: /eater of worlds/i, type: 'implicit', label: 'eater' },
+  { match: /\bshaper\b/i, type: 'implicit', label: 'shaper' },
+  { match: /\belder\b/i, type: 'implicit', label: 'elder' },
+  { match: /\bcrusader\b/i, type: 'implicit', label: 'crusader' },
+  { match: /\bredeemer\b/i, type: 'implicit', label: 'redeemer' },
+  { match: /\bhunter\b/i, type: 'implicit', label: 'hunter' },
+  { match: /\bwarlord\b/i, type: 'implicit', label: 'warlord' },
+  { match: /\bsynthesised\b/i, type: 'implicit', label: 'synthesised' },
+  { match: /\bdelve\b/i, type: 'implicit', label: 'delve' },
+  { match: /\bimplicit\b/i, type: 'implicit', label: 'implicit' },
 ];
 
 function classifyModHeader(line) {
-  const text = String(line || '');
+  // The quoted affix name is just a name ("Hunter's", "Shaper's", "of the
+  // Elder"), never a source tag. Source labels such as Desecrated, Fractured
+  // and Crafted live outside the quotes. Strip quoted text before matching so
+  // a normal prefix cannot be classified as influence/crafted/implicit.
+  const text = String(line || '').replace(/"[^"]*"/g, '""');
   for (const rule of RULES) {
     if (rule.match.test(text)) return { type: rule.type, label: rule.label };
   }
