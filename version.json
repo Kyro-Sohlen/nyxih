@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.99.6",
+  "latestAppVersion": "0.99.7",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.99.6 — smoother N lens dragging (the lens follows the cursor during drags and is no longer pushed away when crossing the Helper). Includes 0.99.5's one-click Helper i button, faster startup, multi-monitor placement fix, and all 0.99.4 Trade Search and price-check features.",
+  "notes": "Nyxih 0.99.7 — the Helper i button now shows a normal hand pointer instead of a typing cursor. Includes 0.99.6's smoother N lens dragging, 0.99.5's one-click Helper i button, faster startup, second-monitor placement fix, and all 0.99.4 Trade Search and price-check features.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.6-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.6-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.7-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.7-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

@@ -16,6 +16,9 @@
         height: 26px;
         overflow: hidden;
         background: transparent;
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
       }
       .guide-i {
         display: grid;
@@ -32,6 +35,11 @@
         color: #d8c39a;
         font: italic 700 12px/1 Georgia, serif;
         text-align: center;
+        /* It is a button, not a letter: without this Chromium shows an I-beam
+           text cursor over the "i" because the div contains text. */
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
       }
       .guide-i.is-on {
         border-color: #e8cf98;
@@ -39,6 +47,13 @@
         background:
           radial-gradient(120% 120% at 30% 18%, rgba(255, 255, 255, 0.18), transparent 55%),
           #241d12;
+      }
+      .guide-i:hover {
+        border-color: #e8cf98;
+        color: #fff2d2;
+      }
+      .guide-i:active {
+        transform: scale(0.94);
       }
     </style>
   </head>

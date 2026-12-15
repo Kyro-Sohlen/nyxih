@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.99.7 - 2026-12-15 - Helper i button pointer cursor
+
+- The round i button in `guide-toggle.html` contains the text "i", so Chromium
+  showed an I-beam typing cursor over it. The shell now sets `cursor: default`
+  and `user-select: none`, and `.guide-i` uses `cursor: pointer` with a small
+  hover/active state, matching the N lens. Click behaviour (single toggle) is
+  unchanged. Tests: 241/241, overlay audit 87/87, smoke green.
+
 ## 0.99.6 - 2026-12-15 - smoother N lens dragging
 
 - **DOM pointer drag no longer steals a global-hook lens drag.** The renderer's
@@ -2705,7 +2713,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

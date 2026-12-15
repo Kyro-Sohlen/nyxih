@@ -917,6 +917,8 @@ check(
     read('src/main/main.js').includes('if (guideClick && overlayHostEnabled) toggleMiniGuide()') &&
     read('src/main/main.js').includes('win.webContents.invalidate()') &&
     read('src/renderer/js/guide-toggle.js').includes('if (latest.overlayHost) return;') &&
+    read('src/renderer/guide-toggle.html').includes('cursor: pointer;') &&
+    read('src/renderer/guide-toggle.html').includes('-webkit-user-select: none;') &&
     read('test/guide-timer.test.mjs').includes('the Helper i button has exactly one toggle owner in each window mode') &&
     read('src/main/main.js').includes('if (state.timerOn && active) showTimer()') &&
     read('src/main/main.js').includes('mapTimerDismissed') === false &&

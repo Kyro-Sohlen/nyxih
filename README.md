@@ -61,7 +61,10 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.6
+## Status: 0.99.7
+
+- **i button cursor (0.99.7).** Hovering the round i under the N shows the normal
+  hand pointer instead of a text I-beam; the click behaviour is unchanged.
 
 - **Smoother N lens dragging (0.99.6).** Once the game-aware mouse hook starts
   a lens drag it now keeps ownership; the DOM pointer fallback only runs when
@@ -275,7 +278,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

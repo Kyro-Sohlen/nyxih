@@ -125,6 +125,7 @@ test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', (
 test('the Helper i button has exactly one toggle owner in each window mode', () => {
   const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
   const guideToggle = fs.readFileSync(new URL('../src/renderer/js/guide-toggle.js', import.meta.url), 'utf8');
+  const guideToggleHtml = fs.readFileSync(new URL('../src/renderer/guide-toggle.html', import.meta.url), 'utf8');
   // Snapshot tells the renderer which mode it is in.
   assert.match(main, /overlayHost: overlayHostEnabled/);
   // Default native windows: the i button's DOM click toggles; the global hook
@@ -138,4 +139,7 @@ test('the Helper i button has exactly one toggle owner in each window mode', () 
   // One-DOM experiment: the global hook owns the click, so the DOM handler
   // backs off instead of toggling twice.
   assert.match(guideToggle, /window\.nyxih\.miniCommand\(\{ action: 'guide', value: !latest\.mini\.guideOn \}\);/);
+  // The round i is a button, not selectable text: no I-beam typing cursor.
+  assert.match(guideToggleHtml, /\.guide-i\s*\{[\s\S]*?cursor:\s*pointer;[\s\S]*?user-select:\s*none;/);
+  assert.match(guideToggleHtml, /html,\s*\n\s*body\s*\{[\s\S]*?cursor:\s*default;/);
 });
