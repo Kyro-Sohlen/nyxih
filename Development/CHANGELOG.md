@@ -56,7 +56,24 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.103.6 (`4cd517b`, tag `v0.103.6`, workflow 49643168449,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.6). Auto-update
+  0.103.5 → 0.103.6 verified on first launch (~30 s).
+- Installed package verified: `WindowFromPoint`/`hitTest`/`hitAllowsLens` in
+  `clickthrough.js`; `beginLensGesture`, `verifyLensPress`, pending path,
+  `lens-hit-allowed`/`lens-hit-blocked` and the smoke fields in main.js; old
+  rectangle+focus gate absent.
+- Installed live helper check (real windows, installed 0.103.6): at lens centre
+  `(74,396)` → root `9570658` = the lens HWND, foreground `329826` = game;
+  game point `(1280,720)` → root `329826`; warm answers 16 ms / 0 ms. Lens at
+  46,368; Helper at 12,120; Companion at 24,540.
+- App left running (8 processes); state restored to PoE2 / Automatic /
+  Conquerors of Wraeclast, mini clean (`guideOn:true`, maps, no timers/runs),
+  window 24,540 (420×780), popup 1581,8, sound+popup true; game-focus log shows
+  focused:true with game `poe2`. No live N click was issued on
+  the installed app during verification to avoid interrupting the running game;
+  the pending path is covered by startup smoke and the native helper by the live
+  hit check above.
 
 ## 0.103.5 - 2026-12-15 - Price Check: first-click fix + faster prices
 
@@ -3453,3 +3470,4 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
+
