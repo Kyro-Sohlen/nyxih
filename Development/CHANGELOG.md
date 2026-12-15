@@ -77,7 +77,23 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.104.1 (`49ed911`, tag `v0.104.1`, workflow 49674743093,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.104.1). Auto-update
+  0.104.0 → 0.104.1 verified on first launch (~30–35 s).
+- Installed package checks: `{ Enhancement }` rule, plural jewellery exact-base
+  matching, `enchantedBase`, allocation fallback, allocation-relaxed chip and
+  Twisted Amulet fixture present. Installed `priceCheck` preview for the
+  Twisted Amulet text returned `exactBase: true`, `unmatched: []`, both
+  `Allocates …` Enchant filters enabled (45329 / 56453), implicit min `-1`.
+- App left running (8 processes): PoE2 / Automatic / Conquerors, mini clean
+  (v2, guideOn, maps preset), window 24,540 (420×780), live popup 1581,8; game
+  foreground and `game-focus` focused:true (`poe2`); Helper 12,120 height 296,
+  Guide toggle 61,508, lens auto-resolved to 46,446.
+- Two consecutive startup smoke runs passed all flags (`priceEnhancementOk`,
+  `priceInfoOk`, Runic/PoE2 bulk, price first-click, lens stale, 0.103.7
+  features); captures `price-enhancement-amulet`.
+- No live GGG searches were sent on the normal budget; the controlled Twisted
+  Amulet check and quick probes used a temporary rate budget only.
 
 ## 0.104.0 - 2026-12-15 - Bulk item details: hover summaries + expandable wiki info
 
