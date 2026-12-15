@@ -31,7 +31,7 @@ const TITLES = {
   feed: 'Companion',
   regex: 'Regex',
   notes: 'Notes',
-  mini: 'Nyxih Helper',
+  mini: 'Companion',
   stopwatch: 'Stopwatch',
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
@@ -108,7 +108,7 @@ function renderChrome() {
   if (pinButton) {
     pinButton.classList.toggle('is-on', pinned);
     pinButton.setAttribute('aria-pressed', String(pinned));
-    pinButton.title = 'Open Nyxih Helper';
+    pinButton.title = 'Open Companion';
   }
   document.getElementById('status-version').textContent = `v${ctx.state.version}`;
 
@@ -116,8 +116,13 @@ function renderChrome() {
     document.getElementById('btn-clickthrough').classList.toggle('is-on', Boolean(ctx.state.clickThrough));
   }
 
+  // Stopwatch, timer categories/saved timers and the legacy feed view are all
+  // sub-views of Companion; the rail keeps Companion highlighted.
+  const railView = ['stopwatch', 'mini-categories', 'mini-runs', 'feed'].includes(ctx.view)
+    ? 'mini'
+    : ctx.view;
   document.querySelectorAll('[data-view]').forEach((button) => {
-    button.classList.toggle('is-active', button.dataset.view === ctx.view);
+    button.classList.toggle('is-active', button.dataset.view === railView);
   });
 
   for (const [name, panel] of Object.entries(panels)) {
@@ -161,7 +166,7 @@ function applyState(next, { renderView = false } = {}) {
 function setView(name, { persist = true, force = false } = {}) {
   if (ctx.capturing) stopCapture();
   if (ctx.customCapturing) stopCustomCapture();
-  if (!panels[name]) name = 'feed';
+  if (!panels[name]) name = 'mini';
   if (!force && ctx.view === name && panels[name].innerHTML.trim()) {
     // Duplicate click/replay of the current tab: refresh data, don't rebuild DOM.
     VIEWS[name]?.refresh?.(ctx);
@@ -564,6 +569,8 @@ async function boot() {
   ctx.renderActive = renderActive;
   ctx.miniRunId = null;
   ctx.miniRunPreset = 'all';
+  // Closed by default; the campaign guide expands from its Companion bar.
+  ctx.companionGuideOpen = false;
 
   bindChrome();
   setView('mini', { persist: false, force: true });
@@ -575,7 +582,7 @@ async function boot() {
     loadTracker()
   ]).then(([campaign]) => {
     if (campaign.status === 'fulfilled') ctx.campaign = campaign.value;
-    if (ctx.view === 'feed') renderActive();
+    if (ctx.view === 'feed' || ctx.view === 'mini') renderActive();
   });
 
   // Do not toast startup hotkey conflicts: the previous Nyxih instance can still
@@ -695,7 +702,7 @@ window.nyxih.onCampaign((next) => {
   // Do not rebuild the view under the user's fingers while they are naming a character.
   const focused = document.activeElement;
   if (ctx.campaignNew && focused && focused.id === 'campaign-new-name') return;
-  if (ctx.view === 'feed' || ctx.view === 'campaign') renderActive();
+  if (ctx.view === 'feed' || ctx.view === 'mini' || ctx.view === 'campaign') renderActive();
 });
 
 boot().catch((error) => {

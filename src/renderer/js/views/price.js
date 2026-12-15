@@ -70,15 +70,16 @@ function deltaClass(delta) {
 }
 
 const MOD_COLORS = {
-  explicit: '#8888ff',
-  implicit: '#8888ff',
-  unique: '#8888ff',
+  explicit: '#8080ff',
+  implicit: '#8080ff',
+  unique: '#8080ff',
   rune: '#b0d8e8',
+  bonded: '#b0d8e8',
   corrupted: '#b0d8e8',
   crafted: '#b4b4ff',
   enchant: '#b4b4ff',
-  fractured: '#a29162',
-  desecrated: '#c58be0',
+  fractured: '#c8a86a',
+  desecrated: '#86c98c',
   sanctified: '#e5c07b',
   searing: '#e06a3a',
   eater: '#5fd3c4',
@@ -121,6 +122,9 @@ function modRowsHtml(listing) {
 
 function listingHtml(listing, openSet, game = 'poe1') {
   const isOpen = openSet.has(listing.id);
+  const gggDetail = Boolean(
+    listing.preview && Array.isArray(listing.displayMods) && listing.displayMods.length
+  );
   const corruptedChip = listing.corrupted ? `<span class="chip chip-warn">corrupted</span>` : '';
   const age = listedAgo(listing.indexed);
   const gemLabel = listing.gem
@@ -162,12 +166,16 @@ function listingHtml(listing, openSet, game = 'poe1') {
         </span>
         <svg class="icon chevron"><use href="#i-chevron" /></svg>
       </button>
-      <div class="listing-detail" ${isOpen ? '' : 'hidden'}>
+      <div class="listing-detail ${isOpen && gggDetail ? 'listing-detail-ggg' : ''}" ${isOpen ? '' : 'hidden'}>
         <div class="listing-detail-head">
           <div class="listing-account">${esc(listing.account)} · ${esc(listing.typeLine)}</div>
+          <button class="btn listing-trade listing-trade-app" data-listing-open-trade="${esc(listing.id)}" title="Open this listing's base and rolls in Nyxih Trade Search">
+            <svg class="icon"><use href="#i-trade" /></svg>
+            <span>Open in Trade</span>
+          </button>
           <button class="btn listing-trade" data-listing-trade="${esc(listing.id)}" title="Open this listing's base and exact rolls on the trade site">
             <svg class="icon"><use href="#i-external" /></svg>
-            <span>Open in trade</span>
+            <span>Open in browser</span>
           </button>
         </div>
         ${
@@ -178,10 +186,213 @@ function listingHtml(listing, openSet, game = 'poe1') {
                </div>`
             : ''
         }
-        ${modRowsHtml(listing)}
-        ${listing.corrupted ? '<div class="listing-corrupted">Corrupted</div>' : ''}
+        ${isOpen && gggDetail ? gggListingDetailHtml(listing) : modRowsHtml(listing)}
+        ${listing.corrupted && !(isOpen && gggDetail) ? '<div class="listing-corrupted">Corrupted</div>' : ''}
       </div>
     </article>`;
+}
+
+function baseImplicitRowHtml(result, ctx = {}) {
+  if (!result?.baseImplicit) return '';
+  const base = result.baseImplicitBase || result.item?.baseType || 'the base type';
+  const text = String(result.baseImplicit || '').replace(/\s*\n\s*/g, ' ');
+  const baseOn = ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
+  return `<div class="stat-row price-base-implicit-row stat-row-implicit ${baseOn ? '' : 'is-off'}" title="Base implicit — guaranteed while Exact base is on (${esc(base)})">
+    <button class="check" data-action="exact-base" aria-pressed="${baseOn}" aria-label="Toggle exact base (base implicit)" title="${baseOn ? 'Exact base is on — this base implicit is guaranteed. Click to search all bases in the class.' : 'Exact base is off — this base implicit is not guaranteed. Click to search this exact base only.'}">
+      <svg class="icon"><use href="#i-check" /></svg>
+    </button>
+    <div class="stat-body">
+      <div class="stat-label">
+        <span class="stat-tier-badge tier-implicit" title="Base implicit">I</span>
+        <span class="stat-name"><span class="stat-text">${esc(text)}</span></span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function priceExactBaseRowHtml(result, ctx = {}) {
+  const item = result?.item;
+  if (!item || result.currency || result.gem || result.map || item.rarity === 'unique') return '';
+  const baseName = item.tradeBase || item.baseType || item.typeLine || '';
+  if (!baseName) return '';
+  const baseOn = ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
+  return `<div class="stat-row price-exact-base-row">
+    <button class="check" data-action="exact-base" aria-pressed="${baseOn}" aria-label="Search only this exact base" title="${baseOn ? 'Searching this exact base only, together with the selected mods' : 'Searching all bases in this class. Tick to search only this exact base with the selected mods.'}">
+      <svg class="icon"><use href="#i-check" /></svg>
+    </button>
+    <div class="stat-body">
+      <div class="stat-label"><span class="stat-name"><span class="stat-text">Exact base only: ${esc(baseName)}</span></span></div>
+    </div>
+  </div>`;
+}
+
+const GGG_CURRENCY_NAMES = {
+  chaos: 'Chaos Orb',
+  divine: 'Divine Orb',
+  exalted: 'Exalted Orb',
+  regal: 'Regal Orb',
+  alch: 'Orb of Alchemy',
+  vaal: 'Vaal Orb',
+  annul: 'Orb of Annulment',
+  mirror: 'Mirror of Kalandra'
+};
+
+function gggCurrencyLabel(code) {
+  const raw = String(code || '').trim();
+  const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return GGG_CURRENCY_NAMES[key] || (/\borb\b/i.test(raw) ? raw : `${raw || 'Currency'} Orb`);
+}
+
+function gggCurrencyShort(code) {
+  return gggCurrencyLabel(code).replace(/\s+Orb$/i, '');
+}
+
+function gggPropertyClass(name, index) {
+  const property = String(name || '').toLowerCase();
+  if (/fire/.test(property)) return 'ggg-val-fire';
+  if (/cold/.test(property)) return 'ggg-val-cold';
+  if (/lightning/.test(property)) return 'ggg-val-lightning';
+  if (/chaos/.test(property)) return 'ggg-val-chaos';
+  if (/elemental/.test(property)) {
+    return ['ggg-val-fire', 'ggg-val-cold', 'ggg-val-lightning'][index] || 'ggg-val';
+  }
+  return 'ggg-val';
+}
+
+function gggModColor(mod) {
+  const label = String(mod.label || mod.type || 'explicit').toLowerCase();
+  if (['rune', 'bonded', 'corrupted', 'enchant'].includes(label)) return '#b0d8e8';
+  if (label === 'desecrated') return '#86c98c';
+  if (label === 'fractured') return '#c8a86a';
+  if (label === 'forgemarked') return '#e0b860';
+  return '#8080ff';
+}
+
+function gggFormatStat(value) {
+  if (!Number.isFinite(value)) return '';
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+function gggModRowsHtml(mods) {
+  const helper = (typeof window !== 'undefined' && window.NyxihSearchCard) || {};
+  return (Array.isArray(mods) ? mods : [])
+    .map((mod, index, all) => {
+      const label = String(mod.label || mod.type || 'explicit').toLowerCase();
+      const color = gggModColor(mod);
+      const newGroup = index > 0 && String(all[index - 1].type || '') !== String(mod.type || '');
+      const groupClass = newGroup ? ' ggg-mod-new-group' : '';
+      if (label === 'grant') {
+        return `<div class="ggg-mod ggg-grant${groupClass}" title="Granted skill">
+          <span class="ggg-grant-icon">${mod.icon ? `<img src="${esc(mod.icon)}" alt="" loading="lazy" />` : ''}</span>
+          <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}</span>
+        </div>`;
+      }
+      const affixes = helper.modAffixes ? helper.modAffixes(mod) : [];
+      const tiers = affixes.filter((part) => part.tier);
+      const hoverTiers = affixes.filter((part) => part.hoverTier);
+      const hoverNames = affixes.filter((part) => part.hoverName);
+      const joinParts = (parts, pick) =>
+        parts
+          .map((part) => `<span class="ggg-tier ggg-tier-${part.cls}">${esc(pick(part))}</span>`)
+          .join('<span class="ggg-tier-sep">+</span>');
+      const baseTier = tiers.length ? joinParts(tiers, (part) => part.tier) : '';
+      const hoverTier = hoverTiers.length ? joinParts(hoverTiers, (part) => part.hoverTier) : '';
+      const hoverName = hoverNames.length ? joinParts(hoverNames, (part) => part.hoverName) : '';
+      const hoverText = helper.modHoverText ? helper.modHoverText(mod) : '';
+      const origin =
+        mod.bonded || label === 'bonded'
+          ? 'Bonded rune modifier'
+          : label === 'rune'
+            ? 'Socketed rune modifier'
+            : label === 'implicit'
+              ? 'Item implicit'
+              : label === 'fractured'
+                ? 'Fractured modifier'
+                : label === 'desecrated'
+                  ? 'Desecrated (Abyss) modifier'
+                  : 'Item explicit modifier';
+      const abyssClass = label === 'desecrated' ? ' ggg-mod-desecrated' : '';
+      return `<div class="ggg-mod${groupClass}${abyssClass}" title="${esc(`${origin}${hoverText ? ` · ${hoverText}` : ''}`)}">
+        <span class="ggg-mod-tier">
+          <span class="ggg-tier-base">${baseTier}</span>
+          ${hoverTier ? `<span class="ggg-tier-hover">${hoverTier}</span>` : ''}
+        </span>
+        <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}</span>
+        <span class="ggg-mod-name">${hoverName ? `<span class="ggg-name-hover">${hoverName}</span>` : ''}</span>
+      </div>`;
+    })
+    .join('');
+}
+
+/**
+ * The Price Checker's listings use the same GGG card front as Trade Search:
+ * art + rarity-tinted tooltip + price/actions panel. Data comes from the
+ * enriched listing (preview/stats/displayMods/runes) built in priceCheck.
+ */
+function gggListingDetailHtml(listing) {
+  const rarity = gggRarity(listing.rarity);
+  const fullName = String(listing.name || '').trim();
+  const typeLine = String(listing.typeLine || listing.baseType || '').trim();
+  const title = fullName && fullName !== typeLine ? fullName : typeLine || fullName || 'Unknown item';
+  const subtitle = typeLine && typeLine !== title ? typeLine : '';
+  const propertyRows = (listing.preview?.properties || [])
+    .map((property) => {
+      const values = (property.values || [])
+        .map(
+          (value, valueIndex) =>
+            `<strong class="${gggPropertyClass(property.name, valueIndex)}">${esc(value)}</strong>`
+        )
+        .join('<span class="ggg-prop-sep">, </span>');
+      return `<div class="ggg-prop"><span class="ggg-prop-label">${esc(property.name)}:</span>${values}</div>`;
+    })
+    .join('');
+  const requirementText = (listing.preview?.requirements || [])
+    .map((requirement) =>
+      /^Level$/i.test(requirement.name)
+        ? `Level: ${requirement.values.join(', ')}`
+        : `${requirement.values.join(', ')} ${requirement.name}`
+    )
+    .join(', ');
+  const metaLines = [];
+  if (Number.isFinite(Number(listing.ilvl))) metaLines.push(`Item Level: <strong>${esc(listing.ilvl)}</strong>`);
+  if (requirementText) metaLines.push(`Requires: <strong>${esc(requirementText)}</strong>`);
+  const mods = gggModRowsHtml(listing.displayMods || []);
+  const priceAmount = Number.isFinite(Number(listing.price?.amount))
+    ? Number(listing.price.amount)
+    : listing.price?.amount;
+  const shortCurrency = gggCurrencyShort(listing.price?.currency);
+  const buyout =
+    priceAmount !== undefined && listing.price?.currency
+      ? `<div class="ggg-buyout">${esc(`-B/O ${priceAmount} ${shortCurrency}`)}</div>`
+      : '';
+  const stats = [
+    ['dps', 'DPS'],
+    ['pdps', 'Physical DPS'],
+    ['edps', 'Elemental DPS']
+  ]
+    .filter(([key]) => Number.isFinite(Number(listing.stats?.[key])))
+    .map(
+      ([key, label]) =>
+        `<div class="ggg-stat"><span>${esc(label)}:</span><strong>${gggFormatStat(Number(listing.stats[key]))}</strong></div>`
+    )
+    .join('');
+  return `<div class="price-detail-ggg rarity-frame-${rarity}">
+    <div class="ggg-head">
+      <div class="ggg-title">${esc(title)}</div>
+      ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
+      ${listing.corrupted ? '<div class="ggg-corrupt">Corrupted</div>' : ''}
+    </div>
+    ${propertyRows ? `<div class="ggg-props">${propertyRows}</div>` : ''}
+    ${metaLines.length ? `<div class="ggg-divider ggg-divider-props"></div><div class="ggg-meta">${metaLines.map((line) => `<div class="ggg-meta-line">${line}</div>`).join('')}</div>` : ''}
+    ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
+    ${buyout}
+    ${stats ? `<div class="ggg-stats">${stats}</div>` : ''}
+  </div>`;
+}
+
+function gggRarity(value) {
+  const rarity = String(value || 'normal').toLowerCase();
+  return ['unique', 'rare', 'magic', 'normal'].includes(rarity) ? rarity : 'normal';
 }
 
 function filtersHtml(result, ctx = {}, headerHtml = '') {
@@ -295,6 +506,13 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       <div class="card-head"><span class="eyebrow">Filters</span></div>
       <p class="muted small" style="margin:0">${description}</p>
       ${
+        priceExactBaseRowHtml(result, ctx) || result.baseImplicit
+          ? `<div class="stat-list price-base-implicit-list">${priceExactBaseRowHtml(result, ctx)}${
+              result.baseImplicit ? baseImplicitRowHtml(result, ctx) : ''
+            }</div>`
+          : ''
+      }
+      ${
         Array.isArray(result.unmatched) && result.unmatched.length
           ? `<div class="unmatched-block">
                <div class="stat-section-label">Read but not filterable</div>
@@ -328,6 +546,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
 
     // Typed values may sit outside the affix band; highlight rather than block.
     const outsideBand =
+      !filter.pseudo &&
       Boolean(filter.bounds) &&
       Number.isFinite(minValue) &&
       (minValue < filter.bounds.min || minValue > filter.bounds.max);
@@ -413,7 +632,10 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
            </span>`
       : '';
 
-    const label = displayLabel(filter.label);
+    const label = displayLabel(
+      filter.label ||
+        (filter.type && !['explicit', 'implicit'].includes(String(filter.type).toLowerCase()) ? filter.type : '')
+    );
     const labelClass = label;
     const labelNames = {
       prefix: ['P', 'Prefix'],
@@ -424,6 +646,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       implicit: ['I', 'Implicit'],
       enchant: ['E', 'Enchant'],
       rune: ['R', 'Rune'],
+      bonded: ['R', 'Bonded rune'],
       desecrated: ['D', 'Desecrated'],
       sanctified: ['S', 'Sanctified'],
       essence: ['E', 'Essence'],
@@ -448,9 +671,14 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       delve: ['D', 'Delve']
     };
     const labelInfo = labelNames[labelClass] || null;
+    const sourceNote =
+      Array.isArray(filter.orIds) && filter.orIds.length
+        ? 'matches normal or desecrated stats'
+        : null;
     const badgeTitle = [
       labelInfo ? labelInfo[1] : filter.fractured ? 'Fractured' : filter.implicit ? 'Implicit' : null,
-      filter.tier ? `Tier ${filter.tier}` : null
+      filter.tier ? `Tier ${filter.tier}` : null,
+      sourceNote
     ]
       .filter(Boolean)
       .join(', ');
@@ -462,7 +690,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           .join(' + ')
       : '';
     const fallbackBadgeClass = labelClass || (filter.fractured ? 'fractured' : filter.implicit ? 'implicit' : 'explicit');
-    const tierBadge = tierCode
+    const tierBadge = filter.pseudo
+      ? `<span class="stat-tier-badge tier-pseudo" title="pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} matching modifiers` : 'aggregated stat, not a single affix roll'}. The individual rolls are hidden.">pseudo</span>`
+      : tierCode
       ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)} tier-level-${Math.max(1, Math.min(9, Number(filter.tier) || 9))}" title="${esc(badgeTitle)}">${esc(tierCode)}</span>`
       : labelInfo && !['prefix', 'suffix', 'explicit'].includes(labelClass)
         ? `<span class="stat-tier-badge tier-${esc(fallbackBadgeClass)}" title="${esc(badgeTitle)}">${esc(labelInfo[0])}</span>`
@@ -477,9 +707,6 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : '',
       filter.choice
         ? '<span class="stat-tier stat-tier-choice" title="Random choice/pool modifier — it can differ between copies and changes the price. Kept ticked by default.">choice</span>'
-        : '',
-      filter.pseudo
-        ? `<span class="stat-tier stat-tier-pseudo" title="Pseudo total — ${filter.pseudoCount > 1 ? `sum of ${filter.pseudoCount} modifiers` : 'not a single affix roll'}. The individual rolls are hidden.">pseudo${filter.pseudoCount > 1 ? ` ×${filter.pseudoCount}` : ''}</span>`
         : ''
     ]
       .filter(Boolean)
@@ -495,7 +722,12 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     const gameClass = result.item.game === 'poe2' ? 'game-poe2' : 'game-poe1';
     const b = filter.bounds;
     const uniqueRoll = result.item.rarity === 'unique';
+    const isPseudo = Boolean(filter.pseudo);
+    const filterKind = String(filter.label || filter.type || '').toLowerCase();
+    const isRuneRow = /rune|bonded|soulcore|augment|perfect/.test(filterKind);
     const perfectRoll =
+      !isPseudo &&
+      !isRuneRow &&
       !/\bstun\b/i.test(labelText) &&
       (Number(filter.tier) === 1 || uniqueRoll) &&
       b &&
@@ -504,12 +736,14 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       Number.isFinite(b.max) &&
       b.max > b.min &&
       b.roll >= b.max - Math.max(0.5, Math.abs(b.max) * 0.1);
-    const rowLabel = label ||
+    const rowLabel = isPseudo
+      ? 'pseudo'
+      : label ||
         (filter.fractured
           ? 'fractured'
           : filter.implicit
             ? 'implicit'
-            : !filter.property && !filter.pseudo
+            : !filter.property
               ? 'explicit'
               : '');
     const perfectMark = perfectRoll
@@ -549,7 +783,25 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   const propertyRows = propertyFilters.length
     ? `<div class="property-grid">${propertyFilters.map(rowHtml).join('')}</div>`
     : '';
-  const modifierRows = mainFilters.map(rowHtml).join('');
+  const baseRow = baseImplicitRowHtml(result, ctx);
+  const exactBaseRow = priceExactBaseRowHtml(result, ctx);
+  const modifierParts = mainFilters.map((filter) => rowHtml(filter));
+  if (baseRow) {
+    const isRuneFilter = (filter) => {
+      const kind = String(filter.label || filter.type || '').toLowerCase();
+      return /rune|bonded|soulcore|augment|perfect/.test(kind) || filter.bonded === true;
+    };
+    let insertAt = 0;
+    mainFilters.forEach((filter, index) => {
+      if (isRuneFilter(filter)) insertAt = index + 1;
+    });
+    modifierParts.splice(
+      insertAt,
+      0,
+      `${insertAt > 0 ? '<div class="stat-divider price-base-implicit-sep"></div>' : ''}${baseRow}`
+    );
+  }
+  const modifierRows = modifierParts.join('');
   const corruptedRows = corruptedFilters.length
     ? `<div class="stat-section-label corrupted-section-label">Corrupted implicit</div><div class="stat-list corrupted-mod-list">${corruptedFilters.map(rowHtml).join('')}</div>`
     : '';
@@ -564,7 +816,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     corruptedFilters.length && mainFilters.length
       ? '<div class="stat-divider"></div>'
       : '';
-  const rows = `${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
+  const rows = `${exactBaseRow}${exactBaseRow ? '<div class="stat-divider price-exact-base-sep"></div>' : ''}${propertyRows}${divider}${corruptedRows}${corruptedDivider}${modifierRows}${footerRows}`;
 
   const modeSwitch = result.item.rarity === 'unique' || result.isWarrant || !result.filters.length
     ? ''
@@ -718,11 +970,6 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   const kind = named ? item.baseType : item.itemClass;
   const ilvlValue = Number.isFinite(ctx.mins?.['misc.ilvl']) ? ctx.mins['misc.ilvl'] : item.itemLevel;
   const ilvlOn = Number.isFinite(ctx.mins?.['misc.ilvl']);
-  const baseOn =
-    ctx.exactBase === true || (ctx.exactBase === undefined && result.exactBase === true);
-  const baseEditor = `<span class="inline-ilvl ${baseOn ? 'is-on' : ''}" title="Search only this exact base type">
-       <button class="inline-toggle" data-action="exact-base" aria-pressed="${baseOn}" title="${baseOn ? 'Searching this base only' : 'Searching all bases in this class'}">Base${result.importantBase && ctx.exactBase === undefined ? ' •' : ''}</button>
-     </span>`;
   const ilvlEditor = Number.isFinite(ilvlValue)
     ? `<span class="inline-ilvl ${ilvlOn ? 'is-on' : ''}">
          <button class="inline-toggle" data-action="ilvl-filter" aria-pressed="${ilvlOn}" title="${ilvlOn ? 'Disable the item-level filter' : 'Enable the item-level filter'}">ilvl</button>
@@ -750,7 +997,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
            <input class="inline-ilvl-input" type="number" min="1" max="6" step="1" value="${esc(linksValue)}" data-min="socket.links" aria-label="Minimum Links" ${linksOn ? '' : 'disabled'} />
          </span>`
       : '';
-  const subtitle = [baseEditor, ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
+  const subtitle = [ilvlEditor, socketEditor, linksEditor, ...flags.map(esc)].filter(Boolean).join(' · ');
   const grantedSkills = Array.isArray(item.grantedSkills) ? item.grantedSkills : [];
   const grantedLabel = grantedSkills
     .map((skill) => `${skill.level ? `Level ${skill.level} ` : ''}${skill.name}`)
@@ -776,7 +1023,6 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
     stackTotal !== null
       ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${stackTotal}</strong> ${esc(summary.currency || '')}</div>`
       : '';
-
   const header = `
       <div class="item-title-row">
         ${icon}
@@ -790,11 +1036,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
       ${ctx.manualReturn ? '<button class="btn btn-ghost manual-return" data-action="manual-return">Back to builder</button>' : ''}
       ${grantedSkillHtml}
       ${stackLine}
-      ${
-        item.baseImplicit
-          ? `<div class="base-implicit"><span class="base-implicit-label">Base implicit</span><span class="base-implicit-text">${esc(item.baseImplicit)}</span></div>`
-          : ''
-      }`;
+      `;
 
   if (embedded) return `<div class="item-header-block">${header}</div>`;
 
@@ -978,60 +1220,7 @@ export function render(ctx) {
   );
 }
 
-function fitStatLabel(row) {
-  const name = row.querySelector('.stat-name');
-  const text = name && name.querySelector('.stat-text');
-  const overlay = name && name.querySelector('.stat-overlay');
-  if (!name || !text || !overlay) return;
-  const full = text.dataset.fullText || text.textContent || '';
-  const labels = overlay.textContent.replace(/\s+/g, ' ').trim();
-  if (!labels) return;
-  text.textContent = full;
-  overlay.style.display = 'none';
-  const baseHeight = name.getBoundingClientRect().height;
-  overlay.style.display = 'inline';
-  if (!baseHeight) return;
-  let low = 0;
-  let high = full.length;
-  let best = '';
-  while (low <= high) {
-    const middle = Math.floor((low + high) / 2);
-    const cut = middle < full.length ? `${full.slice(0, middle).trimEnd()}…` : full;
-    text.textContent = cut;
-    if (name.getBoundingClientRect().height <= baseHeight + 0.5) {
-      best = cut;
-      low = middle + 1;
-    } else {
-      high = middle - 1;
-    }
-  }
-  text.textContent = best || '…';
-}
-
-function restoreStatLabel(row) {
-  const name = row.querySelector('.stat-name');
-  const text = name && name.querySelector('.stat-text');
-  const overlay = name && name.querySelector('.stat-overlay');
-  if (!text) return;
-  text.textContent = text.dataset.fullText || text.textContent;
-  if (overlay) overlay.style.display = '';
-}
-
 export function bind(panel, ctx) {
-  if (!panel.dataset.statHoverBound) {
-    panel.dataset.statHoverBound = '1';
-    panel.addEventListener('pointerover', (event) => {
-      const row = event.target.closest && event.target.closest('.stat-row');
-      if (!row || row.contains(event.relatedTarget)) return;
-      fitStatLabel(row);
-    });
-    panel.addEventListener('pointerout', (event) => {
-      const row = event.target.closest && event.target.closest('.stat-row');
-      if (!row || row.contains(event.relatedTarget)) return;
-      restoreStatLabel(row);
-    });
-  }
-
   panel.querySelectorAll('[data-action="price-check"]').forEach((button) => {
     button.addEventListener('click', () => ctx.priceCheck());
   });
@@ -1298,6 +1487,43 @@ export function bind(panel, ctx) {
     input.addEventListener('change', () => {
       const value = Number(input.value);
       if (Number.isFinite(value) && ctx.setMin) ctx.setMin(input.dataset.min, value);
+    });
+  });
+
+  panel.querySelectorAll('[data-listing-open-trade]').forEach((button) => {
+    button.addEventListener('click', async (event) => {
+      event.stopPropagation();
+      const listing = (ctx.trade?.listings || []).find((entry) => entry.id === button.dataset.listingOpenTrade);
+      if (!listing || button.disabled) return;
+      const label = button.querySelector('span');
+      const previous = label ? label.textContent : '';
+      button.disabled = true;
+      if (label) label.textContent = 'Opening…';
+      try {
+        const result = await window.nyxih.openInTrade({
+          kind: 'listing',
+          listing: {
+            baseType: listing.baseType,
+            typeLine: listing.typeLine,
+            name: listing.name,
+            itemClass: listing.itemClass,
+            rarity: listing.rarity,
+            mods: listing.mods
+          },
+          league: ctx.league || ctx.trade?.league || ctx.state?.settings?.trade?.league || undefined,
+          label: [listing.name, listing.baseType || listing.typeLine].filter(Boolean).join(' ')
+        });
+        if (!result?.ok) {
+          ctx.toast?.(result?.message || 'Could not open in Trade Search.', 'error');
+        }
+      } catch {
+        ctx.toast?.('Could not open in Trade Search.', 'error');
+      } finally {
+        setTimeout(() => {
+          button.disabled = false;
+          if (label) label.textContent = previous;
+        }, 1200);
+      }
     });
   });
 

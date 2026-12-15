@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.99.0 (2026-12-14)
+**Status:** current as of 0.99.4 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -37,6 +37,19 @@
   and looked up in `data/area-index/<game>.json`, resolving campaign/map/hideout
   name collisions without level or name-suffix heuristics.
 
+### Trade Search
+
+- Full Path of Exile 1 & 2 market search in its own window, opened from the
+  tray or **Open in Trade** / a price-check query.
+- Path of Exile-style listing cards: natural-size item art with rune sockets,
+  title/base, properties, item level/requirements, tiered mods with hover
+  ranges and names, granted skills, buyout, price/fee/seller/listed age, and
+  travel / whisper / ignore actions.
+- Instant Buyout default, saved searches, stat filters, server-side sorting,
+  hide filters, open on site and load more.
+- The maximize button toggles between the remembered windowed size and a large
+  view without losing the windowed bounds.
+
 ### Price checker
 
 Triggered by **Alt+Q** (default), or by the price-check button. It sends the game's own copy shortcut once, reads the clipboard, parses the item text, and searches the official trade API.
@@ -45,13 +58,21 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
+- **Pseudo total Elemental Resistance** is checked by default for any elemental
+  resistance roll (including a single implicit); chaos stays separate.
+- **Exact base only** checkbox and a grey, clickable base implicit row pin or
+  unpin the base together with the selected mods.
+- Desecrated modifiers match both normal and desecrated versions of the same
+  stat; other selected mods stay required.
+- Compact body with a Path of Exile item description when a listing is clicked;
+  rune rows are light blue and no stat row shifts on hover.
 - Prices are shown as a summary plus the cheapest listings, with:
   - price and currency icon
   - corrupted state
   - item level and listing age
   - load-more listings
   - listing detail with modifiers
-  - **Open in browser** for the trade search
+  - **Open in Trade** (in-app Trade Search) and **Open in browser**
 - **Corrupted search rule:**
   - corrupted item → corrupted listings
   - uncorrupted item → Any

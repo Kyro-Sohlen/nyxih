@@ -215,7 +215,7 @@ function sanitize(patch) {
   if (patch.ui && typeof patch.ui === 'object') {
     const ui = {};
     if (typeof patch.ui.notes === 'string') ui.notes = patch.ui.notes.slice(0, 200_000);
-    if (['feed', 'regex', 'notes', 'mini', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
+    if (['feed', 'regex', 'notes', 'mini', 'stopwatch', 'mini-categories', 'mini-runs', 'market', 'custom-hotkeys', 'settings'].includes(patch.ui.lastView)) {
       ui.lastView = patch.ui.lastView;
     }
     if (['blue', 'brass', 'wraeclast', 'light', 'graphite'].includes(patch.ui.theme)) {

@@ -1,7 +1,20 @@
-/* Nyxih Helper — area guide only. Stopwatch lives on its own page. */
+import { esc } from '../lib.js';
+import { render as renderFeed } from './feed.js';
+
+/* Companion — Nyxih Helper, Stopwatch entry and the collapsible campaign guide. */
+
+function guideSummary(ctx) {
+  const tracker = ctx.tracker;
+  const zone = tracker?.zone?.name || tracker?.pendingZone || '';
+  const act = tracker?.zone?.actName || '';
+  if (!zone) return 'Area guide and leveling tips';
+  return [act, zone].filter(Boolean).join(' · ');
+}
 
 export function render(ctx) {
   const state = ctx.mini || {};
+  const guideOpen = Boolean(ctx.companionGuideOpen);
+  const feed = guideOpen ? renderFeed(ctx) : '';
   return `
     <section class="card">
       <div class="card-head">
@@ -31,11 +44,22 @@ export function render(ctx) {
         <span class="eyebrow">Stopwatch</span>
       </div>
       <p class="muted small" style="margin:8px 0 10px">
-        Timers, the Stopwatch panel, categories and saved runs now live on their own page.
+        Timers, the Stopwatch panel, categories and saved runs open inside Companion.
         They do not switch the Helper or hide it while a map timer is running.
       </p>
       <button class="btn btn-primary" id="mini-open-stopwatch" type="button">Open Stopwatch</button>
     </section>
+
+    <section class="card companion-guide-card" style="margin-top:10px">
+      <button class="companion-guide-bar" id="companion-guide-toggle" type="button" aria-expanded="${guideOpen}">
+        <span class="companion-guide-bar-main">
+          <span class="eyebrow">Campaign guide</span>
+          <span class="companion-guide-summary">${esc(guideSummary(ctx))}</span>
+        </span>
+        <svg class="icon companion-guide-chevron ${guideOpen ? 'is-open' : ''}" aria-hidden="true"><use href="#i-chevron" /></svg>
+      </button>
+    </section>
+    ${guideOpen ? `<div class="stack companion-guide-content">${feed}</div>` : ''}
   `;
 }
 
@@ -64,5 +88,9 @@ export function bind(panel, ctx) {
   });
   panel.querySelector('#mini-open-stopwatch')?.addEventListener('click', () => {
     ctx.setView?.('stopwatch');
+  });
+  panel.querySelector('#companion-guide-toggle')?.addEventListener('click', () => {
+    ctx.companionGuideOpen = !ctx.companionGuideOpen;
+    ctx.renderActive?.();
   });
 }

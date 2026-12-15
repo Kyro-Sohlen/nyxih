@@ -182,6 +182,102 @@ test('a single energy-shield roll stays explicit, not pseudo', () => {
   assert.equal(filter.id, 'explicit.stat_es');
 });
 
+test('a single elemental resistance roll becomes a pseudo total', () => {
+  const pseudoId = 'pseudo.pseudo_total_elemental_resistance';
+  const stats = { byId: new Map([[pseudoId, { text: '+#% total Elemental Resistance' }]]) };
+  const mod = {
+    text: '+22% to Cold Resistance',
+    values: [22],
+    type: 'implicit',
+    bounds: { min: 20, max: 30 }
+  };
+  const stat = { id: 'implicit.stat_cold_resistance', text: '+#% to Cold Resistance', type: 'implicit' };
+  const [filter] = groupFilters([{ mod, stat }], stats);
+  assert.equal(filter.pseudo, true);
+  assert.equal(filter.id, pseudoId);
+  assert.equal(filter.roll, 22);
+  assert.equal(filter.display, '+22% total Elemental Resistance');
+  assert.equal(filter.implicitOnly, true);
+});
+
+test('chaos resistance stays specific and never becomes elemental resistance', () => {
+  const elementalId = 'pseudo.pseudo_total_elemental_resistance';
+  const stats = {
+    byId: new Map([
+      [elementalId, { text: '+#% total Elemental Resistance' }],
+      ['pseudo.pseudo_total_chaos_resistance', { text: '+#% total Chaos Resistance' }]
+    ])
+  };
+  const mod = { text: '+22% to Chaos Resistance', values: [22], type: 'implicit' };
+  const stat = { id: 'implicit.stat_chaos_resistance', text: '+#% to Chaos Resistance', type: 'implicit' };
+  const [filter] = groupFilters([{ mod, stat }], stats);
+  assert.equal(filter.pseudo, false);
+  assert.equal(filter.id, 'implicit.stat_chaos_resistance');
+  assert.notEqual(filter.id, elementalId);
+});
+
+test('all elemental resistance counts once per element in the pseudo total', () => {
+  const pseudoId = 'pseudo.pseudo_total_elemental_resistance';
+  const stats = { byId: new Map([[pseudoId, { text: '+#% total Elemental Resistance' }]]) };
+  const mod = { text: '+15% to all Elemental Resistances', values: [15], type: 'explicit' };
+  const stat = { id: 'explicit.stat_all_res', text: '+#% to all Elemental Resistances', type: 'explicit' };
+  const [filter] = groupFilters([{ mod, stat }], stats);
+  assert.equal(filter.pseudo, true);
+  assert.equal(filter.roll, 45);
+});
+
+test('exact base checkbox query keeps the selected mods', () => {
+  const body = buildQuery(
+    { rarity: 'rare', baseType: 'Obsidian Dagger', tradeBase: 'Obsidian Dagger', itemClass: 'Daggers', mods: [] },
+    [{ id: 'explicit.stat_1509134228', min: 17, max: null }],
+    { exactBase: true, category: 'weapon.dagger' }
+  );
+  assert.equal(body.query.type, 'Obsidian Dagger');
+  assert.equal(body.query.stats[0].filters[0].id, 'explicit.stat_1509134228');
+  assert.equal(body.query.stats[0].filters[0].value.min, 17);
+});
+
+test('desecrated mods search both normal and desecrated stats through an OR group', () => {
+  const stats = {
+    byId: new Map([
+      ['explicit.stat_1940865751', { text: 'Adds # to # Physical Damage' }],
+      ['desecrated.stat_1940865751', { text: 'Adds # to # Physical Damage' }]
+    ])
+  };
+  const mod = {
+    text: 'Adds 2 to 5 Physical Damage',
+    values: [2, 5],
+    type: 'desecrated',
+    label: 'desecrated'
+  };
+  const stat = { id: 'explicit.stat_1940865751', text: 'Adds # to # Physical Damage', type: 'explicit' };
+  const [filter] = groupFilters([{ mod, stat }], stats);
+  assert.equal(filter.label, 'desecrated');
+  assert.equal(filter.id, 'explicit.stat_1940865751');
+  assert.deepEqual(filter.orIds, ['desecrated.stat_1940865751']);
+
+  const body = buildQuery(
+    { rarity: 'rare', baseType: 'Obsidian Dagger', tradeBase: 'Obsidian Dagger', itemClass: 'Daggers', mods: [] },
+    [
+      { id: 'explicit.stat_1509134228', min: 15 },
+      { id: filter.id, min: 2.5, orIds: filter.orIds }
+    ],
+    { exactBase: true, category: 'weapon.dagger' }
+  );
+  assert.equal(body.query.type, 'Obsidian Dagger');
+  assert.equal(body.query.stats[0].type, 'and');
+  assert.deepEqual(body.query.stats[0].filters.map((entry) => entry.id), ['explicit.stat_1509134228']);
+  const orGroup = body.query.stats.find((group) => group.type === 'count');
+  assert.ok(orGroup, 'desecrated row becomes a count/OR stat group');
+  assert.equal(orGroup.value.min, 1);
+  assert.deepEqual(
+    orGroup.filters.map((entry) => entry.id),
+    ['explicit.stat_1940865751', 'desecrated.stat_1940865751']
+  );
+  assert.equal(orGroup.filters[0].value.min, 2.5);
+  assert.equal(orGroup.filters[1].value.min, 2.5);
+});
+
 test('multiple life rolls still combine into a pseudo total', () => {
   const pseudoId = 'pseudo.pseudo_total_life';
   const stats = { byId: new Map([[pseudoId, { text: '+# total maximum Life' }]]) };

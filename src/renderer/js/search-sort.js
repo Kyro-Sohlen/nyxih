@@ -1,0 +1,183 @@
+/**
+ * Pure sorting helpers for the Trade Search window (also unit-tested in Node).
+ *
+ * The previous inline helpers called `normalizeStatText` and `canonicalStatKey`,
+ * but those functions were no longer defined anywhere — every stat/mod click
+ * threw a ReferenceError before it could reorder results. Keep these pure and
+ * load this file before search.js.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.NyxihSearchSort = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // Trade API sort keys used by the official site / PoE Overlay.
+  const SERVER_SORT_KEYS = {
+    evasion: 'ev',
+    armour: 'ar',
+    energyShield: 'es',
+    ward: 'ward',
+    block: 'block',
+    spirit: 'spirit',
+    dps: 'dps',
+    pdps: 'pdps',
+    edps: 'edps',
+    aps: 'aps',
+    crit: 'crit',
+    ilvl: 'ilvl',
+    quality: 'quality'
+  };
+
+  function cleanTradeTokens(text) {
+    return String(text || '').replace(/\[([^\]|]+)(?:\|([^\]]+))?\]/g, (_match, base, alias) => alias || base);
+  }
+
+  /**
+   * Normalise a stat line for matching listing mods against the trade stat
+   * metadata. Numbers/ranges become '#'; case, whitespace and trailing periods
+   * are ignored.
+   */
+  function normalizeStatText(value) {
+    return cleanTradeTokens(value)
+      .toLowerCase()
+      .replace(/[-\u2013\u2014]\s*\d+(?:\.\d+)?/g, '#')
+      .replace(/\d+(?:\.\d+)?/g, '#')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*([(),])\s*/g, '$1')
+      .trim()
+      .replace(/\.$/, '');
+  }
+
+  /**
+   * Map result-column keys (property slugs and stat aliases) to the canonical
+   * keys used by SERVER_SORT_KEYS. Unknown keys are returned normalised so the
+   * local sort still works.
+   */
+  function canonicalStatKey(key) {
+    const raw = String(key || '')
+      .toLowerCase()
+      .trim();
+    const aliases = {
+      evasion: 'evasion',
+      'evasion-rating': 'evasion',
+      armour: 'armour',
+      armor: 'armour',
+      'armour-rating': 'armour',
+      'energy-shield': 'energyShield',
+      energyshield: 'energyShield',
+      es: 'energyShield',
+      ward: 'ward',
+      'runic-ward': 'ward',
+      block: 'block',
+      'block-chance': 'block',
+      spirit: 'spirit',
+      dps: 'dps',
+      pdps: 'pdps',
+      edps: 'edps',
+      'physical-dps': 'pdps',
+      'elemental-dps': 'edps',
+      'attacks-per-second': 'aps',
+      aps: 'aps',
+      'critical-hit-chance': 'crit',
+      crit: 'crit',
+      ilvl: 'ilvl',
+      'item-level': 'ilvl',
+      quality: 'quality'
+    };
+    if (aliases[raw]) return aliases[raw];
+    return raw.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  /**
+   * GGG's sort parameter expects the stat's own domain-qualified id
+   * (e.g. `explicit.stat_123`), matching the trade site's server sort. Sending
+   * `stat.explicit.stat_123` splits as domain `stat`, which the API rejects.
+   */
+  function statSortKey(statId) {
+    return String(statId || '').trim();
+  }
+
+  function modSortValue(listing, key) {
+    const mods = Array.isArray(listing?.mods) ? listing.mods : [];
+    const wanted = normalizeStatText(key);
+    const mod =
+      mods.find((entry) => entry.key === key) ||
+      (wanted
+        ? mods.find((entry) => normalizeStatText(entry.key || entry.text) === wanted)
+        : null);
+    if (!mod) return NaN;
+    const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+    return numbers.length ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length : NaN;
+  }
+
+  function sortValue(listing, key, sortModKey = '') {
+    if (key === 'ilvl') return Number(listing.ilvl);
+    if (key === 'price') return Number(listing.price?.amount);
+    if (key === 'mod') return modSortValue(listing, sortModKey);
+    if (String(key).startsWith('prop:')) {
+      const propertyKey = String(key).slice(5);
+      const property = (listing.preview?.properties || []).find((entry) => entry.key === propertyKey);
+      return property ? Number(property.value) : NaN;
+    }
+    return Number(listing.stats?.[key]);
+  }
+
+  /**
+   * Local fallback order. Missing values sort last in both directions; a stable
+   * order keeps equal rolls in their server order.
+   */
+  function sortListings(listings, { sortKey = '', sortDir = -1, sortModKey = '' } = {}) {
+    const source = Array.isArray(listings) ? listings.slice() : [];
+    if (!sortKey) return source;
+    const direction = Number(sortDir) < 0 ? -1 : 1;
+    return source
+      .map((listing, index) => ({ listing, index }))
+      .sort((a, b) => {
+        const av = sortValue(a.listing, sortKey, sortModKey);
+        const bv = sortValue(b.listing, sortKey, sortModKey);
+        const aValid = Number.isFinite(av);
+        const bValid = Number.isFinite(bv);
+        if (!aValid && !bValid) return a.index - b.index;
+        if (!aValid) return 1;
+        if (!bValid) return -1;
+        if (av === bv) return a.index - b.index;
+        return (av - bv) * direction;
+      })
+      .map((entry) => entry.listing);
+  }
+
+  function findStatIdForModKey(meta, key) {
+    const wanted = normalizeStatText(key);
+    if (!wanted || !meta?.stats) return null;
+    for (const group of meta.stats) {
+      for (const entry of group.entries || []) {
+        if (normalizeStatText(entry.text) === wanted) return entry.id;
+      }
+    }
+    // Fallback only when the exact stat text is absent (local/global variants,
+    // legacy metadata). Prefer the shortest containing text to avoid matching a
+    // broadly-worded stat.
+    let best = null;
+    for (const group of meta.stats) {
+      for (const entry of group.entries || []) {
+        const text = normalizeStatText(entry.text);
+        if (!text) continue;
+        if (!text.includes(wanted) && !wanted.includes(text)) continue;
+        if (!best || text.length < best.text.length) best = { text, id: entry.id };
+      }
+    }
+    return best ? best.id : null;
+  }
+
+  return {
+    SERVER_SORT_KEYS,
+    normalizeStatText,
+    canonicalStatKey,
+    statSortKey,
+    modSortValue,
+    sortValue,
+    sortListings,
+    findStatIdForModKey
+  };
+});

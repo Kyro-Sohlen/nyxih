@@ -31,17 +31,26 @@ const categoryDialog = document.getElementById('category-dialog');
 const categoryDialogList = document.getElementById('category-dialog-list');
 const categoryDialogNew = document.getElementById('category-dialog-new-name');
 const MATTE_COLORS = ['#c9ccd1', '#93a8e0', '#8fbf9f', '#e0b46a', '#d08a4a', '#c98a8a', '#b18ad0', '#7fb7b3'];
-const MOD_COLORS = {  explicit: '#8888ff',
-  implicit: '#8888ff',
-  unique: '#8888ff',
-  prefix: '#8888ff',
-  suffix: '#8888ff',
-  rune: '#b0d8e8',
-  corrupted: '#b0d8e8',
-  crafted: '#b4b4ff',
-  enchant: '#b4b4ff',
-  fractured: '#a29162',
-  desecrated: '#c58be0',
+// Explicit and basic implicit mods use PoE item blue. Mods that come from
+// socketed runes / soul cores (and other non-base sources) use the cyan tone
+// GGG gives rune modifiers.
+const ITEM_BLUE = '#8080ff';
+const RUNE_CYAN = '#b0d8e8';
+const MOD_COLORS = {
+  explicit: ITEM_BLUE,
+  implicit: ITEM_BLUE,
+  unique: ITEM_BLUE,
+  prefix: ITEM_BLUE,
+  suffix: ITEM_BLUE,
+  rune: RUNE_CYAN,
+  bonded: RUNE_CYAN,
+  grant: ITEM_BLUE,
+  corrupted: RUNE_CYAN,
+  crafted: ITEM_BLUE,
+  enchant: RUNE_CYAN,
+  fractured: '#c8a86a',
+  forgemarked: '#e0b860',
+  desecrated: '#86c98c',
   sanctified: '#e5c07b',
   searing: '#e06a3a',
   eater: '#5fd3c4',
@@ -53,17 +62,15 @@ const MOD_COLORS = {  explicit: '#8888ff',
   warlord: '#e05a5a',
   synthesised: '#8ab4ff',
   foulborn: '#c81080',
-  soulcore: '#b0d8e8',
-  augment: '#b0d8e8',
+  soulcore: RUNE_CYAN,
+  augment: RUNE_CYAN,
   perfect: '#e5c07b'
 };
 
 const STAT_DEFS = [
   ['dps', 'DPS'],
-  ['pdps', 'pDPS'],
-  ['edps', 'eDPS'],
-  ['aps', 'APS'],
-  ['crit', 'Crit'],
+  ['pdps', 'Physical DPS'],
+  ['edps', 'Elemental DPS'],
   ['block', 'Block'],
   ['armour', 'Armour'],
   ['evasion', 'Evasion'],
@@ -90,28 +97,68 @@ const STAT_QUERY_FILTERS = {
   quality: ['misc_filters', 'quality']
 };
 
-// Trade API sort keys used by the official site / PoE Overlay.
-const SERVER_SORT_KEYS = {
-  evasion: 'ev',
-  armour: 'ar',
-  energyShield: 'es',
-  ward: 'ward',
-  block: 'block',
-  spirit: 'spirit',
-  dps: 'dps',
-  pdps: 'pdps',
-  edps: 'edps',
-  aps: 'aps',
-  crit: 'crit',
-  ilvl: 'ilvl',
-  quality: 'quality'
-};
+// Pure sorting helpers live in search-sort.js (loaded before this script) so
+// they can be unit-tested without a browser DOM.
+const {
+  SERVER_SORT_KEYS,
+  canonicalStatKey,
+  statSortKey,
+  sortListings,
+  findStatIdForModKey
+} = window.NyxihSearchSort;
+const { modAffixes, modHoverText, listedAgo, artSizeFor } = window.NyxihSearchCard;
 
 function formatStat(value, key) {
   if (!Number.isFinite(value)) return '';
   if (key === 'crit') return `${value.toFixed(2)}%`;
   if (key === 'aps') return value.toFixed(2);
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
+const CURRENCY_NAMES = {
+  chaos: 'Chaos Orb',
+  divine: 'Divine Orb',
+  exalted: 'Exalted Orb',
+  regal: 'Regal Orb',
+  alch: 'Orb of Alchemy',
+  alteration: 'Orb of Alteration',
+  annul: 'Orb of Annulment',
+  vaal: 'Vaal Orb',
+  mirror: 'Mirror of Kalandra',
+  exaltedorb: 'Exalted Orb',
+  divineorb: 'Divine Orb',
+  chaosorb: 'Chaos Orb',
+  regalorb: 'Regal Orb'
+};
+
+function currencyLabel(code) {
+  const raw = String(code || '').trim();
+  const key = raw.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  if (CURRENCY_NAMES[key]) return CURRENCY_NAMES[key];
+  if (!raw) return 'Currency';
+  const words = raw.replace(/[_-]+/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return /\borb\b/i.test(words) ? words : `${words} Orb`;
+}
+
+function currencyShort(code) {
+  return currencyLabel(code).replace(/\s+Orb$/i, '');
+}
+
+/**
+ * GGG colours item property values: most are white, elemental rolls use the
+ * element colour, and an aggregated "Elemental Damage" line alternates
+ * fire / cold / lightning in order.
+ */
+function propertyValueClass(name, index) {
+  const property = String(name || '').toLowerCase();
+  if (/fire/.test(property)) return 'ggg-val-fire';
+  if (/cold/.test(property)) return 'ggg-val-cold';
+  if (/lightning/.test(property)) return 'ggg-val-lightning';
+  if (/chaos/.test(property)) return 'ggg-val-chaos';
+  if (/elemental/.test(property)) {
+    return ['ggg-val-fire', 'ggg-val-cold', 'ggg-val-lightning'][index] || 'ggg-val';
+  }
+  return 'ggg-val';
 }
 
 const state = {
@@ -139,6 +186,8 @@ const state = {
   sortKey: '',
   sortDir: -1,
   sortModKey: '',
+  lastPayloadKey: '',
+  importedQuery: null,
   saveDraft: { icon: '', color: '#c9ccd1' }
 };
 
@@ -556,41 +605,6 @@ function renderSuggestions() {
   });
 }
 
-function modSortValue(listing, key) {
-  const mod = (listing.mods || []).find((entry) => entry.key === key);
-  if (!mod) return NaN;
-  const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
-  return numbers.length ? numbers.reduce((sum, value) => sum + value, 0) / numbers.length : NaN;
-}
-
-function sortValue(listing, key) {
-  if (key === 'ilvl') return Number(listing.ilvl);
-  if (key === 'price') return Number(listing.price?.amount);
-  if (key === 'mod') return modSortValue(listing, state.sortModKey);
-  if (key.startsWith('prop:')) {
-    const propertyKey = key.slice(5);
-    const property = (listing.preview?.properties || []).find((entry) => entry.key === propertyKey);
-    return property ? Number(property.value) : NaN;
-  }
-  return Number(listing.stats?.[key]);
-}
-
-function sortListings(listings) {
-  if (!state.sortKey) return listings.slice();
-  const key = state.sortKey;
-  const direction = state.sortDir;
-  return listings.slice().sort((a, b) => {
-    const av = sortValue(a, key);
-    const bv = sortValue(b, key);
-    const aValid = Number.isFinite(av);
-    const bValid = Number.isFinite(bv);
-    if (!aValid && !bValid) return 0;
-    if (!aValid) return 1;
-    if (!bValid) return -1;
-    return (av - bv) * direction;
-  });
-}
-
 function saveIgnoredAccounts() {
   try {
     window.localStorage?.setItem('nyxih.trade.ignoredAccounts', JSON.stringify([...state.ignoredAccounts]));
@@ -637,6 +651,30 @@ async function loadMoreListings({ silent = false, force = false } = {}) {
   }
 }
 
+async function requestServerSort(sortKey) {
+  if (state.importedQuery?.queryBody) {
+    const query = state.importedQuery.queryBody.query;
+    const nextSort = { [sortKey]: state.sortDir < 0 ? 'desc' : 'asc' };
+    const result = await window.nyxih.tradeSearchRunImported({
+      queryBody: { query, sort: nextSort },
+      league: state.importedQuery.league,
+      game: state.importedQuery.game
+    });
+    if (result?.ok) {
+      state.importedQuery.queryBody = { query, sort: nextSort };
+      state.lastResult = result;
+      state.lastPayloadKey = '';
+    }
+    return result;
+  }
+  return window.nyxih.tradeSearchRun({
+    ...payloadState(),
+    batch: 20,
+    sortKey,
+    sortDirection: state.sortDir < 0 ? 'desc' : 'asc'
+  });
+}
+
 async function serverSortByKey(deepKey) {
   if (!state.lastResult?.id) return false;
   const sortKey = SERVER_SORT_KEYS[deepKey];
@@ -645,12 +683,7 @@ async function serverSortByKey(deepKey) {
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   state.lastListingRequestAt = Date.now();
   note('Sorting on the trade server…');
-  const result = await window.nyxih.tradeSearchRun({
-    ...payloadState(),
-    batch: 20,
-    sortKey,
-    sortDirection: state.sortDir < 0 ? 'desc' : 'asc'
-  });
+  const result = await requestServerSort(sortKey);
   if (!result?.ok) {
     note(result?.message || 'Server sort failed.');
     return false;
@@ -660,18 +693,15 @@ async function serverSortByKey(deepKey) {
 }
 
 async function serverSortByModifier(key) {
-  const statId = findStatIdForModKey(key);
+  const statId = findStatIdForModKey(state.meta, key);
   if (!statId || !state.lastResult?.id) return false;
   const wait = 1200 - (Date.now() - state.lastListingRequestAt);
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   state.lastListingRequestAt = Date.now();
   note('Sorting on the trade server…');
-  const result = await window.nyxih.tradeSearchRun({
-    ...payloadState(),
-    batch: 20,
-    sortKey: `stat.${statId}`,
-    sortDirection: state.sortDir < 0 ? 'desc' : 'asc'
-  });
+  // The API expects the stat's domain-qualified id (`explicit.stat_*`),
+  // not `stat.explicit.stat_*`.
+  const result = await requestServerSort(statSortKey(statId));
   if (!result?.ok) {
     note(result?.message || 'Server sort failed.');
     return false;
@@ -680,37 +710,25 @@ async function serverSortByModifier(key) {
   return true;
 }
 
-function findStatIdForModKey(key) {
-  const wanted = normalizeStatText(key);
-  if (!wanted || !state.meta?.stats) return null;
-  for (const group of state.meta.stats) {
-    for (const entry of group.entries || []) {
-      if (normalizeStatText(entry.text) === wanted) return entry.id;
-    }
-  }
-  for (const group of state.meta.stats) {
-    for (const entry of group.entries || []) {
-      const text = normalizeStatText(entry.text);
-      if (text.includes(wanted) || wanted.includes(text)) return entry.id;
-    }
-  }
-  return null;
-}
-
 function renderResults(result) {
   if (result) state.lastResult = result;
   const restoreScroll = result ? 0 : resultsEl.scrollTop;
   const allSource = state.lastResult?.listings || [];
   state.lastListings = allSource;
   const source = allSource.filter((listing) => !state.ignoredAccounts.has(listing.account));
-  const listings = sortListings(source);
+  const listings = sortListings(source, {
+    sortKey: state.sortKey,
+    sortDir: state.sortDir,
+    sortModKey: state.sortModKey
+  });
   state.lastOrdered = listings;
   const clearIgnored = document.getElementById('clear-ignored');
   if (clearIgnored) {
     clearIgnored.hidden = state.ignoredAccounts.size === 0;
     clearIgnored.textContent = `Ignored: ${state.ignoredAccounts.size}`;
   }
-  resultsCount.textContent = `${Number(result?.total || state.lastResult?.total || 0).toLocaleString()} found · ${Number(result?.travelReady || state.lastResult?.travelReady || 0)} travel-ready`;
+  const resultLeague = result?.league || state.lastResult?.league || state.league;
+  resultsCount.textContent = `${Number(result?.total || state.lastResult?.total || 0).toLocaleString()} found · ${Number(result?.travelReady || state.lastResult?.travelReady || 0)} travel-ready${resultLeague ? ` · ${resultLeague}` : ''}`;
   const openButton = document.getElementById('open-trade');
   if (openButton) openButton.disabled = !(result?.url || state.lastResult?.url);
   state.lastUrl = result?.url || state.lastResult?.url || null;
@@ -729,6 +747,7 @@ function renderResults(result) {
   };
   resultsEl.innerHTML = listings.map((listing, index) => {
     const rarity = rarityClass(listing.rarity);
+    const artClass = artSizeFor(listing);
     const fullName = (listing.name || '').trim();
     const typeLine = (listing.typeLine || listing.baseType || '').trim();
     const title = fullName && fullName !== typeLine ? fullName : typeLine || fullName || 'Unknown item';
@@ -738,32 +757,88 @@ function renderResults(result) {
       : `<span class="result-icon-frame result-icon-empty"></span>`;
     const coin = listing.price.icon
       ? `<img class="coin" src="${esc(listing.price.icon)}" alt="" title="${esc(listing.price.currency)}" />`
-      : `<span class="result-currency">${esc(listing.price.currency)}</span>`;
-    const meta = [
-      subtitle,
-      Number.isFinite(listing.ilvl) ? `ilvl ${listing.ilvl}` : '',
-      listing.corrupted ? 'corrupted' : ''
-    ].filter(Boolean).join(' · ');
-    const mods = (listing.mods || []).map((mod) => {
+      : '';
+    const priceCurrency = currencyLabel(listing.price.currency);
+    const buyoutCurrency = currencyShort(listing.price.currency);
+    const mods = (listing.mods || []).map((mod, modIndex, allMods) => {
       const label = String(mod.label || mod.type || 'explicit').toLowerCase();
       const color = MOD_COLORS[label] || MOD_COLORS[String(mod.type || '').toLowerCase()] || 'var(--muted)';
       const active = state.sortKey === 'mod' && state.sortModKey === mod.key;
-      return `<button class="result-mod is-sortable ${active ? 'is-sorted' : ''}" style="color:${color}" type="button" data-mod-key="${esc(mod.key)}" title="Sort by this modifier"><span class="mod-kind kind-${esc(kindClass(label))}">${esc(label.toUpperCase())}</span><span class="result-mod-text">${esc(mod.text)}${active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : ''}</span></button>`;
+      const newGroup = modIndex > 0 && String(allMods[modIndex - 1].type || '') !== String(mod.type || '');
+      const origin =
+        label === 'grant'
+          ? 'Granted skill'
+          : mod.bonded || label === 'bonded'
+            ? 'Bonded rune modifier'
+            : label === 'rune'
+              ? 'Socketed rune modifier'
+              : label === 'implicit'
+                ? 'Item implicit'
+                : label === 'fractured'
+                  ? 'Fractured modifier'
+                  : label === 'forgemarked'
+                    ? 'Forgemarked modifier'
+                    : label === 'desecrated'
+                      ? 'Desecrated (Abyss) modifier'
+                      : label === 'crafted'
+                        ? 'Crafted modifier'
+                        : label === 'enchant'
+                          ? 'Enchant modifier'
+                          : 'Item explicit modifier';
+      if (label === 'grant') {
+        return `<div class="ggg-mod ggg-grant ${newGroup ? 'ggg-mod-new-group' : ''}" title="${esc(origin)}">
+          <span class="ggg-grant-icon">${mod.icon ? `<img src="${esc(mod.icon)}" alt="" loading="lazy" />` : ''}</span>
+          <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}</span>
+        </div>`;
+      }
+      const affixes = modAffixes(mod);
+      const tierParts = affixes.filter((part) => part.tier);
+      const hoverTierParts = affixes.filter((part) => part.hoverTier);
+      const hoverNameParts = affixes.filter((part) => part.hoverName);
+      const joinParts = (parts, pick) =>
+        parts
+          .map((part) => `<span class="ggg-tier ggg-tier-${part.cls}">${esc(pick(part))}</span>`)
+          .join('<span class="ggg-tier-sep">+</span>');
+      // GGG's left column shows affix tiers only for tiered affixes; rune and
+      // implicit lines stay blank until hovered (then only a range appears).
+      // On hover the tier expands to tier + roll range and the right column
+      // reveals the affix name/level, all inside fixed grid tracks.
+      const baseTier = tierParts.length ? joinParts(tierParts, (part) => part.tier) : '';
+      const hoverTier = hoverTierParts.length ? joinParts(hoverTierParts, (part) => part.hoverTier) : '';
+      const hoverName = hoverNameParts.length ? joinParts(hoverNameParts, (part) => part.hoverName) : '';
+      const arrow = active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : '';
+      const hoverText = modHoverText(mod);
+      const titleText = `${origin}${hoverText ? ` · ${hoverText}` : ''} · Click to sort`;
+      const abyssClass = label === 'desecrated' ? ' ggg-mod-desecrated' : '';
+      return `<button class="ggg-mod is-sortable ${active ? 'is-sorted' : ''} ${newGroup ? 'ggg-mod-new-group' : ''}${abyssClass}" type="button" data-mod-key="${esc(mod.key)}" title="${esc(titleText)}">
+        <span class="ggg-mod-tier">
+          <span class="ggg-tier-base">${baseTier}</span>
+          ${hoverTier ? `<span class="ggg-tier-hover">${hoverTier}</span>` : ''}
+        </span>
+        <span class="ggg-mod-text" style="color:${color}">${esc(mod.text)}${arrow ? `<span class="ggg-mod-arrow">${arrow}</span>` : ''}</span>
+        <span class="ggg-mod-name">${hoverName ? `<span class="ggg-name-hover">${hoverName}</span>` : ''}</span>
+      </button>`;
     }).join('');
     const statChips = STAT_DEFS
       .filter(([key]) => Number.isFinite(Number(listing.stats?.[key])))
       .map(([key, label]) => {
         const active = state.sortKey === key;
         const arrow = active ? (state.sortDir < 0 ? '↓' : '↑') : '';
-        return `<button class="result-stat ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${key}" title="Sort by ${label}">${label} <strong>${formatStat(Number(listing.stats[key]), key)}</strong>${arrow ? `<span>${arrow}</span>` : ''}</button>`;
+        return `<button class="ggg-stat is-sortable ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${key}" title="Sort by ${esc(label)}"><span>${esc(label)}:</span><strong>${formatStat(Number(listing.stats[key]), key)}</strong>${arrow ? `<span class="ggg-stat-arrow">${arrow}</span>` : ''}</button>`;
       }).join('');
     const propertyRows = (listing.preview?.properties || [])
       .map((property) => {
         const sortKey = property.key ? `prop:${property.key}` : '';
         const active = sortKey && state.sortKey === sortKey;
         const arrow = active ? (state.sortDir < 0 ? ' ↓' : ' ↑') : '';
-        const inner = `<span>${esc(property.name)}:</span>${property.values.map((value) => `<strong>${esc(value)}</strong>`).join(' ')}${arrow}`;
-        return `<button class="preview-property is-sortable ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${esc(sortKey)}" title="Sort by ${esc(property.name)}">${inner}</button>`;
+        const values = (property.values || [])
+          .map(
+            (value, valueIndex) =>
+              `<strong class="${propertyValueClass(property.name, valueIndex)}">${esc(value)}</strong>`
+          )
+          .join('<span class="ggg-prop-sep">, </span>');
+        const inner = `<span class="ggg-prop-label">${esc(property.name)}:</span>${values}${arrow}`;
+        return `<button class="ggg-prop is-sortable ${active ? 'is-sorted' : ''}" type="button" data-sort-key="${esc(sortKey)}" title="Sort by ${esc(property.name)}">${inner}</button>`;
       })
       .join('');
     const itemLevelActive = state.sortKey === 'ilvl';
@@ -780,51 +855,76 @@ function renderResults(result) {
       : '';
     // Instant-buyout listings can be both travelled to and whispered. Show both
     // actions when both are available; never hide chat just because travel exists.
-    const actions = `${travelButton}${whisperButton}`;
+    const ignoreButton = `<button class="result-ignore-icon" type="button" data-ignore-index="${index}" title="Ignore Player" aria-label="Ignore Player">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="m6.4 6.4 11.2 11.2" /></svg>
+        </button>`;
+    const actions = `${travelButton}${whisperButton}${ignoreButton}`;
     const requirementText = (listing.preview?.requirements || [])
       .map((requirement) => /^Level$/i.test(requirement.name)
-        ? `Level ${requirement.values.join(', ')}`
+        ? `Level: ${requirement.values.join(', ')}`
         : `${requirement.values.join(', ')} ${requirement.name}`)
       .join(', ');
-    return `<article class="result-card rarity-border-${rarity} rarity-frame-${rarity}">
-      <div class="official-preview rarity-frame-${rarity}">
-        <div class="preview-toolbar">
-          <span class="preview-icon">${icon}</span>
-          <div class="preview-identity">
-            <div class="preview-title rarity-${rarity}">${esc(title)}</div>
-            ${subtitle ? `<div class="preview-type">${esc(subtitle)}</div>` : ''}
+    const listed = listedAgo(listing.indexed);
+    const buyoutLine =
+      Number.isFinite(Number(listing.price?.amount)) && listing.price?.currency
+        ? `<div class="ggg-buyout">${esc(`-B/O ${listing.price.amount} ${buyoutCurrency}`)}</div>`
+        : '';
+    const runes = Array.isArray(listing.runes) ? listing.runes : [];
+    const socketsRow = runes.length
+      ? `<div class="ggg-sockets">${runes
+          .map(
+            (rune) =>
+              `<span class="ggg-socket" title="${esc(rune.typeLine || '')}">${rune.icon ? `<img src="${esc(rune.icon)}" alt="" loading="lazy" />` : `<span class="ggg-socket-fallback">${esc(String(rune.typeLine || '?').slice(0, 1))}</span>`}</span>`
+          )
+          .join('')}</div>`
+      : '';
+    return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}">
+      <div class="ggg-layout">
+        <div class="ggg-item${artClass ? ` art-${artClass}` : ''}"><div class="ggg-art">${icon}${socketsRow}</div></div>
+        <div class="ggg-info">
+          <div class="ggg-head">
+            <div class="ggg-title">${esc(title)}</div>
+            ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
+            ${listing.corrupted ? `<div class="ggg-corrupt">${esc('Corrupted')}</div>` : ''}
           </div>
-          <div class="preview-trade">
-            <div class="preview-trade-seller">
-              <span class="result-account" title="${esc(listing.account || '')}">${esc(listing.account || '')}</span>
-              <button class="result-ignore-icon" type="button" data-ignore-index="${index}" title="Ignore Player" aria-label="Ignore Player">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="m6.4 6.4 11.2 11.2" /></svg>
-              </button>
-            </div>
-            <div class="preview-trade-line">
-              <span class="result-price"><strong>${esc(listing.price.amount)}</strong>${coin}</span>
-              <span class="result-actions">${actions}</span>
-            </div>
-            ${Number.isFinite(listing.goldFee) && listing.hideoutToken
-              ? `<div class="preview-fee">Fee: <strong>${Number(listing.goldFee).toLocaleString()}</strong> gold</div>`
-              : ''}
+          ${propertyRows ? `<div class="ggg-props">${propertyRows}</div>` : ''}
+          ${propertyRows ? '<div class="ggg-divider ggg-divider-props"></div>' : ''}
+          <div class="ggg-meta">
+            <button class="ggg-meta-line is-sortable ${itemLevelActive ? 'is-sorted' : ''}" type="button" data-sort-key="ilvl" title="Sort by item level">${esc('Item Level:')} <strong>${esc(listing.ilvl ?? '—')}</strong>${itemLevelArrow}</button>
+            ${requirementText ? `<div class="ggg-meta-line">${esc('Requires:')} <strong>${esc(requirementText)}</strong></div>` : ''}
           </div>
+          ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
+          ${buyoutLine}
+          ${statChips ? `<div class="ggg-stats">${statChips}</div>` : ''}
         </div>
-        ${listing.preview?.itemClass ? `<div class="preview-class">${esc(listing.preview.itemClass)}</div>` : ''}
-        ${propertyRows ? `<div class="preview-properties">${propertyRows}</div>` : ''}
-        <div class="preview-divider"></div>
-        <button class="preview-meta-line is-sortable ${itemLevelActive ? 'is-sorted' : ''}" type="button" data-sort-key="ilvl" title="Sort by item level">Item Level: <strong>${esc(listing.ilvl ?? '—')}</strong>${itemLevelArrow}</button>
-        ${requirementText ? `<div class="preview-meta-line">Requires: <strong>${esc(requirementText)}</strong></div>` : ''}
-        ${mods ? `<div class="preview-mods">${mods}</div>` : ''}
-        ${statChips ? `<div class="preview-footer">${statChips}</div>` : ''}
+        <aside class="ggg-side">
+          <div class="ggg-pricebox">
+            <div class="ggg-side-label">${esc('Negotiable Price:')}</div>
+            <div class="ggg-price"><strong>${esc(listing.price.amount)}x</strong>${coin}<span class="ggg-currency">${esc(priceCurrency)}</span></div>
+          </div>
+          ${Number.isFinite(listing.goldFee)
+            ? `<div class="ggg-fee">${esc('Fee:')} <strong>${Number(listing.goldFee).toLocaleString()}</strong> ${esc('gold')}</div>`
+            : ''}
+          <div class="ggg-seller">
+            <span class="result-account" title="${esc(listing.account || '')}">${esc(listing.account || '')}</span>
+          </div>
+          ${listed ? `<div class="ggg-listed">listed ${esc(listed)}</div>` : ''}
+          <div class="ggg-actions">${actions}</div>
+        </aside>
       </div>
     </article>`;
   }).join('') + (() => {
     const total = Number(state.lastResult?.idsTotal || state.lastResult?.total || listings.length);
     const nextOffset = Number(state.lastResult?.nextOffset || listings.length);
     const hasMore = Boolean(state.lastResult?.id) && nextOffset < total;
-    return `<div class="results-footer"><span>${listings.length.toLocaleString()} of ${total.toLocaleString()} loaded</span>${hasMore ? '<button class="btn small" id="load-more" type="button">Load more</button>' : ''}</div>`;
+    return `<div class="results-footer"><span>${listings.length.toLocaleString()} of ${total.toLocaleString()} loaded</span><span class="results-credit">Typeface: <a href="https://www.exljbris.com/fontin.html" data-external="https://www.exljbris.com/fontin.html" rel="noreferrer">Fontin</a> by Jos Buivenga</span>${hasMore ? '<button class="btn small" id="load-more" type="button">Load more</button>' : ''}</div>`;
   })();
+  resultsEl.querySelectorAll('[data-external]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.nyxih.openExternal(link.dataset.external);
+    });
+  });
   resultsEl.querySelectorAll('[data-sort-key]').forEach((button) => {
     button.addEventListener('click', async () => {
       const key = button.dataset.sortKey;
@@ -835,8 +935,14 @@ function renderResults(result) {
         state.sortModKey = '';
       }
       const deepKey = canonicalStatKey(key.startsWith('prop:') ? key.slice(5) : key);
-      if (SERVER_SORT_KEYS[deepKey]) await serverSortByKey(deepKey);
       renderResults();
+      if (SERVER_SORT_KEYS[deepKey]) {
+        try {
+          if (await serverSortByKey(deepKey)) renderResults();
+        } catch (error) {
+          note(error?.message || 'Server sort failed.');
+        }
+      }
     });
   });
   resultsEl.querySelectorAll('[data-mod-key]').forEach((button) => {
@@ -848,8 +954,12 @@ function renderResults(result) {
         state.sortModKey = key;
         state.sortDir = -1;
       }
-      await serverSortByModifier(key);
       renderResults();
+      try {
+        if (await serverSortByModifier(key)) renderResults();
+      } catch (error) {
+        note(error?.message || 'Server sort failed.');
+      }
     });
   });
   resultsEl.querySelectorAll('[data-ignore-index]').forEach((button) => {
@@ -929,6 +1039,41 @@ function payloadState() {
   };
 }
 
+function searchPayloadKey() {
+  try {
+    return JSON.stringify(payloadState());
+  } catch {
+    return '';
+  }
+}
+
+function updateDirtyIndicator() {
+  const button = document.getElementById('run-search');
+  if (!button) return;
+  const dirty =
+    Boolean(state.lastResult) &&
+    !state.importedQuery &&
+    Boolean(state.lastPayloadKey) &&
+    searchPayloadKey() !== state.lastPayloadKey;
+  button.classList.toggle('is-dirty', dirty);
+  button.textContent = dirty ? 'Search •' : 'Search';
+  button.title = dirty ? 'Filters changed — run the search' : 'Run the search';
+}
+
+function setFiltersCollapsed(collapsed) {
+  const main = document.querySelector('.search-main');
+  if (!main) return;
+  main.classList.toggle('filters-collapsed', Boolean(collapsed));
+  const button = document.getElementById('toggle-filters');
+  if (button) {
+    button.textContent = collapsed ? 'Show filters' : 'Hide filters';
+    button.title = collapsed
+      ? 'Show the top stat filters'
+      : 'Hide the top stat filters (side filters stay visible)';
+    button.setAttribute('aria-expanded', String(!collapsed));
+  }
+}
+
 function applyState(saved) {
   if (!saved) return;
   state.game = saved.game || state.game;
@@ -937,8 +1082,9 @@ function applyState(saved) {
   document.getElementById('query-league').value = saved.league || state.league;
   state.itemKind = saved.type ? 'base' : saved.name ? 'unique' : null;
   queryNameEl.value = saved.type || saved.name || '';
-  document.getElementById('query-status').value = saved.status || 'available';
+  document.getElementById('query-status').value = saved.status || 'securable';
   syncSelects();
+  setFiltersCollapsed(false);
   renderFilters();
   renderStats();
   resultsEl.innerHTML = '<p class="muted small">Saved filters loaded. Press Search.</p>';
@@ -974,6 +1120,9 @@ function renderSaved() {
         <button class="saved-item-main" data-saved-id="${esc(item.id)}" type="button">${icon}<span class="saved-item-name">${esc(item.name)}</span></button>
         <button class="saved-item-run" data-saved-run="${esc(item.id)}" type="button" title="Run this search" aria-label="Run ${esc(item.name)}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></svg>
+        </button>
+        <button class="saved-item-delete" data-saved-delete="${esc(item.id)}" type="button" title="Delete saved search" aria-label="Delete ${esc(item.name)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /><path d="M10 11v6M14 11v6" /></svg>
         </button>
       </div>`;
     }).join('');
@@ -1087,7 +1236,8 @@ function renderSaved() {
       const item = state.saved.find((entry) => entry.id === button.dataset.savedId);
       if (!item) return;
       state.selectedSavedId = item.id;
-      document.getElementById('save-name').value = item.name;
+      const saveName = document.getElementById('save-name');
+      if (saveName) saveName.value = item.name;
       renderSaved();
       applyState(item.state);
       note('Loaded.');
@@ -1098,10 +1248,23 @@ function renderSaved() {
       const item = state.saved.find((entry) => entry.id === button.dataset.savedRun);
       if (!item) return;
       state.selectedSavedId = item.id;
-      document.getElementById('save-name').value = item.name;
+      const saveName = document.getElementById('save-name');
+      if (saveName) saveName.value = item.name;
       renderSaved();
       applyState(item.state);
       runSearch();
+    });
+  });
+  savedList.querySelectorAll('[data-saved-delete]').forEach((button) => {
+    button.addEventListener('click', async (event) => {
+      event.stopPropagation();
+      const id = button.dataset.savedDelete;
+      if (!id || button.disabled) return;
+      button.disabled = true;
+      await window.nyxih.tradeSearchDelete(id);
+      if (state.selectedSavedId === id) state.selectedSavedId = null;
+      await refreshSaved();
+      note('Deleted saved search.');
     });
   });
 }
@@ -1161,7 +1324,7 @@ async function openSaveDialog() {
   await loadIconChoices();
   state.saveDraft.color = state.saveDraft.color || '#c9ccd1';
   state.saveDraft.icon = state.lastListings.find((listing) => listing.icon)?.icon || '';
-  saveDialogName.value = document.getElementById('save-name').value.trim();
+  saveDialogName.value = document.getElementById('save-name')?.value.trim() || '';
   const categories = categoryNames();
   saveDialogCategory.innerHTML = '<option value="">Uncategorized</option>' +
     categories.map((category) => `<option value="${esc(category)}">${esc(category)}</option>`).join('');
@@ -1208,7 +1371,8 @@ async function confirmSaveDialog() {
   state.selectedSavedId = result.item?.id || null;
   state.lastCategory = saveDialogCategory.value.trim();
   saveDialogCategory._nyxihSync?.();
-  document.getElementById('save-name').value = name;
+  const savedName = document.getElementById('save-name');
+  if (savedName) savedName.value = name;
   closeSaveDialog();
   await refreshSaved();
   note('Saved.');
@@ -1336,18 +1500,32 @@ async function runSearch() {
       note(result?.message || 'Search failed.');
       return;
     }
+    state.importedQuery = null;
+    state.lastPayloadKey = searchPayloadKey();
+    setFiltersCollapsed((Number(result.total) || 0) > 0);
     renderResults(result);
     note('');
   } catch (error) {
     note(error.message);
   } finally {
     button.disabled = false;
+    updateDirtyIndicator();
   }
 }
 
 document.getElementById('run-search').addEventListener('click', runSearch);
+filtersPane.addEventListener('input', updateDirtyIndicator);
+filtersPane.addEventListener('change', updateDirtyIndicator);
+selectedStatsEl.addEventListener('input', updateDirtyIndicator);
+selectedStatsEl.addEventListener('change', updateDirtyIndicator);
+document.getElementById('query-status').addEventListener('change', updateDirtyIndicator);
+document.getElementById('query-league').addEventListener('change', (event) => {
+  state.league = event.target.value;
+  updateDirtyIndicator();
+});
 queryNameEl.addEventListener('input', () => {
   state.itemKind = null;
+  updateDirtyIndicator();
   clearTimeout(queryNameEl._timer);
   const term = queryNameEl.value.trim();
   if (term.length < 2) {
@@ -1487,13 +1665,9 @@ saveDialog.addEventListener('mousedown', (event) => {
   if (event.target === saveDialog) closeSaveDialog();
 });
 
-document.getElementById('delete-search').addEventListener('click', async () => {
-  const id = state.selectedSavedId;
-  if (!id) { note('Pick a saved search.'); return; }
-  await window.nyxih.tradeSearchDelete(id);
-  state.selectedSavedId = null;
-  await refreshSaved();
-  note('Deleted.');
+document.getElementById('toggle-filters').addEventListener('click', () => {
+  const main = document.querySelector('.search-main');
+  setFiltersCollapsed(!main?.classList.contains('filters-collapsed'));
 });
 
 document.getElementById('open-trade').addEventListener('click', () => {
@@ -1547,11 +1721,16 @@ document.getElementById('clear-filters').addEventListener('click', () => {
   state.stats = [];
   state.itemKind = null;
   queryNameEl.value = '';
-  document.getElementById('query-status').value = 'available';
+  document.getElementById('query-status').value = 'securable';
   renderFilters();
   renderStats();
   resultsEl.innerHTML = '<p class="muted small">Filters cleared.</p>';
   resultsCount.textContent = 'No search yet';
+  state.lastResult = null;
+  state.lastPayloadKey = '';
+  state.importedQuery = null;
+  setFiltersCollapsed(false);
+  updateDirtyIndicator();
   note('Filters cleared.');
 });
 document.addEventListener('keydown', (event) => {
@@ -1567,8 +1746,88 @@ document.addEventListener('keydown', (event) => {
   window.nyxih.tradeSearchClose();
 });
 
+async function runImportedQuery(payload) {
+  const button = document.getElementById('run-search');
+  if (button) button.disabled = true;
+  note('Opening search in Nyxih Trade…');
+  try {
+    const queryBody =
+      payload.queryBody && payload.queryBody.query
+        ? payload.queryBody
+        : payload.query
+          ? { query: payload.query, sort: payload.sort || { price: 'asc' } }
+          : null;
+    if (!queryBody) {
+      note('Nothing to open in Trade.');
+      return;
+    }
+    const leagueSelect = document.getElementById('query-league');
+    if (payload.league) {
+      if (![...leagueSelect.options].some((option) => option.value === payload.league)) {
+        leagueSelect.append(new Option(payload.league, payload.league));
+      }
+      leagueSelect.value = payload.league;
+      state.league = payload.league;
+    }
+    const statusOption = queryBody.query?.status?.option;
+    const statusSelect = document.getElementById('query-status');
+    if (statusOption && [...statusSelect.options].some((option) => option.value === statusOption)) {
+      statusSelect.value = statusOption;
+    }
+    const result = await window.nyxih.tradeSearchRunImported({
+      queryBody,
+      league: payload.league || state.league,
+      game: payload.game || state.game
+    });
+    if (!result?.ok) {
+      note(result?.message || 'Could not open that search.');
+      return;
+    }
+    state.importedQuery = {
+      queryBody,
+      league: payload.league || result.league || state.league,
+      game: payload.game || result.game || state.game,
+      label: payload.label || ''
+    };
+    state.lastPayloadKey = '';
+    state.sortKey = '';
+    state.sortDir = -1;
+    state.sortModKey = '';
+    setFiltersCollapsed(true);
+    renderResults(result);
+    note(payload.label ? `Opened in Trade: ${payload.label}` : 'Search opened from Price Check.');
+  } catch (error) {
+    note(error.message);
+  } finally {
+    if (button) button.disabled = false;
+    updateDirtyIndicator();
+  }
+}
+
+async function handleTradeOpen(payload) {
+  if (!payload) return;
+  if (payload.queryBody || payload.query) {
+    await runImportedQuery(payload);
+    return;
+  }
+  // Fallback for callers that only know the item: open a base/unique search.
+  if (payload.name || payload.type || payload.baseType) {
+    state.itemKind = payload.rarity === 'unique' ? 'unique' : 'base';
+    queryNameEl.value = payload.name || payload.type || payload.baseType;
+    if (payload.league) {
+      const select = document.getElementById('query-league');
+      if ([...select.options].some((option) => option.value === payload.league)) {
+        select.value = payload.league;
+        state.league = payload.league;
+      }
+    }
+    if (payload.status) document.getElementById('query-status').value = payload.status;
+    await runSearch();
+  }
+}
+
 let searchInitialized = false;
-async function initializeSearch() {
+async function initializeSearch(payload = null) {
   if (searchInitialized) return;
   searchInitialized = true;
   try {
@@ -1577,8 +1836,14 @@ async function initializeSearch() {
     state.game = meta.game || 'poe2';
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
-    state.league = settings.trade?.league || 'Standard';
+    // No saved choice yet -> loadLeagues picks the first (current challenge)
+    // league instead of silently searching Standard.
+    state.league =
+      settings.trade?.leagues?.[state.game] ||
+      (settings.trade?.game === state.game ? settings.trade?.league : '') ||
+      '';
     await loadLeagues();
+    setFiltersCollapsed(false);
     enhanceSelects(document.querySelector('.search-fields'));
     syncSelects();
     try {
@@ -1588,6 +1853,7 @@ async function initializeSearch() {
     }
     document.getElementById('add-stat-group').disabled = false;
     await refreshSaved();
+    if (payload) await handleTradeOpen(payload);
   } catch (error) {
     searchInitialized = false;
     filtersPane.innerHTML = `<p class="pane-empty">Could not load official filters: ${esc(error.message)}</p>`;
@@ -1595,5 +1861,8 @@ async function initializeSearch() {
 }
 
 if (window.nyxih.onTradeSearchOpen) {
-  window.nyxih.onTradeSearchOpen(() => initializeSearch());
+  window.nyxih.onTradeSearchOpen((payload) => {
+    if (!searchInitialized) initializeSearch(payload);
+    else handleTradeOpen(payload);
+  });
 }

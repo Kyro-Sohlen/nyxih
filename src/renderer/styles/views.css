@@ -829,32 +829,52 @@
   gap: 3px;
 }
 
-.base-implicit {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  margin-top: 7px;
-  padding: 6px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.025);
-  font-size: 11px;
-  line-height: 1.35;
-  white-space: pre-line;
+/* The base implicit is a guaranteed mod row, not a separate callout. It is
+   grey (not implicit purple) and its checkbox is tied to Exact base. */
+.stat-row.price-base-implicit-row {
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(160, 160, 168, .10) 0%,
+    rgba(160, 160, 168, .04) 15%,
+    rgba(160, 160, 168, 0) 38%,
+    rgba(160, 160, 168, 0) 62%,
+    rgba(160, 160, 168, .04) 85%,
+    rgba(160, 160, 168, .10) 100%
+  );
 }
-
-.base-implicit-label {
-  flex: 0 0 auto;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.price-base-implicit-row .stat-name {
+  color: #a7a7ad;
 }
-
-.base-implicit-text {
-  min-width: 0;
-  color: var(--text);
+.price-base-implicit-row .stat-tier-badge {
+  --tier-color: #a7a7ad;
+}
+.price-exact-base-row {
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 168, 128, .10) 0%,
+    rgba(184, 168, 128, .03) 18%,
+    rgba(184, 168, 128, 0) 42%,
+    rgba(184, 168, 128, 0) 58%,
+    rgba(184, 168, 128, .03) 82%,
+    rgba(184, 168, 128, .10) 100%
+  );
+}
+.price-exact-base-row .stat-name {
+  color: #d6c79e;
+}
+.price-exact-base-sep {
+  margin: 4px 2px;
+}
+.stat-row-pseudo .stat-name {
+  color: #b0b8e8;
+}
+.price-base-implicit-sep {
+  margin: 5px 2px;
+}
+.price-base-implicit-list {
+  margin-top: 8px;
 }
 
 .stack-worth strong {
@@ -1146,7 +1166,7 @@
 }
 
 .stat-overlay {
-  display: none;
+  display: inline;
   margin-left: 4px;
   max-width: 100%;
   color: var(--faint);
@@ -1157,10 +1177,7 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
-
-.stat-row:hover .stat-overlay {
-  display: inline;
-}
+.stat-overlay:empty { display: none; }
 
 .stat-controls {
   flex: 0 0 auto;
@@ -1531,7 +1548,11 @@
   border-color: rgba(176, 216, 232, 0.5);
 }
 
-.stat-tier-desecrated,
+.stat-tier-desecrated {
+  color: #86c98c;
+  border-color: rgba(134, 201, 140, 0.44);
+}
+
 .stat-tier-sanctified {
   color: #c58be0;
   border-color: rgba(197, 139, 224, 0.44);
@@ -1554,10 +1575,11 @@
 .stat-row-prefix .stat-name,
 .stat-row-suffix .stat-name,
 .stat-row-unique .stat-name {
-  color: #8888ff;
+  color: #8080ff;
 }
 
-.stat-row-rune .stat-name {
+.stat-row-rune .stat-name,
+.stat-row-bonded .stat-name {
   color: #b0d8e8;
 }
 
@@ -1567,7 +1589,23 @@
 }
 
 .stat-row-desecrated .stat-name {
-  color: #c58be0;
+  color: #86c98c;
+}
+
+/* Abyss/desecrated mods: green fade at both ends of the stat (GGG style). */
+.stat-row-desecrated {
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(74, 132, 62, .46) 0%,
+    rgba(74, 132, 62, .22) 13%,
+    rgba(74, 132, 62, .04) 34%,
+    rgba(74, 132, 62, 0) 49%,
+    rgba(74, 132, 62, 0) 51%,
+    rgba(74, 132, 62, .04) 66%,
+    rgba(74, 132, 62, .22) 87%,
+    rgba(74, 132, 62, .46) 100%
+  );
 }
 
 .stat-row-sanctified .stat-name {
@@ -3005,7 +3043,11 @@
 }
 .tier-prefix { --tier-color: #d98b8b; }
 .tier-suffix { --tier-color: #7fa9d8; }
-.tier-implicit { --tier-color: #b18ad0; }
+.tier-implicit { --tier-color: #a0a0a8; }
+.tier-rune { --tier-color: #b0d8e8; }
+.tier-bonded { --tier-color: #b0d8e8; }
+.tier-pseudo { --tier-color: #b0b8e8; }
+.tier-desecrated { --tier-color: #86c98c; }
 .tier-fractured { --tier-color: #bfa76a; }
 .tier-crafted { --tier-color: #b4b4ff; }
 .tier-enchant { --tier-color: #b4b4ff; }
@@ -3099,7 +3141,7 @@
   --price-text: 13px;
   font-size: var(--price-text);
 }
-.popup-shell *:not(svg):not(svg *) {
+.popup-shell *:not(svg):not(svg *):not(.ggg-card):not(.ggg-card *):not(.price-detail-ggg):not(.price-detail-ggg *) {
   font-size: var(--price-text) !important;
   line-height: 1.4;
 }
@@ -3174,3 +3216,56 @@
 
 /* Corrupted implicit group is separated and explicitly labelled. */
 .corrupted-section-label { color: #b0d8e8; }
+
+/* Companion — collapsible campaign guide below Helper/Stopwatch */
+.companion-guide-card {
+  padding: 0;
+  overflow: hidden;
+}
+.companion-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.companion-guide-bar:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.companion-guide-bar-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.companion-guide-summary {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.companion-guide-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--faint);
+  transform: rotate(90deg);
+  transition: transform 0.16s ease;
+}
+.companion-guide-bar:hover .companion-guide-chevron {
+  color: var(--brass-bright);
+}
+.companion-guide-chevron.is-open {
+  transform: rotate(-90deg);
+}
+.companion-guide-content {
+  margin-top: 10px;
+}

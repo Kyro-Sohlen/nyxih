@@ -257,16 +257,20 @@ function requestFit() {
 
 function updateFooter() {
   const trade = ctx.trade;
+  const appButton = document.getElementById('btn-open-trade-app');
   const openButton = document.getElementById('btn-open-trade');
   const widenButton = document.getElementById('btn-widen');
   const foot = document.querySelector('.popup-foot');
   if (foot) foot.hidden = ctx.manualOpen;
   if (ctx.manualOpen) {
+    if (appButton) appButton.hidden = true;
     if (openButton) openButton.hidden = true;
     if (widenButton) widenButton.hidden = true;
     return;
   }
+  if (appButton) appButton.hidden = false;
   if (openButton) openButton.hidden = false;
+  if (appButton) appButton.disabled = !(trade && trade.ok && (trade.queryBody || trade.item));
   if (openButton) openButton.disabled = !(trade && trade.ok && trade.url);
   if (widenButton) {
     widenButton.hidden = !(trade && trade.ok && trade.total === 0 && trade.canWiden);
@@ -1209,6 +1213,22 @@ document.getElementById('btn-close').addEventListener('click', close);
 
 document.getElementById('btn-open-trade').addEventListener('click', () => {
   if (ctx.trade && ctx.trade.url) window.nyxih.openExternal(ctx.trade.url);
+});
+document.getElementById('btn-open-trade-app').addEventListener('click', async () => {
+  if (!ctx.trade || !ctx.trade.ok) return;
+  const item = ctx.trade.item || {};
+  const label = [item.name, item.baseType || item.typeLine].filter(Boolean).join(' ') || 'Price check';
+  try {
+    const result = await window.nyxih.openInTrade({
+      kind: 'item',
+      queryBody: ctx.trade.queryBody || null,
+      league: ctx.trade.league || ctx.league,
+      label
+    });
+    if (!result?.ok) toast(result?.message || 'Could not open in Trade Search.', 'error');
+  } catch (error) {
+    toast(error.message || 'Could not open in Trade Search.', 'error');
+  }
 });
 
 document.getElementById('btn-widen').addEventListener('click', () => widen());

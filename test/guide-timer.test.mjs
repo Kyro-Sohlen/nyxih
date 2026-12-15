@@ -86,7 +86,7 @@ test('pinned guide shows area state only — no area tips or campaign reminders'
   assert.doesNotMatch(feed, /mapTips/);
 });
 
-test('Helper and Stopwatch render separate controls', () => {
+test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', () => {
   const state = {
     guideOn: true,
     timerOn: true,
@@ -98,17 +98,26 @@ test('Helper and Stopwatch render separate controls', () => {
     presets: [{ id: 'maps', name: 'Map runs', locked: false }],
     runs: []
   };
-  const helper = renderHelper({ mini: state });
+  const helper = renderHelper({ mini: state, companionGuideOpen: false });
   assert.match(helper, /id="mini-guide-toggle"/);
   assert.match(helper, /id="mini-click-through"/);
   assert.match(helper, /id="mini-open-stopwatch"/);
-  assert.doesNotMatch(helper, /mini-start-new|mini-timer-panel|mini-map-timer-auto/);
+  assert.match(helper, /id="companion-guide-toggle"/);
+  assert.match(helper, /aria-expanded="false"/);
+  assert.match(helper, /Campaign guide/);
+  assert.doesNotMatch(helper, /mini-start-new|mini-timer-panel|mini-map-timer-auto|guide-area-card|companion-guide-content/);
+
+  const expanded = renderHelper({ mini: state, companionGuideOpen: true });
+  assert.match(expanded, /aria-expanded="true"/);
+  assert.match(expanded, /companion-guide-content/);
+  assert.match(expanded, /Area guide is starting/);
 
   const stopwatch = renderStopwatch({ mini: state });
+  assert.match(stopwatch, /id="stopwatch-back"/);
   assert.match(stopwatch, /id="mini-timer-panel"/);
   assert.match(stopwatch, /id="mini-map-timer-auto"/);
   assert.match(stopwatch, /id="mini-start-new"/);
   assert.match(stopwatch, /id="mini-categories-open"/);
   assert.match(stopwatch, /id="mini-runs-open"/);
-  assert.doesNotMatch(stopwatch, /mini-guide-toggle|mini-click-through/);
+  assert.doesNotMatch(stopwatch, /mini-guide-toggle|mini-click-through|companion-guide-content/);
 });

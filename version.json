@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.99.3",
+  "latestAppVersion": "0.99.4",
   "dataVersion": "0.1.0-sample",
-  "released": "2026-12-14",
+  "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.99.3 — game profile is now Automatic, Path of Exile 1 or Path of Exile 2 in Settings. Manual choices persist and are never overwritten; Automatic follows the running game using the process install directory, window title and Client.txt. Includes 0.99.2 detection fixes plus the Helper/Stopwatch split, area-ID map detection, corrected PoE2 Acts 4–6 guidance and refreshed 1.0 item pool.",
+  "notes": "Nyxih 0.99.4 — Trade Search with Path of Exile-style listings, smarter price checks (pseudo total Elemental Resistance, Exact base checkbox, desecrated modifiers matching normal stats), sharp natural-size item art, a fixed Trade Search maximize toggle and automatic startup updates. Includes Companion/Helper/Stopwatch cleanup and PoE2 guide corrections from 0.99.2–0.99.3.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.3-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.3-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.4-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.99.4-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

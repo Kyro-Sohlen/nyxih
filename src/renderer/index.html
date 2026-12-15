@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Nyxih</title>
     <link rel="preload" as="image" href="./assets/nyxih-logo.png" />
@@ -110,13 +110,7 @@
       <aside class="rail">
         <div class="rail-brand" aria-hidden="true"><img src="./assets/nyxih-logo.png" alt="" draggable="false" decoding="sync" /></div>
         <nav class="rail-nav" aria-label="Views">
-          <button class="rail-btn is-active" data-view="mini" title="Nyxih Helper" aria-label="Nyxih Helper">
-            <svg class="icon"><use href="#i-guide" /></svg>
-          </button>
-          <button class="rail-btn" data-view="stopwatch" title="Stopwatch" aria-label="Stopwatch">
-            <svg class="icon"><use href="#i-timer" /></svg>
-          </button>
-          <button class="rail-btn" data-view="feed" title="Companion" aria-label="Companion">
+          <button class="rail-btn is-active" data-view="mini" title="Companion" aria-label="Companion">
             <svg class="icon"><use href="#i-feed" /></svg>
           </button>
           <button class="rail-btn" data-view="regex" title="Regex" aria-label="Regex">
@@ -152,10 +146,10 @@
         </header>
 
         <div class="views" id="views">
-          <section class="view is-active" data-view-panel="feed" id="view-feed"></section>
+          <section class="view is-active" data-view-panel="mini" id="view-mini"></section>
+          <section class="view" data-view-panel="feed" id="view-feed" hidden></section>
           <section class="view" data-view-panel="regex" id="view-regex" hidden></section>
           <section class="view" data-view-panel="notes" id="view-notes" hidden></section>
-          <section class="view" data-view-panel="mini" id="view-mini" hidden></section>
           <section class="view" data-view-panel="stopwatch" id="view-stopwatch" hidden></section>
           <section class="view" data-view-panel="mini-categories" id="view-mini-categories" hidden></section>
           <section class="view" data-view-panel="mini-runs" id="view-mini-runs" hidden></section>

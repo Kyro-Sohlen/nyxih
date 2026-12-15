@@ -312,6 +312,75 @@ class MatrixEngine {
       .all(baseId);
   }
 
+  /**
+   * Resolve a socketed rune/soul-core stat to its source rune and tier.
+   * Every tier of a rune shares one normalized stat text, so the actual roll
+   * values disambiguate Lesser / plain / Greater / Perfect and named variants.
+   */
+  runeInfo(text, values = []) {
+    const normalized = normalizeStat(text);
+    if (!normalized) return null;
+    let rows = [];
+    try {
+      rows = this.db
+        .prepare(
+          `SELECT m.key, mt.text
+           FROM modifier_texts mt
+           JOIN modifiers m ON m.id = mt.modifier_id
+           WHERE m.origin = 'ModRunes' AND mt.normalized = ?`
+        )
+        .all(normalized);
+    } catch {
+      return null;
+    }
+    if (!rows.length) return null;
+    const wanted = (Array.isArray(values) ? values : [values])
+      .flat(Infinity)
+      .map(Number)
+      .filter(Number.isFinite);
+    const score = (row) => {
+      const nums = [...String(row.text || '').matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
+      if (!nums.length || !wanted.length) return 0;
+      if (nums.length === wanted.length) {
+        const diff = nums.reduce((sum, value, index) => sum + Math.abs(value - wanted[index]), 0);
+        return 100 - Math.min(99, diff);
+      }
+      return 50 - Math.min(49, Math.abs(nums[0] - wanted[0]));
+    };
+    const tierOf = (name) => {
+      const lower = String(name || '').toLowerCase();
+      if (lower.includes('soul core')) return 'soulcore';
+      if (/^perfect\b/.test(lower)) return 'perfect';
+      if (/^greater\b/.test(lower)) return 'greater';
+      if (/^lesser\b/.test(lower)) return 'lesser';
+      if (!/\brune\b/.test(lower) || /\brune of\b/.test(lower)) return 'special';
+      return 'basic';
+    };
+    const ranked = rows.map((row) => ({ row, score: score(row) })).sort((a, b) => b.score - a.score);
+    const best = ranked[0].row;
+    const key = String(best.key || '');
+    const name = key.split(':')[1] || '';
+    // Several rune tiers can print the same stat values (e.g. 15% increased
+    // Global Armour, Evasion and Energy Shield). If the top matches disagree
+    // between a basic and a high tier, the item text cannot prove the tier:
+    // mark it ambiguous so defaults stay conservative.
+    const allowed = new Set(['greater', 'perfect', 'soulcore', 'special']);
+    const topTiers = [
+      ...new Set(
+        ranked
+          .filter((entry) => entry.score === ranked[0].score)
+          .map((entry) => tierOf(String(entry.row.key || '').split(':')[1] || ''))
+      )
+    ];
+    const tier =
+      topTiers.length === 1
+        ? topTiers[0]
+        : topTiers.every((value) => allowed.has(value))
+          ? topTiers[0]
+          : 'ambiguous';
+    return { key, name, tier };
+  }
+
   classify(text, context = {}) {
     const normalized = normalizeStat(text);
     if (!normalized) {
@@ -899,6 +968,19 @@ class MatrixEngine {
         itemClass: item.itemClass || base?.class_name || null,
         rarity: item.rarity || null
       });
+      if (
+        classification?.domain === 'rune' ||
+        mod.type === 'rune' ||
+        mod.label === 'rune' ||
+        String(classification?.tradeStat?.stat_id || '').startsWith('rune.')
+      ) {
+        try {
+          const info = this.runeInfo(mod.text, mod.values);
+          if (info) classification.rune = info;
+        } catch {
+          /* rune metadata is optional */
+        }
+      }
       return { ...mod, classification };
     });
     const uniqueCandidates = this.uniqueCandidates(

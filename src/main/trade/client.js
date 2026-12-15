@@ -969,7 +969,7 @@ async function resolveLeague(preferred, game = 'poe1') {
  * site has no stable per-listing URL, so this is the closest one-click view:
  * a query that should contain that listing (and only matching rolls).
  */
-async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {}) {
+async function listingSearchQuery(listing, { league, cacheDir, game = 'poe1' } = {}) {
   game = normalizeGame(game);
   const stats = await loadStats({ cacheDir, game });
   const baseInfo = game === 'poe1' ? poeDb.baseInfo(listing.baseType || listing.typeLine) : null;
@@ -1005,11 +1005,16 @@ async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {
   };
   if (item.rarity === 'unique' && item.name) query.name = item.name;
   if (!query.type) throw new Error('This listing has no base type to search.');
-  const search = await runSearch(item, [], league, null, {
-    body: { query, sort: { price: 'asc' } },
-    game
+  return { query, sort: { price: 'asc' }, item, league, game };
+}
+
+async function listingSearchUrl(listing, { league, cacheDir, game = 'poe1' } = {}) {
+  const prepared = await listingSearchQuery(listing, { league, cacheDir, game });
+  const search = await runSearch(prepared.item, [], prepared.league, null, {
+    body: { query: prepared.query, sort: prepared.sort },
+    game: prepared.game
   });
-  return tradeUrl(league, search.id, game);
+  return tradeUrl(prepared.league, search.id, prepared.game);
 }
 
 /**
@@ -1227,6 +1232,13 @@ function mapListing(entry, userModsByText, influenceLabels = null, game = 'poe1'
   const levelMatch = /(\d+)/.exec(levelText);
   const frameId = String(item.frameTypeId || '').toLowerCase();
   const isGem = frameId === 'gem' || item.frameType === 4;
+  const frameRarity = { 0: 'normal', 1: 'magic', 2: 'rare', 3: 'unique', 4: 'gem' }[Number(item.frameType)];
+  const itemRarity = String(item.rarity || '').toLowerCase();
+  const rarity = isGem
+    ? 'gem'
+    : ['normal', 'magic', 'rare', 'unique'].includes(itemRarity)
+      ? itemRarity
+      : frameRarity || 'rare';
 
   return {
     id: entry.id,
@@ -1237,7 +1249,7 @@ function mapListing(entry, userModsByText, influenceLabels = null, game = 'poe1'
     },
     account: listing.account?.name || '',
     indexed: listing.indexed || null,
-    rarity: isGem ? 'gem' : item.rarity || 'rare',
+    rarity,
     itemClass: parsedItem?.itemClass || item.itemClass || baseInfo?.type || '',
     gem: isGem,
     name: item.name || '',
@@ -1309,6 +1321,9 @@ const STAT_WEIGHTS = {
     { match: /increased Damage over Time/i, weight: 0.7 },
     { match: /increased Physical Damage|Adds # to # Physical Damage/i, weight: 1 },
     { match: /increased Attack Speed/i, weight: 0.9 },
+    // Elemental attack builds value this prefix as much as flat physical/attack
+    // speed; tick it by default on weapons that can carry it.
+    { match: /increased Elemental Damage with Attacks/i, weight: 0.85 },
     { match: /increased Critical Strike Chance/i, weight: 0.85 },
     { match: /Adds # to # .*Damage/i, weight: 0.75 },
     { match: /increased Accuracy Rating/i, weight: 0.5 },
@@ -1323,6 +1338,7 @@ const STAT_WEIGHTS = {
     { match: /increased Critical Strike Chance for Spells/i, weight: 0.85 },
     { match: /increased Physical Damage|Adds # to # Physical Damage/i, weight: 0.95 },
     { match: /increased Attack Speed/i, weight: 0.85 },
+    { match: /increased Elemental Damage with Attacks/i, weight: 0.75 },
     { match: /increased Critical Strike Chance/i, weight: 0.8 },
     { match: /Adds # to # .*Damage/i, weight: 0.7 }
   ],
@@ -1359,6 +1375,7 @@ const STAT_WEIGHTS = {
     { match: /maximum Life/i, weight: 1 },
     { match: /increased Attack Speed/i, weight: 0.95 },
     { match: /Adds # to # Physical Damage/i, weight: 0.9 },
+    { match: /increased Elemental Damage with Attacks/i, weight: 0.8 },
     { match: /total Elemental Resistance/i, weight: 0.9 },
     { match: /increased Critical Strike Chance/i, weight: 0.85 },
     { match: /increased Damage with Bow Skills/i, weight: 0.7 },
@@ -1433,10 +1450,37 @@ function statWeight(text, archetype) {
   return 0.35;
 }
 
+// Basic (Lesser/plain) rune stats are cheap filler and vary by rune; only
+// high-tier runes, soul cores and special named runes belong in the default
+// price query. Unknown runes are left unticked rather than guessed.
+const DEFAULT_RUNE_TIERS = new Set(['greater', 'perfect', 'soulcore', 'special']);
+
+function runeInfoForGroup(group) {
+  return (
+    group?.runeInfo ||
+    (Array.isArray(group?.mods) ? group.mods.map((mod) => mod.matrix?.rune).find(Boolean) : null) ||
+    null
+  );
+}
+
+function defaultRuneAllowed(group) {
+  const isRune =
+    Boolean(group?.rune) ||
+    (Array.isArray(group?.mods) &&
+      group.mods.some((mod) => mod.type === 'rune' || mod.label === 'rune'));
+  if (!isRune) return true;
+  const info = runeInfoForGroup(group);
+  return Boolean(info && DEFAULT_RUNE_TIERS.has(info.tier));
+}
+
 function defaultEnabledIds(grouped, item = {}, limit = 4) {
   const archetype = archetypeFor(item);
   const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
   const scored = grouped
+    // Basic rune stats (e.g. a Lesser Storm Rune's Adds 1 to 10 Lightning
+    // Damage) are socket fillers, not comparable affixes. High-tier runes,
+    // soul cores and special runes stay eligible.
+    .filter((group) => defaultRuneAllowed(group))
     // Viscera are nothing but an implicit roll, so the implicit is the stat to price.
     .filter((group) => archetype === 'viscera' || item.rarity === 'unique' || !group.mods.every((mod) => mod.type === 'implicit'))
     // Map mods can be numberless (chilled ground, charge stealing) and still change
@@ -1451,6 +1495,61 @@ function defaultEnabledIds(grouped, item = {}, limit = 4) {
     .sort((a, b) => b.score - a.score);
 
   return scored.slice(0, limit).filter((entry) => entry.score >= 0.45).map((entry) => entry.id);
+}
+
+/**
+ * Default ticks for a rare/magic grown item. Kept separate from priceCheck so
+ * the exact selection can be unit-tested without network metadata.
+ */
+function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } = {}) {
+  const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
+  const ids = defaultEnabledIds(grouped, item, isMap ? 2 : limit).filter((id) => {
+    const group = grouped.find((entry) => entry.id === id);
+    return !group || !excluded.test(String(group.text || ''));
+  });
+  // Every T3-or-better roll is part of what makes the item worth pricing.
+  // Mana and attributes are deliberately left unchecked.
+  const highTier = grouped
+    .filter((group) => {
+      if (group.tier === null || group.tier === undefined) return false;
+      const tier = Number(group.tier);
+      return Number.isFinite(tier) && tier <= 3 && !excluded.test(String(group.text || ''));
+    })
+    .map((group) => group.id);
+  // Fractured and corruption mods are part of the item identity.
+  const identity = grouped
+    .filter((group) =>
+      (group.mods || []).some(
+        (mod) => mod.sourceType === 'fractured' || /^corrupted/i.test(String(mod.label || ''))
+      )
+    )
+    .map((group) => group.id);
+  // High-tier rune / soul-core stats are few and valuable, so keep them even
+  // when they fall outside the top-N affix cap.
+  const strongRunes = grouped
+    .filter((group) => {
+      const isRune =
+        Boolean(group.rune) ||
+        (group.mods || []).some((mod) => mod.type === 'rune' || mod.label === 'rune');
+      if (!isRune) return false;
+      const info = runeInfoForGroup(group);
+      return Boolean(info && DEFAULT_RUNE_TIERS.has(info.tier));
+    })
+    .map((group) => group.id);
+  // Total elemental resistance is always worth constraining by default, even
+  // when the item's only resistance roll is an implicit (which is otherwise
+  // left unticked) or a single explicit roll.
+  const pseudoResistance = isMap
+    ? []
+    : grouped
+        .filter(
+          (group) =>
+            group.pseudo &&
+            group.id === 'pseudo.pseudo_total_elemental_resistance' &&
+            (group.roll > 0 || group.bounds)
+        )
+        .map((group) => group.id);
+  return [...new Set([...identity, ...ids, ...highTier, ...strongRunes, ...pseudoResistance])];
 }
 
 /* ---------------- mercenaries ---------------- */
@@ -1539,8 +1638,11 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
   // narrow a single-variant market.
   const fixed = () => false;
 
-  // Pseudo totals only make sense when they actually aggregate more than one
-  // roll. A single +32 maximum Energy Shield is an explicit affix, not a pseudo.
+  // Most pseudo totals only make sense when they aggregate more than one roll
+  // (a single +32 maximum Energy Shield is an explicit affix, not a pseudo).
+  // Elemental resistance is the exception: a cold-resist ring is still a
+  // resistance ring, and pricing it against "any elemental resistance" avoids
+  // locking the search to one element/implicit.
   const pseudoCounts = new Map();
   if (usePseudoGrouping) {
     for (const { mod, stat } of resolutions) {
@@ -1560,8 +1662,11 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
 
     const isRune = mod.type === 'rune' || mod.label === 'rune' || String(stat.id).startsWith('rune.');
     const pseudoRule = usePseudoGrouping && !isRune ? pseudoFor(stat.text) : null;
+    const alwaysAggregate = pseudoRule?.id === 'pseudo.pseudo_total_elemental_resistance';
     const pseudoId =
-      pseudoRule && stats.byId.has(pseudoRule.id) && (pseudoCounts.get(pseudoRule.id) || 0) > 1
+      pseudoRule &&
+      stats.byId.has(pseudoRule.id) &&
+      (alwaysAggregate || (pseudoCounts.get(pseudoRule.id) || 0) > 1)
         ? pseudoRule.id
         : null;
     const usePseudo = Boolean(pseudoId);
@@ -1610,6 +1715,10 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
 
   const list = [...groups.values()];
   for (const group of list) {
+    if (!group.rune) {
+      group.rune = group.mods.some((mod) => mod.type === 'rune' || mod.label === 'rune');
+    }
+    group.runeInfo = group.mods.map((mod) => mod.matrix?.rune).find(Boolean) || null;
     group.fractured = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'fractured');
     group.implicitOnly = group.mods.length > 0 && group.mods.every((mod) => mod.type === 'implicit');
     group.choice = group.mods.some((mod) => Boolean(mod.unique?.choice));
@@ -1629,6 +1738,20 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
           : types.size === 1
             ? [...types][0]
             : null;
+    // Desecrated mods map to the same numeric stat as their normal explicit
+    // counterpart. For pricing, "Adds # to # Physical Damage" should match
+    // either source, so buildQuery emits an OR (count) group for the explicit
+    // and desecrated stat ids instead of requiring the desecrated one.
+    if (
+      !group.pseudo &&
+      group.mods.some((mod) => /^desecrated$/i.test(String(mod.label || mod.type || '')))
+    ) {
+      const match = /^(explicit|desecrated)\.(stat_\d+)$/.exec(String(group.id || ''));
+      if (match) {
+        const altId = `${match[1] === 'explicit' ? 'desecrated' : 'explicit'}.${match[2]}`;
+        if (stats.byId.has(altId)) group.orIds = [altId];
+      }
+    }
     // Trade stats use the "increased" form even for "reduced" modifiers. The
     // query needs a negative value range; the UI keeps the printed text.
     group.negated =
@@ -1857,7 +1980,7 @@ async function runSearch(item, specs, league, category, options = {}) {
 
   const key = TtlCache.key('search', game, league, body);
   const cached = searchCache.get(key);
-  if (cached) return { ...cached, __cached: true };
+  if (cached) return { ...cached, __cached: true, __body: body };
 
   let json;
   try {
@@ -1876,7 +1999,7 @@ async function runSearch(item, specs, league, category, options = {}) {
   }
 
   if (!json || !json.id) throw new Error('Trade search returned no id.');
-  return searchCache.set(key, json);
+  return searchCache.set(key, { ...json, __body: body });
 }
 
 /* ---------------- currency price check ---------------- */
@@ -2425,6 +2548,34 @@ async function fetchListingResults(ids, queryId, game = 'poe1', onProgress = () 
   return { entries, cached: allCached };
 }
 
+/**
+ * Add the same rich GGG card data Trade Search renders (preview, stats, runes,
+ * search-style mods with tiers/ranges, whisper, hideout token) to price-checker
+ * listings. Shared by the normal item path and the imported-query path.
+ */
+async function attachGggCardExtras(listings, entries, { game, league, cacheDir }) {
+  if (!Array.isArray(listings) || !listings.length || !Array.isArray(entries) || !entries.length) return;
+  try {
+    const { mapFetchedListings } = require('./search-service');
+    const rich = await mapFetchedListings({ result: entries }, { normalized: game, league, cacheDir });
+    const byId = new Map(rich.map((entry) => [entry.id, entry]));
+    for (const listing of listings) {
+      const card = byId.get(listing.id);
+      if (!card) continue;
+      listing.preview = card.preview;
+      listing.stats = card.stats;
+      listing.runes = card.runes;
+      listing.displayMods = card.mods;
+      listing.whisper = card.whisper;
+      listing.hideoutToken = card.hideoutToken;
+      listing.goldFee = card.goldFee;
+      if (!listing.icon && card.icon) listing.icon = card.icon;
+    }
+  } catch {
+    /* card extras are optional; the compact rows still work */
+  }
+}
+
 async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = 'poe1', onProgress = () => {}, listingLimit = LISTING_DEFAULT } = {}) {
   game = normalizeGame(game);
   const base = {
@@ -2544,6 +2695,8 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   } catch {
     /* text-only prices are fine */
   }
+
+  await attachGggCardExtras(listings, fetched.entries, { game, league, cacheDir });
 
   const presentation = listingPresentation(listings, item);
   const icon = await resolveResultIcon(item, presentation, { league, cacheDir, game });
@@ -2826,6 +2979,14 @@ async function priceCheck({
   const variantBase = /^(?:Vestigial|Foulborn)\s+(.+)$/i.exec(String(item.baseType || '').trim());
   const lookupBase = cleanBaseForLookup(variantBase ? variantBase[1] : item.baseType);
   const baseInfo = game === 'poe1' ? poeDb.baseInfo(lookupBase) : null;
+  let matrixBase = null;
+  if (game === 'poe2' && lookupBase) {
+    try {
+      matrixBase = getMatrixEngine('poe2').base(lookupBase);
+    } catch {
+      matrixBase = null;
+    }
+  }
   if (baseInfo) {
     item.tradeBase = baseInfo.name;
     item.baseClass = baseInfo.type || null;
@@ -2833,10 +2994,16 @@ async function priceCheck({
     item.tradeBase = lookupBase;
   }
 
-  // Experimental bases (Anarchic Spiritblade, Pneumatic Dagger, Alternating
-  // Sceptre) carry their value in the base implicit. Searching the whole weapon
-  // category would throw that away, so those rares search their exact base.
-  const specialBase = Boolean(baseInfo?.tags?.experimental_base);
+  // Special bases (experimental bases such as Anarchic Spiritblade, and the
+  // new Vaal bases such as Obsidian Dagger) carry build-defining implicits.
+  // Searching the whole weapon category would throw those away, so they pin
+  // their exact base in the query.
+  const effectiveBaseImplicit = String(baseInfo?.implicit || matrixBase?.implicit || '');
+  const specialBase = Boolean(
+    baseInfo?.tags?.experimental_base ||
+      matrixBase?.tags?.experimental_base ||
+      matrixBase?.tags?.vaal_basetype
+  );
   const baseImplicitKey = (text) =>
     String(text || '')
       .toLowerCase()
@@ -2844,9 +3011,9 @@ async function priceCheck({
       .replace(/-?\d+(?:\.\d+)?/g, '#')
       .replace(/[^a-z#]+/g, ' ')
       .trim();
-  const baseImplicitText = baseInfo?.implicit ? baseImplicitKey(baseInfo.implicit) : null;
+  const baseImplicitText = effectiveBaseImplicit ? baseImplicitKey(effectiveBaseImplicit) : null;
   const baseImplicitLines = [];
-  if (baseInfo?.implicit) baseImplicitLines.push(...String(baseInfo.implicit).split(/\r?\n/));
+  if (effectiveBaseImplicit) baseImplicitLines.push(...effectiveBaseImplicit.split(/\r?\n/));
   if (game === 'poe1' && lookupBase) {
     try {
       // Ambiguous base names (several Two-Toned Boots variants, etc.) can have
@@ -2857,9 +3024,25 @@ async function priceCheck({
     }
   }
   const baseImplicitKeys = [...new Set(baseImplicitLines.map(baseImplicitKey).filter(Boolean))];
-  if (specialBase && baseInfo?.implicit) {
+  if (game === 'poe2' && effectiveBaseImplicit) {
+    // The matrix text can wrap a single implicit across lines ("... Corrupted
+    // Blood on\nHit equal to ...") and some bases (Lament Amulet etc.) list
+    // every variant on separate lines. Match both the joined text and each
+    // stripped variant line so a parsed base implicit is never mistaken for an
+    // unfilterable mod.
+    const keys = new Set(baseImplicitKeys);
+    const joined = baseImplicitKey(effectiveBaseImplicit);
+    if (joined) keys.add(joined);
+    for (const line of effectiveBaseImplicit.split(/\r?\n/)) {
+      const stripped = line.replace(/^\{variant:\d+\}/, '').trim();
+      const key = baseImplicitKey(stripped);
+      if (key) keys.add(key);
+    }
+    baseImplicitKeys.splice(0, baseImplicitKeys.length, ...keys);
+  }
+  if (specialBase && effectiveBaseImplicit) {
     item.specialBase = true;
-    item.baseImplicit = baseInfo.implicit;
+    item.baseImplicit = effectiveBaseImplicit;
   }
 
   // Unidentified uniques: the unique name is fixed, and the official trade site
@@ -3056,7 +3239,8 @@ async function priceCheck({
         origin: classification.origin,
         confidence: classification.confidence,
         multiRoll: classification.multiRoll,
-        tradeStatId: classification.tradeStat?.stat_id || null
+        tradeStatId: classification.tradeStat?.stat_id || null,
+        rune: classification.rune || null
       };
       mod.domains = [...new Set([...(mod.domains || []), classification.domain, classification.origin].filter(Boolean))];
       // Trade stat IDs are resolved later by stats.resolveMod, which knows
@@ -3215,15 +3399,17 @@ async function priceCheck({
     }
   }
 
-  const resolutions = isWarrant || fixedConditionalUnique
+  let resolutions = isWarrant || fixedConditionalUnique
     ? []
     : item.mods
         .filter((mod) => {
           if (
             specialBase &&
-            mod.type === 'implicit' &&
-            baseImplicitText &&
-            baseImplicitKey(mod.text) === baseImplicitText
+            (game === 'poe2'
+              ? baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(mod.text))
+              : mod.type === 'implicit' &&
+                baseImplicitText &&
+                baseImplicitKey(mod.text) === baseImplicitText)
           ) {
             return false;
           }
@@ -3267,7 +3453,23 @@ async function priceCheck({
               fuzzyPool: ocrFuzzyPool
             });
             if (runeStat) {
-              return { mod: { ...effective, type: 'rune', label: 'rune' }, stat: runeStat };
+              let rune = effective.matrix?.rune || null;
+              if (!rune) {
+                try {
+                  rune = getMatrixEngine(game).runeInfo(effective.text, effective.values);
+                } catch {
+                  rune = null;
+                }
+              }
+              return {
+                mod: {
+                  ...effective,
+                  type: 'rune',
+                  label: 'rune',
+                  matrix: { ...(effective.matrix || {}), rune }
+                },
+                stat: runeStat
+              };
             }
           }
           if (effective.statId) {
@@ -3341,6 +3543,27 @@ async function priceCheck({
           if (item.rarity === 'unique') return true;
           return !/(Armour|Evasion|Energy Shield|Ward)/i.test(stat.text);
         });
+
+  // A base implicit the trade stat table cannot express (e.g. Obsidian Dagger's
+  // "Ambushing Hits with this weapon inflict Bleeding") is not "unfilterable":
+  // it is guaranteed by the base type. Pin that base and report it separately
+  // instead of listing it under unmatched mods.
+  const unresolvedBaseImplicit =
+    game === 'poe2'
+      ? resolutions.filter(
+          (entry) => !entry.stat && baseImplicitKeys.length && baseImplicitKeys.includes(baseImplicitKey(entry.mod.text))
+        )
+      : [];
+  if (unresolvedBaseImplicit.length) {
+    item.specialBase = true;
+    const variantImplicit = /\{variant:\d+\}/.test(effectiveBaseImplicit);
+    item.baseImplicit =
+      item.baseImplicit ||
+      (variantImplicit
+        ? unresolvedBaseImplicit.map((entry) => entry.mod.text).join('\n')
+        : effectiveBaseImplicit || unresolvedBaseImplicit.map((entry) => entry.mod.text).join('\n'));
+    resolutions = resolutions.filter((entry) => !unresolvedBaseImplicit.includes(entry));
+  }
 
   if (isWarrant) {
     for (const mod of mercenaryMods(item, stats)) {
@@ -3422,31 +3645,7 @@ async function priceCheck({
           // users can untick rows they don't care about.
           grouped.map((group) => group.id)
         : item.rarity === 'rare' || viscera || grownBase || rolledMap
-          ? (() => {
-              const excluded = /\b(mana|attributes?|strength|dexterity|intelligence|stun)\b/i;
-              const ids = defaultEnabledIds(grouped, item, isMap ? 2 : 4).filter((id) => {
-                const group = grouped.find((entry) => entry.id === id);
-                return !group || !excluded.test(String(group.text || ''));
-              });
-              // Every T3-or-better roll is part of what makes the item worth
-              // pricing. Mana and attributes are deliberately left unchecked.
-              const highTier = grouped
-                .filter((group) => {
-                  if (group.tier === null || group.tier === undefined) return false;
-                  const tier = Number(group.tier);
-                  return Number.isFinite(tier) && tier <= 3 && !excluded.test(String(group.text || ''));
-                })
-                .map((group) => group.id);
-              // Fractured and corruption mods are part of the item identity.
-              const identity = grouped
-                .filter((group) =>
-                  group.mods.some(
-                    (mod) => mod.sourceType === 'fractured' || /^corrupted/i.test(String(mod.label || ''))
-                  )
-                )
-                .map((group) => group.id);
-              return [...new Set([...identity, ...ids, ...highTier])];
-            })()
+          ? selectRareDefaultIds(grouped, item, { isMap })
           : []
       : enabledIds;
   // Corruption implicits are part of the item's identity even on magic/rare/map
@@ -3456,6 +3655,19 @@ async function priceCheck({
       .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
       .map((group) => group.id);
     defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
+  }
+  // Elemental resistance is a default price dimension for every non-unique
+  // item (magic rings included), even when the only roll is an implicit.
+  if (enabledIds === undefined && !isMap) {
+    const pseudoResistance = grouped
+      .filter(
+        (group) =>
+          group.pseudo &&
+          group.id === 'pseudo.pseudo_total_elemental_resistance' &&
+          (group.roll > 0 || group.bounds)
+      )
+      .map((group) => group.id);
+    defaultIds = [...new Set([...defaultIds, ...pseudoResistance])];
   }
   // Support gems follow their skill in the clipboard when it prints links, but the
   // order is not guaranteed; never drop a support from the query because its skill
@@ -3482,6 +3694,7 @@ async function priceCheck({
     : exactBase === undefined
       ? importantBase ||
         specialBase ||
+        Boolean(item.specialBase) ||
         // A granted skill is part of the base identity, but only constrain to
         // the exact base when the user explicitly enables that search.
         (game === 'poe2' && skillEnabled && Array.isArray(item.grantedSkills) && item.grantedSkills.length > 0)
@@ -3511,7 +3724,7 @@ async function priceCheck({
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
         return { id: group.id, min: group.roll, max: group.roll };
       }
-      return { id: group.id, min, max, negated: Boolean(group.negated) };
+      return { id: group.id, min, max, negated: Boolean(group.negated), orIds: group.orIds || null };
     });
   const specs = [
     ...(Number.isFinite(mins['misc.ilvl'])
@@ -3566,7 +3779,8 @@ async function priceCheck({
             id: group.id,
             min: null,
             max: null,
-            negated: Boolean(group.negated)
+            negated: Boolean(group.negated),
+            orIds: group.orIds || null
           }))
         : groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
       const alt = [
@@ -3632,6 +3846,7 @@ async function priceCheck({
         parts: group.parts,
         tier: group.tier,
         label: group.label || null,
+        orIds: group.orIds || null,
         negated: Boolean(group.negated),
         fuzzy: Boolean(group.fuzzy),
         presence: Boolean(group.presence),
@@ -3697,6 +3912,8 @@ async function priceCheck({
       corruptedOnly: effectiveCorruptedOnly,
       filters,
       unmatched: unmatched.map((entry) => entry.mod.text),
+      baseImplicit: item.specialBase ? item.baseImplicit || effectiveBaseImplicit || '' : '',
+      baseImplicitBase: item.specialBase ? item.baseType || '' : '',
       fromOcr,
       listings: [],
       total: null,
@@ -4044,9 +4261,12 @@ async function priceCheck({
     corruptedOnly: effectiveCorruptedOnly,
     filters,
     unmatched: unmatched.map((entry) => entry.mod.text),
+    baseImplicit: item.specialBase ? item.baseImplicit || effectiveBaseImplicit || '' : '',
+    baseImplicitBase: item.specialBase ? item.baseType || '' : '',
     fromOcr,
     total: typeof search.total === 'number' ? search.total : ids.length,
     url,
+    queryBody: search.__body || lastBody || null,
     margin: chosen.margin,
     relaxed: chosen.margin < 0.9,
     mapRelaxed,
@@ -4095,6 +4315,8 @@ async function priceCheck({
   } catch {
     /* text-only prices are fine */
   }
+
+  await attachGggCardExtras(listings, fetched.entries, { game, league, cacheDir });
 
   const presentation = listingPresentation(listings, item);
   if (String(item.rarity || '').toLowerCase() === 'unique') {
@@ -4184,6 +4406,7 @@ module.exports = {
   buildMapQuery,
   resolveLeague,
   pickDefaultLeague,
+  listingSearchQuery,
   listingSearchUrl,
   listingQueryFilters,
   preferLocalStat,
@@ -4201,6 +4424,8 @@ module.exports = {
   groupMin,
   mercenaryMods,
   defaultEnabledIds,
+  defaultRuneAllowed,
+  selectRareDefaultIds,
   archetypeFor,
   uniqueDefaultMin
 };

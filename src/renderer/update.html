@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'unsafe-inline'; base-uri 'none'"
+    />
+    <title>Nyxih — Updating</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #d7d3cb;
+        background: radial-gradient(120% 140% at 20% 0%, #18202b 0%, #0b0e13 60%, #080a0d 100%);
+        user-select: none;
+        -webkit-app-region: drag;
+      }
+      .shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        height: 100%;
+        padding: 18px 20px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      }
+      .head { display: flex; align-items: center; gap: 11px; }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #0d1118;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .mark img { width: 34px; height: 34px; object-fit: contain; }
+      .titles { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+      .titles strong {
+        font: 600 15px/1.2 "Palatino Linotype", Georgia, serif;
+        letter-spacing: 0.02em;
+        color: #e9dfc7;
+      }
+      .titles span { font-size: 11px; color: #8f96a0; }
+      .bar {
+        position: relative;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .bar > div {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #b79a68, #e0c68f);
+        transition: width 0.25s ease;
+      }
+      .status { font-size: 12px; color: #c9c3b6; }
+      .hint { margin-top: auto; font-size: 10.5px; color: #7c838d; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="head">
+        <span class="mark"><img src="./assets/nyxih-logo.png" alt="" draggable="false" /></span>
+        <span class="titles">
+          <strong>Updating Nyxih</strong>
+          <span id="version">Checking for updates…</span>
+        </span>
+      </div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="status" id="status">Checking for updates…</div>
+      <div class="hint">Nyxih will start automatically once it is up to date.</div>
+    </div>
+    <script>
+      window.__updateSplash = function (patch) {
+        const data = patch || {};
+        const fill = document.getElementById('fill');
+        const status = document.getElementById('status');
+        const version = document.getElementById('version');
+        if (typeof data.percent === 'number') {
+          fill.style.width = Math.max(0, Math.min(100, data.percent)) + '%';
+        }
+        if (data.message) status.textContent = data.message;
+        if (data.version) version.textContent = 'Version ' + data.version;
+      };
+    </script>
+  </body>
+</html>

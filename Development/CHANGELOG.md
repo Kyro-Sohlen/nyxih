@@ -1,5 +1,100 @@
 # Changelog
 
+## 0.99.4 - 2026-12-15 - Trade Search, pseudo/exact-base price checks, automatic updates
+
+- **New Trade Search window.** A full in-app market search for Path of Exile 1
+  and Path of Exile 2: item category/suggestion search, stat filters, saved
+  searches, league picker, Instant Buyout default, server-side sorting, load
+  more, hide filters, open on site, travel to hideout, whisper and ignore
+  player. It opens from the tray and from **Open in Trade** on a price check
+  (imported query mode).
+- **Path of Exile-style listing cards.** Three-column cards with Fontin
+  typography, item art + rune sockets, title/base/properties, item level and
+  requirements, tiered mods with hover ranges/names and origin colours
+  (rune/bonded cyan, implicit/explicit blue, fractured tan, desecrated green,
+  granted skills), gold buyout line, price box, fee, seller, listed age and
+  travel/whisper/ignore actions. Rare/magic/unique/normal backgrounds are
+  softened and keep their rarity edge on hover; Abyssal/desecrated tags get the
+  green edge gradient. Cards are capped at 1070px; the sidebar is 222px;
+  **Hide filters** hides only the top stat controls and keeps the side filters.
+- **Natural-size item art (0.99.4 fix).** Trade listing icons are 47px-wide CDN
+  art (rings 47x47, daggers 47x141). They are now drawn at natural size and
+  only ever scaled down, instead of being stretched to 90x158; the art column
+  was reduced from 270px to 160px (and proportions for narrow windows) so small
+  icons are sharp and proportionate. `artSizeFor()` buckets rings, amulets,
+  jewels, flasks, gems, maps and currency as small (68px frame) and belts as
+  wide/medium while weapons and armour keep the tall frame.
+- **Trade Search maximize toggle fixed.** `windowControl('maximize')` used
+  `width >= 1800` and restored the persisted bounds, which had already been
+  overwritten with the expanded bounds — clicking again did nothing. A pure
+  `search-window-bounds.js` helper now records the real windowed bounds before
+  expanding, detects the expanded state relative to the current display work
+  area, restores the recorded bounds (position + size) on the next click, and
+  keeps the windowed size in settings while the window is expanded. Verified
+  on a 2560x1440 display: 1400x900 -> 2520x1352 -> 1400x900 repeatedly, and
+  stored bounds stayed 1400x900.
+- **Price checker: compact body, expanded GGG item description.** The body
+  stays Nyxih-compact; clicking a listing opens the toolbar (account / Open in
+  Trade / Open in browser) plus a Path of Exile item tooltip (Fontin title and
+  base, properties, item level/requires, tiered mods with hover, cyan runes,
+  Abyssal green gradient, base implicit in mod order, buyout, DPS footer).
+  Enrichment is shared by `priceCheck` and `priceWithBody`.
+- **Base implicit / exact base.** Base-guaranteed implicits on special bases
+  (e.g. Obsidian Dagger's Bleeding implicit) are no longer "read but not
+  filterable": `priceCheck` loads PoE2 base info, surfaces `baseImplicit`, pins
+  the exact base, and the price view shows one grey, clickable base implicit
+  row tied to a new **Exact base only: <base>** checkbox. Checked when the
+  search already pins the base; unchecked for normal bases like a Sapphire
+  Ring so the user can opt in. Both toggle the base together with selected
+  mods; the old inline Base toggle in the subtitle was removed.
+- **Pseudo total Elemental Resistance.** Any elemental-resistance roll —
+  including a single implicit such as Sapphire Ring `+22% to Cold Resistance` —
+  groups into `pseudo.pseudo_total_elemental_resistance` (checked by default,
+  searched) and folds the specific fire/cold/lightning rows into one total.
+  Sapphire preview: enabled, roll 22, min 19; chaos-only Amethyst Ring gets no
+  elemental pseudo. The row is marked **pseudo** (lowercase, as in Awakened);
+  the badge title explains the aggregate. Chaos resistance stays specific.
+- **Desecrated modifiers match normal or desecrated stats.** Desecrated groups
+  carry `orIds` (e.g. `explicit.stat_1940865751` <-> `desecrated.stat_1940865751`)
+  and `buildQuery` emits a `{type:'count', value:{min:1}}` OR group for that
+  row while every other selected mod stays in the AND group. Live GGG API
+  checks: count group alone returned 7,722 desecrated added-physical listings;
+  explicit+desecrated count returned 10,000; AND group + count returned 200.
+  Desecrated rows keep their D9 styling and a "matches normal or desecrated
+  stats" tooltip.
+- **Rune/row polish and hover stability.** Rune rows are light blue (`tier-rune`)
+  with no perfect-roll `!`; base implicit is grey; row checkboxes align (no
+  extra horizontal padding on special rows); hover no longer trims labels or
+  reveals badges, and `.stat-overlay:empty` stays hidden. Measured every price
+  stat row and expanded GGG mod while hovering: 0 dx/dy/height changes.
+- **Default filter quality.** Basic/Lesser/ambiguous rune stats are no longer
+  ticked by default; Greater/Perfect runes, soul cores and named runes stay
+  eligible; `#% increased Elemental Damage with Attacks` is weighted to be
+  ticked on weapons/quivers/caster weapons. `selectRareDefaultIds()` is
+  exported for tests.
+- **Automatic startup updates.** `initUpdater()` runs `autoUpdateOnStartup()`
+  before the app UI; a newer packaged build downloads automatically, shows an
+  "Updating Nyxih" progress window (~5s minimum), then installs/relaunches via
+  `quitAndInstall(true, true)`. No update, a 5s check timeout or a failed
+  install falls back to starting the current build. Settings → Updates still
+  supports manual checks. Splash preview: `.smoke/update-splash.png`.
+- **Companion rail cleanup.** One Companion rail page: Nyxih Helper, Stopwatch
+  entry (sub-view with Back to Companion) and a collapsible Campaign guide bar
+  (expands to the old area guide/leveling tips/checklist). Stopwatch and its
+  categories/runs keep Companion selected. Nyxih Helper remains guide-only;
+  Stopwatch keeps panel, timers, saved runs and conservative map auto-start.
+- **Included from 0.99.2–0.99.3:** automatic/manual game profile with process
+  install-directory detection; PoE2 Acts 4–6 guidance corrections and refreshed
+  1.0 item pool; area-ID recognition; Helper/Stopwatch split.
+- **Verification:** 234/234 tests, 85/85 overlay audit, smoke green (layout,
+  guide toggle, stopwatch sub-view, search sort, search cards/hover, price
+  body/expanded listing, update splash). Live GGG API checks for desecrated OR
+  groups and real ring/dagger listings; installed-build CDP checks for natural
+  icon sizes (47x47 -> 42-47px rendered, 47x141 -> 37-47px rendered, no
+  upscaling) and the maximize toggle on 2560x1440; screenshots refreshed:
+  `.smoke/nyxih-price.png`, `.smoke/nyxih-price-expanded.png`,
+  `.smoke/trade-art-sharp.png`.
+
 ## 0.99.3 - 2026-12-14 - Automatic vs manual game profile; process install directory detection
 
 - **Settings now has three profile choices: Automatic, Path of Exile 1, Path of
@@ -2551,7 +2646,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

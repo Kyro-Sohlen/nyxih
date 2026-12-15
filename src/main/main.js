@@ -13,7 +13,7 @@ const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
 const { loadItems } = require('./trade/items-data');
-const { initUpdater } = require('./updater');
+const { initUpdater, autoUpdateOnStartup } = require('./updater');
 const { startGameWatch } = require('./game-watch');
 const { isConfirmedMapArea, canAutoStartMapRun } = require('./game/map-run');
 const { inferGameFromLogs } = require('./game/identity');
@@ -83,6 +83,7 @@ const {
   revealWindow,
   ICON_SIZE
 } = require('./window');
+const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
 const { warmPriceData } = require('./trade/client');
@@ -148,6 +149,8 @@ let tasksWindow = null;
 let tasksClickThroughApplied = null;
 let timerWindow = null;
 let searchWindow = null;
+let searchWindowExpanded = false;
+let searchWindowRestore = null;
 let tradeLoginWindow = null;
 let tradeLoginPoll = null;
 let marketWindow = null;
@@ -2110,22 +2113,29 @@ function sendWhenReady(win, channel, payload) {
   }
 }
 
-async function openSearchWindow() {
+async function openSearchWindow(payload = null) {
   if (!searchWindow || searchWindow.isDestroyed()) {
+    searchWindowExpanded = false;
+    searchWindowRestore = null;
     searchWindow = createSearchWindow({
       preloadPath: PRELOAD,
       settings: settingsStore.get(),
-      onBoundsChange: (bounds) => settingsStore.update({ searchWindow: bounds })
+      // Keep the last normal size persisted; the expanded bounds are transient.
+      onBoundsChange: (bounds) => {
+        if (!searchWindowExpanded) settingsStore.update({ searchWindow: bounds });
+      }
     });
     searchWindow.on('closed', () => {
       searchWindow = null;
+      searchWindowExpanded = false;
+      searchWindowRestore = null;
     });
   }
   // Trade search is an in-game panel too; own it before the first visible frame
   // so Windows cannot flash a taskbar entry.
   await showNativeGameWindow(searchWindow);
   // Ask the surface to initialize only when it is first shown.
-  sendWhenReady(searchWindow, 'nyxih:trade-search:open');
+  sendWhenReady(searchWindow, 'nyxih:trade-search:open', payload);
 }
 
 async function openMarketWindow() {
@@ -2195,6 +2205,8 @@ function closeSearchWindow({ focusGame = true } = {}) {  if (!searchWindow || se
   // A login window is a deliberate external foreground window. Do not pull
   // focus back to the game while the user is logging in.
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) focusGame = false;
+  searchWindowExpanded = false;
+  searchWindowRestore = null;
   searchWindow.hide();
   overlay.releaseHostFocus();
   if (focusGame && gameRunning) {
@@ -2212,24 +2224,20 @@ function windowControl(action) {
     }
     if (action === 'maximize') {
       const current = searchWindow.getBounds();
-      if (current.width >= 1800) {
-        const stored = settingsStore.get().searchWindow || {};
-        searchWindow.setBounds({
-          width: stored.width || 1400,
-          height: stored.height || 900
-        });
-      } else {
-        const area = screen.getDisplayNearestPoint({
-          x: current.x + Math.round(current.width / 2),
-          y: current.y + Math.round(current.height / 2)
-        }).workArea;
-        searchWindow.setBounds({
-          x: area.x + 20,
-          y: area.y + 20,
-          width: area.width - 40,
-          height: area.height - 40
-        });
-      }
+      const area = screen.getDisplayNearestPoint({
+        x: current.x + Math.round(current.width / 2),
+        y: current.y + Math.round(current.height / 2)
+      }).workArea;
+      const next = toggleSearchWindow({
+        current,
+        stored: settingsStore.get().searchWindow || null,
+        area,
+        restore: searchWindowRestore,
+        expanded: searchWindowExpanded
+      });
+      searchWindowExpanded = next.expanded;
+      searchWindowRestore = next.restore;
+      searchWindow.setBounds(next.bounds);
       return true;
     }
   }
@@ -2793,6 +2801,9 @@ async function start() {
   }
   Menu.setApplicationMenu(null);
   initUpdater();
+  // Automatic update on startup: if a newer build exists, download it behind a
+  // small "Updating Nyxih" window and relaunch before the app UI is created.
+  await autoUpdateOnStartup();
   warmFocus();
 
   // Parse the 2 MB stat index and item catalog once, off the hotkey path. The
@@ -3160,11 +3171,34 @@ async function start() {
     tradeSearchRun: async (payload = {}) => {
       try {
         const game = payload.game || settingsStore.get().gameProfile || 'poe2';
+        const selectedLeague = payload.league || settingsStore.get().trade?.league || 'Standard';
+        // Remember the league the user searched with, so the next launch does not
+        // silently fall back to Standard while they are playing the challenge league.
+        try {
+          const currentSettings = settingsStore.get();
+          const leagues = currentSettings.trade?.leagues || {};
+          if (
+            currentSettings.trade?.league !== selectedLeague ||
+            currentSettings.trade?.game !== game ||
+            leagues[game] !== selectedLeague
+          ) {
+            settingsStore.update({
+              trade: {
+                ...(currentSettings.trade || {}),
+                league: selectedLeague,
+                game,
+                leagues: { ...leagues, [game]: selectedLeague }
+              }
+            });
+          }
+        } catch {
+          /* remembering the league must never block a search */
+        }
         const meta = await searchService.loadMeta(game);
         const body = searchService.buildBody(payload, meta);
         const result = await searchService.search({
           game,
-          league: payload.league || settingsStore.get().trade?.league || 'Standard',
+          league: selectedLeague,
           body,
           batch: payload.batch,
           fetch: payload.fetch,
@@ -3200,6 +3234,35 @@ async function start() {
       league: payload.league || settingsStore.get().trade?.league || 'Standard',
       cacheDir: path.join(app.getPath('userData'), 'cache')
     }),
+    tradeSearchRunImported: async (payload = {}) => {
+      try {
+        const raw = payload.queryBody || null;
+        const body =
+          raw && raw.query
+            ? raw
+            : payload.query
+              ? { query: payload.query, sort: payload.sort || { price: 'asc' } }
+              : null;
+        if (!body || typeof body.query !== 'object') {
+          return { ok: false, message: 'Nothing to search.' };
+        }
+        const game = payload.game || settingsStore.get().gameProfile || 'poe2';
+        const league = payload.league || settingsStore.get().trade?.league || 'Standard';
+        const result = await searchService.search({
+          game,
+          league,
+          body: { query: body.query, sort: body.sort || { price: 'asc' } },
+          cacheDir: path.join(app.getPath('userData'), 'cache')
+        });
+        return { ok: true, ...result, imported: true };
+      } catch (error) {
+        return { ok: false, message: error.message };
+      }
+    },
+    tradeSearchOpenImported: async (payload = {}) => {
+      await openSearchWindow(payload);
+      return { ok: true };
+    },
     tradeSearchSaved: () => searchService.listSaved(app.getPath('userData')),
     tradeSearchSave: (payload) => searchService.saveSearch(app.getPath('userData'), payload),
     tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
@@ -3443,6 +3506,8 @@ async function runSmoke() {
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let priceListings = false;
   let homeReady = false;
+  let companionLayoutOk = false;
+  let guideToggleWorks = false;
   let helperPageOk = false;
   let stopwatchPageOk = false;
   let tasksShown = false;
@@ -3458,6 +3523,9 @@ async function runSmoke() {
   let brandLogosOk = false;
   let dividerOk = false;
   let compareRuleOk = false;
+  let searchSortOk = false;
+  let searchCardOk = false;
+  let searchHoverOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3492,26 +3560,34 @@ async function runSmoke() {
       "(() => { const r = document.querySelector('.topbar-rule'); const h = document.querySelector('.topbar'); return !!r && !!h && r.complete && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
 
-    await click(companionWindow, '[data-view="feed"]');
+    // Companion is the first/default view: Helper, Stopwatch entry and a
+    // collapsed campaign-guide bar. Stopwatch and the old Companion rail entry
+    // no longer exist as separate rail buttons.
+    companionLayoutOk = await companionWindow.webContents.executeJavaScript(
+      "(() => { const rail = [...document.querySelectorAll('.rail-btn[data-view]')].map((b) => b.dataset.view); return document.querySelector('[data-view=\"mini\"]')?.getAttribute('title') === 'Companion' && !rail.includes('stopwatch') && !rail.includes('feed') && !!document.querySelector('#view-mini #companion-guide-toggle') && !document.querySelector('#view-mini .guide-area-card'); })()"
+    );
+    await capture(companionWindow, 'companion');
+    await click(companionWindow, '#companion-guide-toggle');
     await wait(250);
+    guideToggleWorks = await companionWindow.webContents.executeJavaScript(
+      "!!document.querySelector('#view-mini #companion-guide-toggle[aria-expanded=\"true\"]') && !!document.querySelector('#view-mini .guide-area-card')"
+    );
     await capture(companionWindow, 'feed');
-
     homeReady = await companionWindow.webContents.executeJavaScript(
-      "!!document.querySelector('#view-feed .guide-area-card')"
+      "!!document.querySelector('#view-mini .guide-area-card')"
     );
 
-    // Helper and Stopwatch are separate pages: guide controls vs timer/panel.
-    await click(companionWindow, '[data-view="mini"]');
-    await wait(200);
+    // Helper controls and the Stopwatch entry; Stopwatch opens inside Companion.
     helperPageOk = await companionWindow.webContents.executeJavaScript(
-      "!!document.querySelector('#view-mini #mini-guide-toggle') && !!document.querySelector('#view-mini #mini-click-through') && !!document.querySelector('#view-mini #mini-open-stopwatch') && !document.querySelector('#view-mini #mini-start-new')"
+      "!!document.querySelector('#view-mini #mini-guide-toggle') && !!document.querySelector('#view-mini #mini-click-through') && !!document.querySelector('#view-mini #mini-open-stopwatch') && !!document.querySelector('#view-mini #companion-guide-toggle') && !document.querySelector('#view-mini #mini-start-new')"
     );
-    await click(companionWindow, '[data-view="stopwatch"]');
+    await click(companionWindow, '#mini-open-stopwatch');
     await wait(250);
     stopwatchPageOk = await companionWindow.webContents.executeJavaScript(
-      "!!document.querySelector('#view-stopwatch #mini-timer-panel') && !!document.querySelector('#view-stopwatch #mini-map-timer-auto') && !!document.querySelector('#view-stopwatch #mini-start-new') && !!document.querySelector('#view-stopwatch #mini-categories-open') && !!document.querySelector('#view-stopwatch #mini-runs-open') && !document.querySelector('#view-stopwatch #mini-guide-toggle')"
+      "!!document.querySelector('#view-stopwatch #mini-timer-panel') && !!document.querySelector('#view-stopwatch #mini-map-timer-auto') && !!document.querySelector('#view-stopwatch #mini-start-new') && !!document.querySelector('#view-stopwatch #mini-categories-open') && !!document.querySelector('#view-stopwatch #mini-runs-open') && !!document.querySelector('#view-stopwatch #stopwatch-back') && !!document.querySelector('.rail-btn.is-active[data-view=\"mini\"]') && !document.querySelector('.rail-btn[data-view=\"stopwatch\"]') && !document.querySelector('#view-stopwatch #mini-guide-toggle')"
     );
-    await click(companionWindow, '[data-view="feed"]');
+    if (stopwatchPageOk) await capture(companionWindow, 'stopwatch');
+    await click(companionWindow, '#stopwatch-back');
     await wait(150);
 
     // Manual tick path: IPC toggle must round-trip and persist, then be undone.
@@ -3593,7 +3669,7 @@ async function runSmoke() {
 
     await click(companionWindow, '[data-game="poe2"]');
     await wait(700);
-    await click(companionWindow, '[data-view="feed"]');
+    await click(companionWindow, '[data-view="mini"]');
     await wait(300);
     await companionWindow.webContents.executeJavaScript('window.nyxih.inspectLog()');
     await wait(900);
@@ -3825,6 +3901,175 @@ async function runSmoke() {
     const searchRuleOk = await searchWindow.webContents.executeJavaScript(
       "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.search-top'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
+    searchSortOk = await searchWindow.webContents.executeJavaScript(`(() => {
+      const S = window.NyxihSearchSort;
+      if (!S || typeof S.sortListings !== 'function' || typeof S.findStatIdForModKey !== 'function') return false;
+      const key = '#% increased Physical Damage';
+      const sorted = S.sortListings(
+        [
+          { id: 'a', mods: [{ key, text: '10% increased Physical Damage' }] },
+          { id: 'b', mods: [{ key, text: '20% increased Physical Damage' }] }
+        ],
+        { sortKey: 'mod', sortModKey: key, sortDir: -1 }
+      );
+      const statId = S.findStatIdForModKey(
+        { stats: [{ entries: [{ id: 'explicit.stat_test', text: key }] }] },
+        key
+      );
+      return sorted[0]?.id === 'b' && statId === 'explicit.stat_test';
+    })()`);
+    searchCardOk = await searchWindow.webContents.executeJavaScript(`(async () => {
+      window.serverSortByKey = async () => false;
+      window.serverSortByModifier = async () => false;
+      const listed = new Date(Date.now() - 28 * 60000).toISOString();
+      const make = (id, name, ilvl, amount, dps, phys) => ({
+        id,
+        account: 'Montecarla90#8926',
+        price: { amount, currency: 'chaos', icon: null },
+        indexed: listed,
+        goldFee: 1805,
+        rarity: 'rare',
+        name,
+        typeLine: 'Skinning Knife',
+        baseType: 'Skinning Knife',
+        icon: null,
+        ilvl,
+        corrupted: false,
+        quality: null,
+        sockets: null,
+        whisper: 'whisper-' + id,
+        hideoutToken: 'token-' + id,
+        stats: { dps, pdps: dps * 0.8, edps: dps * 0.2, aps: 1.5, crit: 10 },
+        preview: {
+          itemClass: 'Daggers',
+          properties: [{ name: 'Physical Damage', values: ['10-20'], key: 'physical-damage', value: phys }],
+          requirements: [{ name: 'Level', values: ['20'] }, { name: 'Dex', values: ['25'] }, { name: 'Int', values: ['19'] }]
+        },
+        runes: [{ typeLine: 'Lesser Storm Rune', kind: 'rune', icon: '' }],
+        mods: [
+          { text: 'Gain 10 Life per enemy killed', key: 'Gain # Life per enemy killed', label: 'implicit', type: 'implicit', affixes: [] },
+          { text: 'Adds 1 to 10 Lightning Damage', key: 'Adds # to # Lightning Damage', label: 'rune', type: 'rune', affixes: [] },
+          { text: 'Bonded: 30% increased Ignite Magnitude', key: 'Bonded: #% increased Ignite Magnitude', label: 'rune', type: 'rune', bonded: true, affixes: [] },
+          { text: '+15% to Chaos Resistance', key: '+#% to Chaos Resistance', label: 'desecrated', type: 'desecrated', affixes: [] },
+          { text: '+50 to maximum Life', key: '+# to maximum Life', label: 'fractured', type: 'fractured', affixes: [] },
+          { text: 'Grants Skill: Level 18 Impaling Blade', key: 'Grants Skill: Level # Impaling Blade', label: 'grant', type: 'grant', icon: '', affixes: [] },
+          {
+            text: phys + '% increased Physical Damage',
+            key: '#% increased Physical Damage',
+            label: 'explicit',
+            type: 'explicit',
+            affixes: [{ name: 'Heavy', tier: 'P8', level: 8, magnitudes: [{ min: '15', max: '19' }] }]
+          },
+          {
+            text: 'Adds 5 to 7 Physical Damage',
+            key: 'Adds # to # Physical Damage',
+            label: 'explicit',
+            type: 'explicit',
+            affixes: [{ name: 'Burnished', tier: 'P8', level: 8, magnitudes: [{ min: '4', max: '6' }, { min: '7', max: '11' }] }]
+          },
+          {
+            text: '+34 to Accuracy Rating',
+            key: '+# to Accuracy Rating',
+            label: 'explicit',
+            type: 'explicit',
+            affixes: [
+              { name: 'of Shining', tier: 'S3', level: 8, magnitudes: [{ min: '10', max: '20' }] },
+              { name: "Squire's", tier: 'P8', level: 8, magnitudes: [{ min: '16', max: '20' }] }
+            ]
+          }
+        ]
+      });
+      renderResults({
+        id: 'test',
+        total: 2,
+        url: 'https://example.test',
+        travelReady: 1,
+        listings: [make('a', 'Dread Skewer', 70, 1, 100, 10), make('b', 'Kraken Song', 80, 2, 150, 20)]
+      });
+      const order = () => [...document.querySelectorAll('.ggg-card .ggg-title')].map((el) => el.textContent.toLowerCase()).join(',');
+      const modRow = (key) => [...document.querySelectorAll('[data-mod-key]')].find((button) => button.dataset.modKey === key);
+      const before = order();
+      modRow('#% increased Physical Damage').click();
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const modDesc = order();
+      modRow('#% increased Physical Damage').click();
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const modAsc = order();
+      document.querySelector('[data-sort-key="dps"]').click();
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const dpsDesc = order();
+      const card = document.querySelector('.ggg-card');
+      const layout = card ? getComputedStyle(card.querySelector('.ggg-layout')).gridTemplateColumns : '';
+      const physicsRow = card?.querySelector('[data-mod-key="Adds # to # Physical Damage"]');
+      const accuracyRow = card?.querySelector('[data-mod-key="+# to Accuracy Rating"]');
+      return before === 'dread skewer,kraken song' &&
+        modDesc === 'kraken song,dread skewer' &&
+        modAsc === 'dread skewer,kraken song' &&
+        dpsDesc === 'kraken song,dread skewer' &&
+        document.getElementById('query-status').value === 'securable' &&
+        layout.split(' ').length === 3 &&
+        !!card.querySelector('.ggg-item .result-icon-frame') &&
+        !!card.querySelector('.ggg-side .ggg-price') &&
+        !!card.querySelector('.ggg-item .ggg-sockets .ggg-socket') &&
+        (card.querySelector('.ggg-sockets .ggg-socket')?.getAttribute('title') || '').includes('Lesser Storm Rune') &&
+        !card.querySelector('.ggg-runes') &&
+        Math.abs(
+          (() => { const f = card.querySelector('.ggg-item .result-icon-frame').getBoundingClientRect(); const s = card.querySelector('.ggg-item .ggg-socket').getBoundingClientRect(); return (s.x + s.width / 2) - (f.x + f.width / 2); })()
+        ) < 4 &&
+        Math.abs(
+          (() => { const f = card.querySelector('.ggg-item .result-icon-frame').getBoundingClientRect(); const s = card.querySelector('.ggg-item .ggg-socket').getBoundingClientRect(); return (s.y + s.height / 2) - (f.y + f.height / 2); })()
+        ) < 4 &&
+        card.querySelector('[data-mod-key="Adds # to # Lightning Damage"] .ggg-mod-text')?.style.color === 'rgb(176, 216, 232)' &&
+        card.querySelector('[data-mod-key="Bonded: #% increased Ignite Magnitude"] .ggg-mod-text')?.style.color === 'rgb(176, 216, 232)' &&
+        card.querySelector('[data-mod-key="+#% to Chaos Resistance"] .ggg-mod-text')?.style.color === 'rgb(134, 201, 140)' &&
+        card.querySelector('[data-mod-key="+# to maximum Life"] .ggg-mod-text')?.style.color === 'rgb(200, 168, 106)' &&
+        !!card.querySelector('.ggg-grant .ggg-grant-icon') &&
+        (card.querySelector('.ggg-grant')?.textContent || '').includes('Impaling Blade') &&
+        getComputedStyle(card.querySelector('.ggg-grant .ggg-mod-text')).color === 'rgb(128, 128, 255)' &&
+        card.classList.contains('rarity-frame-rare') &&
+        getComputedStyle(card.querySelector('.ggg-title')).color === 'rgb(240, 216, 120)' &&
+        card.querySelector('[data-mod-key="Gain # Life per enemy killed"] .ggg-mod-text')?.style.color === 'rgb(128, 128, 255)' &&
+        getComputedStyle(card).backgroundImage.includes('linear-gradient') &&
+        getComputedStyle(card.querySelector('.ggg-head')).backgroundColor === 'rgba(0, 0, 0, 0)' &&
+        getComputedStyle(card.querySelector('.ggg-title')).fontFamily.toLowerCase().includes('fontin smallcaps') &&
+        card.querySelector('.ggg-mod .ggg-tier-base')?.textContent === '' &&
+        physicsRow?.querySelector('.ggg-tier-hover')?.textContent === 'P8[4-6 to 7-11]' &&
+        physicsRow?.querySelector('.ggg-name-hover')?.textContent === 'Burnished(<=8)' &&
+        accuracyRow?.querySelector('.ggg-tier-base')?.textContent === 'S3+P8' &&
+        accuracyRow?.querySelector('.ggg-tier-hover')?.textContent === 'S3[10-20]+P8[16-20]' &&
+        accuracyRow?.querySelector('.ggg-name-hover')?.textContent === "of Shining(<=8)+Squire's(<=8)" &&
+        card.querySelector('.ggg-listed')?.textContent === 'listed 28 minutes ago';
+    })()`);
+    if (searchCardOk) await capture(searchWindow, 'search-card');
+    if (searchCardOk) {
+      const beforeHover = await searchWindow.webContents.executeJavaScript(`(() => {
+        const card = document.querySelector('.ggg-card');
+        const row = document.querySelector('[data-mod-key="Adds # to # Physical Damage"]');
+        return [card.getBoundingClientRect().height, row.getBoundingClientRect().height];
+      })()`);
+      await searchWindow.webContents.executeJavaScript(`(() => {
+        const row = document.querySelector('[data-mod-key="Adds # to # Physical Damage"]');
+        if (row) row.classList.add('is-demo-hover');
+      })()`);
+      await wait(250);
+      searchHoverOk = await searchWindow.webContents.executeJavaScript(`(() => {
+        const card = document.querySelector('.ggg-card');
+        const row = document.querySelector('[data-mod-key="Adds # to # Physical Damage"]');
+        if (!card || !row) return false;
+        const tierBase = row.querySelector('.ggg-tier-base');
+        const tierHover = row.querySelector('.ggg-tier-hover');
+        const nameHover = row.querySelector('.ggg-name-hover');
+        return Math.abs(card.getBoundingClientRect().height - ${JSON.stringify(beforeHover[0])}) < 0.5 &&
+          Math.abs(row.getBoundingClientRect().height - ${JSON.stringify(beforeHover[1])}) < 0.5 &&
+          getComputedStyle(tierBase).display === 'none' &&
+          getComputedStyle(tierHover).display !== 'none' &&
+          getComputedStyle(nameHover).display !== 'none';
+      })()`);
+      await capture(searchWindow, 'search-card-hover');
+      await searchWindow.webContents.executeJavaScript(`(() => {
+        document.querySelectorAll('.is-demo-hover').forEach((el) => el.classList.remove('is-demo-hover'));
+      })()`);
+    }
     await capture(searchWindow, 'search-brand');
     closeSearchWindow({ focusGame: false });
     await wait(350);
@@ -3867,6 +4112,8 @@ async function runSmoke() {
       panelOwnershipModelOk,
       panelStaysInactive,
       homeReady,
+      companionLayoutOk,
+      guideToggleWorks,
       helperPageOk,
       stopwatchPageOk,
       tasksShown,
@@ -3881,6 +4128,9 @@ async function runSmoke() {
       noteLensOk,
       brandLogosOk,
       dividerOk,
+      searchSortOk,
+      searchCardOk,
+      searchHoverOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -3908,6 +4158,12 @@ async function runSmoke() {
     if (!panelReopened) throw new Error('panel did not reopen after Hide overlay');
     if (!panelOwnershipModelOk) throw new Error('native panel is still globally topmost');
     if (!homeReady) throw new Error('companion home did not render');
+    if (!companionLayoutOk) throw new Error('Companion layout is missing the merged rail/guide bar');
+    if (!guideToggleWorks) throw new Error('Companion campaign guide did not expand');
+    if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
+    if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
+    if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
+    if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
     if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');

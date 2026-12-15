@@ -91,6 +91,9 @@ export function render(ctx) {
   const draftName = ctx.miniRunDraftName || '';
   const draftCategory = ctx.miniRunDraftCategory || state.activePresetId;
   return `
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn btn-ghost" id="stopwatch-back" type="button">← Companion</button>
+    </div>
     <section class="card">
       <div class="card-head">
         <span class="eyebrow">Stopwatch panel</span>
@@ -163,6 +166,7 @@ export function render(ctx) {
 }
 
 export function bind(panel, ctx) {
+  panel.querySelector('#stopwatch-back')?.addEventListener('click', () => ctx.setView?.('mini'));
   panel.querySelector('#mini-timer-panel')?.addEventListener('change', (event) => {
     command(ctx, 'timer', { value: event.target.checked });
   });

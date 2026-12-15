@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
-const { priceCheck, getLeagues, resolveLeague, listingSearchUrl } = require('./trade/client');
+const { priceCheck, getLeagues, resolveLeague, listingSearchUrl, listingSearchQuery } = require('./trade/client');
 const { cooldownFor, lastRateFor } = require('./trade/http');
 const library = require('./library');
 const { getEngine: getMatrixEngine } = require('./data/matrix/engine');
@@ -220,6 +220,7 @@ function registerIpc(ctx) {
     return true;
   });
   ipcMain.handle('nyxih:trade-search:run', (_event, payload) => ctx.tradeSearchRun?.(payload) || null);
+  ipcMain.handle('nyxih:trade-search:run-imported', (_event, payload) => ctx.tradeSearchRunImported?.(payload || {}) || null);
   ipcMain.handle('nyxih:trade-search:more', (_event, payload) => ctx.tradeSearchMore?.(payload) || null);
   ipcMain.handle('nyxih:trade-search:saved', () => ctx.tradeSearchSaved?.() || []);
   ipcMain.handle('nyxih:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
@@ -567,6 +568,40 @@ function registerIpc(ctx) {
       return { ok: true, leagues: await getLeagues(ctx.settings.get().gameProfile) };
     } catch (error) {
       return { ok: false, message: error.message };
+    }
+  });
+
+  // "Open in Trade" from the price checker uses Nyxih's own Trade Search
+  // instead of a browser tab. It carries the exact query used by the price
+  // check (or the listing's base + rolls) into the search window and runs it.
+  ipcMain.handle('nyxih:trade:open-in-trade', async (_event, payload = {}) => {
+    const settings = ctx.settings.get();
+    const game = settings.gameProfile === 'poe1' ? 'poe1' : 'poe2';
+    const requestedLeague =
+      typeof payload.league === 'string' && payload.league.length <= 64 ? payload.league : null;
+    try {
+      const league = await resolveLeague(requestedLeague || savedLeague(settings), game);
+      let queryBody =
+        payload.queryBody && payload.queryBody.query && typeof payload.queryBody.query === 'object'
+          ? payload.queryBody
+          : null;
+      let label = typeof payload.label === 'string' ? payload.label.slice(0, 120) : '';
+      if (payload.kind === 'listing' && payload.listing && typeof payload.listing.baseType === 'string') {
+        const prepared = await listingSearchQuery(payload.listing, {
+          league,
+          cacheDir: path.join(app.getPath('userData'), 'cache'),
+          game
+        });
+        queryBody = { query: prepared.query, sort: prepared.sort };
+        label = label || [payload.listing.name, payload.listing.baseType].filter(Boolean).join(' ');
+      }
+      if (!queryBody) return { ok: false, reason: 'bad-query' };
+      if (typeof ctx.tradeSearchOpenImported !== 'function') {
+        return { ok: false, reason: 'unsupported' };
+      }
+      return await ctx.tradeSearchOpenImported({ queryBody, league, game, label });
+    } catch (error) {
+      return { ok: false, reason: error.code || 'error', message: error.message };
     }
   });
 

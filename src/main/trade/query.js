@@ -75,45 +75,67 @@ function buildQuery(
     if (Object.keys(value).length) heist[filter.id] = value;
   }
 
-  const stats = filters
+  const statFilters = filters
     .filter(
       (filter) =>
         !/^heist_/.test(filter.id) &&
         !/^misc\./.test(filter.id) &&
         !/^(armour|weapon|socket)\./.test(filter.id)
-    )
-    .map((filter) => {
-      const pipe = String(filter.id).indexOf('|');
-      if (pipe > 0) {
-        // Option stats (cluster small-passive grants, radius upgrades, …) use
-        // the base stat id plus value.option; a "|N" id is display-only.
-        const option = Number(String(filter.id).slice(pipe + 1));
-        if (Number.isFinite(option)) {
-          return {
-            id: String(filter.id).slice(0, pipe),
-            value: { option },
-            disabled: false,
-            hide: false
-          };
-        }
-      }
-      const entry = { id: filter.id, disabled: false, hide: false };
-      const value = {};
-      if (filter.negated) {
-        // "50% reduced X" is the same stat as "increased X" with value -50.
-        if (Number.isFinite(filter.max)) value.min = -filter.max;
-        if (Number.isFinite(filter.min)) value.max = -filter.min;
-      } else {
-        if (Number.isFinite(filter.min)) value.min = filter.min;
-        if (Number.isFinite(filter.max)) value.max = filter.max;
-      }
-      if (Object.keys(value).length) entry.value = value;
-      return entry;
+    );
+
+  const makeStatEntry = (filter, id = filter.id) => {
+    const pipe = String(filter.id).indexOf('|');
+    const option = pipe > 0 ? Number(String(filter.id).slice(pipe + 1)) : NaN;
+    if (Number.isFinite(option)) {
+      // Option stats (cluster small-passive grants, radius upgrades, …) use
+      // the base stat id plus value.option; a "|N" id is display-only.
+      return {
+        id: String(id).split('|')[0],
+        value: { option },
+        disabled: false,
+        hide: false
+      };
+    }
+    const entry = { id, disabled: false, hide: false };
+    const value = {};
+    if (filter.negated) {
+      // "50% reduced X" is the same stat as "increased X" with value -50.
+      if (Number.isFinite(filter.max)) value.min = -filter.max;
+      if (Number.isFinite(filter.min)) value.max = -filter.min;
+    } else {
+      if (Number.isFinite(filter.min)) value.min = filter.min;
+      if (Number.isFinite(filter.max)) value.max = filter.max;
+    }
+    if (Object.keys(value).length) entry.value = value;
+    return entry;
+  };
+
+  const andEntries = [];
+  const orGroups = [];
+  for (const filter of statFilters) {
+    const altIds = Array.isArray(filter.orIds)
+      ? filter.orIds.filter((id) => id && id !== filter.id)
+      : [];
+    if (!altIds.length) {
+      andEntries.push(makeStatEntry(filter));
+      continue;
+    }
+    // Desecrated/normal counterparts are OR-ed inside a count group. Count
+    // groups are AND-ed with the main "and" group by the trade API, so the
+    // rest of the selected mods still apply.
+    orGroups.push({
+      type: 'count',
+      value: { min: 1 },
+      filters: [...new Set([filter.id, ...altIds])].map((id) => makeStatEntry(filter, id))
     });
+  }
+  const statGroups = [];
+  if (andEntries.length || !orGroups.length) statGroups.push({ type: 'and', filters: andEntries });
+  statGroups.push(...orGroups);
 
   const query = {
     status: { option: STATUS },
-    stats: [{ type: 'and', filters: stats }]
+    stats: statGroups
   };
 
   const tradeBase = item.tradeBase || item.baseType;
@@ -259,7 +281,9 @@ function buildQuery(
 
 function tradeUrl(league, searchId, game = 'poe1') {
   if (game === 'poe2') {
-    return `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(league)}/${encodeURIComponent(searchId)}`;
+    // PoE2's trade site moved to pathofexile2.com; old /trade2 links still load
+    // ordinary searches but no longer support Live Search correctly.
+    return `https://pathofexile2.com/trade/search/poe2/${encodeURIComponent(league)}/${encodeURIComponent(searchId)}`;
   }
   return `https://www.pathofexile.com/trade/search/${encodeURIComponent(league)}/${encodeURIComponent(searchId)}`;
 }

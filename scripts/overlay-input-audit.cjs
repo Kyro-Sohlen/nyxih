@@ -581,6 +581,204 @@ check(
   'explicit Search must supersede auto-checks; duplicate stats use item context; corruption fallback keeps Twice Corrupted consistent'
 );
 check(
+  'PoE2 default stats skip basic rune filler and tick Elemental Damage with Attacks',
+  read('src/main/trade/client.js').includes('increased Elemental Damage with Attacks') &&
+    read('src/main/trade/client.js').includes("DEFAULT_RUNE_TIERS = new Set(['greater', 'perfect', 'soulcore', 'special'])") &&
+    read('src/main/trade/client.js').includes('selectRareDefaultIds') &&
+    read('src/main/trade/client.js').includes('defaultRuneAllowed') &&
+    read('src/main/data/matrix/engine.js').includes('runeInfo(text, values = [])') &&
+    read('src/main/data/matrix/engine.js').includes('classification.rune = info') &&
+    read('test/price-defaults.test.mjs').includes('example PoE2 dagger ticks Elemental Damage with Attacks') &&
+    read('test/price-defaults.test.mjs').includes('basic rune stats are not default-ticked'),
+  'basic/Lesser rune stats must stay unticked in default queries; high-tier runes/soul cores and Elemental Damage with Attacks are eligible'
+);
+check(
+  'Trade Search stat ordering works: defined helpers, correct server key and instant local reorder',
+  read('src/renderer/search.html').includes('./js/search-sort.js') &&
+    read('src/renderer/search.html').indexOf('./js/search-sort.js') <
+      read('src/renderer/search.html').indexOf('./js/search.js') &&
+    read('src/renderer/js/search.js').includes('window.NyxihSearchSort') &&
+    read('src/renderer/js/search.js').includes('statSortKey(statId)') &&
+    read('src/renderer/js/search.js').includes('`stat.${statId}`') === false &&
+    read('src/renderer/js/search-sort.js').includes('function normalizeStatText') &&
+    read('src/renderer/js/search-sort.js').includes('function canonicalStatKey') &&
+    read('src/renderer/js/search-sort.js').includes('function statSortKey') &&
+    read('src/renderer/js/search-sort.js').includes('function sortListings') &&
+    read('test/search-sort.test.mjs').includes('server sort keys use the stat domain-qualified id') &&
+    read('test/search-sort.test.mjs').includes('sortListings reorders by stats, modifiers, properties and item level'),
+  'the missing normalizeStatText/canonicalStatKey helpers caused every stat click to throw before reordering; restore them, sort locally first and send domain-qualified stat sort keys'
+);
+check(
+  'Trade Search cards match GGG: item left, tooltip middle, trade panel right, hover affix tier/ranges',
+  read('src/renderer/search.html').includes('./js/search-card.js') &&
+    read('src/renderer/search.html').indexOf('./js/search-sort.js') <
+      read('src/renderer/search.html').indexOf('./js/search-card.js') &&
+    read('src/renderer/search.html').indexOf('./js/search-card.js') <
+      read('src/renderer/search.html').indexOf('./js/search.js') &&
+    read('src/main/trade/search-service.js').includes("require('./search-mods')") &&
+    read('src/main/trade/search-service.js').includes('mods: mapSearchMods(listing.rawItem)') &&
+    read('src/main/trade/search-mods.js').includes('runeMods') &&
+    read('src/renderer/js/search-card.js').includes('function modAffixes') &&
+    read('src/renderer/js/search-card.js').includes('function listedAgo') &&
+    read('src/renderer/js/search.js').includes('ggg-card') &&
+    read('src/renderer/js/search.js').includes('ggg-layout') &&
+    read('src/renderer/js/search.js').includes('ggg-mod-tier') &&
+    read('src/renderer/js/search.js').includes('artSizeFor(listing)') &&
+    read('src/renderer/js/search.js').includes('art-${artClass}') &&
+    read('src/renderer/js/search-card.js').includes('function artSizeFor') &&
+    read('src/main/trade/search-service.js').includes('itemClass: listing.itemClass') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-item.art-small') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-item.art-medium') &&
+    read('src/renderer/styles/search-ggg.css').includes('max-width: var(--art-img-w)') &&
+    read('test/search-card.test.mjs').includes('small item art is sized down like GGG') &&
+    read('src/main/main.js').includes('toggleSearchWindow') &&
+    read('src/main/main.js').includes('searchWindowExpanded') &&
+    read('src/main/main.js').includes('current.width >= 1800') === false &&
+    read('src/main/search-window-bounds.js').includes('function toggleSearchWindow') &&
+    read('test/search-window.test.mjs').includes('Trade Search expand/restore returns to the original bounds') &&
+    read('src/renderer/js/search.js').includes('ggg-tier-hover') &&
+    read('src/renderer/js/search.js').includes('ggg-name-hover') &&
+    read('src/renderer/js/search.js').includes('Negotiable Price') &&
+    read('src/renderer/js/search.js').includes('listedAgo(listing.indexed)') &&
+    read('src/renderer/search.html').includes('./styles/search-ggg.css') &&
+    read('src/renderer/styles/search.css').includes('.ggg-layout') === false &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-layout') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-mod:hover .ggg-tier-hover') &&
+    read('src/renderer/styles/search-ggg.css').includes('@container trade-results') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 160px minmax(0, 1fr) 310px') &&
+    read('src/renderer/styles/search-ggg.css').includes('max-width: 1070px;') &&
+    read('src/renderer/styles/search-ggg.css').includes('grid-template-columns: 222px minmax(0, 1fr)') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-mod.ggg-mod-desecrated') &&
+    read('src/renderer/styles/search-ggg.css').includes('.result-card.ggg-card:hover') === false &&
+    read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed .filters-pane') === false &&
+    read('src/renderer/js/search.js').includes('ggg-mod-desecrated') &&
+    read('src/renderer/styles/search-ggg.css').includes('minmax(380px, 1fr) minmax(0, 1140px)') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-font: "Fontin", "Palatino Linotype"') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-blue: #8080ff') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-white: #ece8de') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-gold: #d8c080') &&
+    read('src/renderer/styles/search-ggg.css').includes('--ggg-sc-font: "Fontin SmallCaps"') &&
+    read('src/renderer/styles/search-ggg.css').includes('@font-face') &&
+    read('src/renderer/styles/search-ggg.css').includes('font-family: "Fontin SmallCaps"') &&
+    read('src/renderer/styles/search-ggg.css').includes('background: linear-gradient(180deg, rgba(255, 255, 255, .05)') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-sockets') &&
+    read('src/renderer/js/search.js').includes("const RUNE_CYAN = '#b0d8e8'") &&
+    read('src/renderer/js/search.js').includes('smallCapsText') === false &&
+    read('src/renderer/search.html').includes("font-src 'self' data:") &&
+    read('src/renderer/js/search.js').includes('data-external="https://www.exljbris.com/fontin.html"') &&
+    read('src/renderer/js/search.js').includes('function currencyLabel') &&
+    read('src/renderer/js/search.js').includes('function propertyValueClass') &&
+    read('src/renderer/js/search.js').includes('ggg-val-fire') &&
+    read('src/renderer/js/search.js').includes('ggg-buyout') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-prop .ggg-val-fire') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-pricebox') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-buyout') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-mod-new-group') &&
+    read('src/main/trade/search-mods.js').includes('function mapSocketedItems') &&
+    read('src/main/trade/search-mods.js').includes('function grantedSkillRows') &&
+    read('src/main/trade/search-mods.js').includes("bondedMods") &&
+    read('src/main/trade/search-mods.js').includes("forgemarked") &&
+    read('src/main/trade/search-service.js').includes('runes: mapSocketedItems(entry.item || {})') &&
+    read('src/renderer/js/search.js').includes('ggg-sockets') &&
+    read('src/renderer/js/search.js').includes('ggg-grant-icon') &&
+    read('src/renderer/styles/search-ggg.css').includes('.ggg-mod.ggg-grant') &&
+    read('src/renderer/styles/search-ggg.css').includes('.rarity-frame-unique .ggg-title') &&
+    read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
+    read('src/renderer/styles/search-ggg.css').includes('font: 400 20px/1.12 var(--ggg-sc-font)') &&
+    read('src/renderer/search.html').includes('class="results-actions"') &&
+    read('src/renderer/search.html').includes('id="toggle-filters"') &&
+    read('src/renderer/search.html').includes('id="delete-search"') === false &&
+    read('src/renderer/js/search.js').includes('function setFiltersCollapsed') &&
+    read('src/renderer/js/search.js').includes('data-saved-delete') &&
+    read('src/renderer/js/search.js').includes("getElementById('delete-search')") === false &&
+    read('src/renderer/js/search.js').includes('runImportedQuery') &&
+    read('src/main/main.js').includes('Remember the league the user searched with') &&
+    read('src/main/main.js').includes('tradeSearchOpenImported') &&
+    read('src/main/ipc.js').includes('nyxih:trade:open-in-trade') &&
+    read('src/renderer/js/views/price.js').includes('data-listing-open-trade') &&
+    read('src/renderer/js/price-window.js').includes('btn-open-trade-app') &&
+    read('src/main/trade/query.js').includes('https://pathofexile2.com/trade/search/poe2/') &&
+    read('src/main/trade/game.js').includes("site: 'https://pathofexile2.com/trade'") &&
+    read('src/renderer/search.html').includes('<option value="securable" selected>Instant Buyout</option>') &&
+    read('src/renderer/js/search.js').includes("saved.status || 'securable'") &&
+    read('src/main/trade/search-service.js').includes("payload.status || 'securable'") &&
+    read('src/main/main.js').includes('searchCardOk') &&
+    read('src/main/main.js').includes('searchHoverOk') &&
+    read('src/main/main.js').includes('is-demo-hover') &&
+    read('src/main/main.js').includes('P8[4-6 to 7-11]') &&
+    read('test/search-mods.test.mjs').includes("keep GGG order, cleaned text and affix metadata") &&
+    read('test/search-mods.test.mjs').includes('socketed runes and soul cores') &&
+    read('test/search-card.test.mjs').includes('affix hover data shows tier, roll ranges and mod names like GGG') &&
+    read('test/search-card.test.mjs').includes('Fontin small caps, white/element values, cyan runes, sockets on art') &&
+    read('test/search-card.test.mjs').includes('rarity tinting, centred rune sockets, granted skills, league default and Open in Trade wiring') &&
+    read('test/search-card.test.mjs').includes('Search controls sit in the results row') &&
+    read('test/search-card.test.mjs').includes('PoE2 trade links use the new pathofexile2.com site') &&
+    read('test/search-card.test.mjs').includes('Trade Search defaults to Instant Buyout'),
+  'trade listings should show icon left, centered item tooltip with left tier/range + right mod-name hover, and price/seller/actions right'
+);
+check(
+  'price checker keeps a compact body/rows and expands listings into the GGG item description; base implicit guaranteed; startup updates automatic',
+  read('src/main/trade/client.js').includes("matrixBase = getMatrixEngine('poe2').base(lookupBase)") &&
+    read('src/main/trade/client.js').includes('unresolvedBaseImplicit') &&
+    read('src/main/trade/client.js').includes('baseImplicit: item.specialBase') &&
+    read('src/main/trade/client.js').includes('listing.displayMods = card.mods') &&
+    read('src/main/trade/client.js').includes('async function attachGggCardExtras') &&
+    read('src/main/trade/search-service.js').includes('mapFetchedListings,') &&
+    read('src/renderer/js/views/price.js').includes('function gggListingDetailHtml') &&
+    read('src/renderer/js/views/price.js').includes('price-detail-ggg') &&
+    read('src/renderer/js/views/price.js').includes('listing-detail-ggg') &&
+    read('src/renderer/js/views/price.js').includes('data-listing-toggle') &&
+    read('src/renderer/js/views/price.js').includes('function baseImplicitRowHtml') &&
+    read('src/renderer/js/views/price.js').includes('price-base-implicit-row') &&
+    read('src/renderer/js/views/price.js').includes('function priceExactBaseRowHtml') &&
+    read('src/renderer/js/views/price.js').includes('price-exact-base-row') &&
+    read('src/renderer/js/views/price.js').includes('tier-pseudo') &&
+    read('src/renderer/js/views/price.js').includes('>pseudo</span>') &&
+    read('src/renderer/js/views/price.js').includes('matches normal or desecrated stats') &&
+    read('src/renderer/js/views/price.js').includes('fitStatLabel') === false &&
+    read('src/renderer/js/views/price.js').includes('check-static') === false &&
+    read('src/renderer/js/views/price.js').includes('ggg-mod-desecrated') &&
+    read('src/renderer/js/views/price.js').includes('baseImplicitHtml') === false &&
+    read('src/renderer/js/views/price.js').includes('price-item-ggg') === false &&
+    read('src/renderer/js/views/price.js').includes('price-ggg-list') === false &&
+    read('src/renderer/js/views/price.js').includes('gggListingHtml') === false &&
+    read('src/renderer/price.html').includes('styles/search-ggg.css') &&
+    read('src/renderer/price.html').includes('js/search-card.js') &&
+    read('src/renderer/styles/views.css').includes(':not(.ggg-card):not(.ggg-card *)') &&
+    read('src/renderer/styles/views.css').includes(':not(.price-detail-ggg)') &&
+    read('src/renderer/styles/views.css').includes('.stat-row-desecrated') &&
+    read('src/renderer/styles/views.css').includes('.price-exact-base-row') &&
+    read('src/renderer/styles/views.css').includes('.tier-rune') &&
+    read('src/renderer/styles/views.css').includes('.tier-pseudo') &&
+    read('src/renderer/styles/views.css').includes('.stat-row-pseudo') &&
+    read('src/renderer/styles/views.css').includes('.stat-overlay:empty') &&
+    read('src/renderer/styles/views.css').includes('.stat-row:hover .stat-overlay') === false &&
+    read('src/main/trade/client.js').includes('alwaysAggregate') &&
+    read('src/main/trade/client.js').includes('pseudo.pseudo_total_elemental_resistance') &&
+    read('src/main/trade/client.js').includes('group.orIds') &&
+    read('src/main/trade/query.js').includes("type: 'count'") &&
+    read('test/mod-query.test.mjs').includes('a single elemental resistance roll becomes a pseudo total') &&
+    read('test/mod-query.test.mjs').includes('desecrated mods search both normal and desecrated stats through an OR group') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod searches normal or desecrated added physical') &&
+    read('src/renderer/styles/search-ggg.css').includes('.price-detail-ggg') &&
+    read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
+    read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
+    read('src/renderer/styles/search-ggg.css').includes('.search-main.filters-collapsed') &&
+    read('src/renderer/styles/search-ggg.css').includes('.results-head { flex-wrap: wrap; max-width: none;') &&
+    read('src/main/updater.js').includes('async function autoUpdateOnStartup') &&
+    read('src/main/updater.js').includes('Math.max(0, 5000 - elapsed)') &&
+    read('src/main/updater.js').includes('createUpdateSplash') &&
+    read('src/main/main.js').includes('await autoUpdateOnStartup()') &&
+    read('src/renderer/update.html').includes('Updating Nyxih') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('Obsidian Dagger base implicit is treated as base-guaranteed') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('price body stays compact') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('price listing rows stay compact and expand into the GGG item description') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('update check runs automatically on startup'),
+  'price body/rows, expanded GGG listing, base implicit handling and automatic startup update must stay wired'
+);
+check(
   'game databases are selected from the running game profile, never inferred from item text',
   read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
     read('src/main/ipc.js').includes('detectItemGame') === false &&
@@ -665,17 +863,27 @@ check(
   'Client.txt area IDs must classify maps/campaign/hideouts; display names and character level must not decide the mode'
 );
 check(
-  'Helper and Stopwatch are separate: Helper appears only with area info; Stopwatch panel is independent',
-  read('src/renderer/index.html').includes('data-view="stopwatch"') &&
-    read('src/renderer/index.html').includes('data-view="mini"') &&
+  'Companion is the first rail page: Helper + Stopwatch sub-view + collapsed guide; old rail entries removed',
+  read('src/renderer/index.html').includes('data-view="mini"') &&
+    read('src/renderer/index.html').includes('title="Companion"') &&
+    read('src/renderer/index.html').includes('data-view="stopwatch"') === false &&
+    read('src/renderer/index.html').includes('data-view="feed"') === false &&
+    read('src/renderer/index.html').includes('<section class="view is-active" data-view-panel="mini"') &&
     read('src/renderer/js/app.js').includes("from './views/stopwatch.js'") &&
     read('src/renderer/js/app.js').includes("stopwatch: 'Stopwatch'") &&
-    read('src/renderer/js/app.js').includes("mini: 'Nyxih Helper'") &&
+    read('src/renderer/js/app.js').includes("mini: 'Companion'") &&
+    read('src/renderer/js/app.js').includes("['stopwatch', 'mini-categories', 'mini-runs', 'feed']") &&
+    read('src/renderer/js/app.js').includes("if (!panels[name]) name = 'mini'") &&
     read('src/renderer/js/app.js').includes("onMiniOpen(() => setView('stopwatch'))") &&
+    read('src/renderer/js/app.js').includes('ctx.companionGuideOpen = false') &&
     read('src/renderer/js/views/mini.js').includes('Nyxih Helper') &&
+    read('src/renderer/js/views/mini.js').includes("from './feed.js'") &&
+    read('src/renderer/js/views/mini.js').includes('companion-guide-toggle') &&
+    read('src/renderer/js/views/mini.js').includes('companion-guide-content') &&
     mini.includes('mini-open-stopwatch') &&
     mini.includes('mini-timer-panel') === false &&
     mini.includes('mini-start-new') === false &&
+    stopwatch.includes('stopwatch-back') &&
     stopwatch.includes('mini-timer-panel') &&
     stopwatch.includes('mini-map-timer-auto') &&
     stopwatch.includes('mini-start-new') &&
@@ -691,8 +899,13 @@ check(
     read('src/renderer/tasks.html').includes('<title>Nyxih — Helper</title>') &&
     read('src/renderer/timer.html').includes('<span class="timer-label">Stopwatch</span>') &&
     read('src/main/window.js').includes("title: 'Nyxih — Helper'") &&
-    read('test/area-index.test.mjs').includes('reports helper info'),
-  'Helper must hide when the area has no info; Stopwatch must own the panel/auto-start/categories/runs and never switch the Helper'
+    read('test/area-index.test.mjs').includes('reports helper info') &&
+    read('test/guide-timer.test.mjs').includes('Companion renders Helper, Stopwatch entry and collapsed campaign guide') &&
+    read('src/main/main.js').includes('companionLayoutOk') &&
+    read('src/main/main.js').includes('guideToggleWorks') &&
+    read('src/main/main.js').includes("await click(companionWindow, '#mini-open-stopwatch')") &&
+    read('src/renderer/styles/views.css').includes('.companion-guide-bar'),
+  'Companion must contain the Helper card, the Stopwatch entry (opening its sub-view) and the closed-by-default guide bar; Stopwatch/feed rail buttons stay gone'
 );
 check(
   'Stopwatch auto-start fires only for a positively identified map area and an enabled panel',

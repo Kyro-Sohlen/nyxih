@@ -4,11 +4,12 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: nyxih-icon:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: nyxih-icon:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Nyxih — Trade Search</title>
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/search.css" />
+    <link rel="stylesheet" href="./styles/search-ggg.css" />
   </head>
   <body>
     <div class="shell search-shell">
@@ -22,11 +23,9 @@
           <input id="query-name" placeholder="Search items…" maxlength="120" autocomplete="off" />
           <div class="item-suggestions" id="item-suggestions" hidden></div>
         </div>
-        <button class="btn primary" id="run-search" type="button">Search</button>
-        <button class="btn" id="clear-filters" type="button">Clear</button>
         <select id="query-status" title="Listing status">
+          <option value="securable" selected>Instant Buyout</option>
           <option value="available">Instant Buyout and In Person</option>
-          <option value="securable">Instant Buyout</option>
           <option value="onlineleague">In Person (Online in League)</option>
           <option value="online">In Person (Online)</option>
           <option value="any">Any</option>
@@ -57,11 +56,6 @@
           <button class="btn small" id="saved-new-category-cancel" type="button">Cancel</button>
         </div>
         <div class="saved-list" id="saved-list"></div>
-        <input id="save-name" placeholder="Name this search" maxlength="100" />
-        <div class="saved-actions">
-          <button class="btn" id="save-search" type="button">Save</button>
-          <button class="btn" id="delete-search" type="button">Delete</button>
-        </div>
         <span class="search-note" id="search-note"></span>
       </aside>
 
@@ -83,7 +77,13 @@
             <span class="eyebrow">Listings</span>
             <span class="chip" id="results-count">No search yet</span>
             <button class="btn small" id="clear-ignored" type="button" hidden>Ignored: 0</button>
-            <button class="btn small" id="open-trade" type="button" disabled>Open on site</button>
+            <div class="results-actions">
+              <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
+              <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
+              <button class="btn small" id="open-trade" type="button" disabled>Open on site</button>
+              <button class="btn small primary" id="run-search" type="button">Search</button>
+              <button class="btn small" id="clear-filters" type="button">Clear</button>
+            </div>
           </div>
           <div class="results" id="results">
             <p class="muted small">Choose filters and press Search.</p>
@@ -151,6 +151,8 @@
         <p class="muted small" style="margin:10px 14px 14px">Renaming a category updates all its saved searches. Deleting it moves those searches to Uncategorized.</p>
       </div>
     </div>
+    <script src="./js/search-sort.js"></script>
+    <script src="./js/search-card.js"></script>
     <script src="./js/search.js"></script>
   </body>
 </html>

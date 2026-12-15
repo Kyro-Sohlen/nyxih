@@ -20,12 +20,15 @@ const GAMES = {
   poe2: {
     id: 'poe2',
     name: 'Path of Exile 2',
+    // GGG moved the PoE2 trade website to pathofexile2.com (Dec 2026), but the
+    // trade backend that powers search/fetch/price checks is still served from
+    // the /api/trade2 endpoints below. Only website links use the new domain.
     data: 'https://www.pathofexile.com/api/trade2/data',
     api: 'https://www.pathofexile.com/api/trade2',
     search: 'https://www.pathofexile.com/api/trade2/search/poe2',
     fetch: 'https://www.pathofexile.com/api/trade2/fetch',
     exchange: 'https://www.pathofexile.com/api/trade2/exchange/poe2',
-    site: 'https://www.pathofexile.com/trade2',
+    site: 'https://pathofexile2.com/trade',
     cache: 'poe2',
     realm: '/poe2'
   }

@@ -1,11 +1,13 @@
 'use strict';
 
 const { app, ipcMain, BrowserWindow } = require('electron');
+const path = require('node:path');
 
 let updater = null;
 let registered = false;
 let autoCheckTimer = null;
 let installWanted = false;
+let startupRunning = false;
 
 let state = {
   status: app.isPackaged ? 'idle' : 'dev',
@@ -81,6 +83,174 @@ function installUpdate() {
   // Updates are requested from inside Nyxih: install silently and relaunch.
   setImmediate(() => updater.quitAndInstall(true, true));
   return state;
+}
+
+/* ---------------- startup auto-update ---------------- */
+
+function createUpdateSplash() {
+  const win = new BrowserWindow({
+    width: 430,
+    height: 172,
+    frame: false,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    show: false,
+    center: true,
+    alwaysOnTop: true,
+    skipTaskbar: false,
+    hasShadow: true,
+    backgroundColor: '#0b0e13',
+    title: 'Nyxih — Updating',
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      spellcheck: false
+    }
+  });
+  win.setMenuBarVisibility(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'update.html'));
+  return win;
+}
+
+function patchUpdateSplash(win, patch) {
+  if (!win || win.isDestroyed()) return;
+  const run = () => {
+    if (win.isDestroyed()) return;
+    win.webContents
+      .executeJavaScript(
+        `window.__updateSplash && window.__updateSplash(${JSON.stringify(patch)});`
+      )
+      .catch(() => {});
+  };
+  if (win.webContents.isLoadingMainFrame()) win.webContents.once('did-finish-load', run);
+  else run();
+}
+
+/**
+ * Silent update on startup. When a new version is available, download it behind
+ * a small progress window (visible for at least ~5 seconds), then install and
+ * relaunch. Returns only when there is nothing to install (no update, offline,
+ * or a failure), so the normal startup can continue.
+ */
+async function autoUpdateOnStartup() {
+  if (!app.isPackaged || !updater || startupRunning) return { updated: false };
+  startupRunning = true;
+  return new Promise((resolve) => {
+    let finished = false;
+    let splash = null;
+    let splashShownAt = 0;
+    let checkTimer = null;
+    let installTimer = null;
+    let fallbackTimer = null;
+
+    const cleanup = () => {
+      clearTimeout(checkTimer);
+      clearTimeout(installTimer);
+      clearTimeout(fallbackTimer);
+      updater.removeListener('update-available', onAvailable);
+      updater.removeListener('download-progress', onProgress);
+      updater.removeListener('update-downloaded', onDownloaded);
+      updater.removeListener('update-not-available', onNotAvailable);
+      updater.removeListener('error', onError);
+    };
+    const finish = (updated = false) => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      startupRunning = false;
+      if (splash && !splash.isDestroyed()) {
+        try {
+          splash.close();
+        } catch {
+          /* window may already be closing */
+        }
+      }
+      resolve({ updated });
+    };
+    const showSplash = (info) => {
+      if (splash || finished) return;
+      splash = createUpdateSplash();
+      splash.on('closed', () => {
+        splash = null;
+        if (!finished) finish(false);
+      });
+      splash.once('ready-to-show', () => {
+        if (finished || !splash || splash.isDestroyed()) return;
+        splashShownAt = Date.now();
+        splash.show();
+        patchUpdateSplash(splash, {
+          version: info?.version || '',
+          percent: 0,
+          message: `Downloading Nyxih ${info?.version || ''}…`
+        });
+      });
+    };
+
+    const onAvailable = (info) => {
+      clearTimeout(checkTimer);
+      showSplash(info);
+      setState({
+        status: 'downloading',
+        availableVersion: info?.version || null,
+        percent: 0,
+        message: `Downloading update ${info?.version || ''}…`
+      });
+      updater.downloadUpdate().catch(() => finish(false));
+    };
+    const onProgress = (progress) => {
+      const percent = Math.round(progress?.percent || 0);
+      setState({ status: 'downloading', percent, message: `Downloading update… ${percent}%` });
+      patchUpdateSplash(splash, { percent, message: `Downloading update… ${percent}%` });
+    };
+    const onDownloaded = (info) => {
+      setState({
+        status: 'downloaded',
+        availableVersion: info?.version || null,
+        percent: 100,
+        message: `Update ${info?.version || ''} ready — restarting…`
+      });
+      patchUpdateSplash(splash, {
+        percent: 100,
+        message: `Update ${info?.version || ''} downloaded. Restarting…`
+      });
+      // Keep the progress window up for about five seconds before restarting.
+      const elapsed = splashShownAt ? Date.now() - splashShownAt : 0;
+      const wait = Math.max(0, 5000 - elapsed) + 600;
+      installTimer = setTimeout(() => {
+        if (finished) return;
+        patchUpdateSplash(splash, { message: `Installing ${info?.version || ''}…` });
+        setState({
+          status: 'installing',
+          availableVersion: info?.version || null,
+          percent: 100,
+          message: `Installing ${info?.version || ''}… Nyxih will restart.`
+        });
+        try {
+          updater.quitAndInstall(true, true);
+        } catch {
+          finish(false);
+          return;
+        }
+        // If the installer cannot restart us, fall back to the current build.
+        fallbackTimer = setTimeout(() => finish(false), 15000);
+      }, wait);
+    };
+    const onNotAvailable = () => finish(false);
+    const onError = () => finish(false);
+
+    updater.on('update-available', onAvailable);
+    updater.on('download-progress', onProgress);
+    updater.on('update-downloaded', onDownloaded);
+    updater.on('update-not-available', onNotAvailable);
+    updater.on('error', onError);
+
+    // Don't hold startup hostage to an unreachable update feed.
+    checkTimer = setTimeout(() => finish(false), 5000);
+    updater.checkForUpdates().catch(() => finish(false));
+  });
 }
 
 function initUpdater() {
@@ -164,4 +334,4 @@ function initUpdater() {
   }, 60 * 60 * 1000).unref?.();
 }
 
-module.exports = { initUpdater, checkForUpdates, installUpdate };
+module.exports = { initUpdater, checkForUpdates, installUpdate, autoUpdateOnStartup };

@@ -31,6 +31,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
+| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with Path of Exile-style listing cards, saved searches, Instant Buyout, travel/whisper and server sorting. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 300×390 | Small list of saved regex names. Click one to copy it and paste it into the game's focused search field. |
 
@@ -38,9 +39,11 @@ Every window position is stored per user in `%APPDATA%\Nyxih\settings.json`.
 
 ## Updates
 
-Installed builds check the GitHub releases feed on startup. **Settings → Updates** shows
-whether a newer version exists, downloads it in the background, and offers
-**Restart & update** when it is ready.
+Installed builds check the GitHub releases feed on startup. When a newer release exists,
+Nyxih downloads it in the background, shows a short **Updating Nyxih** window, then
+installs and relaunches itself; if there is no update, or the check/install fails, the
+current build starts normally. **Settings → Updates** also lets you check and install
+manually at any time.
 
 ## Current architecture
 
@@ -58,7 +61,35 @@ whether a newer version exists, downloads it in the background, and offers
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.3
+## Status: 0.99.4
+
+- **Trade Search (0.99.4).** A full in-app market search for Path of Exile 1 and
+  Path of Exile 2 with Path of Exile-style listing cards: item art drawn at its
+  natural size (small icons stay crisp), rune sockets, properties, tiered mods
+  with hover ranges and names, granted skills, rarity colours, green Abyssal
+  modifiers, DPS footer, price box, fee, seller, listed age and
+  travel/whisper/ignore actions. Instant Buyout is the default; sorting, saved
+  searches, hide filters, open on site and **Open in Trade** from a price check
+  all work. The maximize button now toggles back to the remembered windowed
+  size on every screen, and the item art column matches the natural 47px-wide
+  icons.
+- **Price check refinements (0.99.4).** Pseudo total Elemental Resistance is
+  automatic and checked by default for any elemental resistance roll (including
+  a single implicit, e.g. Sapphire Ring's cold resistance); chaos stays
+  separate. The **Exact base only** checkbox pairs with a grey, clickable base
+  implicit row to pin or unpin the base alongside selected mods. Desecrated
+  modifiers search both the desecrated and normal versions of the same stat.
+  Rune rows are light blue with no perfect-roll `!`, hover no longer shifts
+  rows, and the body stays compact while an expanded listing shows the full
+  Path of Exile item description.
+- **Automatic updates (0.99.4).** Installed builds check for a newer release on
+  startup, download it in the background, show a short **Updating Nyxih**
+  splash (~5s minimum), then install and relaunch; no update or a failed
+  check/install falls back to starting normally.
+- **Companion + guide cleanup (0.99.4).** The rail now has a single Companion
+  page containing Nyxih Helper, the Stopwatch entry and a collapsible Campaign
+  guide bar (which expands to the area guide, leveling tips and checklist).
+  Helper remains guide-only; Stopwatch keeps timers/categories/saved runs.
 
 - **Running-game detection + Automatic/manual profile (0.99.2–0.99.3).** PoE2
   Steam and standalone share executable names with PoE1
@@ -222,7 +253,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

@@ -11,6 +11,7 @@ const { request, HttpError } = require('./http');
 const { gameConfig, normalizeGame } = require('./game');
 const { tradeUrl } = require('./query');
 const { mapListing } = require('./client');
+const { mapSearchMods, mapSocketedItems } = require('./search-mods');
 const { loadItems, loadCurrencyIcons } = require('./items-data');
 
 const SCHEMA_TTL = 24 * 60 * 60 * 1000;
@@ -108,7 +109,7 @@ function buildBody(payload, meta) {
     for (const field of group.filters || []) fields.set(`${group.id}|${field.id}`, { group, field });
   }
   const query = {
-    status: { option: payload.status || 'available' },
+    status: { option: payload.status || 'securable' },
     stats: [{ type: 'and', filters: [] }],
     filters: {}
   };
@@ -402,6 +403,7 @@ async function mapFetchedListings(fetched, { normalized, league, cacheDir }) {
             ...listing,
             raw: entry.listing || {},
             rawItem: entry.item || {},
+            runes: mapSocketedItems(entry.item || {}),
             goldFee: Number.isFinite(Number(entry.listing?.fee)) ? Number(entry.listing.fee) : null,
             whisper: buildWhisper(listing, entry.listing, league),
             // Only hideout_token can actually travel to the seller's hideout.
@@ -420,6 +422,7 @@ async function mapFetchedListings(fetched, { normalized, league, cacheDir }) {
       name: listing.name,
       typeLine: listing.typeLine,
       baseType: listing.baseType,
+      itemClass: listing.itemClass,
       icon: listing.icon,
       ilvl: listing.ilvl,
       stats: extractItemStats(listing.rawItem),
@@ -429,14 +432,11 @@ async function mapFetchedListings(fetched, { normalized, league, cacheDir }) {
       sockets: listing.sockets,
       whisper: listing.whisper,
       hideoutToken: listing.hideoutToken,
+      runes: listing.runes || [],
       stash: listing.raw?.stash || null,
-      mods: (listing.mods || []).slice(0, 8).map((mod) => ({
-        text: cleanTradeTokens(mod.text || ''),
-        key: cleanTradeTokens(mod.text || '').replace(/\d+(?:\.\d+)?/g, '#'),
-        label: mod.label || mod.type || 'explicit',
-        type: mod.type || 'explicit',
-        delta: mod.delta ?? null
-      }))
+      // Keep the full affix metadata (tier, name, level, roll ranges) so the
+      // search card can show GGG-style hover info without changing layout.
+      mods: mapSearchMods(listing.rawItem)
     }));
   try {
     const icons = await loadCurrencyIcons({ cacheDir, game: normalized });
@@ -479,6 +479,8 @@ async function search({ game = 'poe2', league, body, cacheDir, page = 1, batch =
     idsTotal: typeof json.total === 'number' ? json.total : allIds.length,
     nextOffset: ids.length,
     url: tradeUrl(league, json.id, normalized),
+    league,
+    game: normalized,
     listings: []
   };
   if (!ids.length || fetch === false) {
@@ -660,6 +662,7 @@ module.exports = {
   leagues,
   travel,
   buildBody,
+  mapFetchedListings,
   search,
   searchMore,
   suggestItems,

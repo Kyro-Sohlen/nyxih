@@ -1,0 +1,511 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { priceCheck } = require('../src/main/trade/client.js');
+const { render: renderPrice } = await import('../src/renderer/js/views/price.js');
+
+const OBSIDIAN_DAGGER = `Item Class: Daggers
+Rarity: Rare
+Test Dagger
+Obsidian Dagger
+--------
+Physical Damage: 20-44
+Critical Hit Chance: 18.24%
+Attacks per Second: 1.80
+--------
+Requires: Level 33, 39 Dex, 29 Int
+--------
+Item Level: 42
+--------
+Ambushing Hits with this weapon inflict Bleeding
+--------
+Adds 10 to 15 Physical Damage
+`;
+
+test('Obsidian Dagger base implicit is treated as base-guaranteed, not unfilterable', async () => {
+  const result = await priceCheck({
+    itemText: OBSIDIAN_DAGGER,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.previewOnly, true);
+  assert.equal(result.exactBase, true);
+  assert.equal(result.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
+  assert.equal(result.baseImplicitBase, 'Obsidian Dagger');
+  assert.deepEqual(result.unmatched, []);
+  assert.equal(result.item?.specialBase, true);
+  assert.equal(result.item?.baseImplicit, 'Ambushing Hits with this weapon inflict Bleeding');
+});
+
+test('multi-line Vaal base implicit also pins the base and stays out of unmatched', async () => {
+  const result = await priceCheck({
+    itemText: `Item Class: Daggers
+Rarity: Rare
+Test Dagger
+Bloodletting Dagger
+--------
+Physical Damage: 20-44
+Critical Hit Chance: 18.24%
+Attacks per Second: 1.80
+--------
+Requires: Level 33, 39 Dex, 29 Int
+--------
+Item Level: 42
+--------
+Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to 30% of Damage dealt
+--------
+Adds 10 to 15 Physical Damage
+`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.exactBase, true);
+  assert.match(result.baseImplicit, /Corrupted Blood/);
+  assert.deepEqual(result.unmatched, []);
+});
+
+test('price body stays compact with one base-implicit row after the rune mod', () => {
+  const html = renderPrice({
+    state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+    compact: false,
+    openListings: new Set(),
+    tradeStatus: 'idle',
+    trade: {
+      ok: true,
+      game: 'poe2',
+      league: 'Conquerors of Wraeclast',
+      total: 3,
+      listings: [],
+      unmatched: [],
+      baseImplicit: 'Ambushing Hits with this weapon inflict Bleeding',
+      baseImplicitBase: 'Obsidian Dagger',
+      exactBase: true,
+      importantBase: true,
+      item: {
+        game: 'poe2',
+        itemClass: 'Daggers',
+        rarity: 'rare',
+        name: 'Doom Bite',
+        baseType: 'Obsidian Dagger',
+        typeLine: 'Obsidian Dagger',
+        itemLevel: 33,
+        weapon: { physical: [[34, 53]], elemental: [[9, 14]], chaos: [], aps: 2.09, crit: 16 },
+        rawText: `Item Class: Daggers
+Rarity: Rare
+Doom Bite
+Obsidian Dagger
+--------
+Physical Damage: 34-53
+Cold Damage: 9-14
+Critical Hit Chance: 16.00%
+Attacks per Second: 2.09
+--------
+Requires: Level 33, 39 Dex, 29 Int
+--------
+Item Level: 33
+`
+      },
+      filters: [
+        {
+          id: 'rune.stat_1509134228',
+          label: 'rune',
+          type: 'rune',
+          property: false,
+          display: '16% increased Physical Damage',
+          text: '#% increased Physical Damage',
+          min: 14,
+          tier: 1,
+          bounds: { roll: 16, min: 14, max: 16 },
+          enabled: true
+        },
+        {
+          id: 'explicit.stat_1509134228',
+          label: 'explicit',
+          type: 'explicit',
+          property: false,
+          display: '19% increased Physical Damage',
+          text: '#% increased Physical Damage',
+          min: 17,
+          enabled: true
+        },
+        {
+          id: 'desecrated.stat_fire',
+          label: 'desecrated',
+          type: 'desecrated',
+          property: false,
+          display: 'Adds 39 to 68 Fire Damage',
+          text: 'Adds # to # Fire Damage',
+          min: 39,
+          enabled: true
+        },
+        {
+          id: 'pseudo.pseudo_total_elemental_resistance',
+          label: 'base_implicit',
+          type: 'implicit',
+          implicit: true,
+          pseudo: true,
+          pseudoCount: 1,
+          property: false,
+          display: '+22% total Elemental Resistance',
+          text: '+#% total Elemental Resistance',
+          min: 19,
+          enabled: true
+        }
+      ]
+    }
+  });
+
+  // One base implicit row, no duplicate callout boxes.
+  assert.equal((html.match(/price-base-implicit-row/g) || []).length, 1);
+  assert.doesNotMatch(html, /base-implicit-block|class="base-implicit"/);
+  // The main body keeps the compact Nyxih item header + filter controls; it is
+  // NOT a GGG card (only the expanded listing uses the GGG item tooltip).
+  assert.doesNotMatch(html, /price-item-ggg|price-item-head|price-ggg-list|price-ggg-card/);
+  // Compact price body titles rares by base type (as before the GGG experiment).
+  assert.match(html, /class="item-title[^"]*"[^>]*>Obsidian Dagger</);
+  assert.match(html, /class="[^"]*item-subtitle[^"]*"/);
+  assert.match(html, /price-exact-base-row/);
+  assert.match(html, /Exact base only: Obsidian Dagger/);
+  assert.equal((html.match(/data-action="exact-base" aria-pressed="true"/g) || []).length, 2);
+  assert.match(html, /data-filter="rune\.stat_1509134228"/);
+  // The base implicit row is a normal checkbox tied to Exact base, grey (not
+  // implicit purple), and no longer a locked static check.
+  assert.match(html, /class="check" data-action="exact-base" aria-pressed="true" aria-label="Toggle exact base \(base implicit\)"/);
+  assert.doesNotMatch(html, /check-static/);
+  // Rune rows are light blue R1 and never get the perfect-roll "!" marker.
+  assert.match(html, /tier-rune[^>]*>R1</);
+  const runeRow = html.slice(html.indexOf('stat-row-rune'), html.indexOf('price-base-implicit-sep'));
+  assert.doesNotMatch(runeRow, /stat-perfect/);
+  // Pseudo total elemental resistance is a visible, checked row.
+  assert.match(html, /stat-row-pseudo/);
+  assert.match(html, /tier-pseudo[^>]*>pseudo</);
+  assert.match(html, /\+22% total Elemental Resistance/);
+  assert.match(html, /data-filter="pseudo\.pseudo_total_elemental_resistance" aria-pressed="true"/);
+
+  // Base implicit sits in the mod list after the rune mod, before explicit mods,
+  // with a divider; desecrated mods carry the Abyss gradient class.
+  const runeIndex = html.indexOf('16% increased Physical Damage');
+  const baseIndex = html.indexOf('Ambushing Hits with this weapon inflict Bleeding');
+  const explicitIndex = html.indexOf('19% increased Physical Damage');
+  assert.ok(runeIndex >= 0 && baseIndex > runeIndex && explicitIndex > baseIndex);
+  assert.match(html, /price-base-implicit-sep[\s\S]*?price-base-implicit-row/);
+  assert.match(html, /stat-row-desecrated/);
+});
+
+test('a cold-resist ring defaults to a checked pseudo total elemental resistance', async () => {
+  const cacheDir = process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined;
+  const ring = (base, implicit) => `Item Class: Rings
+Rarity: Rare
+Test Loop
+${base}
+--------
+Requirements:
+Level: 12
+--------
+Item Level: 12
+--------
+${implicit}
+--------
+Adds 1 to 13 Lightning Damage to Attacks
++8 to Strength
+Gain 6 Life per Enemy Killed
++8 to Dexterity
+`;
+  const cold = await priceCheck({
+    itemText: ring('Sapphire Ring', '+22% to Cold Resistance'),
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  assert.equal(cold.ok, true);
+  const pseudo = cold.filters.find((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance');
+  assert.ok(pseudo, 'cold-resist ring gets a pseudo total elemental resistance row');
+  assert.equal(pseudo.pseudo, true);
+  assert.equal(pseudo.enabled, true, 'pseudo resist is checked by default');
+  assert.equal(pseudo.roll, 22);
+  assert.equal(pseudo.display, '+22% total Elemental Resistance');
+  assert.equal(pseudo.min, 19, 'pseudo default min uses the 15% market margin');
+  assert.equal(pseudo.pseudoCount, 1);
+  assert.equal(
+    cold.filters.some((filter) => filter.id !== pseudo.id && /Cold Resistance/i.test(filter.text || '')),
+    false,
+    'the single cold implicit is folded into the total, not required specifically'
+  );
+  // The selected explicit damage mod is still ticked alongside the pseudo row.
+  assert.equal(
+    cold.filters.some((filter) => filter.enabled && /Lightning Damage to Attacks/i.test(filter.display || '')),
+    true
+  );
+
+  const chaos = await priceCheck({
+    itemText: ring('Amethyst Ring', '+22% to Chaos Resistance'),
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir
+  });
+  assert.equal(
+    chaos.filters.some((filter) => filter.id === 'pseudo.pseudo_total_elemental_resistance'),
+    false,
+    'chaos resistance is not elemental resistance'
+  );
+});
+
+test('a desecrated added-physical mod searches normal or desecrated added physical', async () => {
+  const result = await priceCheck({
+    itemText: `Item Class: Daggers
+Rarity: Rare
+Test Dagger
+Obsidian Dagger
+--------
+Item Level: 33
+--------
+{ Implicit Modifier — Damage, Physical }
+Ambushing Hits with this weapon inflict Bleeding
+--------
+{ Desecrated Prefix Modifier "Abyssal" (Tier: 9) — Damage, Physical, Attack }
+Adds 2(1-2) to 5(4-5) Physical Damage
+`,
+    league: 'Conquerors of Wraeclast',
+    game: 'poe2',
+    previewOnly: true,
+    cacheDir: process.env.APPDATA ? `${process.env.APPDATA}/Nyxih/cache` : undefined
+  });
+  assert.equal(result.ok, true);
+  const row = result.filters.find(
+    (filter) => filter.label === 'desecrated' && /Adds .* Physical Damage/i.test(filter.display || '')
+  );
+  assert.ok(row, 'desecrated added physical row is present');
+  assert.equal(row.id, 'explicit.stat_1940865751');
+  assert.deepEqual(row.orIds, ['desecrated.stat_1940865751']);
+});
+
+test('price listing rows stay compact and expand into the GGG item description', () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = { NyxihSearchCard: require('../src/renderer/js/search-card.js') };
+  try {
+  const listing = {
+    id: 'listing-1',
+    account: 'Seller#1234',
+    price: { amount: 2, currency: 'chaos' },
+    indexed: new Date().toISOString(),
+    rarity: 'rare',
+    name: 'Golem Razor',
+    typeLine: 'Obsidian Dagger',
+    baseType: 'Obsidian Dagger',
+    ilvl: 42,
+    corrupted: false,
+    quality: 18,
+    sockets: 1,
+    stats: { dps: 125.1, pdps: 103.9, edps: 21.2 },
+    preview: {
+      itemClass: 'Daggers',
+      properties: [
+        { name: 'Quality', values: ['+18%'] },
+        { name: 'Physical Damage', values: ['26-71'] },
+        { name: 'Cold Damage', values: ['9-11'] },
+        { name: 'Critical Hit Chance', values: ['16.00%'] },
+        { name: 'Attacks per Second', values: ['2.12'] }
+      ],
+      requirements: [
+        { name: 'Level', values: ['33'] },
+        { name: 'Dex', values: ['39'] },
+        { name: 'Int', values: ['29'] }
+      ]
+    },
+    mods: [{ type: 'implicit', text: 'Ambushing Hits with this weapon inflict Bleeding' }],
+    displayMods: [
+      {
+        type: 'implicit',
+        label: 'implicit',
+        text: 'Ambushing Hits with this weapon inflict Bleeding',
+        affixes: []
+      },
+      {
+        type: 'desecrated',
+        label: 'desecrated',
+        text: 'Adds 2 to 4 Physical Damage',
+        affixes: [{ name: 'Abyssal', tier: 'D9', level: 8, magnitudes: [{ min: '2', max: '4' }] }]
+      },
+      {
+        type: 'explicit',
+        label: 'explicit',
+        text: '82% increased Physical Damage',
+        affixes: [{ name: 'Heavy', tier: 'P6', level: 8, magnitudes: [{ min: '70', max: '82' }] }]
+      }
+    ]
+  };
+  const baseTrade = {
+    ok: true,
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    total: 3,
+    listings: [listing],
+    unmatched: [],
+    filters: [],
+    item: {
+      game: 'poe2',
+      itemClass: 'Daggers',
+      rarity: 'rare',
+      name: 'Doom Bite',
+      baseType: 'Obsidian Dagger',
+      typeLine: 'Obsidian Dagger',
+      itemLevel: 33
+    }
+  };
+  const renderWith = (openListings) =>
+    renderPrice({
+      state: { settings: { hotkeys: { priceCheck: 'Alt+Q' } } },
+      compact: false,
+      openListings,
+      tradeStatus: 'idle',
+      trade: baseTrade
+    });
+
+  // Collapsed: compact row with toggle, no always-open GGG card, no detail.
+  const closed = renderWith(new Set());
+  assert.match(closed, /class="listing\s/);
+  assert.match(closed, /data-listing-toggle="listing-1"/);
+  assert.match(closed, /class="listing-detail[^"]*"\s+hidden/);
+  assert.doesNotMatch(closed, /price-detail-ggg|price-ggg-list|price-ggg-card|gggListingHtml/);
+
+  // Clicked open: the row expands downward into the GGG item description.
+  const open = renderWith(new Set(['listing-1']));
+  assert.match(open, /class="listing-detail[^"]*listing-detail-ggg"/);
+  assert.doesNotMatch(open, /class="listing-detail[^"]*"\s+hidden/);
+  assert.match(open, /price-detail-ggg rarity-frame-rare/);
+  assert.match(open, /ggg-title[^>]*>Golem Razor</);
+  assert.match(open, /ggg-subtitle[^>]*>Obsidian Dagger</);
+  assert.match(open, /Quality:<\/span><strong class="ggg-val">\+18%<\/strong>/);
+  assert.match(open, /Physical Damage:<\/span><strong class="ggg-val">26-71<\/strong>/);
+  assert.match(open, /Cold Damage:<\/span><strong class="ggg-val-cold">9-11<\/strong>/);
+  assert.match(open, /Item Level: <strong>42<\/strong>/);
+  assert.match(open, /Requires: <strong>Level: 33, 39 Dex, 29 Int<\/strong>/);
+  assert.match(open, /Ambushing Hits with this weapon inflict Bleeding/);
+  assert.match(open, /ggg-tier-prefix[^>]*>P6</);
+  assert.match(open, /ggg-mod-desecrated/);
+  assert.match(open, /ggg-tier-other[^>]*>D9</);
+  assert.match(open, /-B\/O 2 Chaos/);
+  assert.match(open, /DPS:<\/span><strong>125\.1<\/strong>/);
+  assert.match(open, /Physical DPS:<\/span><strong>103\.9<\/strong>/);
+  assert.match(open, /Elemental DPS:<\/span><strong>21\.2<\/strong>/);
+  assert.match(open, /data-listing-open-trade="listing-1"/);
+  assert.match(open, /data-listing-trade="listing-1"/);
+  // Base implicit comes before explicit mods inside the GGG tooltip too.
+  assert.ok(
+    open.indexOf('Ambushing Hits with this weapon inflict Bleeding') <
+      open.indexOf('82% increased Physical Damage')
+  );
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
+});
+
+test('price listings expand into GGG tooltips while the main body stays compact', () => {
+  const clientSrc = fs.readFileSync(new URL('../src/main/trade/client.js', import.meta.url), 'utf8');
+  const serviceSrc = fs.readFileSync(new URL('../src/main/trade/search-service.js', import.meta.url), 'utf8');
+  const priceView = fs.readFileSync(new URL('../src/renderer/js/views/price.js', import.meta.url), 'utf8');
+  const priceWindow = fs.readFileSync(new URL('../src/renderer/js/price-window.js', import.meta.url), 'utf8');
+  const priceHtml = fs.readFileSync(new URL('../src/renderer/price.html', import.meta.url), 'utf8');
+  const viewsCss = fs.readFileSync(new URL('../src/renderer/styles/views.css', import.meta.url), 'utf8');
+  const gggCss = fs.readFileSync(new URL('../src/renderer/styles/search-ggg.css', import.meta.url), 'utf8');
+  const ipcSrc = fs.readFileSync(new URL('../src/main/ipc.js', import.meta.url), 'utf8');
+  const preloadSrc = fs.readFileSync(new URL('../src/preload/preload.js', import.meta.url), 'utf8');
+
+  // Base implicit handling: matrix base for PoE2, special Vaal base pinning,
+  // unresolved base implicits removed from unmatched and surfaced separately.
+  assert.match(clientSrc, /matrixBase = getMatrixEngine\('poe2'\)\.base\(lookupBase\)/);
+  assert.match(clientSrc, /matrixBase\?\.tags\?\.vaal_basetype/);
+  assert.match(clientSrc, /unresolvedBaseImplicit/);
+  assert.match(clientSrc, /baseImplicit: item\.specialBase \? item\.baseImplicit/);
+  assert.match(clientSrc, /async function attachGggCardExtras/);
+  assert.equal((clientSrc.match(/await attachGggCardExtras\(listings, fetched\.entries/g) || []).length, 2);
+  assert.match(clientSrc, /const \{ mapFetchedListings \} = require\('\.\/search-service'\)/);
+  assert.match(clientSrc, /listing\.displayMods = card\.mods/);
+  assert.match(serviceSrc, /mapFetchedListings,/);
+
+  // Price view: compact main body; listing rows expand into a GGG tooltip;
+  // base implicit is a single mod row instead of callout boxes.
+  assert.match(priceView, /function gggListingDetailHtml/);
+  assert.match(priceView, /price-detail-ggg/);
+  assert.match(priceView, /class="listing-detail/);
+  assert.match(priceView, /data-listing-toggle/);
+  assert.match(priceView, /data-listing-open-trade/);
+  assert.match(priceView, /ggg-mod-desecrated/);
+  assert.match(priceView, /function baseImplicitRowHtml/);
+  assert.match(priceView, /price-base-implicit-row/);
+  assert.match(priceView, /function priceExactBaseRowHtml/);
+  assert.match(priceView, /price-exact-base-row/);
+  assert.match(priceView, /tier-pseudo/);
+  assert.match(priceView, />pseudo<\/span>/);
+  assert.match(priceView, /matches normal or desecrated stats/);
+  assert.match(priceView, /data-action="exact-base"/);
+  assert.doesNotMatch(priceView, /fitStatLabel|restoreStatLabel/);
+  assert.doesNotMatch(
+    priceView,
+    /baseImplicitHtml|base-implicit-block|class="base-implicit"|price-item-ggg|price-ggg-list|price-ggg-card|gggListingHtml|priceItemGggHeadHtml|isGggPriceItem|data-price-travel|data-price-whisper|check-static/
+  );
+  assert.match(priceHtml, /styles\/search-ggg\.css/);
+  assert.match(priceHtml, /js\/search-card\.js/);
+  assert.match(priceHtml, /id="i-trade"/);
+  assert.match(viewsCss, /:not\(\.ggg-card\):not\(\.ggg-card \*\)/);
+  assert.match(viewsCss, /:not\(\.price-detail-ggg\):not\(\.price-detail-ggg \*\)/);
+  assert.match(viewsCss, /\.price-exact-base-row\s*\{/);
+  assert.match(viewsCss, /\.tier-rune\s*\{\s*--tier-color:\s*#b0d8e8;/);
+  assert.match(viewsCss, /\.tier-pseudo\s*\{\s*--tier-color:\s*#b0b8e8;/);
+  assert.match(viewsCss, /\.stat-row-pseudo \.stat-name\s*\{/);
+  assert.match(viewsCss, /\.price-base-implicit-row \.stat-name\s*\{\s*color:\s*#a7a7ad;/);
+  // Special rows must not add horizontal padding, otherwise their checkboxes
+  // sit off the column shared by every other stat row.
+  assert.doesNotMatch(viewsCss, /\.stat-row\.price-base-implicit-row\s*\{[^}]*padding-left/);
+  assert.doesNotMatch(viewsCss, /\.price-exact-base-row\s*\{[^}]*padding-left/);
+  assert.doesNotMatch(viewsCss, /\.stat-row-desecrated\s*\{[^}]*padding-left/);
+  // Hover must not reveal badges or trim labels (that was what nudged rows).
+  assert.match(viewsCss, /\.stat-overlay\s*\{[\s\S]*?display:\s*inline;/);
+  assert.doesNotMatch(viewsCss, /\.stat-row:hover \.stat-overlay/);
+  assert.match(gggCss, /\.price-detail-ggg\s*\{[\s\S]*?--ggg-sc-font:/);
+  assert.match(gggCss, /\.ggg-mod\.ggg-mod-desecrated\s*\{/);
+  assert.match(viewsCss, /\.stat-row-desecrated\s*\{[\s\S]*?rgba\(74, 132, 62, \.46\)/);
+  assert.doesNotMatch(gggCss, /\.price-ggg-list|\.price-item-ggg/);
+
+  // The popup keeps its compact width; only the expanded row carries the GGG
+  // detail, so width/height fitting stays on the old compact path.
+  assert.match(priceWindow, /fitPrice\(height, false\)/);
+  assert.doesNotMatch(priceWindow, /price-ggg-list|gggCards|gggItem|price-item-ggg/);
+  assert.match(preloadSrc, /fitPrice: \(height, compact = false\)/);
+  assert.doesNotMatch(preloadSrc, /fitPrice:.*width/);
+  assert.doesNotMatch(ipcSrc, /requestedWidth|widthArg|1040/);
+
+  // Results-row buttons stay on the far right, away from the found text.
+  assert.match(gggCss, /\.results-head \{[^}]*max-width:\s*none/);
+  assert.match(gggCss, /\.results-actions \{[^}]*margin-left:\s*auto/);
+});
+
+test('update check runs automatically on startup behind a small progress window', () => {
+  const updaterSrc = fs.readFileSync(new URL('../src/main/updater.js', import.meta.url), 'utf8');
+  const mainSrc = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../src/renderer/update.html', import.meta.url), 'utf8');
+
+  assert.match(updaterSrc, /async function autoUpdateOnStartup/);
+  assert.match(updaterSrc, /function createUpdateSplash/);
+  assert.match(updaterSrc, /Math\.max\(0, 5000 - elapsed\)/);
+  assert.match(updaterSrc, /updater\.quitAndInstall\(true, true\)/);
+  assert.match(updaterSrc, /update\.html/);
+  assert.match(updaterSrc, /module\.exports = \{[^}]*autoUpdateOnStartup/);
+  assert.match(mainSrc, /const \{ initUpdater, autoUpdateOnStartup \} = require\('\.\/updater'\)/);
+  assert.match(mainSrc, /initUpdater\(\);\s*\n[\s\S]*?await autoUpdateOnStartup\(\);/);
+  assert.match(html, /Updating Nyxih/);
+  assert.match(html, /start automatically once it is up to date/i);
+  assert.match(html, /window\.__updateSplash/);
+});
