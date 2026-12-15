@@ -46,6 +46,10 @@
   1431,108 → back, saved; live continues while Trade Search hidden and popup
   updates; Open in trade shows/highlights listing; popup Stop clears watchers
   and hides popup.
+  Released as 0.101.0 (`3ffcb91`, tag `v0.101.0`, workflow 49578534029);
+  background auto-update 0.100.0 → 0.101.0 verified; installed packaged popup
+  verified at 1581,8 360×64 with sound/hide controls. Settings restored to
+  PoE2 / Automatic / Conquerors, guideOn true, Helper/lens on primary.
 
 ## 0.100.0 - 2026-12-15 - Live Search for PoE 1 and PoE 2
 
@@ -2798,7 +2802,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
