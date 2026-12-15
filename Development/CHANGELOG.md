@@ -21,6 +21,12 @@
   resolves `+237 to Accuracy Rating` → `explicit.stat_803737631`, label
   `prefix`, `implicit=false`; `implicit.stat_3325883026` is the real Life
   Regeneration implicit only. Matrix 264/264, audit 91 checks.
+  Released as 0.103.1 (`38825b2`, tag `v0.103.1`, workflow 49608826638,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.1). Auto-update
+  0.103.0 → 0.103.1 verified on the first launch (quit at ~10 s, installed by
+  ~25 s); installed 0.103.1 running with the fix present. State restored to
+  PoE2 / Automatic / Conquerors, guideOn true, clean timers/runs, icon 46,368,
+  Helper 12,120, window 24,540, live popup 1581,8, sound+popup true.
 
 ## Unreleased — Services Phase 0 backend
 
@@ -2955,7 +2961,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
