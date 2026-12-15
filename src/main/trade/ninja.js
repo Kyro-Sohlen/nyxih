@@ -3,20 +3,46 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const https = require('node:https');
+const familyIndex = require('./bulk-family-index.json');
 
 /**
- * poe.ninja economy overview (documented public surface).
+ * poe.ninja economy overviews (documented public surface), for both games.
  *
- * Their docs ask for three things and this module does all of them: a descriptive
- * User-Agent, local caching (their data refreshes every ~15 minutes), and no polling
- * storm — one request per category per league per 15 minutes.
+ * Their docs ask for: a descriptive User-Agent, local caching (PoE1 overviews
+ * refresh roughly every 15 minutes, PoE2 roughly hourly), and no polling storm.
+ * Each family (Astrolabe, SoulCores, Forgemarks, ...) is one overview request;
+ * the sibling list is the rest of that same response, so it costs no extra call.
  */
 
-const BASE = 'https://poe.ninja/poe1/api/economy/exchange/current/overview';
-const TTL_MS = 15 * 60 * 1000;
+const BASES = {
+  poe1: 'https://poe.ninja/poe1/api/economy/exchange/current/overview',
+  poe2: 'https://poe.ninja/poe2/api/economy/exchange/current/overview'
+};
+// poe.ninja publishes PoE1 data about every 15 minutes and PoE2 data roughly
+// hourly; do not poll faster than the source actually changes.
+const TTL_MS = {
+  poe1: 15 * 60 * 1000,
+  poe2: 60 * 60 * 1000
+};
 const USER_AGENT = 'Nyxih price checker (+https://github.com/Kyro-Sohlen/nyxih)';
 
 const memory = new Map();
+
+const FAMILY_BY_ID = (() => {
+  const out = { poe1: new Map(), poe2: new Map() };
+  for (const game of ['poe1', 'poe2']) {
+    for (const [type, ids] of Object.entries(familyIndex[game] || {})) {
+      for (const id of ids || []) {
+        if (!out[game].has(id)) out[game].set(id, type);
+      }
+    }
+  }
+  return out;
+})();
+
+function normalizeGame(game) {
+  return game === 'poe2' ? 'poe2' : 'poe1';
+}
 
 function slug(name) {
   return String(name || '')
@@ -25,17 +51,23 @@ function slug(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-/** Categories worth trying for a printed item, most specific first. */
-function typesFor(name, itemClass = '') {
+function familyForId(game, id) {
+  const map = FAMILY_BY_ID[normalizeGame(game)];
+  return (id && map.get(String(id))) || '';
+}
+
+function familyTypes(family, game) {
+  if (family === 'DivinationCard') return ['DivinationCard'];
+  const fallbacks = game === 'poe2' ? ['Currency', 'Fragments'] : ['Currency', 'Fragment'];
+  return [family, ...fallbacks.filter((type) => type !== family)];
+}
+
+/** PoE1 categories worth trying for a printed item, most specific first. */
+function poe1TypesFor(name, itemClass = '') {
   const text = String(name || '');
   const klass = String(itemClass || '');
   if (/divination card/i.test(klass)) return ['DivinationCard'];
   if (/map fragment/i.test(klass)) return ['Fragment', 'Currency'];
-  // poe.ninja keeps several modern bulk categories separate from Currency.
-  // Runic Astrolabe, for example, lives under Astrolabe (not Currency/Fragment);
-  // missing that category made the checker fall through to a single stale GGG
-  // exchange offer. Order newest/most-specific categories before the generic
-  // Currency/Fragment fallbacks.
   if (/astrolabe/i.test(text)) return ['Astrolabe', 'Currency', 'Fragment'];
   if (/runegraft/i.test(text)) return ['Runegraft', 'Currency', 'Fragment'];
   if (/allflame ember/i.test(text)) return ['AllflameEmber', 'Currency', 'Fragment'];
@@ -62,48 +94,120 @@ function typesFor(name, itemClass = '') {
 }
 
 /**
+ * PoE2 fallback patterns for items newer than the family snapshot. The index
+ * file handles every current poe.ninja id exactly; these patterns keep new or
+ * renamed items in the right family without a network probe.
+ */
+function poe2TypesFor(name, itemClass = '') {
+  const text = String(name || '');
+  const klass = String(itemClass || '');
+  if (/map fragment/i.test(klass)) return ['Fragments', 'Currency'];
+  if (/uncut (?:skill|support|spirit) gem|uncut gem/i.test(text) || /uncut/i.test(klass)) {
+    return ['UncutGems', 'Currency'];
+  }
+  if (/lineage/i.test(text) || /lineage/i.test(klass)) return ['LineageSupportGems', 'Currency'];
+  if (/soul\s*core/i.test(text) || /soul\s*cores?/i.test(klass)) return ['SoulCores', 'Currency'];
+  if (/\brunes?\b/i.test(text) || /runes?/i.test(klass)) return ['Runes', 'Currency'];
+  if (/^essence\b|essence of/i.test(text) || /essences?/i.test(klass)) return ['Essences', 'Currency'];
+  if (/^omen\b/i.test(text) || /omens?/i.test(klass)) return ['Ritual', 'Currency'];
+  if (/\bidol\b/i.test(text) || /idols?/i.test(klass)) return ['Idols', 'Currency'];
+  if (/jawbone|collarbone|cranium|\brib\b|gaze/i.test(text)) return ['Abyss', 'Currency'];
+  if (
+    /forgemark|bloodmark|bloodvial|crimson (?:iron|copper|leather|silver)|auric gold|eternal gold|vermilion gold|sanguine iron|sovereign iron|bloodstone|hide$/i.test(
+      text
+    )
+  ) {
+    return ['Forgemarks', 'Currency'];
+  }
+  if (/verisium|\balloy\b|starlit ore|crest of|runefather/i.test(text)) {
+    return ['Verisium', 'Currency'];
+  }
+  if (/expedition logbook|flux/i.test(text)) return ['Expedition', 'Currency'];
+  if (/liquid /i.test(text)) return ['Delirium', 'Currency'];
+  if (/saga$/i.test(text)) return ['Ritual', 'Currency'];
+  if (
+    /breachlord sac|breach splinter|breachstone|reliquary key|crisis fragment|audience with the king|simulacrum|origin (?:cradle|core|spark)|call of the shadows|against the darkness|head of the king|fate$/i.test(
+      text
+    )
+  ) {
+    return ['Fragments', 'Currency'];
+  }
+  if (/catalyst|breach/i.test(text)) return ['Breach', 'Currency'];
+  return ['Currency', 'Fragments'];
+}
+
+/**
+ * Categories worth trying for a printed item, most specific first. An exact
+ * family-index hit (by trade id) wins; otherwise name/class patterns apply.
+ */
+function typesFor(name, itemClass = '', game = 'poe1', id = '') {
+  const normalized = normalizeGame(game);
+  const family = familyForId(normalized, id);
+  if (family) return familyTypes(family, normalized);
+  return normalized === 'poe2' ? poe2TypesFor(name, itemClass) : poe1TypesFor(name, itemClass);
+}
+
+function convertPrice(value, primary, rates = {}) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return { chaos: null, divine: null, exalted: null };
+  const convert = (unit) => {
+    if (primary === unit) return num;
+    const rate = Number(rates[unit]);
+    return Number.isFinite(rate) && rate > 0 ? num * rate : null;
+  };
+  return { chaos: convert('chaos'), divine: convert('divine'), exalted: convert('exalted') };
+}
+
+/**
  * Turn one poe.ninja exchange overview into the compact price shape. Pure so
- * tests can lock the Runic Astrolabe (Astrolabe category) parsing without
- * hitting the network.
+ * tests can lock the Runic Astrolabe (Astrolabe, PoE1 primary chaos) and the
+ * PoE2 Forgemark/Soul Core families (primary divine, ex/chaos cross-rates)
+ * without hitting the network.
  */
 function parseNinjaOverview(json, wanted, type) {
   const lines = Array.isArray(json?.lines) ? json.lines : [];
   const line = lines.find((entry) => entry.id === wanted);
   if (!line || !Number.isFinite(line.primaryValue)) return null;
 
-  // The rest of the category, so the popup can show what the neighbours cost.
+  const core = json?.core || {};
+  const primary = core.primary || 'chaos';
+  const secondary = core.secondary || 'divine';
+  const rates = core.rates && typeof core.rates === 'object' ? core.rates : {};
+  const forLine = (entry) => ({
+    id: entry.id,
+    value: entry.primaryValue,
+    ...convertPrice(entry.primaryValue, primary, rates),
+    volume: Number.isFinite(entry.volumePrimaryValue) ? entry.volumePrimaryValue : 0,
+    change:
+      entry.sparkline && Number.isFinite(entry.sparkline.totalChange)
+        ? entry.sparkline.totalChange
+        : null
+  });
+
   const siblings = lines
     .filter((entry) => entry.id && Number.isFinite(entry.primaryValue))
-    .map((entry) => ({
-      id: entry.id,
-      chaos: entry.primaryValue,
-      volume: Number.isFinite(entry.volumePrimaryValue) ? entry.volumePrimaryValue : 0,
-      change:
-        entry.sparkline && Number.isFinite(entry.sparkline.totalChange)
-          ? entry.sparkline.totalChange
-          : null
-    }))
-    .sort((a, b) => b.chaos - a.chaos);
+    .map(forLine)
+    .sort((a, b) => b.value - a.value);
 
   return {
     id: wanted,
-    chaos: line.primaryValue,
-    volume: Number.isFinite(line.volumePrimaryValue) ? line.volumePrimaryValue : 0,
-    change:
-      line.sparkline && Number.isFinite(line.sparkline.totalChange)
-        ? line.sparkline.totalChange
-        : null,
-    // Recent trend samples for the highest-volume pair (percentage points).
-    // The popup draws them as the 7-day sparkline next to the average value.
+    type,
+    ...forLine(line),
+    primary,
+    secondary,
+    rates,
+    familyTotal: siblings.length,
     sparkline: Array.isArray(line.sparkline?.data)
       ? line.sparkline.data.filter((value) => Number.isFinite(value))
       : [],
-    primary: (json.core && json.core.primary) || 'chaos',
+    // Backward-compatible alias: rate for converting primary units to divine.
+    // PoE1: chaos→divine; PoE2: primary is already divine.
     divineRate:
-      json.core && json.core.rates && Number.isFinite(json.core.rates.divine)
-        ? json.core.rates.divine
-        : null,
-    type,
+      primary === 'divine'
+        ? 1
+        : Number.isFinite(Number(rates.divine))
+          ? Number(rates.divine)
+          : null,
     siblings
   };
 }
@@ -132,16 +236,22 @@ function getJson(url) {
   });
 }
 
-async function loadOverview(type, league, { cacheDir, force = false } = {}) {
-  const key = `${league}|${type}`;
+function cacheFile(game, league, type) {
+  return `ninja-${normalizeGame(game)}-${slug(league)}-${slug(type)}.json`;
+}
+
+async function loadOverview(game, type, league, { cacheDir, force = false } = {}) {
+  const normalized = normalizeGame(game);
+  const ttl = TTL_MS[normalized] || TTL_MS.poe1;
+  const key = `${normalized}|${league}|${type}`;
   const cached = memory.get(key);
-  if (!force && cached && Date.now() - cached.at < TTL_MS) return cached.json;
+  if (!force && cached && Date.now() - cached.at < ttl) return cached.json;
 
   if (!force && cacheDir) {
     try {
-      const file = path.join(cacheDir, `ninja-${slug(league)}-${slug(type)}.json`);
+      const file = path.join(cacheDir, cacheFile(normalized, league, type));
       const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (disk && disk.json && Date.now() - disk.at < TTL_MS) {
+      if (disk && disk.json && Date.now() - disk.at < ttl) {
         memory.set(key, disk);
         return disk.json;
       }
@@ -150,13 +260,15 @@ async function loadOverview(type, league, { cacheDir, force = false } = {}) {
     }
   }
 
-  const json = await getJson(`${BASE}?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`);
+  const json = await getJson(
+    `${BASES[normalized]}?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`
+  );
   memory.set(key, { at: Date.now(), json });
   if (cacheDir) {
     try {
       fs.mkdirSync(cacheDir, { recursive: true });
       fs.writeFileSync(
-        path.join(cacheDir, `ninja-${slug(league)}-${slug(type)}.json`),
+        path.join(cacheDir, cacheFile(normalized, league, type)),
         JSON.stringify({ at: Date.now(), json }),
         'utf8'
       );
@@ -168,17 +280,19 @@ async function loadOverview(type, league, { cacheDir, force = false } = {}) {
 }
 
 /**
- * Find the ninja line for a printed name.
- * @returns {{ chaos: number, volume: number, change: number|null, primary: string, type: string }|null}
+ * Find the poe.ninja line for a printed item. `id` is the GGG trade id; when it
+ * matches the family snapshot, exactly one overview is requested. The other
+ * entries in that same overview become the family siblings.
  */
-async function ninjaPrice(name, { league, cacheDir, itemClass = '' } = {}) {
-  const wanted = slug(name);
+async function ninjaPrice(name, { league, cacheDir, itemClass = '', game = 'poe1', id = '' } = {}) {
+  const normalized = normalizeGame(game);
+  const wanted = id || slug(name);
   if (!wanted || !league) return null;
 
-  for (const type of typesFor(name, itemClass)) {
+  for (const type of typesFor(name, itemClass, normalized, wanted)) {
     let json;
     try {
-      json = await loadOverview(type, league, { cacheDir });
+      json = await loadOverview(normalized, type, league, { cacheDir });
     } catch {
       continue;
     }
@@ -188,4 +302,4 @@ async function ninjaPrice(name, { league, cacheDir, itemClass = '' } = {}) {
   return null;
 }
 
-module.exports = { ninjaPrice, parseNinjaOverview, slug, typesFor };
+module.exports = { ninjaPrice, parseNinjaOverview, slug, typesFor, familyForId };

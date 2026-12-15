@@ -1,5 +1,92 @@
 # Changelog
 
+## 0.103.9 - 2026-12-15 - Bulk families for every PoE1/PoE2 family (Forgemarks, SoulCores, Runes, ...) with no extra requests
+
+### Follow-up report
+
+- User liked the astrolabe sibling list and asked whether the same "family"
+  display costs more API calls/time for other bulk types — Soul Cores and all
+  bulk families in PoE1 and PoE2. They supplied two PoE2 examples:
+  **Crimson Copper** (stack 3/20) and **Crimson Leather** (stack 5/20), both
+  `Item Class: Stackable Currency`, `Rarity: Currency`, "Upgrading Forgemark".
+- Answer: **no extra call for siblings** — a poe.ninja exchange overview is the
+  whole family; headline, trend, volume and all siblings come from one GET.
+  The work was extending that to every family in both games (PoE2 had no
+  poe.ninja path at all) and fixing PoE2 value units.
+
+### poe.ninja families (both games)
+
+- `scripts/build-bulk-family-index.mjs` (`npm run data:families`) captures the
+  current id → family map from poe.ninja:
+  `src/main/trade/bulk-family-index.json` (39.8 KiB; PoE1 19 families / 709 ids;
+  PoE2 15 families / 682 ids; leagues Covens / Conquerors of Wraeclast).
+  Includes `crimson-copper`/`crimson-leather` → Forgemarks,
+  `soul-core-of-tacati` → SoulCores, `iron-rune` → Runes.
+- `src/main/trade/ninja.js`:
+  - per-game BASE URLs; per-game TTL: PoE1 15 min, PoE2 60 min; cache files now
+    `ninja-<game>-<league>-<type>.json` (old PoE1 files are simply unused).
+  - `typesFor(name, itemClass, game, id)` uses the family index first (exact id,
+    including ids that differ from the display name), then name/class patterns.
+    PoE1 patterns retained; new PoE2 fallback patterns cover Forgemarks,
+    SoulCores, Runes, Essences, Ritual (omens/sagas), Idols, Abyss, UncutGems,
+    LineageSupportGems, Expedition (logbook/flux), Delirium liquids, Fragments
+    (keys/crisis/fates/simulacrum/etc.), Breach (catalyst/breachstone/splinter)
+    and Verisium (alloys/ores/crests).
+  - `parseNinjaOverview` now returns `value` + converted `chaos/divine/exalted`,
+    `primary/secondary/rates`, `familyTotal`, and siblings with conversions.
+    PoE2 core: primary divine, rates exalted 197.2 / chaos 30.17; PoE1 primary
+    chaos. `divineRate` kept as compatibility alias.
+  - `ninjaPrice` accepts `id` and `game`; passes family id to the lookup.
+- `src/main/trade/client.js`:
+  - `priceCurrency` calls `ninjaPrice` for **both** games (was PoE1 only) and
+    passes the resolved trade id.
+  - `selectFamilySiblings(entries, currentValue, 16)` (exported): small families
+    keep all others; larger families take the 16 nearest by value then sort
+    descending. The family overview supplies them, so no extra GET.
+  - Ninja result carries `primary/secondary/rates`, `value`, `chaos/divine/
+    exalted`, `exaltedIcon`, `familyTotal`, and siblings with converted values.
+  - PoE1 `chaos` base-reference shortcut restricted to PoE1; PoE2 Chaos Orb now
+    reads its real exchange value (1 chaos = 6.54 exalted at the check).
+  - GGG fallback pay order: PoE2 `exalted → divine → chaos`; PoE1
+    `chaos → divine`; still median + sparse, no raw offers/listings.
+- `src/renderer/js/views/price.js`:
+  - `currencyValueFor` (exported): PoE1 chaos/divine; PoE2 divine primary shows
+    Exalted below 1 divine, Divine from 1; live fallback stays in its quote.
+  - `formatCurrencyValue` (exported), `currencyVolumeFor` (PoE2 volume in
+    chosen unit: e.g. 5,125 exalted traded/hour), adaptive sibling rows.
+  - `exaltedIcon`/`Exalted Orb` support; PoE2 plural labels; family header adds
+    `· nearest 16 of N` when truncated; source `poe.ninja`/`GGG exchange`.
+  - `price-window.js` toast uses the same unit helper (Crimson Copper · 2.80
+    exalted).
+
+### Tests / fixtures / smoke / docs
+
+- `test/currency-pricing.test.mjs` expanded to 7: PoE2 family index + fallback
+  patterns, PoE2 Forgemark divine/exalted/chaos parsing + familyTotal,
+  `selectFamilySiblings` small/large behaviour, existing PoE1/fallback/source
+  contracts, and PoE2 fixture assertions. Matrix **321/321**.
+- New real fixtures: `price-result-crimson-copper.json`,
+  `price-result-crimson-leather.json`, `price-result-soul-core-of-tacati.json`
+  (source poe.ninja, Forgemarks 17, SoulCores 52, no listings/offers).
+- `src/main/ipc.js` smoke mock selects fixtures by an explicit
+  `SMOKE_FIXTURE=price-result-*.json` marker (whitelisted), not by loose item
+  text matching; a real clipboard item can no longer hijack the normal capture.
+- `src/main/main.js`: new `priceBulkPoe2Ok` smoke block renders Crimson Copper,
+  Crimson Leather and Soul Core of Tacati and asserts Exalted coin, value,
+  volume, change, green sparkline, family header, 16 siblings, `Value ≈`, no
+  listings/offers/currency-offers, no "buyable now" toast. Captures
+  `price-bulk-crimson-copper`, `price-bulk-crimson-leather`,
+  `price-bulk-soul-core`.
+- `docs/BULK-PRICING.md` extended with the family/API-cost section, measured
+  payload sizes/times, coverage, PoE2 units, nearest-sibling rule and updated
+  limits. Audit check added (105).
+- Screenshots in `Documentation/media/`.
+- No live GGG trade searches; only poe.ninja overviews.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.8 - 2026-12-15 - PoE1 bulk pricing: poe.ninja category values, 7-day trend, no website listings
 
 ### Report / root cause

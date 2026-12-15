@@ -62,7 +62,29 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.8
+## Status: 0.103.9
+
+- **Every bulk family, both games (0.103.9).**
+  - The sibling family list now works for **all PoE1 and PoE2 bulk-exchange
+    families**, not just astrolabes: **Forgemarks & Bloodmarks** (Crimson
+    Copper, Crimson Leather, …), **SoulCores**, **Runes**, **Essences**,
+    **Omens/Ritual**, **Idols**, **Abyss**, **Expedition**, **Delirium**,
+    **Breach**, **Verisium**, **Currency**, **Fragments**, and every PoE1
+    family (Omen, Tattoo, Thread, Runegraft, Allflame Ember, …).
+  - **No extra API call for the sibling list:** one poe.ninja family overview
+    supplies the value, 7-day trend, volume and every sibling. It is reused for
+    15 minutes on PoE1 and 60 minutes on PoE2; later items in the family need no
+    network request. First-fetch payloads are 5–58 KB and take roughly 30–100 ms
+    on our connection. For PoE2 this replaces raw GGG exchange calls.
+  - Small families show everything (Crimson Copper: all 16 other Forgemarks);
+    large families show the **16 nearest values** (`Other soul cores · nearest
+    16 of 52`, `Other runes · nearest 16 of 146`).
+  - PoE2 values display in **Exalted** below 1 divine and **Divine** above it,
+    with volume converted to the same unit: Crimson Copper **2.80 exalted**
+    (+272.3% 7d), Crimson Leather **0.60 exalted**, Soul Core of Tacati
+    **40.74 exalted** (+523.4% 7d). PoE1 stays chaos/divine.
+  - Still no raw exchange listings/offers for bulk items; GGG is only a
+    median/sparse fallback. See [docs/BULK-PRICING.md](docs/BULK-PRICING.md).
 
 - **Bulk item pricing fixed — poe.ninja values, 7-day trend, no website listings
   (0.103.8).**
@@ -418,7 +440,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

@@ -2169,6 +2169,31 @@ function aggregateLiveOffers(offers = []) {
 }
 
 /**
+ * Pick the family members to list under a bulk price. Small families show
+ * everyone; larger ones show the 16 nearest values around the item being
+ * checked, so a Soul Core or Rune check shows comparable options rather than
+ * only the most expensive 16 in the overview. The overview itself supplies the
+ * whole family, so this costs no extra request.
+ */
+function selectFamilySiblings(entries = [], currentValue, limit = 16) {
+  const list = (Array.isArray(entries) ? entries : []).filter(
+    (entry) => entry && Number.isFinite(entry.value)
+  );
+  let selected = list;
+  if (list.length > limit) {
+    const current = Number.isFinite(currentValue) ? currentValue : null;
+    selected = [...list]
+      .sort((a, b) => {
+        if (current === null) return b.value - a.value;
+        const distance = Math.abs(a.value - current) - Math.abs(b.value - current);
+        return distance || b.value - a.value;
+      })
+      .slice(0, limit);
+  }
+  return [...selected].sort((a, b) => b.value - a.value);
+}
+
+/**
  * Read a still-valid chaos-rate cache entry without touching the network. Used
  * on the first-price fast path so mixed-currency listings never wait for the
  * bulk-exchange API: missing rates are warmed in the background for the next
@@ -2313,6 +2338,10 @@ function exchangePageUrl(game, league, have, want) {
 }
 
 const round2 = (value) => Math.round(value * 100) / 100;
+const round4 = (value) =>
+  value === null || value === undefined || !Number.isFinite(Number(value))
+    ? null
+    : Math.round(Number(value) * 10000) / 10000;
 
 /**
  * Flag thin-market cards where the ninja line and the live exchange disagree.
@@ -2424,29 +2453,39 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
     listings: []
   };
 
-  // Unit icons for the price line (chaos/divine coins).
+  // Unit icons for the price line (chaos/divine/exalted coins).
   let chaosIcon = null;
   let divineIcon = null;
+  let exaltedIcon = null;
   try {
     const iconMap = await loadCurrencyIcons({ cacheDir, game });
     chaosIcon = iconMap.chaos || null;
     divineIcon = iconMap.divine || null;
+    exaltedIcon = iconMap.exalted || null;
   } catch {
     /* icons are decoration */
   }
 
-  if (id === 'chaos') {
+  // Chaos is the PoE1 reference currency. PoE2 uses exalted/divine for quotes
+  // (poe.ninja's primary is divine), so a PoE2 Chaos Orb check reads its
+  // exchange value like any other currency.
+  if (game === 'poe1' && id === 'chaos') {
     return {
       ...base,
       currency: {
         id,
         name,
         base: 'chaos',
+        primary: 'chaos',
         lowest: 1,
         highest: 1,
         volume: 0,
+        chaos: 1,
+        divine: null,
+        exalted: null,
         chaosIcon,
         divineIcon,
+        exaltedIcon,
         source: 'base'
       }
     };
@@ -2454,9 +2493,16 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
 
   onProgress('search');
 
-  // 1. poe.ninja average.
+  // 1. poe.ninja family average (PoE1 and PoE2). One overview per family per
+  // league contains the whole sibling list, so this is also the family lookup.
   try {
-    const ninja = game === 'poe1' ? await ninjaPrice(name, { league, cacheDir, itemClass: item.itemClass }) : null;
+    const ninja = await ninjaPrice(name, {
+      league,
+      cacheDir,
+      itemClass: item.itemClass,
+      game,
+      id
+    });
     if (ninja) {
       // Names and icons come from GGG's static data (the same images the trade site
       // uses); ninja only exposes slugs.
@@ -2479,19 +2525,16 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
           .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
           .join(' ');
 
-      const siblings = (ninja.siblings || [])
-        .filter((entry) => entry.id !== id)
-        .slice(0, 16)
-        .map((entry) => ({
+      const family = (ninja.siblings || []).filter((entry) => entry.id !== id);
+      const siblings = selectFamilySiblings(family, ninja.value, 16).map((entry) => ({
           id: entry.id,
           name: names[entry.id] || prettify(entry.id),
-          chaos: round2(entry.chaos),
+          value: round4(entry.value),
+          chaos: round4(entry.chaos),
+          divine: round4(entry.divine),
+          exalted: round4(entry.exalted),
           volume: Math.round(entry.volume),
           change: entry.change,
-          divine:
-            Number.isFinite(entry.chaos) && Number.isFinite(ninja.divineRate)
-              ? round2(entry.chaos * ninja.divineRate)
-              : null,
           icon: icons[entry.id] || null
         }));
 
@@ -2501,18 +2544,25 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
           id,
           name,
           base: ninja.primary,
-          lowest: round2(ninja.chaos),
-          highest: round2(ninja.chaos),
-          volume: Math.round(ninja.volume),
+          primary: ninja.primary,
+          secondary: ninja.secondary,
+          rates: ninja.rates,
+          // lowest/highest are kept in primary units (PoE1: chaos, PoE2:
+          // divine) and value/chaos/divine/exalted are the converted numbers.
+          lowest: round4(ninja.value),
+          highest: round4(ninja.value),
+          value: round4(ninja.value),
+          chaos: round4(ninja.chaos),
+          divine: round4(ninja.divine),
+          exalted: round4(ninja.exalted),
+          volume: round2(ninja.volume),
           change: ninja.change,
-          divine:
-            Number.isFinite(ninja.chaos) && Number.isFinite(ninja.divineRate)
-              ? round2(ninja.chaos * ninja.divineRate)
-              : null,
           category: ninja.type,
+          familyTotal: ninja.familyTotal,
           icon: icons[id] || null,
           chaosIcon,
           divineIcon,
+          exaltedIcon,
           siblings,
           sparkline: ninja.sparkline || [],
           source: 'poe.ninja'
@@ -2540,7 +2590,10 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
     };
   }
 
-  for (const payId of ['chaos', 'divine']) {
+  // PoE2 books quote in exalted first, then divine/chaos; PoE1 uses chaos then
+  // divine. Ninja covers almost every bulk family; this is only the fallback.
+  const payIds = game === 'poe2' ? ['exalted', 'divine', 'chaos'] : ['chaos', 'divine'];
+  for (const payId of payIds) {
     if (payId === id) continue;
     try {
       const live = await liveBuyOffers({ league, wantId: id, payId, cacheDir, game });
@@ -2556,14 +2609,18 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
           id,
           name,
           base: payId,
-          lowest: round2(summary.median),
-          highest: round2(summary.highest),
+          primary: payId,
+          lowest: round4(summary.median),
+          highest: round4(summary.highest),
+          value: round4(summary.median),
           volume: 0,
           stock: summary.stock,
           offerCount: summary.count,
           sparse: summary.sparse,
+          siblings: [],
           chaosIcon,
           divineIcon,
+          exaltedIcon,
           source: 'live',
           league
         }
@@ -4565,6 +4622,7 @@ module.exports = {
   cleanTradeModText,
   marketPriceWarning,
   aggregateLiveOffers,
+  selectFamilySiblings,
   buildMapQuery,
   resolveLeague,
   pickDefaultLeague,

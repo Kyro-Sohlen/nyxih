@@ -284,6 +284,87 @@ function currencyTrendHtml(currency) {
   </span>`;
 }
 
+const CURRENCY_UNIT_NAMES = {
+  chaos: 'Chaos Orb',
+  divine: 'Divine Orb',
+  exalted: 'Exalted Orb'
+};
+
+const CURRENCY_UNIT_LABELS = {
+  chaos: 'chaos',
+  divine: 'divine',
+  exalted: 'exalted'
+};
+
+function currencyUnitIcon(currency, unit) {
+  if (unit === 'divine') return currency.divineIcon || null;
+  if (unit === 'exalted') return currency.exaltedIcon || null;
+  if (unit === 'chaos') return currency.chaosIcon || null;
+  return currency.icon || null;
+}
+
+/**
+ * Pick the unit to show for a bulk value.
+ *
+ * PoE1: chaos below 1 divine, divine above it (as before).
+ * PoE2: poe.ninja's primary is divine; show exalted below 1 divine (the way
+ * PoE2 items are normally quoted), divine from 1 divine up. Live fallback
+ * values stay in the currency GGG quoted them in.
+ */
+export function currencyValueFor(currency, entry = currency) {
+  const c = currency || {};
+  const primary = String(c.primary || c.base || 'chaos');
+  const num = (value) => (Number.isFinite(Number(value)) ? Number(value) : null);
+  if (c.source === 'live' || c.source === 'base') {
+    return {
+      unit: c.source === 'base' ? 'chaos' : String(c.base || primary),
+      value: num(entry.lowest ?? entry.value ?? c.lowest)
+    };
+  }
+  const divine = num(entry.divine ?? (primary === 'divine' ? entry.value ?? entry.lowest : null));
+  const exalted = num(entry.exalted);
+  const chaos = num(entry.chaos ?? (primary === 'chaos' ? entry.value ?? entry.lowest : null));
+  if (primary === 'divine') {
+    if (divine !== null && divine >= 1) return { unit: 'divine', value: divine };
+    if (exalted !== null) return { unit: 'exalted', value: exalted };
+    if (chaos !== null) return { unit: 'chaos', value: chaos };
+    return { unit: 'divine', value: divine };
+  }
+  if (divine !== null && divine >= 1) return { unit: 'divine', value: divine };
+  if (chaos !== null) return { unit: 'chaos', value: chaos };
+  if (exalted !== null) return { unit: 'exalted', value: exalted };
+  return { unit: primary, value: num(entry.value ?? entry.lowest) };
+}
+
+export function formatCurrencyValue(value, unit) {
+  if (!Number.isFinite(value)) return '—';
+  if (value === 0) return '0';
+  if (value < 0.01) return '<0.01';
+  if (unit === 'exalted') {
+    return value < 10 ? value.toFixed(2) : String(Math.round(value * 100) / 100);
+  }
+  if (value < 1) return value.toFixed(2);
+  return String(Math.round(value * 100) / 100);
+}
+
+/** Volume is published in the primary unit; show it in the chosen value unit for PoE2. */
+function currencyVolumeFor(currency, displayUnit) {
+  const c = currency || {};
+  const primary = String(c.primary || c.base || 'chaos');
+  let volume = Number(c.volume || 0);
+  let unit = primary;
+  if (
+    c.source === 'poe.ninja' &&
+    primary === 'divine' &&
+    displayUnit === 'exalted' &&
+    Number.isFinite(Number(c.rates?.exalted))
+  ) {
+    volume *= Number(c.rates.exalted);
+    unit = 'exalted';
+  }
+  return { volume, unit };
+}
+
 function gggPropertyClass(name, index) {
   const property = String(name || '').toLowerCase();
   if (/fire/.test(property)) return 'ggg-val-fire';
@@ -450,11 +531,24 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
 
   if (result.currency) {
     const c = result.currency;
-    const round = (value) => (Number.isFinite(value) ? Math.round(value * 100) / 100 : null);
     const source =
       c.source === 'poe.ninja' ? 'poe.ninja' : c.source === 'live' ? 'GGG exchange' : 'reference';
     const plural =
       {
+        Forgemarks: 'forgemarks',
+        SoulCores: 'soul cores',
+        Runes: 'runes',
+        Essences: 'essences',
+        Fragments: 'fragments',
+        Abyss: 'abyssal bones',
+        UncutGems: 'uncut gems',
+        LineageSupportGems: 'lineage gems',
+        Idols: 'idols',
+        Ritual: 'ritual items',
+        Expedition: 'expedition items',
+        Delirium: 'liquid emotions',
+        Breach: 'breach items',
+        Verisium: 'verisium items',
         Astrolabe: 'astrolabes',
         Runegraft: 'runegrafts',
         AllflameEmber: 'allflame embers',
@@ -472,27 +566,27 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         Fossil: 'fossils',
         Essence: 'essences',
         Resonator: 'resonators',
-        Currency: 'currency'
+        Currency: 'currencies'
       }[c.category] || 'prices';
 
-    // Prices carry their unit: chaos coin under one divine, divine coin above it.
-    const priceCell = (chaos, divine) => {
-      const useDivine = Number.isFinite(divine) && divine >= 1;
-      const value = useDivine
-        ? divine.toFixed(2)
-        : Number.isFinite(chaos)
-          ? chaos < 1
-            ? chaos.toFixed(2)
-            : round(chaos)
-          : '—';
-      const icon = useDivine ? c.divineIcon : c.chaosIcon;
-      return `${value}${
+    // Sibling prices use the same adaptive unit as the headline: PoE1
+    // chaos/divine, PoE2 exalted/divine.
+    const priceCell = (entry) => {
+      const view = currencyValueFor(c, entry);
+      const icon = currencyUnitIcon(c, view.unit);
+      return `${formatCurrencyValue(view.value, view.unit)}${
         icon
-          ? `<img class="coin" src="${esc(icon)}" alt="" title="${useDivine ? 'Divine Orb' : 'Chaos Orb'}" />`
+          ? `<img class="coin" src="${esc(icon)}" alt="" title="${esc(CURRENCY_UNIT_NAMES[view.unit] || view.unit)}" />`
           : ''
       }`;
     };
 
+    const familyTotal = Number(c.familyTotal);
+    const shownCount = (c.siblings || []).length;
+    const nearest =
+      c.source === 'poe.ninja' && Number.isFinite(familyTotal) && familyTotal > shownCount + 1
+        ? ` · nearest ${shownCount} of ${familyTotal}`
+        : '';
     const siblings = (c.siblings || [])
       .map(
         (entry) => `<li class="sibling">
@@ -502,7 +596,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
               : '<span class="sibling-icon"></span>'
           }
           <span class="sibling-name" title="${esc(entry.name)}">${esc(entry.name)}</span>
-          <span class="sibling-price" title="${entry.chaos} chaos">${priceCell(entry.chaos, entry.divine)}</span>
+          <span class="sibling-price" title="${entry.divine ?? '—'} divine · ${entry.exalted ?? '—'} exalted · ${entry.chaos ?? '—'} chaos">${priceCell(entry)}</span>
         </li>`
       )
       .join('');
@@ -512,7 +606,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         <span class="eyebrow">Bulk exchange</span>
         <span class="chip">${source}</span>
       </div>
-      ${siblings ? `<div class="sibling-head">Other ${plural}</div><ul class="sibling-list">${siblings}</ul>` : ''}
+      ${siblings ? `<div class="sibling-head">Other ${plural}${nearest}</div><ul class="sibling-list">${siblings}</ul>` : ''}
     </section>`;
   }
 
@@ -920,35 +1014,27 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
   if (result.currency) {
     const c = result.currency;
     const title = item.baseType || item.name || c.name;
-    const useDivine = c.base === 'divine' || (Number.isFinite(c.divine) && c.divine >= 1);
-    const shownValue = c.base === 'divine' ? c.lowest : useDivine ? c.divine : c.lowest;
-    const value = useDivine
-      ? Number.isFinite(shownValue)
-        ? Number(shownValue).toFixed(2)
-        : '—'
-      : Number.isFinite(c.lowest)
-        ? c.lowest < 1
-          ? c.lowest.toFixed(2)
-          : Math.round(c.lowest * 100) / 100
-        : '—';
-    const unitIcon = useDivine ? c.divineIcon : c.chaosIcon;
-    const unitName = useDivine ? 'Divine Orb' : 'Chaos Orb';
-    const unitLabel = useDivine ? 'divine' : c.base || 'chaos';
+    const view = currencyValueFor(c);
+    const value = formatCurrencyValue(view.value, view.unit);
+    const unitIcon = currencyUnitIcon(c, view.unit);
+    const unitName = CURRENCY_UNIT_NAMES[view.unit] || `${view.unit} Orb`;
+    const unitLabel = CURRENCY_UNIT_LABELS[view.unit] || view.unit || c.base || 'chaos';
     const stackSize = Number(result.stack?.size || item.stackSize);
     const stackTotal =
-      Number.isFinite(stackSize) && stackSize > 0 && Number.isFinite(Number(value))
-        ? Math.round(Number(value) * stackSize * 100) / 100
+      Number.isFinite(stackSize) && stackSize > 0 && Number.isFinite(view.value)
+        ? Math.round(view.value * stackSize * 100) / 100
         : null;
     const stackLine =
       stackTotal !== null
-        ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${stackTotal}</strong> ${esc(unitLabel)}</div>`
+        ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${formatCurrencyValue(stackTotal, view.unit)}</strong> ${esc(unitLabel)}</div>`
         : '';
     const sparse = c.source === 'live' && c.sparse;
     const priceLabel =
       c.source === 'poe.ninja' ? 'Value ≈' : sparse ? 'Indicative ≈' : 'Buy ≈';
+    const volumeView = currencyVolumeFor(c, view.unit);
     const detail =
       c.source === 'poe.ninja'
-        ? `${Number(c.volume || 0).toLocaleString('en-US')} chaos traded/hour${
+        ? `${Math.round(volumeView.volume).toLocaleString('en-US')} ${volumeView.unit} traded/hour${
             Number.isFinite(c.change)
               ? ` · <span class="trend ${c.change >= 0 ? 'up' : 'down'}">${
                   c.change > 0 ? '+' : ''

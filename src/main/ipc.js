@@ -411,11 +411,24 @@ function registerIpc(ctx) {
     // Smoke runs render a captured API response instead of touching the network.
     if (ctx.mockPrice) {
       try {
-        // The startup smoke covers both a normal item card and the PoE1 bulk
-        // Runic Astrolabe card (poe.ninja average + 7-day trend, no listings).
-        const fixtureName = /Runic Astrolabe/i.test(itemText || '')
-          ? 'price-result-runic-astrolabe.json'
-          : 'price-result.json';
+        // The startup smoke covers a normal item card plus the PoE1 Runic
+        // Astrolabe card and PoE2 Forgemark / Soul Core family cards (poe.ninja
+        // average + 7-day trend + sibling families, no listings). The specific
+        // fixture is selected only by an explicit smoke marker so a real
+        // clipboard item can never redirect the normal capture.
+        const printed = itemText || '';
+        const marker = /SMOKE_FIXTURE=(price-result-[a-z0-9-]+\.json)/i.exec(printed);
+        // Known smoke captures: price-result.json,
+        // price-result-runic-astrolabe.json, price-result-crimson-copper.json,
+        // price-result-crimson-leather.json, price-result-soul-core-of-tacati.json.
+        const smokeFixtures = new Set([
+          'price-result.json',
+          'price-result-runic-astrolabe.json',
+          'price-result-crimson-copper.json',
+          'price-result-crimson-leather.json',
+          'price-result-soul-core-of-tacati.json'
+        ]);
+        const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
         const fixture = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
         return JSON.parse(fs.readFileSync(fixture, 'utf8'));
       } catch (error) {

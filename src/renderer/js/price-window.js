@@ -1,4 +1,4 @@
-import { render, bind } from './views/price.js';
+import { render, bind, currencyValueFor, formatCurrencyValue } from './views/price.js';
 import {
   manualHtml,
   bindManual,
@@ -1011,11 +1011,12 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
       // Bulk values are aggregate prices, not search results; "0 buyable now"
       // would describe a listing search that does not exist.
       const c = result.currency;
-      const isDivine = c.base === 'divine' || (Number.isFinite(c.divine) && c.divine >= 1);
-      const value = isDivine ? (c.base === 'divine' ? c.lowest : c.divine) : c.lowest;
-      const unit = isDivine ? 'divine' : 'chaos';
-      if (Number.isFinite(value)) {
-        toast(`${c.name || 'Bulk item'} · ${Math.round(value * 100) / 100} ${unit}`, 'good');
+      const view = currencyValueFor(c);
+      if (Number.isFinite(view.value)) {
+        toast(
+          `${c.name || 'Bulk item'} · ${formatCurrencyValue(view.value, view.unit)} ${view.unit}`,
+          'good'
+        );
       }
     } else if (result.ok && !result.needsUnique) toast(`${result.total} buyable now`, 'good');
     else if (result.reason === 'not-an-item') toast('Clipboard is not an item.', 'error');

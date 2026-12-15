@@ -4090,6 +4090,7 @@ async function runSmoke() {
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
   let priceBulkOk = false;
+  let priceBulkPoe2Ok = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -4458,7 +4459,8 @@ async function runSmoke() {
         '--------',
         'Stack Size: 1/10',
         '--------',
-        'Adds an Empowered Shaped Region containing an Expedition Encounter'
+        'Adds an Empowered Shaped Region containing an Expedition Encounter',
+        'SMOKE_FIXTURE=price-result-runic-astrolabe.json'
       ].join('\n')
     });
     await wait(1200);
@@ -4507,6 +4509,137 @@ async function runSmoke() {
         !bulkPriceState.buyableToast
     );
     await capture(priceWin, 'price-bulk-runic');
+    closePrice();
+    await wait(250);
+
+    // PoE2 bulk family cards: Forgemark (Crimson Copper / Crimson Leather) and
+    // Soul Core of Tacati. Each family comes from one poe.ninja overview; the
+    // small Forgemark family shows all 16 siblings, SoulCores shows the 16
+    // nearest out of 52. Values below 1 divine display in Exalted.
+    const poe2BulkCases = [
+      {
+        label: 'Crimson Copper',
+        capture: 'price-bulk-crimson-copper',
+        text: [
+          'Item Class: Stackable Currency',
+          'Rarity: Currency',
+          'Crimson Copper',
+          '--------',
+          'Stack Size: 3/20',
+          'Maximum Item Level: 35',
+          '--------',
+          'Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench',
+          '--------',
+          'Right click this item then left click a weapon or quiver to apply it.',
+          'Shift click to unstack.',
+          'SMOKE_FIXTURE=price-result-crimson-copper.json'
+        ].join('\n'),
+        value: '2.80',
+        volume: '5,125 exalted traded/hour',
+        change: '+272.3% 7d',
+        header: 'Other forgemarks',
+        sibling: 'Crimson Leather'
+      },
+      {
+        label: 'Crimson Leather',
+        capture: 'price-bulk-crimson-leather',
+        text: [
+          'Item Class: Stackable Currency',
+          'Rarity: Currency',
+          'Crimson Leather',
+          '--------',
+          'Stack Size: 5/20',
+          'Maximum Item Level: 35',
+          '--------',
+          'Apply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench',
+          '--------',
+          'Right click this item then left click an armour or belt to apply it.',
+          'Shift click to unstack.',
+          'SMOKE_FIXTURE=price-result-crimson-leather.json'
+        ].join('\n'),
+        value: '0.60',
+        volume: '777 exalted traded/hour',
+        change: '+44.13% 7d',
+        header: 'Other forgemarks',
+        sibling: 'Crimson Copper'
+      },
+      {
+        label: 'Soul Core of Tacati',
+        capture: 'price-bulk-soul-core',
+        text: [
+          'Item Class: Stackable Currency',
+          'Rarity: Currency',
+          'Soul Core of Tacati',
+          '--------',
+          'Stack Size: 1/1',
+          '--------',
+          'Right click this item then left click a socketed item to apply it.',
+          'SMOKE_FIXTURE=price-result-soul-core-of-tacati.json'
+        ].join('\n'),
+        value: '40.74',
+        volume: '52,219 exalted traded/hour',
+        change: '+523.4% 7d',
+        header: 'Other soul cores · nearest 16 of 52',
+        sibling: 'Soul Core of Puhuarte'
+      }
+    ];
+    const poe2BulkResults = [];
+    for (const poe2Case of poe2BulkCases) {
+      closePrice();
+      await wait(250);
+      await openPriceCheck({ itemText: poe2Case.text });
+      await wait(1200);
+      const poe2Bulk = await priceWin.webContents.executeJavaScript(
+        `(() => {
+          const text = document.body.innerText;
+          const spark = document.querySelector('svg.currency-spark');
+          return {
+            title: document.querySelector('.currency-name')?.textContent?.trim() || '',
+            value: document.querySelector('.item-price strong')?.textContent?.trim() || '',
+            coin: document.querySelector('.item-price img.coin')?.getAttribute('title') || '',
+            source: text.includes('poe.ninja'),
+            volume: text.includes(${JSON.stringify(poe2Case.volume)}),
+            change: text.includes(${JSON.stringify(poe2Case.change)}),
+            spark: Boolean(spark),
+            sparkUp: Boolean(spark && spark.classList.contains('is-up')),
+            header: document.querySelector('.sibling-head')?.textContent?.trim() || '',
+            siblings: document.querySelectorAll('.sibling').length,
+            siblingFound: [...document.querySelectorAll('.sibling-name')].some(
+              (el) => el.textContent === ${JSON.stringify(poe2Case.sibling)}
+            ),
+            valueLabel: text.includes('Value ≈'),
+            buyableToast: text.includes('buyable now'),
+            listingCards: document.querySelectorAll('.listing, [data-listing-toggle]').length,
+            exchangeListings: text.includes('Exchange listings'),
+            liveOffers: text.includes('Live offers'),
+            offerRows: document.querySelectorAll('.currency-offers').length
+          };
+        })()`
+      );
+      await capture(priceWin, poe2Case.capture);
+      const passed = Boolean(
+        poe2Bulk.title === poe2Case.label &&
+          poe2Bulk.value === poe2Case.value &&
+          poe2Bulk.coin === 'Exalted Orb' &&
+          poe2Bulk.source &&
+          poe2Bulk.volume &&
+          poe2Bulk.change &&
+          poe2Bulk.spark &&
+          poe2Bulk.sparkUp &&
+          poe2Bulk.header === poe2Case.header &&
+          poe2Bulk.siblings === 16 &&
+          poe2Bulk.siblingFound &&
+          poe2Bulk.valueLabel &&
+          !poe2Bulk.buyableToast &&
+          poe2Bulk.listingCards === 0 &&
+          !poe2Bulk.exchangeListings &&
+          !poe2Bulk.liveOffers &&
+          poe2Bulk.offerRows === 0
+      );
+      poe2BulkResults.push({ label: poe2Case.label, passed, state: poe2Bulk });
+    }
+    priceBulkPoe2Ok = poe2BulkResults.every((entry) => entry.passed);
+    if (!priceBulkPoe2Ok) console.log('SMOKE_POE2_BULK ' + JSON.stringify(poe2BulkResults, null, 2));
     closePrice();
     await wait(250);
 
@@ -5548,6 +5681,7 @@ async function runSmoke() {
       priceFirstClickOk,
       priceToggleDeferredOk,
       priceBulkOk,
+      priceBulkPoe2Ok,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -5637,6 +5771,7 @@ async function runSmoke() {
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');
+    if (!priceBulkPoe2Ok) throw new Error('PoE2 bulk family cards did not show poe.ninja values and nearest siblings without listings');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.103.8 (2026-12-15)
+**Status:** current as of 0.103.9 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -121,16 +121,21 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   payloads across changed filters, does not wait up to 900 ms for bulk-exchange
   rates, and overlaps icons/card extras/ordering. See
   [PRICE-CHECK-PERFORMANCE.md](PRICE-CHECK-PERFORMANCE.md).
-- **Bulk item values (0.103.8):** currency, fragments, divination cards, oils,
-  essences, astrolabes, runegrafts, allflame embers, threads, omens, tattoos,
-  fossils, resonators and the other bulk-exchange groups use **poe.ninja**'s
-  category average as the primary value, with volume, 7-day change and a
-  **7-day trend sparkline** next to the value (e.g. Runic Astrolabe: 4.37 chaos,
-  +78.23% 7d). If poe.ninja has no line, Nyxih falls back to the **median** of
-  GGG's bulk-exchange offers (a single offer is flagged sparse/indicative).
-  Bulk checks **never render website listings or individual offers** and no
-  longer show "0 buyable now"; the round Exchange listings/Live offers sections
-  are gone. `Value ≈` is used for the poe.ninja average. See
+- **Bulk item values and families (0.103.8, both games 0.103.9):** all 19 PoE1
+  and all 15 PoE2 poe.ninja exchange families (Currency, Fragments, Astrolabe,
+  Forgemarks & Bloodmarks, SoulCores, Runes, Essences, Omens/Ritual, Idols,
+  Abyss, Expedition, Delirium, Breach, Verisium, Thread, Tattoo, Runegraft,
+  Allflame Ember, etc.) use poe.ninja's family average as the primary value,
+  with volume, 7-day change, a **7-day trend sparkline**, and the rest of the
+  **same family** listed underneath. The siblings come from the same one
+  overview response — no extra request per sibling; small families show all
+  others, large families show the **16 nearest** (with `nearest 16 of N` in the
+  header). PoE2 is shown in **Exalted** below 1 divine and **Divine** above it,
+  with volume in the chosen unit; PoE1 uses chaos/divine. If poe.ninja has no
+  line, Nyxih falls back to the **median** of GGG's exchange offers (one-offer
+  books flagged sparse/indicative). Bulk checks **never render website listings
+  or individual offers**; `Value ≈` marks the poe.ninja average. Gem-class
+  items (uncut/lineage support gems) keep the gem price path. See
   [BULK-PRICING.md](BULK-PRICING.md).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit

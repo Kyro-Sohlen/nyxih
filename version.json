@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.8",
+  "latestAppVersion": "0.103.9",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.8 — PoE1 bulk prices now use poe.ninja values and 7-day trends (Runic Astrolabe 4.37c instead of 1 divine) with no website listings; includes 0.103.7's Services bosses/Beasts, expandable Live Search popup and Regex Builder split.",
+  "notes": "Nyxih 0.103.9 — Bulk family lists now work for every PoE1 and PoE2 bulk family (Forgemarks, Soul Cores, Runes, Essences, Omens and more) from the same one poe.ninja request, with Exalted/Divine display in PoE2 and nearest-family rows for large families; no extra API calls and no website listings.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.8-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.8-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.9-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.9-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

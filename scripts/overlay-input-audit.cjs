@@ -1381,6 +1381,42 @@ check(
     read('docs/BULK-PRICING.md').includes('Astrolabe'),
   'bulk price checks must use poe.ninja category averages + 7-day trend, fall back to median exchange values, and never show website listings/offers'
 );
+check(
+  'PoE1/PoE2 bulk families come from one poe.ninja family overview (Forgemarks, SoulCores, Runes, ...), with nearest siblings and Exalted/Divine display',
+  (() => {
+    const index = JSON.parse(read('src/main/trade/bulk-family-index.json'));
+    const copper = JSON.parse(read('test/fixtures/price-result-crimson-copper.json'));
+    const leather = JSON.parse(read('test/fixtures/price-result-crimson-leather.json'));
+    const soulCore = JSON.parse(read('test/fixtures/price-result-soul-core-of-tacati.json'));
+    return (
+      Object.keys(index.poe1).length >= 19 &&
+      Object.keys(index.poe2).length >= 15 &&
+      index.poe1.Astrolabe.includes('runic-astrolabe') &&
+      index.poe2.Forgemarks.includes('crimson-copper') &&
+      index.poe2.Forgemarks.includes('crimson-leather') &&
+      index.poe2.SoulCores.includes('soul-core-of-tacati') &&
+      index.poe2.Runes.length >= 100 &&
+      read('src/main/trade/ninja.js').includes('poe2: 60 * 60 * 1000') &&
+      read('src/main/trade/ninja.js').includes('familyTotal') &&
+      read('src/main/trade/client.js').includes("game === 'poe2' ? ['exalted', 'divine', 'chaos']") &&
+      read('src/main/trade/client.js').includes('selectFamilySiblings') &&
+      read('src/renderer/js/views/price.js').includes('currencyVolumeFor') &&
+      read('src/renderer/js/views/price.js').includes('nearest ${shownCount} of ${familyTotal}') &&
+      read('src/main/ipc.js').includes('price-result-soul-core-of-tacati.json') &&
+      read('docs/BULK-PRICING.md').includes('Forgemarks') &&
+      read('docs/BULK-PRICING.md').includes('SoulCores') &&
+      read('docs/BULK-PRICING.md').includes('no extra') &&
+      copper.currency.category === 'Forgemarks' &&
+      copper.currency.exalted === 2.8042 &&
+      copper.currency.familyTotal === 17 &&
+      leather.currency.category === 'Forgemarks' &&
+      soulCore.currency.category === 'SoulCores' &&
+      soulCore.currency.familyTotal === 52 &&
+      soulCore.currency.siblings.length === 16
+    );
+  })(),
+  'PoE2 bulk families (Forgemarks/SoulCores/Runes/etc.) must use poe.ninja values and nearest siblings, with Exalted/Divine display and no raw listings'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
