@@ -60,6 +60,7 @@ const BULK_TYPES = {
   maps: 'Maps / waystones',
   items: 'Items',
   sets: 'Sets',
+  beasts: 'Beasts',
   other: 'Other'
 };
 
@@ -215,6 +216,20 @@ function bulkItemFor(unit, game = defaultGame()) {
 
 function bulkItemIcon(unit, game = defaultGame()) {
   return bulkItemFor(unit, game)?.icon || null;
+}
+
+/** Bestiary bulk items arrive from meta with `group: 'Beasts'` and `kind: 'beast'`. */
+function bulkItemIsBeast(item) {
+  return Boolean(item && (item.kind === 'beast' || item.group === 'Beasts'));
+}
+
+/** Bulk type choices; Beasts only exist in PoE1's trade static data. */
+function bulkTypeOptions(game = defaultGame()) {
+  return Object.entries(BULK_TYPES).filter(([key]) => key !== 'beasts' || game === 'poe1');
+}
+
+function beastBulkCount(game = defaultGame()) {
+  return bulkItemsFor(game).filter(bulkItemIsBeast).length;
 }
 
 function formatAmount(amount) {
@@ -1179,13 +1194,16 @@ function targetFieldMarkup(draft) {
 
 function bulkDisplayItems(game = defaultGame()) {
   const all = bulkItemsFor(game);
-  const rank = (name) => {
-    const value = String(name || '').toLowerCase();
+  const rank = (item) => {
+    // Bestiary beasts share a generic icon; keep them in the useful second tier
+    // so 600+ later items do not bury them, then sort alphabetically inside it.
+    if (bulkItemIsBeast(item)) return 1;
+    const value = String(item?.name || '').toLowerCase();
     if (/^(exalted|divine|chaos|mirror|orb of|scroll of|portal scroll|waystone|map \(|regal|vaal|jeweller|gemcutter|blacksmith|armourer|cartographer|artificer|chance|fusing|alteration|annulment|transmutation|augmentation|blessed|chromatic|scouring)/.test(value)) return 0;
     if (/^(lesser|greater|perfect|rune|essence|omen|fossil|scarab|delirium|breach|fragment|splinter|shard|allflame|tattoo|oil|distilled)/.test(value)) return 1;
     return 2;
   };
-  return [...all].sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+  return [...all].sort((a, b) => rank(a) - rank(b) || String(a?.name || '').localeCompare(String(b?.name || '')));
 }
 
 const BULK_PICKER_LIMIT = 96;
@@ -1193,15 +1211,30 @@ const BULK_PICKER_LIMIT = 96;
 function bulkPickerMatches(draft = state.postDraft) {
   const all = bulkDisplayItems(draft.game);
   const query = String(state.bulkSearch || '').trim().toLowerCase();
-  if (!query) return all;
-  return all.filter((item) => item.name.toLowerCase().includes(query) || item.id.toLowerCase().includes(query));
+  if (!query) {
+    // Choosing Bulk type "Beasts" before opening the picker lands on the full
+    // Bestiary list without making the user guess a search term.
+    return draft.bulkType === 'beasts' ? all.filter(bulkItemIsBeast) : all;
+  }
+  const beastQuery = query === 'beast' || query === 'beasts';
+  return all.filter((item) => {
+    if (beastQuery && bulkItemIsBeast(item)) return true;
+    return (
+      String(item.name || '').toLowerCase().includes(query) ||
+      String(item.id || '').toLowerCase().includes(query) ||
+      String(item.group || '').toLowerCase().includes(query)
+    );
+  });
 }
 
 function bulkCountLabel(draft = state.postDraft) {
   const matches = bulkPickerMatches(draft);
   const total = bulkItemsFor(draft.game).length;
+  const beasts = beastBulkCount(draft.game);
   const shown = Math.min(matches.length, BULK_PICKER_LIMIT);
-  const base = `${shown} of ${matches.length} shown · ${total} bulk items with icons`;
+  const parts = [`${shown} of ${matches.length} shown`, `${total} bulk items`];
+  if (beasts) parts.push(`${beasts} beasts`);
+  const base = parts.join(' · ');
   return matches.length > shown ? `${base} — refine the search to see the rest` : base;
 }
 
@@ -1214,7 +1247,7 @@ function bulkGridMarkup(draft = state.postDraft) {
   const selectedId = draft.bulkItemId;
   const selectedUnit = draft.unit;
   return shown
-    .map((item) => `<button class="svc-bulk-item ${selectedId === item.id || selectedUnit === item.name ? 'is-selected' : ''}" type="button" data-action="pick-bulk-item" data-item-id="${esc(item.id)}" data-item-name="${esc(item.name)}" title="${esc(item.name)}">
+    .map((item) => `<button class="svc-bulk-item ${selectedId === item.id || selectedUnit === item.name ? 'is-selected' : ''}" type="button" data-action="pick-bulk-item" data-item-id="${esc(item.id)}" data-item-name="${esc(item.name)}"${item.group ? ` data-item-group="${esc(item.group)}"` : ''}${item.kind ? ` data-item-kind="${esc(item.kind)}"` : ''} title="${esc(item.name)}">
       <img src="${esc(item.icon)}" alt="" draggable="false" loading="lazy" />
       <span>${esc(item.name)}</span>
     </button>`)
@@ -1233,20 +1266,30 @@ function renderBulkItemPicker(draft) {
     </div>`;
   }
   const selected = items.find((item) => item.id === draft.bulkItemId || item.name === draft.unit) || bulkItemFor(draft.unit, draft.game);
+  const beasts = beastBulkCount(draft.game);
+  const selectedCopy = selected
+    ? bulkItemIsBeast(selected)
+      ? 'Bestiary beast — shown with the generic beast icon on the card and preview.'
+      : 'Icon and name come from the trade item data — shown on the card and preview.'
+    : beasts
+      ? `Search all ${items.length} bulk items by name, id or group (try “beast”) and pick one with its icon.`
+      : `Search all ${items.length} bulk items by name and pick one with its icon.`;
+  const placeholder = `Search ${items.length} bulk items — ${beasts ? 'Exalted, Waystone, Beast…' : 'Exalted, Waystone, Rune…'}`;
   return `<div class="svc-bulk-picker">
     <div class="svc-bulk-selected">
       ${selected?.icon ? `<img class="svc-item-icon-lg" src="${esc(selected.icon)}" alt="" draggable="false" />` : `<span class="svc-bulk-icon-empty">${icon('i-bulk')}</span>`}
       <span class="svc-bulk-selected-copy">
         <strong>${esc(selected?.name || 'Choose a bulk item')}</strong>
-        <span>${selected ? 'Icon and name come from the trade item data — shown on the card and preview.' : `Search all ${items.length} bulk items by name and pick one with its icon.`}</span>
+        <span>${selectedCopy}</span>
       </span>
       <button class="svc-btn svc-btn-sm" type="button" data-action="toggle-bulk-picker">${state.bulkPickerOpen ? 'Close list' : selected ? 'Change' : 'Choose item'}</button>
     </div>
     ${state.bulkPickerOpen ? `<div class="svc-bulk-panel">
-      <label class="services-search svc-bulk-search">${icon('i-search')}<input id="post-bulk-search" type="search" placeholder="Search ${items.length} bulk items — Exalted, Waystone, Rune…" value="${esc(state.bulkSearch)}" autocomplete="off" /></label>
+      <label class="services-search svc-bulk-search">${icon('i-search')}<input id="post-bulk-search" type="search" placeholder="${esc(placeholder)}" value="${esc(state.bulkSearch)}" autocomplete="off" /></label>
       <div class="svc-bulk-grid" id="post-bulk-grid">${bulkGridMarkup(draft)}</div>
       <div class="svc-bulk-foot">
         <span id="post-bulk-count">${esc(bulkCountLabel(draft))}</span>
+        ${beasts ? `<button class="svc-bulk-custom-link svc-bulk-beast-link" type="button" data-action="bulk-show-beasts" title="Show all ${beasts} Bestiary beasts">Show Beasts (${beasts})</button>` : ''}
         <button class="svc-bulk-custom-link" type="button" data-action="toggle-bulk-custom">Other / custom item name</button>
       </div>
     </div>` : ''}
@@ -1315,7 +1358,7 @@ function renderPost() {
           </div>` : ''}
         ${draft.category === 'bulk' ? `
           <div class="svc-form-grid three">
-            ${postField('Bulk type', postSelect('bulkType', Object.entries(BULK_TYPES), draft.bulkType))}
+            ${postField('Bulk type', postSelect('bulkType', bulkTypeOptions(draft.game), draft.bulkType))}
             ${postField('Quantity', postInput('quantity', 'e.g. 1000', draft.quantity, { type: 'number', extra: 'min="1"' }), 'required')}
             ${postField('Minimum per trade', postInput('minQuantity', 'e.g. 100', draft.minQuantity, { type: 'number', extra: 'min="1"' }), 'optional')}
           </div>
@@ -2427,11 +2470,26 @@ function handleClick(event) {
     render({ keepScroll: true });
     return;
   }
+  if (action === 'bulk-show-beasts') {
+    state.bulkSearch = 'beasts';
+    state.bulkPickerOpen = true;
+    state.bulkCustom = false;
+    state.postError = '';
+    render({ keepScroll: true });
+    return;
+  }
   if (action === 'pick-bulk-item') {
     const name = target.dataset.itemName || '';
     const id = target.dataset.itemId || '';
+    const picked = bulkItemsFor(state.postDraft.game).find((item) => item.id === id || item.name === name) || {
+      id,
+      name,
+      kind: target.dataset.itemKind || '',
+      group: target.dataset.itemGroup || ''
+    };
     state.postDraft.unit = name;
     state.postDraft.bulkItemId = id;
+    if (bulkItemIsBeast(picked)) state.postDraft.bulkType = 'beasts';
     state.bulkCustom = false;
     state.bulkPickerOpen = false;
     state.bulkSearch = '';
@@ -2604,6 +2662,9 @@ function handleChange(event) {
       if (state.postDraft.unit && !bulkItemFor(state.postDraft.unit, nextGame)) {
         state.postDraft.unit = '';
         state.postDraft.bulkItemId = '';
+      }
+      if (state.postDraft.bulkType === 'beasts' && nextGame !== 'poe1') {
+        state.postDraft.bulkType = 'currency';
       }
       state.bulkPickerOpen = false;
       state.bulkSearch = '';

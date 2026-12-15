@@ -8,9 +8,12 @@
  */
 
 const MAX_ROWS = 3;
-const WIDTH = 360;
-const ROW_HEIGHT = 28;
-const CHROME_HEIGHT = 36;
+const STORE_MAX = 200;
+const EXPANDED_MAX_ROWS = 10;
+const WIDTH = 420;
+const ROW_HEIGHT = 36;
+const CHROME_HEIGHT = 44;
+const FOOTER_HEIGHT = 36;
 const DEFAULT_X_FRACTION = 0.688;
 const DEFAULT_Y_OFFSET = 8;
 
@@ -103,17 +106,31 @@ function defaultPopupPosition(area, width = WIDTH) {
   return { x: area.x + offset.x, y: area.y + offset.y };
 }
 
-/** The popup grows from one row (waiting/one hit) to three rows (max). */
-function popupHeight(rowCount) {
-  const rows = Math.max(1, Math.min(MAX_ROWS, Number(rowCount) || 0));
-  return CHROME_HEIGHT + rows * ROW_HEIGHT;
+/**
+ * Compact height: chrome + up to 3 rows. Expanded height: chrome + footer +
+ * up to 10 visible rows; the rest of the stored hits scroll inside the list.
+ */
+function popupHeight(rowCount, expanded = false) {
+  const rows = Math.max(1, Number(rowCount) || 0);
+  if (expanded) {
+    return CHROME_HEIGHT + FOOTER_HEIGHT + Math.min(EXPANDED_MAX_ROWS, rows) * ROW_HEIGHT;
+  }
+  return CHROME_HEIGHT + Math.min(MAX_ROWS, rows) * ROW_HEIGHT;
+}
+
+/** Only show the expand affordance when there are hits beyond the compact 3. */
+function canExpand(rowCount) {
+  return (Number(rowCount) || 0) > MAX_ROWS;
 }
 
 module.exports = {
   MAX_ROWS,
+  STORE_MAX,
+  EXPANDED_MAX_ROWS,
   WIDTH,
   ROW_HEIGHT,
   CHROME_HEIGHT,
+  FOOTER_HEIGHT,
   DEFAULT_X_FRACTION,
   DEFAULT_Y_OFFSET,
   shortCurrency,
@@ -122,5 +139,6 @@ module.exports = {
   popupRow,
   defaultPopupOffset,
   defaultPopupPosition,
-  popupHeight
+  popupHeight,
+  canExpand
 };

@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -62,7 +62,24 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.6
+## Status: 0.103.7
+
+- **Services bosses + Beasts, expandable Live Search popup, Regex Builder split
+  (0.103.7).**
+  - Services PoE1 bosses now include **The Black Barya (Saresh, of the Weeping
+    Black)** and **Zorath, Vile Assembled**; PoE1 bulk exchange includes all
+    **51 Bestiary Beasts** (search `beast`, **Show Beasts (51)**, or pick the
+    **Beasts** bulk type), with a shared Bestiary icon and automatic type.
+  - The Live Search minipanel is larger (420 px, 36 px rows, bigger text and
+    buttons), stores 200 hits and expands on click/chevron into a scrollable
+    list with **Back to top** and **Show less**. New hits arriving while you are
+    scrolled no longer jump the list to the top.
+  - Regex Builder modifiers are split into **Available** and **Added** columns
+    with per-item remove and a **Clear all** button; selected modifiers stay
+    listed regardless of the left search.
+  - See [docs/LIVE-SEARCH-POPUP.md](docs/LIVE-SEARCH-POPUP.md),
+    [docs/REGEX-BUILDER-SPLIT.md](docs/REGEX-BUILDER-SPLIT.md) and
+    [docs/SERVICES-BEASTS-BOSSES.md](docs/SERVICES-BEASTS-BOSSES.md).
 
 - **N menu works on the first click after alt-tab (0.103.6).** The lens no
   longer waits for the 800 ms game-focus poll: a press made while the watcher
@@ -385,7 +402,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

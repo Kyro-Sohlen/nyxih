@@ -108,6 +108,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   livePopupState: () => ipcRenderer.invoke('nyxih:live-popup:state'),
   livePopupSetSound: (value) => ipcRenderer.invoke('nyxih:live-popup:set-sound', value),
   livePopupSetPopup: (value) => ipcRenderer.invoke('nyxih:live-popup:set-popup', value),
+  livePopupSetExpanded: (value) => ipcRenderer.invoke('nyxih:live-popup:set-expanded', Boolean(value)),
   livePopupOpenTrade: () => ipcRenderer.invoke('nyxih:live-popup:open-trade'),
   livePopupOpenListing: (payload) => ipcRenderer.invoke('nyxih:live-popup:open-listing', payload || {}),
   livePopupStop: () => ipcRenderer.invoke('nyxih:live-popup:stop'),

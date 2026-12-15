@@ -152,13 +152,52 @@ function presetHtml(preset) {
   return `<button class="rb-preset" data-preset="${esc(preset.id)}" type="button"><strong>${esc(preset.label)}</strong><span>${esc(preset.hint)}</span></button>`;
 }
 
+function selectedAffixEntries() {
+  const tokens = affixTokensFor(category());
+  const byId = new Map(tokens.map((token) => [token.id, token]));
+  const entries = [];
+  for (const id of state.affixes.keys()) {
+    const token = byId.get(id);
+    if (token) entries.push({ token, kind: 'want' });
+  }
+  for (const id of state.avoid.keys()) {
+    const token = byId.get(id);
+    if (token) entries.push({ token, kind: 'avoid' });
+  }
+  return entries;
+}
+
+function selectedAffixHtml({ token, kind }) {
+  const label = token.name || token.text;
+  const kindLabel = kind === 'want' ? 'Wanted' : 'Avoided';
+  const removeKind = kind === 'want' ? 'wanted' : 'avoided';
+  return `<div class="rb-selected ${kind === 'want' ? 'is-want' : 'is-avoid'}" data-selected-affix="${esc(token.id)}" data-selected-kind="${kind}">
+    <span class="rb-selected-badge">${kindLabel}</span>
+    <span class="rb-selected-copy"><strong title="${esc(label)}">${esc(label)}</strong><code title="${esc(token.regex)}">${esc(token.regex)}</code></span>
+    <button class="rb-selected-remove" data-remove-affix="${esc(token.id)}" data-remove-kind="${kind}" type="button" title="Remove ${esc(label)} from ${removeKind}" aria-label="Remove ${esc(label)} from ${removeKind}">×</button>
+  </div>`;
+}
+
+function selectedListHtml(entries) {
+  if (!entries.length) return '<div class="rb-empty rb-selected-empty">Nothing added yet — choose Want or Avoid on a modifier.</div>';
+  return entries.map(selectedAffixHtml).join('');
+}
+
+function renderSelectedList() {
+  const list = document.getElementById('rb-selected-list');
+  if (!list) return;
+  list.innerHTML = selectedListHtml(selectedAffixEntries());
+}
+
 function renderMain() {
   const active = category();
   const affixes = affixTokensFor(active);
   const availableAffixes = affixes.filter((token) => !state.hideT17 || !token.t17);
   const search = state.affixSearch.trim().toLowerCase();
   const visibleAffixes = availableAffixes.filter((token) => !search || `${token.text} ${token.name} ${token.regex}`.toLowerCase().includes(search));
-  const selectedCount = [...state.affixes.keys()].filter((id) => affixes.some((token) => token.id === id)).length;
+  const selectedEntries = selectedAffixEntries();
+  const selectedCount = selectedEntries.filter((entry) => entry.kind === 'want').length;
+  const hiddenCount = selectedEntries.length - selectedCount;
   const t17Count = affixes.filter((token) => token.t17).length;
   const quickAvoid = (active.quickAvoid ? QUICK_AVOID : [])
     .map((group) => ({
@@ -166,7 +205,6 @@ function renderMain() {
       tokens: affixes.filter((token) => group.frags.includes(token.regex))
     }))
     .filter((group) => group.tokens.length);
-  const hiddenCount = [...state.avoid.keys()].filter((id) => affixes.some((token) => token.id === id)).length;
   main.innerHTML = `
     <div class="rb-main-head">
       <div class="rb-title-row"><div><h2>${esc(active.label)}</h2><p>${esc(active.description)}</p></div><button class="rb-help" id="rb-help" type="button" title="How this works">?</button></div>
@@ -225,8 +263,8 @@ function renderMain() {
           ${(active.coreFlags || []).map((flag) => `<label class="rb-check rb-inline-check"><input type="checkbox" data-core="${esc(flag.key)}" ${state.core[flag.key] ? 'checked' : ''} /> ${esc(flag.label)}</label>`).join('')}
         </div>
       </section>
-      ${availableAffixes.length ? `<section class="rb-block">
-        <div class="rb-block-head"><h3>Modifiers</h3><span class="rb-count" id="rb-affix-count">${selectedCount} wanted · ${hiddenCount} avoided</span></div>
+      ${availableAffixes.length || selectedEntries.length ? `<section class="rb-block">
+        <div class="rb-block-head"><h3>Modifiers</h3></div>
         <div class="rb-mod-mode"><span>Match wanted</span>
           <button class="rb-mode-btn ${state.mode === 'all' ? 'is-active' : ''}" data-affix-mode="all" type="button">All</button>
           <button class="rb-mode-btn ${state.mode === 'any' ? 'is-active' : ''}" data-affix-mode="any" type="button">Any</button>
@@ -236,12 +274,29 @@ function renderMain() {
           <input class="rb-input rb-search" id="rb-affix-search" value="${esc(state.affixSearch)}" placeholder="Search modifiers, e.g. thorns, regen, delirium, sentinel…" />
           ${t17Count ? `<label class="rb-check rb-inline-check"><input type="checkbox" id="rb-hide-t17" ${state.hideT17 ? 'checked' : ''} /> Hide T17-only (${t17Count})</label>` : ''}
         </div>
-        <div class="rb-affix-list" id="rb-affix-list">
-          ${visibleAffixes.map((token) => `<div class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''} ${state.avoid.has(token.id) ? 'is-avoid' : ''}" data-affix-row="${token.id}">
-            <span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>
-            <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
-            <code>${esc(token.regex)}</code>
-          </div>`).join('') || '<div class="rb-empty">No modifiers match that search.</div>'}
+        <div class="rb-affix-split">
+          <div class="rb-affix-col rb-affix-col-left">
+            <div class="rb-col-head"><h4>Available</h4></div>
+            <div class="rb-affix-list" id="rb-affix-list" aria-label="Available modifiers">
+              ${visibleAffixes.map((token) => `<div class="rb-affix ${state.affixes.has(token.id) ? 'is-on' : ''} ${state.avoid.has(token.id) ? 'is-avoid' : ''}" data-affix-row="${token.id}">
+                <span class="rb-affix-seg"><button type="button" class="rb-seg-want ${state.affixes.has(token.id) ? 'is-active' : ''}" data-affix="${token.id}" title="Want this modifier">Want</button><button type="button" class="rb-seg-avoid ${state.avoid.has(token.id) ? 'is-active' : ''}" data-avoid="${token.id}" title="Hide items with this modifier">Avoid</button></span>
+                <span class="rb-affix-copy"><strong>${esc(token.name || token.text)}</strong>${token.t17 ? '<span class="rb-t17-tag" title="Only rolls on Nightmare/T17 maps">T17</span>' : ''}</span>
+                <code title="${esc(token.regex)}">${esc(token.regex)}</code>
+              </div>`).join('') || `<div class="rb-empty">${search ? 'No modifiers match that search.' : 'No modifiers available.'}</div>`}
+            </div>
+          </div>
+          <div class="rb-affix-col rb-affix-col-right">
+            <div class="rb-selected-head">
+              <div class="rb-selected-title">
+                <h4>Added</h4>
+                <span class="rb-count" id="rb-affix-count" aria-live="polite">${selectedCount} wanted · ${hiddenCount} avoided</span>
+              </div>
+              <button class="rb-clear-all" id="rb-clear-all" type="button" title="Clear all wanted and avoided modifiers" aria-label="Clear all wanted and avoided modifiers"${selectedEntries.length ? '' : ' disabled'}>Clear all</button>
+            </div>
+            <div class="rb-selected-list" id="rb-selected-list" aria-label="Added modifiers">
+              ${selectedListHtml(selectedEntries)}
+            </div>
+          </div>
         </div>
       </section>` : ''}
       <section class="rb-block">
@@ -282,13 +337,14 @@ function refreshPreview() {
     length.textContent = `${regex.length}/250`;
     length.classList.toggle('is-over', regex.length > 250);
   }
+  const selected = selectedAffixEntries();
   const count = document.getElementById('rb-affix-count');
   if (count) {
-    const tokens = affixTokensFor(category());
-    const wanted = [...state.affixes.keys()].filter((id) => tokens.some((token) => token.id === id)).length;
-    const avoided = [...state.avoid.keys()].filter((id) => tokens.some((token) => token.id === id)).length;
-    count.textContent = `${wanted} wanted · ${avoided} avoided`;
+    const wanted = selected.filter((entry) => entry.kind === 'want').length;
+    count.textContent = `${wanted} wanted · ${selected.length - wanted} avoided`;
   }
+  const clearAll = document.getElementById('rb-clear-all');
+  if (clearAll) clearAll.disabled = !selected.length;
   const nameField = document.getElementById('rb-name');
   if (nameField) nameField.placeholder = autoName();
 }
@@ -366,6 +422,7 @@ function bindMain() {
       state.avoid.delete(id);
     }
     syncModifierRow(button.closest('.rb-affix'));
+    renderSelectedList();
     refreshPreview();
   }));
   main.querySelectorAll('[data-avoid]').forEach((button) => button.addEventListener('click', () => {
@@ -376,8 +433,28 @@ function bindMain() {
       state.affixes.delete(id);
     }
     syncModifierRow(button.closest('.rb-affix'));
+    renderSelectedList();
     refreshPreview();
   }));
+  main.querySelector('#rb-selected-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove-affix]');
+    if (!button) return;
+    const id = Number(button.dataset.removeAffix);
+    if (!Number.isFinite(id)) return;
+    state.affixes.delete(id);
+    state.avoid.delete(id);
+    syncModifierRow(main.querySelector(`[data-affix-row="${id}"]`));
+    renderSelectedList();
+    refreshPreview();
+  });
+  main.querySelector('#rb-clear-all')?.addEventListener('click', () => {
+    if (!state.affixes.size && !state.avoid.size) return;
+    state.affixes.clear();
+    state.avoid.clear();
+    main.querySelectorAll('[data-affix-row]').forEach((row) => syncModifierRow(row));
+    renderSelectedList();
+    refreshPreview();
+  });
   main.querySelectorAll('[data-quick-avoid]').forEach((button) => button.addEventListener('click', () => {
     const group = QUICK_AVOID.find((entry) => entry.id === button.dataset.quickAvoid);
     if (!group) return;

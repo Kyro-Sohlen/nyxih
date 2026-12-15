@@ -7,12 +7,18 @@ const require = createRequire(import.meta.url);
 const { LIVE_POLICY } = require('../src/main/trade/live-protocol.js');
 const {
   MAX_ROWS,
+  STORE_MAX,
+  EXPANDED_MAX_ROWS,
   WIDTH,
+  ROW_HEIGHT,
+  CHROME_HEIGHT,
+  FOOTER_HEIGHT,
   DEFAULT_X_FRACTION,
   pickLatestHits,
   popupRow,
   defaultPopupPosition,
-  popupHeight
+  popupHeight,
+  canExpand
 } = require('../src/main/live-popup-data.js');
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -108,8 +114,8 @@ test('the compact Live Search popup shows the latest 3 hits with Open in trade a
   assert.match(windowSrc, /focusable: false/);
   assert.match(windowSrc, /defaultPopupPosition/);
   assert.match(main, /function sendLiveEvent/);
-  assert.match(main, /pickLatestHits\(livePopupRecent/);
-  assert.match(main, /LIVE_POPUP_MAX_ROWS/);
+  assert.match(main, /pickLatestHits\(\s*livePopupRecent/);
+  assert.match(main, /LIVE_POPUP_STORE_MAX/);
   assert.match(main, /function setLiveSetting/);
   assert.match(main, /function handleLivePopupDrag/);
   assert.match(main, /function revealLiveListingInTrade/);
@@ -141,7 +147,12 @@ test('the compact Live Search popup shows the latest 3 hits with Open in trade a
 
 test('popup helpers pick the latest 3 unique hits and keep the top-of-screen default', () => {
   assert.equal(MAX_ROWS, 3);
-  assert.equal(WIDTH, 360);
+  assert.equal(STORE_MAX, 200);
+  assert.equal(EXPANDED_MAX_ROWS, 10);
+  assert.equal(WIDTH, 420);
+  assert.equal(ROW_HEIGHT, 36);
+  assert.equal(CHROME_HEIGHT, 44);
+  assert.equal(FOOTER_HEIGHT, 36);
   const a = { id: '1' };
   const b = { id: '2' };
   const c = { id: '3' };
@@ -149,6 +160,10 @@ test('popup helpers pick the latest 3 unique hits and keep the top-of-screen def
   // Incoming wins, duplicates collapse, newest first, capped at 3.
   assert.deepEqual(pickLatestHits([a, b, c], [d, a]).map((entry) => entry.id), ['4', '1', '2']);
   assert.deepEqual(pickLatestHits([a, b, c], [d], 2).map((entry) => entry.id), ['4', '1']);
+  const many = Array.from({ length: 250 }, (_, index) => ({ id: `hit-${index}` }));
+  assert.equal(pickLatestHits([], many, STORE_MAX).length, STORE_MAX);
+  assert.equal(pickLatestHits([], many, STORE_MAX)[0].id, 'hit-0');
+  assert.equal(pickLatestHits([], many, STORE_MAX).at(-1).id, 'hit-199');
   const row = popupRow({
     id: 'x',
     name: 'Tabula Rasa',
@@ -161,8 +176,63 @@ test('popup helpers pick the latest 3 unique hits and keep the top-of-screen def
   const pos = defaultPopupPosition({ x: 0, y: 0, width: 2560, height: 1440 });
   assert.equal(pos.y, 8);
   assert.ok(Math.abs(pos.x + WIDTH / 2 - 2560 * DEFAULT_X_FRACTION) <= 1);
-  assert.equal(popupHeight(0), 64);
-  assert.equal(popupHeight(1), 64);
-  assert.equal(popupHeight(3), 120);
-  assert.equal(popupHeight(9), 120);
+  assert.equal(popupHeight(0), 80);
+  assert.equal(popupHeight(1), 80);
+  assert.equal(popupHeight(3), 152);
+  assert.equal(popupHeight(9), 152);
+  assert.equal(popupHeight(0, true), 116);
+  assert.equal(popupHeight(4, true), 224);
+  assert.equal(popupHeight(10, true), 440);
+  assert.equal(popupHeight(40, true), 440);
+  assert.equal(canExpand(3), false);
+  assert.equal(canExpand(4), true);
+});
+
+test('the Live Search popup expands into a scrollable list without jumping while new hits arrive', () => {
+  // Store every hit (up to the same 200 as the Trade Search feed), render only
+  // the latest 3 compact rows, and expose the full list when expanded.
+  assert.match(main, /STORE_MAX: LIVE_POPUP_STORE_MAX/);
+  assert.match(main, /pickLatestHits\(\s*livePopupRecent,\s*payload\.listings \|\| \[\],\s*LIVE_POPUP_STORE_MAX\s*\)/);
+  assert.match(main, /expanded: livePopupExpanded/);
+  assert.match(main, /livePopupHeight\(livePopupRecent\.length, livePopupExpanded\)/);
+  assert.match(main, /function setLivePopupExpanded/);
+  assert.match(main, /if \(watch\.id !== livePopupWatch\?\.id\) \{[\s\S]*?livePopupExpanded = false/);
+  assert.match(preload, /livePopupSetExpanded/);
+  assert.match(ipc, /nyxih:live-popup:set-expanded/);
+
+  // Shell: chevron + footer with Back to top / Show less.
+  assert.match(popupHtml, /id="lp-expand"/);
+  assert.match(popupHtml, /id="lp-foot"/);
+  assert.match(popupHtml, /id="lp-count"/);
+  assert.match(popupHtml, /id="lp-backtop"/);
+  assert.match(popupHtml, /Back to top/);
+  assert.match(popupHtml, /id="lp-collapse"/);
+  assert.match(popupHtml, /Show less/);
+
+  // Renderer: compact 3 rows, expand to all stored rows, preserve scroll
+  // position (anchor) when new rows are inserted above, and scroll to top.
+  assert.match(popupJs, /const COMPACT_ROWS = 3;/);
+  assert.match(popupJs, /function canExpand\(\)/);
+  assert.match(popupJs, /function isExpanded\(\)/);
+  assert.match(popupJs, /function captureScrollAnchor\(\)/);
+  assert.match(popupJs, /function restoreScrollAnchor\(/);
+  assert.match(popupJs, /insertAdjacentHTML\('afterbegin', newHtml\)/);
+  assert.match(popupJs, /livePopupSetExpanded/);
+  assert.match(popupJs, /rowsEl\.scrollTop = 0/);
+  assert.match(popupJs, /data-row-id/);
+  assert.match(popupJs, /Click to show all hits/);
+  assert.match(popupJs, /window\.nyxih\.livePopupOpenListing/);
+
+  // Bigger hit targets/text and real scroll container; scroll anchoring is
+  // handled explicitly so the browser does not double-adjust our anchor.
+  assert.match(popupCss, /\.live-popup\.is-expanded \.lp-rows\s*\{[^}]*overflow-y:\s*auto/);
+  assert.match(popupCss, /overflow-anchor:\s*none/);
+  assert.match(popupCss, /\.lp-foot\s*\{/);
+  assert.match(popupCss, /\.lp-foot-btn/);
+  assert.match(popupCss, /\.live-popup\.is-expandable:not\(\.is-expanded\) \.lp-rows/);
+  assert.match(popupCss, /\.lp-row\s*\{[^}]*height:\s*36px/);
+  assert.match(popupCss, /\.lp-name\s*\{[^}]*font-size:\s*13px/);
+  // Back-to-top button is wired in the footer and the panel click expands.
+  assert.match(popupJs, /popup\.addEventListener\('click'/);
+  assert.match(popupJs, /backTopBtn\.addEventListener\('click'/);
 });

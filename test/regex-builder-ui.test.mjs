@@ -1,0 +1,535 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+/**
+ * Source-level checks for the Regex Builder's two-column Modifiers area.
+ *
+ * The renderer module boots against a live DOM, so instead of importing it we
+ * extract its pure helpers and click handlers from source and run them with
+ * tiny stubs. That keeps the tests honest about ordering/clearing behaviour
+ * without pulling Electron or a DOM shim into the node test matrix.
+ */
+
+const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
+const js = read('src/renderer/js/regex-builder-window.js');
+const css = read('src/renderer/styles/regex-builder.css');
+
+const HANDLER = {
+  clearAll: "main.querySelector('#rb-clear-all')?.addEventListener('click', () => {",
+  remove: "main.querySelector('#rb-selected-list')?.addEventListener('click', (event) => {",
+  want: "main.querySelectorAll('[data-affix]').forEach((button) => button.addEventListener('click', () => {",
+  avoid: "main.querySelectorAll('[data-avoid]').forEach((button) => button.addEventListener('click', () => {",
+  search: "main.querySelector('#rb-affix-search')?.addEventListener('input', (event) => {"
+};
+
+function skipQuoted(source, start) {
+  const quote = source[start];
+  let index = start + 1;
+  while (index < source.length) {
+    const char = source[index];
+    if (char === '\\') {
+      index += 2;
+      continue;
+    }
+    if (char === quote) return index + 1;
+    if (quote === '`' && char === '$' && source[index + 1] === '{') {
+      index = matchingDelimiter(source, index + 1);
+      continue;
+    }
+    index += 1;
+  }
+  throw new Error('Unterminated string literal while extracting renderer source');
+}
+
+function matchingDelimiter(source, openIndex) {
+  const pairs = { '{': '}', '(': ')', '[': ']' };
+  const open = source[openIndex];
+  const close = pairs[open];
+  assert.ok(close, `Unsupported delimiter ${open}`);
+  let depth = 0;
+  let index = openIndex;
+  while (index < source.length) {
+    const char = source[index];
+    if (char === "'" || char === '"' || char === '`') {
+      index = skipQuoted(source, index);
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '/') {
+      const newline = source.indexOf('\n', index + 2);
+      index = newline === -1 ? source.length : newline + 1;
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '*') {
+      const end = source.indexOf('*/', index + 2);
+      index = end === -1 ? source.length : end + 2;
+      continue;
+    }
+    if (char === open) depth += 1;
+    else if (char === close) {
+      depth -= 1;
+      if (depth === 0) return index + 1;
+    }
+    index += 1;
+  }
+  throw new Error(`Unbalanced ${open}${close} while extracting renderer source`);
+}
+
+function extractFunctionBody(source, name) {
+  const start = source.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `function ${name} not found`);
+  const brace = source.indexOf(') {', start);
+  assert.notEqual(brace, -1, `body of ${name} not found`);
+  const open = brace + 2;
+  return source.slice(open + 1, matchingDelimiter(source, open) - 1);
+}
+
+function extractBlockBody(source, marker) {
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, `handler not found: ${marker}`);
+  const open = start + marker.length - 1;
+  assert.equal(source[open], '{', `marker does not end in an opening brace: ${marker}`);
+  return source.slice(open + 1, matchingDelimiter(source, open) - 1);
+}
+
+function compile(body, params, returnName) {
+  return new Function(`return function ${returnName}(${params.join(', ')}) {\n${body}\n};`)();
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
+function ruleBody(selector) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`));
+  assert.ok(match, `missing CSS rule for ${selector}`);
+  return match[1];
+}
+
+test('Modifiers area splits into available and added columns', () => {
+  assert.match(js, /class="rb-affix-split"/);
+  const splitAt = js.indexOf('class="rb-affix-split"');
+  const leftAt = js.indexOf('class="rb-affix-col rb-affix-col-left"');
+  const listAt = js.indexOf('id="rb-affix-list"');
+  const rightAt = js.indexOf('class="rb-affix-col rb-affix-col-right"');
+  const countAt = js.indexOf('id="rb-affix-count"');
+  const clearAt = js.indexOf('id="rb-clear-all"');
+  const selectedAt = js.indexOf('id="rb-selected-list"');
+  assert.ok(splitAt > 0 && leftAt > splitAt && listAt > leftAt, 'left column should hold the available list');
+  assert.ok(rightAt > listAt && countAt > rightAt && clearAt > rightAt && selectedAt > clearAt, 'right column should hold counts, Clear all and the added list');
+
+  const leftMarkup = js.slice(leftAt, rightAt);
+  assert.match(leftMarkup, /id="rb-affix-list"/);
+  assert.match(leftMarkup, /data-affix-row="\$\{token\.id\}"/);
+  assert.match(leftMarkup, /data-affix="\$\{token\.id\}"/);
+  assert.match(leftMarkup, /data-avoid="\$\{token\.id\}"/);
+  assert.doesNotMatch(leftMarkup, /id="rb-selected-list"/);
+
+  const sectionEnd = js.indexOf('</section>`', rightAt);
+  assert.ok(sectionEnd > selectedAt, 'modifiers section boundary not found');
+  const rightMarkup = js.slice(rightAt, sectionEnd);
+  assert.match(rightMarkup, /<h4>Added<\/h4>/);
+  assert.match(rightMarkup, /id="rb-affix-count"/);
+  assert.match(rightMarkup, /id="rb-clear-all"/);
+  assert.match(rightMarkup, /id="rb-selected-list"/);
+  assert.match(rightMarkup, /selectedListHtml\(selectedEntries\)/);
+  assert.doesNotMatch(rightMarkup, /id="rb-affix-list"/);
+  assert.doesNotMatch(rightMarkup, /visibleAffixes/);
+
+  // Search, quick-avoid, match mode and hide-T17 stay full width above the split.
+  assert.ok(js.indexOf('class="rb-mod-mode"') < splitAt);
+  assert.ok(js.indexOf('class="rb-quick-avoid"') < splitAt);
+  assert.ok(js.indexOf('class="rb-list-tools"') < splitAt);
+  assert.ok(js.indexOf('id="rb-affix-search"') < splitAt);
+  assert.ok(js.indexOf('id="rb-hide-t17"') < splitAt);
+
+  assert.match(js, /id="rb-clear-all"[^>]*title="Clear all wanted and avoided modifiers"[^>]*aria-label="Clear all wanted and avoided modifiers"[^>]*>Clear all<\/button>/);
+  assert.match(js, /selectedEntries\.length \? '' : ' disabled'/);
+  for (const id of ['rb-affix-list', 'rb-selected-list', 'rb-clear-all', 'rb-affix-count']) {
+    assert.equal(js.split(`id="${id}"`).length - 1, 1, `#${id} should be rendered exactly once`);
+  }
+  assert.match(js, /data-selected-affix="\$\{esc\(token\.id\)\}"/);
+  assert.match(js, /data-selected-kind="\$\{kind\}"/);
+  assert.match(js, /data-remove-affix="\$\{esc\(token\.id\)\}"/);
+  assert.match(js, /data-remove-kind="\$\{kind\}"/);
+  assert.match(js, /Nothing added yet/);
+  assert.match(js, /availableAffixes\.length \|\| selectedEntries\.length \?/);
+});
+
+test('Added rows are built from both wanted and avoided maps, wanted first', () => {
+  const body = extractFunctionBody(js, 'selectedAffixEntries');
+  assert.doesNotMatch(body, /affixSearch|hideT17|visibleAffixes|availableAffixes/);
+  const selectedAffixEntries = compile(body, ['state', 'category', 'affixTokensFor'], 'selectedAffixEntries');
+  const tokens = [
+    { id: 1, name: 'One', text: 'One', regex: 'one' },
+    { id: 2, name: 'Two', text: 'Two', regex: 'two' },
+    { id: 3, name: 'Three', text: 'Three', regex: 'three' },
+    { id: 4, name: 'Four', text: 'Four', regex: 'four' }
+  ];
+  const state = {
+    affixes: new Map([[4, true], [1, true], [99, true]]),
+    avoid: new Map([[2, true], [3, true], [98, true]]),
+    affixSearch: 'zzz',
+    hideT17: true
+  };
+  const entries = selectedAffixEntries(state, () => ({ id: 'test' }), () => tokens);
+  assert.deepEqual(
+    entries.map(({ token, kind }) => [token.id, kind]),
+    [[4, 'want'], [1, 'want'], [2, 'avoid'], [3, 'avoid']]
+  );
+});
+
+test('Added rows show a badge, name and remove button; empty state is clear', () => {
+  const htmlBody = extractFunctionBody(js, 'selectedAffixHtml');
+  const renderRow = compile(htmlBody, ['esc', '{ token, kind }'], 'selectedAffixHtml');
+
+  const avoided = renderRow(escapeHtml, { token: { id: 2, name: 'of "Testing"', text: 'ignored text', regex: 'te"st' }, kind: 'avoid' });
+  assert.match(avoided, /class="rb-selected is-avoid"/);
+  assert.match(avoided, /data-selected-affix="2"/);
+  assert.match(avoided, /data-selected-kind="avoid"/);
+  assert.match(avoided, /data-remove-affix="2"/);
+  assert.match(avoided, /data-remove-kind="avoid"/);
+  assert.match(avoided, />Avoided</);
+  assert.match(avoided, /title="of &quot;Testing&quot;"/);
+  assert.match(avoided, /title="te&quot;st"/);
+  assert.match(avoided, /title="Remove of &quot;Testing&quot; from avoided"/);
+  assert.match(avoided, /aria-label="Remove of &quot;Testing&quot; from avoided"/);
+  assert.match(avoided, /×<\/button>/);
+
+  const wanted = renderRow(escapeHtml, { token: { id: 7, name: '', text: 'Long modifier name', regex: 'ln' }, kind: 'want' });
+  assert.match(wanted, /class="rb-selected is-want"/);
+  assert.match(wanted, /data-selected-affix="7"/);
+  assert.match(wanted, /data-selected-kind="want"/);
+  assert.match(wanted, /data-remove-affix="7"/);
+  assert.match(wanted, />Wanted</);
+  assert.match(wanted, />Long modifier name</);
+  assert.match(wanted, /from wanted/);
+
+  const listBody = extractFunctionBody(js, 'selectedListHtml');
+  const renderList = compile(listBody, ['selectedAffixHtml', 'entries'], 'selectedListHtml');
+  const rowStub = (entry) => `[${entry.token.id}:${entry.kind}]`;
+  assert.match(renderList(rowStub, []), /rb-selected-empty/);
+  assert.match(renderList(rowStub, []), /Nothing added yet/);
+  assert.equal(
+    renderList(rowStub, [{ token: { id: 1 }, kind: 'want' }, { token: { id: 2 }, kind: 'avoid' }]),
+    '[1:want][2:avoid]'
+  );
+});
+
+test('Counters, Clear all state and the added list refresh without a full render', () => {
+  const refreshBody = extractFunctionBody(js, 'refreshPreview');
+  const refreshPreview = compile(refreshBody, ['buildRegex', 'document', 'selectedAffixEntries', 'autoName'], 'refreshPreview');
+  const runRefresh = (entries) => {
+    const elements = {
+      'rb-preview': { textContent: '' },
+      'rb-length': { textContent: '', classList: { toggle() {} } },
+      'rb-affix-count': { textContent: '' },
+      'rb-clear-all': { disabled: true },
+      'rb-name': { placeholder: '' }
+    };
+    refreshPreview(
+      () => 'abc',
+      { getElementById: (id) => elements[id] || null },
+      () => entries,
+      () => 'Generated name'
+    );
+    return elements;
+  };
+
+  const withSelection = runRefresh([
+    { token: { id: 1 }, kind: 'want' },
+    { token: { id: 2 }, kind: 'want' },
+    { token: { id: 3 }, kind: 'avoid' }
+  ]);
+  assert.equal(withSelection['rb-preview'].textContent, 'abc');
+  assert.equal(withSelection['rb-length'].textContent, '3/250');
+  assert.equal(withSelection['rb-affix-count'].textContent, '2 wanted · 1 avoided');
+  assert.equal(withSelection['rb-clear-all'].disabled, false);
+
+  const empty = runRefresh([]);
+  assert.equal(empty['rb-affix-count'].textContent, '0 wanted · 0 avoided');
+  assert.equal(empty['rb-clear-all'].disabled, true);
+
+  const listBody = extractFunctionBody(js, 'renderSelectedList');
+  const renderSelectedList = compile(listBody, ['document', 'selectedListHtml', 'selectedAffixEntries'], 'renderSelectedList');
+  const target = { innerHTML: '' };
+  renderSelectedList(
+    { getElementById: (id) => (id === 'rb-selected-list' ? target : null) },
+    (entries) => `rendered:${entries.length}`,
+    () => [{ token: { id: 1 }, kind: 'want' }]
+  );
+  assert.equal(target.innerHTML, 'rendered:1');
+  assert.doesNotThrow(() => renderSelectedList({ getElementById: () => null }, () => 'unused', () => []));
+});
+
+test('Clear all clears wanted and avoided maps only, then syncs both columns', () => {
+  const body = extractBlockBody(js, HANDLER.clearAll);
+  const runClear = new Function('state', 'main', 'syncModifierRow', 'renderSelectedList', 'refreshPreview', body);
+  const core = { rare: true };
+  const types = new Set(['expedition']);
+  const sockets = { links: 4 };
+  const state = {
+    affixes: new Map([[1, true], [3, true]]),
+    avoid: new Map([[2, true]]),
+    affixSearch: 'regen',
+    custom: 'Breach',
+    core,
+    types,
+    sockets,
+    mode: 'all',
+    hideT17: true,
+    name: 'keep me',
+    preset: 'p1'
+  };
+  const rows = [{ dataset: { affixRow: '1' } }, { dataset: { affixRow: '2' } }, { dataset: { affixRow: '3' } }];
+  const selectorCalls = [];
+  const calls = [];
+  const main = {
+    querySelectorAll: (selector) => {
+      selectorCalls.push(selector);
+      return rows;
+    }
+  };
+  runClear(
+    state,
+    main,
+    (row) => calls.push(['sync', row]),
+    () => calls.push('list'),
+    () => calls.push('preview')
+  );
+
+  assert.equal(state.affixes.size, 0, 'wanted map should be cleared');
+  assert.equal(state.avoid.size, 0, 'avoided map should be cleared');
+  assert.deepEqual(selectorCalls, ['[data-affix-row]']);
+  assert.deepEqual(calls, [['sync', rows[0]], ['sync', rows[1]], ['sync', rows[2]], 'list', 'preview']);
+  assert.equal(state.affixSearch, 'regen', 'search text must survive Clear all');
+  assert.equal(state.custom, 'Breach', 'extra text must survive Clear all');
+  assert.equal(state.core, core);
+  assert.deepEqual(state.core, { rare: true });
+  assert.equal(state.types, types);
+  assert.equal(state.sockets, sockets);
+  assert.equal(state.mode, 'all');
+  assert.equal(state.hideT17, true);
+  assert.equal(state.name, 'keep me');
+  assert.equal(state.preset, 'p1');
+
+  const emptyState = { affixes: new Map(), avoid: new Map() };
+  let touched = 0;
+  runClear(
+    emptyState,
+    { querySelectorAll: () => { touched += 1; return []; } },
+    () => { touched += 1; },
+    () => { touched += 1; },
+    () => { touched += 1; }
+  );
+  assert.equal(touched, 0, 'Clear all should be inert when nothing is selected');
+});
+
+test('Remove removes one modifier from both maps and syncs its left row', () => {
+  const body = extractBlockBody(js, HANDLER.remove);
+  const runRemove = new Function('state', 'main', 'syncModifierRow', 'renderSelectedList', 'refreshPreview', 'event', body);
+  const state = {
+    affixes: new Map([[1, true], [2, true]]),
+    avoid: new Map([[2, true], [3, true]])
+  };
+  const row2 = { dataset: { affixRow: '2' } };
+  const selectors = [];
+  const main = {
+    querySelector: (selector) => {
+      selectors.push(selector);
+      return row2;
+    }
+  };
+  const synced = [];
+  const renders = [];
+  const closest = [];
+  const event = {
+    target: {
+      closest: (selector) => {
+        closest.push(selector);
+        return { dataset: { removeAffix: '2' } };
+      }
+    }
+  };
+  runRemove(
+    state,
+    main,
+    (row) => synced.push(row),
+    () => renders.push('list'),
+    () => renders.push('preview'),
+    event
+  );
+
+  assert.deepEqual([...state.affixes.keys()], [1]);
+  assert.deepEqual([...state.avoid.keys()], [3]);
+  assert.deepEqual(closest, ['[data-remove-affix]']);
+  assert.deepEqual(selectors, ['[data-affix-row="2"]']);
+  assert.deepEqual(synced, [row2]);
+  assert.deepEqual(renders, ['list', 'preview']);
+
+  // Clicking the panel background, or a bogus id, changes nothing.
+  const inertState = { affixes: new Map([[1, true]]), avoid: new Map([[3, true]]) };
+  let inertTouched = 0;
+  runRemove(
+    inertState,
+    { querySelector: () => { inertTouched += 1; return null; } },
+    () => { inertTouched += 1; },
+    () => { inertTouched += 1; },
+    () => { inertTouched += 1; },
+    { target: { closest: () => null } }
+  );
+  runRemove(
+    inertState,
+    { querySelector: () => { inertTouched += 1; return null; } },
+    () => { inertTouched += 1; },
+    () => { inertTouched += 1; },
+    () => { inertTouched += 1; },
+    { target: { closest: () => ({ dataset: { removeAffix: 'nope' } }) } }
+  );
+  assert.equal(inertTouched, 0);
+  assert.deepEqual([...inertState.affixes.keys()], [1]);
+  assert.deepEqual([...inertState.avoid.keys()], [3]);
+
+  const syncBody = extractBlockBody(js, 'const syncModifierRow = (row) => {');
+  const runSync = new Function('state', 'row', syncBody);
+  const toggles = [];
+  const classList = (tag) => ({ toggle: (name, active) => toggles.push([tag, name, active]) });
+  const wantButton = { classList: classList('want') };
+  const avoidButton = { classList: classList('avoid') };
+  const leftRow = {
+    dataset: { affixRow: '2' },
+    classList: classList('row'),
+    querySelector: (selector) => (selector === '[data-affix]' ? wantButton : avoidButton)
+  };
+  runSync({ affixes: new Map([[2, true]]), avoid: new Map() }, leftRow);
+  assert.deepEqual(toggles, [
+    ['row', 'is-on', true],
+    ['row', 'is-avoid', false],
+    ['want', 'is-active', true],
+    ['avoid', 'is-active', false]
+  ]);
+});
+
+test('Want/Avoid toggles update the added list and preview without re-rendering main', () => {
+  const wantBody = extractBlockBody(js, HANDLER.want);
+  const avoidBody = extractBlockBody(js, HANDLER.avoid);
+  assert.doesNotMatch(wantBody, /renderMain/);
+  assert.doesNotMatch(avoidBody, /renderMain/);
+  assert.match(wantBody, /renderSelectedList\(\)/);
+  assert.match(wantBody, /refreshPreview\(\)/);
+  assert.match(avoidBody, /renderSelectedList\(\)/);
+  assert.match(avoidBody, /refreshPreview\(\)/);
+
+  const runWant = new Function('state', 'button', 'syncModifierRow', 'renderSelectedList', 'refreshPreview', wantBody);
+  const wantRow = { dataset: { affixRow: '5' } };
+  const wantState = { affixes: new Map(), avoid: new Map([[5, true], [6, true]]) };
+  const wantSynced = [];
+  const wantRenders = [];
+  const wantButton = {
+    dataset: { affix: '5' },
+    closest: (selector) => {
+      assert.equal(selector, '.rb-affix');
+      return wantRow;
+    }
+  };
+  runWant(wantState, wantButton, (row) => wantSynced.push(row), () => wantRenders.push('list'), () => wantRenders.push('preview'));
+  assert.deepEqual([...wantState.affixes.keys()], [5]);
+  assert.equal(wantState.avoid.has(5), false);
+  assert.equal(wantState.avoid.has(6), true);
+  assert.deepEqual(wantSynced, [wantRow]);
+  assert.deepEqual(wantRenders, ['list', 'preview']);
+  runWant(wantState, wantButton, (row) => wantSynced.push(row), () => wantRenders.push('list'), () => wantRenders.push('preview'));
+  assert.equal(wantState.affixes.has(5), false);
+  assert.equal(wantState.avoid.has(5), false);
+  assert.equal(wantSynced.length, 2);
+  assert.deepEqual(wantRenders, ['list', 'preview', 'list', 'preview']);
+
+  const runAvoid = new Function('state', 'button', 'syncModifierRow', 'renderSelectedList', 'refreshPreview', avoidBody);
+  const avoidRow = { dataset: { affixRow: '5' } };
+  const avoidState = { affixes: new Map([[5, true], [6, true]]), avoid: new Map() };
+  const avoidSynced = [];
+  const avoidRenders = [];
+  const avoidButton = { dataset: { avoid: '5' }, closest: () => avoidRow };
+  runAvoid(avoidState, avoidButton, (row) => avoidSynced.push(row), () => avoidRenders.push('list'), () => avoidRenders.push('preview'));
+  assert.equal(avoidState.avoid.has(5), true);
+  assert.equal(avoidState.affixes.has(5), false);
+  assert.equal(avoidState.affixes.has(6), true);
+  assert.deepEqual(avoidSynced, [avoidRow]);
+  assert.deepEqual(avoidRenders, ['list', 'preview']);
+
+  // Search only hides left rows; it never touches the added list or the preview.
+  const searchBody = extractBlockBody(js, HANDLER.search);
+  assert.doesNotMatch(searchBody, /renderMain|renderSelectedList|refreshPreview/);
+  const runSearch = new Function('state', 'main', 'event', searchBody);
+  const rows = [
+    { textContent: 'of Flames Area has patches of Ignited Ground', hidden: false },
+    { textContent: 'of Obstruction Monsters take reduced Extra Damage', hidden: false }
+  ];
+  const searchState = { affixSearch: '' };
+  const searchMain = {
+    querySelectorAll: (selector) => {
+      assert.equal(selector, '[data-affix-row]');
+      return rows;
+    }
+  };
+  runSearch(searchState, searchMain, { target: { value: 'flames' } });
+  assert.equal(searchState.affixSearch, 'flames');
+  assert.deepEqual(rows.map((row) => row.hidden), [false, true]);
+  runSearch(searchState, searchMain, { target: { value: '' } });
+  assert.deepEqual(rows.map((row) => row.hidden), [false, false]);
+});
+
+test('CSS splits the area into two columns with independent, matching scroll areas', () => {
+  const split = ruleBody('.rb-affix-split');
+  assert.match(split, /display:\s*grid/);
+  assert.match(split, /grid-template-columns:\s*minmax\(0,\s*1\.25fr\)\s+minmax\(250px,\s*\.75fr\)/);
+  assert.match(split, /gap:\s*10px/);
+  assert.match(split, /align-items:\s*start/);
+
+  const scroll = ruleBody('.rb-affix-list, .rb-selected-list');
+  assert.match(scroll, /max-height:\s*300px/);
+  assert.match(scroll, /overflow-y:\s*auto/);
+  assert.match(scroll, /overflow-x:\s*hidden/);
+
+  const rightPanel = ruleBody('.rb-affix-col-right');
+  assert.match(rightPanel, /border:/);
+  assert.match(rightPanel, /background:/);
+  assert.match(ruleBody('.rb-selected-head'), /justify-content:\s*space-between/);
+  assert.match(ruleBody('.rb-selected.is-want .rb-selected-badge'), /--brass-bright|--brass-line/);
+  assert.match(ruleBody('.rb-selected.is-avoid .rb-selected-badge'), /#e7a79f/);
+  assert.match(ruleBody('.rb-selected-remove'), /width:\s*24px/);
+  assert.match(ruleBody('.rb-selected-remove'), /height:\s*24px/);
+
+  // Keep rows from forcing horizontal scroll inside the narrower left column.
+  assert.match(ruleBody('.rb-affix'), /min-width:\s*0/);
+  assert.match(ruleBody('.rb-affix code'), /text-overflow:\s*ellipsis/);
+  assert.match(ruleBody('.rb-selected-copy'), /min-width:\s*0/);
+
+  // New labels stay readable (nothing below 10px).
+  for (const selector of [
+    '.rb-col-head h4, .rb-selected-title h4',
+    '.rb-clear-all',
+    '.rb-selected-badge',
+    '.rb-selected-copy strong',
+    '.rb-selected-copy code',
+    '.rb-selected-remove',
+    '.rb-selected-empty'
+  ]) {
+    const rule = ruleBody(selector);
+    const fontDeclarations = [...rule.matchAll(/(?:^|;)\s*font(?:-size)?\s*:\s*([^;]+)/g)].map((match) => match[1]);
+    assert.ok(fontDeclarations.length > 0, `${selector} should declare a font size`);
+    for (const declaration of fontDeclarations) {
+      for (const size of declaration.matchAll(/(\d+(?:\.\d+)?)px/g)) {
+        assert.ok(Number(size[1]) >= 10, `${selector} uses ${size[1]}px, below 10px`);
+      }
+    }
+  }
+
+  // Narrow windows stack the columns instead of squeezing them.
+  const mediaStart = css.indexOf('@media (max-width: 900px)');
+  assert.notEqual(mediaStart, -1, 'missing narrow-window media query');
+  const media = css.slice(mediaStart);
+  assert.match(media, /\.rb-affix-split\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(media, /\.rb-affix-list,\s*\.rb-selected-list\s*\{[^}]*max-height:\s*240px/);
+});

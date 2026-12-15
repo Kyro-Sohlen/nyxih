@@ -1,5 +1,94 @@
 # Changelog
 
+## 0.103.7 - 2026-12-15 - Services Beasts/PoE1 bosses, expandable Live Search popup, Regex Builder split
+
+### Services: PoE1 bosses + Bestiary Beasts in bulk exchange
+
+- **PoE1 boss additions** (`src/main/services/catalog.js`, Pinnacle & endgame
+  group): `The Black Barya (Saresh, of the Weeping Black)` (The Black Barya is
+  the encounter/area; Saresh is the boss) and `Zorath, Vile Assembled` (Abyss
+  pinnacle boss, matching the in-game boss bar). Labels fit the 80-char target.
+- **Why Beasts were missing:** the Services bulk picker is built from trade
+  static-data items that have icon images. GGG's PoE1 static data has a
+  `Beasts` group with 51 entries, none with an `image`, so `buildServicesMeta`
+  dropped all 51.
+- New `src/main/services/bulk-beasts.js`: all 51 `{ id, name }` from GGG's raw
+  `Beasts` group (snapshot `.tools/poe1-static-raw.json`), `BEAST_ICON =
+  './assets/beast.svg'`, `BEAST_GROUP`, `BEAST_KIND`, `isBeastBulkItem` and
+  `mergeBeastBulkItems(game, items)`. Merge appends missing beasts (deduped by
+  id and case-insensitive name) with group/kind/icon, sorts by name, keeps
+  existing items, and is a no-op for PoE2.
+- `buildServicesMeta` now uses `mergeBeastBulkItems(game, bulkItems)`; PoE1
+  exposes 635 icon items + 51 beasts = 686 bulk items.
+- New `src/renderer/assets/beast.svg` (64×64 transparent brass paw) used for
+  all beasts because GGG's static data has no per-beast art.
+- `services-window.js`: `beasts: 'Beasts'` bulk type (PoE1-only, resets to
+  currency on game switch); choosing Beasts filters the picker; searching
+  matches name/id/group and `beast`/`beasts` returns all 51; **Show Beasts (51)**
+  quick link; picking a beast auto-selects the Beasts type; selected copy
+  explains the generic Bestiary icon; count/placeholder include beasts (no
+  "with icons" wording); `data-item-kind`/`data-item-group` on cards.
+- Tests: `services-catalog.test.mjs` (boss labels, 51 exact entries, merge,
+  dedupe, PoE2); `services-ui.test.mjs` (asset, ranking, search, counts,
+  shortcut, auto type, type filter, game-switch reset).
+
+### Live Search minipanel: bigger, expandable, scroll-stable
+
+- `live-popup-data.js`: `STORE_MAX = 200`, `EXPANDED_MAX_ROWS = 10`, width
+  360 → 420, rows 28 → 36, chrome 36 → 44, footer 36; `popupHeight(count,
+  expanded)` and `canExpand(count)`.
+- `main.js`: keep up to 200 hits for the popup (`LIVE_POPUP_STORE_MAX`), track
+  `livePopupExpanded`, include `expanded` in the snapshot, resize with
+  `livePopupHeight(count, expanded)`, expose `setLivePopupExpanded`; reset
+  expanded on new watch/stopped/hide/popup-off.
+- IPC/preload: `nyxih:live-popup:set-expanded` / `livePopupSetExpanded`.
+- `live-popup.html/js/css`: chevron, footer with count / **Back to top** /
+  **Show less**; click compact panel to expand; compact 3 rows, expanded all
+  stored hits in a 10-row scroll area; larger type (name 13 px, price 12 px,
+  label 12 px), 26 px header buttons, 24 px row buttons, 15 px coins.
+- **Scroll stability:** new rows are inserted with `insertAdjacentHTML(
+  'afterbegin')`; first-visible-row + offset anchor is preserved when the list
+  is scrolled (and on full rebuild fallback); at top, newest stay at top;
+  status/sound updates with unchanged row IDs do not rebuild rows;
+  `overflow-anchor: none` prevents double adjustment; store cap falls back to
+  anchor rebuild.
+- Tests: `live-search.test.mjs` geometry/expanded heights/store cap + source
+  contract; startup smoke fields `livePopupExpandOk`,
+  `livePopupScrollStableOk`, `livePopupBackToTopOk` (12 fake hits, scrolled to
+  88 px, 13th prepended; anchor identity/offset preserved; Back to top; Show
+  less); screenshot `nyxih-live-popup-expanded.png`.
+
+### Regex Builder: modifiers split into Available + Added
+
+- `regex-builder-window.js`: `selectedAffixEntries`, `selectedAffixHtml`,
+  `selectedListHtml`, `renderSelectedList`; two-column `.rb-affix-split` with
+  `#rb-affix-list` (Available) and `#rb-selected-list` (Added) + `#rb-clear-all`;
+  wanted-first then avoided with badges/remove (`data-selected-affix`,
+  `data-selected-kind`, `data-remove-affix`); counts/clear disabled state in
+  `refreshPreview`; Want/Avoid/remove/Clear handlers update the Added column
+  and preview without re-rendering the main area or losing search focus.
+- Clear all clears only wanted + avoided maps for the current category and
+  syncs both columns; core/search/custom/name/preset untouched; `buildRegex`
+  unchanged. Selected items stay visible when left search/hide-T17 filters hide
+  them.
+- `regex-builder.css`: split grid `minmax(0,1.25fr) minmax(250px,.75fr)`, right
+  panel, badges/remove/Clear-all states, shared 300 px independent scrolls,
+  <=900 px stacked fallback, ellipsis/wrapping for the narrower left column.
+- Tests: new `test/regex-builder-ui.test.mjs` (8 tests, added to matrix);
+  startup smoke `regexSplitOk` / `regexClearOk`; screenshot
+  `nyxih-regex-builder-split.png`.
+
+### Counts / data note
+
+- Matrix 314/314; overlay input audit 103 checks.
+- Beasts names/ids came from one fetch of GGG's public PoE1 trade static data
+  (`/api/trade/data/static`, saved locally in `.tools/poe1-static-raw.json`);
+  no live trade searches were sent.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.6 - 2026-12-15 - N lens reacts on the first click after alt-tab
 
 ### Root cause
@@ -3470,4 +3559,3 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-

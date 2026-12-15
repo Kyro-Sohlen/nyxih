@@ -9,7 +9,7 @@ body {
 
 .live-popup-body {
   color: #e8e1d2;
-  font: 11px/1.2 "Segoe UI", "Inter", system-ui, sans-serif;
+  font: 12px/1.25 "Segoe UI", "Inter", system-ui, sans-serif;
   user-select: none;
   -webkit-user-select: none;
   cursor: default;
@@ -17,11 +17,13 @@ body {
 
 .live-popup {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: 5px 6px;
+  padding: 6px 7px;
   border: 1px solid rgba(143, 220, 201, 0.28);
-  border-radius: 8px;
+  border-radius: 9px;
   background:
     linear-gradient(180deg, rgba(22, 28, 34, 0.97), rgba(9, 12, 16, 0.97));
   box-shadow:
@@ -39,10 +41,11 @@ body {
 
 .lp-head {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   box-sizing: border-box;
-  height: 24px;
+  height: 30px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   min-width: 0;
 }
@@ -51,8 +54,8 @@ body {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 14px;
-  height: 24px;
+  width: 16px;
+  height: 30px;
   color: #6f7a80;
   cursor: grab;
   touch-action: none;
@@ -63,15 +66,15 @@ body {
 }
 
 .lp-drag svg {
-  width: 9px;
-  height: 13px;
+  width: 10px;
+  height: 14px;
   fill: currentColor;
 }
 
 .lp-dot {
   flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   margin: 0 1px 0 0;
   border-radius: 50%;
   background: #7fe3c8;
@@ -109,7 +112,7 @@ body {
   min-width: 0;
   overflow: hidden;
   color: #d8e8e2;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-overflow: ellipsis;
@@ -127,24 +130,24 @@ body {
   place-items: center;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 5px;
   background: transparent;
   color: #b7c2c4;
-  font: 600 10px/1 "Segoe UI", system-ui, sans-serif;
+  font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
 }
 
 .lp-icon {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
 }
 
 .lp-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -165,8 +168,8 @@ body {
 }
 
 .lp-text-btn {
-  height: 21px;
-  padding: 0 5px;
+  height: 25px;
+  padding: 0 7px;
   color: #b6eddd;
   border-color: rgba(127, 227, 200, 0.22);
   background: rgba(80, 180, 160, 0.1);
@@ -187,18 +190,65 @@ body {
   color: #ffd2c2;
 }
 
+.lp-expand[hidden],
+.lp-foot[hidden] {
+  display: none !important;
+}
+
+.lp-expand svg {
+  transition: transform 0.12s ease;
+}
+
+.live-popup.is-expanded .lp-expand svg {
+  transform: rotate(180deg);
+}
+
+.live-popup.is-expandable:not(.is-expanded) .lp-rows {
+  cursor: pointer;
+}
+
 .lp-rows {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  overflow-anchor: none;
+  position: relative;
+}
+
+.live-popup.is-expanded .lp-rows {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(143, 220, 201, 0.36) transparent;
+}
+
+.live-popup.is-expanded .lp-rows::-webkit-scrollbar {
+  width: 8px;
+}
+
+.live-popup.is-expanded .lp-rows::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.live-popup.is-expanded .lp-rows::-webkit-scrollbar-thumb {
+  background: rgba(143, 220, 201, 0.32);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
 }
 
 .lp-row {
   display: flex;
+  flex: 0 0 36px;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   box-sizing: border-box;
-  height: 28px;
+  height: 36px;
   min-width: 0;
+  padding: 0 2px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -215,7 +265,7 @@ body {
   min-width: 0;
   overflow: hidden;
   color: #f2ead8;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -225,32 +275,32 @@ body {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  max-width: 86px;
+  gap: 3px;
+  max-width: 108px;
   overflow: hidden;
   color: #e8cf98;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .lp-coin {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
   flex: 0 0 auto;
 }
 
 .lp-open {
   flex: 0 0 auto;
-  height: 21px;
-  padding: 0 6px;
+  height: 24px;
+  padding: 0 7px;
   border: 1px solid rgba(143, 220, 201, 0.34);
-  border-radius: 4px;
+  border-radius: 5px;
   background: rgba(80, 180, 160, 0.13);
   color: #bdf4e5;
-  font: 600 9.5px/1 "Segoe UI", system-ui, sans-serif;
+  font: 600 10.5px/1 "Segoe UI", system-ui, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -268,12 +318,61 @@ body {
 .lp-empty {
   justify-content: center;
   color: #8c9899;
-  font-size: 10.5px;
+  font-size: 12px;
   font-style: italic;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.lp-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 32px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lp-foot-count {
+  color: #9fb0b2;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-foot-btn {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid rgba(143, 220, 201, 0.28);
+  border-radius: 5px;
+  background: rgba(80, 180, 160, 0.1);
+  color: #c7f3e7;
+  font: 600 11px/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.lp-foot-btn:hover {
+  color: #f2fffb;
+  border-color: rgba(143, 220, 201, 0.62);
+  background: rgba(80, 180, 160, 0.22);
+}
+
+.lp-foot-btn#lp-backtop {
+  border-color: rgba(232, 207, 152, 0.38);
+  background: rgba(232, 207, 152, 0.08);
+  color: #f0dfb7;
+}
+
+.lp-foot-btn#lp-backtop:hover {
+  border-color: rgba(232, 207, 152, 0.7);
+  background: rgba(232, 207, 152, 0.16);
+  color: #fff3d8;
 }
 
 @keyframes lp-pulse {

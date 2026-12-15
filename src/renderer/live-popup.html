@@ -23,6 +23,9 @@
         <span class="lp-dot" id="lp-dot" aria-hidden="true"></span>
         <span class="lp-label" id="lp-label">Live</span>
         <span class="lp-spacer"></span>
+        <button class="lp-icon lp-expand" id="lp-expand" type="button" title="Show all hits" aria-label="Show all hits" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
         <button class="lp-icon" id="lp-sound" type="button" title="Sound on" aria-label="Toggle sound" aria-pressed="true">
           <svg class="lp-sound-on" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 9v6h4l5 4V5L8 9H4z" />
@@ -42,6 +45,12 @@
         </button>
       </header>
       <div class="lp-rows" id="lp-rows" role="list"></div>
+      <div class="lp-foot" id="lp-foot" hidden>
+        <span class="lp-foot-count" id="lp-count"></span>
+        <span class="lp-spacer"></span>
+        <button class="lp-foot-btn" id="lp-backtop" type="button" title="Scroll back to the newest hits">Back to top</button>
+        <button class="lp-foot-btn" id="lp-collapse" type="button" title="Collapse the hit list">Show less</button>
+      </div>
     </div>
     <script src="./js/live-popup.js"></script>
   </body>

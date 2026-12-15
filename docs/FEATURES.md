@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.103.6 (2026-12-15)
+**Status:** current as of 0.103.7 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -75,14 +75,19 @@
 - **Live Search** for both games: press **Live** to watch the current search.
   New listings arrive with a NEW badge pinned at the top, and a compact overlay
   popup appears at the top of the primary screen (default
-  ~69% across, 8 px down, draggable and remembered). It stays as small as
-  possible: latest **3** listings, newest first, each **item name — price —
-  Open in trade**, 360 px wide and 64–120 px tall. The header has sound on/off,
-  **Trade**, Stop and Hide; the Trade Search live bar has **Sound** and
-  **Pop-up** toggles (both remembered). Hiding the popup keeps live running;
+  ~69% across, 8 px down, draggable and remembered). It keeps the latest
+  **200** hits for the watch and shows the newest **3** compactly (420 px wide,
+  80–152 px tall), each **item name — price — Open in trade**. Click the compact
+  panel or its chevron to expand into a scrollable list of every stored hit (up
+  to 10 visible, 440 px max) with **Back to top** and **Show less**; new hits
+  arriving while scrolled are inserted above without moving the row being read
+  (0.103.7). Text, icons and buttons were enlarged. The header has sound on/off,
+  **Trade**, expand/collapse, Stop and Hide; the Trade Search live bar has
+  **Sound** and **Pop-up** toggles (both remembered). Hiding the popup keeps live running;
   closing Trade Search leaves live and the popup alive. **Open in trade** opens
   Trade Search on that listing and highlights it. The live bar shows connection
-  state, league and new-hit count with Stop / Retry live / Log in.
+  state, league and new-hit count with Stop / Retry live / Log in. See
+  [LIVE-SEARCH-POPUP.md](LIVE-SEARCH-POPUP.md).
   PoE2 uses the new `pathofexile2.com` site session (one-time Login); PoE1 uses
   the existing pathofexile.com session. One live search runs at a time (hard cap
   of two), auth/rate-limit failures stop instead of looping, and starting a new
@@ -164,6 +169,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     via Client.txt; AFK/return comes from the game's own Client.txt lines; bulk
     items and prices show real item/currency icons from the cached trade
     catalog, with a searchable icon picker.
+  - **0.103.7:** PoE1 boss dropdown adds **The Black Barya (Saresh, of the
+    Weeping Black)** and **Zorath, Vile Assembled**. PoE1 bulk exchange now
+    includes all **51 Bestiary Beasts** from GGG's trade static data: a
+    **Beasts** bulk type (PoE1 only), a `Beast` search that returns all 51, a
+    **Show Beasts (51)** shortcut, a shared Bestiary icon, and automatic
+    Beasts type when one is picked. See [SERVICES-BEASTS-BOSSES.md](SERVICES-BEASTS-BOSSES.md).
   - Preview sellers, listings and requests are still sample data with no
     backend, game input or payments. See
     [docs/SERVICES-UI.md](SERVICES-UI.md) and
@@ -193,6 +204,12 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 - **Notes:** free-form notes in the companion; autosaves.
 - **Regex:** reusable regex snippets.
+- **Regex Builder (0.103.7):** the long Modifiers area is split horizontally
+  into **Available** (left, searchable Want/Avoid list) and **Added** (right,
+  wanted first then avoided, each with a badge and remove button) with
+  **Clear all**. Search/filter only affects the left list; selected modifiers
+  stay visible on the right. Columns scroll independently and stack below
+  900 px. See [REGEX-BUILDER-SPLIT.md](REGEX-BUILDER-SPLIT.md).
 - Default folder: `Documents\Nyxih\Notes` and `Documents\Nyxih\Regex`.
 - Library root is configurable in Settings.
 - Legacy `%APPDATA%\Nyxih` notes/regex are copied into the new default without deleting originals.

@@ -99,6 +99,72 @@ check(
   'a click on Chrome covering the lens must not toggle Nyxih; non-lens, null and helper-failure results must be rejected'
 );
 check(
+  'Live Search minipanel expands into a scrollable hit list without losing the reading position',
+  read('src/main/live-popup-data.js').includes('const STORE_MAX = 200;') &&
+    read('src/main/live-popup-data.js').includes('const EXPANDED_MAX_ROWS = 10;') &&
+    read('src/main/live-popup-data.js').includes('function popupHeight(rowCount, expanded = false)') &&
+    read('src/main/live-popup-data.js').includes('function canExpand(rowCount)') &&
+    main.includes('STORE_MAX: LIVE_POPUP_STORE_MAX') &&
+    main.includes('livePopupHeight(livePopupRecent.length, livePopupExpanded)') &&
+    main.includes('expanded: livePopupExpanded') &&
+    main.includes('function setLivePopupExpanded') &&
+    read('src/main/ipc.js').includes('nyxih:live-popup:set-expanded') &&
+    read('src/preload/preload.js').includes('livePopupSetExpanded') &&
+    read('src/renderer/live-popup.html').includes('id="lp-expand"') &&
+    read('src/renderer/live-popup.html').includes('id="lp-foot"') &&
+    read('src/renderer/live-popup.html').includes('id="lp-backtop"') &&
+    read('src/renderer/live-popup.html').includes('id="lp-collapse"') &&
+    read('src/renderer/js/live-popup.js').includes('function captureScrollAnchor()') &&
+    read('src/renderer/js/live-popup.js').includes("insertAdjacentHTML('afterbegin', newHtml)") &&
+    read('src/renderer/js/live-popup.js').includes('rowsEl.scrollTop = 0') &&
+    read('src/renderer/js/live-popup.js').includes('function canExpand()') &&
+    read('src/renderer/styles/live-popup.css').includes('overflow-anchor: none') &&
+    read('src/renderer/styles/live-popup.css').includes('overflow-y: auto') &&
+    read('src/renderer/styles/live-popup.css').includes('height: 36px') &&
+    read('test/live-search.test.mjs').includes('the Live Search popup expands into a scrollable list without jumping while new hits arrive') &&
+    main.includes('livePopupScrollStableOk') &&
+    main.includes('livePopupBackToTopOk') &&
+    read('docs/LIVE-SEARCH-POPUP.md').includes('No scroll jump while new hits arrive'),
+  'the compact popup must expand to every stored hit, keep scroll anchored on new hits, and offer Back to top'
+);
+check(
+  'Regex Builder modifiers split into available + added columns with remove and Clear all',
+  read('src/renderer/js/regex-builder-window.js').includes('function selectedAffixEntries()') &&
+    read('src/renderer/js/regex-builder-window.js').includes('rb-affix-split') &&
+    read('src/renderer/js/regex-builder-window.js').includes('id="rb-selected-list"') &&
+    read('src/renderer/js/regex-builder-window.js').includes('id="rb-clear-all"') &&
+    read('src/renderer/js/regex-builder-window.js').includes('data-remove-affix') &&
+    read('src/renderer/js/regex-builder-window.js').includes('state.affixes.clear();') &&
+    read('src/renderer/js/regex-builder-window.js').includes('state.avoid.clear();') &&
+    read('src/renderer/js/regex-builder-window.js').includes('renderSelectedList();') &&
+    read('src/renderer/styles/regex-builder.css').includes('grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr)') &&
+    read('src/renderer/styles/regex-builder.css').includes('@media (max-width: 900px)') &&
+    read('test/regex-builder-ui.test.mjs').includes('Clear all clears wanted and avoided maps only, then syncs both columns') &&
+    main.includes('regexSplitOk') &&
+    main.includes('regexClearOk') &&
+    read('docs/REGEX-BUILDER-SPLIT.md').includes('Clear all'),
+  'long regex modifier lists need the available list on the left, added items on the right, and a working Clear all'
+);
+check(
+  'Services PoE1 bosses and all 51 Bestiary Beasts are selectable in bulk exchange',
+  read('src/main/services/catalog.js').includes("'The Black Barya (Saresh, of the Weeping Black)'") &&
+    read('src/main/services/catalog.js').includes("'Zorath, Vile Assembled'") &&
+    read('src/main/services/bulk-beasts.js').includes('const POE1_BEAST_BULK_ITEMS = [') &&
+    read('src/main/services/bulk-beasts.js').includes('function mergeBeastBulkItems') &&
+    read('src/renderer/js/services-window.js').includes("beasts: 'Beasts'") &&
+    read('src/renderer/js/services-window.js').includes('bulk-show-beasts') &&
+    read('src/renderer/js/services-window.js').includes("bulkType === 'beasts'") &&
+    main.includes("const { mergeBeastBulkItems } = require('./services/bulk-beasts')") &&
+    main.includes('meta.bulkItems[game] = mergeBeastBulkItems(game, bulkItems)') &&
+    read('src/renderer/assets/beast.svg').includes('beast-brass') &&
+    main.includes('servicesBeastsOk') &&
+    main.includes('servicesPoe1BossesOk') &&
+    read('test/services-catalog.test.mjs').includes('The Black Barya') &&
+    read('test/services-ui.test.mjs').includes('Show Beasts shortcut filters the open bulk picker to all Bestiary beasts') &&
+    read('docs/SERVICES-BEASTS-BOSSES.md').includes('Beasts'),
+  'The Black Barya/Zorath must be in the PoE1 boss list, and every Beasts type must be pickable for bulk exchange'
+);
+check(
   'live search uses verified PoE1/new PoE2 endpoints, caps watchers and always closes sockets',
   read('src/main/trade/live-protocol.js').includes("wss://pathofexile2.com/api/trade/live") &&
     read('src/main/trade/live-protocol.js').includes('maxWatches: 2') &&

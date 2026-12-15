@@ -86,7 +86,11 @@ const {
   ICON_SIZE,
   livePopupHeight
 } = require('./window');
-const { MAX_ROWS: LIVE_POPUP_MAX_ROWS, pickLatestHits, popupRow } = require('./live-popup-data');
+const {
+  STORE_MAX: LIVE_POPUP_STORE_MAX,
+  pickLatestHits,
+  popupRow
+} = require('./live-popup-data');
 const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
@@ -103,6 +107,7 @@ const {
   CURRENCY_DEFS,
   currencyId
 } = require('./services/catalog');
+const { mergeBeastBulkItems } = require('./services/bulk-beasts');
 const { loadStaticData, loadCurrencyIcons } = require('./trade/items-data');
 
 const SMOKE = process.argv.includes('--smoke');
@@ -171,6 +176,7 @@ let livePopupWatch = null;
 let livePopupRecent = [];
 let livePopupDrag = null;
 let livePopupShowPending = false;
+let livePopupExpanded = false;
 let marketWindow = null;
 let servicesWindow = null;
 let servicesLogBridge = null;
@@ -188,6 +194,7 @@ let regexPaletteWindow = null;
 
 let nativeGameOwnerHwnd = '';
 let nativeOwnershipTimer = null;
+let nativeOwnershipPaused = false;
 let overlayHostEnabled = false;
 const nativeOwnerWarnings = new Set();
 let keeperWindow = null;
@@ -206,6 +213,7 @@ function windowHwndString(win) {
  * them, and minimizing the game hides them with their owner. No global topmost.
  */
 function applyNativeGameOwnership() {
+  if (nativeOwnershipPaused) return;
   for (const win of BrowserWindow.getAllWindows()) {
     if (!win.__nyxihGameWindow || win.isDestroyed()) continue;
     if (win === tradeLoginWindow) continue;
@@ -2267,6 +2275,7 @@ function livePopupSnapshot() {
   return {
     watch: livePopupWatch ? { ...livePopupWatch } : null,
     recent: livePopupRecent.map(popupRow),
+    expanded: livePopupExpanded,
     settings: getLiveSettings()
   };
 }
@@ -2291,6 +2300,7 @@ function ensureLivePopupWindow() {
     livePopupWindow = null;
     livePopupShowPending = false;
     livePopupDrag = null;
+    livePopupExpanded = false;
   });
   return livePopupWindow;
 }
@@ -2299,7 +2309,10 @@ function resizeLivePopup() {
   if (!livePopupWindow || livePopupWindow.isDestroyed()) return;
   const bounds = livePopupWindow.getBounds();
   const display = screen.getDisplayNearestPoint({ x: bounds.x + 10, y: bounds.y + 10 });
-  const height = Math.min(livePopupHeight(livePopupRecent.length), display.workArea.height);
+  const height = Math.min(
+    livePopupHeight(livePopupRecent.length, livePopupExpanded),
+    display.workArea.height
+  );
   const x = Math.max(display.workArea.x, Math.min(bounds.x, display.workArea.x + display.workArea.width - bounds.width));
   const y = Math.max(display.workArea.y, Math.min(bounds.y, display.workArea.y + display.workArea.height - height));
   if (bounds.height !== height || bounds.x !== x || bounds.y !== y) {
@@ -2348,22 +2361,44 @@ function setLiveSetting(key, value) {
   broadcastLiveSettings(next);
   if (key === 'popup') {
     if (next.popup) showLivePopup();
-    else hideLivePopup();
+    else {
+      livePopupExpanded = false;
+      hideLivePopup();
+    }
   }
   sendLivePopupState();
   return next;
 }
 
+function setLivePopupExpanded(value) {
+  livePopupExpanded = Boolean(value);
+  if (livePopupWindow && !livePopupWindow.isDestroyed()) resizeLivePopup();
+  sendLivePopupState();
+  return { expanded: livePopupExpanded };
+}
+
 function sendLiveEvent(payload) {
   if (!payload) return;
   const watch = payload.watch || null;
+  let watchChanged = false;
   if (watch) {
-    if (watch.id !== livePopupWatch?.id) livePopupRecent = [];
+    if (watch.id !== livePopupWatch?.id) {
+      livePopupRecent = [];
+      livePopupExpanded = false;
+      watchChanged = true;
+    }
     if (payload.type === 'listings') {
-      livePopupRecent = pickLatestHits(livePopupRecent, payload.listings || [], LIVE_POPUP_MAX_ROWS);
+      livePopupRecent = pickLatestHits(
+        livePopupRecent,
+        payload.listings || [],
+        LIVE_POPUP_STORE_MAX
+      );
     }
     livePopupWatch = watch;
-    if (watch.status === 'stopped') livePopupRecent = [];
+    if (watch.status === 'stopped') {
+      livePopupRecent = [];
+      livePopupExpanded = false;
+    }
   }
   if (searchWindow && !searchWindow.isDestroyed()) {
     try {
@@ -2378,7 +2413,7 @@ function sendLiveEvent(payload) {
     sendLivePopupState();
     return;
   }
-  if (payload.type === 'listings') resizeLivePopup();
+  if (payload.type === 'listings' || watchChanged) resizeLivePopup();
   if (getLiveSettings().popup) showLivePopup();
   else hideLivePopup();
   sendLivePopupState();
@@ -2537,7 +2572,7 @@ async function buildServicesMeta() {
         if (icon) bulkItems.push({ id, name, icon });
       }
       bulkItems.sort((a, b) => a.name.localeCompare(b.name));
-      meta.bulkItems[game] = bulkItems;
+      meta.bulkItems[game] = mergeBeastBulkItems(game, bulkItems);
     } catch {
       /* missing cache/network leaves text-only fallbacks */
     }
@@ -3619,6 +3654,7 @@ async function start() {
     tradeSearchLiveSetSetting: (payload = {}) => setLiveSetting(payload.key, payload.value),
     livePopupState: () => livePopupSnapshot(),
     livePopupSetSetting: (key, value) => setLiveSetting(key, value),
+    livePopupSetExpanded: (value) => setLivePopupExpanded(value),
     livePopupOpenTrade: async () => {
       await openSearchWindow();
       return { ok: true };
@@ -4048,11 +4084,18 @@ async function runSmoke() {
   let servicesTitleRequiredOk = false;
   let servicesPriceTypingOk = false;
   let servicesBulkIconsOk = false;
+  let servicesBeastsOk = false;
+  let servicesPoe1BossesOk = false;
   let servicesEditSpotsOk = false;
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
+  let livePopupExpandOk = false;
+  let livePopupScrollStableOk = false;
+  let livePopupBackToTopOk = false;
+  let regexSplitOk = false;
+  let regexClearOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4441,6 +4484,7 @@ async function runSmoke() {
     // N lens after alt-tab: GameWatch polls focus, so its cached gameFocused can
     // still be false when the lens is already clickable. The press must be
     // verified against the real window under the cursor and open the Companion.
+    nativeOwnershipPaused = true;
     closePrice();
     hideCompanion();
     await wait(300);
@@ -4474,6 +4518,7 @@ async function runSmoke() {
     hideCompanion();
     await wait(250);
     iconWindow.setAlwaysOnTop(lensWasTopmost);
+    nativeOwnershipPaused = false;
     startNativeOwnershipWatch();
 
     // Opening the panel while click-through is on must hand the mouse back, or the
@@ -4932,6 +4977,8 @@ async function runSmoke() {
         text.includes('3rd & 4th points') &&
         text.includes('Trial of Chaos');
     })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"carries\"]')?.click()");
+    await wait(400);
     await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"boss\"]')?.click()");
     await wait(280);
     servicesPostOk = await servicesWindow.webContents.executeJavaScript(`(() => {
@@ -5033,6 +5080,85 @@ async function runSmoke() {
     await capture(servicesWindow, 'services-post-bulk');
     servicesBulkIconsOk = Boolean(bulkListOk && bulkSearchOk && bulkPickOk);
 
+    // PoE1 bulk exchange: all 51 Bestiary beasts are reachable via the quick
+    // link / search, use the generic beast icon, and picking one selects the
+    // Beasts bulk type. PoE1 bosses include The Black Barya and Zorath.
+    await servicesWindow.webContents.executeJavaScript(`(() => {
+      const game = document.getElementById('post-game');
+      if (!game) return false;
+      game.value = 'poe1';
+      game.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    await wait(450);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"toggle-bulk-picker\"]')?.click()");
+    await wait(500);
+    const beastsShortcutOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const shortcut = document.querySelector('[data-action="bulk-show-beasts"]');
+      return !!shortcut && shortcut.textContent.includes('Show Beasts (51)');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"bulk-show-beasts\"]')?.click()");
+    await wait(600);
+    const beastsAllOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const items = [...document.querySelectorAll('.svc-bulk-item')];
+      const loaded = items
+        .map((item) => item.querySelector('img'))
+        .filter((img) => img && img.complete && img.naturalWidth > 0).length;
+      const search = document.getElementById('post-bulk-search');
+      const counts = document.getElementById('post-bulk-count')?.textContent || '';
+      return {
+        items: items.length,
+        beasts: items.filter((item) => item.dataset.itemKind === 'beast' && item.dataset.itemGroup === 'Beasts').length,
+        loaded,
+        search: search?.value || '',
+        counts,
+        allGeneric: items.length > 0 && items.every((item) => (item.querySelector('img')?.getAttribute('src') || '') === './assets/beast.svg')
+      };
+    })()`);
+    await capture(servicesWindow, 'services-bulk-beasts');
+    await servicesWindow.webContents.executeJavaScript("(() => { const item = [...document.querySelectorAll('.svc-bulk-item')].find((entry) => entry.textContent.includes('Black Mórrigan')); item?.click(); })()");
+    await wait(550);
+    const beastsPickOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const selected = document.querySelector('.svc-bulk-selected');
+      const type = document.getElementById('post-bulkType');
+      const card = document.querySelector('.svc-preview-pane .svc-card');
+      const icon = document.querySelector('.svc-bulk-selected img');
+      return {
+        selected: selected?.textContent || '',
+        type: type?.value || '',
+        card: card?.textContent || '',
+        icon: icon?.getAttribute('src') || ''
+      };
+    })()`);
+    servicesBeastsOk = Boolean(
+      beastsShortcutOk &&
+        beastsAllOk.items === 51 &&
+        beastsAllOk.beasts === 51 &&
+        beastsAllOk.loaded >= 4 &&
+        beastsAllOk.search === 'beasts' &&
+        beastsAllOk.counts.includes('51 of 51 shown') &&
+        beastsAllOk.counts.includes('51 beasts') &&
+        beastsAllOk.allGeneric &&
+        beastsPickOk.selected.includes('Black Mórrigan') &&
+        beastsPickOk.selected.includes('Bestiary beast') &&
+        beastsPickOk.type === 'beasts' &&
+        beastsPickOk.card.includes('Black Mórrigan') &&
+        beastsPickOk.icon === './assets/beast.svg'
+    );
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"carries\"]')?.click()");
+    await wait(400);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"boss\"]')?.click()");
+    await wait(350);
+    const poe1BossOptions = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const select = document.getElementById('post-target');
+      const text = select ? [...select.options].map((option) => option.textContent).join('|') : '';
+      return {
+        barya: text.includes('The Black Barya (Saresh, of the Weeping Black)'),
+        zorath: text.includes('Zorath, Vile Assembled')
+      };
+    })()`);
+    servicesPoe1BossesOk = Boolean(poe1BossOptions.barya && poe1BossOptions.zorath);
+
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"board\"]')?.click()");
     await wait(350);
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-report-btn')?.click()");
@@ -5089,12 +5215,245 @@ async function runSmoke() {
       "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.rb-top'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
     await capture(regexBuilderWindow, 'regex-builder-brand');
+    const regexSplitState = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      const split = document.querySelector('.rb-affix-split');
+      const cols = split ? [...split.children].map((el) => el.getBoundingClientRect().width) : [];
+      const wants = document.querySelectorAll('#rb-affix-list [data-affix]');
+      const avoids = document.querySelectorAll('#rb-affix-list [data-avoid]');
+      wants[0]?.click();
+      avoids[1]?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      return {
+        display: split ? getComputedStyle(split).display : '',
+        columns: cols,
+        viewportWidth: innerWidth,
+        selected: selected.length,
+        wanted: selected.filter((el) => el.dataset.selectedKind === 'want').length,
+        avoided: selected.filter((el) => el.dataset.selectedKind === 'avoid').length,
+        countText: document.getElementById('rb-affix-count')?.textContent || '',
+        clearDisabled: Boolean(document.getElementById('rb-clear-all')?.disabled),
+        leftWanted: document.querySelectorAll('#rb-affix-list .rb-affix.is-on').length,
+        leftAvoided: document.querySelectorAll('#rb-affix-list .rb-affix.is-avoid').length,
+        canRemove: Boolean(document.querySelector('#rb-selected-list [data-remove-affix]')),
+        preview: document.getElementById('rb-preview')?.textContent || ''
+      };
+    })()`);
+    await wait(200);
+    await regexBuilderWindow.webContents.executeJavaScript(
+      "document.querySelector('.rb-affix-split')?.scrollIntoView({ block: 'start' }); true"
+    );
+    await wait(250);
+    await capture(regexBuilderWindow, 'regex-builder-split');
+    const regexAfterRemove = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      document.querySelector('#rb-selected-list [data-selected-kind="want"] [data-remove-affix]')?.click();
+      const selected = [...document.querySelectorAll('#rb-selected-list [data-selected-affix]')];
+      return {
+        selected: selected.length,
+        avoided: selected.filter((el) => el.dataset.selectedKind === 'avoid').length,
+        leftWanted: document.querySelectorAll('#rb-affix-list .rb-affix.is-on').length,
+        countText: document.getElementById('rb-affix-count')?.textContent || ''
+      };
+    })()`);
+    const regexAfterClear = await regexBuilderWindow.webContents.executeJavaScript(`(() => {
+      document.getElementById('rb-clear-all')?.click();
+      return {
+        selected: document.querySelectorAll('#rb-selected-list [data-selected-affix]').length,
+        leftActive: document.querySelectorAll('#rb-affix-list .rb-affix.is-on, #rb-affix-list .rb-affix.is-avoid').length,
+        countText: document.getElementById('rb-affix-count')?.textContent || '',
+        clearDisabled: Boolean(document.getElementById('rb-clear-all')?.disabled),
+        emptyText: document.querySelector('#rb-selected-list .rb-selected-empty')?.textContent || '',
+        preview: document.getElementById('rb-preview')?.textContent || ''
+      };
+    })()`);
+    regexSplitOk = Boolean(
+      regexSplitState.display === 'grid' &&
+        regexSplitState.columns.length === 2 &&
+        regexSplitState.columns[0] > 180 &&
+        regexSplitState.columns[1] > 180 &&
+        (regexSplitState.viewportWidth < 900 || regexSplitState.columns[0] > regexSplitState.columns[1]) &&
+        regexSplitState.selected === 2 &&
+        regexSplitState.wanted === 1 &&
+        regexSplitState.avoided === 1 &&
+        regexSplitState.countText.includes('1 wanted') &&
+        regexSplitState.countText.includes('1 avoided') &&
+        regexSplitState.clearDisabled === false &&
+        regexSplitState.leftWanted === 1 &&
+        regexSplitState.leftAvoided === 1 &&
+        regexSplitState.canRemove
+    );
+    regexClearOk = Boolean(
+      regexAfterRemove.selected === 1 &&
+        regexAfterRemove.avoided === 1 &&
+        regexAfterRemove.leftWanted === 0 &&
+        regexAfterRemove.countText.includes('0 wanted') &&
+        regexAfterRemove.countText.includes('1 avoided') &&
+        regexAfterClear.selected === 0 &&
+        regexAfterClear.leftActive === 0 &&
+        regexAfterClear.countText.includes('0 wanted') &&
+        regexAfterClear.countText.includes('0 avoided') &&
+        regexAfterClear.clearDisabled === true &&
+        regexAfterClear.emptyText &&
+        regexAfterClear.preview !== regexSplitState.preview
+    );
     closeRegexBuilderWindow();
     await wait(250);
     brandLogosOk = Boolean(noteLogoOk && searchLogoOk && marketLogoOk && regexLogoOk);
     dividerOk = Boolean(
       companionRuleOk && noteRuleOk && searchRuleOk && marketRuleOk && regexRuleOk && compareRuleOk
     );
+
+    // Live Search minipanel: compact 3 rows → click to expand → all stored hits
+    // in a scrollable list; a new hit inserted above while scrolled must keep
+    // the reading position; Back to top / Show less finish the flow.
+    const smokeLiveBase = Array.from({ length: 12 }, (_, index) => ({
+      id: `smoke-live-${String(index + 1).padStart(2, '0')}`,
+      name: `Smoke Hit ${String(index + 1).padStart(2, '0')}`,
+      typeLine: index % 2 ? 'Expert Vaal Regalia' : 'Two-Toned Boots',
+      price: { amount: index + 1, currency: index % 3 === 0 ? 'divine' : 'chaos' }
+    }));
+    livePopupRecent = smokeLiveBase;
+    livePopupWatch = {
+      id: 'smoke-live-watch',
+      game: 'poe2',
+      league: 'Standard',
+      searchId: 'smoke',
+      label: 'Smoke live',
+      status: 'searching',
+      message: ''
+    };
+    livePopupExpanded = false;
+    const liveSmokeWin = ensureLivePopupWindow();
+    if (liveSmokeWin.webContents.isLoadingMainFrame?.()) {
+      await new Promise((resolve) => liveSmokeWin.webContents.once('did-finish-load', resolve));
+    }
+    resizeLivePopup();
+    sendLivePopupState();
+    await showNativeGameWindow(liveSmokeWin);
+    await wait(700);
+    const compactLive = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('[data-row-id]')];
+      const expand = document.getElementById('lp-expand');
+      return {
+        rows: rows.length,
+        first: rows[0]?.dataset.rowId || '',
+        expandHidden: Boolean(expand?.hidden),
+        footHidden: Boolean(document.getElementById('lp-foot')?.hidden),
+        height: innerHeight
+      };
+    })()`);
+    await liveSmokeWin.webContents.executeJavaScript("document.querySelector('.live-popup').click(); true");
+    await wait(650);
+    const expandedLive = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('[data-row-id]')];
+      const list = document.getElementById('lp-rows');
+      const foot = document.getElementById('lp-foot');
+      const backtop = document.getElementById('lp-backtop');
+      return {
+        rows: rows.length,
+        first: rows[0]?.dataset.rowId || '',
+        footHidden: Boolean(foot?.hidden),
+        expandExpanded: document.getElementById('lp-expand')?.getAttribute('aria-expanded'),
+        overflowY: getComputedStyle(list).overflowY,
+        scrollable: list.scrollHeight > list.clientHeight + 2,
+        count: document.getElementById('lp-count')?.textContent || '',
+        backtopText: backtop?.textContent.trim() || '',
+        height: innerHeight
+      };
+    })()`);
+    livePopupExpandOk = Boolean(
+      compactLive.rows === 3 &&
+        compactLive.expandHidden === false &&
+        compactLive.footHidden === true &&
+        compactLive.height === livePopupHeight(12, false) &&
+        expandedLive.rows === 12 &&
+        expandedLive.footHidden === false &&
+        expandedLive.expandExpanded === 'true' &&
+        expandedLive.overflowY === 'auto' &&
+        expandedLive.scrollable &&
+        expandedLive.count.includes('12 hits') &&
+        expandedLive.backtopText === 'Back to top' &&
+        expandedLive.height === livePopupHeight(12, true)
+    );
+    await capture(liveSmokeWin, 'live-popup-expanded');
+    const scrollBefore = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const list = document.getElementById('lp-rows');
+      const rows = [...document.querySelectorAll('[data-row-id]')];
+      list.scrollTop = 88;
+      const rect = list.getBoundingClientRect();
+      const first = rows.find((row) => row.getBoundingClientRect().bottom > rect.top + 1);
+      return {
+        anchor: first?.dataset.rowId || '',
+        offset: first ? first.getBoundingClientRect().top - rect.top : 0,
+        scrollTop: list.scrollTop
+      };
+    })()`);
+    const newLiveHit = {
+      id: 'smoke-live-new',
+      name: 'Smoke Hit NEW',
+      typeLine: 'Two-Toned Boots',
+      price: { amount: 7, currency: 'divine' }
+    };
+    livePopupRecent = pickLatestHits(livePopupRecent, [newLiveHit], LIVE_POPUP_STORE_MAX);
+    resizeLivePopup();
+    sendLivePopupState();
+    await wait(500);
+    const scrollAfter = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const list = document.getElementById('lp-rows');
+      const rows = [...document.querySelectorAll('[data-row-id]')];
+      const rect = list.getBoundingClientRect();
+      const first = rows.find((row) => row.getBoundingClientRect().bottom > rect.top + 1);
+      return {
+        rows: rows.length,
+        firstRow: rows[0]?.dataset.rowId || '',
+        anchor: first?.dataset.rowId || '',
+        offset: first ? first.getBoundingClientRect().top - rect.top : 0,
+        scrollTop: list.scrollTop
+      };
+    })()`);
+    livePopupScrollStableOk = Boolean(
+      scrollAfter.rows === 13 &&
+        scrollAfter.firstRow === 'smoke-live-new' &&
+        scrollAfter.anchor === scrollBefore.anchor &&
+        Math.abs(scrollAfter.offset - scrollBefore.offset) <= 1.5 &&
+        scrollAfter.scrollTop > scrollBefore.scrollTop
+    );
+    await liveSmokeWin.webContents.executeJavaScript("document.getElementById('lp-backtop').click(); true");
+    await wait(250);
+    const afterBackTop = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const list = document.getElementById('lp-rows');
+      const first = document.querySelector('[data-row-id]');
+      return {
+        scrollTop: list.scrollTop,
+        first: first?.dataset.rowId || '',
+        count: document.getElementById('lp-count')?.textContent || ''
+      };
+    })()`);
+    await liveSmokeWin.webContents.executeJavaScript("document.getElementById('lp-collapse').click(); true");
+    await wait(650);
+    const collapsedLive = await liveSmokeWin.webContents.executeJavaScript(`(() => {
+      const rows = [...document.querySelectorAll('[data-row-id]')];
+      return {
+        rows: rows.length,
+        first: rows[0]?.dataset.rowId || '',
+        footHidden: Boolean(document.getElementById('lp-foot')?.hidden),
+        height: innerHeight
+      };
+    })()`);
+    livePopupBackToTopOk = Boolean(
+      afterBackTop.scrollTop === 0 &&
+        afterBackTop.first === 'smoke-live-new' &&
+        afterBackTop.count.includes('13 hits') &&
+        collapsedLive.rows === 3 &&
+        collapsedLive.first === 'smoke-live-new' &&
+        collapsedLive.footHidden === true &&
+        collapsedLive.height === livePopupHeight(13, false)
+    );
+    livePopupWatch = null;
+    livePopupRecent = [];
+    livePopupExpanded = false;
+    hideLivePopup();
+    await wait(250);
+    sendLivePopupState();
 
     const report = {
       shots,
@@ -5123,6 +5482,11 @@ async function runSmoke() {
       priceToggleDeferredOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
+      livePopupExpandOk,
+      livePopupScrollStableOk,
+      livePopupBackToTopOk,
+      regexSplitOk,
+      regexClearOk,
       noteLensOk,
       brandLogosOk,
       dividerOk,
@@ -5147,6 +5511,8 @@ async function runSmoke() {
       servicesTitleRequiredOk,
       servicesPriceTypingOk,
       servicesBulkIconsOk,
+      servicesBeastsOk,
+      servicesPoe1BossesOk,
       servicesEditSpotsOk,
       lensRestored,
       iconMovedPersisted,
@@ -5196,12 +5562,19 @@ async function runSmoke() {
     if (!servicesRequestModalOk) throw new Error('Services request modal did not render');
     if (!servicesPriceTypingOk) throw new Error('Services price typing regression (100 became 001)');
     if (!servicesBulkIconsOk) throw new Error('Services bulk item icons or price icons did not render');
+    if (!servicesBeastsOk) throw new Error('Services bulk picker did not offer all 51 PoE1 Beasts');
+    if (!servicesPoe1BossesOk) throw new Error('Services PoE1 boss list is missing The Black Barya or Zorath');
     if (!servicesAutoOk) throw new Error('Services AFK auto-presence preview did not update');
     if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
+    if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');
+    if (!livePopupScrollStableOk) throw new Error('Live Search minipanel jumped while scrolled and a new hit arrived');
+    if (!livePopupBackToTopOk) throw new Error('Live Search minipanel Back to top / collapse did not return to newest hits');
+    if (!regexSplitOk) throw new Error('Regex Builder modifiers did not split into available + added columns');
+    if (!regexClearOk) throw new Error('Regex Builder remove / Clear all did not update added modifiers and preview');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

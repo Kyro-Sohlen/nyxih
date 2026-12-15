@@ -91,7 +91,9 @@ const BOSS_GROUPS = {
         'Uber Atziri',
         'Mastermind (Catarina)',
         'The Vaal Omnitect',
-        'Uber Lab (Eternal Labyrinth)'
+        'Uber Lab (Eternal Labyrinth)',
+        'The Black Barya (Saresh, of the Weeping Black)',
+        'Zorath, Vile Assembled'
       ]
     },
     {

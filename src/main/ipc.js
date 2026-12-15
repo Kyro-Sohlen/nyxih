@@ -216,6 +216,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:live-popup:state', () => ctx.livePopupState?.() || { watch: null, recent: [], settings: { sound: true, popup: true } });
   ipcMain.handle('nyxih:live-popup:set-sound', (_event, value) => ctx.livePopupSetSetting?.('sound', Boolean(value)) || { sound: true, popup: true });
   ipcMain.handle('nyxih:live-popup:set-popup', (_event, value) => ctx.livePopupSetSetting?.('popup', Boolean(value)) || { sound: true, popup: true });
+  ipcMain.handle('nyxih:live-popup:set-expanded', (_event, value) => ctx.livePopupSetExpanded?.(Boolean(value)) || { expanded: false });
   ipcMain.handle('nyxih:live-popup:open-trade', () => ctx.livePopupOpenTrade?.() || { ok: false });
   ipcMain.handle('nyxih:live-popup:open-listing', (_event, payload) => ctx.livePopupOpenListing?.(payload || {}) || { ok: false });
   ipcMain.handle('nyxih:live-popup:stop', () => ctx.livePopupStop?.() || { ok: false });
