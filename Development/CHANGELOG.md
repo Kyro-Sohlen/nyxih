@@ -45,6 +45,12 @@
   Show in panel on/off shows/hides the Timer window; × hides panel and clears
   the switch; remove deletes the card; About banner 280×30 centered in the
   card (x=94 vs card x=72..395).
+  Released as 0.102.0 (`c8e6839`, tag `v0.102.0`, workflow 49586852891);
+  auto-update 0.101.0 → 0.102.0 verified on the retry launch (the first launch
+  immediately after publish did not pick the release up within 80 s). Installed
+  0.102.0 left running; state restored to PoE2 / Automatic / Conquerors,
+  guideOn true, clean timer list (no test runs), icon 46,368 / Helper 12,120 /
+  window 24,540, live popup 1581,8.
 
 ## 0.101.0 - 2026-12-15 - compact Live Search popup
 
@@ -2848,7 +2854,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
