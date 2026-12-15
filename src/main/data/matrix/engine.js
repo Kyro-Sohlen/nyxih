@@ -53,6 +53,9 @@ const DOMAIN_PRIORITY = [
   'base_implicit',
   'fractured',
   'crafted',
+  'rune',
+  'desecrated',
+  'sanctified',
   'veiled',
   'enchant',
   'scourge',
@@ -72,6 +75,29 @@ function cleanBaseName(name) {
 
 function chooseDomain(candidates, context = {}) {
   if (!candidates.length) return null;
+  const explicitCandidate = () =>
+    candidates.find(
+      (candidate) =>
+        candidate.code === 'explicit_prefix' ||
+        candidate.code === 'explicit_suffix' ||
+        candidate.code === 'unique_explicit'
+    ) || null;
+  const fallback = () => {
+    // corrupted_implicit is only valid for implicit/corrupted contexts; it must
+    // never win a normal affix just because the same stat text exists on a
+    // corruption implicit.
+    const pool = candidates.filter(
+      (candidate) =>
+        context.type === 'implicit' ||
+        context.corrupted ||
+        candidate.code !== 'corrupted_implicit'
+    );
+    const normal = explicitCandidate();
+    if (normal && context.type !== 'implicit') return normal;
+    return [...(pool.length ? pool : candidates)].sort(
+      (a, b) => DOMAIN_PRIORITY.indexOf(a.code) - DOMAIN_PRIORITY.indexOf(b.code)
+    )[0];
+  };
   if (/^Socketed Gems are Supported by/i.test(context.text || '')) {
     return candidates.find((candidate) => candidate.code === 'socketed_gem_or_rune') || candidates[0];
   }
@@ -98,28 +124,50 @@ function chooseDomain(candidates, context = {}) {
   }
   if (context.type === 'fractured') {
     const fractured = candidates.find((candidate) => candidate.code === 'fractured');
-    if (fractured) return fractured;
+    return fractured || explicitCandidate() || fallback();
   }
   if (context.type === 'crafted') {
     const crafted = candidates.find((candidate) => candidate.code === 'crafted');
-    if (crafted) return crafted;
+    return crafted || explicitCandidate() || fallback();
+  }
+  if (context.type === 'desecrated' || context.type === 'sanctified') {
+    // For search, a desecrated/sanctified affix is the same player-facing stat
+    // as its normal explicit version. Prefer the normal explicit template so
+    // the trade filter is the normal one; the source label still comes from
+    // the item header. Only fall back to the special source template when no
+    // normal template exists for that text.
+    const normal = explicitCandidate();
+    if (normal) return normal;
+    const source = candidates.find((candidate) => candidate.code === context.type);
+    if (source) return source;
+    return fallback();
+  }
+  if (
+    context.type === 'rune' ||
+    context.type === 'augment' ||
+    context.type === 'soulcore' ||
+    context.type === 'socketed_gem_or_rune'
+  ) {
+    const rune =
+      candidates.find((candidate) => candidate.code === 'rune') ||
+      candidates.find((candidate) => candidate.code === 'socketed_gem_or_rune');
+    return rune || explicitCandidate() || fallback();
+  }
+  if (context.type === 'veiled') {
+    return candidates.find((candidate) => candidate.code === 'veiled') || explicitCandidate() || fallback();
+  }
+  if (context.type === 'scourge') {
+    return candidates.find((candidate) => candidate.code === 'scourge') || explicitCandidate() || fallback();
   }
   if (context.type === 'enchant') {
     const enchant = candidates.find((candidate) => candidate.code === 'enchant');
-    if (enchant) return enchant;
+    return enchant || explicitCandidate() || fallback();
   }
   if (context.type === 'explicit' || context.type === 'prefix' || context.type === 'suffix') {
-    const explicit = candidates.find(
-      (candidate) =>
-        candidate.code === 'explicit_prefix' ||
-        candidate.code === 'explicit_suffix' ||
-        candidate.code === 'unique_explicit'
-    );
+    const explicit = explicitCandidate();
     if (explicit) return explicit;
   }
-  return [...candidates].sort(
-    (a, b) => DOMAIN_PRIORITY.indexOf(a.code) - DOMAIN_PRIORITY.indexOf(b.code)
-  )[0];
+  return fallback();
 }
 
 function expectedTradeType(domain) {
@@ -128,6 +176,11 @@ function expectedTradeType(domain) {
   if (domain.includes('implicit')) return 'implicit';
   if (domain === 'enchant') return 'enchant';
   if (domain === 'scourge') return 'scourge';
+  // Rune/soul-core/augment mods live in the separate Rune trade family; the
+  // explicit family does not include them. Matrix trade rows store the Rune
+  // family's raw GGG stat type ("augment"), even though the published trade
+  // table groups these ids under the "rune" group.
+  if (domain === 'rune') return 'augment';
   return 'explicit';
 }
 
@@ -140,13 +193,7 @@ function pickTradeStat(stats, domain) {
 function refineCandidate(chosen, candidates, context) {
   const sameDomain = candidates.filter((candidate) => candidate.code === chosen.code);
   if (!sameDomain.length) return chosen;
-  const wantedTrade = chosen.code === 'crafted'
-    ? 'crafted'
-    : chosen.code === 'fractured'
-      ? 'fractured'
-      : chosen.code.includes('implicit')
-        ? 'implicit'
-        : 'explicit';
+  const wantedTrade = expectedTradeType(chosen.code);
   const originPriority = {
     explicit_prefix: ['ModExplicit', 'ModItem', 'ModItemExclusive'],
     explicit_suffix: ['ModExplicit', 'ModItem', 'ModItemExclusive'],

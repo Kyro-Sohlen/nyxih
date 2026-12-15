@@ -95,8 +95,13 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   resistance roll (including a single implicit); chaos stays separate.
 - **Exact base only** checkbox and a grey, clickable base implicit row pin or
   unpin the base together with the selected mods.
-- Desecrated modifiers match both normal and desecrated versions of the same
-  stat; other selected mods stay required.
+- **Roll source → search family:** normal rolls — natural explicit, crafted,
+  fractured, desecrated, essence and sanctified — search the normal explicit
+  stat (GGG's explicit family already includes crafted, fractured and
+  desecrated rolls). Runes/soul cores/augments use the Rune family, enchantments
+  use Enchant, and true implicits stay Implicit. Price Check still shows the
+  source badge (P/S/D/C/F/R/I/…) and tier. See
+  [docs/search-source-mapping.md](search-source-mapping.md).
 - Compact body with a Path of Exile item description when a listing is clicked;
   rune rows are light blue and no stat row shifts on hover.
 - Prices are shown as a summary plus the cheapest listings, with:

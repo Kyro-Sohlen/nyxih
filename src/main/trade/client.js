@@ -70,6 +70,35 @@ function preferLocalStat(itemClass, text, modType = 'explicit', game = 'poe1') {
   const value = String(text || '');
   return LOCAL_DEFENCE_RE.test(value) && !NON_LOCAL_ARMOUR_RE.test(value);
 }
+
+/**
+ * A matrix trade-stat id may only override the text resolver when it belongs
+ * to the source the normal search should use. Normal affixes are searched as
+ * explicit (crafted/fractured/desecrated are player-equivalent for pricing);
+ * only real implicits/rune/enchant sources keep those groups. Without this,
+ * a matrix fallback such as corrupted_implicit can turn a normal +Life or
+ * desecrated +Life roll into an IMPLICIT trade filter.
+ */
+function matrixEntryAllowed(mod, entry) {
+  const type = String(mod?.type || 'explicit');
+  const entryType = String(entry?.type || 'explicit');
+  if (type === 'implicit') return entryType === 'implicit';
+  if (type === 'enchant') return entryType === 'enchant' || entryType === 'implicit';
+  // Runes/soul cores have their own trade family. If the matrix row has no
+  // rune stat id, fall through to the text resolver with type=rune, which
+  // prefers rune.* and only falls back to explicit when no rune stat exists.
+  if (type === 'rune') return entryType === 'rune';
+  if (type === 'crafted') return entryType === 'crafted' || entryType === 'explicit';
+  if (type === 'fractured') return entryType === 'fractured' || entryType === 'explicit';
+  if (type === 'desecrated') return entryType === 'explicit';
+  if (type === 'sanctified') return entryType === 'explicit' || entryType === 'sanctum';
+  if (type === 'veiled') return entryType === 'veiled' || entryType === 'explicit';
+  if (type === 'scourge') return entryType === 'scourge' || entryType === 'explicit';
+  // effective.type is already normalised to explicit for crafted/fractured/
+  // desecrated/sanctified/essence before this check, so only explicit (normal)
+  // entries are valid here.
+  return entryType === 'explicit';
+}
 function bundledIcons(game = 'poe1') {
   const normalized = normalizeGame(game);
   if (normalized !== 'poe2') return { base: {}, unique: {} };
@@ -1030,10 +1059,13 @@ function listingQueryFilters(listing, stats, { game = 'poe1', preferLocal = fals
   const seen = new Set();
   for (const mod of (listing.mods || []).slice(0, 24)) {
     if (!mod || !mod.text) continue;
+    const runeFamily = ['rune', 'bonded', 'soulcore', 'augment'].includes(String(mod.type || ''));
     const type =
-      mod.type === 'enchant' || mod.type === 'implicit' || mod.type === 'fractured' || mod.type === 'crafted'
-        ? mod.type
-        : 'explicit';
+      runeFamily
+        ? 'rune'
+        : mod.type === 'enchant' || mod.type === 'implicit' || mod.type === 'fractured' || mod.type === 'crafted'
+          ? mod.type
+          : 'explicit';
     const numbers = [...String(mod.text).matchAll(/-?\d+(?:\.\d+)?/g)].map((match) => Number(match[0]));
     const rawValue = Number(mod.value);
     const local = typeof preferLocal === 'function' ? preferLocal(mod.text, type) : Boolean(preferLocal);
@@ -1101,9 +1133,13 @@ function cleanTradeModText(value) {
 function compareMods(listingItem, userModsByText = new Map(), parsedItem, influenceLabels = null) {
   const groups = [
     ['enchant', listingItem.enchantMods],
+    ['rune', listingItem.runeMods],
+    ['bonded', listingItem.bondedMods],
     ['implicit', listingItem.implicitMods],
     ['fractured', listingItem.fracturedMods],
     ['crafted', listingItem.craftedMods],
+    ['desecrated', listingItem.desecratedMods],
+    ['sanctified', listingItem.sanctifiedMods],
     ['explicit', listingItem.explicitMods]
   ];
 
@@ -1121,11 +1157,22 @@ function compareMods(listingItem, userModsByText = new Map(), parsedItem, influe
         typeof line === 'string' ? line : String(line?.description ?? line?.text ?? '');
       const hash = typeof line === 'object' ? String(line?.hash || '') : '';
       const statId = hash.replace(/^stat\./, '');
+      const rawFlags = typeof line === 'object' && line?.flags ? line.flags : {};
+      const lineDomain = typeof line === 'object' ? String(line?.domain || '').toLowerCase() : '';
+      // GGG mixes crafted/fractured/desecrated/rune rows into explicitMods in
+      // newer fetch responses and marks them with flags/domain. Reclassify so
+      // listing display and "Open in Trade" keep the real source.
+      let effectiveType = type;
+      if (rawFlags.fractured || lineDomain === 'fractured') effectiveType = 'fractured';
+      else if (rawFlags.crafted || lineDomain === 'crafted') effectiveType = 'crafted';
+      else if (rawFlags.desecrated || lineDomain === 'desecrated') effectiveType = 'desecrated';
+      else if (rawFlags.sanctified || lineDomain === 'sanctified') effectiveType = 'sanctified';
+      else if (rawFlags.bonded || lineDomain === 'bonded') effectiveType = 'bonded';
+      else if (rawFlags.rune || lineDomain === 'rune' || lineDomain === 'augment') effectiveType = 'rune';
       const influenceLabel =
-        type === 'implicit' && influenceLabels && statId
+        effectiveType === 'implicit' && influenceLabels && statId
           ? influenceLabels.get(statId) || influenceLabels.get(hash) || null
           : null;
-      const rawFlags = typeof line === 'object' && line?.flags ? line.flags : {};
       const variantLabel = rawFlags.mutated
         ? 'foulborn'
         : rawFlags.vestigial
@@ -1141,16 +1188,19 @@ function compareMods(listingItem, userModsByText = new Map(), parsedItem, influe
           ? Number((value - mine).toFixed(2))
           : null;
       rows.push({
-        type,
+        type: effectiveType,
         // GGG returns corruption enhancements in enchantMods. On a corrupted
         // listing they are corruption lines, not ordinary enchants.
         label:
-          type === 'enchant' && (parsedItem?.corrupted || listingItem.corrupted)
+          effectiveType === 'enchant' && (parsedItem?.corrupted || listingItem.corrupted)
             ? 'corrupted'
             : variantLabel ||
               influenceLabel ||
               labels.get(normalizeText(text)) ||
-              type,
+              (effectiveType === 'rune' &&
+              (rawFlags.bonded || lineDomain === 'bonded' || /^Bonded\s*:/i.test(text))
+                ? 'bonded'
+                : effectiveType),
         text,
         value,
         mine: mine === undefined ? null : mine,
@@ -1185,7 +1235,9 @@ function affixesFromTradeItem(item) {
   const max = rarity === 'rare' ? 3 : 1;
   const seen = new Set();
   let unknown = false;
-  for (const group of ['explicitMods', 'craftedMods', 'fracturedMods']) {
+  // Desecrated affixes occupy normal prefix/suffix slots just like explicit,
+  // crafted and fractured mods, so they count toward open-slot comparisons.
+  for (const group of ['explicitMods', 'craftedMods', 'fracturedMods', 'desecratedMods']) {
     for (const mod of item[group] || []) {
       let found = false;
       for (const part of mod.mods || []) {
@@ -1738,20 +1790,6 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
           : types.size === 1
             ? [...types][0]
             : null;
-    // Desecrated mods map to the same numeric stat as their normal explicit
-    // counterpart. For pricing, "Adds # to # Physical Damage" should match
-    // either source, so buildQuery emits an OR (count) group for the explicit
-    // and desecrated stat ids instead of requiring the desecrated one.
-    if (
-      !group.pseudo &&
-      group.mods.some((mod) => /^desecrated$/i.test(String(mod.label || mod.type || '')))
-    ) {
-      const match = /^(explicit|desecrated)\.(stat_\d+)$/.exec(String(group.id || ''));
-      if (match) {
-        const altId = `${match[1] === 'explicit' ? 'desecrated' : 'explicit'}.${match[2]}`;
-        if (stats.byId.has(altId)) group.orIds = [altId];
-      }
-    }
     // Trade stats use the "increased" form even for "reduced" modifiers. The
     // query needs a negative value range; the UI keeps the printed text.
     group.negated =
@@ -3416,13 +3454,18 @@ async function priceCheck({
           return true;
         })
         .map((mod) => {
-          // Normal stat searches use the explicit version of a fractured/crafted
-          // affix. The fractured/crafted ids belong to base search only.
+          // Normal stat searches use the explicit family. GGG's explicit stats
+          // already include crafted, fractured and desecrated modifiers, so a
+          // player-equivalent roll always searches the normal explicit stat.
+          // Source-specific ids belong to exact-base / source-specific search.
+          const normalSearchSource = ['crafted', 'fractured', 'desecrated', 'sanctified', 'essence'].includes(
+            mod.type
+          );
           const effective =
             exactBase === true
               ? mod
-              : mod.type === 'fractured' || mod.type === 'crafted'
-                ? { ...mod, type: 'explicit', label: mod.type, sourceType: mod.type }
+              : normalSearchSource
+                ? { ...mod, type: 'explicit', label: mod.label || mod.type, sourceType: mod.type }
                 : mod;
           const preferLocal = preferLocalStat(item.itemClass, effective.text, effective.type, game);
 
@@ -3507,13 +3550,14 @@ async function priceCheck({
                   const contextOnlyName = /^(?:Dusk Vigil|Ashcaller|The Searing Touch)$/i.test(
                     String(item.name || item.tradeName || '').trim()
                   );
+                  const matrixEntry = matrixId ? stats.byId.get(matrixId) : null;
                   if (
                     !contextOnlyName &&
-                    matrixId &&
-                    stats.byId.has(matrixId) &&
-                    normalizeStat(stats.byId.get(matrixId).text) === normalizeStat(effective.text)
+                    matrixEntry &&
+                    matrixEntryAllowed(effective, matrixEntry) &&
+                    normalizeStat(matrixEntry.text) === normalizeStat(effective.text)
                   ) {
-                    const entry = stats.byId.get(matrixId);
+                    const entry = matrixEntry;
                     return {
                       id: entry.id,
                       text: entry.text,
@@ -4410,6 +4454,7 @@ module.exports = {
   listingSearchUrl,
   listingQueryFilters,
   preferLocalStat,
+  matrixEntryAllowed,
   tradeStatRolls,
   propertyFilterRows,
   mapListing,

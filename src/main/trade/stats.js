@@ -36,7 +36,23 @@ function loadAliases() {
 
 /** Types that can appear on an item, in preference order per mod kind. */
 const TYPE_PREFERENCE = {
-  explicit: ['explicit', 'fractured', 'crafted', 'implicit', 'scourge', 'veiled', 'delve'],
+  // GGG's explicit stat family includes ordinary explicit rolls plus crafted,
+  // fractured and desecrated modifiers (and normal unveiled veiled rolls).
+  // Searching the explicit id therefore finds all player-equivalent copies:
+  // a 100 Life amulet is the same roll whether it was rolled, crafted or
+  // desecrated. Keep implicit and the special source families as late fallbacks
+  // only for legacy texts with no normal explicit-family counterpart.
+  explicit: [
+    'explicit',
+    'fractured',
+    'crafted',
+    'desecrated',
+    'sanctum',
+    'implicit',
+    'scourge',
+    'veiled',
+    'delve'
+  ],
   implicit: ['implicit', 'enchant'],
   enchant: ['enchant', 'implicit'],
   rune: ['rune', 'implicit', 'explicit'],

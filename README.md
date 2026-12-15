@@ -61,7 +61,17 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.1
+## Status: 0.103.2
+
+- **Roll-source search audit (0.103.2).** A normal roll now searches the normal
+  explicit stat no matter how it was made: natural roll, crafted, fractured,
+  desecrated, essence or sanctified. Desecrated `+106 to maximum Life` keeps its
+  green D3 badge but searches explicit `# to maximum Life` (no longer
+  `IMPLICIT`), and the old desecrated OR filter is gone. Runes, soul cores,
+  augments and bonded runes search the separate Rune family; true implicits and
+  enchantments stay in their own families. Local source collisions (desecrated/
+  crafted/fractured → corrupted implicit, desecrated Accuracy → rune Accuracy)
+  were fixed. See [docs/search-source-mapping.md](docs/search-source-mapping.md).
 
 - **Influence-like affix names fixed (0.103.1).** Normal prefixes/suffixes such
   as `Hunter's` (+237 Accuracy), `Shaper's`, `Elder's`, `Crusader's`,
@@ -326,7 +336,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

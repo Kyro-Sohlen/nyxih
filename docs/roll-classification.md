@@ -3,6 +3,11 @@
 **Date:** 2026-12-11
 **Scope:** PoE1 + PoE2 clipboard parser, modifier domains, and query labels.
 
+> Search-family mapping (which source searches explicit vs implicit vs rune vs
+> enchant) is documented separately in
+> [search-source-mapping.md](search-source-mapping.md). This file covers how the
+> parser and matrix identify the source in the first place.
+
 ## What is checked
 
 - advanced modifier headers (`{ Prefix Modifier … }`, `{ Rune Modifier … }`, …)

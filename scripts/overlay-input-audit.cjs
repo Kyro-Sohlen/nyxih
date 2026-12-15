@@ -800,7 +800,8 @@ check(
     read('src/renderer/js/views/price.js').includes('price-exact-base-row') &&
     read('src/renderer/js/views/price.js').includes('tier-pseudo') &&
     read('src/renderer/js/views/price.js').includes('>pseudo</span>') &&
-    read('src/renderer/js/views/price.js').includes('matches normal or desecrated stats') &&
+    read('src/renderer/js/views/price.js').includes("desecrated: ['D', 'Desecrated']") &&
+    read('src/renderer/js/views/price.js').includes('matches normal or desecrated stats') === false &&
     read('src/renderer/js/views/price.js').includes('fitStatLabel') === false &&
     read('src/renderer/js/views/price.js').includes('check-static') === false &&
     read('src/renderer/js/views/price.js').includes('ggg-mod-desecrated') &&
@@ -821,12 +822,12 @@ check(
     read('src/renderer/styles/views.css').includes('.stat-row:hover .stat-overlay') === false &&
     read('src/main/trade/client.js').includes('alwaysAggregate') &&
     read('src/main/trade/client.js').includes('pseudo.pseudo_total_elemental_resistance') &&
-    read('src/main/trade/client.js').includes('group.orIds') &&
+    read('src/main/trade/client.js').includes('group.orIds = [altId]') === false &&
     read('src/main/trade/query.js').includes("type: 'count'") &&
     read('test/mod-query.test.mjs').includes('a single elemental resistance roll becomes a pseudo total') &&
-    read('test/mod-query.test.mjs').includes('desecrated mods search both normal and desecrated stats through an OR group') &&
+    read('test/mod-query.test.mjs').includes('desecrated mods search the normal explicit stat, not a separate/or source group') &&
     read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
-    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod searches normal or desecrated added physical') &&
+    read('test/price-ggg-and-updates.test.mjs').includes('a desecrated added-physical mod searches the normal explicit added-physical stat') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-detail-ggg') &&
     read('src/renderer/styles/search-ggg.css').includes('.price-item-ggg') === false &&
     read('src/renderer/styles/search-ggg.css').includes('.price-ggg-list') === false &&
@@ -847,6 +848,25 @@ check(
     read('test/price-ggg-and-updates.test.mjs').includes('a cold-resist ring defaults to a checked pseudo total elemental resistance') &&
     read('test/price-ggg-and-updates.test.mjs').includes('update check runs automatically on startup'),
   'price body/rows, expanded GGG listing, base implicit handling and automatic startup update must stay wired'
+);
+check(
+  'normal roll sources search explicit; runes search rune; matrix entries cannot cross source families',
+  read('src/main/trade/client.js').includes("['crafted', 'fractured', 'desecrated', 'sanctified', 'essence']") &&
+    read('src/main/trade/client.js').includes('function matrixEntryAllowed') &&
+    read('src/main/trade/client.js').includes("if (type === 'rune') return entryType === 'rune'") &&
+    read('src/main/trade/stats.js').includes("'desecrated',") &&
+    read('src/main/trade/stats.js').includes("'sanctum',") &&
+    read('src/main/data/matrix/engine.js').includes("if (domain === 'rune') return 'augment'") &&
+    read('src/main/data/matrix/engine.js').includes("context.type === 'desecrated' || context.type === 'sanctified'") &&
+    read('src/main/trade/mod-headers.js').includes('instilled') &&
+    read('src/main/trade/client.js').includes('runeFamily') &&
+    read('src/main/trade/client.js').includes("['rune', listingItem.runeMods]") &&
+    read('src/main/trade/client.js').includes("['desecrated', listingItem.desecratedMods]") &&
+    read('test/mod-source-search.test.mjs').includes('desecrated Life builds a plain explicit search') &&
+    read('test/mod-source-search.test.mjs').includes('rune and soul-core rows search the Rune stat family') &&
+    read('test/listing-trade.test.mjs').includes('listing rows and Open in Trade keep rune/desecrated sources') &&
+    read('test/support-parser.test.mjs').includes('{ Instilled Modifier — Notable }'),
+  'normal rolls must search explicit; runes must search rune; source families must stay separated'
 );
 check(
   'game databases are selected from the running game profile, never inferred from item text',

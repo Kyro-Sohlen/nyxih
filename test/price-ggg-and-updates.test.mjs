@@ -261,7 +261,7 @@ Gain 6 Life per Enemy Killed
   );
 });
 
-test('a desecrated added-physical mod searches normal or desecrated added physical', async () => {
+test('a desecrated added-physical mod searches the normal explicit added-physical stat', async () => {
   const result = await priceCheck({
     itemText: `Item Class: Daggers
 Rarity: Rare
@@ -287,7 +287,7 @@ Adds 2(1-2) to 5(4-5) Physical Damage
   );
   assert.ok(row, 'desecrated added physical row is present');
   assert.equal(row.id, 'explicit.stat_1940865751');
-  assert.deepEqual(row.orIds, ['desecrated.stat_1940865751']);
+  assert.equal(row.orIds, null);
 });
 
 test('price listing rows stay compact and expand into the GGG item description', () => {
@@ -449,7 +449,7 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.match(priceView, /price-exact-base-row/);
   assert.match(priceView, /tier-pseudo/);
   assert.match(priceView, />pseudo<\/span>/);
-  assert.match(priceView, /matches normal or desecrated stats/);
+  assert.doesNotMatch(priceView, /matches normal or desecrated stats/);
   assert.match(priceView, /data-action="exact-base"/);
   assert.doesNotMatch(priceView, /fitStatLabel|restoreStatLabel/);
   assert.doesNotMatch(

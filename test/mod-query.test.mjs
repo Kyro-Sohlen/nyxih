@@ -237,7 +237,7 @@ test('exact base checkbox query keeps the selected mods', () => {
   assert.equal(body.query.stats[0].filters[0].value.min, 17);
 });
 
-test('desecrated mods search both normal and desecrated stats through an OR group', () => {
+test('desecrated mods search the normal explicit stat, not a separate/or source group', () => {
   const stats = {
     byId: new Map([
       ['explicit.stat_1940865751', { text: 'Adds # to # Physical Damage' }],
@@ -254,28 +254,24 @@ test('desecrated mods search both normal and desecrated stats through an OR grou
   const [filter] = groupFilters([{ mod, stat }], stats);
   assert.equal(filter.label, 'desecrated');
   assert.equal(filter.id, 'explicit.stat_1940865751');
-  assert.deepEqual(filter.orIds, ['desecrated.stat_1940865751']);
+  assert.equal(filter.orIds, undefined);
 
   const body = buildQuery(
     { rarity: 'rare', baseType: 'Obsidian Dagger', tradeBase: 'Obsidian Dagger', itemClass: 'Daggers', mods: [] },
     [
       { id: 'explicit.stat_1509134228', min: 15 },
-      { id: filter.id, min: 2.5, orIds: filter.orIds }
+      { id: filter.id, min: 2.5 }
     ],
     { exactBase: true, category: 'weapon.dagger' }
   );
   assert.equal(body.query.type, 'Obsidian Dagger');
+  assert.equal(body.query.stats.length, 1);
   assert.equal(body.query.stats[0].type, 'and');
-  assert.deepEqual(body.query.stats[0].filters.map((entry) => entry.id), ['explicit.stat_1509134228']);
-  const orGroup = body.query.stats.find((group) => group.type === 'count');
-  assert.ok(orGroup, 'desecrated row becomes a count/OR stat group');
-  assert.equal(orGroup.value.min, 1);
   assert.deepEqual(
-    orGroup.filters.map((entry) => entry.id),
-    ['explicit.stat_1940865751', 'desecrated.stat_1940865751']
+    body.query.stats[0].filters.map((entry) => entry.id),
+    ['explicit.stat_1509134228', 'explicit.stat_1940865751']
   );
-  assert.equal(orGroup.filters[0].value.min, 2.5);
-  assert.equal(orGroup.filters[1].value.min, 2.5);
+  assert.equal(body.query.stats.some((group) => group.type === 'count'), false);
 });
 
 test('multiple life rolls still combine into a pseudo total', () => {

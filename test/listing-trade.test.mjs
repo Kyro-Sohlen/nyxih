@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { listingQueryFilters, preferLocalStat, tradeStatRolls } = require('../src/main/trade/client.js');
+const { listingQueryFilters, preferLocalStat, tradeStatRolls, mapListing } = require('../src/main/trade/client.js');
 const { buildIndex, resolveMod } = require('../src/main/trade/stats.js');
 const { buildQuery } = require('../src/main/trade/query.js');
 const { buildBody } = require('../src/main/trade/search-service.js');
@@ -120,6 +120,75 @@ test('Open in trade sends option stats without min/max values', () => {
   );
   assert.equal(filters[0].id, 'explicit.stat_choice');
   assert.deepEqual(filters[0].value, { option: 2 });
+});
+
+test('listing rows and Open in Trade keep rune/desecrated sources in the right search families', () => {
+  const listing = mapListing(
+    {
+      id: 'listing-source-test',
+      listing: { price: { amount: 1, currency: 'chaos' }, account: { name: 'Seller' }, indexed: null },
+      item: {
+        name: 'Test Gloves',
+        typeLine: 'Test Gloves',
+        baseType: 'Test Gloves',
+        frameType: 2,
+        rarity: 'rare',
+        explicitMods: [{ description: '+106 to maximum Life', flags: { desecrated: true } }],
+        runeMods: [{ description: 'Adds 1 to 10 Lightning Damage' }],
+        desecratedMods: [{ description: '+20% to Fire Resistance', mods: [{ tier: 'P2', name: 'Rotund' }] }]
+      }
+    },
+    new Map(),
+    null,
+    'poe2'
+  );
+  assert.ok(listing, 'listing maps');
+  assert.ok(
+    listing.mods.some((mod) => mod.type === 'rune' && /Lightning Damage/.test(mod.text)),
+    'runeMods stay rune'
+  );
+  assert.ok(
+    listing.mods.some((mod) => mod.type === 'desecrated' && /maximum Life/.test(mod.text)),
+    'flags.desecrated in explicitMods becomes desecrated'
+  );
+  assert.ok(
+    listing.mods.some((mod) => mod.type === 'desecrated' && /Fire Resistance/.test(mod.text)),
+    'desecratedMods stay desecrated'
+  );
+  assert.ok(listing.affixes && listing.affixes.prefixes >= 1, 'desecrated prefixes count as a prefix slot');
+
+  const index = {
+    index: buildIndex([
+      {
+        id: 'explicit',
+        entries: [
+          { id: 'explicit.stat_lightning', text: 'Adds # to # Lightning Damage' },
+          { id: 'explicit.stat_life', text: '# to maximum Life' },
+          { id: 'explicit.stat_fire', text: '#% to Fire Resistance' }
+        ]
+      },
+      {
+        id: 'rune',
+        entries: [{ id: 'rune.stat_lightning', text: 'Adds # to # Lightning Damage' }]
+      },
+      {
+        id: 'desecrated',
+        entries: [
+          { id: 'desecrated.stat_life', text: '# to maximum Life' },
+          { id: 'desecrated.stat_fire', text: '#% to Fire Resistance' }
+        ]
+      }
+    ]).byText
+  };
+  const filters = listingQueryFilters(
+    { mods: listing.mods },
+    index,
+    { game: 'poe2', preferLocal: false }
+  );
+  const ids = filters.map((filter) => filter.id);
+  assert.ok(ids.includes('rune.stat_lightning'), 'rune rows use the Rune family');
+  assert.ok(ids.includes('explicit.stat_life'), 'desecrated Life uses the normal explicit family');
+  assert.ok(ids.includes('explicit.stat_fire'), 'desecrated Fire res uses the normal explicit family');
 });
 
 test('price query converts option ids to base id + value.option', () => {

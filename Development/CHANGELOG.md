@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.103.2 - 2026-12-15 - roll-source search audit
+
+- **Symptom:** after 0.103.1 fixed the Hunter's prefix, the reported Crimson
+  Amulet's `{ Desecrated Prefix Modifier "Rotund" (Tier: 3) — Life }`
+  `+106 to maximum Life` still searched `IMPLICIT # to maximum Life` in Trade
+  Search (`implicit.stat_3299347043`), even though Price Check correctly showed
+  **D3 / Desecrated**. The user clarified the rule: for search, a 100 Life roll
+  is a normal 100 Life roll whether default, crafted, fractured or desecrated;
+  source/tier/colour belong to Price Check display, not to a different search
+  family.
+- **Research:** GGG staff state explicit includes crafted, fractured and
+  desecrated modifiers: *“Explicit already includes Desecrated (and Fractured)
+  mods”* (Novynn, Sep 9 2025, forum 3848621) and *“Explicit includes Desecrated
+  and Crafted values already”* (Novynn, Jun 22 2026, forum 3972291). PoE1:
+  *“Explicit includes all explicit stats which includes crafted and fractured”*
+  (forum 3205709). PoE2 uses separate explicit/implicit/enchant/rune families;
+  rune/soul-core mods must be searched in the Rune family. Full table and
+  citations: `docs/search-source-mapping.md`.
+- **Root causes:**
+  1. Matrix `chooseDomain` had no desecrated/sanctified branch and the matrix
+     candidate list for `+106 to maximum Life` includes `corrupted_implicit`
+     but no normal desecrated row. Fallback `DOMAIN_PRIORITY` picked
+     `corrupted_implicit`; matrix `tradeStatId` injected
+     `implicit.stat_3299347043`.
+  2. Matrix trade-stat ids were accepted without checking the source family.
+     Desecrated Accuracy also collided with a rune/corrupted Accuracy template
+     (`explicit.stat_691932474` instead of `explicit.stat_803737631`).
+     Crafted/fractured Life could hit the same implicit collision.
+  3. `expectedTradeType('rune')` fell through to `explicit`, so rune/soul-core
+     rows searched explicit stats instead of `rune.stat_*` (e.g.
+     `explicit.stat_3336890334` rather than `rune.stat_3336890334`).
+  4. The 0.99.4 desecrated `orIds`/count-group workaround became obsolete once
+     explicit was known to include desecrated; it also masked bug 1 by keeping
+     an extra desecrated filter.
+- **Fixes:**
+  - `engine.js`: source-aware `chooseDomain` (normal sources explicit;
+    crafted/fractured their source then explicit; desecrated/sanctified explicit
+    first; rune first; corrupted_implicit excluded from non-implicit fallback);
+    `expectedTradeType('rune') = 'augment'` (raw GGG type in matrix rows) and
+    `refineCandidate` reuses `expectedTradeType`. Added rune/desecrated/
+    sanctified to `DOMAIN_PRIORITY`.
+  - `client.js`: normal search normalises crafted/fractured/desecrated/
+    sanctified/essence to effective type `explicit` while keeping display
+    `label`/`sourceType`; `matrixEntryAllowed` enforces source family, rejects
+    implicit entries for normal/rune sources, and falls back to `resolveMod`;
+    removed desecrated `orIds` group workaround.
+  - `stats.js`: `TYPE_PREFERENCE.explicit` now includes `desecrated` and
+    `sanctum` before legacy `implicit` fallback, so text resolution also prefers
+    the normal explicit stat over an implicit collision.
+  - `query.js`: generic `orIds` support kept for imported/manual specs, comment
+    no longer claims desecrated uses it.
+  - `price.js`: removed obsolete `matches normal or desecrated stats` tooltip
+    note; D3 badge again titles as Desecrated/Tier.
+  - `mod-headers.js`: added `Instilled Modifier` → enchant so PoE2 instilled
+    amulet notables (e.g. `Allocates Doomsayer` → `enchant.stat_2954116742`
+    option 57190) are recognized and searched in the Enchant family.
+  - Listing path: `compareMods` now reads `runeMods`, `bondedMods`,
+    `desecratedMods`, `sanctifiedMods` and reclassifies flags/domain inside
+    `explicitMods`; `listingQueryFilters` maps rune/bonded/soul-core/augment to
+    `rune` and normal desecrated/sanctified rolls to explicit. Open in Trade on
+    a listing now uses the same source families as Price Check.
+    `affixesFromTradeItem` counts `desecratedMods` toward prefix/suffix slots.
+- **Verified offline** against saved PoE1/PoE2 trade tables and local item data
+  (no live GGG trade requests during this audit): reported amulet desecrated
+  Life → `explicit.stat_3299347043`, label desecrated, no orIds; real implicit
+  Life Regen → `implicit.stat_3325883026`, disabled; Hunter's Accuracy →
+  `explicit.stat_803737631`; crafted/fractured Life → explicit; PoE1 crafted/
+  fractured Life → explicit; rune/soul-core examples → `rune.stat_3336890334`,
+  `rune.stat_681332047`, `rune.stat_2901986750`, `rune.stat_2223678961`;
+  desecrated Accuracy → `explicit.stat_803737631`; corrupted implicit Life →
+  implicit; PoE1 veiled normal/scourge/foulborn Life → explicit with source
+  labels kept; veil-only → `veiled.mod_65000`; instilled Allocates Doomsayer →
+  `enchant.stat_2954116742|57190`. Price Check badges and tiers unchanged.
+  Listing path verified: runeMods → rune, desecratedMods and
+  flags.desecrated inside explicitMods → desecrated display + normal explicit
+  search.
+- **Tests:** new `test/mod-source-search.test.mjs` (5 tests: classification,
+  matrix guard, explicit-first resolver, desecrated plain query, rune query);
+  updated `test/mod-query.test.mjs` and `test/price-ggg-and-updates.test.mjs`
+  from desecrated OR expectations to normal explicit; added listing
+  source-family coverage in `test/listing-trade.test.mjs`. Full matrix 270/270,
+  audit 92 checks.
+- **Docs:** new `docs/search-source-mapping.md` (GGG citations + full PoE1/PoE2
+  source table + architecture + verification); updated `docs/FEATURES.md`,
+  `docs/roll-classification.md`.
+
 ## 0.103.1 - 2026-12-15 - normal affixes with influence-like names
 
 - **Bug:** `classifyModHeader` matched influence keywords (`Hunter`, `Shaper`,
@@ -2961,10 +3047,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
-
-
 
 
 

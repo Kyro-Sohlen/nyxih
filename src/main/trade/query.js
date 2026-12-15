@@ -120,9 +120,9 @@ function buildQuery(
       andEntries.push(makeStatEntry(filter));
       continue;
     }
-    // Desecrated/normal counterparts are OR-ed inside a count group. Count
-    // groups are AND-ed with the main "and" group by the trade API, so the
-    // rest of the selected mods still apply.
+    // Alternate stat ids supplied by a caller are OR-ed inside a count group.
+    // Count groups are AND-ed with the main "and" group by the trade API, so
+    // the rest of the selected mods still apply.
     orGroups.push({
       type: 'count',
       value: { min: 1 },

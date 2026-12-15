@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.1",
+  "latestAppVersion": "0.103.2",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.1 — fixes normal affixes whose names contain influence words (Hunter's, Shaper's, Elder's, etc.) being treated as influence implicits in Price Check and Trade Search. Includes 0.103.0's Trade Search working feedback and the 0.102.0 stopwatch/banner changes.",
+  "notes": "Nyxih 0.103.2 — roll-source search audit: desecrated, crafted, fractured, essence and sanctified rolls now search the normal explicit stat (desecrated Life no longer uses IMPLICIT); runes, soul cores and augments search Rune; true implicits and enchantments stay separate. Includes 0.103.1's Hunter's fix and 0.103.0's Trade Search feedback.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.1-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.1-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.2-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.2-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

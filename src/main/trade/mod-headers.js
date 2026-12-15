@@ -23,6 +23,8 @@ const RULES = [
   { match: /\bcrafted\b/i, type: 'crafted', label: 'crafted' },
   { match: /\bveiled\b/i, type: 'veiled', label: 'veiled' },
   { match: /\benchant(?:ed|ment)?\b/i, type: 'enchant', label: 'enchant' },
+  // PoE2 instilled amulet notables live in the Enchant trade family.
+  { match: /\binstilled\b/i, type: 'enchant', label: 'enchant' },
   { match: /\brune\b/i, type: 'rune', label: 'rune' },
   { match: /\bdesecrated\b/i, type: 'desecrated', label: 'desecrated' },
   { match: /\bsanctified\b/i, type: 'sanctified', label: 'sanctified' },

@@ -671,14 +671,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       delve: ['D', 'Delve']
     };
     const labelInfo = labelNames[labelClass] || null;
-    const sourceNote =
-      Array.isArray(filter.orIds) && filter.orIds.length
-        ? 'matches normal or desecrated stats'
-        : null;
     const badgeTitle = [
       labelInfo ? labelInfo[1] : filter.fractured ? 'Fractured' : filter.implicit ? 'Implicit' : null,
       filter.tier ? `Tier ${filter.tier}` : null,
-      sourceNote
     ]
       .filter(Boolean)
       .join(', ');

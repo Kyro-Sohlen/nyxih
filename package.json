@@ -1,7 +1,7 @@
 {
   "name": "nyxih",
   "productName": "Nyxih",
-  "version": "0.103.1",
+  "version": "0.103.2",
   "private": true,
   "description": "Campaign companion & price lens for Path of Exile 1 & 2",
   "license": "GPL-3.0-only",
@@ -23,7 +23,7 @@
     "dust:test": "node scripts/dust-test.mjs",
     "cluster:test": "node scripts/cluster-test.mjs",
     "warrant:test": "node scripts/warrant-test.mjs",
-    "test:matrix": "node --test test/matrix.test.mjs test/layout-merge.test.mjs test/unique-defaults.test.mjs test/support-parser.test.mjs test/mod-query.test.mjs test/pure-talent.test.mjs test/matrix-completeness.test.mjs test/ocr-chat.test.mjs test/ocr-fuzzy.test.mjs test/weapon-gem.test.mjs test/manual.test.mjs test/poe2.test.mjs test/poe2-matrix.test.mjs test/poe2-recognition.test.mjs test/poe2-campaign.test.mjs test/breach-ring.test.mjs test/game-watch.test.mjs test/game-identity.test.mjs test/search-sort.test.mjs test/search-card.test.mjs test/search-mods.test.mjs test/price-defaults.test.mjs test/trap-category.test.mjs test/listing-trade.test.mjs test/poe1-companion.test.mjs test/poe1-pricing.test.mjs test/poe1-regex.test.mjs test/regex-parity.test.mjs test/guide-tips.test.mjs test/price-relax.test.mjs test/guide-timer.test.mjs test/poe2-stats.test.mjs test/area-index.test.mjs test/price-ggg-and-updates.test.mjs test/search-window.test.mjs test/window-placement.test.mjs test/lens-drag.test.mjs test/live-protocol.test.mjs test/live-search.test.mjs test/stopwatch.test.mjs test/search-feedback.test.mjs test/prefix-source.test.mjs services/test/services.test.mjs",
+    "test:matrix": "node --test test/matrix.test.mjs test/layout-merge.test.mjs test/unique-defaults.test.mjs test/support-parser.test.mjs test/mod-query.test.mjs test/pure-talent.test.mjs test/matrix-completeness.test.mjs test/ocr-chat.test.mjs test/ocr-fuzzy.test.mjs test/weapon-gem.test.mjs test/manual.test.mjs test/poe2.test.mjs test/poe2-matrix.test.mjs test/poe2-recognition.test.mjs test/poe2-campaign.test.mjs test/breach-ring.test.mjs test/game-watch.test.mjs test/game-identity.test.mjs test/search-sort.test.mjs test/search-card.test.mjs test/search-mods.test.mjs test/price-defaults.test.mjs test/trap-category.test.mjs test/listing-trade.test.mjs test/poe1-companion.test.mjs test/poe1-pricing.test.mjs test/poe1-regex.test.mjs test/regex-parity.test.mjs test/guide-tips.test.mjs test/price-relax.test.mjs test/guide-timer.test.mjs test/poe2-stats.test.mjs test/area-index.test.mjs test/price-ggg-and-updates.test.mjs test/search-window.test.mjs test/window-placement.test.mjs test/lens-drag.test.mjs test/live-protocol.test.mjs test/live-search.test.mjs test/stopwatch.test.mjs test/search-feedback.test.mjs test/prefix-source.test.mjs test/mod-source-search.test.mjs services/test/services.test.mjs",
     "data:matrix": "node scripts/build-matrix-db.mjs",
     "data:poe1": "node scripts/build-matrix-db.mjs && node scripts/build-unique-catalog.mjs",
     "compare:poe1-game": "node scripts/compare-poe1-game-data.mjs",
