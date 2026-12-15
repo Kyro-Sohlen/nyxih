@@ -1,0 +1,1004 @@
+{
+  "ok": true,
+  "item": {
+    "raw": "Item Class: Tablet\nRarity: Normal\nDelirium Tablet\n--------\nItem Level: 1\n--------\n{ Implicit Modifier }\nAdds a Mirror of Delirium to a Map\n10 uses remaining\n--------\nCan be used in a personal Map Device to add modifiers to a Map.",
+    "itemClass": "Tablet",
+    "rarity": "normal",
+    "name": "",
+    "baseType": "Delirium Tablet",
+    "typeLine": "Delirium Tablet",
+    "itemLevel": 1,
+    "quality": null,
+    "corrupted": false,
+    "mirrored": false,
+    "sockets": [],
+    "socketGroups": [],
+    "links": 0,
+    "mods": [
+      {
+        "text": "Adds a Mirror of Delirium to a Map",
+        "display": "Adds a Mirror of Delirium to a Map",
+        "condition": null,
+        "type": "implicit",
+        "values": [],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 0,
+        "label": "implicit",
+        "matrix": {
+          "domain": "base_implicit",
+          "origin": "BaseImplicit",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "base_implicit",
+          "BaseImplicit"
+        ]
+      },
+      {
+        "text": "10 uses remaining",
+        "display": "10 uses remaining",
+        "condition": null,
+        "type": "implicit",
+        "values": [
+          10
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 0,
+        "label": "implicit",
+        "matrix": {
+          "domain": "base_implicit",
+          "origin": "BaseImplicit",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "base_implicit",
+          "BaseImplicit"
+        ]
+      }
+    ],
+    "influences": [],
+    "flags": [],
+    "grantedSkills": [],
+    "blueprint": null,
+    "defences": null,
+    "weapon": null,
+    "fractured": false,
+    "rawText": "Item Class: Tablet\nRarity: Normal\nDelirium Tablet\n--------\nItem Level: 1\n--------\n{ Implicit Modifier }\nAdds a Mirror of Delirium to a Map\n10 uses remaining\n--------\nCan be used in a personal Map Device to add modifiers to a Map.",
+    "game": "poe2",
+    "tabletUses": 10,
+    "matrixBase": {
+      "name": "Delirium Tablet",
+      "class": "Tablet"
+    }
+  },
+  "league": "Conquerors of Wraeclast",
+  "dust": null,
+  "dustUnknown": false,
+  "category": "map.tablet",
+  "isWarrant": false,
+  "listingLimit": 10,
+  "canLoadMore": true,
+  "nextListingCount": 10,
+  "reducedFrom": null,
+  "statusOption": "available",
+  "offlineFallback": false,
+  "exactBase": true,
+  "importantBase": true,
+  "fractured": false,
+  "fracturedOnly": false,
+  "corruptedOnly": false,
+  "filters": [
+    {
+      "id": "pseudo.pseudo_number_of_uses_remaining",
+      "text": "Uses remaining",
+      "display": "Uses remaining",
+      "roll": 10,
+      "enabled": true,
+      "min": 10,
+      "max": null,
+      "bounds": null,
+      "tier": null,
+      "pseudo": false,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "property": true,
+      "footer": false,
+      "minOnly": false,
+      "step": 1,
+      "applied": true
+    }
+  ],
+  "unmatched": [],
+  "baseImplicit": "",
+  "baseImplicitBase": "",
+  "fromOcr": false,
+  "total": 5056,
+  "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAAz2OzQoCMQyEX0VyLqLXPfsI3mQpWZpqoH807YKUvruti56GzMdMpoEULFVgaRBT4RhgAdyRHW6OoKsvH_jRoLwTTRoMKLDsCuUDsBl2Eqomng_RofqNso5WVyHRmTxy4PAcScMyu0fGohNS8GJD_2NHV2mu8TymXC-9r31Vv983cpy5-tN9VhToH_-b2FfAAAAA",
+  "queryBody": {
+    "query": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "pseudo.pseudo_number_of_uses_remaining",
+              "disabled": false,
+              "hide": false,
+              "value": {
+                "min": 10
+              }
+            }
+          ]
+        }
+      ],
+      "type": "Delirium Tablet"
+    },
+    "sort": {
+      "price": "asc"
+    }
+  },
+  "margin": 0.9,
+  "relaxed": false,
+  "mapRelaxed": false,
+  "mapRollsRelaxed": false,
+  "uniqueStatsRelaxed": false,
+  "enchantRelaxed": false,
+  "appliedCount": 1,
+  "relaxedFilters": [],
+  "widenLevel": 0,
+  "canWiden": false,
+  "statsCount": 9357,
+  "cached": false,
+  "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+  "priceSummary": {
+    "currency": "exalted",
+    "amount": 2,
+    "median": 3,
+    "count": 6,
+    "rawCount": 7,
+    "sellers": 6,
+    "low": 2,
+    "high": 5,
+    "ignored": 1,
+    "label": "from 2 exalted"
+  },
+  "listingOrder": "official",
+  "listings": [
+    {
+      "id": "8b4c64437523a31a8388d52352e246c54b54caab33bec0ca2447b8ce5909a3e7",
+      "price": {
+        "amount": 2,
+        "currency": "exalted",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Lucascastroeeh1#7991",
+      "indexed": "2026-12-15T22:09:05Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 1,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Frenety Hi, I would like to buy your Delirium Tablet listed for 2 exalted in Conquerors of Wraeclast (stash tab \"~price 2 exalted\"; position: left 2, top 3)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "ddff52979f8f47060f225d897ba4dcabc8225741139b97bd15d3c2d2848672eb",
+      "price": {
+        "amount": 2,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Honorem#5976",
+      "indexed": "2026-12-13T22:50:15Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 68,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@HonoremShadow Hi, I would like to buy your Delirium Tablet listed for 2 exalted in Conquerors of Wraeclast (stash tab \"~b/o 2 exalted\"; position: left 3, top 4)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "ca499b218f99415be76bc50515ca9d6ff5873d449ed2e5979d00eed279f0210f",
+      "price": {
+        "amount": 3,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Hootz224#4606",
+      "indexed": "2026-12-12T12:53:41Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 1,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@LiczmySieJakZydzi Hi, I would like to buy your Delirium Tablet listed for 3 exalted in Conquerors of Wraeclast (stash tab \"~b/o 3 exalted\"; position: left 21, top 13)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "a1f8a7bc6c36a7a45a414df51538879b914f5ac846a41915418b1389769ad4ee",
+      "price": {
+        "amount": 3,
+        "currency": "exalted",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Eldorado999#0549",
+      "indexed": "2026-12-15T23:47:38Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 80,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Bochka_Piva_Conq Hi, I would like to buy your Delirium Tablet listed for 3 exalted in Conquerors of Wraeclast (stash tab \"~price 3 exalted\"; position: left 1, top 24)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "7a0a5fd846780ec5f83df8dc8f4df044803e076e1377f262e89c7b1095f4926b",
+      "price": {
+        "amount": 5,
+        "currency": "exalted",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Nazarr#2959",
+      "indexed": "2026-12-14T15:22:32Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 79,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@AramaQ Hi, I would like to buy your Delirium Tablet listed for 5 exalted in Conquerors of Wraeclast (stash tab \"~price 5 exalted\"; position: left 1, top 24)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "81d0e3821d42bea6bf9a0d2092e61eb2eec45b39205b2ec5ebc6882de008116d",
+      "price": {
+        "amount": 5,
+        "currency": "exalted",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "Nazarr#2959",
+      "indexed": "2026-12-14T17:28:19Z",
+      "rarity": "magic",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Collector's Delirium Tablet of Persecution",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 80,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": {
+        "prefixes": 1,
+        "suffixes": 1,
+        "maxPrefixes": 1,
+        "maxSuffixes": 1,
+        "emptyPrefixes": 0,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "10% increased Rarity of Items found in Map",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Delirium Monsters in Map have 15% increased Pack Size",
+          "value": 15,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "10% increased Rarity of Items found in Map",
+          "key": "#% increased Rarity of Items found in Map",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "Collector's",
+              "tier": "P1",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 8,
+                  "max": 12
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Delirium Monsters in Map have 15% increased Pack Size",
+          "key": "Delirium Monsters in Map have #% increased Pack Size",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Persecution",
+              "tier": "S1",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 15,
+                  "max": 30
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@AramaQ Hi, I would like to buy your Collector's Delirium Tablet of Persecution listed for 5 exalted in Conquerors of Wraeclast (stash tab \"~price 5 exalted\"; position: left 2, top 5)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "3da9d71206820d86a34615f2ca1b6f61ce1f8f757d6396053d7e1bae814c47af",
+      "price": {
+        "amount": 5,
+        "currency": "exalted",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "nocki500#3873",
+      "indexed": "2026-12-14T21:37:15Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 1,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@nockizarr Hi, I would like to buy your Delirium Tablet listed for 5 exalted in Conquerors of Wraeclast (stash tab \"~price 5 exalted\"; position: left 2, top 20)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "33a3efa23ba404d16d754a53a8e1114509ca67dd7282b42a8c30a16a7c278d05",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "XiEtti#5198",
+      "indexed": "2026-12-15T20:16:03Z",
+      "rarity": "magic",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet of Shrines",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 78,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": {
+        "prefixes": 0,
+        "suffixes": 1,
+        "maxPrefixes": 1,
+        "maxSuffixes": 1,
+        "emptyPrefixes": 1,
+        "emptySuffixes": 0
+      },
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "explicit",
+          "label": "explicit",
+          "text": "Map has 96% increased chance to contain Shrines",
+          "value": 96,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Map has 96% increased chance to contain Shrines",
+          "key": "Map has #% increased chance to contain Shrines",
+          "label": "explicit",
+          "type": "explicit",
+          "domain": "explicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "of Shrines",
+              "tier": "S1",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 70,
+                  "max": 100
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Xi_Shadow Hi, I would like to buy your Delirium Tablet of Shrines listed for 1 chaos in Conquerors of Wraeclast (stash tab \"~price 1 chaos\"; position: left 3, top 15)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "70213e16bc6b322a4c26607759fa416c856f87442b4ef6c810bc2e77685c25d9",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "type": "~price",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "ibossx#6830",
+      "indexed": "2026-12-13T07:43:28Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 67,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@LemonTrap Hi, I would like to buy your Delirium Tablet listed for 1 chaos in Conquerors of Wraeclast (stash tab \"TO SELL\"; position: left 22, top 11)",
+      "hideoutToken": "",
+      "goldFee": null
+    },
+    {
+      "id": "e14530eb3e32708926fb7bd1032ef38e16392f496ab6a106260a1665c460320b",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "도아저궤동#5014",
+      "indexed": "2026-12-14T12:20:55Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Delirium Tablet",
+      "baseType": "Delirium Tablet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUHJlY3Vyc29yVGFibGV0cy9QcmVjdXJzb3JUYWJsZXREZWxpcml1bSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/8c2fac816e/PrecursorTabletDelirium.png",
+      "unidentified": false,
+      "ilvl": 1,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "Adds a Mirror of Delirium to a Map \n10 uses remaining",
+          "value": 10,
+          "mine": null,
+          "delta": null
+        }
+      ],
+      "preview": {
+        "itemClass": "Tablet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Adds a Mirror of Delirium to a Map 10 uses remaining",
+          "key": "Adds a Mirror of Delirium to a Map # uses remaining",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 10,
+                  "max": 10
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@가시나무새 안녕하세요, 1 chaos(으)로 올려놓은 Conquerors of Wraeclast 리그의 환영 서판(을)를 구매하고 싶습니다 (보관함 탭 \"~b/o 1 chaos\", 위치: 왼쪽 1, 상단 12)",
+      "hideoutToken": "",
+      "goldFee": null
+    }
+  ]
+}

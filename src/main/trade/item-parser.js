@@ -424,7 +424,11 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (/^Item Level:/i.test(trimmed)) item.itemLevel = Number(trimmed.replace(/^Item Level:\s*/i, '')) || null;
     // Maps print their tier inside the type line: "Ceremonial Map (Tier 11)".
     const mapTier = /\(Tier (\d+)\)/i.exec(trimmed);
-    if (mapTier && /map/i.test(item.itemClass || '')) item.mapTier = Number(mapTier[1]);
+    if (mapTier && /map|waystone/i.test(item.itemClass || '')) item.mapTier = Number(mapTier[1]);
+    const waystoneTier = /^Waystone Tier:\s*(\d+)/i.exec(trimmed);
+    if (waystoneTier) item.mapTier = Number(waystoneTier[1]);
+    const revives = /^Revives:\s*(\d+)/i.exec(trimmed);
+    if (revives) item.mapRevives = Number(revives[1]);
     const stack = /^Stack Size:\s*(\d+)\s*\/\s*(\d+)$/i.exec(trimmed);
     if (stack) {
       item.stackSize = Number(stack[1]);
@@ -490,7 +494,7 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (hiveblood) item.hiveblood = Number(hiveblood[1]);
     const grows = /Can grow into an? (.+?) item on the Genesis Tree/i.exec(trimmed);
     if (grows) item.growsInto = grows[1];
-    const mapProp = /^(Item Quantity|Item Rarity|Monster Pack Size|Atlas Drops):\s*([+-]?\d+(?:\.\d+)?)%/i.exec(
+    const mapProp = /^(Item Quantity|Item Rarity|Monster Pack Size|Atlas Drops|Waystone Drop Chance|Monster Effectiveness|Monster Rarity):\s*([+-]?\d+(?:\.\d+)?)%/i.exec(
       trimmed
     );
     if (mapProp) {
@@ -499,7 +503,10 @@ function parseItem(raw, { game = 'poe1' } = {}) {
         'item quantity': 'map_iiq',
         'item rarity': 'map_iir',
         'monster pack size': 'map_packsize',
-        'atlas drops': 'map_bonus'
+        'atlas drops': 'map_bonus',
+        'waystone drop chance': 'map_bonus',
+        'monster effectiveness': 'map_magic_monsters',
+        'monster rarity': 'map_rare_monsters'
       }[mapProp[1].toLowerCase()];
       if (key) item.mapBonus[key] = Number(mapProp[2]);
     }
@@ -765,7 +772,9 @@ function shouldPriceAsCurrency(item, game = 'poe1') {
   // Runes, soul cores and augments are PoE2 item classes. Never let those rules
   // claim a PoE1 weapon such as a Rune Dagger.
   if (game === 'poe2') {
-    return /^(?:augments?|runes?|omens?|essences?|delirium|soul\s*cores?)$/i.test(item.itemClass || '');
+    return /^(?:augments?|runes?|omens?|essences?|delirium|soul\s*cores?|idols?|vault\s*keys?|reliquary\s*keys?)$/i.test(
+      item.itemClass || ''
+    );
   }
   return false;
 }

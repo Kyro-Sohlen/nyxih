@@ -1481,6 +1481,72 @@ check(
   })(),
   'Enhancement allocations must not land in "Read but not filterable"; both Allocates rows default tick, base pins exactly, negative rolls keep their sign, and a zero-result pair relaxes one allocation with a visible chip'
 );
+check(
+  'PoE2 Tablets: singular class maps to map.tablet, base pins, uses remaining is an editable default filter, and the live fixture renders in smoke',
+  (() => {
+    const fixture = JSON.parse(read('test/fixtures/price-result-delirium-tablet.json'));
+    return (
+      read('src/main/trade/categories.js').includes("Tablet: 'map.tablet'") &&
+      read('src/main/trade/categories.js').includes('POE2_IDENTITY_CLASS') &&
+      read('src/main/trade/client.js').includes('const isTabletItem') &&
+      read('src/main/trade/client.js').includes('item.tabletUses') &&
+      read('src/main/trade/client.js').includes('pseudo.pseudo_number_of_uses_remaining') &&
+      read('src/main/trade/client.js').includes("'Uses remaining'") &&
+      read('src/main/trade/client.js').includes("reason: 'unsupported-class'") &&
+      read('src/main/trade/query.js').includes('const isWaystone') &&
+      read('src/main/trade/item-parser.js').includes('const waystoneTier') &&
+      read('src/renderer/js/views/price.js').includes('unsupported-class') &&
+      read('src/main/main.js').includes('priceTabletOk') &&
+      read('src/main/ipc.js').includes('price-result-delirium-tablet.json') &&
+      read('test/endgame-classes.test.mjs').includes('Delirium Tablet') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Uses remaining') &&
+      fixture.ok === true &&
+      fixture.category === 'map.tablet' &&
+      fixture.exactBase === true &&
+      fixture.unmatched.length === 0 &&
+      fixture.item.tabletUses === 10 &&
+      fixture.filters.length === 1 &&
+      fixture.filters[0].id === 'pseudo.pseudo_number_of_uses_remaining' &&
+      fixture.filters[0].enabled === true &&
+      fixture.filters[0].min === 10 &&
+      fixture.queryBody.query.type === 'Delirium Tablet' &&
+      fixture.listings.length >= 1
+    );
+  })(),
+  'Tablets must pin the base, expose Uses remaining from the implicit, never report the mechanic line as unfilterable, and pass the live smoke fixture'
+);
+check(
+  'All tradeable item classes are mapped or explicitly listed as unsupported; unknown classes error instead of broad fallback',
+  (() => {
+    const coverageTest = read('test/endgame-classes.test.mjs');
+    return (
+      read('src/main/trade/categories.js').includes("Tablet: 'map.tablet'") &&
+      read('src/main/trade/categories.js').includes("'Expedition Logbook': 'map.logbook'") &&
+      read('src/main/trade/categories.js').includes("'Trial Coins': 'map.barya'") &&
+      read('src/main/trade/categories.js').includes("'Inscribed Ultimatum': 'map.ultimatum'") &&
+      read('src/main/trade/categories.js').includes("Relics: 'sanctum.relic'") &&
+      read('src/main/trade/categories.js').includes("'Uncut Skill Gems': 'gem'") &&
+      read('src/main/trade/categories.js').includes("Charts: 'chart'") &&
+      read('src/main/trade/categories.js').includes("Blueprints: 'heistmission.blueprint'") &&
+      read('src/main/trade/categories.js').includes("'Expedition Logbooks': 'logbook'") &&
+      read('src/main/trade/item-parser.js').includes('vault\\s*keys?') &&
+      read('src/main/trade/item-parser.js').includes('idols?') &&
+      read('src/main/trade/client.js').includes("reason: 'unsupported-class'") &&
+      read('src/main/trade/client.js').includes('randomImplicitIds') &&
+      read('src/main/trade/client.js').includes('endgameMods') &&
+      read('src/main/trade/query.js').includes('Waystones are pinned by type') &&
+      coverageTest.includes('POE2_UNSUPPORTED') &&
+      coverageTest.includes('POE1_UNSUPPORTED') &&
+      coverageTest.includes('69, \'PoE2 supported classes\'') &&
+      coverageTest.includes('66, \'PoE1 supported classes\'') &&
+      coverageTest.includes('unsupported-class') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('69 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('66 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('No silent fallback')
+    );
+  })(),
+  'Tradeable classes (Tablets, Waystones, Logbooks, Relics, Baryas, Ultimatums, Breachstones, uncut/meta gems, PoE1 heist/league items) must map; untradeable/legacy classes must be listed; unknown classes must fail clearly'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

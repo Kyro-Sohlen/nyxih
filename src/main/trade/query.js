@@ -140,6 +140,9 @@ function buildQuery(
 
   const tradeBase = item.tradeBase || item.baseType;
   const isMap = /^maps$/i.test(item.itemClass || '');
+  const isWaystone =
+    /^waystones?$/i.test(item.itemClass || '') ||
+    /^waystone\s*\(tier\s+\d+\)/i.test(String(tradeBase || ''));
 
   if (item.rarity === 'unique') {
     // The unique name is fixed and the official trade site matches it even on
@@ -186,14 +189,23 @@ function buildQuery(
 
   // Maps are their tier and their rolls. The printed "Map (Tier N)" line is not a trade
   // type; tier and bonuses live under map_filters.
-  if (isMap) {
+  if (isMap || isWaystone) {
     const mapFilters = {};
     if (Number.isFinite(item.mapTier)) mapFilters.map_tier = { min: item.mapTier, max: item.mapTier };
-    if (/blight-ravaged/i.test(tradeBase || '')) mapFilters.map_uberblighted = { option: 'true' };
-    else if (/blighted/i.test(tradeBase || '')) mapFilters.map_blighted = { option: 'true' };
-    if (mapBonuses !== false) {
-      for (const [key, value] of Object.entries(item.mapBonus || {})) {
-        if (Number.isFinite(value)) mapFilters[key] = { min: value };
+    // Waystones are pinned by type ("Waystone (Tier N)") and every explicit
+    // mod is ticked; sending their derived Packsize/IIR/Drop Chance/Revives
+    // properties as extra map_filters duplicated those mods and made an exact
+    // roll combination over-constrained. Only the tier is sent for waystones.
+    if (isMap) {
+      if (/blight-ravaged/i.test(tradeBase || '')) mapFilters.map_uberblighted = { option: 'true' };
+      else if (/blighted/i.test(tradeBase || '')) mapFilters.map_blighted = { option: 'true' };
+      if (mapBonuses !== false) {
+        for (const [key, value] of Object.entries(item.mapBonus || {})) {
+          // PoE2's map filters expose IIR, packsize and drop chance but not item
+          // quantity; sending the PoE1 map_iiq key would reject the query.
+          if (!Number.isFinite(value) || (game === 'poe2' && key === 'map_iiq')) continue;
+          mapFilters[key] = { min: value };
+        }
       }
     }
     if (Object.keys(mapFilters).length) {

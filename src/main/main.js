@@ -4093,6 +4093,7 @@ async function runSmoke() {
   let priceBulkPoe2Ok = false;
   let priceInfoOk = false;
   let priceEnhancementOk = false;
+  let priceTabletOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -4851,6 +4852,61 @@ async function runSmoke() {
       console.log('SMOKE_ENHANCEMENT ' + JSON.stringify(enhancementState, null, 2));
     }
     await capture(priceWin, 'price-enhancement-amulet');
+    closePrice();
+    await wait(250);
+
+    // PoE2 Delirium Tablet: base pinned, mechanic implicit recognised, and
+    // "10 uses remaining" becomes an editable default-ticked Uses remaining row.
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Tablet',
+        'Rarity: Normal',
+        'Delirium Tablet',
+        '--------',
+        'Item Level: 1',
+        '--------',
+        '{ Implicit Modifier }',
+        'Adds a Mirror of Delirium to a Map',
+        '10 uses remaining',
+        '--------',
+        'Can be used in a personal Map Device to add modifiers to a Map.',
+        'SMOKE_FIXTURE=price-result-delirium-tablet.json'
+      ].join('\n')
+    });
+    await wait(1400);
+    const tabletState = await priceWin.webContents.executeJavaScript(
+      `(() => {
+        const text = document.body.innerText;
+        const rows = [...document.querySelectorAll('.stat-row')].map((row) => ({
+          text: row.querySelector('.stat-text')?.textContent?.trim() || '',
+          pressed: row.querySelector('.check')?.getAttribute('aria-pressed') || '',
+          min: row.querySelector('.stat-number')?.value ?? ''
+        }));
+        return {
+          rows,
+          unmatched: document.querySelectorAll('.unmatched-block').length,
+          unmatchedText: text.includes('Read but not filterable'),
+          exactBase: text.includes('Exact base only: Delirium Tablet'),
+          listingCards: document.querySelectorAll('.listing, [data-listing-toggle]').length,
+          hasMechanicRow: text.includes('Adds a Mirror of Delirium to a Map')
+        };
+      })()`
+    );
+    const usesRow = tabletState.rows.find((row) => row.text === 'Uses remaining');
+    priceTabletOk = Boolean(
+      usesRow &&
+        usesRow.pressed === 'true' &&
+        usesRow.min === '10' &&
+        tabletState.unmatched === 0 &&
+        !tabletState.unmatchedText &&
+        tabletState.exactBase &&
+        tabletState.listingCards >= 1 &&
+        !tabletState.hasMechanicRow
+    );
+    if (!priceTabletOk) {
+      console.log('SMOKE_TABLET ' + JSON.stringify(tabletState, null, 2));
+    }
+    await capture(priceWin, 'price-delirium-tablet');
     closePrice();
     await wait(250);
 
@@ -5924,6 +5980,7 @@ async function runSmoke() {
       priceBulkPoe2Ok,
       priceInfoOk,
       priceEnhancementOk,
+      priceTabletOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -6016,6 +6073,7 @@ async function runSmoke() {
     if (!priceBulkPoe2Ok) throw new Error('PoE2 bulk family cards did not show poe.ninja values and nearest siblings without listings');
     if (!priceInfoOk) throw new Error('Bulk item details dropdown did not show wiki description/drop info and source link');
     if (!priceEnhancementOk) throw new Error('Twisted Amulet Enhancement allocations were not filterable/ticked with a relaxed-pair fallback');
+    if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

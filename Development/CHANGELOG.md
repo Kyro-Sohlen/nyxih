@@ -1,5 +1,93 @@
 # Changelog
 
+## 0.105.0 - 2026-12-16 - PoE2 Tablets + endgame item-class coverage
+
+### Report
+
+- PoE2 **Delirium Tablet** (`Item Class: Tablet`, implicit `Adds a Mirror of
+  Delirium to a Map` / `10 uses remaining`) was not recognised; Price Check
+  ignored its implicit/uses and had no way to filter how many uses remained.
+- User also asked for an audit of every other item class so unsupported classes
+  do not silently fall back.
+
+### Root causes
+
+1. `Tablet` (singular clipboard class) had no alias to `Tablets`, so
+   `categoryFor('Tablet')` was null; `isImportantBase` did not pin tablets.
+2. The tablet implicit is a combined trade stat
+   (`implicit.stat_3879011313`, mechanic + `# use remaining`) plus
+   `pseudo.pseudo_number_of_uses_remaining`; the parser split the clipboard into
+   two unmatched lines and nothing built a uses filter.
+3. Normal/magic items with only implicit/endgame mods got no defaults; magic
+   items had no default-ticked mods at all.
+4. Many endgame/league classes (PoE2 Waystones, Logbooks, Relics, Breachstones,
+   Baryas, Ultimatums, Pinnacle Keys, uncut/meta gems, Wombgifts, Coin; PoE1
+   Breachstones, Logbooks, Relics, Charts, Enshrouded, Heist, Grafts, Idols,
+   Corpses, Leaguestones, Memories, Fishing Rod) had no category mapping.
+5. Uncategorised items could run a category-less search instead of failing
+   clearly.
+
+### Fixes
+
+- `categories.js`: aliases/lookup (`Tablet → Tablets`, singular/plural fallback,
+  `Focus → Foci`, `Fishing Rod → Fishing Rods`); PoE2 mappings for Tablet,
+  Waystones, Expedition Logbook, Trial Coins/Baryas, Inscribed Ultimatum,
+  Pinnacle Keys, Relics/Sanctified Relics, Uncut Skill/Spirit/Support Gems
+  (`gem`), Meta Skill Gem, Coin (left type-only), Omen; PoE1 mappings for
+  Breachstones, Expedition Logbooks, Relics/Sanctified Relics, Sanctum
+  Research, Charts, Enshrouded Items, Blueprints, Contracts, Heist
+  Gear/Tools/Cloaks/Brooches/Targets, Graft, Idols, Corpses, Leaguestones,
+  Memories, Fishing Rod; `POE2_IDENTITY_CLASS` / `POE1_IDENTITY_CLASS` +
+  `isEndgameClass`.
+- `client.js`:
+  - `isImportantBase` pins endgame classes (and PoE2 matrix tags:
+    `tower_augment`, `map_key_*`, `breachstone`, `expedition_logbook`, sanctum
+    relic, `fake_currency`).
+  - Tablets: detect by class or `tower_augment`; extract `item.tabletUses` from
+    `N uses remaining`; skip tablet implicit lines (base pin fixes mechanic);
+    `propertyFilterRows` adds `Uses remaining` (`pseudo.pseudo_number_of_uses_remaining`,
+    enabled, min = uses).
+  - Magic items default via `selectRareDefaultIds`; all explicit endgame mods
+    default-tick; PoE2 endgame random implicits default-tick (relic rolls,
+    logbook/ultimatum/trial/breachstone lines) while unresolved endgame
+    implicits are excluded from `unmatched`. PoE1 multi-area logbook implicits
+    stay unticked by default.
+  - `unsupported-class` guard: no category + no base pin + non-unique + no
+    heist rows returns a clear error with parsed filters, never a broad search.
+- `item-parser.js`: parse `Waystone Tier`, `Revives`, `Waystone Drop Chance`,
+  `Monster Effectiveness`, `Monster Rarity`; set `mapTier` for waystones;
+  `shouldPriceAsCurrency` adds PoE2 `vault keys`, `reliquary keys`, `idols`.
+- `query.js`: waystones send `type: "Waystone (Tier N)"` + `map_tier` + all
+  explicit mods; derived Packsize/IIR/Drop Chance/Revives are not duplicated
+  into `map_filters` (that over-constrained a synthetic live waystone query).
+  PoE2 `map_iiq` omitted.
+- `price.js`: `unsupported-class` message.
+
+### Verification
+
+- **Live Delirium Tablet** (temp rate budget): **5,056** available, 10 fetched
+  (first 2 exalted); `exactBase: true`, `unmatched: []`, uses row enabled min
+  10; query `{type:"Delirium Tablet", stats:[{pseudo.pseudo_number_of_uses_remaining:{min:10}}]}`.
+  Fixture `test/fixtures/price-result-delirium-tablet.json`.
+- New `test/endgame-classes.test.mjs` (12): class-coverage lock (PoE2 69/96
+  supported, 27 explicitly unsupported; PoE1 66/80, 14 unsupported); category
+  alias table; normal/unique Tablet; Waystone query; Logbook; Relic; Uncut
+  gem/Ultimatum/Barya/Breachstone/Pinnacle/Wombgift/Coin; PoE1 logbook/blueprint;
+  unsupported guard; currency routes; tablet fixture.
+- Full suite **342/342**; overlay audit **109**.
+- Smoke: new `priceTabletOk` block (uses row ticked min 10, exact-base label,
+  no unmatched/mechanic row, listings) passed with all other flags; capture
+  `price-delirium-tablet`. Copy to `Documentation/media/price-delirium-tablet.png`.
+- New `docs/ENDGAME-ITEM-SUPPORT.md`; FEATURES/README links.
+- Controlled live probes hit GGG's server-side search limit twice and used a
+  temporary rate budget; no normal-budget searches were consumed. Waystone/
+  Logbook/Relic/other endgame classes are covered by local parser/query checks
+  and verified trade category metadata, not every class was live-searched.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.104.1 - 2026-12-16 - PoE2 Enhancement allocations + exact jewellery bases
 
 ### Report

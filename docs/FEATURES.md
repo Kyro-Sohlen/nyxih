@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.104.1 (2026-12-16)
+**Status:** current as of 0.105.0 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -154,6 +154,24 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Endgame item classes + Tablets (0.105.0):**
+  - **PoE2 Tablets** pin their exact base, read `N uses remaining` into an
+    editable default-ticked **Uses remaining** filter, and expose unique tablet
+    modifiers; the two implicit lines are no longer unmatched.
+  - **Mapped endgame classes:** Waystones (tier pinned), Expedition Logbooks,
+    Breachstones, Trial Coins/Baryas, Inscribed Ultimatum, Pinnacle Keys,
+    Relics/Sanctified Relics, Wombgifts, Coin, Uncut Skill/Spirit/Support Gems,
+    Meta Skill Gem, plus PoE1 Breachstones, Logbooks, Relics, Charts, Enshrouded
+    Items, Blueprints, Contracts, Heist equipment, Grafts, Idols, Corpses,
+    Leaguestones, Memories and Fishing Rods.
+  - Every explicit endgame modifier is ticked by default; magic items default-
+    tick their valuable mods; PoE2 endgame random implicits default-tick when
+    trade indexes them.
+  - Unknown/untradeable classes now say so clearly (`unsupported-class`) instead
+    of running a category-less fallback search. See
+    [ENDGAME-ITEM-SUPPORT.md](ENDGAME-ITEM-SUPPORT.md) for the full class audit
+    (96 PoE2 classes: 69 supported, 27 legacy/untradeable; 80 PoE1 classes: 66
+    supported, 14 legacy/untradeable).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and

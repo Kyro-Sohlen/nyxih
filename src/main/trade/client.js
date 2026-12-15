@@ -21,7 +21,7 @@ const poeDb = require('../data/poe-db');
 const { loadStats, resolveMod, normalizeText } = require('./stats');
 const { buildQuery, tradeUrl } = require('./query');
 const { TtlCache } = require('./cache');
-const { categoryFor, isEquipment, normalizeClass } = require('./categories');
+const { categoryFor, isEquipment, isEndgameClass, normalizeClass } = require('./categories');
 const { pseudoFor, withValue } = require('./pseudo');
 const { loadItems, baseFromName, loadCurrencyIcons, loadStaticData, currencyIdFor, currencyMetaFor } = require('./items-data');
 const { ninjaPrice } = require('./ninja');
@@ -285,6 +285,18 @@ function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = fals
         minOnly: true
       }
     );
+  }
+  // PoE2 Precursor Tablets: the base implicit fixes the mechanic and the only
+  // variable is how many uses are left. Search it through GGG's dedicated
+  // pseudo stat ("# uses remaining (Tablets)"), default to the printed count.
+  if (Number.isFinite(item.tabletUses) && item.tabletUses >= 0) {
+    add('pseudo.pseudo_number_of_uses_remaining', 'Uses remaining', item.tabletUses, true, {
+      factor: 1,
+      minValue: item.tabletUses,
+      step: 1,
+      format: (v) => String(v),
+      allowZero: true
+    });
   }
   return rows;
 }
@@ -2958,16 +2970,23 @@ async function priceGem(
   game = normalizeGame(game);
   if (game === 'poe2') {
     const itemClass = String(item.itemClass || '');
-    const support = /support/i.test(itemClass);
-    const metaCategory = /meta/i.test(itemClass);
-    const category = support ? 'gem.supportgem' : metaCategory ? 'gem.metagem' : 'gem.activegem';
+    const uncut = /uncut/i.test(itemClass);
+    const support = !uncut && /support/i.test(itemClass);
+    const metaCategory = !uncut && /meta/i.test(itemClass);
+    const category = uncut
+      ? 'gem'
+      : support
+        ? 'gem.supportgem'
+        : metaCategory
+          ? 'gem.metagem'
+          : 'gem.activegem';
     const query = {
       status: { option: 'available' },
       type: item.baseType || item.name,
       stats: [{ type: 'and', filters: [] }],
       filters: { type_filters: { filters: { category: { option: category } } } }
     };
-    if (!support && !metaCategory && Number.isFinite(item.gemLevel)) {
+    if (!uncut && !support && !metaCategory && Number.isFinite(item.gemLevel)) {
       query.filters.misc_filters = {
         filters: { gem_level: { min: item.gemLevel, max: item.gemLevel } }
       };
@@ -3140,13 +3159,35 @@ async function priceMap(item, { league, cacheDir, onProgress = () => {}, listing
 function isImportantBase(item, game) {
   const itemClass = String(item.itemClass || '');
   if (/jewel/i.test(itemClass) || /flask|charm|tincture/i.test(itemClass)) return true;
+  // Endgame item classes are identified by their base: a Tablet's mechanic, a
+  // Waystone's tier, a Logbook's biome/level and a Relic's slot all differ by
+  // base, so pin the exact base instead of searching the whole category.
+  if (isEndgameClass(itemClass, game)) return true;
   if (game !== 'poe2') return false;
   try {
     const base = getMatrixEngine('poe2').base(item.baseType || item.typeLine);
     if (!base) return false;
     const baseClass = String(base.class_name || itemClass);
+    const tags = base.tags || {};
     const implicit = String(base.implicit || '');
     if (/jewel|flask|charm|tincture/i.test(baseClass)) return true;
+    if (
+      isEndgameClass(baseClass, 'poe2') ||
+      tags.tower_augment ||
+      tags.map_key_low ||
+      tags.map_key_medium ||
+      tags.map_key_high ||
+      tags.map_key_highest ||
+      tags.breachstone ||
+      tags.expedition_logbook ||
+      tags.small_sanctum_relic ||
+      tags.medium_sanctum_relic ||
+      tags.large_sanctum_relic ||
+      tags.int_special_relic ||
+      tags.fake_currency
+    ) {
+      return true;
+    }
     // Matrix class names are plural for jewellery ("Rings", "Amulets",
     // "Belts"); accept both forms so the exact base (and its implicit) is
     // pinned for normal/rare jewellery too.
@@ -3277,6 +3318,22 @@ async function priceCheck({
   if (specialBase && effectiveBaseImplicit) {
     item.specialBase = true;
     item.baseImplicit = effectiveBaseImplicit;
+  }
+  // PoE2 Precursor Tablets print their mechanic and uses as two implicit lines.
+  // The exact base already guarantees the mechanic; extract the uses count so it
+  // becomes an editable "Uses remaining" filter instead of two unmatched lines.
+  const isTabletItem =
+    /^tablets?$/i.test(String(item.itemClass || '')) ||
+    /^tablets?$/i.test(String(matrixBase?.class_name || '')) ||
+    Boolean(matrixBase?.tags?.tower_augment);
+  if (isTabletItem) {
+    const usesMod = (item.mods || []).find((mod) =>
+      /^\d+\s+uses? remaining$/i.test(String(mod.text || '').trim())
+    );
+    if (usesMod) {
+      const uses = Number(String(usesMod.text).trim().match(/^(\d+)/)?.[1]);
+      if (Number.isFinite(uses) && uses >= 0) item.tabletUses = uses;
+    }
   }
 
   // Unidentified uniques: the unique name is fixed, and the official trade site
@@ -3637,6 +3694,17 @@ async function priceCheck({
     ? []
     : item.mods
         .filter((mod) => {
+          // Tablet implicits are the base's fixed mechanic plus its remaining
+          // uses. The base pin covers the mechanic and the property row below
+          // covers uses; keeping either as a stat filter produces an unfilterable
+          // line (or a redundant base-implicit row).
+          if (
+            isTabletItem &&
+            mod.type === 'implicit' &&
+            !/^corrupted/i.test(String(mod.label || ''))
+          ) {
+            return false;
+          }
           if (
             specialBase &&
             (game === 'poe2'
@@ -3853,11 +3921,39 @@ async function priceCheck({
   }
 
   // undefined = first look at this item, so tick the valuable rows; an explicit
-  // array (even empty) is the user's own choice. Only rares get defaults: a
-  // unique is identified by its name and a magic base by its base type, and one
-  // mod roll would collapse either market.
+  // array (even empty) is the user's own choice.
   const viscera = /^viscera$/i.test(item.itemClass || '');
   const isMap = /^maps$/i.test(item.itemClass || '');
+  const endgameItem =
+    isEndgameClass(item.itemClass, game) ||
+    Boolean(matrixBase && isEndgameClass(matrixBase.class_name, game)) ||
+    isTabletItem;
+  // Implicits that are not guaranteed by the base (relic mods, logbook/biome
+  // lines, Inscribed Ultimatum/Trial Coin level lines, corrupted implicits) are
+  // part of the item being priced and must default-tick. Base-guaranteed
+  // implicits stay optional because the exact base (or category) defines them.
+  const isBaseImplicit = (text) => {
+    const key = baseImplicitKey(text);
+    if (!key) return false;
+    return baseImplicitKeys.some(
+      (baseKey) => baseKey === key || baseKey.includes(key) || key.includes(baseKey)
+    );
+  };
+  // PoE2 endgame implicits (relic rolls, logbook level lines, ultimatum/trial
+  // lines, breachstone level) are part of the searchable item. PoE1 logbooks
+  // print several areas' implicits on one item; ticking all of those would
+  // over-constrain the query, so PoE1 keeps implicit rows available but uses
+  // base pin + explicit defaults.
+  const randomImplicitIds =
+    game === 'poe2' && endgameItem
+      ? grouped
+          .filter((group) =>
+            (group.mods || []).some(
+              (mod) => mod.type === 'implicit' && !isBaseImplicit(mod.text)
+            )
+          )
+          .map((group) => group.id)
+      : [];
   // A fresh clipboard read can arrive as an empty selection from an older
   // renderer state. For uniques that means "use the defaults", not "price with
   // no filters"; a real manual search has values or a non-empty selection.
@@ -3888,10 +3984,24 @@ async function priceCheck({
           // safer than guessing which fixed row is actually a random variant;
           // users can untick rows they don't care about.
           grouped.map((group) => group.id)
-        : item.rarity === 'rare' || viscera || grownBase || rolledMap || enchantedBase
+        : item.rarity === 'rare' ||
+            item.rarity === 'magic' ||
+            viscera ||
+            grownBase ||
+            rolledMap ||
+            enchantedBase
           ? selectRareDefaultIds(grouped, item, { isMap })
           : []
       : enabledIds;
+  // Endgame items (waystones, logbooks, relics, tablets, ultimatums, …) are
+  // priced by every explicit modifier, not just the top-scored affixes. Keep
+  // them all ticked by default; users can still untick individual rows.
+  if (enabledIds === undefined && endgameItem) {
+    const endgameMods = grouped
+      .filter((group) => (group.mods || []).some((mod) => mod.type !== 'implicit'))
+      .map((group) => group.id);
+    defaultIds = [...new Set([...defaultIds, ...endgameMods])];
+  }
   // Corruption implicits are part of the item's identity even on magic/rare/map
   // items; keep them ticked regardless of the normal rarity defaults.
   if (enabledIds === undefined) {
@@ -3899,6 +4009,9 @@ async function priceCheck({
       .filter((group) => group.mods.some((mod) => /^corrupted/i.test(String(mod.label || ''))))
       .map((group) => group.id);
     defaultIds = [...new Set([...corruptedIds, ...defaultIds])];
+  }
+  if (enabledIds === undefined && randomImplicitIds.length) {
+    defaultIds = [...new Set([...defaultIds, ...randomImplicitIds])];
   }
   // Elemental resistance is a default price dimension for every non-unique
   // item (magic rings included), even when the only roll is an implicit.
@@ -3917,7 +4030,22 @@ async function priceCheck({
   // order is not guaranteed; never drop a support from the query because its skill
   // is unticked — the user's ticks are the truth.
   const active = grouped.filter((group) => defaultIds.includes(group.id));
-  const unmatched = resolutions.filter((entry) => !entry.stat);
+  // Endgame implicits that GGG does not index as stats (tablet mechanic/uses,
+  // logbook biome, Inscribed Ultimatum/Trial Coin/Breachstone level lines) are
+  // fixed by the pinned base, not unfilterable modifiers. Keep them out of
+  // "Read but not filterable"; resolved implicit stats (relic rolls) still
+  // appear as normal rows.
+  const unmatched = resolutions.filter((entry) => {
+    if (entry.stat) return false;
+    if (
+      endgameItem &&
+      entry.mod.type === 'implicit' &&
+      !/^corrupted/i.test(String(entry.mod.label || ''))
+    ) {
+      return false;
+    }
+    return true;
+  });
   const unmatchedSeen = new Set(unmatched.map((entry) => normalizeText(entry.mod.text)));
   for (const text of fixedTexts) {
     const key = normalizeText(text);
@@ -4151,6 +4279,27 @@ async function priceCheck({
       };
     })
   ];
+
+  // Never fall back to a broad "any item" search when neither the class nor the
+  // base identifies the market. Known tradeable classes map to a category (or
+  // pin their base); a brand-new class should say so clearly instead of silently
+  // returning unrelated listings.
+  if (
+    !category &&
+    !useExactBase &&
+    item.rarity !== 'unique' &&
+    !heistGroups.length &&
+    !(game === 'poe2' && /wombgift/i.test(item.itemClass || ''))
+  ) {
+    return {
+      ok: false,
+      reason: 'unsupported-class',
+      item,
+      filters,
+      unmatched: unmatched.map((entry) => entry.mod.text),
+      message: `No trade category is mapped for item class "${item.itemClass || 'unknown'}" yet.`
+    };
+  }
 
   const preview = {
     ok: false,

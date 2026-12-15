@@ -54,6 +54,34 @@ const CATEGORY_BY_CLASS = {
   Charms: 'azmeri.charm',
   'Sanctum Relics': 'sanctum.relic',
   Wombgifts: 'wombgift',
+
+  // Tradeable endgame / league item classes (categories verified against the
+  // PoE1 trade filter metadata). Previously these fell through to no category
+  // and a broad/meaningless search.
+  Breachstones: 'map.breachstone',
+  'Expedition Logbooks': 'logbook',
+  'Expedition Logbook': 'logbook',
+  Logbooks: 'logbook',
+  Relics: 'sanctum.relic',
+  'Sanctified Relics': 'sanctum.relic',
+  'Sanctum Research': 'sanctum.research',
+  Charts: 'chart',
+  'Enshrouded Items': 'enshrouded',
+  Blueprints: 'heistmission.blueprint',
+  Contracts: 'heistmission.contract',
+  'Heist Gear': 'heistequipment.heistweapon',
+  'Heist Tools': 'heistequipment.heisttool',
+  'Heist Cloaks': 'heistequipment.heistutility',
+  'Heist Brooches': 'heistequipment.heistreward',
+  'Heist Targets': 'currency.heistobjective',
+  Graft: 'graft',
+  Grafts: 'graft',
+  Idols: 'idol',
+  Corpses: 'corpse',
+  Leaguestones: 'leaguestone',
+  Memories: 'memoryline',
+  'Fishing Rod': 'weapon.rod',
+  'Fishing Rods': 'weapon.rod'
 };
 
 const VISCERA_CATEGORY = {
@@ -87,7 +115,10 @@ const CLASS_ALIASES = {
   'Two Handed Axe': 'Two Hand Axes',
   'Two Handed Mace': 'Two Hand Maces',
   'Two Handed Sword': 'Two Hand Swords',
-  Wand: 'Wands'
+  Wand: 'Wands',
+  Tablet: 'Tablets',
+  Focus: 'Foci',
+  'Fishing Rod': 'Fishing Rods'
 };
 
 function normalizeClass(itemClass) {
@@ -149,7 +180,40 @@ const POE2_CATEGORY_BY_CLASS = {
   'Skill Gems': 'gem.activegem',
   'Support Gems': 'gem.supportgem',
   'Meta Gems': 'gem.metagem',
-  'Divination Cards': 'card'
+  'Meta Skill Gem': 'gem.metagem',
+  'Meta Skill Gems': 'gem.metagem',
+  'Skill Gem': 'gem.activegem',
+  'Support Gem': 'gem.supportgem',
+  'Uncut Skill Gems': 'gem',
+  'Uncut Spirit Gems': 'gem',
+  'Uncut Support Gems': 'gem',
+  'Uncut Skill Gem': 'gem',
+  'Uncut Spirit Gem': 'gem',
+  'Uncut Support Gem': 'gem',
+  'Divination Cards': 'card',
+
+  // PoE2 endgame / league item classes (trade category options verified
+  // against /api/trade2/data/filters).
+  Tablet: 'map.tablet',
+  'Expedition Logbook': 'map.logbook',
+  'Expedition Logbooks': 'map.logbook',
+  Logbook: 'map.logbook',
+  Logbooks: 'map.logbook',
+  'Trial Coins': 'map.barya',
+  'Trial Coin': 'map.barya',
+  Baryas: 'map.barya',
+  Barya: 'map.barya',
+  'Inscribed Ultimatum': 'map.ultimatum',
+  'Inscribed Ultimatums': 'map.ultimatum',
+  'Ultimatum Keys': 'map.ultimatum',
+  'Pinnacle Key': 'map.bosskey',
+  Relics: 'sanctum.relic',
+  Relic: 'sanctum.relic',
+  'Sanctified Relic': 'sanctum.relic',
+  'One Hand Sword': 'weapon.onesword',
+  'Two Hand Sword': 'weapon.twosword',
+  Omen: 'currency.omen',
+  Omens: 'currency.omen'
 };
 
 const POE2_EQUIPMENT = new Set([
@@ -160,11 +224,39 @@ const POE2_EQUIPMENT = new Set([
   'Quivers', 'Shields', 'Tower Shields', 'Crest Shields', 'Targes', 'Foci', 'Bucklers'
 ]);
 
+function lookupCategory(table, itemClass) {
+  const normalized = normalizeClass(itemClass);
+  if (!normalized) return null;
+  const candidates = [normalized];
+  if (!/s$/i.test(normalized)) candidates.push(`${normalized}s`);
+  else candidates.push(normalized.replace(/s$/i, ''));
+  for (const candidate of candidates) {
+    if (table[candidate]) return table[candidate];
+  }
+  return null;
+}
+
 function categoryFor(itemClass, visceraSlot, game = 'poe1') {
   const normalized = normalizeClass(itemClass);
-  if (game === 'poe2') return POE2_CATEGORY_BY_CLASS[normalized] || null;
+  if (game === 'poe2') return lookupCategory(POE2_CATEGORY_BY_CLASS, itemClass);
   if (normalized === 'Viscera') return VISCERA_CATEGORY[visceraSlot] || 'viscera';
-  return CATEGORY_BY_CLASS[normalized] || null;
+  return lookupCategory(CATEGORY_BY_CLASS, itemClass);
+}
+
+// Classes whose base type is the item's identity (endgame content/tier/level)
+// rather than a generic equipment slot. These must pin their exact base, even
+// when the class itself has no category filter (e.g. PoE2 Wombgifts).
+const POE2_IDENTITY_CLASS =
+  /^(?:tablets?|waystones?|(?:expedition\s+)?logbooks?|breachstones?|baryas?|trial coins?|pinnacle keys?|inscribed ultimatums?|(?:sanctified\s+)?relics?|wombgifts?|coins?|uncut\s+(?:skill|spirit|support)\s+gems?)$/i;
+const POE1_IDENTITY_CLASS =
+  /^(?:breachstones?|(?:expedition\s+)?logbooks?|(?:sanctified\s+)?relics?|charts?|enshrouded items?|blueprints?|contracts?|heist (?:gear|tools?|cloaks?|brooches?|targets?)|grafts?|idols?|corpses?|leaguestones?|memories?|fishing rods?)$/i;
+
+function isEndgameClass(itemClass, game = 'poe1') {
+  const normalized = normalizeClass(itemClass);
+  if (!normalized) return false;
+  return game === 'poe2'
+    ? POE2_IDENTITY_CLASS.test(normalized)
+    : POE1_IDENTITY_CLASS.test(normalized);
 }
 
 /**
@@ -210,5 +302,8 @@ module.exports = {
   POE2_EQUIPMENT,
   CATEGORY_BY_CLASS,
   EQUIPMENT_CLASSES,
-  VISCERA_CATEGORY
+  VISCERA_CATEGORY,
+  POE2_IDENTITY_CLASS,
+  POE1_IDENTITY_CLASS,
+  isEndgameClass
 };
