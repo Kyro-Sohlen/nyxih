@@ -1,5 +1,84 @@
 # Changelog
 
+## 0.104.1 - 2026-12-16 - PoE2 Enhancement allocations + exact jewellery bases
+
+### Report
+
+- Normal **Twisted Amulet** with `{ Enhancement }` ×2 (`Allocates Delayed
+  Danger`, `Allocates Killer Instinct`) and `{ Implicit Modifier } -1 Prefix
+  Modifier allowed` showed both Allocates lines under **Read but not
+  filterable**.
+- Reproduced with `previewOnly`: item.mods types `[unknown, unknown, implicit]`,
+  `unmatched: ["Allocates Delayed Danger","Allocates Killer Instinct"]`,
+  `exactBase: false`, implicit filter present but unticked with `min: 1`.
+
+### Root causes
+
+1. `mod-headers.js` had no `{ Enhancement }` rule. GGG indexes the Allocates
+   stats as **enchant** (`enchant.stat_2954116742|45329` Delayed Danger,
+   `|56453` Killer Instinct); without a header match they became `unknown`.
+2. Normal rarity items only counted explicit mods as a "grown base", so they
+   started with no ticked rows.
+3. `isImportantBase` tested `^(ring|amulet|belt)$` against matrix class names
+   that are plural (`Rings`/`Amulets`/`Belts`) → Twisted Amulet was not pinned
+   to its exact base.
+4. `groupMin` clamped negative rolls with `Math.max(1, ...)`, so
+   `-1 Prefix Modifier allowed` (implicit.stat_3182714256) resolved to min 1.
+5. A double-allocation market can be empty: temp-budget probes showed base-only
+   10000, Delayed Danger 21, Killer Instinct 32, **both 0**. Widen steps only
+   changed roll margins, never allocations.
+
+### Fixes
+
+- `mod-headers.js`: `{ Enhancement }` → `{ type: 'enchant', label: 'enchant' }`
+  before generic rules; corruption enhancement remains corrupted.
+- `client.js`:
+  - `isImportantBase` accepts `(?:rings?|amulets?|belts?)`.
+  - `enchantedBase` for normal items with enchant mods; `selectRareDefaultIds`
+    always includes enchant groups (identity), bypassing value-based top-N.
+  - `groupMin` keeps negative signs (`Math.floor(roll * margin)`).
+  - Double-allocation fallback: when exact pair has 0 listings, try each
+    allocation alone, use the first non-zero market, set `enchantRelaxed`,
+    mutate `attempt.mods` to the applied groups so `applied` flags are correct;
+    `relaxedFilters`/`filterRelaxationInfo` include it.
+  - `widenSteps` adds keep-A / keep-B / base-only steps for multi-allocation
+    enchant groups.
+  - Result carries `enchantRelaxed` (preview false, final from fallback/attempt).
+- `price.js`: adds the **allocation relaxed** chip with explanation that no
+  listing matched both Enhancement allocations and ticks are preserved.
+- Live result: exact pair 0 → Delayed Danger 21 listings, 10 fetched (first 1
+  exalted); exact base Twisted Amulet; both rows ticked, Killer Instinct
+  `applied:false`, no unmatched, implicit `min:-1`.
+
+### Tests / fixtures / smoke / docs
+
+- New `test/enhancement.test.mjs` (4): header mapping, Twisted Amulet preview
+  (exactBase, unmatched empty, both allocation filters enabled with Enchant ids,
+  implicit min -1), Stellar Amulet exact-base pinning, fixture assertions.
+  `{ Enhancement }` case added to `test/support-parser.test.mjs`.
+- New live fixture `test/fixtures/price-result-twisted-amulet.json` (21 total,
+  10 listings, enchantRelaxed true, relaxedFilters [Killer Instinct], query type
+  Twisted Amulet, applied [true,false], no unmatched).
+- Smoke: new `priceEnhancementOk` block opens the fixture and asserts E badges,
+  both rows pressed, implicit row present/unticked, no unmatched block,
+  allocation-relaxed chip, exact-base label, listings; captures
+  `price-enhancement-amulet`. Matrix **330/330**, audit **107**.
+- Smoke harness hardening (test-only):
+  - The lens stale-focus test now moves the real cursor to the lens point (via a
+    new `cursor x y` clickthrough-helper command / `setCursor`) while the press
+    runs, so the cursor poll no longer mistakes the distant real pointer for a
+    drag and skips the toggle. Cursor and lens position are restored afterward.
+  - Bulk-info smoke waits for the mocked prefetch title before clicking and
+    reopens once if a late render reset the panel.
+  - Two consecutive full smoke runs passed after these changes.
+- New `docs/ENHANCEMENT-FILTERS.md`; update FEATURES/README/BULK docs links.
+- No live GGG trade searches on the normal budget; controlled probes/fetch used
+  a temporary rate budget only.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.104.0 - 2026-12-15 - Bulk item details: hover summaries + expandable wiki info
 
 ### Follow-up request

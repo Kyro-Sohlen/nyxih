@@ -32,6 +32,7 @@ public class NyxihHitTest {
   [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT point);
   [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   public struct POINT { public int X; public int Y; }
   public static string Hit(int x, int y) {
     POINT point;
@@ -61,6 +62,11 @@ while ($true) {
   }
   if ($parts[0] -eq 'hit') {
     Write-Output ("hit " + [NyxihHitTest]::Hit([int]$parts[1], [int]$parts[2]))
+    continue
+  }
+  if ($parts[0] -eq 'cursor') {
+    [void][NyxihHitTest]::SetCursorPos([int]$parts[1], [int]$parts[2])
+    Write-Output ("cursor " + $parts[1] + " " + $parts[2])
     continue
   }
   $hwnd = [IntPtr]([long]$parts[1])
@@ -201,6 +207,13 @@ function leftButtonDown() {
   return run('lbutton 0 0');
 }
 
+/** Smoke-only: position the real cursor so synthetic lens presses mirror a real click. */
+function setCursor(x, y) {
+  return run(`cursor ${Math.round(Number(x))} ${Math.round(Number(y))}`, 1500).then(
+    (value) => typeof value === 'string' && value.startsWith('cursor ')
+  );
+}
+
 function prepare() {
   return ensureStarted();
 }
@@ -227,6 +240,7 @@ module.exports = {
   hitTest,
   hitAllowsLens,
   leftButtonDown,
+  setCursor,
   prepare,
   stop
 };

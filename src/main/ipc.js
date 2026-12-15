@@ -421,13 +421,15 @@ function registerIpc(ctx) {
         const marker = /SMOKE_FIXTURE=(price-result-[a-z0-9-]+\.json)/i.exec(printed);
         // Known smoke captures: price-result.json,
         // price-result-runic-astrolabe.json, price-result-crimson-copper.json,
-        // price-result-crimson-leather.json, price-result-soul-core-of-tacati.json.
+        // price-result-crimson-leather.json, price-result-soul-core-of-tacati.json,
+        // price-result-twisted-amulet.json.
         const smokeFixtures = new Set([
           'price-result.json',
           'price-result-runic-astrolabe.json',
           'price-result-crimson-copper.json',
           'price-result-crimson-leather.json',
-          'price-result-soul-core-of-tacati.json'
+          'price-result-soul-core-of-tacati.json',
+          'price-result-twisted-amulet.json'
         ]);
         const fixtureName = marker && smokeFixtures.has(marker[1]) ? marker[1] : 'price-result.json';
         const fixture = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);

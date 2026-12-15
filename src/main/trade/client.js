@@ -1610,7 +1610,23 @@ function selectRareDefaultIds(grouped, item = {}, { isMap = false, limit = 4 } =
             (group.roll > 0 || group.bounds)
         )
         .map((group) => group.id);
-  return [...new Set([...identity, ...ids, ...highTier, ...strongRunes, ...pseudoResistance])];
+  // Enchantments (instilled / Enhancement allocations such as Twisted Amulet's
+  // two "Allocates ..." lines) are part of the item's identity. They are
+  // usually numberless presence filters, so the value-based top-N would drop
+  // them; always keep them ticked.
+  const enchantIds = grouped
+    .filter((group) => (group.mods || []).some((mod) => mod.type === 'enchant'))
+    .map((group) => group.id);
+  return [
+    ...new Set([
+      ...enchantIds,
+      ...identity,
+      ...ids,
+      ...highTier,
+      ...strongRunes,
+      ...pseudoResistance
+    ])
+  ];
 }
 
 /* ---------------- mercenaries ---------------- */
@@ -1906,6 +1922,9 @@ function groupMin(group, item, mins, margin, rangeMin) {
   if (rangeMin) return null;
 
   if (group.pseudo) return Math.max(1, Math.round(group.roll * 0.85));
+  // Negative rolls (e.g. "-1 Prefix Modifier allowed", negative resistances)
+  // must search at/below the printed value, not clamp up to a positive 1.
+  if (group.roll < 0) return Math.floor(group.roll * margin);
   return Math.max(1, Math.floor(group.roll * margin));
 }
 
@@ -1951,6 +1970,30 @@ function widenSteps(item, active) {
       return steps;
     }
     if (active.length > 2) steps.push({ margin: 0.7, mods: active.slice(0, -1), rangeMin: false });
+  }
+  // Two numberless Enhancement allocations (e.g. Twisted Amulet): once the
+  // exact pair is exhausted, widen by keeping one allocation, then base-only.
+  const allocationGroups = active.filter(
+    (group) =>
+      (group.mods || []).some((mod) => mod.type === 'enchant') &&
+      /^Allocates\b/i.test(String(group.text || ''))
+  );
+  if (item.rarity !== 'unique' && allocationGroups.length > 1) {
+    for (const group of allocationGroups) {
+      steps.push({
+        margin: 0.9,
+        mods: active.filter((entry) => entry === group || !allocationGroups.includes(entry)),
+        rangeMin: false,
+        enchantRelaxed: true
+      });
+    }
+    steps.push({
+      margin: 0.9,
+      mods: active.filter((entry) => !allocationGroups.includes(entry)),
+      rangeMin: false,
+      baseOnly: true,
+      enchantRelaxed: true
+    });
   }
   return steps;
 }
@@ -2072,9 +2115,17 @@ function twiceCorruptedForSpecs(item, corruptionGroups, specs) {
 function filterRelaxationInfo(
   filters,
   appliedIds,
-  { uniqueStatsRelaxed = false, reducedFrom = null, mapRelaxed = false, mapRollsRelaxed = false } = {}
+  {
+    uniqueStatsRelaxed = false,
+    enchantRelaxed = false,
+    reducedFrom = null,
+    mapRelaxed = false,
+    mapRollsRelaxed = false
+  } = {}
 ) {
-  const widened = Boolean(uniqueStatsRelaxed || reducedFrom || mapRelaxed || mapRollsRelaxed);
+  const widened = Boolean(
+    uniqueStatsRelaxed || enchantRelaxed || reducedFrom || mapRelaxed || mapRollsRelaxed
+  );
   const applied = appliedIds instanceof Set ? appliedIds : new Set(appliedIds || []);
   const enabled = (filters || []).filter((filter) => filter.enabled);
   return {
@@ -3096,7 +3147,10 @@ function isImportantBase(item, game) {
     const baseClass = String(base.class_name || itemClass);
     const implicit = String(base.implicit || '');
     if (/jewel|flask|charm|tincture/i.test(baseClass)) return true;
-    if (/^(ring|amulet|belt)$/i.test(baseClass)) return true;
+    // Matrix class names are plural for jewellery ("Rings", "Amulets",
+    // "Belts"); accept both forms so the exact base (and its implicit) is
+    // pinned for normal/rare jewellery too.
+    if (/^(?:rings?|amulets?|belts?)$/i.test(baseClass)) return true;
     if (/grants skill|charm slot/i.test(implicit)) return true;
     if (/expert/i.test(item.baseType || '')) return true;
     if (/^(normal|magic)$/i.test(item.rarity) && Number(base.req_level) >= 60) return true;
@@ -3819,6 +3873,10 @@ async function priceCheck({
   // A normal item with explicit mods is a grown/crafted base (Simplex Amulet from a
   // Wombgift, for example); its explicit rolls are what the market prices.
   const grownBase = item.rarity === 'normal' && item.mods.some((mod) => mod.type === 'explicit');
+  // A normal base whose only extra mods are enhancements (e.g. Twisted Amulet
+  // with two instilled notables) is priced by those allocations, not by the
+  // bare base. Treat it like a grown item so the enchant rows are ticked.
+  const enchantedBase = item.rarity === 'normal' && item.mods.some((mod) => mod.type === 'enchant');
   const rolledMap = isMap && item.mods.some((mod) => mod.type === 'explicit');
   let defaultIds =
     enabledIds === undefined
@@ -3830,7 +3888,7 @@ async function priceCheck({
           // safer than guessing which fixed row is actually a random variant;
           // users can untick rows they don't care about.
           grouped.map((group) => group.id)
-        : item.rarity === 'rare' || viscera || grownBase || rolledMap
+        : item.rarity === 'rare' || viscera || grownBase || rolledMap || enchantedBase
           ? selectRareDefaultIds(grouped, item, { isMap })
           : []
       : enabledIds;
@@ -4139,6 +4197,7 @@ async function priceCheck({
       relaxed: false,
       mapRelaxed: false,
       mapRollsRelaxed: false,
+      enchantRelaxed: false,
       widenLevel: level,
       canWiden: false,
       statsCount: stats.count
@@ -4186,6 +4245,7 @@ async function priceCheck({
       ? []
       : specs;
   let uniqueStatsRelaxed = false;
+  let enchantRelaxed = false;
   let complexityReducedFrom = null;
   let uniqueFallbackAlreadyRan = false;
   let search;
@@ -4327,6 +4387,51 @@ async function priceCheck({
     appliedSpecs = [];
   }
 
+  // A normal/rare base with two Enhancement allocations (Twisted/Distorted
+  // Amulet) can have no listing for the exact pair. Relax one allocation at a
+  // time so the check still returns comparable listings; the ticks stay as the
+  // user left them and the card shows an "allocation relaxed" chip.
+  if (
+    !exactSelection &&
+    (search.total || 0) === 0 &&
+    item.rarity !== 'unique' &&
+    attempt.mods.length > 1
+  ) {
+    const allocationGroups = attempt.mods.filter(
+      (group) =>
+        (group.mods || []).some((mod) => mod.type === 'enchant') &&
+        /^Allocates\b/i.test(String(group.text || ''))
+    );
+    if (allocationGroups.length > 1) {
+      for (const group of allocationGroups) {
+        const relaxedGroups = attempt.mods.filter(
+          (entry) => entry === group || !allocationGroups.includes(entry)
+        );
+        const relaxedSpecs = groupSpecsFor(relaxedGroups, { margin: 0.9, rangeMin: false });
+        try {
+          onProgress('enchant-relax', { kept: group.text });
+          const alt = await runSearch(
+            item,
+            relaxedSpecs,
+            league,
+            category,
+            searchOptionsForSpecs(relaxedSpecs)
+          );
+          if ((alt.total || 0) > 0) {
+            search = alt;
+            appliedSpecs = relaxedSpecs;
+            attempt.mods = relaxedGroups;
+            enchantRelaxed = true;
+            break;
+          }
+        } catch (error) {
+          if (error.code === 'rate-limited') return rateLimitPreview(error);
+          /* try the other allocation */
+        }
+      }
+    }
+  }
+
   // A unique's printed rolls can resolve to filters that exclude every current
   // listing (a rare choice-pool combination, bad local/global mapping, new mods,
   // or an unusually high roll). The matrix tells us which rows are random
@@ -4405,6 +4510,7 @@ async function priceCheck({
   // Show the minima that were actually sent (fallbacks may have relaxed rolls
   // to the affix band or dropped a row).
   const usedMins = new Map(appliedSpecs.map((spec) => [spec.id, spec.min]));
+  if (attempt.enchantRelaxed) enchantRelaxed = true;
   const chosen = { search, ...attempt };
 
   if (debugDir) {
@@ -4455,6 +4561,7 @@ async function priceCheck({
   const ids = (search.result || []).slice(0, limit);
   const { appliedCount, relaxedFilters } = filterRelaxationInfo(filters, appliedIds, {
     uniqueStatsRelaxed,
+    enchantRelaxed,
     reducedFrom: complexityReducedFrom,
     mapRelaxed,
     mapRollsRelaxed
@@ -4491,6 +4598,7 @@ async function priceCheck({
     mapRelaxed,
     mapRollsRelaxed,
     uniqueStatsRelaxed,
+    enchantRelaxed,
     appliedCount,
     relaxedFilters,
     widenLevel: level,

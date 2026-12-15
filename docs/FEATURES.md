@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.104.0 (2026-12-15)
+**Status:** current as of 0.104.1 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -146,6 +146,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   shown with attribution; no wiki text is bundled. Items with no wiki page get
   a search link, and wiki failures never block the price card. See
   [BULK-ITEM-INFO.md](BULK-ITEM-INFO.md).
+- **PoE2 Enhancement allocations (0.104.1):** `{ Enhancement }` modifiers
+  ("Allocates Delayed Danger", "Allocates Killer Instinct", …) are classified in
+  the Enchant trade family and stay filterable instead of landing under "Read
+  but not filterable". Normal bases with Enhancements tick those allocations by
+  default; PoE2 amulets/rings/belts pin their exact base; negative rolls such
+  as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
+  has no listings the check falls back to one allocation and shows an
+  **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and

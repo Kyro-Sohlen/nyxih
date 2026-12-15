@@ -1452,6 +1452,35 @@ check(
   })(),
   'bulk rows need a hover summary and expandable wiki details (effect/use/drop) with source attribution; no wiki text may be bundled outside the smoke fixture'
 );
+check(
+  'PoE2 Enhancement allocations (Twisted Amulet) are filterable, ticked by default, exact-base pinned, with a labelled single-allocation fallback',
+  (() => {
+    const fixture = JSON.parse(read('test/fixtures/price-result-twisted-amulet.json'));
+    return (
+      read('src/main/trade/mod-headers.js').includes('\\benhancement\\b') &&
+      read('src/main/trade/client.js').includes('const enchantedBase') &&
+      read('src/main/trade/client.js').includes('(?:rings?|amulets?|belts?)') &&
+      read('src/main/trade/client.js').includes('const allocationGroups') &&
+      read('src/main/trade/client.js').includes('enchantRelaxed') &&
+      read('src/main/trade/client.js').includes('if (group.roll < 0) return Math.floor(group.roll * margin)') &&
+      read('src/renderer/js/views/price.js').includes('allocation relaxed') &&
+      read('src/main/main.js').includes('priceEnhancementOk') &&
+      read('src/main/ipc.js').includes('price-result-twisted-amulet.json') &&
+      read('test/enhancement.test.mjs').includes('Twisted Amulet') &&
+      read('test/support-parser.test.mjs').includes("['{ Enhancement }', 'enchant']") &&
+      read('docs/ENHANCEMENT-FILTERS.md').includes('Allocates Delayed Danger') &&
+      fixture.exactBase === true &&
+      fixture.unmatched.length === 0 &&
+      fixture.enchantRelaxed === true &&
+      fixture.filters.filter((filter) => /^Allocates /.test(filter.display || '')).length === 2 &&
+      fixture.filters.filter((filter) => /^Allocates /.test(filter.display || '')).every((filter) => filter.enabled) &&
+      fixture.filters.find((filter) => filter.label === 'implicit')?.min === -1 &&
+      fixture.queryBody.query.type === 'Twisted Amulet' &&
+      fixture.listings.length >= 1
+    );
+  })(),
+  'Enhancement allocations must not land in "Read but not filterable"; both Allocates rows default tick, base pins exactly, negative rolls keep their sign, and a zero-result pair relaxes one allocation with a visible chip'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

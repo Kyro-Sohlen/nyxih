@@ -976,6 +976,9 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : '',
     result.uniqueStatsRelaxed
       ? '<span class="chip chip-warn" title="No listing matched every unique modifier; this check widened to the closest comparable market. Your ticks are unchanged — untick stats to narrow the search.">stats relaxed</span>'
+      : '',
+    result.enchantRelaxed
+      ? '<span class="chip chip-warn" title="No listing matched both Enhancement allocations; this check relaxed one allocation. Your ticks are unchanged — untick a row to narrow the search.">allocation relaxed</span>'
       : ''
   ]
     .filter(Boolean)

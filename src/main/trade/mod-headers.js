@@ -11,6 +11,10 @@ const RULES = [
   // even though the item header calls them corruption.
   { match: /corruption enhancement/i, type: 'enchant', label: 'corrupted' },
   { match: /corruption implicit/i, type: 'implicit', label: 'corrupted' },
+  // PoE2 1.0 prints "{ Enhancement }" for instilled-amulet allocations
+  // (Twisted/Distorted Amulet passives like "Allocates Delayed Danger"). GGG's
+  // trade site indexes those Allocates ... lines in the Enchant family.
+  { match: /\benhancement\b/i, type: 'enchant', label: 'enchant' },
   // Explicit affix-source tags win before the generic prefix/suffix rules.
   // Affix names are stripped before matching (see classifyModHeader), so a
   // normal prefix named "Hunter's" cannot look like Hunter influence.

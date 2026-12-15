@@ -157,6 +157,7 @@ test('classifies every advanced header family from the game data', () => {
     ['{ Crafted Modifier — Life }', 'crafted'],
     ['{ Enchanted Modifier — Life }', 'enchant'],
     ['{ Instilled Modifier — Notable }', 'enchant'],
+    ['{ Enhancement }', 'enchant'],
     ['{ Rune Modifier — Life }', 'rune'],
     ['{ Sanctified Modifier — Life }', 'sanctified'],
     ['{ Future Unknown Modifier — Life }', 'unknown']
@@ -226,6 +227,7 @@ test('specific implicit and socketable headers keep their label', () => {
   assert.equal(classifyModHeader('{ Soul Core Modifier }').label, 'soulcore');
   assert.equal(classifyModHeader('{ Augment Modifier }').label, 'augment');
   assert.equal(classifyModHeader('{ Instilled Modifier — Notable }').label, 'enchant');
+  assert.equal(classifyModHeader('{ Enhancement }').label, 'enchant');
 });
 
 

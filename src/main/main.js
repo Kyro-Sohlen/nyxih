@@ -4092,6 +4092,7 @@ async function runSmoke() {
   let priceBulkOk = false;
   let priceBulkPoe2Ok = false;
   let priceInfoOk = false;
+  let priceEnhancementOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -4715,11 +4716,24 @@ async function runSmoke() {
       await wait(250);
       await openPriceCheck({ itemText: infoCase.text });
       await wait(1200);
-      await wait(500); // the mocked wiki prefetch fills hover titles
       const hostExpr = infoCase.open === 'sibling'
         ? `[...document.querySelectorAll('.sibling')].find((li) => li.dataset.infoName === ${JSON.stringify(infoCase.sibling)})`
         : "document.querySelector('.bulk-info')";
-      const clicked = await priceWin.webContents.executeJavaScript(
+      // Wait for the mocked wiki prefetch to fill the hover title, so the row is
+      // in its settled state before clicking. A late render can still reset an
+      // open panel; the retry below reopens it if that race happens.
+      let titleReady = false;
+      for (let attempt = 0; attempt < 12 && !titleReady; attempt += 1) {
+        await wait(150);
+        titleReady = await priceWin.webContents.executeJavaScript(
+          `(() => {
+            const host = ${hostExpr};
+            const button = host?.querySelector('[data-info-toggle]');
+            return Boolean(button && button.title && button.title !== 'Click for item details');
+          })()`
+        );
+      }
+      const openInfo = () => priceWin.webContents.executeJavaScript(
         `(() => {
           const host = ${hostExpr};
           const button = host?.querySelector('[data-info-toggle]');
@@ -4728,7 +4742,20 @@ async function runSmoke() {
           return true;
         })()`
       );
+      let clicked = await openInfo();
       await wait(350);
+      const panelOpen = await priceWin.webContents.executeJavaScript(
+        `(() => {
+          const host = ${hostExpr};
+          const panel = host?.querySelector('[data-info-panel]');
+          return Boolean(panel && !panel.hidden);
+        })()`
+      );
+      if (!panelOpen) {
+        await wait(250);
+        clicked = (await openInfo()) || clicked;
+        await wait(350);
+      }
       const infoState = await priceWin.webContents.executeJavaScript(
         `(() => {
           const host = ${hostExpr};
@@ -4759,6 +4786,71 @@ async function runSmoke() {
     }
     priceInfoOk = infoResults.every((entry) => entry.passed);
     if (!priceInfoOk) console.log('SMOKE_INFO ' + JSON.stringify(infoResults, null, 2));
+    closePrice();
+    await wait(250);
+
+    // PoE2 Enhancement allocations (Twisted Amulet): both "Allocates ..." lines
+    // must be filterable and ticked by default (not "Read but not filterable"),
+    // the base must be pinned, and the exact-pair fallback shows the relaxed
+    // allocation chip instead of failing silently.
+    closePrice();
+    await wait(250);
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Amulets',
+        'Rarity: Normal',
+        'Twisted Amulet',
+        '--------',
+        'Item Level: 72',
+        '--------',
+        '{ Enhancement }',
+        'Allocates Delayed Danger',
+        '{ Enhancement }',
+        'Allocates Killer Instinct',
+        '--------',
+        '{ Implicit Modifier }',
+        '-1 Prefix Modifier allowed',
+        'SMOKE_FIXTURE=price-result-twisted-amulet.json'
+      ].join('\n')
+    });
+    await wait(1400);
+    const enhancementState = await priceWin.webContents.executeJavaScript(
+      `(() => {
+        const text = document.body.innerText;
+        const rows = [...document.querySelectorAll('.stat-row')].map((row) => ({
+          text: row.querySelector('.stat-text')?.textContent?.trim() || '',
+          badge: row.querySelector('.stat-tier-badge')?.textContent?.trim() || '',
+          pressed: row.querySelector('.check')?.getAttribute('aria-pressed') || ''
+        }));
+        return {
+          rows,
+          unmatched: document.querySelectorAll('.unmatched-block').length,
+          unmatchedText: text.includes('Read but not filterable'),
+          relaxedChip: text.includes('allocation relaxed'),
+          listingCards: document.querySelectorAll('.listing, [data-listing-toggle]').length,
+          exactBase: text.includes('Exact base only: Twisted Amulet')
+        };
+      })()`
+    );
+    const allocationRows = enhancementState.rows.filter((row) =>
+      /^Allocates /.test(row.text)
+    );
+    priceEnhancementOk = Boolean(
+      allocationRows.length === 2 &&
+        allocationRows.every((row) => row.pressed === 'true' && row.badge === 'E') &&
+        enhancementState.rows.some(
+          (row) => row.text === '-1 Prefix Modifier allowed' && row.pressed === 'false'
+        ) &&
+        enhancementState.unmatched === 0 &&
+        !enhancementState.unmatchedText &&
+        enhancementState.relaxedChip &&
+        enhancementState.listingCards >= 1 &&
+        enhancementState.exactBase
+    );
+    if (!priceEnhancementOk) {
+      console.log('SMOKE_ENHANCEMENT ' + JSON.stringify(enhancementState, null, 2));
+    }
+    await capture(priceWin, 'price-enhancement-amulet');
     closePrice();
     await wait(250);
 
@@ -4829,6 +4921,18 @@ async function runSmoke() {
     const hitLensPos = iconWindow.getPosition();
     const hitLensDip = { x: hitLensPos[0] + 28, y: hitLensPos[1] + 28 };
     const hitLensPhysical = lensHitPoint(null, hitLensDip);
+    // The real cursor must be at the lens for this synthetic press: the cursor
+    // poll treats a distant pointer as a drag, which would skip the pending
+    // click toggle even though the hit test itself succeeds.
+    const cursorBeforeLens = screen.getCursorScreenPoint();
+    let cursorBeforeLensPhysical = cursorBeforeLens;
+    try {
+      cursorBeforeLensPhysical = screen.dipToScreenPoint(cursorBeforeLens) || cursorBeforeLens;
+    } catch {
+      /* keep DIP as a fallback */
+    }
+    await clickthrough.setCursor(hitLensPhysical.x, hitLensPhysical.y).catch(() => false);
+    await wait(120);
     const hitLensResult = await clickthrough.hitTest(hitLensPhysical.x, hitLensPhysical.y);
     const hitLensHwnd = windowHwndString(iconWindow);
     lensHitTestOk = clickthrough.hitAllowsLens(hitLensResult, hitLensHwnd);
@@ -4849,6 +4953,10 @@ async function runSmoke() {
     await wait(250);
     iconWindow.setPosition(lensStoredPos[0], lensStoredPos[1]);
     await wait(300);
+    await clickthrough
+      .setCursor(cursorBeforeLensPhysical.x, cursorBeforeLensPhysical.y)
+      .catch(() => false);
+    await wait(120);
     iconWindow.setAlwaysOnTop(lensWasTopmost);
     nativeOwnershipPaused = false;
     startNativeOwnershipWatch();
@@ -5815,6 +5923,7 @@ async function runSmoke() {
       priceBulkOk,
       priceBulkPoe2Ok,
       priceInfoOk,
+      priceEnhancementOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -5906,6 +6015,7 @@ async function runSmoke() {
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');
     if (!priceBulkPoe2Ok) throw new Error('PoE2 bulk family cards did not show poe.ninja values and nearest siblings without listings');
     if (!priceInfoOk) throw new Error('Bulk item details dropdown did not show wiki description/drop info and source link');
+    if (!priceEnhancementOk) throw new Error('Twisted Amulet Enhancement allocations were not filterable/ticked with a relaxed-pair fallback');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

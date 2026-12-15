@@ -1,0 +1,1604 @@
+{
+  "ok": true,
+  "item": {
+    "raw": "Item Class: Amulets\nRarity: Normal\nTwisted Amulet\n--------\nItem Level: 72\n--------\n{ Enhancement }\nAllocates Delayed Danger\n{ Enhancement }\nAllocates Killer Instinct\n--------\n{ Implicit Modifier }\n-1 Prefix Modifier allowed",
+    "itemClass": "Amulets",
+    "rarity": "normal",
+    "name": "",
+    "baseType": "Twisted Amulet",
+    "typeLine": "Twisted Amulet",
+    "itemLevel": 72,
+    "quality": null,
+    "corrupted": false,
+    "mirrored": false,
+    "sockets": [],
+    "socketGroups": [],
+    "links": 0,
+    "mods": [
+      {
+        "text": "Allocates Delayed Danger",
+        "display": "Allocates Delayed Danger",
+        "condition": null,
+        "type": "enchant",
+        "values": [],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 0,
+        "label": "enchant",
+        "matrix": {
+          "domain": "unknown_unclassified",
+          "confidence": "none",
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "unknown_unclassified"
+        ]
+      },
+      {
+        "text": "Allocates Killer Instinct",
+        "display": "Allocates Killer Instinct",
+        "condition": null,
+        "type": "enchant",
+        "values": [],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 1,
+        "label": "enchant",
+        "matrix": {
+          "domain": "unknown_unclassified",
+          "confidence": "none",
+          "tradeStatId": null,
+          "rune": null
+        },
+        "domains": [
+          "unknown_unclassified"
+        ]
+      },
+      {
+        "text": "-1 Prefix Modifier allowed",
+        "display": "-1 Prefix Modifier allowed",
+        "condition": null,
+        "type": "implicit",
+        "values": [
+          -1
+        ],
+        "bounds": null,
+        "unscalable": false,
+        "tier": null,
+        "affix": null,
+        "affixType": null,
+        "affixId": 2,
+        "label": "implicit",
+        "matrix": {
+          "domain": "base_implicit",
+          "origin": "BaseImplicit",
+          "confidence": "exact",
+          "multiRoll": false,
+          "tradeStatId": "implicit.stat_3182714256",
+          "rune": null
+        },
+        "domains": [
+          "base_implicit",
+          "BaseImplicit"
+        ]
+      }
+    ],
+    "influences": [],
+    "flags": [],
+    "grantedSkills": [],
+    "blueprint": null,
+    "defences": null,
+    "weapon": null,
+    "fractured": false,
+    "rawText": "Item Class: Amulets\nRarity: Normal\nTwisted Amulet\n--------\nItem Level: 72\n--------\n{ Enhancement }\nAllocates Delayed Danger\n{ Enhancement }\nAllocates Killer Instinct\n--------\n{ Implicit Modifier }\n-1 Prefix Modifier allowed",
+    "game": "poe2",
+    "matrixBase": {
+      "name": "Twisted Amulet",
+      "class": "Amulets"
+    }
+  },
+  "league": "Conquerors of Wraeclast",
+  "dust": null,
+  "dustUnknown": false,
+  "category": "accessory.amulet",
+  "isWarrant": false,
+  "listingLimit": 10,
+  "canLoadMore": true,
+  "nextListingCount": 10,
+  "reducedFrom": null,
+  "statusOption": "available",
+  "offlineFallback": false,
+  "exactBase": true,
+  "importantBase": true,
+  "fractured": false,
+  "fracturedOnly": false,
+  "corruptedOnly": false,
+  "filters": [
+    {
+      "id": "implicit.stat_3182714256",
+      "text": "# Prefix Modifier allowed",
+      "display": "-1 Prefix Modifier allowed",
+      "roll": -1,
+      "parts": [],
+      "tier": null,
+      "label": "implicit",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "pseudoCount": 0,
+      "implicit": true,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": false,
+      "min": -1,
+      "max": null,
+      "exact": false,
+      "bounds": null,
+      "applied": false
+    },
+    {
+      "id": "enchant.stat_2954116742|45329",
+      "text": "Allocates Delayed Danger",
+      "display": "Allocates Delayed Danger",
+      "roll": 0,
+      "parts": [],
+      "tier": null,
+      "label": "enchant",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": null,
+      "max": null,
+      "exact": false,
+      "bounds": null,
+      "applied": true
+    },
+    {
+      "id": "enchant.stat_2954116742|56453",
+      "text": "Allocates Killer Instinct",
+      "display": "Allocates Killer Instinct",
+      "roll": 0,
+      "parts": [],
+      "tier": null,
+      "label": "enchant",
+      "orIds": null,
+      "negated": false,
+      "fuzzy": false,
+      "presence": false,
+      "choice": false,
+      "alwaysFixed": false,
+      "variable": false,
+      "pseudo": false,
+      "pseudoCount": 0,
+      "implicit": false,
+      "fractured": false,
+      "mercenary": null,
+      "linkGroup": null,
+      "enabled": true,
+      "min": null,
+      "max": null,
+      "exact": false,
+      "bounds": null,
+      "applied": false
+    }
+  ],
+  "unmatched": [],
+  "baseImplicit": "",
+  "baseImplicitBase": "",
+  "fromOcr": false,
+  "total": 21,
+  "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA02NywrCMBBFf0VmHYTWVGl3_oM7KTKaKR2IaWkmFQn5dxMf4HLuuXdOBC8owUMXYZqFJwcd4Ips8WoJknrzjM8R5DlToc6AgoGt0PIBbHJM7jaik23pX-q20VW1P-g6V1e0gf4FutnVbX5t2BdLXg9oPSkY2dD3SH3q1U95erAXMpvjPVgSSC8nx87ftgAAAA",
+  "queryBody": {
+    "query": {
+      "status": {
+        "option": "available"
+      },
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "enchant.stat_2954116742",
+              "value": {
+                "option": 45329
+              },
+              "disabled": false,
+              "hide": false
+            }
+          ]
+        }
+      ],
+      "type": "Twisted Amulet"
+    },
+    "sort": {
+      "price": "asc"
+    }
+  },
+  "margin": 0.9,
+  "relaxed": false,
+  "mapRelaxed": false,
+  "mapRollsRelaxed": false,
+  "uniqueStatsRelaxed": false,
+  "enchantRelaxed": true,
+  "appliedCount": 1,
+  "relaxedFilters": [
+    {
+      "id": "enchant.stat_2954116742|56453",
+      "text": "Allocates Killer Instinct"
+    }
+  ],
+  "widenLevel": 0,
+  "canWiden": true,
+  "statsCount": 9357,
+  "cached": false,
+  "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+  "priceSummary": {
+    "currency": "exalted",
+    "amount": 1,
+    "median": 10,
+    "count": 5,
+    "rawCount": 5,
+    "sellers": 5,
+    "low": 1,
+    "high": 77,
+    "ignored": 0,
+    "label": "from 1 exalted"
+  },
+  "listingOrder": "official",
+  "listings": [
+    {
+      "id": "ab4ef92bb91129aa12686c1108f50b0eff21af3b2f91b6e58c980916f3da8f6a",
+      "price": {
+        "amount": 1,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "bmshadid#6732",
+      "indexed": "2026-12-15T15:23:20Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 73,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Exposed to the Storm",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Exposed to the Storm",
+          "key": "Allocates Exposed to the Storm",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@YapThisGameisSH Hi, I would like to buy your Twisted Amulet listed for 1 exalted in Conquerors of Wraeclast (stash tab \"1 Exalt\"; position: left 1, top 12)",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "879b794c9b1c56ccc9f13a475a9acb0abb32936e7de237bff82449867c0769ff",
+      "price": {
+        "amount": 1,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "베오르그#3747",
+      "indexed": "2026-12-15T10:27:19Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 73,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Tolerant Equipment",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Tolerant Equipment",
+          "key": "Allocates Tolerant Equipment",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@베오르그#3747 Hi, I would like to buy your Twisted Amulet listed for 1 exalted in Conquerors of Wraeclast (stash tab \"3\"; position: left 0, top 0).",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "5f63bae2a2f370776b6d05cb43d108f4fdbf76c3ea46ec26a182803a5815c79f",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "UnunseptiumAD#3865",
+      "indexed": "2026-12-15T20:16:50Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 80,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Empowering Remains",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Empowering Remains",
+          "key": "Allocates Empowering Remains",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@StarkRavingDuel Hi, I would like to buy your Twisted Amulet listed for 1 chaos in Conquerors of Wraeclast (stash tab \"1\"; position: left 11, top 1)",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "a98dba36303ea280f07716116691252d6e796a71bf7e4a2c0a85fe665eaefba3",
+      "price": {
+        "amount": 10,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "KimJaeJoonG#0541",
+      "indexed": "2026-12-12T13:47:54Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 71,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Spellblade",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Spellblade",
+          "key": "Allocates Spellblade",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@KiMJaeJoonG_COF Hi, I would like to buy your Twisted Amulet listed for 10 exalted in Conquerors of Wraeclast (stash tab \"12\"; position: left 10, top 1)",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "4b249c5973c24bd301883b02fe2ce87c21fc9b84359c4f8d001c804346153818",
+      "price": {
+        "amount": 2,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "dozzger#0744",
+      "indexed": "2026-12-14T17:35:36Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 80,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Impact Force",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Impact Force",
+          "key": "Allocates Impact Force",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@dozzger#0744 Hi, I would like to buy your Twisted Amulet listed for 2 chaos in Conquerors of Wraeclast (stash tab \"uniq\"; position: left 11, top 1).",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "6b9c6b0ca214ae9a7d7c1792f9dd6b4395909018d25335e3b8ec611228356965",
+      "price": {
+        "amount": 3,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "PROD3S#9822",
+      "indexed": "2026-12-15T21:53:52Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 68,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Honed Blade",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Honed Blade",
+          "key": "Allocates Honed Blade",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@driesss Hi, I would like to buy your Twisted Amulet listed for 3 chaos in Conquerors of Wraeclast (stash tab \"$\"; position: left 3, top 7)",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "00a00f09fb5d73a23c1819668b83a1e026f8679994e84d4b6a42b753ee87090f",
+      "price": {
+        "amount": 25,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "qwessence#7375",
+      "indexed": "2026-12-13T03:33:24Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 65,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Stand and Deliver",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Stand and Deliver",
+          "key": "Allocates Stand and Deliver",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@qwessence#7375 Hi, I would like to buy your Twisted Amulet listed for 25 exalted in Conquerors of Wraeclast (stash tab \"5\"; position: left 2, top 0).",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "967b301ee197a2a744120480a7cebaed78d60b74e5c23bcb5d5c37238dc4a4ae",
+      "price": {
+        "amount": 5,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "Sukkubix#5777",
+      "indexed": "2026-12-15T08:29:51Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 79,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates The Noble Wolf",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates The Noble Wolf",
+          "key": "Allocates The Noble Wolf",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@Sukkubix#5777 Hi, I would like to buy your Twisted Amulet listed for 5 chaos in Conquerors of Wraeclast (stash tab \"1\"; position: left 2, top 11).",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "29cb220b01adee263508f5147c76898259440c3ea05032e1a0e8fdd79d89a9bd",
+      "price": {
+        "amount": 10,
+        "currency": "chaos",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-chaos.png"
+      },
+      "account": "宇宙#6895",
+      "indexed": "2026-12-15T19:12:54Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 80,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Symbol of Defiance",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Symbol of Defiance",
+          "key": "Allocates Symbol of Defiance",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@救死扶伤大脚 你好，我想購買 扭曲項鍊 標價 10 chaos 在 Conquerors of Wraeclast (倉庫頁 \"1\"; 位置: 左 2, 上 12)",
+      "hideoutToken": "",
+      "goldFee": 1
+    },
+    {
+      "id": "ea5810a40edf7a85695269705915b3e9b1cf5addf6b0070666ac5dd6613cad1c",
+      "price": {
+        "amount": 77,
+        "currency": "exalted",
+        "type": "~b/o",
+        "icon": "nyxih-icon://icons/poe2-exalted.png"
+      },
+      "account": "dostojnyy#0940",
+      "indexed": "2026-12-14T21:38:34Z",
+      "rarity": "normal",
+      "itemClass": "",
+      "gem": false,
+      "name": "",
+      "typeLine": "Twisted Amulet",
+      "baseType": "Twisted Amulet",
+      "icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvVHdpc3RlZEFtdWxldCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/19aaf324a3/TwistedAmulet.png",
+      "unidentified": false,
+      "ilvl": 71,
+      "corrupted": false,
+      "quality": null,
+      "gemLevel": null,
+      "gemLevelMax": false,
+      "sockets": null,
+      "affixes": null,
+      "mods": [
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Delayed Danger",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "enchant",
+          "label": "enchant",
+          "text": "Allocates Spiked Armour",
+          "value": null,
+          "mine": null,
+          "delta": null
+        },
+        {
+          "type": "implicit",
+          "label": "implicit",
+          "text": "-1 Prefix Modifier allowed",
+          "value": -1,
+          "mine": -1,
+          "delta": 0
+        }
+      ],
+      "preview": {
+        "itemClass": "Amulet",
+        "properties": [],
+        "requirements": []
+      },
+      "stats": {},
+      "runes": [],
+      "displayMods": [
+        {
+          "text": "Allocates Delayed Danger",
+          "key": "Allocates Delayed Danger",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "Allocates Spiked Armour",
+          "key": "Allocates Spiked Armour",
+          "label": "enchant",
+          "type": "enchant",
+          "domain": "enchant",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": 1,
+                  "max": 1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        },
+        {
+          "text": "-1 Prefix Modifier allowed",
+          "key": "-# Prefix Modifier allowed",
+          "label": "implicit",
+          "type": "implicit",
+          "domain": "implicit",
+          "bonded": false,
+          "flags": {},
+          "affixes": [
+            {
+              "name": "",
+              "tier": "",
+              "level": null,
+              "magnitudes": [
+                {
+                  "min": -1,
+                  "max": -1
+                }
+              ]
+            }
+          ],
+          "delta": null
+        }
+      ],
+      "whisper": "@dostojnyy#0940 Hi, I would like to buy your Twisted Amulet listed for 77 exalted in Conquerors of Wraeclast (stash tab \"5\"; position: left 11, top 11).",
+      "hideoutToken": "",
+      "goldFee": 1
+    }
+  ]
+}

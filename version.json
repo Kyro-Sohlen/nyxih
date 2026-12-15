@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.104.0",
+  "latestAppVersion": "0.104.1",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.104.0 — Bulk family rows and the checked item now expand into item details: what it is, effect, how to use, known drop locations and mechanics, fetched on demand from the community wikis with source links and hover summaries; price cards never wait and no wiki text is bundled.",
+  "notes": "Nyxih 0.104.1 — PoE2 Enhancement allocations (e.g. Twisted Amulet's double Allocates notables) are now filterable and ticked, exact jewellery bases are pinned, negative rolls keep their sign, and a zero-result double-allocation pair falls back to one allocation with an 'allocation relaxed' label.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.104.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.104.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.104.1-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.104.1-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
