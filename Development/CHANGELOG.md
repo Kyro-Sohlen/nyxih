@@ -1,5 +1,123 @@
 # Changelog
 
+## 0.103.4 - 2026-12-15 - Services round 2: readable UI, Send request, auto AFK/spots, item icons
+
+### Typography + request wording
+
+- Services window + Companion Services menu font sizes raised via a systematic
+  map: no `font-size` below 10.5 px in `services.css`; body copy 12.5–13 px;
+  card titles 16 px; page title 26 px; modal title 19 px; menu 12–13.5 px.
+  Heights/widths adjusted for the larger type (top bar 66, tabs 32/40, inputs
+  36, buttons 30/32, modal scroll) and the Services-only `@media (max-width:
+  1240px)` hides the topbar game chip so the 1180-wide window still fits.
+- Request whisper changed per user feedback:
+  - `requestWhisper()` → `/w <SellerCharacter> requests: <listing summary>`
+    (no "Nyxih", no request code; e.g. `/w VaalQueen requests: Boss carry —
+    The Arbiter + Xesht (T15+) — 2 Divine`).
+  - UI button **Queue whisper (demo)** → **Send request**; request modal text
+    describes the one-request whisper; toast "Request sent to …".
+  - Outgoing `Copy request` now copies the same `/w … requests: …` text.
+  - Seller reply (`/w Buyer Nyxih #CODE accepted — invite coming`) and UI code
+    chips remain for matching/tracking. Backend request matching without the
+    initial code (buyer character + summary) is noted as remaining work.
+
+### Posting rules + carry dropdowns
+
+- Title labelled `required · max 80` and enforced (existing validation); error
+  clears as soon as the user edits any field. Description remains required
+  (backend requires it) and is now labelled required.
+- New `src/main/services/catalog.js`: `BOSS_GROUPS` and `TRIAL_GROUPS`:
+  - PoE2: Pinnacle/endgame (Arbiter of Divinity, Arbiter of Ash, Xesht,
+    Tangmazu, The Bodach, The Vessel of Kulemak, Atziri, The Trialmaster,
+    Zarokh, The King in the Mists, Olroth) + campaign bosses (Act 1–4,
+    Interludes; 40+ names).
+  - PoE1: Pinnacle/endgame (Maven, Uber Maven, Sirus, Uber Sirus, Exarch,
+    Eater, Shaper, Elder, Uber Elder/Uber Uber Elder, Uber Shaper, Atziri,
+    Uber Atziri, Catarina, Vaal Omnitect, Uber Lab) + campaign bosses.
+  - Trial point runs: PoE2 Sekhemas floors 1–4/all 8 points and Chaos 1st–8th
+    points/all 8 (Trialmaster); PoE1 Labyrinth 1st–8th points/all 8 + Uber Lab.
+  - `Other boss — type below` / `Other trial — type below` fallback uses
+    `customTarget`; `details.target` ≤80 chars matches backend.
+- Post form swaps the target text input for a required `<select>` with
+  `<optgroup>`s for boss/trial; switching game/subtype resets the target;
+  catalog is fetched through new IPC `nyxih:services:meta` (also supplies
+  icons). If catalog loading fails, the field falls back to text entry.
+- Open spots: default 2, required 1–6 when posting; new backend validation allows
+  spots 0–6 (0 = full). `details.spots` is now documented as open spots.
+- My listings: new **Edit spots** modal (0–6) sets `details.spots` and capacity
+  `= open + in party`; helper copy explains auto-sync and joined members.
+
+### Auto AFK/presence + party/area open-spot sync (Client.txt)
+
+- Verified against the local Client.txt (read-only): PoE2/PoE1 write
+  `AFK mode is now ON. Autoreply "…"` / `AFK mode is now OFF.`; PoE1 writes
+  `X has joined the area.` / `X has left the area.`. Party join/leave system
+  lines were not observed locally (chat only) — parser accepts area + party +
+  offline lines.
+- New `src/main/services/log-bridge.js`:
+  - `parseServiceLogLine` → `{type:'afk', afk, autoreply}` / `{type:'area',
+    action:'join'|'leave', player}` / `{type:'party', action:'join'|'leave'|
+    'offline', player}` / self leave; ignores chat/global/trade/debug lines.
+  - `latestAfkMode` for prime; `createServicesLogBridge` wraps
+    `ClientLogWatcher`, emits events + status, restarts when log path changes,
+    enabled in normal runs and disabled in `--smoke`; prime only restores AFK if
+    the log was written in the last 15 min (no stale AFK).
+- Main wiring: bridge created at startup, restarted next to
+  `campaignService?.restartIfNeeded()` (game/log path changes), stopped on
+  quit; events forwarded via `sendWhenReady(servicesWindow,
+  'nyxih:services:log-event', …)`; status included in `services:meta`.
+- IPC/preload: `nyxih:services:meta`, `onServicesLog` listener.
+- Renderer:
+  - `applyAutoPresence` sets AFK/auto and restores previous presence (including
+    manual Offline) on return; manual presence clears auto; topbar shows
+    `AFK · auto`; sidebar auto chip + Client.txt status; preview AFK/return
+    buttons feed the same handler.
+  - `handlePartySignal` matches accepted/invited buyer (or existing party
+    member) on own listing; join → `spots--`, adds to `partyMembers`; leave/
+    offline → `spots++` capped by capacity; shows `In party` chip, My listings
+    open/in-party counts; card shows Full/disabled Request at 0 spots.
+  - Incoming card + popup: Party sync row with **Preview join / Preview leave**;
+    text notes Client.txt auto-updates. Reset/new incoming clears party and
+    restores capacity.
+
+### Bulk item + price icons
+
+- `buildServicesMeta()` reads the existing trade static data + icon resolver
+  (local cached data; `nyxih-icon://` URLs, `https:` fallback) and returns boss/
+  trial catalogs, per-game currency definitions with resolved icons, and the
+  full icon-bearing bulk item catalog (647 PoE2 / 635 PoE1 in the current data).
+  Cached per session; missing cache/network falls back to text.
+- Services CSP now allows `img-src … https: nyxih-icon:`.
+- New searchable bulk item picker: prioritised common orbs/waystones/maps,
+  shows 96 at a time, search filters the full catalog, `Other / custom item
+  name` fallback; selected item icon appears on the form, preview card and
+  board cards (`svc-item-icon`). `Amount` chip uses `N × unit` with icon.
+- Prices use `svc-coin` currency icons on cards, request/outgoing/incoming
+  blocks and modals; post-form currency select shows the selected coin
+  (`svc-currency-preview`). Currency options without an icon for the selected
+  game are omitted for that game.
+
+### Price input caret fix
+
+- Root cause: `handleInput` re-rendered the whole form on every keystroke; a
+  `type=number` input cannot restore caret position, so typing `100` appended
+  before the caret and produced `001`.
+- Fix: `updatePostPreview()` updates only the live preview card (and clears the
+  form error); form inputs are no longer replaced while typing. Smoke types
+  `100` with real `sendInputEvent` key events and asserts the same DOM node
+  still holds `100`.
+
+### Tests / docs / release
+
+- New `test/services-catalog.test.mjs` (4), `test/services-log.test.mjs` (7);
+  `test/services-ui.test.mjs` now 4 tests (type floor, wording, icon pickers,
+  preview-only typing path, Client.txt bridge wiring); backend spots test now
+  accepts 0. Matrix 291/291, audit 96 checks.
+- Docs: new `docs/SERVICES-CLIENT-LOG.md`; updated `docs/SERVICES-UI.md`,
+  `docs/SERVICES.md`, `docs/FEATURES.md`, README.
+- Screenshots refreshed + new `services-board-bulk`, `services-post-bulk`,
+  `services-request`; copied to `Documentation/media`.
+
 ## 0.103.3 - 2026-12-15 - exact +level search + Services preview
 
 ### Exact +level to gems / skills
@@ -3163,7 +3281,4 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
-
 

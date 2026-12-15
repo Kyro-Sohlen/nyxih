@@ -77,27 +77,25 @@ const CURRENCIES = [
   ['divine', 'Divine'],
   ['exalted', 'Exalted'],
   ['mirror', 'Mirror'],
-  ['alch', 'Orb of Alchemy'],
-  ['vaal', 'Vaal Orb'],
-  ['regal', 'Regal Orb'],
-  ['annul', 'Orb of Annulment'],
-  ['alt', 'Orb of Alteration'],
-  ['fusing', 'Orb of Fusing'],
-  ['jeweller', "Jeweller's Orb"],
-  ['chance', 'Orb of Chance'],
-  ['scour', 'Orb of Scouring'],
-  ['blessed', 'Blessed Orb'],
-  ['chrome', 'Chromatic Orb'],
-  ['gcp', "Gemcutter's Prism"],
-  ['transmute', 'Orb of Transmutation'],
-  ['augment', 'Orb of Augmentation'],
-  ['alchemy', 'Orb of Alchemy'],
-  ['wisdom', 'Scroll of Wisdom'],
-  ['portal', 'Portal Scroll'],
-  ['whetstone', "Blacksmith's Whetstone"],
-  ['armourer', "Armourer's Scrap"],
-  ['blacksmith', "Blacksmith's Whetstone"],
-  ['cartographer', "Cartographer's Chisel"]
+  ['alch', 'Alchemy'],
+  ['vaal', 'Vaal'],
+  ['regal', 'Regal'],
+  ['annul', 'Annulment'],
+  ['alt', 'Alteration'],
+  ['fusing', 'Fusing'],
+  ['jeweller', "Jeweller's"],
+  ['chance', 'Chance'],
+  ['scour', 'Scouring'],
+  ['blessed', 'Blessed'],
+  ['chrome', 'Chromatic'],
+  ['gcp', "Gemcutter's"],
+  ['transmute', 'Transmutation'],
+  ['augment', 'Augmentation'],
+  ['wisdom', 'Wisdom'],
+  ['portal', 'Portal'],
+  ['whetstone', 'Whetstone'],
+  ['armourer', 'Armourer'],
+  ['cartographer', 'Cartographer']
 ];
 
 const REPORT_REASONS = [
@@ -139,6 +137,7 @@ const INCOMING_STATUS_LABEL = {
 const DEMO_USER_ID = 'u-you';
 const DEFAULT_SELLER_ID = 'u-vaal';
 const DEMO_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const CUSTOM_TARGET = '__custom__';
 
 /* ---------- helpers ---------- */
 
@@ -171,9 +170,51 @@ function leagueName(game, league) {
   return `${gameName(game)} · ${league || 'Standard'}`;
 }
 
-function currencyName(code) {
+function defaultGame() {
+  return state.gameFilter === 'poe1' ? 'poe1' : 'poe2';
+}
+
+function currencyList(game = defaultGame()) {
+  const list = state.meta?.currencies?.[game];
+  if (Array.isArray(list) && list.length) return list;
+  return CURRENCIES.map(([code, label]) => ({ code, label, icon: null }));
+}
+
+function currencyEntry(code, game = defaultGame()) {
+  const key = String(code || '').toLowerCase();
+  return currencyList(game).find((entry) => entry.code === key) || null;
+}
+
+function currencyName(code, game = defaultGame()) {
+  const entry = currencyEntry(code, game);
+  if (entry) return entry.label;
   const hit = CURRENCIES.find(([key]) => key === String(code || '').toLowerCase());
   return hit ? hit[1] : String(code || '');
+}
+
+function currencyIcon(code, game = defaultGame()) {
+  const entry = currencyEntry(code, game);
+  return entry?.icon || null;
+}
+
+function bulkItemsFor(game = defaultGame()) {
+  return state.meta?.bulkItems?.[game] || [];
+}
+
+function bulkItemFor(unit, game = defaultGame()) {
+  const wanted = String(unit || '').trim().toLowerCase();
+  if (!wanted) return null;
+  const items = bulkItemsFor(game);
+  if (!items.length) return null;
+  let hit = items.find((item) => item.id === wanted || item.name.toLowerCase() === wanted);
+  if (!hit && wanted.endsWith('s')) hit = items.find((item) => item.name.toLowerCase() === wanted.slice(0, -1));
+  if (!hit && !wanted.endsWith('s')) hit = items.find((item) => item.name.toLowerCase() === `${wanted}s`);
+  if (!hit) hit = items.find((item) => item.name.toLowerCase().includes(wanted) || wanted.includes(item.name.toLowerCase()));
+  return hit || null;
+}
+
+function bulkItemIcon(unit, game = defaultGame()) {
+  return bulkItemFor(unit, game)?.icon || null;
 }
 
 function formatAmount(amount) {
@@ -182,17 +223,19 @@ function formatAmount(amount) {
   return Number.isInteger(number) ? String(number) : number.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
 }
 
-function priceText(amount, currency) {
+function priceText(amount, currency, game = defaultGame()) {
   const number = Number(amount);
   if (!Number.isFinite(number) || number <= 0 || currency === 'free') return 'Free';
-  return `${formatAmount(number)} ${currencyName(currency)}`;
+  return `${formatAmount(number)} ${currencyName(currency, game)}`;
 }
 
-function priceMarkup(amount, currency) {
+function priceMarkup(amount, currency, game = defaultGame()) {
   if (currency === 'free' || !Number(amount) || Number(amount) <= 0) {
     return '<span class="svc-price"><span class="svc-price-amount">Free</span></span>';
   }
-  return `<span class="svc-price"><span class="svc-price-amount">${esc(formatAmount(amount))}</span><span class="svc-price-note">${esc(currencyName(currency))}</span></span>`;
+  const coin = currencyIcon(currency, game);
+  const label = currencyName(currency, game);
+  return `<span class="svc-price"><span class="svc-price-amount">${esc(formatAmount(amount))}</span>${coin ? `<img class="svc-coin" src="${esc(coin)}" alt="" title="${esc(label)}" draggable="false" />` : ''}<span class="svc-price-note">${esc(label)}</span></span>`;
 }
 
 function presenceState(presence) {
@@ -399,6 +442,8 @@ function demoListings() {
       priceCurrency: 'chaos',
       region: 'EU',
       details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 2 },
+      partyMembers: [],
+      spotCapacity: 2,
       bumpedLabel: 'just now',
       expiresLabel: '47h left',
       status: 'open'
@@ -442,9 +487,10 @@ function defaultIncoming() {
     buyerClass: 'Deadeye',
     buyerLevel: 88,
     listingId: 'l-own',
-    summary: 'Map carry — T16 Waystones (5 runs) — 30 chaos',
+    summary: 'Map carry — T16 Waystones (5 runs) — 30 Chaos',
     priceAmount: 30,
     priceCurrency: 'chaos',
+    game: 'poe2',
     message: 'Ready when you are — I can join right now.',
     status: 'pending',
     sellerDone: false,
@@ -458,9 +504,10 @@ function defaultOutgoing() {
     code: 'NX-4M2P9Q',
     sellerId: 'u-crafty',
     listingId: 'l-craft',
-    summary: 'Crafting service — Essence + prefix craft for +2 skill amulet — 3 divine',
+    summary: 'Crafting service — Essence + prefix craft for +2 skill amulet — 3 Divine',
     priceAmount: 3,
     priceCurrency: 'divine',
+    game: 'poe2',
     status: 'invited',
     buyerCharacter: 'NyxihTester',
     createdAtLabel: '6m ago'
@@ -481,8 +528,9 @@ function defaultPostDraft() {
     contactIgn: 'NyxihTester',
     contactDiscord: '',
     target: '',
+    customTarget: '',
     lootRule: 'your_loot',
-    spots: '',
+    spots: '2',
     challengeCount: '',
     craft: '',
     collateral: 'seller',
@@ -492,7 +540,8 @@ function defaultPostDraft() {
     quantity: '',
     unit: '',
     minQuantity: '',
-    preview: ''
+    preview: '',
+    bulkItemId: ''
   };
 }
 
@@ -508,6 +557,13 @@ const state = {
   sellers: demoSellers(),
   listings: demoListings(),
   reviews: demoReviews(),
+  meta: null,
+  metaLoaded: false,
+  bulkPickerOpen: false,
+  bulkSearch: '',
+  bulkCustom: false,
+  spotsDraft: { listingId: null, value: '2' },
+  logStatus: { watching: false, path: null, error: null, afk: false },
   user: {
     account: 'NyxihTester',
     character: 'NyxihTester',
@@ -515,6 +571,7 @@ const state = {
     level: 87,
     region: 'EU',
     presence: 'available',
+    autoPresence: null,
     rating: { up: 7, down: 0, completed: 8 }
   },
   incoming: defaultIncoming(),
@@ -542,6 +599,7 @@ function ownSeller() {
     level: state.user.level,
     region: state.user.region,
     presence: state.user.presence,
+    autoPresence: state.user.autoPresence?.mode || null,
     afkLabel: state.user.presence === 'afk' ? 'just now' : '',
     lastSeenLabel: state.user.presence === 'offline' ? 'just now' : '',
     linked: true,
@@ -575,6 +633,24 @@ function isListingAvailable(listing) {
   return seller.presence === 'available';
 }
 
+function isListingFull(listing) {
+  return listing?.category === 'carries' && Number(listing.details?.spots ?? 0) <= 0;
+}
+
+function isListingRequestable(listing) {
+  return isListingAvailable(listing) && !isListingFull(listing);
+}
+
+function partyMembersFor(listing) {
+  return Array.isArray(listing?.partyMembers) ? listing.partyMembers : [];
+}
+
+function isBuyerInParty(listing, character) {
+  const wanted = String(character || '').trim().toLowerCase();
+  if (!wanted) return false;
+  return partyMembersFor(listing).some((name) => String(name).toLowerCase() === wanted);
+}
+
 function activeIncoming() {
   return ['pending', 'seen', 'accepted', 'invited'].includes(state.incoming.status);
 }
@@ -604,31 +680,47 @@ function listingSummary(listing) {
   if (listing.category === 'carries') focus = listing.details?.target || focus;
   else if (listing.category === 'crafting') focus = listing.details?.craft || focus;
   else if (listing.category === 'bulk') focus = `${listing.details?.quantity ?? '?'} ${listing.details?.unit || 'units'}`.trim();
-  const base = `${subtype} — ${focus} — ${priceText(listing.priceAmount, listing.priceCurrency)}`;
+  const base = `${subtype} — ${focus} — ${priceText(listing.priceAmount, listing.priceCurrency, listing.game)}`;
   return base.length > 140 ? `${base.slice(0, 137)}…` : base;
+}
+
+function bulkGameForIncoming() {
+  return currentListingForIncoming()?.game || state.incoming.game || defaultGame();
+}
+
+function bulkGameForOutgoing() {
+  return listingById(state.outgoing.listingId)?.game || state.outgoing.game || defaultGame();
 }
 
 function detailChips(listing) {
   const details = listing.details || {};
+  const game = listing.game || defaultGame();
   const chips = [];
   if (listing.category === 'carries') {
-    if (details.target) chips.push(['Target', details.target]);
+    if (details.target) chips.push({ key: 'Target', value: details.target });
     if (details.lootRule && details.lootRule !== 'not_applicable') {
-      chips.push(['Loot', LOOT_RULES[details.lootRule] || details.lootRule]);
+      chips.push({ key: 'Loot', value: LOOT_RULES[details.lootRule] || details.lootRule });
     }
-    if (details.spots) chips.push(['Spots', String(details.spots)]);
-    if (details.challengeCount) chips.push(['Challenges', String(details.challengeCount)]);
+    if (details.spots !== undefined) chips.push({ key: 'Spots', value: String(details.spots) });
+    if (partyMembersFor(listing).length) {
+      chips.push({ key: 'In party', value: partyMembersFor(listing).join(', ') });
+    }
+    if (details.challengeCount) chips.push({ key: 'Challenges', value: String(details.challengeCount) });
   } else if (listing.category === 'crafting') {
-    if (details.craft) chips.push(['Craft', details.craft]);
-    if (details.collateral) chips.push(['Collateral', COLLATERAL[details.collateral] || details.collateral]);
-    if (details.materials) chips.push(['Materials', MATERIALS[details.materials] || details.materials]);
-    if (details.item) chips.push(['Item', details.item]);
+    if (details.craft) chips.push({ key: 'Craft', value: details.craft });
+    if (details.collateral) chips.push({ key: 'Collateral', value: COLLATERAL[details.collateral] || details.collateral });
+    if (details.materials) chips.push({ key: 'Materials', value: MATERIALS[details.materials] || details.materials });
+    if (details.item) chips.push({ key: 'Item', value: details.item });
   } else if (listing.category === 'bulk') {
-    if (details.bulkType) chips.push(['Bulk', BULK_TYPES[details.bulkType] || details.bulkType]);
+    if (details.bulkType) chips.push({ key: 'Bulk', value: BULK_TYPES[details.bulkType] || details.bulkType });
     if (details.quantity || details.unit) {
-      chips.push(['Amount', `${details.quantity ?? '?'} ${details.unit || ''}`.trim()]);
+      chips.push({
+        key: 'Amount',
+        value: `${details.quantity ?? '?'} × ${details.unit || 'item'}`,
+        icon: bulkItemIcon(details.unit, game)
+      });
     }
-    if (details.minQuantity) chips.push(['Min', String(details.minQuantity)]);
+    if (details.minQuantity) chips.push({ key: 'Min', value: String(details.minQuantity) });
   }
   return chips;
 }
@@ -688,11 +780,13 @@ function postDraftListing() {
   const draft = state.postDraft;
   const details = {};
   if (draft.category === 'carries') {
-    details.target = String(draft.target || '').trim();
+    details.target = draft.target === CUSTOM_TARGET
+      ? String(draft.customTarget || '').trim()
+      : String(draft.target || '').trim();
     details.lootRule = ['boss', 'trial'].includes(draft.subtype)
       ? draft.lootRule || 'your_loot'
       : 'not_applicable';
-    if (draft.spots !== '') details.spots = Number(draft.spots);
+    if (draft.spots !== '' && Number.isFinite(Number(draft.spots))) details.spots = Number(draft.spots);
     if (draft.subtype === 'challenges' && draft.challengeCount !== '') details.challengeCount = Number(draft.challengeCount);
   } else if (draft.category === 'crafting') {
     details.craft = String(draft.craft || '').trim();
@@ -739,12 +833,20 @@ function validatePostDraft() {
   if (draft.priceCurrency === 'free' && Number(draft.priceAmount) > 0) return 'A free listing must have a zero price.';
   if (!LEAGUES_BY_GAME[draft.game]?.includes(draft.league)) return 'Choose a game and league for this listing.';
   if (draft.category === 'carries') {
-    if (!String(draft.target || '').trim()) return 'Add the boss, trial, level range, map or challenge target.';
+    const target = draft.target === CUSTOM_TARGET
+      ? String(draft.customTarget || '').trim()
+      : String(draft.target || '').trim();
+    if (!target) {
+      if (draft.subtype === 'boss') return 'Choose a boss from the list, or pick “Other boss” and type its name.';
+      if (draft.subtype === 'trial') return 'Choose the trial and points from the list, or pick “Other trial” and type it.';
+      return 'Add the level range, map or challenge target.';
+    }
+    if (target.length > 80) return 'Target must be 80 characters or fewer.';
     if (['boss', 'trial'].includes(draft.subtype) && !['your_loot', 'carry_keeps', 'split'].includes(draft.lootRule)) {
       return 'Choose a loot rule for this carry.';
     }
-    if (draft.spots !== '' && (!Number.isInteger(Number(draft.spots)) || Number(draft.spots) < 1 || Number(draft.spots) > 6)) {
-      return 'Spots must be between 1 and 6.';
+    if (draft.spots === '' || !Number.isInteger(Number(draft.spots)) || Number(draft.spots) < 1 || Number(draft.spots) > 6) {
+      return 'Choose between 1 and 6 open spots.';
     }
     if (draft.subtype === 'challenges' && draft.challengeCount !== '') {
       if (!Number.isInteger(Number(draft.challengeCount)) || Number(draft.challengeCount) < 1 || Number(draft.challengeCount) > 99) {
@@ -775,9 +877,14 @@ function incomingInviteText() {
   return `/invite ${state.incoming.buyerCharacter}`;
 }
 
-function requestWhisper(listing, code) {
+function requestWhisper(listing) {
   const seller = sellerFor(listing);
-  return `/w ${seller.character} Nyxih request #${code}: ${listingSummary(listing)}`;
+  return `/w ${seller.character} requests: ${listingSummary(listing)}`;
+}
+
+function outgoingWhisper() {
+  const seller = sellerById(state.outgoing.sellerId);
+  return `/w ${seller.character} requests: ${state.outgoing.summary}`;
 }
 
 /* ---------- UI building blocks ---------- */
@@ -810,6 +917,7 @@ function renderListingCard(listing, { preview = false } = {}) {
   const seller = sellerFor(listing);
   const presence = presenceState(seller.presence);
   const available = isListingAvailable(listing);
+  const full = isListingFull(listing);
   const own = isOwnListing(listing);
   const group = CATEGORY_TREE[listing.category] || CATEGORY_TREE.carries;
   const chips = detailChips(listing);
@@ -818,12 +926,13 @@ function renderListingCard(listing, { preview = false } = {}) {
     ? ''
     : own
       ? `<button class="svc-btn svc-btn-sm" type="button" data-action="tab" data-tab="my">Manage listing</button>`
-      : `<button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="request" data-listing="${esc(listing.id)}" ${available ? '' : 'disabled title="Seller is not available right now"'}>${icon('i-arrow')} Request</button>`;
+      : `<button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="request" data-listing="${esc(listing.id)}" ${available && !full ? '' : `disabled title="${full ? 'No open spots right now' : 'Seller is not available right now'}"`}>${icon('i-arrow')} ${full ? 'Full' : 'Request'}</button>`;
   return `<article class="svc-card svc-card-${group.accent} ${own ? 'svc-card-own' : ''} ${preview ? 'svc-card-preview' : ''}">
     <div class="svc-card-top">
       ${tagFor(listing)}
       ${preview ? '<span class="svc-own-flag">Preview</span>' : own ? '<span class="svc-own-flag">Your listing</span>' : ''}
-      ${priceMarkup(listing.priceAmount, listing.priceCurrency)}
+      ${full ? '<span class="svc-full-flag">Full</span>' : ''}
+      ${priceMarkup(listing.priceAmount, listing.priceCurrency, listing.game)}
     </div>
     <div class="svc-card-headline">
       <div class="svc-seller">
@@ -836,7 +945,7 @@ function renderListingCard(listing, { preview = false } = {}) {
       </div>
       <h3 class="svc-title">${esc(listing.title)}</h3>
     </div>
-    ${chips.length ? `<div class="svc-chips">${chips.map(([key, value]) => `<span class="svc-chip"><b>${esc(key)}</b> ${esc(value)}</span>`).join('')}</div>` : ''}
+    ${chips.length ? `<div class="svc-chips">${chips.map((chip) => `<span class="svc-chip">${chip.icon ? `<img class="svc-item-icon" src="${esc(chip.icon)}" alt="" draggable="false" />` : ''}<b>${esc(chip.key)}</b> ${esc(chip.value)}</span>`).join('')}</div>` : ''}
     <p class="svc-desc">${esc(listing.description)}</p>
     <div class="svc-card-foot">
       ${preview ? `<span class="svc-foot-meta">${icon('i-users')} ${esc(seller.account)}</span>` : ratingMarkup(seller)}
@@ -891,12 +1000,21 @@ function renderSidebar() {
           </div>
         </div>
         <span class="services-linked-chip">${icon('i-shield')} Linked via Nyxih login</span>
+        ${user.autoPresence?.mode === 'afk' ? `<span class="services-auto-chip">${icon('i-clock')} Auto: AFK from game</span>` : ''}
         <div class="services-presence-options" role="group" aria-label="Preview presence">
           ${['available', 'afk', 'offline'].map((presence) => `<button class="services-presence-opt ${user.presence === presence ? 'is-active' : ''}" type="button" data-action="set-presence" data-presence="${presence}">
             ${presenceDot(presence)} ${presence === 'available' ? 'Available' : presence === 'afk' ? 'AFK' : 'Offline'}
           </button>`).join('')}
         </div>
-        <p class="services-side-note">Preview identity — linked locally, not backend-verified. Changing presence shows how the board reacts when you go AFK or offline.</p>
+        <p class="services-side-note">Preview identity — linked locally. AFK/return auto-syncs from Client.txt.</p>
+        <div class="services-log-row">
+          <span class="services-log-dot ${state.logStatus.watching ? 'is-on' : ''}"></span>
+          <span>${state.logStatus.watching ? 'Client.txt connected' : 'Client.txt not connected'}</span>
+        </div>
+        <div class="services-auto-btns" aria-label="Preview Client.txt events">
+          <button type="button" data-action="demo-afk" title="Preview: simulate Client.txt AFK mode ON">${icon('i-clock')} AFK</button>
+          <button type="button" data-action="demo-return" title="Preview: simulate Client.txt AFK mode OFF">${icon('i-check')} Return</button>
+        </div>
       </div>
     </div>
 
@@ -911,6 +1029,11 @@ function renderTopbar() {
   const incomingCount = activeIncoming() ? 1 : 0;
   const tab = (key, label, badge = '') => `<button class="services-tab ${state.tab === key ? 'is-active' : ''}" type="button" data-action="tab" data-tab="${key}">${esc(label)}${badge}</button>`;
   const userPresence = presenceState(state.user.presence);
+  const userPresenceLabel = userPresence === 'available'
+    ? 'Available'
+    : userPresence === 'afk'
+      ? (state.user.autoPresence?.mode === 'afk' ? 'AFK · auto' : 'AFK')
+      : 'Offline';
   return `<header class="services-top">
     <div class="services-brand">
       <span class="services-brand-mark"><img src="./assets/nyxih-logo.png" alt="" draggable="false" decoding="sync" /></span>
@@ -925,7 +1048,7 @@ function renderTopbar() {
     <div class="services-top-right">
       <span class="services-preview-pill">${icon('i-info')} Preview</span>
       <span class="services-top-chip">${esc(state.gameFilter === 'all' ? 'PoE 1 & 2' : leagueName(state.gameFilter, LEAGUES_BY_GAME[state.gameFilter]?.[0]))}</span>
-      <button class="services-presence-pill" type="button" data-action="tab" data-tab="my" title="Your preview presence and listings">${presenceDot(userPresence)} ${userPresence === 'available' ? 'Available' : userPresence === 'afk' ? 'AFK' : 'Offline'} · ${esc(state.user.account)}</button>
+      <button class="services-presence-pill" type="button" data-action="tab" data-tab="my" title="Your preview presence and listings">${presenceDot(userPresence)} ${esc(userPresenceLabel)} · ${esc(state.user.account)}</button>
       <button class="services-icon-btn" type="button" data-action="open-incoming" title="Incoming request">${icon('i-inbox')}${incomingCount ? '<span class="services-incoming-count">1</span>' : ''}</button>
       <button class="services-icon-btn" type="button" data-action="help" title="How Services works">${icon('i-info')}</button>
       <button class="services-close" type="button" data-action="close-window" title="Close Services" aria-label="Close Services">×</button>
@@ -1001,6 +1124,135 @@ function postField(label, control, hint = '', wide = false) {
   </label>`;
 }
 
+function targetGroupsFor(draft) {
+  const source = draft.subtype === 'boss'
+    ? state.meta?.bosses?.[draft.game]
+    : draft.subtype === 'trial'
+      ? state.meta?.trials?.[draft.game]
+      : null;
+  return Array.isArray(source) ? source : [];
+}
+
+function targetFieldMarkup(draft) {
+  const bossMode = draft.subtype === 'boss';
+  const trialMode = draft.subtype === 'trial';
+  if (!bossMode && !trialMode) {
+    return postField(
+      draft.subtype === 'challenges' ? 'Challenge / target' : draft.subtype === 'leveling' ? 'Level range or content' : 'Map / waystone target',
+      postInput('target', draft.subtype === 'leveling' ? 'Act 1–3 campaign (group play)' : draft.subtype === 'map' ? 'T15–T16 waystones' : 'e.g. 38/40 challenges — details in notes', draft.target, { extra: 'maxlength="80"' }),
+      'required',
+      true
+    );
+  }
+  const groups = targetGroupsFor(draft);
+  const label = bossMode ? 'Which boss?' : 'Which trial & points?';
+  if (!groups.length) {
+    if (!state.metaLoaded) {
+      return postField(label, `<select class="svc-select" id="post-target" disabled><option>Loading ${bossMode ? 'bosses' : 'trials'}…</option></select>`, 'required', true);
+    }
+    return postField(
+      label,
+      postInput('target', bossMode ? 'Type the boss name' : 'Type the trial and points', draft.target, { extra: 'maxlength="80"' }),
+      'required · catalog unavailable, type the name',
+      true
+    );
+  }
+  const selected = draft.target;
+  const options = groups
+    .map((group) => `<optgroup label="${esc(group.group)}">${group.options.map((option) => `<option value="${esc(option)}" ${selected === option ? 'selected' : ''}>${esc(option)}</option>`).join('')}</optgroup>`)
+    .join('');
+  const control = `<select class="svc-select" id="post-target" data-post-field="target">
+    <option value="" ${!selected ? 'selected' : ''}>Choose ${bossMode ? 'a boss' : 'a trial / point run'}…</option>
+    ${options}
+    <option value="${CUSTOM_TARGET}" ${selected === CUSTOM_TARGET ? 'selected' : ''}>Other ${bossMode ? 'boss' : 'trial'} — type below</option>
+  </select>`;
+  const customField = selected === CUSTOM_TARGET
+    ? postField(
+        bossMode ? 'Boss name' : 'Trial / points',
+        postInput('customTarget', bossMode ? 'e.g. New pinnacle boss' : 'e.g. Trial of Chaos — 5th–8th points', draft.customTarget, { extra: 'maxlength="80"' }),
+        'required',
+        true
+      )
+    : '';
+  return `${postField(label, control, 'required · pick from the list', true)}${customField}`;
+}
+
+function bulkDisplayItems(game = defaultGame()) {
+  const all = bulkItemsFor(game);
+  const rank = (name) => {
+    const value = String(name || '').toLowerCase();
+    if (/^(exalted|divine|chaos|mirror|orb of|scroll of|portal scroll|waystone|map \(|regal|vaal|jeweller|gemcutter|blacksmith|armourer|cartographer|artificer|chance|fusing|alteration|annulment|transmutation|augmentation|blessed|chromatic|scouring)/.test(value)) return 0;
+    if (/^(lesser|greater|perfect|rune|essence|omen|fossil|scarab|delirium|breach|fragment|splinter|shard|allflame|tattoo|oil|distilled)/.test(value)) return 1;
+    return 2;
+  };
+  return [...all].sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
+}
+
+const BULK_PICKER_LIMIT = 96;
+
+function bulkPickerMatches(draft = state.postDraft) {
+  const all = bulkDisplayItems(draft.game);
+  const query = String(state.bulkSearch || '').trim().toLowerCase();
+  if (!query) return all;
+  return all.filter((item) => item.name.toLowerCase().includes(query) || item.id.toLowerCase().includes(query));
+}
+
+function bulkCountLabel(draft = state.postDraft) {
+  const matches = bulkPickerMatches(draft);
+  const total = bulkItemsFor(draft.game).length;
+  const shown = Math.min(matches.length, BULK_PICKER_LIMIT);
+  const base = `${shown} of ${matches.length} shown · ${total} bulk items with icons`;
+  return matches.length > shown ? `${base} — refine the search to see the rest` : base;
+}
+
+function bulkGridMarkup(draft = state.postDraft) {
+  const matches = bulkPickerMatches(draft);
+  const shown = matches.slice(0, BULK_PICKER_LIMIT);
+  if (!shown.length) {
+    return '<div class="svc-bulk-none">No bulk items match that search. Try a shorter name or use “Other / custom item name”.</div>';
+  }
+  const selectedId = draft.bulkItemId;
+  const selectedUnit = draft.unit;
+  return shown
+    .map((item) => `<button class="svc-bulk-item ${selectedId === item.id || selectedUnit === item.name ? 'is-selected' : ''}" type="button" data-action="pick-bulk-item" data-item-id="${esc(item.id)}" data-item-name="${esc(item.name)}" title="${esc(item.name)}">
+      <img src="${esc(item.icon)}" alt="" draggable="false" loading="lazy" />
+      <span>${esc(item.name)}</span>
+    </button>`)
+    .join('');
+}
+
+function renderBulkItemPicker(draft) {
+  const items = bulkItemsFor(draft.game);
+  if (!state.metaLoaded) {
+    return `<div class="svc-bulk-picker"><div class="svc-bulk-loading">${icon('i-bulk')} Loading item icons…</div></div>`;
+  }
+  if (state.bulkCustom || !items.length) {
+    return `<div class="svc-bulk-custom">
+      ${postInput('unit', 'e.g. Exalted Orbs', draft.unit, { extra: 'maxlength="40"' })}
+      ${items.length ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="toggle-bulk-custom">${icon('i-bulk')} Pick from the ${items.length}-item list</button>` : `<span class="svc-foot-meta">Item catalog unavailable — custom name will show without an icon.</span>`}
+    </div>`;
+  }
+  const selected = items.find((item) => item.id === draft.bulkItemId || item.name === draft.unit) || bulkItemFor(draft.unit, draft.game);
+  return `<div class="svc-bulk-picker">
+    <div class="svc-bulk-selected">
+      ${selected?.icon ? `<img class="svc-item-icon-lg" src="${esc(selected.icon)}" alt="" draggable="false" />` : `<span class="svc-bulk-icon-empty">${icon('i-bulk')}</span>`}
+      <span class="svc-bulk-selected-copy">
+        <strong>${esc(selected?.name || 'Choose a bulk item')}</strong>
+        <span>${selected ? 'Icon and name come from the trade item data — shown on the card and preview.' : `Search all ${items.length} bulk items by name and pick one with its icon.`}</span>
+      </span>
+      <button class="svc-btn svc-btn-sm" type="button" data-action="toggle-bulk-picker">${state.bulkPickerOpen ? 'Close list' : selected ? 'Change' : 'Choose item'}</button>
+    </div>
+    ${state.bulkPickerOpen ? `<div class="svc-bulk-panel">
+      <label class="services-search svc-bulk-search">${icon('i-search')}<input id="post-bulk-search" type="search" placeholder="Search ${items.length} bulk items — Exalted, Waystone, Rune…" value="${esc(state.bulkSearch)}" autocomplete="off" /></label>
+      <div class="svc-bulk-grid" id="post-bulk-grid">${bulkGridMarkup(draft)}</div>
+      <div class="svc-bulk-foot">
+        <span id="post-bulk-count">${esc(bulkCountLabel(draft))}</span>
+        <button class="svc-bulk-custom-link" type="button" data-action="toggle-bulk-custom">Other / custom item name</button>
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+
 function renderPost() {
   const draft = state.postDraft;
   const group = CATEGORY_TREE[draft.category] || CATEGORY_TREE.carries;
@@ -1016,7 +1268,9 @@ function renderPost() {
           : `<strong>Keep it safe and clear.</strong> No account sharing, piloting, RMT or botting. Loot and spot rules are declared by you and should match what you do in game.`;
   const gameOptions = [['poe2', 'Path of Exile 2'], ['poe1', 'Path of Exile 1']];
   const leagueOptions = (LEAGUES_BY_GAME[draft.game] || ['Standard']).map((league) => [league, league]);
-  const currencyOptions = CURRENCIES.map(([key, label]) => [key, label]);
+  const currencyOptions = currencyList(draft.game).map((entry) => [entry.code, entry.label]);
+  const selectedCurrency = currencyEntry(draft.priceCurrency, draft.game);
+  const currencyControl = `<div class="svc-currency-control">${postSelect('priceCurrency', currencyOptions, draft.priceCurrency)}${selectedCurrency?.icon ? `<img class="svc-coin svc-currency-preview" src="${esc(selectedCurrency.icon)}" alt="" draggable="false" />` : ''}</div>`;
   const regionOptions = REGIONS.map(([key, label]) => [key, `${key} — ${label}`]);
   return `<div class="services-page-head">
     <div>
@@ -1039,17 +1293,17 @@ function renderPost() {
 
       <section class="svc-form-card">
         <h2 class="svc-form-title">${icon('i-star')} Listing</h2>
-        ${postField('Title', postInput('title', 'e.g. The Arbiter + Xesht — loot yours', draft.title, { extra: 'maxlength="80"' }), 'max 80', true)}
-        ${postField('Description', postTextarea('description', 'What do you run, what should the buyer bring, and how does the party/trade work?', draft.description, 'maxlength="500"'), 'max 500', true)}
+        ${postField('Title', postInput('title', 'e.g. The Arbiter of Divinity — loot yours', draft.title, { extra: 'maxlength="80"' }), 'required · max 80', true)}
+        ${postField('Description', postTextarea('description', 'What do you run, what should the buyer bring, and how does the party/trade work?', draft.description, 'maxlength="500"'), 'required · max 500', true)}
       </section>
 
       <section class="svc-form-card">
         <h2 class="svc-form-title">${icon(group.icon)} ${esc(group.label)} details</h2>
         ${draft.category === 'carries' ? `
-          ${postField(draft.subtype === 'challenges' ? 'Challenge / target' : draft.subtype === 'leveling' ? 'Level range or content' : draft.subtype === 'map' ? 'Map / waystone target' : 'Boss / encounter / target', postInput('target', draft.subtype === 'leveling' ? 'Act 1–3 campaign (group play)' : draft.subtype === 'map' ? 'T15–T16 waystones' : 'The Arbiter + Xesht', draft.target, { extra: 'maxlength="80"' }), 'required', true)}
+          ${targetFieldMarkup(draft)}
           <div class="svc-form-grid">
             ${['boss', 'trial'].includes(draft.subtype) ? postField('Loot rule', postSelect('lootRule', [['your_loot', 'Your loot'], ['carry_keeps', 'Carry keeps loot'], ['split', 'Split loot']], draft.lootRule)) : ''}
-            ${postField('Spots', postInput('spots', '1–6', draft.spots, { type: 'number', extra: 'min="1" max="6"' }), 'optional')}
+            ${postField('Open spots', postInput('spots', '1–6', draft.spots, { type: 'number', extra: 'min="1" max="6"' }), 'required · auto on join/leave')}
             ${draft.subtype === 'challenges' ? postField('Challenge count', postInput('challengeCount', '1–99', draft.challengeCount, { type: 'number', extra: 'min="1" max="99"' }), 'optional') : ''}
           </div>` : ''}
         ${draft.category === 'crafting' ? `
@@ -1063,10 +1317,11 @@ function renderPost() {
           <div class="svc-form-grid three">
             ${postField('Bulk type', postSelect('bulkType', Object.entries(BULK_TYPES), draft.bulkType))}
             ${postField('Quantity', postInput('quantity', 'e.g. 1000', draft.quantity, { type: 'number', extra: 'min="1"' }), 'required')}
-            ${postField('Unit', postInput('unit', 'e.g. Exalted Orbs', draft.unit, { extra: 'maxlength="40"' }), 'required')}
-          </div>
-          <div class="svc-form-grid">
             ${postField('Minimum per trade', postInput('minQuantity', 'e.g. 100', draft.minQuantity, { type: 'number', extra: 'min="1"' }), 'optional')}
+          </div>
+          <div class="svc-field svc-field-wide">
+            <span class="svc-field-label">Bulk item <em>required · icon picker · searchable</em></span>
+            ${renderBulkItemPicker(draft)}
           </div>
           ${postField('Preview / notes', postTextarea('preview', 'Optional plain-text notes (no links, no full item dumps)', draft.preview, 'maxlength="1000"'), 'optional', true)}` : ''}
       </section>
@@ -1080,7 +1335,7 @@ function renderPost() {
         </div>
         <div class="svc-form-grid three">
           ${postField('Price', postInput('priceAmount', '0 = free', draft.priceAmount, { type: 'number', extra: 'min="0" step="0.01"' }), 'optional')}
-          ${postField('Currency', postSelect('priceCurrency', currencyOptions, draft.priceCurrency))}
+          ${postField('Currency', currencyControl)}
           ${postField('In-game name', postInput('contactIgn', 'Character / IGN', draft.contactIgn, { extra: 'maxlength="60"' }), 'IGN')}
         </div>
         <div class="svc-form-grid">
@@ -1103,6 +1358,27 @@ function renderPost() {
 }
 
 /* ---------- requests ---------- */
+
+function incomingPartyMarkup() {
+  const incoming = state.incoming;
+  const listing = currentListingForIncoming();
+  if (!listing || !['accepted', 'invited'].includes(incoming.status)) return '';
+  const joined = isBuyerInParty(listing, incoming.buyerCharacter);
+  const open = Number(listing.details?.spots ?? 0);
+  return `<div class="svc-party-sync ${joined ? 'is-joined' : ''}">
+    <span class="svc-party-sync-icon">${icon('i-users')}</span>
+    <span class="svc-party-sync-copy">
+      <strong>Party sync — ${joined ? 'buyer joined' : 'waiting for buyer'}</strong>
+      <span>${joined
+        ? `${esc(incoming.buyerCharacter)} is in your area. 1 open spot is held automatically · ${open} open left.`
+        : `${esc(incoming.buyerCharacter)} is ${incoming.status === 'pending' || incoming.status === 'seen' ? 'not accepted yet' : 'accepted / invited'}. When they join your area, the Client.txt join line lowers open spots automatically.`}</span>
+    </span>
+    <span class="svc-party-sync-actions">
+      <button class="svc-btn svc-btn-sm" type="button" data-action="demo-party-join" ${joined ? 'disabled' : ''} title="Preview: simulate the Client.txt area-join line">Preview join</button>
+      <button class="svc-btn svc-btn-sm" type="button" data-action="demo-party-leave" ${joined ? '' : 'disabled'} title="Preview: simulate the Client.txt area-leave line">Preview leave</button>
+    </span>
+  </div>`;
+}
 
 function renderIncomingCard({ popup = false } = {}) {
   const incoming = state.incoming;
@@ -1134,13 +1410,14 @@ function renderIncomingCard({ popup = false } = {}) {
         <strong>${esc(incoming.buyerAccount)}</strong>
         <span>${esc(incoming.buyerCharacter)} · L${esc(incoming.buyerLevel)} ${esc(incoming.buyerClass)} · ${esc(incoming.createdAtLabel)}</span>
       </span>
-      ${priceMarkup(incoming.priceAmount, incoming.priceCurrency)}
+      ${priceMarkup(incoming.priceAmount, incoming.priceCurrency, listing?.game || incoming.game)}
     </div>
     <p class="svc-req-summary">${esc(incoming.summary)}</p>
     <div class="svc-req-actions" style="justify-content:space-between">
       <span class="svc-status svc-status-${esc(status)}">${esc(INCOMING_STATUS_LABEL[status] || status)}</span>
       ${incoming.sellerDone ? '<span class="svc-status svc-status-accepted">Marked done — awaiting buyer</span>' : ''}
     </div>
+    ${incomingPartyMarkup()}
     ${incoming.message ? `<div class="svc-whisper">${icon('i-copy')}<span><b>@From ${esc(incoming.buyerCharacter)}:</b> ${esc(incoming.message)}</span></div>` : ''}
     <div class="svc-req-actions">
       <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="accept" ${acceptDisabled ? 'disabled' : ''}>${icon('i-check')} ${acceptDisabled ? 'Accepted' : 'Accept'}</button>
@@ -1151,7 +1428,7 @@ function renderIncomingCard({ popup = false } = {}) {
       ${status === 'accepted' || status === 'invited' ? `<button class="svc-btn svc-btn-sm" type="button" data-action="mark-done" ${incoming.sellerDone ? 'disabled' : ''}>${incoming.sellerDone ? 'Done — waiting' : 'Mark done'}</button>` : ''}
       ${popup ? '' : `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-incoming">Open popup</button>`}
     </div>
-    <p class="svc-req-note"><strong>One action per click.</strong> Accept queues one reply whisper; Invite is a separate <code>/invite ${esc(incoming.buyerCharacter)}</code> click. Copy is always available. Nothing is sent automatically — and in preview mode nothing leaves Nyxih.</p>
+    <p class="svc-req-note"><strong>One action per click.</strong> Accept queues one reply whisper; Invite is a separate <code>/invite ${esc(incoming.buyerCharacter)}</code> click. When the buyer joins or leaves your area, Client.txt updates open spots automatically (Preview join/leave above simulates those lines). Copy is always available; nothing is sent automatically.</p>
   </article>`;
 }
 
@@ -1192,7 +1469,7 @@ function renderOutgoingCard() {
         <strong>${esc(seller.account)}</strong>
         <span>${esc(seller.character)} · L${esc(seller.level)} ${esc(seller.className)} · ${esc(outgoing.createdAtLabel)}</span>
       </span>
-      ${priceMarkup(outgoing.priceAmount, outgoing.priceCurrency)}
+      ${priceMarkup(outgoing.priceAmount, outgoing.priceCurrency, bulkGameForOutgoing())}
     </div>
     <p class="svc-req-summary">${esc(outgoing.summary)}</p>
     <div class="svc-req-actions" style="justify-content:space-between">
@@ -1253,7 +1530,7 @@ function renderRequests() {
     <div>
       <span class="services-eyebrow">Requests</span>
       <h1 class="services-title">Request desk</h1>
-      <p class="services-sub">Seller side: accept, invite and mark done as separate clicks. Buyer side: confirm you got the service, then leave a short review.</p>
+      <p class="services-sub">Seller side: accept, invite and mark done as separate clicks; open spots follow the buyer joining/leaving your area. Buyer side: confirm you got the service, then leave a short review.</p>
     </div>
     <div class="services-page-actions">
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="new-incoming">${icon('i-inbox')} New sample request</button>
@@ -1273,7 +1550,7 @@ function renderRequests() {
   </div>
   <div class="svc-form-note" style="margin-top:12px">
     ${icon('i-shield')}
-    <div><strong>One click, one game action.</strong> Accept queues one reply whisper; Invite sends one <code>/invite</code>; Mark done, completion and reviews are server state changes with no game input. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
+    <div><strong>One click, one game action.</strong> Accept queues one reply whisper; Invite sends one <code>/invite</code>; Mark done, completion and reviews are server state changes with no game input. Open spots follow Client.txt area join/leave lines and the seller can edit them at any time. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
   </div>`;
 }
 
@@ -1299,14 +1576,19 @@ function renderMyListings() {
         own.length
           ? own.map((listing) => {
               const incomingForThis = activeIncoming() && state.incoming.listingId === listing.id;
+              const members = partyMembersFor(listing);
+              const spotsText = listing.category === 'carries'
+                ? ` · ${Number(listing.details?.spots ?? 0)} open spot${Number(listing.details?.spots ?? 0) === 1 ? '' : 's'}${members.length ? ` · ${members.length} in party` : ''}`
+                : '';
               return `<article class="svc-my-row">
                 <span class="svc-tag svc-tag-${(CATEGORY_TREE[listing.category] || CATEGORY_TREE.carries).accent}">${icon((CATEGORY_TREE[listing.category] || CATEGORY_TREE.carries).icon)}${esc((CATEGORY_TREE[listing.category] || CATEGORY_TREE.carries).subtypes[listing.subtype] || listing.subtype)}</span>
                 <span class="svc-my-row-main">
                   <strong>${esc(listing.title)}</strong>
-                  <span>${esc(priceText(listing.priceAmount, listing.priceCurrency))} · ${listing.status === 'open' ? 'Open' : 'Paused'} · ${esc(listing.expiresLabel || '48h left')} · bumped ${esc(listing.bumpedLabel || 'just now')}</span>
+                  <span>${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${listing.status === 'open' ? 'Open' : 'Paused'}${spotsText} · ${esc(listing.expiresLabel || '48h left')} · bumped ${esc(listing.bumpedLabel || 'just now')}</span>
                 </span>
                 <span class="svc-my-row-side">
                   ${incomingForThis ? `<span class="svc-status svc-status-pending">1 request</span>` : ''}
+                  ${listing.category === 'carries' ? `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="edit-spots" data-listing="${esc(listing.id)}">Edit spots</button>` : ''}
                   <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="bump-listing" data-listing="${esc(listing.id)}">Bump</button>
                   <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="pause-listing" data-listing="${esc(listing.id)}">${listing.status === 'open' ? 'Pause' : 'Resume'}</button>
                   ${incomingForThis ? `<button class="svc-btn svc-btn-sm" type="button" data-action="open-incoming">Incoming</button>` : ''}
@@ -1369,14 +1651,15 @@ function renderIncomingModal() {
         <div class="svc-req-party">
           ${avatarFor(buyer)}
           <span class="svc-req-party-copy"><strong>${esc(buyer.account)}</strong><span>${esc(buyer.character)} · L${esc(buyer.level)} ${esc(buyer.className)}</span></span>
-          ${priceMarkup(incoming.priceAmount, incoming.priceCurrency)}
+          ${priceMarkup(incoming.priceAmount, incoming.priceCurrency, listing?.game || incoming.game)}
         </div>
         <div class="svc-req-actions" style="justify-content:space-between">
           <span class="svc-status svc-status-${esc(status)}">${esc(INCOMING_STATUS_LABEL[status] || status)}</span>
           <span class="svc-code">${esc(incoming.code)}</span>
         </div>
+        ${incomingPartyMarkup()}
         ${incoming.message ? `<div class="svc-whisper">${icon('i-copy')}<span><b>@From ${esc(incoming.buyerCharacter)}:</b> ${esc(incoming.message)}</span></div>` : ''}
-        <div class="svc-modal-info">${icon('i-shield')}<div><strong>One action per click.</strong> Accept sends one reply whisper; Invite sends one <code>/invite ${esc(incoming.buyerCharacter)}</code>; Decline sends no game input. Nothing is automatic, and preview mode sends nothing at all.</div></div>
+        <div class="svc-modal-info">${icon('i-shield')}<div><strong>One action per click.</strong> Accept sends one reply whisper; Invite sends one <code>/invite ${esc(incoming.buyerCharacter)}</code>; Decline sends no game input. When the buyer joins or leaves your area, Client.txt updates open spots automatically. Nothing is sent automatically; preview mode sends nothing at all.</div></div>
         <div class="svc-whisper">${icon('i-copy')}<span><b>Reply:</b> ${esc(incomingReplyText())}</span></div>
         <div class="svc-whisper">${icon('i-copy')}<span><b>Invite:</b> ${esc(incomingInviteText())}</span></div>
       </div>
@@ -1398,15 +1681,15 @@ function renderRequestModal() {
   const listing = listingById(state.modal.listingId);
   if (!listing) return '';
   const seller = sellerFor(listing);
-  const code = state.modal.code;
-  const whisper = requestWhisper(listing, code);
+  const whisper = requestWhisper(listing);
+  const requestable = isListingRequestable(listing);
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
-    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Request service">
+    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Send request">
       <div class="svc-modal-head">
         <div>
-          <span class="svc-modal-kicker">${icon('i-arrow')} Request service</span>
+          <span class="svc-modal-kicker">${icon('i-arrow')} Send request</span>
           <h2 class="svc-modal-title">${esc(listing.title)}</h2>
-          <p class="svc-modal-sub">${esc(seller.account)} · ${esc(seller.character)} · ${esc(priceText(listing.priceAmount, listing.priceCurrency))}</p>
+          <p class="svc-modal-sub">${esc(seller.account)} · ${esc(seller.character)} · ${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))}</p>
         </div>
         <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close">×</button>
       </div>
@@ -1414,14 +1697,14 @@ function renderRequestModal() {
         <div class="svc-req-party">
           ${avatarFor(seller)}
           <span class="svc-req-party-copy"><strong>${esc(seller.account)}</strong><span>${esc(seller.character)} · L${esc(seller.level)} ${esc(seller.className)} · ${esc(presenceLabel(seller))}</span></span>
-          ${priceMarkup(listing.priceAmount, listing.priceCurrency)}
+          ${priceMarkup(listing.priceAmount, listing.priceCurrency, listing.game)}
         </div>
         <div class="svc-whisper">${icon('i-copy')}<span><b>Whisper:</b> ${esc(whisper)}</span></div>
-        <div class="svc-modal-info">${icon('i-shield')}<div><strong>One click, one whisper.</strong> Sending queues exactly one preformatted game whisper with request code <b>${esc(code)}</b>. No retries and no auto-invite. If direct send is unavailable, Copy is the fallback. Preview mode sends nothing.</div></div>
-        ${seller.presence !== 'available' ? `<div class="svc-form-note is-warn">${icon('i-alert')}<div>This seller is ${esc(presenceLabel(seller))}. The live board only accepts requests to available sellers.</div></div>` : ''}
+        <div class="svc-modal-info">${icon('i-shield')}<div><strong>One click, one request.</strong> Sending prepares exactly one game whisper in the form <code>/w ${esc(seller.character)} requests: …</code>. No retries and no auto-invite. If direct send is unavailable, Copy is the fallback. Preview mode sends nothing.</div></div>
+        ${!requestable ? `<div class="svc-form-note is-warn">${icon('i-alert')}<div>${isListingFull(listing) ? 'This listing has no open spots right now.' : `This seller is ${esc(presenceLabel(seller))}. The live board only accepts requests to available sellers.`}</div></div>` : ''}
       </div>
       <div class="svc-modal-actions">
-        <button class="svc-btn svc-btn-primary" type="button" data-action="queue-request" ${isListingAvailable(listing) ? '' : 'disabled'}>${icon('i-arrow')} Queue whisper (demo)</button>
+        <button class="svc-btn svc-btn-primary" type="button" data-action="send-request" ${requestable ? '' : 'disabled'}>${icon('i-arrow')} Send request</button>
         <button class="svc-btn" type="button" data-action="copy-request-whisper">${icon('i-copy')} Copy whisper</button>
         <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal">Cancel</button>
       </div>
@@ -1443,8 +1726,9 @@ function renderHelpModal() {
       </div>
       <div class="svc-modal-body">
         <ul class="svc-help-list">
-          <li>${icon('i-users')}<span><strong>Presence:</strong> sellers show Available, AFK or Offline from a short heartbeat while in game. Listings are not deleted when someone goes offline; “Available now” simply hides stale sellers.</span></li>
-          <li>${icon('i-inbox')}<span><strong>Requests:</strong> clicking Request sends one whisper with a code. The seller sees an incoming request and can Accept, Invite or Decline — each its own click, never combined and never automatic.</span></li>
+          <li>${icon('i-users')}<span><strong>Presence:</strong> sellers show Available, AFK or Offline. While you are in game, AFK and return are read from Client.txt; “Available now” hides AFK/offline sellers. Listings are not deleted when someone goes offline.</span></li>
+          <li>${icon('i-inbox')}<span><strong>Requests:</strong> clicking Request sends one whisper — <code>/w Name requests: …</code>. The seller sees an incoming request and can Accept, Invite or Decline — each its own click, never combined and never automatic.</span></li>
+          <li>${icon('i-users')}<span><strong>Open spots:</strong> the advertiser sets them and can edit them at any time. When an accepted buyer joins or leaves your area, Client.txt updates the open spots automatically.</span></li>
           <li>${icon('i-check')}<span><strong>Completion:</strong> the buyer confirms “I got the service”; only that unlocks a review. Unconfirmed requests auto-close after about a day.</span></li>
           <li>${icon('i-star')}<span><strong>Reviews:</strong> one Good or Bad vote plus optional short text per completed request; no open voting or star ratings. Self-reported signal, not proof.</span></li>
           <li>${icon('i-shield')}<span><strong>Safety:</strong> listing board only — no payments, escrow, account access or automation. Leveling is group play only; crafting is in-game trades with collateral.</span></li>
@@ -1529,6 +1813,45 @@ function renderReviewsModal() {
   </div>`;
 }
 
+function renderSpotsModal() {
+  if (!state.modal || state.modal.type !== 'spots') return '';
+  const listing = listingById(state.modal.listingId);
+  if (!listing || !isOwnListing(listing)) return '';
+  const members = partyMembersFor(listing);
+  const current = Number(listing.details?.spots ?? 0);
+  const value = state.spotsDraft.listingId === listing.id ? state.spotsDraft.value : String(current);
+  const capacity = current + members.length;
+  return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
+    <div class="svc-modal" role="dialog" aria-modal="true" aria-label="Edit open spots">
+      <div class="svc-modal-head">
+        <div>
+          <span class="svc-modal-kicker">${icon('i-users')} Edit open spots</span>
+          <h2 class="svc-modal-title">${esc(listing.title)}</h2>
+          <p class="svc-modal-sub">${esc(priceText(listing.priceAmount, listing.priceCurrency, listing.game))} · ${listing.status === 'open' ? 'Open' : 'Paused'}</p>
+        </div>
+        <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close">×</button>
+      </div>
+      <div class="svc-modal-body">
+        <label class="svc-field">
+          <span class="svc-field-label">Open spots <em>0–6 · sellers can update anytime</em></span>
+          <select class="svc-select" id="spots-value" data-spots-field="value">
+            ${[0, 1, 2, 3, 4, 5, 6].map((count) => `<option value="${count}" ${String(value) === String(count) ? 'selected' : ''}>${count} open spot${count === 1 ? '' : 's'}${count === 0 ? ' — full' : ''}</option>`).join('')}
+          </select>
+        </label>
+        <div class="svc-form-note">
+          ${icon('i-info')}
+          <div><strong>Auto-sync:</strong> when an accepted buyer joins your area, Client.txt lowers open spots by 1; when they leave, it goes back up (up to ${capacity} total). ${members.length ? `In party right now: <b>${esc(members.join(', '))}</b>.` : 'No party members are counted right now.'} Editing here sets the open spots a buyer can claim; joined members stay counted.</div>
+        </div>
+        <div class="svc-modal-info">${icon('i-users')}<div>Joining and leaving are read from the area join/leave lines in Client.txt. Preview buttons in the request desk simulate those lines while the game is closed. Nothing is sent to the game.</div></div>
+      </div>
+      <div class="svc-modal-actions">
+        <button class="svc-btn svc-btn-primary" type="button" data-action="save-spots">${icon('i-check')} Save spots</button>
+        <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal">Cancel</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 function renderModal() {
   if (!state.modal) return '';
   if (state.modal.type === 'incoming') return renderIncomingModal();
@@ -1536,6 +1859,7 @@ function renderModal() {
   if (state.modal.type === 'help') return renderHelpModal();
   if (state.modal.type === 'report') return renderReportModal();
   if (state.modal.type === 'reviews') return renderReviewsModal();
+  if (state.modal.type === 'spots') return renderSpotsModal();
   return '';
 }
 
@@ -1636,7 +1960,15 @@ function selectCategory(category, subtype = 'all') {
 
 function ensureAvailableListing(listingId) {
   const listing = listingById(listingId);
-  if (!listing || isOwnListing(listing) || !isListingAvailable(listing)) {
+  if (!listing || isOwnListing(listing)) {
+    showToast('That seller is not available right now.');
+    return null;
+  }
+  if (isListingFull(listing)) {
+    showToast('That listing has no open spots right now.');
+    return null;
+  }
+  if (!isListingAvailable(listing)) {
     showToast('That seller is not available right now.');
     return null;
   }
@@ -1645,6 +1977,7 @@ function ensureAvailableListing(listingId) {
 
 function openIncomingModal() {
   if (!state.incoming || !activeIncoming()) {
+    clearIncomingParty();
     state.incoming = defaultIncoming();
   }
   state.modal = { type: 'incoming' };
@@ -1684,6 +2017,7 @@ function markDone() {
 }
 
 function resetIncoming() {
+  clearIncomingParty();
   state.incoming = defaultIncoming();
   state.modal = { type: 'incoming' };
   state.tab = 'requests';
@@ -1741,18 +2075,23 @@ async function publishListing() {
   listing.expiresLabel = '48h left';
   listing.bumpedLabel = 'just now';
   listing.status = 'open';
+  listing.partyMembers = [];
+  listing.spotCapacity = Number(listing.details?.spots ?? 0);
   state.listings.unshift(listing);
   state.postDraft = defaultPostDraft();
   state.postError = '';
+  state.bulkPickerOpen = false;
+  state.bulkSearch = '';
+  state.bulkCustom = false;
   state.tab = 'my';
   state.modal = null;
   showToast('Listing published to the preview board.');
   renderFresh();
 }
 
-function queueRequest() {
+function sendRequest() {
   const listing = listingById(state.modal?.listingId);
-  if (!listing || !isListingAvailable(listing)) {
+  if (!listing || !isListingRequestable(listing)) {
     showToast('That seller is not available right now.');
     return;
   }
@@ -1766,6 +2105,7 @@ function queueRequest() {
     summary: listingSummary(listing),
     priceAmount: listing.priceAmount,
     priceCurrency: listing.priceCurrency,
+    game: listing.game,
     status: 'pending',
     buyerCharacter: state.user.character,
     createdAtLabel: 'just now'
@@ -1773,12 +2113,13 @@ function queueRequest() {
   state.review = { requestId: state.outgoing.id, value: 0, body: '', submitted: false, skipped: false };
   state.modal = null;
   state.tab = 'requests';
-  showToast(`Whisper queued to ${seller.character} (demo, one game action).`);
+  showToast(`Request sent to ${seller.character} (demo, one game action).`);
   renderFresh();
 }
 
 function setPresence(presence) {
   if (!['available', 'afk', 'offline'].includes(presence)) return;
+  state.user.autoPresence = null;
   state.user.presence = presence;
   const label = presence === 'available' ? 'Available' : presence === 'afk' ? 'AFK' : 'Offline';
   showToast(`Presence set to ${label} (preview).`);
@@ -1801,6 +2142,139 @@ function submitReport() {
 function openReviews(sellerId) {
   state.modal = { type: 'reviews', sellerId };
   render({ keepScroll: true });
+}
+
+function updatePostPreview() {
+  const card = document.querySelector('.svc-preview-pane .svc-card');
+  if (card) card.outerHTML = renderListingCard(postDraftListing(), { preview: true });
+  const error = document.querySelector('.svc-form-error');
+  if (error) error.remove();
+  state.postError = '';
+}
+
+function clearIncomingParty() {
+  const listing = listingById(state.incoming?.listingId);
+  if (!listing || !isOwnListing(listing)) return;
+  listing.partyMembers = [];
+  const capacity = Number.isFinite(Number(listing.spotCapacity))
+    ? Number(listing.spotCapacity)
+    : Number(listing.details?.spots ?? 0);
+  listing.details = { ...(listing.details || {}), spots: capacity };
+  listing.spotCapacity = capacity;
+}
+
+function openSpotsModal(listingId) {
+  const listing = listingById(listingId);
+  if (!listing || !isOwnListing(listing) || listing.category !== 'carries') return;
+  state.spotsDraft = { listingId: listing.id, value: String(Number(listing.details?.spots ?? 0)) };
+  state.modal = { type: 'spots', listingId: listing.id };
+  render({ keepScroll: true });
+}
+
+function saveSpots() {
+  if (!state.modal || state.modal.type !== 'spots') return;
+  const listing = listingById(state.modal.listingId);
+  if (!listing || !isOwnListing(listing)) return;
+  const value = Number(document.getElementById('spots-value')?.value ?? state.spotsDraft.value);
+  if (!Number.isInteger(value) || value < 0 || value > 6) {
+    showToast('Choose between 0 and 6 open spots.');
+    return;
+  }
+  const members = partyMembersFor(listing);
+  listing.details = { ...(listing.details || {}), spots: value };
+  listing.spotCapacity = value + members.length;
+  state.modal = null;
+  showToast(`Open spots updated to ${value}${members.length ? ` (+${members.length} in party)` : ''}.`);
+}
+
+function applyAutoPresence(afk, { source = 'client-log', silent = false, initial = false } = {}) {
+  const fromPreview = source === 'preview';
+  if (afk) {
+    if (state.user.autoPresence?.mode === 'afk') return;
+    const previous = state.user.presence === 'afk' ? 'available' : state.user.presence;
+    state.user.autoPresence = { mode: 'afk', previous };
+    state.user.presence = 'afk';
+    if (silent) {
+      render({ keepScroll: true });
+      return;
+    }
+    showToast(fromPreview
+      ? 'Preview: AFK mode ON — presence set to AFK; your listings leave “Available now”.'
+      : 'AFK detected from game chat — presence set to AFK; your listings leave “Available now”.');
+    return;
+  }
+  if (state.user.autoPresence?.mode !== 'afk') {
+    if (!silent) showToast(fromPreview ? 'Preview: AFK mode OFF — no auto AFK was active.' : 'Return detected — no auto AFK was active.');
+    return;
+  }
+  const previous = state.user.autoPresence.previous === 'offline' ? 'offline' : 'available';
+  state.user.autoPresence = null;
+  state.user.presence = previous;
+  if (silent) {
+    render({ keepScroll: true });
+    return;
+  }
+  const label = previous === 'offline' ? 'Offline' : 'Available';
+  showToast(fromPreview ? `Preview: AFK mode OFF — presence restored to ${label}.` : `Welcome back — presence restored to ${label}.`);
+}
+
+function handlePartySignal(action, player, source = 'client-log') {
+  const name = String(player || '').trim();
+  if (!name || !['join', 'leave', 'offline'].includes(action)) return;
+  const incoming = state.incoming;
+  let listing = null;
+  if (
+    activeIncoming() &&
+    ['accepted', 'invited'].includes(incoming.status) &&
+    incoming.buyerCharacter.toLowerCase() === name.toLowerCase()
+  ) {
+    const candidate = currentListingForIncoming();
+    if (candidate && isOwnListing(candidate)) listing = candidate;
+  }
+  if (!listing) {
+    listing = state.listings.find((entry) => isOwnListing(entry) && isBuyerInParty(entry, name)) || null;
+  }
+  if (!listing || listing.category !== 'carries') return;
+  const joined = isBuyerInParty(listing, name);
+  const members = partyMembersFor(listing);
+  const prefix = source === 'preview' ? 'Preview' : 'Client.txt';
+  if (action === 'join') {
+    if (joined) return;
+    listing.partyMembers = [...members, name];
+    const open = Math.max(0, Number(listing.details?.spots ?? 0) - 1);
+    listing.details = { ...(listing.details || {}), spots: open };
+    listing.spotCapacity = Math.max(Number(listing.spotCapacity ?? 0), open + listing.partyMembers.length);
+    showToast(`${prefix}: ${name} joined your area — 1 open spot held (${open} left).`);
+    return;
+  }
+  if (!joined) return;
+  listing.partyMembers = members.filter((entry) => entry.toLowerCase() !== name.toLowerCase());
+  const capacity = Number.isFinite(Number(listing.spotCapacity)) ? Number(listing.spotCapacity) : 6;
+  const open = Math.min(capacity, Number(listing.details?.spots ?? 0) + 1);
+  listing.details = { ...(listing.details || {}), spots: open };
+  listing.spotCapacity = Math.max(capacity, open + listing.partyMembers.length);
+  showToast(`${prefix}: ${name} left your area — open spots back to ${open}.`);
+}
+
+function handleLogEvent(event) {
+  if (!event || typeof event !== 'object') return;
+  if (event.type === 'afk') {
+    applyAutoPresence(Boolean(event.afk), { source: event.source || 'client-log', initial: Boolean(event.initial) });
+    return;
+  }
+  if (event.type === 'status') {
+    state.logStatus = { ...state.logStatus, ...(event.status || {}) };
+    render({ keepScroll: true });
+    return;
+  }
+  if (event.type === 'area' || event.type === 'party') {
+    handlePartySignal(event.action, event.player, event.source || 'client-log');
+    return;
+  }
+  if (event.type === 'reset') {
+    state.logStatus = { ...state.logStatus, afk: false };
+    render({ keepScroll: true });
+  }
 }
 
 function handleClick(event) {
@@ -1898,16 +2372,71 @@ function handleClick(event) {
     return;
   }
   if (action === 'copy-request') {
-    void copyWithToast(`Nyxih request #${state.outgoing.code}: ${state.outgoing.summary}`, 'Request text copied (demo).');
+    void copyWithToast(outgoingWhisper(), 'Request whisper copied (demo).');
     return;
   }
   if (action === 'copy-request-whisper') {
     const listing = listingById(state.modal?.listingId);
-    if (listing) void copyWithToast(requestWhisper(listing, state.modal.code), 'Whisper copied (demo).');
+    if (listing) void copyWithToast(requestWhisper(listing), 'Request whisper copied (demo).');
     return;
   }
-  if (action === 'queue-request') {
-    queueRequest();
+  if (action === 'send-request') {
+    sendRequest();
+    return;
+  }
+  if (action === 'demo-afk') {
+    handleLogEvent({ type: 'afk', afk: true, source: 'preview' });
+    return;
+  }
+  if (action === 'demo-return') {
+    handleLogEvent({ type: 'afk', afk: false, source: 'preview' });
+    return;
+  }
+  if (action === 'demo-party-join' || action === 'demo-party-leave') {
+    const incoming = state.incoming;
+    if (!['accepted', 'invited'].includes(incoming.status)) {
+      showToast('Accept the request first — then the buyer can join your area.');
+      return;
+    }
+    handlePartySignal(action === 'demo-party-join' ? 'join' : 'leave', incoming.buyerCharacter, 'preview');
+    return;
+  }
+  if (action === 'edit-spots') {
+    openSpotsModal(target.dataset.listing);
+    return;
+  }
+  if (action === 'save-spots') {
+    saveSpots();
+    return;
+  }
+  if (action === 'toggle-bulk-picker') {
+    state.bulkPickerOpen = !state.bulkPickerOpen;
+    state.bulkSearch = '';
+    render({ keepScroll: true });
+    return;
+  }
+  if (action === 'toggle-bulk-custom') {
+    state.bulkCustom = !state.bulkCustom;
+    state.bulkPickerOpen = false;
+    state.bulkSearch = '';
+    if (state.bulkCustom) {
+      state.postDraft.unit = '';
+      state.postDraft.bulkItemId = '';
+    }
+    state.postError = '';
+    render({ keepScroll: true });
+    return;
+  }
+  if (action === 'pick-bulk-item') {
+    const name = target.dataset.itemName || '';
+    const id = target.dataset.itemId || '';
+    state.postDraft.unit = name;
+    state.postDraft.bulkItemId = id;
+    state.bulkCustom = false;
+    state.bulkPickerOpen = false;
+    state.bulkSearch = '';
+    state.postError = '';
+    render({ keepScroll: true });
     return;
   }
   if (action === 'review-up') {
@@ -1937,6 +2466,11 @@ function handleClick(event) {
     if (CATEGORY_TREE[category]) {
       state.postDraft.category = category;
       state.postDraft.subtype = Object.keys(CATEGORY_TREE[category].subtypes)[0];
+      state.postDraft.target = '';
+      state.postDraft.customTarget = '';
+      state.bulkPickerOpen = false;
+      state.bulkSearch = '';
+      state.bulkCustom = false;
       state.postError = '';
       render({ keepScroll: true });
     }
@@ -1945,7 +2479,12 @@ function handleClick(event) {
   if (action === 'post-subtype') {
     const subtype = target.dataset.subtype;
     if (CATEGORY_TREE[state.postDraft.category]?.subtypes[subtype]) {
+      const oldSubtype = state.postDraft.subtype;
       state.postDraft.subtype = subtype;
+      if (['boss', 'trial'].includes(subtype) || ['boss', 'trial'].includes(oldSubtype)) {
+        state.postDraft.target = '';
+        state.postDraft.customTarget = '';
+      }
       state.postError = '';
       render({ keepScroll: true });
     }
@@ -1958,6 +2497,9 @@ function handleClick(event) {
   if (action === 'reset-post') {
     state.postDraft = defaultPostDraft();
     state.postError = '';
+    state.bulkPickerOpen = false;
+    state.bulkSearch = '';
+    state.bulkCustom = false;
     render({ keepScroll: true });
     return;
   }
@@ -1994,6 +2536,14 @@ function handleClick(event) {
 function handleInput(event) {
   const target = event.target;
   if (!target) return;
+  if (target.id === 'post-bulk-search') {
+    state.bulkSearch = target.value;
+    const grid = document.getElementById('post-bulk-grid');
+    if (grid) grid.innerHTML = bulkGridMarkup();
+    const count = document.getElementById('post-bulk-count');
+    if (count) count.textContent = bulkCountLabel();
+    return;
+  }
   if (target.id === 'services-search') {
     state.search = target.value;
     render({ keepScroll: true });
@@ -2003,7 +2553,9 @@ function handleInput(event) {
     const field = target.dataset.postField;
     state.postDraft[field] = target.value;
     state.postError = '';
-    render({ keepScroll: true });
+    // Keep the form DOM (and the caret, especially in number fields) intact:
+    // only the live preview card updates while typing.
+    updatePostPreview();
     return;
   }
   if (target.dataset.reviewField === 'body') {
@@ -2031,12 +2583,34 @@ function handleChange(event) {
     render({ keepScroll: true });
     return;
   }
+  if (target.dataset.spotsField === 'value') {
+    state.spotsDraft.value = target.value;
+    return;
+  }
   if (target.dataset.postField) {
     const field = target.dataset.postField;
     state.postDraft[field] = target.value;
     if (field === 'game') {
-      const nextLeagues = LEAGUES_BY_GAME[state.postDraft.game] || ['Standard'];
+      const nextGame = state.postDraft.game;
+      const nextLeagues = LEAGUES_BY_GAME[nextGame] || ['Standard'];
       state.postDraft.league = nextLeagues[0];
+      if (state.postDraft.priceCurrency !== 'free' && !currencyList(nextGame).some((entry) => entry.code === state.postDraft.priceCurrency)) {
+        state.postDraft.priceCurrency = 'chaos';
+      }
+      if (['boss', 'trial'].includes(state.postDraft.subtype)) {
+        state.postDraft.target = '';
+        state.postDraft.customTarget = '';
+      }
+      if (state.postDraft.unit && !bulkItemFor(state.postDraft.unit, nextGame)) {
+        state.postDraft.unit = '';
+        state.postDraft.bulkItemId = '';
+      }
+      state.bulkPickerOpen = false;
+      state.bulkSearch = '';
+      state.bulkCustom = false;
+    }
+    if (field === 'target' && state.postDraft.target !== CUSTOM_TARGET) {
+      state.postDraft.customTarget = '';
     }
     state.postError = '';
     render({ keepScroll: true });
@@ -2065,6 +2639,7 @@ function applyPayload(payload) {
   }
   if (payload.incoming) {
     state.tab = 'requests';
+    clearIncomingParty();
     state.incoming = defaultIncoming();
     state.modal = { type: 'incoming' };
   }
@@ -2072,9 +2647,22 @@ function applyPayload(payload) {
 
 let listening = false;
 let initialized = false;
-function init() {
+let pendingPayload = null;
+
+function normalizeOwnListings() {
+  for (const listing of state.listings) {
+    if (!isOwnListing(listing) || listing.category !== 'carries') continue;
+    if (!Array.isArray(listing.partyMembers)) listing.partyMembers = [];
+    if (!Number.isFinite(Number(listing.spotCapacity))) {
+      listing.spotCapacity = Number(listing.details?.spots ?? 0) + listing.partyMembers.length;
+    }
+  }
+}
+
+async function init() {
   const root = document.getElementById('services-root');
   if (!root) return;
+  normalizeOwnListings();
   if (!listening) {
     listening = true;
     root.addEventListener('click', handleClick);
@@ -2086,9 +2674,34 @@ function init() {
   if (!initialized) {
     initialized = true;
     window.nyxih?.onServicesOpen?.((payload) => {
+      if (!state.metaLoaded) {
+        pendingPayload = payload;
+        return;
+      }
       applyPayload(payload);
       renderFresh();
     });
+    window.nyxih?.onServicesLog?.((event) => handleLogEvent(event));
+    renderFresh();
+    try {
+      const meta = await window.nyxih?.servicesMeta?.();
+      if (meta) {
+        state.meta = meta;
+        state.logStatus = { watching: false, path: null, error: null, afk: false, ...(meta.log || {}) };
+      }
+    } catch {
+      /* fall back to text-only options and custom entry */
+    }
+    state.metaLoaded = true;
+    if (pendingPayload) {
+      applyPayload(pendingPayload);
+      pendingPayload = null;
+    }
+    if (state.logStatus.afk && !state.user.autoPresence) {
+      applyAutoPresence(true, { silent: true, initial: true });
+    }
+    renderFresh();
+    return;
   }
   renderFresh();
 }

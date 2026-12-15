@@ -200,7 +200,8 @@ test('listing categories validate structured fields and enforce limits', async (
       category: 'carries',
       subtype: 'boss',
       title: 'Maven carry',
-      details: { target: 'Maven', lootRule: 'your_loot', spots: 3 }
+      // Open spots may be 0 when every spot is filled after party joins.
+      details: { target: 'Maven', lootRule: 'your_loot', spots: 0 }
     },
     {
       category: 'carries',

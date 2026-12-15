@@ -96,6 +96,14 @@ const { getMarketData } = require('./market');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createCampaignService } = require('./game/service');
+const { createServicesLogBridge } = require('./services/log-bridge');
+const {
+  BOSS_GROUPS,
+  TRIAL_GROUPS,
+  CURRENCY_DEFS,
+  currencyId
+} = require('./services/catalog');
+const { loadStaticData, loadCurrencyIcons } = require('./trade/items-data');
 
 const SMOKE = process.argv.includes('--smoke');
 
@@ -165,6 +173,8 @@ let livePopupDrag = null;
 let livePopupShowPending = false;
 let marketWindow = null;
 let servicesWindow = null;
+let servicesLogBridge = null;
+let servicesMetaCache = null;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
 let compareWindow = null;
@@ -391,6 +401,7 @@ function adoptDetectedGame(game) {
   settingsStore.update({ gameProfile: game });
   registerHotkeys();
   campaignService?.restartIfNeeded();
+  servicesLogBridge?.restartIfNeeded();
   if (priceWindow && !priceWindow.isDestroyed() && priceWindow.isVisible()) closePrice();
   broadcast();
   writeHotkeyDebug({ event: 'game-profile-auto', game });
@@ -428,6 +439,7 @@ function ensureGameLogPath(game, gamePath) {
       if (current.gameProfile === game && belongs && belongs !== game) {
         settingsStore.update({ clientLogPath: '' });
         campaignService?.restartIfNeeded();
+        servicesLogBridge?.restartIfNeeded();
       }
     } catch {
       /* best effort */
@@ -441,6 +453,7 @@ function ensureGameLogPath(game, gamePath) {
   }
   settingsStore.update({ clientLogPath: candidate });
   campaignService?.restartIfNeeded();
+  servicesLogBridge?.restartIfNeeded();
   writeHotkeyDebug({ event: 'game-log-auto', game, path: candidate });
   return true;
 }
@@ -2338,7 +2351,64 @@ async function openMarketWindow() {
   overlay.armActivationClick();
 }
 
+function servicesLogStatusSnapshot() {
+  return servicesLogBridge
+    ? servicesLogBridge.status()
+    : { watching: false, path: null, error: null, afk: false };
+}
+
+/**
+ * Services posting metadata: boss/trial option lists plus icon catalogs from
+ * the cached trade static data. Icons resolve through nyxih-icon:// so the
+ * standalone Services window can show real currency/bulk item art without
+ * reaching the network from the renderer. Catalog data is cached per session;
+ * the log status is always live.
+ */
+async function buildServicesMeta() {
+  const log = servicesLogStatusSnapshot();
+  if (servicesMetaCache) return { ...servicesMetaCache, log };
+  const cacheDir = path.join(app.getPath('userData'), 'cache');
+  const meta = {
+    bosses: BOSS_GROUPS,
+    trials: TRIAL_GROUPS,
+    currencies: { poe2: [], poe1: [] },
+    bulkItems: { poe2: [], poe1: [] }
+  };
+  for (const game of ['poe2', 'poe1']) {
+    try {
+      const [resolvedIcons, staticData] = await Promise.all([
+        loadCurrencyIcons({ cacheDir, game, cacheOnly: true }).catch(() => null),
+        loadStaticData({ cacheDir, game }).catch(() => null)
+      ]);
+      if (!resolvedIcons || !staticData) continue;
+      const currencies = [];
+      for (const def of CURRENCY_DEFS) {
+        if (def.code === 'free') {
+          currencies.push({ code: def.code, label: def.label, icon: null });
+          continue;
+        }
+        const id = currencyId(def, staticData.ids || {});
+        const icon = id ? resolvedIcons[id] || null : null;
+        if (icon) currencies.push({ code: def.code, label: def.label, icon });
+      }
+      meta.currencies[game] = currencies;
+      const bulkItems = [];
+      for (const [id, name] of Object.entries(staticData.names || {})) {
+        const icon = resolvedIcons[id];
+        if (icon) bulkItems.push({ id, name, icon });
+      }
+      bulkItems.sort((a, b) => a.name.localeCompare(b.name));
+      meta.bulkItems[game] = bulkItems;
+    } catch {
+      /* missing cache/network leaves text-only fallbacks */
+    }
+  }
+  servicesMetaCache = meta;
+  return { ...meta, log };
+}
+
 async function openServicesWindow(payload = {}) {
+  servicesLogBridge?.restartIfNeeded();
   if (!servicesWindow || servicesWindow.isDestroyed()) {
     servicesWindow = createServicesWindow({
       preloadPath: PRELOAD,
@@ -2835,6 +2905,11 @@ function shutdownCleanly() {
   }
   try {
     campaignService?.stop();
+  } catch {
+    /* stopping is best effort */
+  }
+  try {
+    servicesLogBridge?.stop();
   } catch {
     /* stopping is best effort */
   }
@@ -3429,6 +3504,7 @@ async function start() {
     openMarket: () => openMarketWindow(),
     openServices: (payload) => openServicesWindow(payload || {}),
     closeServices: () => closeServicesWindow(),
+    servicesMeta: () => buildServicesMeta(),
     openMarketFavorites: () => openMarketFavorites(),
     closeMarket: () => closeMarketWindow(),
     closeMarketFavorites: () => closeMarketFavorites(),
@@ -3573,6 +3649,7 @@ async function start() {
           if (logPath && settingsStore.get().clientLogPath !== logPath) {
             settingsStore.update({ clientLogPath: logPath });
             campaignService?.restartIfNeeded();
+            servicesLogBridge?.restartIfNeeded();
           }
         } catch {
           /* log discovery is best effort */
@@ -3588,6 +3665,7 @@ async function start() {
       }
       registerHotkeys();
       campaignService?.restartIfNeeded();
+      servicesLogBridge?.restartIfNeeded();
       applyNativeThemeBackgrounds();
     },
     onRendererError: reportRendererError,
@@ -3622,6 +3700,16 @@ async function start() {
     }
   });
   campaignService.start();
+  // Services presence + party sync: Client.txt is passive input only. It feeds
+  // the Services preview (and future heartbeat) so AFK/return and accepted
+  // buyers joining/leaving the area update open spots without extra clicks.
+  servicesLogBridge = createServicesLogBridge({
+    enabled: !SMOKE,
+    getPath: () => settingsStore.get().clientLogPath || '',
+    onEvent: (event) => sendWhenReady(servicesWindow, 'nyxih:services:log-event', event),
+    onStatus: (status) => sendWhenReady(servicesWindow, 'nyxih:services:log-event', { type: 'status', status })
+  });
+  servicesLogBridge.start();
   ensureLensPlacementMigration();
   ensureIconWindow();
   ensureGuideToggleWindow();
@@ -3815,6 +3903,12 @@ async function runSmoke() {
   let servicesReportOk = false;
   let servicesRequestModalOk = false;
   let servicesMenuOpenOk = false;
+  let servicesAutoOk = false;
+  let servicesSpotSyncOk = false;
+  let servicesTitleRequiredOk = false;
+  let servicesPriceTypingOk = false;
+  let servicesBulkIconsOk = false;
+  let servicesEditSpotsOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4418,7 +4512,7 @@ async function runSmoke() {
     await wait(350);
 
     await openServicesWindow({ tab: 'board' });
-    await wait(1000);
+    await wait(1500);
     servicesLogoOk = await servicesWindow.webContents.executeJavaScript(
       "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
@@ -4428,18 +4522,41 @@ async function runSmoke() {
       const cats = document.querySelectorAll('.services-cat-row').length;
       const preview = document.querySelector('.services-preview-strip')?.textContent.includes('Preview mode');
       const sample = [...document.querySelectorAll('.svc-card')].some((card) => card.textContent.includes('The Arbiter'));
-      return cards >= 4 && tabs === 4 && cats >= 4 && preview && sample;
+      const bulkCard = document.querySelector('.svc-card-bulk');
+      const bulkIcons = bulkCard ? bulkCard.querySelectorAll('img.svc-coin, img.svc-item-icon').length : 0;
+      return cards >= 4 && tabs === 4 && cats >= 4 && preview && sample && bulkIcons >= 2;
     })()`);
     await capture(servicesWindow, 'services-board');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-card-bulk')?.scrollIntoView({ block: 'center' })");
+    await wait(300);
+    await capture(servicesWindow, 'services-board-bulk');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-content')?.scrollTo(0, 0)");
+    await wait(220);
+
+    // Preview Client.txt AFK / return: presence chip and Available-now visibility.
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"demo-afk\"]')?.click()");
+    await wait(380);
+    const afkOn = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !!document.querySelector('.services-auto-chip') &&
+        document.querySelector('.services-presence-pill')?.textContent.includes('AFK · auto') &&
+        !document.querySelector('.svc-card-own');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"demo-return\"]')?.click()");
+    await wait(380);
+    const afkOff = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !document.querySelector('.services-auto-chip') &&
+        document.querySelector('.services-presence-pill')?.textContent.includes('Available') &&
+        !!document.querySelector('.svc-card-own');
+    })()`);
+    servicesAutoOk = Boolean(afkOn && afkOff);
 
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-icon-btn[data-action=\"open-incoming\"]')?.click()");
-    await wait(400);
+    await wait(450);
     servicesIncomingOk = await servicesWindow.webContents.executeJavaScript(`(() => {
       const modal = document.querySelector('.svc-modal-incoming');
       if (!modal) return false;
       return modal.textContent.includes('NX-7K3F2A') && modal.textContent.includes('Accept') && modal.textContent.includes('Invite') && modal.textContent.includes('One action per click');
     })()`);
-    await capture(servicesWindow, 'services-incoming');
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"accept\"]')?.click()");
     await wait(250);
     const inviteReady = await servicesWindow.webContents.executeJavaScript(`(() => {
@@ -4452,6 +4569,31 @@ async function runSmoke() {
       const modal = document.querySelector('.svc-modal-incoming');
       return !!modal && modal.textContent.includes('Invited') && modal.textContent.includes('Mark done');
     })()`);
+
+    // Party/area sync: accepted buyer joins -> one open spot held; leaves -> back.
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-join\"]')?.click()");
+    await wait(420);
+    const joined = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal-incoming');
+      const sync = modal?.querySelector('.svc-party-sync');
+      return !!sync && sync.classList.contains('is-joined') && modal.textContent.includes('1 open left') &&
+        !modal.querySelector('[data-action="demo-party-leave"]')?.disabled;
+    })()`);
+    await capture(servicesWindow, 'services-incoming');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-leave\"]')?.click()");
+    await wait(420);
+    const partyLeft = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal-incoming');
+      const sync = modal?.querySelector('.svc-party-sync');
+      return !!sync && !sync.classList.contains('is-joined') &&
+        !modal.querySelector('[data-action="demo-party-join"]')?.disabled;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-join\"]')?.click()");
+    await wait(420);
+    const partyRejoined = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !!document.querySelector('.svc-modal-incoming .svc-party-sync.is-joined');
+    })()`);
+    servicesSpotSyncOk = Boolean(joined && partyLeft && partyRejoined);
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"close-modal\"]')?.click()");
     await wait(250);
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"requests\"]')?.click()");
@@ -4477,9 +4619,43 @@ async function runSmoke() {
     servicesActionsOk = Boolean(inviteReady && invited && requestsReady);
 
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
-    await wait(350);
+    await wait(450);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"publish-listing\"]')?.click()");
+    await wait(250);
+    servicesTitleRequiredOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const error = document.querySelector('.svc-form-error');
+      return !!error && /title/i.test(error.textContent);
+    })()`);
+    const bossOptionsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const select = document.getElementById('post-target');
+      return !!select && select.options.length > 20 && select.querySelectorAll('optgroup').length >= 2;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"trial\"]')?.click()");
+    await wait(280);
+    const trialOptionsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const select = document.getElementById('post-target');
+      if (!select) return false;
+      const text = [...select.options].map((option) => option.textContent).join('|');
+      return text.includes('Trial of the Sekhemas — all 8 points') &&
+        text.includes('3rd & 4th points') &&
+        text.includes('Trial of Chaos');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"boss\"]')?.click()");
+    await wait(280);
     servicesPostOk = await servicesWindow.webContents.executeJavaScript(`(() => {
       return !!document.getElementById('post-title') && document.querySelectorAll('.svc-type-card').length === 3 && !!document.querySelector('.svc-preview-pane .svc-card');
+    })()`) && bossOptionsOk && trialOptionsOk;
+
+    // Price field regression: typing 100 must not become 001 (no re-render of
+    // the form while typing; preview updates separately).
+    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-priceAmount'); window.__svcPriceEl = el; el.focus(); el.value = ''; return true; })()");
+    for (const keyCode of ['1', '0', '0']) {
+      await servicesWindow.webContents.sendInputEvent({ type: 'char', keyCode });
+    }
+    await wait(300);
+    servicesPriceTypingOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const el = document.getElementById('post-priceAmount');
+      return window.__svcPriceEl === el && el.value === '100';
     })()`);
     await capture(servicesWindow, 'services-post');
     const setServiceField = async (id, value) => {
@@ -4492,19 +4668,81 @@ async function runSmoke() {
       })()`);
       await wait(90);
     };
-    await setServiceField('post-title', 'Uber Maven carry — loot yours');
+    await setServiceField('post-title', 'Uber Arbiter carry — loot yours');
     await setServiceField('post-description', 'Fast boss carry for the preview publish flow.');
-    await setServiceField('post-target', 'The Maven');
+    await servicesWindow.webContents.executeJavaScript(`(() => {
+      const el = document.getElementById('post-target');
+      const option = [...el.options].find((entry) => entry.value === 'Arbiter of Divinity');
+      if (!option) return false;
+      el.value = option.value;
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    await wait(300);
     await setServiceField('post-priceAmount', '2');
     await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"publish-listing\"]')?.click()");
-    await wait(450);
+    await wait(500);
     servicesPostPublishOk = await servicesWindow.webContents.executeJavaScript(`(() => {
       return document.querySelector('.services-tab.is-active')?.dataset.tab === 'my' &&
-        document.querySelector('.svc-my-list')?.textContent.includes('Uber Maven carry');
+        document.querySelector('.svc-my-list')?.textContent.includes('Uber Arbiter carry');
     })()`);
     await capture(servicesWindow, 'services-my-listings');
+
+    // Spots can be edited by the advertiser at any time.
+    await servicesWindow.webContents.executeJavaScript(`(() => {
+      const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('Uber Arbiter carry'));
+      row?.querySelector('[data-action="edit-spots"]')?.click();
+    })()`);
+    await wait(350);
+    const spotsModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !!document.getElementById('spots-value') && document.querySelector('.svc-modal')?.textContent.includes('Edit open spots');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('spots-value'); if (!el) return; el.value = '4'; el.dispatchEvent(new Event('change', { bubbles: true })); })()");
+    await wait(160);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"save-spots\"]')?.click()");
+    await wait(420);
+    servicesEditSpotsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('Uber Arbiter carry'));
+      return !!row && row.textContent.includes('4 open spots') && !document.querySelector('.svc-modal');
+    })()`) && spotsModalOk;
+
+    // Bulk exchange: icon catalog, search, pick, preview item icon + price coin.
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
+    await wait(400);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"bulk\"]')?.click()");
+    await wait(400);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"toggle-bulk-picker\"]')?.click()");
+    await wait(600);
+    const bulkListOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const items = document.querySelectorAll('.svc-bulk-item');
+      const loaded = [...items].filter((item) => {
+        const img = item.querySelector('img');
+        return !!img && img.complete && img.naturalWidth > 0;
+      }).length;
+      return items.length >= 20 && loaded >= 5 && !!document.getElementById('post-bulk-search');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-bulk-search'); if (!el) return; el.focus(); el.value = 'Exalted'; el.dispatchEvent(new Event('input', { bubbles: true })); })()");
+    await wait(350);
+    const bulkSearchOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const grid = document.getElementById('post-bulk-grid');
+      return !!grid && grid.textContent.includes('Exalted Orb') && grid.querySelectorAll('.svc-bulk-item img').length >= 2;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("(() => { const item = [...document.querySelectorAll('.svc-bulk-item')].find((entry) => entry.textContent.includes('Exalted Orb')); item?.click(); })()");
+    await wait(350);
+    await setServiceField('post-priceAmount', '12');
+    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-priceCurrency'); if (!el) return; el.value = 'divine'; el.dispatchEvent(new Event('change', { bubbles: true })); })()");
+    await wait(350);
+    const bulkPickOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const selected = document.querySelector('.svc-bulk-selected');
+      const card = document.querySelector('.svc-preview-pane .svc-card');
+      return !!selected && selected.textContent.includes('Exalted Orb') &&
+        !!card?.querySelector('img.svc-item-icon') && !!card?.querySelector('img.svc-coin');
+    })()`);
+    await capture(servicesWindow, 'services-post-bulk');
+    servicesBulkIconsOk = Boolean(bulkListOk && bulkSearchOk && bulkPickOk);
+
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"board\"]')?.click()");
-    await wait(320);
+    await wait(350);
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-report-btn')?.click()");
     await wait(280);
     servicesReportOk = await servicesWindow.webContents.executeJavaScript(`(() => {
@@ -4525,8 +4763,9 @@ async function runSmoke() {
     await wait(300);
     servicesRequestModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
       const modal = document.querySelector('.svc-modal');
-      return !!modal && modal.textContent.includes('Request service') && modal.textContent.includes('Nyxih request #');
+      return !!modal && modal.textContent.includes('Send request') && modal.textContent.includes('requests:') && !modal.textContent.includes('Nyxih request');
     })()`);
+    await capture(servicesWindow, 'services-request');
     await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
     await wait(220);
     servicesActionsOk = Boolean(servicesActionsOk && servicesReviewsModalOk);
@@ -4541,7 +4780,7 @@ async function runSmoke() {
       })()`);
       await capture(companionWindow, 'services-menu');
       await companionWindow.webContents.executeJavaScript("document.getElementById('services-open-board')?.click()");
-      await wait(650);
+      await wait(1200);
       servicesMenuOpenOk = Boolean(servicesWindow && !servicesWindow.isDestroyed() && servicesWindow.isVisible());
       closeServicesWindow();
       await wait(250);
@@ -4607,6 +4846,12 @@ async function runSmoke() {
       servicesReportOk,
       servicesRequestModalOk,
       servicesMenuOpenOk,
+      servicesAutoOk,
+      servicesSpotSyncOk,
+      servicesTitleRequiredOk,
+      servicesPriceTypingOk,
+      servicesBulkIconsOk,
+      servicesEditSpotsOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -4649,8 +4894,14 @@ async function runSmoke() {
     if (!servicesReviewSubmitOk) throw new Error('Services review did not submit');
     if (!servicesPostOk) throw new Error('Services post form and live preview did not render');
     if (!servicesPostPublishOk) throw new Error('Services post did not publish into My listings');
+    if (!servicesTitleRequiredOk) throw new Error('Services posting did not require a title');
+    if (!servicesEditSpotsOk) throw new Error('Services advertiser could not edit open spots');
     if (!servicesReportOk) throw new Error('Services report modal did not open');
     if (!servicesRequestModalOk) throw new Error('Services request modal did not render');
+    if (!servicesPriceTypingOk) throw new Error('Services price typing regression (100 became 001)');
+    if (!servicesBulkIconsOk) throw new Error('Services bulk item icons or price icons did not render');
+    if (!servicesAutoOk) throw new Error('Services AFK auto-presence preview did not update');
+    if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

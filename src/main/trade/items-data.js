@@ -10,7 +10,7 @@
  */
 
 const { request } = require('./http');
-const { resolveIcon, warmIcons } = require('./icon-store');
+const { resolveIcon, resolveIconCached, warmIcons } = require('./icon-store');
 const { gameConfig, normalizeGame } = require('./game');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -221,8 +221,9 @@ async function loadStaticData({ cacheDir, force = false, game = 'poe1' } = {}) {
 async function loadCurrencyIcons(options = {}) {
   const data = await loadStaticData(options);
   const resolved = {};
+  const resolve = options.cacheOnly ? resolveIconCached : resolveIcon;
   for (const [id, remote] of Object.entries(data.icons || {})) {
-    resolved[id] = resolveIcon(id, (data.images || {})[id], options) || remote;
+    resolved[id] = resolve(id, (data.images || {})[id], options) || remote;
   }
   return resolved;
 }

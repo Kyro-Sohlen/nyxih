@@ -3,8 +3,10 @@
 **Status:** design draft (2026-12-15). Phase 0 local backend is scaffolded,
 tested and committed under [`services/`](../services/README.md); the Services
 menu and full preview window are implemented in Nyxih as a sample-data preview
-(see [`SERVICES-UI.md`](SERVICES-UI.md)). Live backend wiring, game integration
-and Cloudflare deployment are not built yet.
+(see [`SERVICES-UI.md`](SERVICES-UI.md)). A passive local Client.txt bridge
+already feeds AFK/return and accepted-buyer area joins/leaves for the preview
+(see [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md)). Live backend wiring,
+remote game integration and Cloudflare deployment are not built yet.
 
 Presence-aware listing board for in-game services: boss carries, trials, group
 runs, and bulk exchanges. Nyxih is a **listing board only** — no payments,
@@ -85,9 +87,9 @@ escrow, chat, account access, or real-money trading.
   focus/blur, AFK transition, character/level change, listing create/pause,
   game exit/quit. Send a final `inGame:false` when the game closes; the TTL is
   the crash fallback.
-- **AFK:** auto from Windows idle time or game unfocused for 5 min, plus a
-  manual **Available / AFK** toggle. Nyxih-detected; GGG's internal AFK flag is
-  not available.
+- **AFK:** auto from the game's own `Client.txt` lines (`AFK mode is now ON` /
+  `OFF`), plus a manual **Available / AFK / Offline** toggle and a fallback
+  idle/unfocused rule. Nyxih-detected; the log bridge is passive.
 - **Character / level / league:** active character and level from Client.txt
   (level-up lines), plus a one-time seller-selected character/service level
   where the log does not know it; show "updated Xm ago". Do not invent
@@ -137,7 +139,8 @@ amount + in-game currency, title (≤ 80), description (≤ 500), contact
 - **Carries** — `target` (required, ≤ 80: boss/encounter, trial, level range,
   map/waystone, challenge, or "Other" label), `lootRule`
   (`your_loot` / `carry_keeps` / `split`; required for boss/trial, otherwise
-  `not_applicable`), `spots` (1–6, optional).
+  `not_applicable`), `spots` (0–6 open spots, optional; 0 = full after party
+  joins), `partyMembers`/capacity tracked client-side for auto-sync.
   - Boss carry: target boss/encounter; loot rule; spots.
   - Trial carry: target trial (PoE 1 lab / PoE 2 Sekhemas or Chaos); loot rule;
     spots.
@@ -146,7 +149,7 @@ amount + in-game currency, title (≤ 80), description (≤ 500), contact
     account, never "level while offline", no piloting. `target` = level
     range/content; `lootRule = not_applicable`; optional spots.
   - Map carry: target map/waystone/tier; `lootRule` optional
-    (`not_applicable` default); spots.
+    (`not_applicable` default); open spots.
   - Challenges: target challenge set/name; `lootRule = not_applicable`;
     optional challenge count; spots.
   - Other: target/label + description; `lootRule = not_applicable`; reportable
@@ -233,16 +236,21 @@ automatically in the game.
    plus the seller's current character. **Copy whisper** is always available as
    a fallback.
 2. **Buyer's Nyxih sends one whisper** as a single game action on that click:
-   `/w SellerCharacter Nyxih request #NX-7K3F2A: <short listing summary>`.
-   No retries or timers; if direct send fails, fall back to clipboard and let
-   the user paste. Requests are only offered for sellers with a fresh in-game
-   heartbeat and a current character.
+   `/w SellerCharacter requests: <short listing summary>` (no product name and
+   no code in the first whisper — per user request; e.g.
+   `/w VaalQueen requests: Boss carry — The Arbiter & Xesht (T15+) — 2 Divine`).
+   The UI button is **Send request**. No retries or timers; if direct send
+   fails, fall back to clipboard and let the user paste. Requests are only
+   offered for sellers with a fresh in-game heartbeat, a current character and
+   open spots.
 3. **Seller's Nyxih tails Client.txt.** Observed locally in PoE 1: incoming
    `@From <character>: <message>`, outgoing `@To <character>: <message>`;
-   global/local use `$`/`#` and are ignored. Verify the same whisper lines in
-   PoE 2 (expected to match; test both clients). A whisper containing
-   `Nyxih request #<code>` from the expected buyer character triggers
-   `GET /requests/:code`. Detection is passive: it shows UI and sends nothing.
+   global/local use `$`/`#` and are ignored. With the code removed from the
+   initial whisper, the seller side matches `@From <buyer character>: requests:
+   <summary>` against its own pending/accepted requests and listings (buyer
+   character + summary). The request code stays in UI/status and seller
+   replies (`Nyxih #<code> accepted`). Detection is passive: it shows UI and
+   sends nothing.
 4. **Incoming request popup** (seller side): buyer character, class/level (if
    shared), listing/service, price, short message, code, and buttons:
    - **Accept** — marks accepted; on that same user click, optionally sends one
@@ -250,7 +258,9 @@ automatically in the game.
      coming`) so the buyer sees confirmation in game. One game action.
    - **Invite** — on a separate click, sends exactly one
      `/invite BuyerCharacter` command. The buyer accepts the in-game party
-     invite manually.
+     invite manually. When the accepted/invited buyer joins or leaves the
+     seller's area, Client.txt area join/leave lines adjust the listing's open
+     spots automatically (party lines are accepted too when present).
    - **Decline** — marks declined; no game input (optional Copy reply).
    - **Dismiss / Copy** — no game input.
    No Accept+Invite combo, no auto-invite, no auto-accept. The seller must
@@ -268,9 +278,12 @@ automatically in the game.
 
 ### Wire format and safety
 
-- The template is readable even without Nyxih, e.g.
-  `Nyxih request #NX-7K3F2A: T16 boss carry — 80c`; the code is the only magic
-  part. Seller replies include the same code and `accepted` / `declined`.
+- The initial whisper is readable without Nyxih, e.g.
+  `/w VaalQueen requests: Boss carry — The Arbiter & Xesht (T15+) — 2 Divine`.
+  Seller replies include the request code and `accepted` / `declined` (e.g.
+  `/w Astra Nyxih #NX-7K3F2A accepted — invite coming`). Because the first
+  whisper has no code, request matching must use sender character + listing
+  summary until the backend polling/incoming feed is wired.
 - Codes are server-issued, single-use, unguessable and expiring. Validate the
   whisper sender character against the request's buyer character, and the
   seller's token/character; ignore arbitrary whispers, global/local/guild chat
@@ -521,9 +534,18 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
     request popup, review prompt, report/reviews/help modals) using sample data.
     Details: [`SERVICES-UI.md`](SERVICES-UI.md). Not yet wired to
     `services/dev-server.mjs` or any cloud backend.
+  - **Preview UI round 2 (0.103.4):** readable type scale; whisper wording
+    `/w Character requests: …` with **Send request**; required title; boss/trial
+    dropdowns from proper name lists; open-spot editing + auto join/leave sync
+    (backend now accepts spots 0–6); bulk item + price icons from the cached
+    trade catalog; passive Client.txt bridge for AFK/return and area
+    joins/leaves; price-input caret fix. Details:
+    [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md) and
+    [`SERVICES-UI.md`](SERVICES-UI.md).
   - **Next:** main-process bridge to the local backend (link identity, token,
-    heartbeat, board/listings, requests, Client.txt watcher, one-action game
-    sends), then Cloudflare D1/Worker deployment and live two-account test.
+    heartbeat including auto AFK + open spots, board/listings, requests,
+    request matching without the initial code, one-action game sends), then
+    Cloudflare D1/Worker deployment and live two-account test.
 
 ### Phase 1 — v1 launch
 
@@ -559,8 +581,10 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 6. **Reviews:** request-bound buyer→seller 👍/👎 + optional ≤200-char text in
    v1, one per completed request, buyer edit/delete within 24 h, no open voting
    or stars. (Recommended; open votes are too easy to game.)
-7. **Request code flow:** direct one-click whisper + Client.txt detection, with
-   copy fallback and incoming-request polling as a safety net? (Recommended.)
+7. **Request code flow:** preview sends `/w Character requests: …` with no
+   product name or code (user request); code stays in replies/UI. Backend
+   matching by buyer character + summary, with copy fallback and
+   incoming-request polling as a safety net, is the remaining piece.
 8. **UI location:** new top-level **Services** rail page + an incoming-request
    popup styled like the Live Search popup (top of screen), with Accept /
    Invite / Decline / Copy. (Recommended.)

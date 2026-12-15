@@ -901,6 +901,46 @@ check(
   'Services must remain reachable from Companion/tray and keep the preview flows intact'
 );
 check(
+  'Services request wording, carry pickers, spot editing and bulk icons are in place',
+  read('src/renderer/js/services-window.js').includes('/w ${seller.character} requests: ${listingSummary(listing)}') &&
+    !read('src/renderer/js/services-window.js').includes('Queue whisper') &&
+    !read('src/renderer/js/services-window.js').includes('Nyxih request #') &&
+    read('src/renderer/js/services-window.js').includes('Send request') &&
+    read('src/renderer/js/services-window.js').includes('Which boss?') &&
+    read('src/renderer/js/services-window.js').includes('Which trial & points?') &&
+    read('src/renderer/js/services-window.js').includes('function renderBulkItemPicker') &&
+    read('src/renderer/js/services-window.js').includes('svc-coin') &&
+    read('src/renderer/js/services-window.js').includes('function updatePostPreview') &&
+    read('src/renderer/js/services-window.js').includes('data-action="edit-spots"') &&
+    read('src/main/services/catalog.js').includes('Trial of the Sekhemas — all 8 points') &&
+    read('src/main/main.js').includes('async function buildServicesMeta') &&
+    read('src/renderer/services.html').includes('nyxih-icon:') &&
+    read('test/services-catalog.test.mjs').includes('trial dropdown data explains trial type') &&
+    read('test/services-ui.test.mjs').includes('100 -> 001'),
+  'Request copy, required title, dropdown carries, editable spots, and icon pickers must stay'
+);
+check(
+  'Services AFK and party/area auto-sync read Client.txt passively and update spots',
+  read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
+    read('src/main/services/log-bridge.js').includes('has joined the area') &&
+    read('src/main/services/log-bridge.js').includes('has left the area') &&
+    read('src/main/services/log-bridge.js').includes('has joined the party') &&
+    read('src/main/main.js').includes('createServicesLogBridge') &&
+    read('src/main/main.js').includes("sendWhenReady(servicesWindow, 'nyxih:services:log-event'") &&
+    read('src/main/main.js').includes('servicesLogBridge?.restartIfNeeded()') &&
+    read('src/main/ipc.js').includes('nyxih:services:meta') &&
+    read('src/preload/preload.js').includes('onServicesLog') &&
+    read('src/preload/preload.js').includes('servicesMeta:') &&
+    read('src/renderer/js/services-window.js').includes('function handlePartySignal') &&
+    read('src/renderer/js/services-window.js').includes('function applyAutoPresence') &&
+    read('src/renderer/js/services-window.js').includes('data-action="demo-afk"') &&
+    read('src/renderer/js/services-window.js').includes('data-action="demo-party-join"') &&
+    read('test/services-log.test.mjs').includes('Client.txt AFK on/off lines') &&
+    read('src/main/main.js').includes('servicesAutoOk') &&
+    read('src/main/main.js').includes('servicesSpotSyncOk'),
+  'AFK/return and accepted-buyer area joins/leaves must feed presence and open spots from Client.txt'
+);
+check(
   'game databases are selected from the running game profile, never inferred from item text',
   read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
     read('src/main/ipc.js').includes('detectItemGame') === false &&

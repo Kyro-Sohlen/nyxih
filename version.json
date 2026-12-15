@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.3",
+  "latestAppVersion": "0.103.4",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.3 — +level to gems/skills now searches exactly (+3 stays +3, never lowered to +2), and Services gets a full preview menu/window: listing board, post form, incoming request popup with separate Accept/Invite, completion and review prompt. Services is a sample-data preview for now; backend wiring/deploy is next.",
+  "notes": "Nyxih 0.103.4 — Services round 2: larger readable text, request whisper /w Name requests: … with Send request, required title, boss/trial dropdowns, editable + auto-updating open spots, AFK and buyer join/leave sync from Client.txt, bulk item and price icons, and the 100→001 price-field fix.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.3-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.3-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.4-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.4-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

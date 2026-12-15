@@ -259,7 +259,8 @@ export function validateDetails(category, subtype, raw) {
         fail('details.lootRule is not applicable to this carry type', 'details.lootRule');
       }
     }
-    const spots = optionalInt(raw.spots, 'details.spots', 1, 6);
+    // Open spots may be 0 when a carry is full after party joins.
+    const spots = optionalInt(raw.spots, 'details.spots', 0, 6);
     let challengeCount = null;
     if (subtype === 'challenges') {
       challengeCount = optionalInt(raw.challengeCount, 'details.challengeCount', 1, 99);

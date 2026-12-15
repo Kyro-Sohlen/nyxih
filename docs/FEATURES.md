@@ -134,14 +134,24 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## Services
 
-- **Services menu and preview window (0.103.3):** open from the Companion rail
-  or tray. Includes a listing board with presence (Available / AFK / Offline),
-  the fixed category tree (Carries: Boss, Trial, Leveling, Map, Challenges,
-  Other; Crafting services; Bulk exchange), structured post form with live card
-  preview, request desk (incoming popup with separate Accept / Invite / Decline
-  / Copy, outgoing confirmation and review prompt), My listings, reviews,
-  reports and safety rules. Preview uses sample data only — no backend, game
-  input or payments. See [docs/SERVICES-UI.md](SERVICES-UI.md).
+- **Services menu and preview window (0.103.3, refined 0.103.4):** open from the
+  Companion rail or tray. Includes a listing board with presence (Available /
+  AFK / Offline), the fixed category tree (Carries: Boss, Trial, Leveling, Map,
+  Challenges, Other; Crafting services; Bulk exchange), structured post form
+  with live card preview, request desk (incoming popup with separate Accept /
+  Invite / Decline / Copy, outgoing confirmation and review prompt), My
+  listings, reviews, reports and safety rules.
+  - **0.103.4:** readable type scale; request whisper is
+    `/w Character requests: …` with a **Send request** button; title required;
+    boss/trial targets use proper dropdowns (plus Other fallback); open spots
+    can be edited anytime and follow accepted buyers joining/leaving your area
+    via Client.txt; AFK/return comes from the game's own Client.txt lines; bulk
+    items and prices show real item/currency icons from the cached trade
+    catalog, with a searchable icon picker.
+  - Preview sellers, listings and requests are still sample data with no
+    backend, game input or payments. See
+    [docs/SERVICES-UI.md](SERVICES-UI.md) and
+    [docs/SERVICES-CLIENT-LOG.md](SERVICES-CLIENT-LOG.md).
 
 ## 2. Windows and interaction
 

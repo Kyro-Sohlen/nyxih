@@ -142,6 +142,19 @@ function resolveIcon(id, image, options = {}) {
   return `${REMOTE}${image}`;
 }
 
+/**
+ * Like resolveIcon, but never starts a download. Used by bulk catalog surfaces
+ * that list hundreds of items: show local icons where cached and fall back to
+ * the CDN URL for the few actually visible, without queueing hundreds of
+ * background requests at once.
+ */
+function resolveIconCached(id, image, options = {}) {
+  if (!image) return null;
+  const key = iconKey(id, options);
+  if (isCached(options.cacheDir, key)) return localUrl(key);
+  return `${REMOTE}${image}`;
+}
+
 /** Download every icon in the background, three at a time, skipping cached ones. */
 async function warmIcons(entries, { cacheDir, concurrency = 3, game } = {}) {
   if (!cacheDir) return 0;
@@ -171,4 +184,4 @@ function flushManifests() {
   }
 }
 
-module.exports = { ensureIcon, resolveIcon, warmIcons, localUrl, isCached, iconsDir, flushManifests };
+module.exports = { ensureIcon, resolveIcon, resolveIconCached, warmIcons, localUrl, isCached, iconsDir, flushManifests };
