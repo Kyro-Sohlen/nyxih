@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.103.9 (2026-12-15)
+**Status:** current as of 0.104.0 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -137,6 +137,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   or individual offers**; `Value ≈` marks the poe.ninja average. Gem-class
   items (uncut/lineage support gems) keep the gem price path. See
   [BULK-PRICING.md](BULK-PRICING.md).
+- **Bulk item details (0.104.0):** every family row (and the checked bulk item
+  itself) has a hover summary and a click-to-expand details panel with **what it
+  is**, its effect, how to use it, **known drop locations**, drop level /
+  restricted flag, and mechanics, with a source link to the PoE Wiki / PoE 2
+  Wiki. Details are fetched on demand in one batched wiki request per family
+  (after the price card renders, so pricing never waits), cached for 7 days, and
+  shown with attribution; no wiki text is bundled. Items with no wiki page get
+  a search link, and wiki failures never block the price card. See
+  [BULK-ITEM-INFO.md](BULK-ITEM-INFO.md).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and

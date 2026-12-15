@@ -4091,6 +4091,7 @@ async function runSmoke() {
   let priceToggleDeferredOk = false;
   let priceBulkOk = false;
   let priceBulkPoe2Ok = false;
+  let priceInfoOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -4643,6 +4644,124 @@ async function runSmoke() {
     closePrice();
     await wait(250);
 
+    // Bulk item details (community wiki, mocked in smoke): clicking the main
+    // "Item details" toggle or a family row expands what it is + known drop
+    // info, and the hover title carries the summary; source link points at the
+    // matching wiki page.
+    const infoCases = [
+      {
+        label: 'Runic Astrolabe',
+        capture: 'price-bulk-runic-info',
+        open: 'main',
+        text: [
+          'Item Class: Currency Item',
+          'Rarity: Currency',
+          'Runic Astrolabe',
+          '--------',
+          'Stack Size: 1/10',
+          '--------',
+          'Adds an Empowered Shaped Region containing an Expedition Encounter',
+          'SMOKE_FIXTURE=price-result-runic-astrolabe.json'
+        ].join('\n'),
+        expects: ['Runic Astrolabe is an astrolabe', 'Expedition', 'Originator Voidstone', 'PoE Wiki'],
+        titleNeedle: 'Expedition',
+        wikiUrl: 'https://www.poewiki.net/wiki/Runic_Astrolabe'
+      },
+      {
+        label: 'Crimson Copper',
+        capture: 'price-bulk-crimson-copper-info',
+        open: 'sibling',
+        sibling: 'Crimson Leather',
+        text: [
+          'Item Class: Stackable Currency',
+          'Rarity: Currency',
+          'Crimson Copper',
+          '--------',
+          'Stack Size: 3/20',
+          'Maximum Item Level: 35',
+          '--------',
+          'Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench',
+          '--------',
+          'Right click this item then left click a weapon or quiver to apply it.',
+          'Shift click to unstack.',
+          'SMOKE_FIXTURE=price-result-crimson-copper.json'
+        ].join('\n'),
+        expects: ['Upgrading Forgemark', 'Reforging Bench', 'Conquerors of Wraeclast', 'PoE 2 Wiki'],
+        titleNeedle: 'Upgrading Forgemark',
+        wikiUrl: 'https://www.poe2wiki.net/wiki/Crimson_Leather'
+      },
+      {
+        label: 'Soul Core of Tacati',
+        capture: 'price-bulk-soul-core-info',
+        open: 'main',
+        text: [
+          'Item Class: Stackable Currency',
+          'Rarity: Currency',
+          'Soul Core of Tacati',
+          '--------',
+          'Stack Size: 1/1',
+          '--------',
+          'Right click this item then left click a socketed item to apply it.',
+          'SMOKE_FIXTURE=price-result-soul-core-of-tacati.json'
+        ].join('\n'),
+        expects: ['Magnitude of Poison', 'Augment Socket', 'Trial of Chaos', 'PoE 2 Wiki'],
+        titleNeedle: 'Trial of Chaos',
+        wikiUrl: 'https://www.poe2wiki.net/wiki/Soul_Core_of_Tacati'
+      }
+    ];
+    const infoResults = [];
+    for (const infoCase of infoCases) {
+      closePrice();
+      await wait(250);
+      await openPriceCheck({ itemText: infoCase.text });
+      await wait(1200);
+      await wait(500); // the mocked wiki prefetch fills hover titles
+      const hostExpr = infoCase.open === 'sibling'
+        ? `[...document.querySelectorAll('.sibling')].find((li) => li.dataset.infoName === ${JSON.stringify(infoCase.sibling)})`
+        : "document.querySelector('.bulk-info')";
+      const clicked = await priceWin.webContents.executeJavaScript(
+        `(() => {
+          const host = ${hostExpr};
+          const button = host?.querySelector('[data-info-toggle]');
+          if (!button) return false;
+          button.click();
+          return true;
+        })()`
+      );
+      await wait(350);
+      const infoState = await priceWin.webContents.executeJavaScript(
+        `(() => {
+          const host = ${hostExpr};
+          const panel = host?.querySelector('[data-info-panel]');
+          const button = host?.querySelector('[data-info-toggle]');
+          return {
+            hidden: !panel || panel.hidden,
+            text: panel?.innerText || '',
+            title: button?.title || '',
+            source: [...(panel?.querySelectorAll('[data-wiki-url]') || [])].map((el) =>
+              el.getAttribute('data-wiki-url')
+            )
+          };
+        })()`
+      );
+      await capture(priceWin, infoCase.capture);
+      infoResults.push({
+        label: infoCase.label,
+        passed: Boolean(
+          clicked &&
+            !infoState.hidden &&
+            infoCase.expects.every((needle) => infoState.text.includes(needle)) &&
+            infoState.title.includes(infoCase.titleNeedle) &&
+            infoState.source.includes(infoCase.wikiUrl)
+        ),
+        state: infoState
+      });
+    }
+    priceInfoOk = infoResults.every((entry) => entry.passed);
+    if (!priceInfoOk) console.log('SMOKE_INFO ' + JSON.stringify(infoResults, null, 2));
+    closePrice();
+    await wait(250);
+
     // The lens must disappear with the panel and come back when the panel closes,
     // whichever path closed it.
     // Real path: the rail's "Hide overlay" button, then reopening from the lens.
@@ -4693,6 +4812,17 @@ async function runSmoke() {
       nativeOwnershipTimer = null;
     }
     const lensWasTopmost = iconWindow.isAlwaysOnTop();
+    const lensStoredPos = iconWindow.getPosition();
+    // Run the hit test somewhere free of the Helper/Guide. If those windows
+    // change size while the pending click is being verified, the overlap
+    // resolver can move the lens between the probe and the click, which looks
+    // like a missed lens click in the harness.
+    const lensWorkArea = screen.getPrimaryDisplay().workArea;
+    const lensTestPos = {
+      x: lensWorkArea.x + Math.round(lensWorkArea.width * 0.55),
+      y: lensWorkArea.y + Math.round(lensWorkArea.height * 0.55)
+    };
+    iconWindow.setPosition(lensTestPos.x, lensTestPos.y);
     iconWindow.setAlwaysOnTop(true, 'screen-saver');
     iconWindow.showInactive();
     await wait(250);
@@ -4717,6 +4847,8 @@ async function runSmoke() {
     gameFocused = focusedBeforeStaleTest;
     hideCompanion();
     await wait(250);
+    iconWindow.setPosition(lensStoredPos[0], lensStoredPos[1]);
+    await wait(300);
     iconWindow.setAlwaysOnTop(lensWasTopmost);
     nativeOwnershipPaused = false;
     startNativeOwnershipWatch();
@@ -5682,6 +5814,7 @@ async function runSmoke() {
       priceToggleDeferredOk,
       priceBulkOk,
       priceBulkPoe2Ok,
+      priceInfoOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -5772,6 +5905,7 @@ async function runSmoke() {
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');
     if (!priceBulkPoe2Ok) throw new Error('PoE2 bulk family cards did not show poe.ninja values and nearest siblings without listings');
+    if (!priceInfoOk) throw new Error('Bulk item details dropdown did not show wiki description/drop info and source link');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

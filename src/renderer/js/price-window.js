@@ -8,7 +8,7 @@ import {
   manualResultsHtml,
   bindManualResults
 } from './views/manual.js';
-import { toast } from './lib.js';
+import { toast, esc } from './lib.js';
 
 const root = document.getElementById('price-root');
 const leagueChip = document.getElementById('league-chip');
@@ -170,6 +170,7 @@ function draw() {
   if (nextScroller) nextScroller.scrollTop = scroll;
   updateFooter();
   requestFit();
+  void prefetchBulkItemInfo();
 }
 
 /* ---------------- auto height ---------------- */
@@ -254,6 +255,200 @@ function requestFit() {
     }
   }, 80);
 }
+
+/* ---------------- bulk item details (community wiki, on demand) ---------------- */
+
+const itemInfoCache = new Map();
+const itemInfoPending = new Set();
+const itemInfoFailed = new Map();
+
+function infoKey(game, name) {
+  return `${game === 'poe2' ? 'poe2' : 'poe1'}|${String(name || '')}`;
+}
+
+function infoError(game, name) {
+  const host = game === 'poe2' ? 'www.poe2wiki.net' : 'www.poewiki.net';
+  return {
+    found: false,
+    error: 'wiki-unavailable',
+    title: name,
+    game,
+    wikiLabel: game === 'poe2' ? 'PoE 2 Wiki' : 'PoE Wiki',
+    url: `https://${host}/wiki/Special:Search?search=${encodeURIComponent(name || '')}`,
+    search: true
+  };
+}
+
+function infoTooltip(info) {
+  if (!info) return '';
+  if (!info.found) {
+    return info.error ? 'Item details unavailable right now' : 'No wiki entry found for this item';
+  }
+  const what = info.description || info.effect || info.summary || '';
+  const where = info.drop ? ` — ${info.drop}` : '';
+  return `${what}${where}`.replace(/\s+/g, ' ').trim().slice(0, 420);
+}
+
+function infoSourceHtml(info) {
+  const label = info.wikiLabel || 'PoE Wiki';
+  const prefix = info.search ? 'Search on' : 'Details from';
+  return `<div class="info-source">${prefix} <button type="button" class="info-wiki-link" data-wiki-url="${esc(info.url || '')}" title="${esc(label)} (CC BY-NC-SA 3.0)">${esc(label)}</button> · community-maintained, drop info may be incomplete</div>`;
+}
+
+function renderInfoPanel(panel, host, info) {
+  const name = host.dataset.infoName || '';
+  const game = host.dataset.infoGame === 'poe2' ? 'poe2' : 'poe1';
+  const key = `${infoKey(game, name)}|${info.found ? '1' : '0'}|${info.error || ''}`;
+  if (panel.dataset.rendered === key) return;
+  panel.dataset.rendered = key;
+  if (!info || info.error) {
+    panel.innerHTML = `<div class="info-block"><div class="info-text muted">Item details could not be loaded right now. Try again in a moment.</div></div>${info?.url ? infoSourceHtml(info) : ''}`;
+    return;
+  }
+  if (!info.found) {
+    panel.innerHTML = `<div class="info-block"><div class="info-text muted">No wiki entry found for “${esc(name)}”.</div></div>${infoSourceHtml(info)}`;
+    return;
+  }
+  const blocks = [];
+  const add = (label, text) => {
+    if (!text) return;
+    blocks.push(
+      `<div class="info-block"><div class="info-label">${esc(label)}</div><div class="info-text">${esc(text)}</div></div>`
+    );
+  };
+  add('What it is', info.summary || '');
+  add('Effect', info.description || info.effect || '');
+  add('How to use', info.help || '');
+  const meta = [
+    Number.isFinite(info.dropLevel) ? `Drop level ${info.dropLevel}` : '',
+    info.dropRestricted ? 'Drop restricted' : '',
+    info.acquisitionTags ? `Tags: ${info.acquisitionTags}` : ''
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  if (info.drop || meta) {
+    add('Where to find it', [info.drop || '', meta].filter(Boolean).join('\n'));
+  }
+  if (
+    info.mechanics &&
+    info.mechanics !== info.description &&
+    info.mechanics !== info.effect
+  ) {
+    add('Mechanics', info.mechanics);
+  }
+  blocks.push(infoSourceHtml(info));
+  panel.innerHTML = blocks.join('');
+}
+
+function applyInfoToDom() {
+  let openPanels = 0;
+  for (const host of root.querySelectorAll('[data-info-item]')) {
+    const game = host.dataset.infoGame === 'poe2' ? 'poe2' : 'poe1';
+    const name = host.dataset.infoName || '';
+    const key = infoKey(game, name);
+    const info =
+      itemInfoCache.get(key) || (itemInfoFailed.has(key) ? infoError(game, name) : null);
+    if (!info) continue;
+    const toggle = host.querySelector('[data-info-toggle]');
+    if (toggle) {
+      const tip = infoTooltip(info);
+      if (tip) toggle.title = tip;
+    }
+    const panel = host.querySelector('[data-info-panel]');
+    if (panel && !panel.hidden) {
+      renderInfoPanel(panel, host, info);
+      openPanels += 1;
+    }
+  }
+  if (openPanels) requestFit();
+}
+
+async function loadItemInfo(requests) {
+  const byGame = new Map();
+  for (const request of requests || []) {
+    const game = request.game === 'poe2' ? 'poe2' : 'poe1';
+    const name = String(request.name || '');
+    if (!name) continue;
+    const key = infoKey(game, name);
+    if (itemInfoCache.has(key) || itemInfoPending.has(key)) continue;
+    const failedAt = itemInfoFailed.get(key);
+    if (failedAt && Date.now() - failedAt < 15000) continue;
+    if (!byGame.has(game)) byGame.set(game, []);
+    if (!byGame.get(game).includes(name)) byGame.get(game).push(name);
+  }
+  for (const [game, names] of byGame) {
+    for (const name of names) itemInfoPending.add(infoKey(game, name));
+    try {
+      const response = await window.nyxih.itemInfo?.({ game, names });
+      if (response && response.items && typeof response.items === 'object') {
+        for (const name of names) {
+          const key = infoKey(game, name);
+          if (response.items[name]) itemInfoCache.set(key, response.items[name]);
+          else itemInfoFailed.set(key, Date.now());
+        }
+      } else {
+        for (const name of names) itemInfoFailed.set(infoKey(game, name), Date.now());
+      }
+    } catch {
+      for (const name of names) itemInfoFailed.set(infoKey(game, name), Date.now());
+    } finally {
+      for (const name of names) itemInfoPending.delete(infoKey(game, name));
+    }
+  }
+  applyInfoToDom();
+}
+
+function prefetchBulkItemInfo() {
+  if (!ctx.trade || !ctx.trade.currency) return;
+  const requests = [...root.querySelectorAll('[data-info-item]')].map((host) => ({
+    game: host.dataset.infoGame === 'poe2' ? 'poe2' : 'poe1',
+    name: host.dataset.infoName || ''
+  }));
+  if (requests.length) void loadItemInfo(requests);
+}
+
+root.addEventListener('click', (event) => {
+  const target = event.target;
+  if (!target || typeof target.closest !== 'function') return;
+  const wiki = target.closest('[data-wiki-url]');
+  if (wiki) {
+    event.preventDefault();
+    const url = wiki.getAttribute('data-wiki-url') || '';
+    if (/^https:\/\/(?:www\.)?(?:poewiki\.net|poe2wiki\.net)\//i.test(url)) {
+      window.nyxih.openExternal(url);
+    }
+    return;
+  }
+  const toggle = target.closest('[data-info-toggle]');
+  if (!toggle) return;
+  const host = toggle.closest('[data-info-item]');
+  const panel = host?.querySelector('[data-info-panel]');
+  if (!host || !panel) return;
+  event.preventDefault();
+  const open = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!open));
+  if (open) {
+    panel.hidden = true;
+  } else {
+    panel.hidden = false;
+    const game = host.dataset.infoGame === 'poe2' ? 'poe2' : 'poe1';
+    const name = host.dataset.infoName || '';
+    const key = infoKey(game, name);
+    const info = itemInfoCache.get(key);
+    const failedAt = itemInfoFailed.get(key);
+    if (info) {
+      renderInfoPanel(panel, host, info);
+    } else if (failedAt && Date.now() - failedAt < 15000) {
+      renderInfoPanel(panel, host, infoError(game, name));
+    } else {
+      panel.innerHTML =
+        '<div class="info-block"><div class="info-text muted">Looking up item details…</div></div>';
+      panel.dataset.rendered = '';
+      void loadItemInfo([{ game, name }]);
+    }
+  }
+  requestFit();
+});
 
 function updateFooter() {
   const trade = ctx.trade;

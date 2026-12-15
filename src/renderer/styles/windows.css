@@ -346,11 +346,55 @@
 }
 
 .sibling {
+  display: block;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.sibling-toggle {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  width: 100%;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sibling-toggle:hover,
+.bulk-info-toggle:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.sibling-toggle:focus-visible,
+.bulk-info-toggle:focus-visible,
+.info-wiki-link:focus-visible {
+  outline: 1px solid var(--brass);
+  outline-offset: -1px;
+}
+
+.sibling-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.sibling-caret,
+.info-caret {
+  flex: 0 0 auto;
+  display: inline-block;
+  color: var(--faint);
+  font-size: 11px;
+  transition: transform 0.12s ease;
+}
+
+.sibling-toggle[aria-expanded="true"] .sibling-caret,
+.bulk-info-toggle[aria-expanded="true"] .info-caret {
+  transform: rotate(90deg);
+  color: var(--brass-bright);
 }
 
 .sibling-icon {
@@ -373,6 +417,99 @@
   color: var(--brass-bright);
   font-size: 13.5px;
   white-space: nowrap;
+}
+
+.sibling-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 2px 0 9px 32px;
+  padding: 9px 11px;
+  border-left: 2px solid rgba(214, 169, 95, 0.35);
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 255, 255, 0.032);
+}
+
+.sibling-detail[hidden] {
+  display: none;
+}
+
+.bulk-info {
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bulk-info-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.info-hint {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.bulk-info-detail {
+  margin-top: 4px;
+  margin-left: 0;
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-label {
+  color: var(--muted);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.info-text {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.info-text.muted {
+  color: var(--muted);
+}
+
+.info-source {
+  color: var(--faint);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.info-wiki-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brass-bright);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.info-wiki-link:hover {
+  color: var(--text);
 }
 
 .item-meta {

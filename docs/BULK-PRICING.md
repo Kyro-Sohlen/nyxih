@@ -146,6 +146,9 @@ poe.ninja quotes PoE2 in **divine** (`primary: divine`, with `exalted` and
   **OTHER RUNES · NEAREST 16 OF 146**.
 - Sibling rows are aggregate values from the same overview — never listings,
   never offers, and with no "buyable now" count.
+- Rows and the checked item also carry **item details** (what it is, how to use
+  it, known drop info, mechanics) in a hover summary + click-to-expand panel;
+  see [BULK-ITEM-INFO.md](BULK-ITEM-INFO.md).
 
 ## Files
 

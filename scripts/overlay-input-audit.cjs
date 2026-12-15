@@ -1417,6 +1417,41 @@ check(
   })(),
   'PoE2 bulk families (Forgemarks/SoulCores/Runes/etc.) must use poe.ninja values and nearest siblings, with Exalted/Divine display and no raw listings'
 );
+check(
+  'Bulk family rows have hover summaries + click-to-expand item details (what it is, drop info) from the community wikis, with attribution',
+  (() => {
+    const info = read('src/main/trade/item-info.js');
+    const fixture = JSON.parse(read('test/fixtures/item-info.json'));
+    return (
+      info.includes('www.poewiki.net') &&
+      info.includes('www.poewiki.net') &&
+      info.includes('www.poe2wiki.net') &&
+      info.includes('fetchWikiBatch') &&
+      info.includes('parseItemWikitext') &&
+      info.includes('resolveRequestedPages') &&
+      read('src/main/ipc.js').includes('nyxih:trade:item-info') &&
+      read('src/main/ipc.js').includes('fetchItemInfo') &&
+      read('src/preload/preload.js').includes("itemInfo: (payload) => ipcRenderer.invoke('nyxih:trade:item-info'") &&
+      read('src/renderer/js/views/price.js').includes('data-info-toggle') &&
+      read('src/renderer/js/views/price.js').includes('bulk-info-toggle') &&
+      read('src/renderer/js/views/price.js').includes('sibling-toggle') &&
+      read('src/renderer/js/price-window.js').includes('prefetchBulkItemInfo') &&
+      read('src/renderer/js/price-window.js').includes('Where to find it') &&
+      read('src/renderer/js/price-window.js').includes('data-wiki-url') &&
+      read('src/renderer/styles/windows.css').includes('.sibling-detail') &&
+      read('src/renderer/styles/windows.css').includes('.info-wiki-link') &&
+      read('src/main/main.js').includes('priceInfoOk') &&
+      read('test/item-info.test.mjs').includes('wiki markup is cleaned') &&
+      read('docs/BULK-ITEM-INFO.md').includes('PoE Wiki') &&
+      read('docs/BULK-ITEM-INFO.md').includes('dropdown') &&
+      fixture.items['Runic Astrolabe'].found === true &&
+      fixture.items['Runic Astrolabe'].drop.includes('Originator Voidstone') &&
+      fixture.items['Crimson Copper'].drop.includes('Conquerors of Wraeclast') &&
+      fixture.items['Soul Core of Tacati'].effect.includes('Poison')
+    );
+  })(),
+  'bulk rows need a hover summary and expandable wiki details (effect/use/drop) with source attribution; no wiki text may be bundled outside the smoke fixture'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

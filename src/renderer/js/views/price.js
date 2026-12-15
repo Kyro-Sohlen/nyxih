@@ -582,6 +582,7 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     };
 
     const familyTotal = Number(c.familyTotal);
+    const game = result.item?.game === 'poe2' ? 'poe2' : 'poe1';
     const shownCount = (c.siblings || []).length;
     const nearest =
       c.source === 'poe.ninja' && Number.isFinite(familyTotal) && familyTotal > shownCount + 1
@@ -589,14 +590,18 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
         : '';
     const siblings = (c.siblings || [])
       .map(
-        (entry) => `<li class="sibling">
-          ${
-            entry.icon
-              ? `<img class="sibling-icon" src="${esc(entry.icon)}" alt="" title="${esc(entry.name)}" />`
-              : '<span class="sibling-icon"></span>'
-          }
-          <span class="sibling-name" title="${esc(entry.name)}">${esc(entry.name)}</span>
-          <span class="sibling-price" title="${entry.divine ?? '—'} divine · ${entry.exalted ?? '—'} exalted · ${entry.chaos ?? '—'} chaos">${priceCell(entry)}</span>
+        (entry) => `<li class="sibling" data-info-item data-info-id="${esc(entry.id || '')}" data-info-name="${esc(entry.name || '')}" data-info-game="${game}">
+          <button class="sibling-toggle" type="button" data-info-toggle aria-expanded="false" title="Click for item details">
+            ${
+              entry.icon
+                ? `<img class="sibling-icon" src="${esc(entry.icon)}" alt="" />`
+                : '<span class="sibling-icon"></span>'
+            }
+            <span class="sibling-name">${esc(entry.name)}</span>
+            <span class="sibling-price">${priceCell(entry)}</span>
+            <span class="sibling-caret" aria-hidden="true">▸</span>
+          </button>
+          <div class="sibling-detail" data-info-panel hidden></div>
         </li>`
       )
       .join('');
@@ -1049,6 +1054,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
             }`
           : '';
     const trend = currencyTrendHtml(c);
+    const game = item.game === 'poe2' ? 'poe2' : 'poe1';
 
     return `
     <section class="card">
@@ -1069,6 +1075,14 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
           ${detail ? `<div class="muted small">${detail}</div>` : ''}
           ${trend}
         </div>
+      </div>
+      <div class="bulk-info" data-info-item data-info-id="${esc(c.id || '')}" data-info-name="${esc(title)}" data-info-game="${game}">
+        <button class="bulk-info-toggle" type="button" data-info-toggle aria-expanded="false" title="Click for item details">
+          <span class="info-caret" aria-hidden="true">▸</span>
+          <span>Item details</span>
+          <span class="info-hint">what it is · where it drops</span>
+        </button>
+        <div class="sibling-detail bulk-info-detail" data-info-panel hidden></div>
       </div>
     </section>`;
   }

@@ -1,5 +1,95 @@
 # Changelog
 
+## 0.104.0 - 2026-12-15 - Bulk item details: hover summaries + expandable wiki info
+
+### Follow-up request
+
+- User asked whether the bulk family rows could show a tooltip on hover or a
+  dropdown like the price-check listing cards, with "what it is", known drop
+  locations and similar details.
+- Feasibility: keys/descriptions/drops are not in poe.ninja or GGG's trade data.
+  Both community wikis expose MediaWiki APIs with the Item template fields
+  (`description`, `help_text`, `drop_text`, `drop_level`,
+  `is_drop_restricted`, `augment_stat_text`, `acquisition_tags`) and a
+  `Mechanics` section. Implemented as **on-demand batched wiki lookups** with
+  attribution; no wiki text is bundled and price cards never wait for it.
+
+### Wiki lookup module
+
+- New `src/main/trade/item-info.js`:
+  - `WIKIS`: `www.poewiki.net` (PoE1) / `www.poe2wiki.net` (PoE2); CC BY-NC-SA
+    3.0 attribution shown in the UI and docs.
+  - Batch wikitext fetch: `action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1`
+    with up to 40 titles per request; descriptive User-Agent; 9 s timeout.
+  - `cleanWikitext` strips refs/HTML/templates/links/formatting; keeps readable
+    `{{il|…}}`/`{{keyword|…|label}}` text.
+  - `extractItemTemplate` brace-matches the Item template; field parsing with
+    multi-line continuation.
+  - `parseItemWikitext` returns `{found, summary, description, effect, help,
+    drop, dropLevel, dropRestricted, acquisitionTags, mechanics, url, wikiLabel,
+    game}`; missing pages become a wiki search result; sections are clipped and
+    cleaned.
+  - `resolveRequestedPages` follows API normalization + redirects and resolves
+    missing pages per requested title.
+  - Disk/memory cache: `cache/wiki-items-<game>.json`, 7-day TTL (1 day for
+    missing pages), 1,200-entry prune; stale fallback on fetch failure;
+    per-item `wiki-unavailable` error info.
+  - `fetchItemInfo({game, names, cacheDir})` returns `{ok, game, wiki, items}`
+    keyed by requested name; one batched request for the whole family.
+- `src/main/ipc.js`: `nyxih:trade:item-info` handler (name validation, 40-title
+  cap, cache dir, smoke fixture branch, error fallback).
+- `src/preload/preload.js`: `itemInfo(payload)` bridge.
+
+### UI
+
+- `src/renderer/js/views/price.js`:
+  - Family rows are now `<li class="sibling" data-info-item data-info-id/name/game>`
+    with a `.sibling-toggle` button (`data-info-toggle`, `aria-expanded`), a
+    caret, and a hidden `.sibling-detail[data-info-panel]`.
+  - The bulk card header adds an **Item details** toggle (`.bulk-info-toggle`)
+    for the checked item, using the same panel.
+  - Sibling rows remain `.sibling`/`.sibling-name`/`.sibling-price` for existing
+    smoke and styling.
+- `src/renderer/js/price-window.js`:
+  - `prefetchBulkItemInfo()` runs after each draw (only for bulk results),
+    gathers `[data-info-item]`, and calls `window.nyxih.itemInfo` for missing
+    names (one batch per card; renderer + main caches).
+  - `renderInfoPanel()` shows What it is / Effect / How to use / Where to find it
+    (drop text + drop level + drop-restricted + tags) / Mechanics / source; all
+    text escaped; no wiki page → search link; wiki failure → unavailable note.
+  - `applyInfoToDom()` sets native hover `title` summaries (effect + drop) and
+    refreshes open panels without re-rendering the card.
+  - Root click delegation toggles rows, calls `requestFit()`, opens only
+    `poewiki.net`/`poe2wiki.net` source URLs via `openExternal`.
+  - 15 s failure backoff per item; pending dedupe; cache survives re-checks.
+- `src/renderer/styles/windows.css`: expandable row buttons/carets, detail panel
+  (indented under sibling rows, full-width under the header), info labels/text,
+  wiki link, hover/focus states.
+
+### Tests / fixtures / smoke / docs
+
+- New `test/item-info.test.mjs` (5): markup cleaning, Item template parsing for
+  currency + soul core + missing page, redirect/normalization resolution, and
+  source/UI/IPC/attribution contracts. Matrix **326/326**.
+- New `test/fixtures/item-info.json`: short real-wiki captures for Runic and
+  Timeless Astrolabe, Crimson Copper/Leather, Soul Core of Tacati/Puhuarte.
+- `src/main/ipc.js` smoke branch returns the fixture for requested names and
+  synthesized search links for the rest, so smoke never touches the wikis.
+- `src/main/main.js`: `priceInfoOk` block opens the main Runic details, the
+  Crimson Leather family row and the main Soul Core details; verifies effect,
+  drop text, source URL and hover title; captures
+  `price-bulk-runic-info`, `price-bulk-crimson-copper-info`,
+  `price-bulk-soul-core-info`.
+- New `docs/BULK-ITEM-INFO.md` (sources, fields, cost, limits); update
+  `docs/BULK-PRICING.md`, `docs/FEATURES.md`, README; audit check added
+  (**106**).
+- No live GGG trade searches; real wiki fetches were only for parser/fixture
+  validation and installed verification.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.9 - 2026-12-15 - Bulk families for every PoE1/PoE2 family (Forgemarks, SoulCores, Runes, ...) with no extra requests
 
 ### Follow-up report

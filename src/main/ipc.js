@@ -11,6 +11,7 @@ const path = require('node:path');
 const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
 const { priceCheck, getLeagues, resolveLeague, listingSearchUrl, listingSearchQuery } = require('./trade/client');
+const { fetchItemInfo } = require('./trade/item-info');
 const { cooldownFor, lastRateFor } = require('./trade/http');
 const library = require('./library');
 const { getEngine: getMatrixEngine } = require('./data/matrix/engine');
@@ -585,6 +586,54 @@ function registerIpc(ctx) {
       return { ok: true, items: getMatrixEngine(game).corruptionMods(query, 40) };
     } catch (error) {
       return { ok: false, message: error.message };
+    }
+  });
+
+  ipcMain.handle('nyxih:trade:item-info', async (_event, payload = {}) => {
+    const game = payload.game === 'poe2' ? 'poe2' : 'poe1';
+    const names = [
+      ...new Set(
+        (Array.isArray(payload.names) ? payload.names : [])
+          .map((name) => (typeof name === 'string' ? name.trim().slice(0, 160) : ''))
+          .filter(Boolean)
+      )
+    ].slice(0, 40);
+    if (!names.length) return { ok: false, game, reason: 'empty', items: {} };
+
+    // Smoke renders a deterministic capture instead of touching the wikis.
+    if (ctx.mockPrice) {
+      try {
+        const fixture = JSON.parse(
+          fs.readFileSync(path.join(app.getAppPath(), 'test', 'fixtures', 'item-info.json'), 'utf8')
+        );
+        const wikiLabel = game === 'poe2' ? 'PoE 2 Wiki' : 'PoE Wiki';
+        const host = game === 'poe2' ? 'www.poe2wiki.net' : 'www.poewiki.net';
+        const items = {};
+        for (const name of names) {
+          items[name] =
+            fixture.items[name] || {
+              found: false,
+              title: name,
+              game,
+              wikiLabel,
+              url: `https://${host}/wiki/Special:Search?search=${encodeURIComponent(name)}`,
+              search: true
+            };
+        }
+        return { ok: true, game, wiki: wikiLabel, items };
+      } catch (error) {
+        return { ok: false, game, reason: 'mock-missing', message: error.message, items: {} };
+      }
+    }
+
+    try {
+      return await fetchItemInfo({
+        game,
+        names,
+        cacheDir: path.join(app.getPath('userData'), 'cache')
+      });
+    } catch (error) {
+      return { ok: false, game, reason: 'wiki-unavailable', message: error.message, items: {} };
     }
   });
 
