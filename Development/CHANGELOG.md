@@ -85,7 +85,34 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.103.9 (`7b47607`, tag `v0.103.9`, workflow 49666204316,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.9). Auto-update
+  0.103.8 → 0.103.9 verified on first launch (~25–35 s).
+- Installed package checks:
+  - installed `bulk-family-index.json` has 19 PoE1 / 15 PoE2 families;
+    `crimson-copper` and `crimson-leather` map to Forgemarks,
+    `soul-core-of-tacati` to SoulCores; installed `ninja.js` has both game bases,
+    PoE2 60-minute TTL, `familyTotal`; installed `client.js` has
+    `selectFamilySiblings`, `exalted → divine → chaos` fallback, `exaltedIcon`;
+    installed price view has `currencyValueFor`, `currencyVolumeFor`, Exalted
+    coin support and the `nearest 16 of N` header; smoke fixtures and marker
+    handling present.
+  - installed PoE2 `priceCheck` (Conquerors of Wraeclast, temp budget):
+    - Crimson Copper → `poe.ninja`, Forgemarks, 2.80 ex (0.0142 div),
+      +272.3% 7d, 25.99 div/hr volume, family 17, 16 siblings (Sovereign Iron …
+      Crimson Leather), `listings: 0`, no offers; stages `parsed → search` only.
+    - Crimson Leather → Forgemarks, 0.6024 ex, +44.13%, family 17, 16 siblings.
+    - Soul Core of Tacati → SoulCores, 40.7415 ex, +523.4%, family 52,
+      16 siblings, `listings: 0`.
+    - No GGG exchange requests were needed for any of them.
+  - app left running (8 processes): PoE2 / Automatic / Conquerors, PoE1 league
+    Covens, mini clean, window 24,540 (420×780), live popup 1581,8, sound+popup
+    true; lens at 46,368, Helper at 12,120 (height 140), Guide toggle at 61,430;
+    game foreground and `game-focus` focused:true (`poe2`).
+- Startup smoke passed all flags (`priceBulkOk`, `priceBulkPoe2Ok`, price
+  first-click/toggle, 0.103.7 features); screenshots copied to
+  `Documentation/media/`.
+- No live GGG trade searches were sent; only poe.ninja economy overviews.
 
 ## 0.103.8 - 2026-12-15 - PoE1 bulk pricing: poe.ninja category values, 7-day trend, no website listings
 
