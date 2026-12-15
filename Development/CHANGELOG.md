@@ -88,7 +88,32 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.104.0 (`2223898`, tag `v0.104.0`, workflow 49670975936,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.104.0). Auto-update
+  0.103.9 → 0.104.0 verified on first launch (~25–35 s).
+- Installed package checks:
+  - installed `src/main/trade/item-info.js`, `test/fixtures/item-info.json`,
+    `nyxih:trade:item-info` IPC, preload `itemInfo`, expandable row/main toggles,
+    detail renderer/auto-fit, CSS and `docs/BULK-ITEM-INFO.md` present.
+  - installed real wiki lookups: two batches (PoE1 Runic/Timeless Astrolabe;
+    PoE2 Crimson Copper/Crimson Leather/Soul Core of Tacati) returned found
+    entries with expected descriptions/drop info (Originator Voidstone;
+    Conquerors of Wraeclast, drop level 9; Trial of Chaos, effect text, drop
+    level 35) in 887 ms total; a second call for Crimson Copper returned in
+    0 ms from the local 7-day store.
+  - app left running (8 processes): PoE2 / Automatic / Conquerors, PoE1 league
+    Covens, mini clean, icon 46,368, Helper 12,120..260, Guide toggle 61,430,
+    window 24,540 (420×780), live popup 1581,8, sound+popup true; game
+    foreground and `game-focus` focused:true (`poe2`).
+- Startup smoke passed all flags (`priceInfoOk`, Runic/PoE2 bulk, price
+  first-click/toggle, 0.103.7 features); captures
+  `price-bulk-runic-info`, `price-bulk-crimson-copper-info`,
+  `price-bulk-soul-core-info`.
+- Smoke harness note: the lens stale-focus check now runs at a Helper/Guide-free
+  point so a delayed overlap resolution cannot move the lens between the probe
+  and the click; production behavior is unchanged.
+- No live GGG trade searches were sent; only the wiki lookups above (plus
+  poe.ninja during the earlier family checks).
 
 ## 0.103.9 - 2026-12-15 - Bulk families for every PoE1/PoE2 family (Forgemarks, SoulCores, Runes, ...) with no extra requests
 
