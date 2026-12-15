@@ -642,16 +642,23 @@ let miniLastSignature = null;
 function miniSignature(state) {
   return JSON.stringify({
     status: state.status,
-    startedAt: state.startedAt,
+    timerId: state.timerId,
     runName: state.runName,
     activePresetId: state.activePresetId,
     runPresetId: state.runPresetId,
+    panelTimerId: state.panelTimerId,
+    timers: (state.timers || []).map((item) => ({
+      id: item.id,
+      name: item.name,
+      status: item.status,
+      presetId: item.presetId,
+      presetName: item.presetName,
+      showInPanel: item.showInPanel
+    })),
     presets: (state.presets || []).map((item) => item.id),
     runs: (state.runs || []).map((item) => item.id),
     guideOn: state.guideOn,
     timerOn: state.timerOn,
-    mapTimer: state.mapTimer,
-    mapTimerAutoStart: state.mapTimerAutoStart,
     tasksClickThrough: state.tasksClickThrough,
     miniError: state.miniError || ''
   });

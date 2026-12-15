@@ -926,12 +926,15 @@ check(
     read('src/renderer/js/views/mini.js').includes('companion-guide-toggle') &&
     read('src/renderer/js/views/mini.js').includes('companion-guide-content') &&
     mini.includes('mini-open-stopwatch') &&
-    mini.includes('mini-timer-panel') === false &&
+    mini.includes('id="mini-timer-panel"') === false &&
     mini.includes('mini-start-new') === false &&
     stopwatch.includes('stopwatch-back') &&
-    stopwatch.includes('mini-timer-panel') &&
-    stopwatch.includes('mini-map-timer-auto') &&
-    stopwatch.includes('mini-start-new') &&
+    stopwatch.includes('mini-create') &&
+    stopwatch.includes('mini-create-dialog') &&
+    stopwatch.includes('mini-timer-card') &&
+    stopwatch.includes('id="mini-timer-panel"') === false &&
+    stopwatch.includes('mini-map-timer-auto') === false &&
+    stopwatch.includes('mini-start-new') === false &&
     stopwatch.includes('mini-categories-open') &&
     stopwatch.includes('mini-runs-open') &&
     read('src/main/main.js').includes('const helperInfo = Boolean(review?.ok && review.hasInfo)') &&
@@ -960,19 +963,53 @@ check(
   'Companion must contain the Helper card, the Stopwatch entry (opening its sub-view) and the closed-by-default guide bar; Stopwatch/feed rail buttons stay gone'
 );
 check(
-  'Stopwatch auto-start fires only for a positively identified map area and an enabled panel',
-  read('src/main/game/map-run.js').includes('isConfirmedMapArea') &&
-    read('src/main/game/map-run.js').includes("campaignState.areaId") &&
-    read('src/main/game/map-run.js').includes("campaignState.areaClass === 'map'") &&
-    read('src/main/game/map-run.js').includes('miniState.timerOn') &&
-    read('src/main/game/map-run.js').includes('miniState.mapTimerAutoStart') &&
-    read('src/main/game/map-run.js').includes("miniState.status !== 'idle'") &&
-    read('src/main/game/map-run.js').includes('mapTimerRun') &&
-    read('src/main/main.js').includes('canAutoStartMapRun') &&
-    read('src/main/main.js').includes('isConfirmedMapArea') &&
-    read('test/area-index.test.mjs').includes('never uses the unknown fallback') &&
-    read('test/area-index.test.mjs').includes('mapTimerRun: true'),
-  'auto-start must require a confirmed map area ID, panel on, auto-start on, idle timer and no existing map run; unknown/new maps never auto-start'
+  'Stopwatch has no map auto-start; map detection stays display-only',
+  fs.existsSync(path.join(ROOT, 'src/main/game/map-run.js')) === false &&
+    read('src/main/main.js').includes('canAutoStartMapRun') === false &&
+    read('src/main/main.js').includes('isConfirmedMapArea') === false &&
+    read('src/main/main.js').includes('maybeAutoStartMapRun') === false &&
+    read('src/main/mini.js').includes('mapTimerAutoStart') === false &&
+    read('src/renderer/js/views/stopwatch.js').includes('mini-map-timer-auto') === false &&
+    read('src/main/game/campaign-tracker.js').includes("classifyAreaId") &&
+    read('test/stopwatch.test.mjs').includes('autosave a run') &&
+    read('test/stopwatch.test.mjs').includes('unlimited'),
+  'map entry cannot be detected reliably enough to auto-start: the timer is manual only; area-index classification remains for guide display'
+);
+check(
+  'Stopwatch timers are persistent cards with Play/Pause/Stop, autosave and a Show in panel switch',
+  read('src/main/mini.js').includes("case 'create-timer'") &&
+    read('src/main/mini.js').includes("case 'show-panel'") &&
+    read('src/main/mini.js').includes('recordRun') &&
+    read('src/main/mini.js').includes('panelTimerId') &&
+    read('src/main/mini.js').includes('showInPanel') &&
+    read('src/main/mini.js').includes('MAX_RUNS') === false &&
+    read('src/main/mini.js').includes('slice(-500)') === false &&
+    read('src/renderer/js/views/stopwatch.js').includes('mini-timer-action') &&
+    read('src/renderer/js/views/stopwatch.js').includes('Show in panel') &&
+    read('src/renderer/js/views/stopwatch.js').includes("'create-timer'") &&
+    read('src/renderer/js/timer.js').includes("command('hide-panel')") &&
+    read('src/renderer/js/timer.js').includes("'play'") &&
+    read('test/guide-timer.test.mjs').includes('data-mini-timer-panel="t1" checked') &&
+    read('test/stopwatch.test.mjs').includes('only one timer can be shown in the overlay panel'),
+  'created timers must render below Create, expose Play/Pause/Stop and a single Show in panel switch, autosave runs on Stop, and keep unlimited history'
+);
+check(
+  'About banner uses the new gradient asset and is centered',
+  (() => {
+    const file = path.join(ROOT, 'src/renderer/assets/nyxih-banner.png');
+    if (!fs.existsSync(file)) return false;
+    const image = fs.readFileSync(file);
+    const width = image.readUInt32BE(16);
+    const height = image.readUInt32BE(20);
+    return (
+      read('src/renderer/js/views/settings.js').includes('./assets/nyxih-banner.png') &&
+      read('src/renderer/styles/views.css').includes('margin: 2px auto 8px') &&
+      width === 1416 &&
+      height === 150 &&
+      read('test/stopwatch.test.mjs').includes('saved runs are unlimited')
+    );
+  })(),
+  'the About banner must use the user-provided gradient image and be horizontally centered'
 );
 check(
   'pinned guide is objectives-only (no added area tips/reminders) and the mini timer is clickable',
@@ -1022,7 +1059,7 @@ check(
   'PoE2 matrix must be 1.0, cover the 67 tradable new uniques, keep PoB trade hashes and exclude .min duplicates'
 );
 check(
-  'PoE1 companion has per-game progress, live log discovery and map timer detection',
+  'PoE1 companion has per-game progress, live log discovery and map detection',
   read('src/main/game/campaign-store.js').includes('migrateLegacyStore') &&
     read('src/main/game/service.js').includes('migrateLegacyStore(') &&
     read('src/main/game/service.js').includes('campaign-progress-') === false &&
@@ -1031,7 +1068,7 @@ check(
     read('src/main/settings.js').includes('pickNewestFile') &&
     read('src/main/game-watch.js').includes('gamePath') &&
     read('src/main/game/map-zone.js').includes('UNIQUE_MAP_NAMES') &&
-    read('src/main/main.js').includes("name: zoneName") &&
+    read('src/main/game/map-zone.js').includes('isMapZone') &&
     read('src/main/data/campaigns.js').includes("['poe1-act-steps.json', 'poe1-area-guide.json']"),
   'PoE1 guide/timer must not share PoE2 characters, tail a stale log or miss map entry'
 );

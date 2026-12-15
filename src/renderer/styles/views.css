@@ -2768,6 +2768,131 @@
   font: 13px/1 var(--mono);
 }
 
+/* ---------- Stopwatch timer cards ---------- */
+.mini-timer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mini-timer-card {
+  padding: 9px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.mini-timer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mini-timer-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mini-timer-title strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-timer-title span {
+  color: var(--faint);
+  font-size: 10px;
+}
+
+.mini-timer-remove {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--faint);
+  cursor: pointer;
+}
+
+.mini-timer-remove:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffb3a6;
+}
+
+.mini-timer-remove .mini-action-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mini-timer-time {
+  margin: 5px 0 5px;
+  color: var(--text);
+  font: 24px/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.mini-timer-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-timer-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: 600 11px/1 var(--font);
+  cursor: pointer;
+}
+
+.mini-timer-action .mini-action-svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mini-timer-action:hover:not(:disabled) {
+  border-color: var(--brass-line);
+  background: var(--brass-soft);
+  color: var(--brass-bright);
+}
+
+.mini-timer-action:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mini-timer-panel-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.mini-timer-panel-switch .switch {
+  flex: none;
+}
+
 
 
 .mini-category-picker {
@@ -3208,9 +3333,9 @@
 .about-banner {
   display: block;
   width: 100%;
-  max-width: 240px;
+  max-width: 280px;
   height: auto;
-  margin: 0 0 8px;
+  margin: 2px auto 8px;
   object-fit: contain;
 }
 

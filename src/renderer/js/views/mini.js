@@ -44,8 +44,8 @@ export function render(ctx) {
         <span class="eyebrow">Stopwatch</span>
       </div>
       <p class="muted small" style="margin:8px 0 10px">
-        Timers, the Stopwatch panel, categories and saved runs open inside Companion.
-        They do not switch the Helper or hide it while a map timer is running.
+        Create timers, Play/Pause/Stop them, and choose which one appears in the
+        Stopwatch panel. Categories and saved runs live here too.
       </p>
       <button class="btn btn-primary" id="mini-open-stopwatch" type="button">Open Stopwatch</button>
     </section>

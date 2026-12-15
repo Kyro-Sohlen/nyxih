@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.102.0 - 2026-12-15 - centered banner, rebuilt Stopwatch, no map auto-start
+
+- **About banner:** replaced `src/renderer/assets/nyxih-banner.png` and
+  `Documentation/media/nyxih-banner.png` with the user's new 1416×150 gradient
+  NYXIH image; `.about-banner` now uses `max-width: 280px` and
+  `margin: 2px auto 8px` so it is horizontally centered in the card.
+- **Map auto-start removed (both games).** Verdict: map entry cannot be told
+  reliably enough from Client.txt area names/IDs — Client.txt does provide
+  `Generating level N area "<ID>"` + the entry line, and `data/area-index` has
+  591 PoE1 / 199 PoE2 map areas, but new/unknown map IDs, PoE2 maps without
+  "Map" in the name (and names reusing campaign names such as Molten Vault),
+  map side/boss arenas and map-to-map transitions make an automatic start
+  unreliable. Removed `src/main/game/map-run.js`, `maybeAutoStartMapRun`,
+  `applyCampaignMapMode`, `endMapRun`, map-timer state and the UI switch;
+  `map-zone.js` / `area-index.js` stay for guide/Helper display. Area-index
+  tests for auto-start were removed.
+- **Stopwatch rebuilt around persistent timer cards** (`src/main/mini.js` v2,
+  `views/stopwatch.js`, `timer.js`, styles):
+  - Data: `timers[]` (id, name, presetId/presetName, accumulatedMs, startedAt,
+    status, showInPanel, createdAt), `panelTimerId`, `presets`, unlimited
+    `runs[]`. v1 single-timer files migrate into one timer card. Running timers
+    are written with a 5 s heartbeat and return paused after a restart (no
+    offline time). No `MAX_RUNS`/500/100 cap: saved runs are unlimited.
+  - UI: no placeholder clock/"No active timer" in the create block; Create
+    (renamed from Start new), Categories, Saved timers; Create dialog
+    (name + category, Create/Cancel); created timers render below Create as
+    cards (newest first) with clock, Play/Pause, Stop, Show in panel switch and
+    a remove button. Stop autosaves a run and resets the card to idle 00:00:00;
+    remove with elapsed time also autosaves first; every change writes disk.
+  - Panel: only one timer may have Show in panel; `timerOn` is derived, so the
+    existing mini timer window follows the switch; timer window controls are
+    Play/Pause/Stop (Save removed), × calls `hide-panel` and clears the switch.
+    `showTimer`/`applyMiniSurfaces` unchanged semantics; app.js signature and
+    `patchClock` now handle multiple timer cards (per-timer clocks).
+  - Saved timers view text updated; categories delete/rename reassign timers.
+- Tests: new `test/stopwatch.test.mjs` (create/play/pause/stop autosave, single
+  panel timer, remove saves time, 650-run unlimited/migration, restart pause,
+  category reassignment); guide-timer UI assertions updated; full matrix 254
+  tests, audit 90 checks, smoke green (`stopwatchPageOk`).
+- Verified in dev: initial Stopwatch has only Create/Categories/Saved timers;
+  Create → card below Create; Play/Pause/Stop; timer panel 238×132 with
+  Play/Pause/Stop; Stop saved run (9.3 s) and reset; Saved timers lists it;
+  Show in panel on/off shows/hides the Timer window; × hides panel and clears
+  the switch; remove deletes the card; About banner 280×30 centered in the
+  card (x=94 vs card x=72..395).
+
 ## 0.101.0 - 2026-12-15 - compact Live Search popup
 
 - **Live popup window** (`live-popup.html`, `live-popup.js`, `live-popup.css`,
@@ -2802,7 +2848,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

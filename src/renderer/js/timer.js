@@ -8,13 +8,6 @@ const controlsEl = document.getElementById('timer-controls');
 
 let mini = null;
 
-function esc(value) {
-  return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => {
-    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-    return map[character];
-  });
-}
-
 function format(ms) {
   const total = Math.max(0, Math.floor(Number(ms) / 1000));
   const hours = String(Math.floor(total / 3600)).padStart(2, '0');
@@ -24,52 +17,64 @@ function format(ms) {
 }
 
 function command(action, extra = {}) {
-  return window.nyxih.miniCommand({ action, ...extra }).then((result) => {
-    if (result && result.state) apply(result.state);
-    return result;
-  }).catch(() => {});
+  return window.nyxih
+    .miniCommand({ action, ...extra })
+    .then((result) => {
+      if (result && result.state) apply(result.state);
+      return result;
+    })
+    .catch(() => {});
 }
 
 function icon(name) {
   const paths = {
+    play: '<path d="M8 5l11 7-11 7z" />',
     pause: '<path d="M9 5v14M15 5v14" />',
-    resume: '<path d="M8 5l11 7-11 7z" />',
     stop: '<rect x="6" y="6" width="12" height="12" rx="1" />',
-    save: '<path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 14h8v7H8z" />',
-    plus: '<path d="M12 5v14M5 12h14" />'
+    list: '<path d="M5 6h14M5 12h14M5 18h14" />'
   };
   return `<svg class="timer-action-svg" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
 }
 
 function render() {
   if (!mini) return;
+  const hasTimer = Boolean(mini.timerId);
   timeEl.textContent = format(mini.elapsedMs);
   presetEl.textContent = mini.runPresetName || mini.activePresetName || 'No category';
-  runEl.textContent = mini.runName || 'No active timer';
+  runEl.textContent = mini.runName || 'No timer selected';
   statusEl.textContent =
-    mini.status === 'running' ? 'Running' : mini.status === 'paused' ? 'Paused' : 'Ready';
+    mini.status === 'running'
+      ? 'Running'
+      : mini.status === 'paused'
+        ? 'Paused'
+        : hasTimer
+          ? 'Ready'
+          : 'Open Stopwatch to create a timer';
+
+  if (!hasTimer) {
+    controlsEl.innerHTML = `<button class="timer-action-btn" data-action="open-mini" title="Open Stopwatch">${icon('list')}<span>Open Stopwatch</span></button>`;
+    return;
+  }
+
   const actions =
     mini.status === 'running'
       ? [
           ['pause', 'Pause', 'pause'],
-          ['stop', 'Stop', 'stop'],
-          ['save', 'Save timer', 'save']
+          ['stop', 'Stop', 'stop']
         ]
       : mini.status === 'paused'
         ? [
-            ['resume', 'Resume', 'resume'],
-            ['stop', 'Stop', 'stop'],
-            ['save', 'Save timer', 'save']
+            ['play', 'Play', 'play'],
+            ['stop', 'Stop', 'stop']
           ]
-        : [];
-  controlsEl.innerHTML = actions.length
-    ? actions
-        .map(
-          ([action, title, glyph]) =>
-            `<button class="timer-icon-btn" data-action="${action}" title="${title}" aria-label="${title}">${icon(glyph)}</button>`
-        )
-        .join('')
-    : `<button class="timer-start-new" data-action="open-mini" title="Start a new timer in Stopwatch">${icon('plus')}<span>Start new</span></button>`;
+        : [['play', 'Play', 'play']];
+
+  controlsEl.innerHTML = actions
+    .map(
+      ([action, title, glyph]) =>
+        `<button class="timer-action-btn" data-action="${action}" title="${title}" aria-label="${title}">${icon(glyph)}<span>${title}</span></button>`
+    )
+    .join('');
 }
 
 function apply(state) {
@@ -82,18 +87,15 @@ controlsEl.addEventListener('click', (event) => {
   if (!button) return;
   const action = button.dataset.action;
   if (action === 'open-mini') {
-    window.nyxih.openMini();
+    void window.nyxih.openMini();
     return;
   }
-  if (action === 'save') {
-    command('save');
-    return;
-  }
-  command(action);
+  if (!mini?.timerId) return;
+  void command(action, { id: mini.timerId });
 });
 
 document.querySelector('[data-action="close"]').addEventListener('click', () => {
-  command('timer', { value: false });
+  void command('hide-panel');
 });
 
 window.nyxih.onMiniState(apply);

@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.101.0 (2026-12-15)
+**Status:** current as of 0.102.0 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -38,11 +38,15 @@
 - The **N** lens follows the cursor while dragged (the game-aware mouse hook
   keeps the drag; the DOM fallback only takes over if the hook missed the
   press) and is not pushed away by the Helper overlap check mid-drag.
-- **Stopwatch** is a separate Companion page: panel toggle, start-new timers,
-  categories, saved timers, pause/resume/stop/save, and optional *Auto-start
-  map runs*. Auto-start only fires for a positively identified map area while
-  the panel is on, auto-start is enabled and no timer is running; unknown/new
-  maps never auto-start and a manual timer is never replaced.
+- **Stopwatch** is a separate Companion page. **Create** a timer (name +
+  category); it appears directly below the Create block as a persistent card
+  with Play/Pause, Stop, a **Show in panel** switch and remove. Multiple timers
+  are supported and every change is autosaved. **Stop** autosaves the run to
+  Saved timers and resets the card to `00:00:00`; removing a timer with elapsed
+  time saves the run first. Saved runs are unlimited. Only one timer is shown in
+  the overlay Stopwatch panel at a time; its × hides the panel and turns the
+  switch off. There is no map auto-start — map entry is not reliably detectable
+  from Client.txt in both games, so timers are manual.
 - **Area recognition:** the `Generating` area ID is paired with the entry line
   and looked up in `data/area-index/<game>.json`, resolving campaign/map/hideout
   name collisions without level or name-suffix heuristics.
@@ -119,7 +123,8 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Lens (S icon):** always-available entry point; remembers position.
 - **Companion:** remembers position and size.
 - **Nyxih Helper:** remembers position; appears only for areas with info.
-- **Stopwatch:** Companion page for timers, panel and map auto-start.
+- **Stopwatch:** Companion page for persistent timers, the overlay panel and
+  saved runs (no map auto-start).
 - **Price popup:** remembers position; first open appears at the cursor.
 - **Regex palette:** small always-on-top list of saved regex names; remembers position; click a name to paste it into the game search field.
 - **Note editor:** remembers position and size.

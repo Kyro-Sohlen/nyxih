@@ -154,3 +154,20 @@ body {
 .timer-start-new:hover {
   color: var(--brass-bright);
 }
+
+.timer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--brass);
+  font: 11px/1 var(--font);
+  cursor: pointer;
+}
+
+.timer-action-btn:hover {
+  color: var(--brass-bright);
+}

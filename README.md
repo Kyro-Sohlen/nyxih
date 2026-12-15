@@ -61,7 +61,20 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.101.0
+## Status: 0.102.0
+
+- **Banner, Stopwatch rebuild and no map auto-start (0.102.0).** About now uses
+  the new **NYXIH** gradient banner, centered; the README banner is the same
+  image. Stopwatch was rebuilt around persistent timer cards: **Create** replaces
+  *Start new*, the create block no longer shows a placeholder timer, and each
+  created timer appears below it with Play/Pause, Stop, **Show in panel** and a
+  remove button. Stop autosaves the run to Saved timers and resets the card
+  (removing a timer with time also saves it); saved runs are unlimited. Only one
+  timer can be shown in the overlay Stopwatch panel at a time. **Map auto-start
+  was removed** for both PoE 1 and PoE 2: map entry can't be identified reliably
+  enough from Client.txt area names/IDs (new/unknown maps, subareas and name
+  collisions), so timers are manual only; area detection still drives the guide
+  and Helper display.
 
 - **Compact Live Search popup (0.101.0).** Clicking Live opens a tiny
   non-activating overlay at the top of the primary screen (default at the user's
@@ -154,14 +167,14 @@ Updates** also lets you check and install manually at any time.
   guide only: campaign areas show their guide steps, hideouts show *Home sweet
   home*, and towns show their in-town note. It appears only when the current
   area has information and stays hidden in maps or areas with no guide info.
-  Stopwatch is its own Companion page with the panel toggle, start-new timers,
-  categories, saved timers and pause/resume/stop/save. Neither feature hides or
-  switches the other.
-- **Optional map auto-start is conservative.** Entering a map starts a Stopwatch
-  run only when the Client.txt area ID is positively recognised as a map, the
-  Stopwatch panel is on, *Auto-start map runs* is enabled and no timer is already
-  running. Unknown/new map IDs never auto-start, moving between map areas does
-  not restart the run, and a manually started timer is never replaced.
+  Stopwatch is its own Companion page: **Create** timers, Play/Pause/Stop them,
+  choose one to **Show in panel**, and browse Categories / Saved timers. Neither
+  feature hides or switches the other.
+- **No map auto-start (0.102.0).** Map entry cannot be told reliably enough in
+  both games from Client.txt alone — new/unknown map IDs, map side areas and
+  boss arenas, and campaign-map name collisions all break an automatic start —
+  so Stopwatch timers are manual only. The area ID + area index are still used
+  for guide/Helper display (maps show no Helper panel).
 - **Area recognition by area ID:** the internal area ID from the client's
   `Generating level N area "<ID>"` line is paired with the entry line and looked
   up in a generated per-game area index. This resolves name collisions (The
@@ -299,7 +312,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

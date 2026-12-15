@@ -20,7 +20,7 @@ function enter(name) {
   return `2026/12/14 20:00:00 123 [INFO Client 1] : You have entered ${name}.`;
 }
 
-test('PoE1 guide and map timer follow live areas without an active character', () => {
+test('PoE1 guide and map detection follow live areas without an active character', () => {
   const t = tracker();
   t.applyLine(enter('The Coast'));
   let state = t.state();
@@ -89,11 +89,11 @@ test('pinned guide shows area state only — no area tips or campaign reminders'
 test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', () => {
   const state = {
     guideOn: true,
-    timerOn: true,
-    mapTimerAutoStart: true,
+    timerOn: false,
     tasksClickThrough: false,
     status: 'idle',
     elapsedMs: 0,
+    timers: [],
     activePresetId: 'maps',
     presets: [{ id: 'maps', name: 'Map runs', locked: false }],
     runs: []
@@ -105,7 +105,7 @@ test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', (
   assert.match(helper, /id="companion-guide-toggle"/);
   assert.match(helper, /aria-expanded="false"/);
   assert.match(helper, /Campaign guide/);
-  assert.doesNotMatch(helper, /mini-start-new|mini-timer-panel|mini-map-timer-auto|guide-area-card|companion-guide-content/);
+  assert.doesNotMatch(helper, /mini-create|mini-timer-panel|mini-map-timer-auto|mini-timer-card|guide-area-card|companion-guide-content/);
 
   const expanded = renderHelper({ mini: state, companionGuideOpen: true });
   assert.match(expanded, /aria-expanded="true"/);
@@ -114,12 +114,37 @@ test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', (
 
   const stopwatch = renderStopwatch({ mini: state });
   assert.match(stopwatch, /id="stopwatch-back"/);
-  assert.match(stopwatch, /id="mini-timer-panel"/);
-  assert.match(stopwatch, /id="mini-map-timer-auto"/);
-  assert.match(stopwatch, /id="mini-start-new"/);
+  assert.match(stopwatch, /id="mini-create"/);
+  assert.match(stopwatch, /id="mini-create-dialog"/);
   assert.match(stopwatch, /id="mini-categories-open"/);
   assert.match(stopwatch, /id="mini-runs-open"/);
+  assert.doesNotMatch(stopwatch, /mini-start-new|mini-timer-panel|mini-map-timer-auto|mini-save-start|mini-save-panel|mini-clock|No active timer/);
   assert.doesNotMatch(stopwatch, /mini-guide-toggle|mini-click-through|companion-guide-content/);
+
+  const withTimers = renderStopwatch({
+    mini: {
+      ...state,
+      timerOn: true,
+      timerId: 't1',
+      panelTimerId: 't1',
+      status: 'running',
+      runName: 'T16 map run',
+      runPresetName: 'Map runs',
+      timers: [
+        { id: 't1', name: 'T16 map run', presetName: 'Map runs', status: 'running', elapsedMs: 65000, showInPanel: true },
+        { id: 't2', name: 'Boss rush', presetName: 'Map runs', status: 'paused', elapsedMs: 12000, showInPanel: false }
+      ]
+    }
+  });
+  assert.match(withTimers, /data-mini-timer-card="t1"/);
+  assert.match(withTimers, /data-mini-timer-card="t2"/);
+  assert.match(withTimers, /T16 map run/);
+  assert.match(withTimers, /00:01:05/);
+  assert.match(withTimers, /data-mini-timer-action="pause" data-mini-timer-id="t1"/);
+  assert.match(withTimers, /data-mini-timer-action="play" data-mini-timer-id="t2"/);
+  assert.match(withTimers, /data-mini-timer-action="stop" data-mini-timer-id="t1"/);
+  assert.match(withTimers, /data-mini-timer-panel="t1" checked/);
+  assert.match(withTimers, /Show in panel/);
 });
 
 test('the Helper i button has exactly one toggle owner in each window mode', () => {

@@ -122,10 +122,11 @@ The audit's recommended zone-based model is implemented:
   guide steps, hideouts and towns show the Helper; maps, unknown areas and
   campaign side/league areas with no stored guide info show no Helper panel.
   Campaign review reminders still take precedence.
-- **Stopwatch auto-start is gated in `src/main/game/map-run.js`:** it requires
-  a positively classified map ID, panel on, auto-start enabled, idle timer
-  and no current map run. The unknown fallback never auto-starts; map-to-map
-  transitions do not restart; manual timers are never replaced.
+- **Stopwatch map auto-start was removed in 0.102.0.** Even with area-ID
+  classification, map entry is not reliably detectable for every map in both
+  games (new/unknown IDs, side/boss areas, name collisions and map-to-map
+  transitions), so timers are manual. Area classification is still used for
+  guide/Helper display; `src/main/game/map-run.js` no longer exists.
 - PoE2 map/hideout behavior for the 1.0.0b client still needs an in-game map
   check: the local log has no PoE2 map entries and the 1.0.0b client is not
   installed. POB v0.26.0 `WorldAreas` keys/names/flags match the prior export,

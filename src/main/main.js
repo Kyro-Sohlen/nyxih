@@ -15,7 +15,6 @@ const { loadStats } = require('./trade/stats');
 const { loadItems } = require('./trade/items-data');
 const { initUpdater, autoUpdateOnStartup } = require('./updater');
 const { startGameWatch } = require('./game-watch');
-const { isConfirmedMapArea, canAutoStartMapRun } = require('./game/map-run');
 const { inferGameFromLogs } = require('./game/identity');
 const { nextProfileTracking, manualProfileForSession } = require('./game/profile-policy');
 const { createTray, updateTray, destroyTray } = require('./tray');
@@ -170,9 +169,6 @@ let compareWindow = null;
 let noteWindow = null;
 let tasksPinned = false;
 let lastTasksStateJson = null;
-let lastMapActive = false;
-let lastMapZone = null;
-let mapTimerRun = false;
 let externalFocusHold = 0;
 let priceWindow = null;
 let regexPaletteWindow = null;
@@ -1545,83 +1541,6 @@ function miniPanelActive() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, compareWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
-}
-
-function endMapRun() {
-  if (mapTimerRun) {
-    const state = mini.state();
-    if ((state.status === 'running' || state.status === 'paused') && state.elapsedMs > 0) mini.saveRun();
-  }
-  mapTimerRun = false;
-}
-
-/** Start the optional Stopwatch map run on a positively identified map entry. */
-function maybeAutoStartMapRun() {
-  if (!lastMapActive) return;
-  const campaignState = campaignService?.state?.();
-  if (
-    !canAutoStartMapRun({
-      campaignState,
-      gameRunning,
-      miniState: mini.state(),
-      mapTimerRun
-    })
-  ) {
-    return;
-  }
-  mapTimerRun = true;
-  mini.startNew({ presetId: 'maps', panel: true, name: lastMapZone || undefined });
-}
-
-/**
- * Stopwatch map auto-start is deliberately conservative: it only fires for an
- * area ID classified as a map by data/area-index (never for the unknown
- * fallback), only when the Stopwatch panel is on and auto-start is enabled,
- * and never replaces a manually started timer. Helper visibility is unrelated.
- */
-function applyCampaignMapMode(campaignState) {
-  // The campaign service has not primed this profile's log yet. Its state can
-  // still describe the previous session; never start a map run from that.
-  if (!campaignState?.ok || campaignState.primed === false) {
-    if (lastMapActive || mapTimerRun) {
-      endMapRun();
-      lastMapActive = false;
-      lastMapZone = null;
-    }
-    applyMiniSurfaces();
-    return;
-  }
-
-  const confirmedMap = isConfirmedMapArea(campaignState, gameRunning);
-  const nowMap = confirmedMap;
-  const zoneName = nowMap ? String(campaignState?.zone?.name || '') : '';
-  const previous = lastMapActive;
-  if (!nowMap && !previous) {
-    applyMiniSurfaces();
-    return;
-  }
-  lastMapActive = nowMap;
-  lastMapZone = nowMap ? zoneName : null;
-  const state = mini.state();
-  if (nowMap) {
-    // Only a non-map -> map transition starts a run. Moving between map areas
-    // (map side areas, boss arenas) must not restart the run.
-    if (
-      !previous &&
-      canAutoStartMapRun({
-        campaignState,
-        gameRunning,
-        miniState: state,
-        mapTimerRun
-      })
-    ) {
-      mapTimerRun = true;
-      mini.startNew({ presetId: 'maps', panel: true, name: zoneName });
-    }
-  } else if (previous) {
-    endMapRun();
-  }
-  applyMiniSurfaces();
 }
 
 /** Apply the two independent surfaces without touching the lens. */
@@ -3417,12 +3336,6 @@ async function start() {
         // cursor poll can arm body passthrough on the next move.
         setImmediate(() => overlay.setPassive());
       }
-      // Enabling the Stopwatch panel or auto-start while already in a
-      // confirmed map starts the map run immediately (same conditions as
-      // map entry).
-      if (payload?.action === 'timer' || payload?.action === 'map-timer-autostart') {
-        maybeAutoStartMapRun();
-      }
       return result && typeof result === 'object' ? { ...result, state: mini.state() } : result;
     },
     openMini: () => {
@@ -3671,7 +3584,6 @@ async function start() {
     userDataDir: app.getPath('userData'),
     tail: !SMOKE,
     onChanged: (state) => {
-      applyCampaignMapMode(state);
       if (companionWindow && !companionWindow.isDestroyed()) {
         companionWindow.webContents.send('nyxih:campaign:changed', state);
       }
@@ -3775,7 +3687,6 @@ async function start() {
         manualProfile: manualProfileGame || null
       });
       updateTray(status, { onOpen: showCompanion, onExit: () => quitNyxih('tray') });
-      if (campaignService) applyCampaignMapMode(campaignService.state());
 
       if (gameRunning && !gameFocused) {
         scheduleGameBlurHide();
@@ -3904,12 +3815,12 @@ async function runSmoke() {
 
     // Helper controls and the Stopwatch entry; Stopwatch opens inside Companion.
     helperPageOk = await companionWindow.webContents.executeJavaScript(
-      "!!document.querySelector('#view-mini #mini-guide-toggle') && !!document.querySelector('#view-mini #mini-click-through') && !!document.querySelector('#view-mini #mini-open-stopwatch') && !!document.querySelector('#view-mini #companion-guide-toggle') && !document.querySelector('#view-mini #mini-start-new')"
+      "!!document.querySelector('#view-mini #mini-guide-toggle') && !!document.querySelector('#view-mini #mini-click-through') && !!document.querySelector('#view-mini #mini-open-stopwatch') && !!document.querySelector('#view-mini #companion-guide-toggle') && !document.querySelector('#view-mini #mini-create')"
     );
     await click(companionWindow, '#mini-open-stopwatch');
     await wait(250);
     stopwatchPageOk = await companionWindow.webContents.executeJavaScript(
-      "!!document.querySelector('#view-stopwatch #mini-timer-panel') && !!document.querySelector('#view-stopwatch #mini-map-timer-auto') && !!document.querySelector('#view-stopwatch #mini-start-new') && !!document.querySelector('#view-stopwatch #mini-categories-open') && !!document.querySelector('#view-stopwatch #mini-runs-open') && !!document.querySelector('#view-stopwatch #stopwatch-back') && !!document.querySelector('.rail-btn.is-active[data-view=\"mini\"]') && !document.querySelector('.rail-btn[data-view=\"stopwatch\"]') && !document.querySelector('#view-stopwatch #mini-guide-toggle')"
+      "!!document.querySelector('#view-stopwatch #mini-create') && !document.querySelector('#view-stopwatch #mini-map-timer-auto') && !document.querySelector('#view-stopwatch #mini-timer-panel') && !!document.querySelector('#view-stopwatch #mini-categories-open') && !!document.querySelector('#view-stopwatch #mini-runs-open') && !!document.querySelector('#view-stopwatch #stopwatch-back') && !!document.querySelector('.rail-btn.is-active[data-view=\"mini\"]') && !document.querySelector('.rail-btn[data-view=\"stopwatch\"]') && !document.querySelector('#view-stopwatch #mini-guide-toggle')"
     );
     if (stopwatchPageOk) await capture(companionWindow, 'stopwatch');
     await click(companionWindow, '#stopwatch-back');

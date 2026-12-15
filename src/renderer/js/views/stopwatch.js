@@ -9,8 +9,12 @@ function format(ms) {
 }
 
 export function patchClock(ctx) {
-  const clock = document.getElementById('view-stopwatch')?.querySelector('.mini-clock');
-  if (clock && ctx.mini) clock.textContent = format(ctx.mini.elapsedMs);
+  for (const timer of ctx.mini?.timers || []) {
+    const clock = document.querySelector(
+      `#view-stopwatch [data-timer-clock="${CSS.escape(String(timer.id))}"]`
+    );
+    if (clock) clock.textContent = format(timer.elapsedMs);
+  }
 }
 
 function formatDate(value) {
@@ -24,15 +28,6 @@ function statusLabel(status) {
   return 'Ready';
 }
 
-function categoryOptions(state, selected) {
-  return (state.presets || [])
-    .map(
-      (preset) =>
-        `<option value="${esc(preset.id)}" ${preset.id === selected ? 'selected' : ''}>${esc(preset.name)}</option>`
-    )
-    .join('');
-}
-
 function command(ctx, action, extra = {}) {
   return window.nyxih
     .miniCommand({ action, ...extra })
@@ -41,6 +36,7 @@ function command(ctx, action, extra = {}) {
         ctx.mini = result.state;
         if (result.ok === false && result.reason === 'duplicate') ctx.miniError = 'That category already exists.';
         else if (result.ok === false && result.reason === 'empty') ctx.miniError = 'Enter a name first.';
+        else if (result.ok === false && result.reason === 'missing') ctx.miniError = 'That timer no longer exists.';
         else ctx.miniError = '';
         ctx.renderActive?.();
       }
@@ -54,39 +50,45 @@ function command(ctx, action, extra = {}) {
 
 function icon(name) {
   const paths = {
+    play: '<path d="M8 5l11 7-11 7z" />',
     pause: '<path d="M9 5v14M15 5v14" />',
-    resume: '<path d="M8 5l11 7-11 7z" />',
     stop: '<rect x="6" y="6" width="12" height="12" rx="1" />',
-    save: '<path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 14h8v7H8z" />',
-    panel: '<rect x="4" y="5" width="16" height="12" rx="1" /><path d="M8 21h8M12 17v4" />'
+    trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6" />'
   };
   return `<svg class="mini-action-svg" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
 }
 
-function runActions(ctx, state) {
-  const running = state.status === 'running';
-  const paused = state.status === 'paused';
-  const canSave = state.elapsedMs > 0;
+function renderTimerCard(timer) {
+  const running = timer.status === 'running';
+  const elapsed = Number(timer.elapsedMs) || 0;
+  const canStop = elapsed > 0 || running;
   return `
-    <div class="mini-run-actions">
-      ${
-        running
-          ? `<button class="mini-icon-btn" data-mini-action="pause" title="Pause" aria-label="Pause">${icon('pause')}</button>`
-          : paused
-            ? `<button class="mini-icon-btn" data-mini-action="resume" title="Resume" aria-label="Resume">${icon('resume')}</button>`
-            : ''
-      }
-      <button class="mini-icon-btn" data-mini-action="stop" title="Stop" aria-label="Stop">${icon('stop')}</button>
-      <button class="mini-icon-btn" data-mini-action="save" title="Save timer" aria-label="Save timer" ${canSave ? '' : 'disabled'}>${icon('save')}</button>
-      <button class="mini-icon-btn ${state.timerOn ? 'is-on' : ''}" data-mini-action="panel" title="Show/hide timer panel" aria-label="Show or hide timer panel">${icon('panel')}</button>
-    </div>
-  `;
+    <article class="mini-timer-card" data-mini-timer-card="${esc(timer.id)}">
+      <div class="mini-timer-head">
+        <div class="mini-timer-title">
+          <strong>${esc(timer.name)}</strong>
+          <span>${esc(timer.presetName || 'No category')} · ${esc(statusLabel(timer.status))}</span>
+        </div>
+        <button class="mini-timer-remove" type="button" data-mini-timer-remove="${esc(timer.id)}" title="Remove timer (any elapsed time is saved)" aria-label="Remove timer">${icon('trash')}</button>
+      </div>
+      <div class="mini-timer-time" data-timer-clock="${esc(timer.id)}">${format(elapsed)}</div>
+      <div class="mini-timer-controls">
+        <button class="mini-timer-action" type="button" data-mini-timer-action="${running ? 'pause' : 'play'}" data-mini-timer-id="${esc(timer.id)}">${icon(running ? 'pause' : 'play')}<span>${running ? 'Pause' : 'Play'}</span></button>
+        <button class="mini-timer-action" type="button" data-mini-timer-action="stop" data-mini-timer-id="${esc(timer.id)}" ${canStop ? '' : 'disabled'}>${icon('stop')}<span>Stop</span></button>
+        <label class="mini-timer-panel-switch" title="Show this timer in the overlay Stopwatch panel">
+          <span>Show in panel</span>
+          <span class="switch">
+            <input type="checkbox" data-mini-timer-panel="${esc(timer.id)}" ${timer.showInPanel ? 'checked' : ''} />
+            <span class="track"></span>
+          </span>
+        </label>
+      </div>
+    </article>`;
 }
 
 export function render(ctx) {
   const state = ctx.mini || {};
-  const active = state.status === 'running' || state.status === 'paused';
-  const category = state.runPresetName || state.activePresetName || '';
+  const timers = Array.isArray(state.timers) ? state.timers : [];
   const dialogOpen = Boolean(ctx.miniDialogOpen);
   const draftName = ctx.miniRunDraftName || '';
   const draftCategory = ctx.miniRunDraftCategory || state.activePresetId;
@@ -96,51 +98,20 @@ export function render(ctx) {
     </div>
     <section class="card">
       <div class="card-head">
-        <span class="eyebrow">Stopwatch panel</span>
-        <label class="switch" title="Show or hide the Stopwatch panel">
-          <input type="checkbox" id="mini-timer-panel" ${state.timerOn ? 'checked' : ''} />
-          <span class="track"></span>
-        </label>
-      </div>
-      <p class="muted small" style="margin:8px 0 0">
-        The Stopwatch panel is independent of the Helper. Turn it on to show the timer window over the game.
-      </p>
-      <div class="mini-map-options">
-        <label class="mini-map-row">
-          <span>Auto-start map runs when entering a map</span>
-          <span class="switch">
-            <input type="checkbox" id="mini-map-timer-auto" ${state.mapTimerAutoStart !== false ? 'checked' : ''} />
-            <span class="track"></span>
-          </span>
-        </label>
-      </div>
-      <p class="muted small" style="margin:6px 0 0">
-        Auto-start only fires for a confirmed map area while this panel is on; a manually started timer is never replaced.
-      </p>
-    </section>
-
-    <section class="card" style="margin-top:10px">
-      <div class="card-head">
         <span class="eyebrow">Stopwatch</span>
       </div>
-      <div class="mini-clock">${format(state.elapsedMs)}</div>
-      ${
-        active
-          ? `<div class="mini-active-run">
-              <strong>${esc(state.runName || 'Untitled run')}</strong>
-              <span>${esc(category || 'No category')} · ${esc(statusLabel(state.status))}</span>
-            </div>
-            ${runActions(ctx, state)}`
-          : `<p class="muted small" style="margin:0 0 9px">No active timer.</p>`
-      }
+      <p class="muted small" style="margin:8px 0 9px">
+        Create a timer, then Play, Pause and Stop. Stop autosaves the run to Saved timers;
+        Show in panel puts that timer over the game.
+      </p>
       <div class="mini-start-actions">
-        <button class="btn btn-primary" id="mini-start-new" type="button">Start new</button>
+        <button class="btn btn-primary" id="mini-create" type="button">Create</button>
         <button class="btn btn-ghost" id="mini-categories-open" type="button">Categories</button>
         <button class="btn btn-ghost" id="mini-runs-open" type="button">Saved timers</button>
       </div>
 
-      <div class="mini-dialog" id="mini-start-dialog" ${dialogOpen ? '' : 'hidden'}>
-        <h3>Start new timer</h3>
+      <div class="mini-dialog" id="mini-create-dialog" ${dialogOpen ? '' : 'hidden'}>
+        <h3>Create timer</h3>
         <label class="mini-field">Run name
           <input class="input" id="mini-run-name" placeholder="e.g. T16 map run" maxlength="120" value="${esc(draftName)}" />
         </label>
@@ -155,11 +126,16 @@ export function render(ctx) {
           </div>
         </div>
         <div class="row" style="gap:5px;flex-wrap:wrap;margin-top:9px">
-          <button class="btn btn-primary" id="mini-save-start" type="button">Save &amp; Start</button>
-          <button class="btn" id="mini-save-panel" type="button">Save &amp; Panel</button>
-          <button class="btn btn-ghost" id="mini-start-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="mini-create-confirm" type="button">Create</button>
+          <button class="btn btn-ghost" id="mini-create-cancel" type="button">Cancel</button>
         </div>
       </div>
+
+      ${
+        timers.length
+          ? `<div class="mini-timer-list">${timers.map(renderTimerCard).join('')}</div>`
+          : ''
+      }
       ${ctx.miniError ? `<p class="error small" style="margin:8px 0 0">${esc(ctx.miniError)}</p>` : ''}
     </section>
   `;
@@ -167,24 +143,12 @@ export function render(ctx) {
 
 export function bind(panel, ctx) {
   panel.querySelector('#stopwatch-back')?.addEventListener('click', () => ctx.setView?.('mini'));
-  panel.querySelector('#mini-timer-panel')?.addEventListener('change', (event) => {
-    command(ctx, 'timer', { value: event.target.checked });
+  panel.querySelector('#mini-categories-open')?.addEventListener('click', () => ctx.setView?.('mini-categories'));
+  panel.querySelector('#mini-runs-open')?.addEventListener('click', () => {
+    ctx.miniRunId = null;
+    ctx.setView?.('mini-runs');
   });
-  panel.querySelector('#mini-map-timer-auto')?.addEventListener('change', (event) => {
-    command(ctx, 'map-timer-autostart', { value: event.target.checked });
-  });
-  panel.querySelectorAll('[data-mini-action]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const action = button.dataset.miniAction;
-      if (action === 'panel') {
-        command(ctx, 'timer', { value: !ctx.mini?.timerOn });
-      } else {
-        command(ctx, action);
-      }
-    });
-  });
-  const dialog = panel.querySelector('#mini-start-dialog');
-  panel.querySelector('#mini-start-new')?.addEventListener('click', () => {
+  panel.querySelector('#mini-create')?.addEventListener('click', () => {
     ctx.miniDialogOpen = true;
     ctx.miniRunDraftName = '';
     ctx.miniRunDraftCategory = ctx.mini?.activePresetId || null;
@@ -197,7 +161,7 @@ export function bind(panel, ctx) {
       }
     }, 40);
   });
-  panel.querySelector('#mini-start-cancel')?.addEventListener('click', () => {
+  panel.querySelector('#mini-create-cancel')?.addEventListener('click', () => {
     ctx.miniDialogOpen = false;
     window.nyxih.releaseTextFocus?.();
     ctx.renderActive?.();
@@ -205,21 +169,23 @@ export function bind(panel, ctx) {
   panel.querySelector('#mini-run-name')?.addEventListener('input', (event) => {
     ctx.miniRunDraftName = event.target.value;
   });
-  const start = (panelVisible) => {
+  const create = () => {
     const name = panel.querySelector('#mini-run-name')?.value || '';
     const presetId =
       panel.querySelector('.mini-category-option.is-selected')?.dataset.runCategory || null;
-    command(ctx, 'start-new', { name, presetId, panel: panelVisible }).then(() => {
+    ctx.miniDialogOpen = false;
+    ctx.miniRunDraftName = '';
+    window.nyxih.releaseTextFocus?.();
+    command(ctx, 'create-timer', { name, presetId });
+  };
+  panel.querySelector('#mini-create-confirm')?.addEventListener('click', create);
+  panel.querySelector('#mini-run-name')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') create();
+    if (event.key === 'Escape') {
       ctx.miniDialogOpen = false;
-      ctx.miniRunDraftName = '';
       window.nyxih.releaseTextFocus?.();
       ctx.renderActive?.();
-    });
-  };
-  panel.querySelector('#mini-save-start')?.addEventListener('click', () => start(false));
-  panel.querySelector('#mini-save-panel')?.addEventListener('click', () => start(true));
-  panel.querySelector('#mini-run-name')?.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') start(false);
+    }
   });
   panel.querySelectorAll('.mini-category-option').forEach((button) => {
     button.addEventListener('click', (event) => {
@@ -231,10 +197,28 @@ export function bind(panel, ctx) {
       });
     });
   });
-  panel.querySelector('#mini-categories-open')?.addEventListener('click', () => ctx.setView?.('mini-categories'));
-  panel.querySelector('#mini-runs-open')?.addEventListener('click', () => {
-    ctx.miniRunId = null;
-    ctx.setView?.('mini-runs');
+  panel.querySelectorAll('[data-mini-timer-action]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const action = button.dataset.miniTimerAction;
+      const id = button.dataset.miniTimerId;
+      const result = await command(ctx, action, { id });
+      if (action === 'stop' && result?.saved) {
+        ctx.toast?.(`Run saved · ${format(result.run?.elapsedMs || 0)}`, 'good');
+      }
+    });
+  });
+  panel.querySelectorAll('[data-mini-timer-panel]').forEach((input) => {
+    input.addEventListener('change', () => {
+      command(ctx, 'show-panel', { id: input.dataset.miniTimerPanel, value: input.checked });
+    });
+  });
+  panel.querySelectorAll('[data-mini-timer-remove]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const result = await command(ctx, 'remove-timer', { id: button.dataset.miniTimerRemove });
+      if (result?.ok) {
+        ctx.toast?.(result.saved ? 'Timer removed · run saved' : 'Timer removed', result.saved ? 'good' : undefined);
+      }
+    });
   });
 }
 
@@ -401,7 +385,7 @@ export function renderRuns(ctx) {
                   </button>`
                 )
                 .join('')
-            : '<p class="muted small">No saved timers yet. Start a new timer from Stopwatch and save it.</p>'
+            : '<p class="muted small">No saved timers yet. Stop a timer and the run will be saved here automatically.</p>'
         }
       </div>
     </section>

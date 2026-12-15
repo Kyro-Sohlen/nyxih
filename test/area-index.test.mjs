@@ -8,7 +8,6 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { classifyAreaId } = require('../src/main/game/area-index.js');
 const { CampaignTracker } = require('../src/main/game/campaign-tracker.js');
-const { isConfirmedMapArea, canAutoStartMapRun } = require('../src/main/game/map-run.js');
 const POE2_CAMPAIGN = require('../data/poe2-campaign.json');
 const POE1_CAMPAIGN = require('../data/poe1-campaign.json');
 
@@ -119,41 +118,4 @@ test('PoE1 tracker uses area-ID act to resolve repeated campaign names and hideo
   assert.equal(state.zone.isHideout, true);
   assert.equal(state.hasInfo, true);
   assert.equal(state.isMap, false);
-});
-
-test('map auto-start requires a positively identified map area and never uses the unknown fallback', () => {
-  const base = {
-    ok: true,
-    primed: true,
-    areaId: 'MapVaalFoundry',
-    areaClass: 'map',
-    isMap: true
-  };
-  const mini = { timerOn: true, mapTimerAutoStart: true, status: 'idle' };
-  assert.equal(isConfirmedMapArea(base, true), true);
-  assert.equal(canAutoStartMapRun({ campaignState: base, gameRunning: true, miniState: mini }), true);
-
-  // Unknown/new map ID: hint fallback may mark isMap, but class/id is not
-  // positively known, so Stopwatch must not auto-start.
-  const unknown = { ...base, areaId: 'MapNewLeagueArea', areaClass: null };
-  assert.equal(isConfirmedMapArea(unknown, true), false);
-  assert.equal(canAutoStartMapRun({ campaignState: unknown, gameRunning: true, miniState: mini }), false);
-
-  assert.equal(canAutoStartMapRun({ campaignState: base, gameRunning: false, miniState: mini }), false);
-  assert.equal(
-    canAutoStartMapRun({ campaignState: base, gameRunning: true, miniState: { ...mini, timerOn: false } }),
-    false
-  );
-  assert.equal(
-    canAutoStartMapRun({ campaignState: base, gameRunning: true, miniState: { ...mini, mapTimerAutoStart: false } }),
-    false
-  );
-  assert.equal(
-    canAutoStartMapRun({ campaignState: base, gameRunning: true, miniState: { ...mini, status: 'running' } }),
-    false
-  );
-  assert.equal(
-    canAutoStartMapRun({ campaignState: base, gameRunning: true, miniState: mini, mapTimerRun: true }),
-    false
-  );
 });

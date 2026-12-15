@@ -144,6 +144,13 @@ is two independent features:
   run; leaving the map saves the auto-started run; a manually started timer is
   never replaced. See `src/main/game/map-run.js` and
   `test/area-index.test.mjs`.
+
+> **Superseded in 0.102.0:** map auto-start and `src/main/game/map-run.js` were
+> removed. Map entry is not reliably detectable for every map in both games
+> from Client.txt (new/unknown IDs, side/boss areas, name collisions and
+> map-to-map transitions), so Stopwatch timers are manual only. Area-ID
+> classification remains for guide/Helper display. The Stopwatch was also
+> rebuilt around Create + persistent timer cards (see CHANGELOG 0.102.0).
 - **PoE2 guide corrections:** [POE2-ACT4-5-RESEARCH.md](POE2-ACT4-5-RESEARCH.md)
   and [POE2-PATCH-2026-12-14.md](POE2-PATCH-2026-12-14.md) drive the Act 4–6
   rewrite in `data/poe2-campaign.json` (`1.0-guide-nyxih-4`, 106 zones incl.

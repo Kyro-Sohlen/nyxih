@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.101.0",
+  "latestAppVersion": "0.102.0",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.101.0 — compact Live Search popup at the top of the screen: latest 3 listings (item, price, Open in trade), sound and pop-up toggles, draggable and remembered. Live keeps running when Trade Search is hidden. Includes 0.100.0's Live Search for PoE 1 and the new PoE 2 trade site.",
+  "notes": "Nyxih 0.102.0 — new centered NYXIH banner, rebuilt Stopwatch (Create, persistent timer cards with Play/Pause/Stop, Show in panel, autosaved unlimited runs) and map auto-start removed because map entry is not reliably detectable. Includes the compact Live Search popup and PoE 1 / new PoE 2 live search.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.101.0-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.101.0-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.102.0-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.102.0-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",
