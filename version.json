@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.2",
+  "latestAppVersion": "0.103.3",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.2 — roll-source search audit: desecrated, crafted, fractured, essence and sanctified rolls now search the normal explicit stat (desecrated Life no longer uses IMPLICIT); runes, soul cores and augments search Rune; true implicits and enchantments stay separate. Includes 0.103.1's Hunter's fix and 0.103.0's Trade Search feedback.",
+  "notes": "Nyxih 0.103.3 — +level to gems/skills now searches exactly (+3 stays +3, never lowered to +2), and Services gets a full preview menu/window: listing board, post form, incoming request popup with separate Accept/Invite, completion and review prompt. Services is a sample-data preview for now; backend wiring/deploy is next.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.2-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.2-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.3-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.3-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

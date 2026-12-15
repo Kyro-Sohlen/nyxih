@@ -155,7 +155,7 @@ function attachSurfaceControls(host, name, body) {
   const handle =
     name === 'regex'
       ? body
-      : body.querySelector('.popup-head, .note-head, .tasks-head, .timer-head, .topbar, .palette-title, .search-top, .market-top, .rb-top');
+      : body.querySelector('.popup-head, .note-head, .tasks-head, .timer-head, .topbar, .palette-title, .search-top, .market-top, .services-top, .rb-top');
 
   function beginMove(event) {
     if (event.button !== 0) return;

@@ -74,6 +74,7 @@ const {
   createSearchWindow,
   createLivePopupWindow,
   createMarketWindow,
+  createServicesWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
   createCompareWindow,
@@ -163,6 +164,7 @@ let livePopupRecent = [];
 let livePopupDrag = null;
 let livePopupShowPending = false;
 let marketWindow = null;
+let servicesWindow = null;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
 let compareWindow = null;
@@ -292,7 +294,7 @@ function applyNativeThemeBackgrounds() {
   const theme = settingsStore.get().ui?.theme || 'blue';
   const background = NATIVE_THEME_BACKGROUNDS[theme] || NATIVE_THEME_BACKGROUNDS.blue;
   const windows = [
-    companionWindow, searchWindow, marketWindow, marketFavoritesWindow,
+    companionWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, noteWindow, priceWindow,
     regexPaletteWindow, timerWindow
   ];
@@ -359,7 +361,7 @@ function snapshot() {
 function liveWindows() {
   return [
     companionWindow, iconWindow, guideToggleWindow, priceWindow, tasksWindow, timerWindow,
-    noteWindow, searchWindow, marketWindow, marketFavoritesWindow,
+    noteWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, regexPaletteWindow
   ].filter((win) => win && !win.isDestroyed());
 }
@@ -635,7 +637,7 @@ function presentCompanion() {
 
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
-    searchWindow, compareWindow, guideToggleWindow, marketWindow, marketFavoritesWindow,
+    searchWindow, compareWindow, guideToggleWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
@@ -643,7 +645,7 @@ function overlayVisible() {
 
 function nyxihPanelsOpen() {
   return [companionWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, searchWindow,
-    compareWindow, marketWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
+    compareWindow, marketWindow, servicesWindow, marketFavoritesWindow, regexBuilderWindow, tasksWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
 }
@@ -788,7 +790,7 @@ function nyxihWindowFocused() {
   return (
     overlay.isInteractive() ||
     overlay.isOverlayFocused() ||
-    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, regexBuilderWindow].some(
+    [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow, compareWindow, marketWindow, servicesWindow, regexBuilderWindow].some(
       (win) => win && !win.isDestroyed() && win.isFocused()
     )
   );
@@ -2336,6 +2338,32 @@ async function openMarketWindow() {
   overlay.armActivationClick();
 }
 
+async function openServicesWindow(payload = {}) {
+  if (!servicesWindow || servicesWindow.isDestroyed()) {
+    servicesWindow = createServicesWindow({
+      preloadPath: PRELOAD,
+      settings: settingsStore.get(),
+      onBoundsChange: (bounds) => settingsStore.update({ servicesWindow: bounds })
+    });
+    servicesWindow.on('closed', () => {
+      servicesWindow = null;
+    });
+  }
+  await showNativeGameWindow(servicesWindow);
+  sendWhenReady(servicesWindow, 'nyxih:services:open', payload || {});
+  overlay.armActivationClick();
+}
+
+function closeServicesWindow() {
+  if (!servicesWindow || servicesWindow.isDestroyed()) return;
+  servicesWindow.hide();
+  overlay.releaseHostFocus();
+  if (gameRunning) {
+    void returnFocusToGame();
+  }
+  syncLensVisibility();
+}
+
 function closeMarketWindow() {
   if (!marketWindow || marketWindow.isDestroyed()) return;
   marketWindow.hide();
@@ -3130,6 +3158,7 @@ async function start() {
       insideWindow(compareWindow, 2) ||
       insideWindow(searchWindow, 2) ||
       insideWindow(marketWindow, 2) ||
+      insideWindow(servicesWindow, 2) ||
       insideWindow(regexBuilderWindow, 2) ||
       insideWindow(iconWindow, 2);
     if (insideNyxih) {
@@ -3398,6 +3427,8 @@ async function start() {
       range: payload.range || '12h'
     }),
     openMarket: () => openMarketWindow(),
+    openServices: (payload) => openServicesWindow(payload || {}),
+    closeServices: () => closeServicesWindow(),
     openMarketFavorites: () => openMarketFavorites(),
     closeMarket: () => closeMarketWindow(),
     closeMarketFavorites: () => closeMarketFavorites(),
@@ -3686,7 +3717,13 @@ async function start() {
         profile: settingsStore.get().gameProfile,
         manualProfile: manualProfileGame || null
       });
-      updateTray(status, { onOpen: showCompanion, onExit: () => quitNyxih('tray') });
+      updateTray(status, {
+        onOpen: showCompanion,
+        onExit: () => quitNyxih('tray'),
+        onServices: () => {
+          void openServicesWindow();
+        }
+      });
 
       if (gameRunning && !gameFocused) {
         scheduleGameBlurHide();
@@ -3721,6 +3758,9 @@ async function start() {
     createTray({
       onOpen: showCompanion,
       onExit: () => quitNyxih('tray'),
+      onServices: () => {
+        void openServicesWindow();
+      },
       getStatus: () => ({ running: gameRunning, focused: gameFocused })
     });
   }
@@ -3763,6 +3803,18 @@ async function runSmoke() {
   let searchCardOk = false;
   let searchHoverOk = false;
   let searchFeedbackOk = false;
+  let servicesLogoOk = false;
+  let servicesBoardOk = false;
+  let servicesIncomingOk = false;
+  let servicesActionsOk = false;
+  let servicesReviewOk = false;
+  let servicesPostOk = false;
+  let servicesMenuOk = false;
+  let servicesReviewSubmitOk = false;
+  let servicesPostPublishOk = false;
+  let servicesReportOk = false;
+  let servicesRequestModalOk = false;
+  let servicesMenuOpenOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4365,6 +4417,138 @@ async function runSmoke() {
     closeMarketWindow();
     await wait(350);
 
+    await openServicesWindow({ tab: 'board' });
+    await wait(1000);
+    servicesLogoOk = await servicesWindow.webContents.executeJavaScript(
+      "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
+    );
+    servicesBoardOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const cards = document.querySelectorAll('.svc-card').length;
+      const tabs = document.querySelectorAll('.services-tab').length;
+      const cats = document.querySelectorAll('.services-cat-row').length;
+      const preview = document.querySelector('.services-preview-strip')?.textContent.includes('Preview mode');
+      const sample = [...document.querySelectorAll('.svc-card')].some((card) => card.textContent.includes('The Arbiter'));
+      return cards >= 4 && tabs === 4 && cats >= 4 && preview && sample;
+    })()`);
+    await capture(servicesWindow, 'services-board');
+
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-icon-btn[data-action=\"open-incoming\"]')?.click()");
+    await wait(400);
+    servicesIncomingOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal-incoming');
+      if (!modal) return false;
+      return modal.textContent.includes('NX-7K3F2A') && modal.textContent.includes('Accept') && modal.textContent.includes('Invite') && modal.textContent.includes('One action per click');
+    })()`);
+    await capture(servicesWindow, 'services-incoming');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"accept\"]')?.click()");
+    await wait(250);
+    const inviteReady = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const invite = document.querySelector('.svc-modal-incoming [data-action="invite"]');
+      return !!invite && !invite.disabled;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"invite\"]')?.click()");
+    await wait(250);
+    const invited = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal-incoming');
+      return !!modal && modal.textContent.includes('Invited') && modal.textContent.includes('Mark done');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"close-modal\"]')?.click()");
+    await wait(250);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"requests\"]')?.click()");
+    await wait(350);
+    const requestsReady = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return document.querySelectorAll('.svc-req-card').length >= 2 && !!document.querySelector('[data-action="buyer-complete"]');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"buyer-complete\"]')?.click()");
+    await wait(350);
+    servicesReviewOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const review = document.querySelector('.svc-review');
+      return !!review && review.textContent.includes('How was your service with CraftyMira') && !!document.querySelector('[data-action="review-submit"]');
+    })()`);
+    await capture(servicesWindow, 'services-requests');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"review-up\"]')?.click()");
+    await wait(180);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"review-submit\"]')?.click()");
+    await wait(320);
+    servicesReviewSubmitOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const done = document.querySelector('.svc-review-done');
+      return !!done && done.textContent.includes('Good') && document.querySelector('.svc-review')?.textContent.includes('Review posted');
+    })()`);
+    servicesActionsOk = Boolean(inviteReady && invited && requestsReady);
+
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
+    await wait(350);
+    servicesPostOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !!document.getElementById('post-title') && document.querySelectorAll('.svc-type-card').length === 3 && !!document.querySelector('.svc-preview-pane .svc-card');
+    })()`);
+    await capture(servicesWindow, 'services-post');
+    const setServiceField = async (id, value) => {
+      await servicesWindow.webContents.executeJavaScript(`(() => {
+        const el = document.getElementById(${JSON.stringify(id)});
+        if (!el) return false;
+        el.value = ${JSON.stringify(value)};
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        return true;
+      })()`);
+      await wait(90);
+    };
+    await setServiceField('post-title', 'Uber Maven carry — loot yours');
+    await setServiceField('post-description', 'Fast boss carry for the preview publish flow.');
+    await setServiceField('post-target', 'The Maven');
+    await setServiceField('post-priceAmount', '2');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"publish-listing\"]')?.click()");
+    await wait(450);
+    servicesPostPublishOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return document.querySelector('.services-tab.is-active')?.dataset.tab === 'my' &&
+        document.querySelector('.svc-my-list')?.textContent.includes('Uber Maven carry');
+    })()`);
+    await capture(servicesWindow, 'services-my-listings');
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"board\"]')?.click()");
+    await wait(320);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-report-btn')?.click()");
+    await wait(280);
+    servicesReportOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal');
+      return !!modal && modal.textContent.includes('Report listing') && !!modal.querySelector('[data-action="submit-report"]');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
+    await wait(220);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-rating-btn')?.click()");
+    await wait(280);
+    const servicesReviewsModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal');
+      return !!modal && modal.textContent.includes('Seller reviews') && modal.textContent.includes('completed Nyxih requests');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
+    await wait(220);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-card [data-action=\"request\"]:not([disabled])')?.click()");
+    await wait(300);
+    servicesRequestModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const modal = document.querySelector('.svc-modal');
+      return !!modal && modal.textContent.includes('Request service') && modal.textContent.includes('Nyxih request #');
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
+    await wait(220);
+    servicesActionsOk = Boolean(servicesActionsOk && servicesReviewsModalOk);
+    closeServicesWindow();
+    await wait(300);
+
+    if (companionWindow && !companionWindow.isDestroyed()) {
+      await companionWindow.webContents.executeJavaScript("document.querySelector('.rail-btn[data-view=\"services\"]')?.click()");
+      await wait(450);
+      servicesMenuOk = await companionWindow.webContents.executeJavaScript(`(() => {
+        return !!document.getElementById('services-open-board') && document.querySelectorAll('.services-menu-card').length >= 3 && !!document.querySelector('.services-preview-chip');
+      })()`);
+      await capture(companionWindow, 'services-menu');
+      await companionWindow.webContents.executeJavaScript("document.getElementById('services-open-board')?.click()");
+      await wait(650);
+      servicesMenuOpenOk = Boolean(servicesWindow && !servicesWindow.isDestroyed() && servicesWindow.isVisible());
+      closeServicesWindow();
+      await wait(250);
+      await companionWindow.webContents.executeJavaScript("document.querySelector('.rail-btn[data-view=\"mini\"]')?.click()");
+      await wait(350);
+    }
+
     await openRegexBuilderWindow();
     await wait(900);
     const regexLogoOk = await regexBuilderWindow.webContents.executeJavaScript(
@@ -4411,6 +4595,18 @@ async function runSmoke() {
       searchCardOk,
       searchHoverOk,
       searchFeedbackOk,
+      servicesLogoOk,
+      servicesBoardOk,
+      servicesIncomingOk,
+      servicesActionsOk,
+      servicesReviewOk,
+      servicesPostOk,
+      servicesMenuOk,
+      servicesReviewSubmitOk,
+      servicesPostPublishOk,
+      servicesReportOk,
+      servicesRequestModalOk,
+      servicesMenuOpenOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -4445,6 +4641,18 @@ async function runSmoke() {
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
+    if (!servicesLogoOk) throw new Error('Services brand logo did not load');
+    if (!servicesBoardOk) throw new Error('Services board did not render sample listings and navigation');
+    if (!servicesIncomingOk) throw new Error('Services incoming request popup did not render');
+    if (!servicesActionsOk) throw new Error('Services Accept / Invite or requests desk did not behave');
+    if (!servicesReviewOk) throw new Error('Services buyer completion did not unlock the review prompt');
+    if (!servicesReviewSubmitOk) throw new Error('Services review did not submit');
+    if (!servicesPostOk) throw new Error('Services post form and live preview did not render');
+    if (!servicesPostPublishOk) throw new Error('Services post did not publish into My listings');
+    if (!servicesReportOk) throw new Error('Services report modal did not open');
+    if (!servicesRequestModalOk) throw new Error('Services request modal did not render');
+    if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
+    if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
     if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');

@@ -95,6 +95,11 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   resistance roll (including a single implicit); chaos stays separate.
 - **Exact base only** checkbox and a grey, clickable base implicit row pin or
   unpin the base together with the selected mods.
+- **Exact +level rolls:** any modifier that grants `+# to Level of …`, socketed
+  gem levels, granted/triggered/support skill levels is searched at its exact
+  printed value (`+3` searches exactly `+3`, never lowered to `+2`). The min/max
+  fields are read-only for those rows, and widening, unique fallbacks and
+  overrides keep them exact ([details](level-roll-exactness.md)).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and
@@ -110,7 +115,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   - item level and listing age
   - load-more listings
   - listing detail with modifiers
-  - **Open in Trade** (in-app Trade Search) and **Open in browser**
+- **Open in Trade** (in-app Trade Search) and **Open in browser**
 - **Corrupted search rule:**
   - corrupted item → corrupted listings
   - uncorrupted item → Any
@@ -126,6 +131,17 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   - price the assembled item
 
 ---
+
+## Services
+
+- **Services menu and preview window (0.103.3):** open from the Companion rail
+  or tray. Includes a listing board with presence (Available / AFK / Offline),
+  the fixed category tree (Carries: Boss, Trial, Leveling, Map, Challenges,
+  Other; Crafting services; Bulk exchange), structured post form with live card
+  preview, request desk (incoming popup with separate Accept / Invite / Decline
+  / Copy, outgoing confirmation and review prompt), My listings, reviews,
+  reports and safety rules. Preview uses sample data only — no backend, game
+  input or payments. See [docs/SERVICES-UI.md](SERVICES-UI.md).
 
 ## 2. Windows and interaction
 

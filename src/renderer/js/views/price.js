@@ -534,8 +534,10 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       : Boolean(filter.enabled);
     const pendingMin = ctx.mins && Number.isFinite(ctx.mins[filter.id]) ? ctx.mins[filter.id] : null;
     const pendingMax = ctx.maxs && Number.isFinite(ctx.maxs[filter.id]) ? ctx.maxs[filter.id] : null;
-    const minValue = pendingMin === null ? filter.min : pendingMin;
-    const maxValue = pendingMax === null ? filter.max : pendingMax;
+    // Exact +level rolls are read-only: +3 must never search as +2.
+    const exact = Boolean(filter.exact);
+    const minValue = exact ? filter.min : pendingMin === null ? filter.min : pendingMin;
+    const maxValue = exact ? filter.max : pendingMax === null ? filter.max : pendingMax;
 
     // Presence filters (mercenary skills/supports, "Cannot be Frozen") have no
     // value to set — showing min/max boxes full of zeros is noise.
@@ -621,13 +623,13 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
           : ''
         : `<span class="stat-range-fields ${filter.minOnly ? 'is-single' : ''}">
              <input class="stat-number ${outsideBand ? 'is-custom' : ''}" type="number" step="${filter.step || 1}" value="${value}"
-               data-min="${esc(filter.id)}" placeholder="min" ${enabled ? '' : 'disabled'}
-               title="${outsideBand ? 'Outside this affix tier — the search still uses this value' : 'Minimum accepted value'}" />
+               data-min="${esc(filter.id)}" placeholder="min" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''}
+               title="${exact ? `Exact +level roll — search stays at ${esc(String(value))}; never lowered` : outsideBand ? 'Outside this affix tier — the search still uses this value' : 'Minimum accepted value'}" />
              ${
                filter.minOnly
                  ? ''
                  : `<input class="stat-number" type="number" step="${filter.step || 1}" value="${Number.isFinite(maxValue) ? maxValue : ''}"
-               data-max="${esc(filter.id)}" placeholder="MAX" ${enabled ? '' : 'disabled'} title="Maximum accepted value (leave empty for unlimited)" />`
+               data-max="${esc(filter.id)}" placeholder="MAX" ${enabled ? '' : 'disabled'} ${exact ? 'readonly aria-readonly="true"' : ''} title="${exact ? `Exact +level roll — matches ${esc(String(maxValue))} only` : 'Maximum accepted value (leave empty for unlimited)'}" />`
              }
            </span>`
       : '';
@@ -1472,6 +1474,7 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-max]').forEach((input) => {
     input.addEventListener('change', () => {
+      if (input.readOnly) return;
       const raw = input.value.trim();
       if (!ctx.setMax) return;
       ctx.setMax(input.dataset.max, raw === '' ? NaN : Number(raw));
@@ -1480,6 +1483,7 @@ export function bind(panel, ctx) {
 
   panel.querySelectorAll('[data-min]').forEach((input) => {
     input.addEventListener('change', () => {
+      if (input.readOnly) return;
       const value = Number(input.value);
       if (Number.isFinite(value) && ctx.setMin) ctx.setMin(input.dataset.min, value);
     });

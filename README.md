@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -61,7 +61,25 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.2
+## Status: 0.103.3
+
+- **Exact +level rolls (0.103.3).** Any modifier that grants levels to gems or
+  skills is now searched at its exact printed value: `+3 to Level of all Melee
+  Skills` searches exactly min 3 / max 3 (never lowered to 2). Min/max fields are
+  read-only for those rows, and widening, unique fallbacks, complexity
+  reduction and overrides keep them exact. Covers `+# to Level of …`, socketed
+  gem levels, granted/triggered/support skill levels for PoE 1 and PoE 2.
+  See [docs/level-roll-exactness.md](docs/level-roll-exactness.md).
+
+- **Services menu + preview window (0.103.3).** The Companion rail and tray now
+  open a Services menu and full preview window: Board (Available/AFK/Offline
+  presence, categories, search, sample sellers), Post a service (structured
+  form + live card preview), Requests (incoming popup with separate
+  Accept/Invite/Decline/Copy, buyer confirmation and review prompt), My
+  listings, reviews, reports and safety rules. It is a clearly marked
+  sample-data preview; the local backend is built, cloud wiring/deploy is next.
+  See [docs/SERVICES-UI.md](docs/SERVICES-UI.md) and the screenshots in
+  [Documentation/media](Documentation/media/services-board.png).
 
 - **Roll-source search audit (0.103.2).** A normal roll now searches the normal
   explicit stat no matter how it was made: natural roll, crafted, fractured,
@@ -336,7 +354,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

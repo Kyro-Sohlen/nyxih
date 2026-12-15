@@ -1107,19 +1107,26 @@ function toggleSkillFilter() {
   void runCheck({ exactSelection: true });
 }
 
+function isExactPriceFilter(id) {
+  return Boolean((ctx.trade?.filters || []).find((filter) => filter.id === id)?.exact);
+}
+
 function setMin(id, value) {
+  if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
   markDirty();
 }
 
 function setMinLive(id, value) {
+  if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
   ctx.dirty = true;
 }
 
 function setMax(id, value) {
+  if (isExactPriceFilter(id)) return;
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];
@@ -1128,6 +1135,7 @@ function setMax(id, value) {
 }
 
 function setMaxLive(id, value) {
+  if (isExactPriceFilter(id)) return;
   const next = { ...ctx.maxs };
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];

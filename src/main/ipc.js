@@ -226,6 +226,12 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
   ipcMain.handle('nyxih:market:close', () => { ctx.closeMarket?.(); return true; });
   ipcMain.handle('nyxih:market:favorites-close', () => { ctx.closeMarketFavorites?.(); return true; });
+  ipcMain.handle('nyxih:services:open', (_event, payload) => { ctx.openServices?.(payload || {}); return true; });
+  ipcMain.handle('nyxih:services:close', () => { ctx.closeServices?.(); return true; });
+  ipcMain.handle('nyxih:services:copy', (_event, text) => {
+    clipboard.writeText(String(text || '').slice(0, 2000));
+    return true;
+  });
   ipcMain.handle('nyxih:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:trader:open', () => {

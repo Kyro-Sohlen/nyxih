@@ -1804,6 +1804,7 @@ function groupFilters(resolutions, stats, { pseudo: usePseudoGrouping = true, fi
             max: group.bands.reduce((sum, band) => sum + band.max, 0)
           }
         : null;
+    group.exactRoll = isExactLevelRollText(group.text);
     if (group.pseudo) group.display = withValue(group.text, group.roll);
   }
   return list;
@@ -1837,7 +1838,36 @@ function uniqueDefaultMin(roll, bounds, { corrupted = false } = {}) {
   return Math.min(bounds.max, Math.max(bounds.min, candidate));
 }
 
+/**
+ * +Level to gems/skills is binary in the market: +2 and +3 are different
+ * products, so those rolls are never softened by the usual 90% margin or by
+ * widening. Only match stats where the level itself is the roll (#): fixed
+ * "chance to Trigger Level 20 …" text or non-skill level stats do not qualify.
+ */
+function isExactLevelRollText(text) {
+  const value = String(text || '');
+  if (!value) return false;
+  if (/\bbelow level\s+#/i.test(value) || /\bJobs for Heists\b/i.test(value)) return false;
+  return (
+    /(?:\+\s*)?#\s+to Level\b/i.test(value) ||
+    /\bLevel\s+#/i.test(value) ||
+    /\bto Level of\b/i.test(value)
+  );
+}
+
+function exactLevelRoll(group) {
+  if (!group) return null;
+  const matches = group.exactRoll === true || isExactLevelRollText(group.text || '');
+  if (!matches) return null;
+  if (!Number.isFinite(group.roll) || group.roll === 0) return null;
+  return Math.round(group.roll);
+}
+
 function groupMin(group, item, mins, margin, rangeMin) {
+  // Exact +level rolls ignore margins, tier floors, widening and user input:
+  // +3 must search as +3, never +2.
+  const exact = exactLevelRoll(group);
+  if (exact !== null) return exact;
   const override = mins && mins[group.id];
   if (Number.isFinite(override)) {
     // A negative unique roll cannot be "at least 0". An empty number input
@@ -1875,11 +1905,26 @@ function groupMin(group, item, mins, margin, rangeMin) {
  * least significant mods → base/category market.
  */
 function widenSteps(item, active) {
+  const exact = active.filter((group) => exactLevelRoll(group) !== null);
+  const others = active.filter((group) => exactLevelRoll(group) === null);
+  const keep = (count) => {
+    const ids = new Set(others.slice(0, count).map((group) => group.id));
+    return active.filter((group) => exactLevelRoll(group) !== null || ids.has(group.id));
+  };
   const ranged = active.some((group) => group.bounds);
   const steps = [{ margin: 0.9, mods: active, rangeMin: false }];
 
   if (ranged) {
     steps.push({ margin: 0.9, mods: active, rangeMin: true });
+    if (exact.length) {
+      // +Level rolls stay in every step; only other mods may be dropped.
+      if (others.length) {
+        if (others.length > 2) steps.push({ margin: 0.9, mods: keep(others.length - 1), rangeMin: true });
+        if (others.length > 3) steps.push({ margin: 0.9, mods: keep(others.length - 2), rangeMin: true });
+        steps.push({ margin: 0.9, mods: keep(0), rangeMin: true });
+      }
+      return steps;
+    }
     if (active.length > 2) steps.push({ margin: 0.9, mods: active.slice(0, -1), rangeMin: true });
     if (active.length > 3) steps.push({ margin: 0.9, mods: active.slice(0, -2), rangeMin: true });
     steps.push({ margin: 0.9, mods: [], rangeMin: true, baseOnly: true });
@@ -1888,9 +1933,34 @@ function widenSteps(item, active) {
 
   if (item.rarity !== 'unique' && active.length) {
     steps.push({ margin: 0.7, mods: active, rangeMin: false });
+    if (exact.length) {
+      if (others.length) {
+        if (others.length > 1) steps.push({ margin: 0.7, mods: keep(others.length - 1), rangeMin: false });
+        if (others.length > 2) steps.push({ margin: 0.7, mods: keep(others.length - 2), rangeMin: false });
+        steps.push({ margin: 0.7, mods: keep(0), rangeMin: false });
+      }
+      return steps;
+    }
     if (active.length > 2) steps.push({ margin: 0.7, mods: active.slice(0, -1), rangeMin: false });
   }
   return steps;
+}
+
+/**
+ * Drop search specs for GGG's "too complex" fallback while keeping exact
+ * +level specs in the query. Returns null when nothing more can be dropped.
+ */
+function shrinkSpecsForComplexity(specs) {
+  const list = Array.isArray(specs) ? specs : [];
+  const exact = list.filter((spec) => spec.exact === true);
+  const rest = list.filter((spec) => spec.exact !== true);
+  if (!rest.length) return null;
+  let keepCount = Math.max(1, Math.ceil(rest.length / 2));
+  if (exact.length && rest.length === 1) keepCount = 0;
+  if (exact.length && keepCount >= rest.length) keepCount = rest.length - 1;
+  if (keepCount >= rest.length) return null;
+  const kept = new Set([...exact, ...rest.slice(0, keepCount)]);
+  return list.filter((spec) => kept.has(spec));
 }
 
 /**
@@ -1903,6 +1973,7 @@ function widenSteps(item, active) {
  */
 function uniqueRelaxationGroups(groups) {
   const isPresence = (group) => Boolean(group.presence) || (!group.roll && !group.bounds);
+  const exact = groups.filter((group) => exactLevelRoll(group) !== null);
   const presence = groups.filter(isPresence);
   const numeric = groups.filter((group) => !isPresence(group));
   if (!numeric.length) return [];
@@ -1911,7 +1982,8 @@ function uniqueRelaxationGroups(groups) {
   const candidates = [];
   const seen = new Set();
   const add = (list) => {
-    const ids = new Set(list.map((group) => group.id));
+    // Exact +level rolls are never dropped or relaxed to presence-only.
+    const ids = new Set([...list, ...exact].map((group) => group.id));
     // Preserve the item's original reading order in the query.
     const ordered = groups.filter((group) => ids.has(group.id));
     const key = ordered.map((group) => group.id).join(',');
@@ -3762,13 +3834,26 @@ async function priceCheck({
   const propertyRows = propertyFilterRows(item, { enabledIds, mins, maxs, ocr: fromOcr, game });
   const groupSpecsFor = (groups, { margin = attempt.margin, rangeMin = attempt.rangeMin } = {}) =>
     groups.map((group) => {
-      const min = groupMin(group, item, mins, margin, rangeMin);
-      const max = Number.isFinite(maxs[group.id]) ? Math.round(maxs[group.id]) : null;
+      const exact = exactLevelRoll(group);
+      const min = exact !== null ? exact : groupMin(group, item, mins, margin, rangeMin);
+      const max =
+        exact !== null
+          ? exact
+          : Number.isFinite(maxs[group.id])
+            ? Math.round(maxs[group.id])
+            : null;
       // Timeless jewels are identified by their seed; a range would mix outcomes.
       if (/^explicit\.pseudo_timeless_jewel_/.test(group.id)) {
-        return { id: group.id, min: group.roll, max: group.roll };
+        return { id: group.id, min: group.roll, max: group.roll, exact: true };
       }
-      return { id: group.id, min, max, negated: Boolean(group.negated), orIds: group.orIds || null };
+      return {
+        id: group.id,
+        min,
+        max,
+        negated: Boolean(group.negated),
+        orIds: group.orIds || null,
+        ...(exact !== null ? { exact: true } : {})
+      };
     });
   const specs = [
     ...(Number.isFinite(mins['misc.ilvl'])
@@ -3815,17 +3900,28 @@ async function priceCheck({
   };
   const uniqueFallbackCandidates = () => {
     const all = attempt.mods || [];
+    const exactGroups = all.filter((group) => exactLevelRoll(group) !== null);
+    const keepExact = (groups) => {
+      if (!exactGroups.length) return groups;
+      const ids = new Set([...groups, ...exactGroups].map((group) => group.id));
+      return all.filter((group) => ids.has(group.id));
+    };
     const seen = new Set();
     const out = [];
     const add = (groups, withBase = true, { presence = false } = {}) => {
+      groups = keepExact(groups);
       const modSpecs = presence
-        ? groups.map((group) => ({
-            id: group.id,
-            min: null,
-            max: null,
-            negated: Boolean(group.negated),
-            orIds: group.orIds || null
-          }))
+        ? groups.map((group) => {
+            const exact = exactLevelRoll(group);
+            return {
+              id: group.id,
+              min: exact,
+              max: exact,
+              negated: Boolean(group.negated),
+              orIds: group.orIds || null,
+              ...(exact !== null ? { exact: true } : {})
+            };
+          })
         : groupSpecsFor(groups, { margin: 0.9, rangeMin: true });
       const alt = [
         ...(withBase ? baseSpecs : []),
@@ -3870,6 +3966,7 @@ async function priceCheck({
     ...propertyRows,
     ...grouped.map((group) => {
       const roll = group.roll;
+      const exactRoll = exactLevelRoll(group);
       // OCR text has no affix ranges, so the UI would show a bare number box. Give
       // OCR-derived filters a visual band around the printed roll; the typed minimum
       // still controls the search.
@@ -3915,7 +4012,13 @@ async function priceCheck({
             ? Math.round(mins[group.id])
             : group.roll
           : groupMin(group, item, mins, attempt.margin, attempt.rangeMin),
-        max: Number.isFinite(maxs[group.id]) ? Math.round(maxs[group.id]) : null,
+        max:
+          exactRoll !== null
+            ? exactRoll
+            : Number.isFinite(maxs[group.id])
+              ? Math.round(maxs[group.id])
+              : null,
+        exact: exactRoll !== null,
         bounds
       };
     })
@@ -4031,8 +4134,10 @@ async function priceCheck({
     }
     if (/too complex|complexity/i.test(error.message || '')) {
       let reduced = appliedSpecs.slice();
-      while (!search && reduced.length > 1) {
-        reduced = reduced.slice(0, Math.max(1, Math.ceil(reduced.length / 2)));
+      while (!search) {
+        const next = shrinkSpecsForComplexity(reduced);
+        if (!next) break;
+        reduced = next;
         try {
           search = await runSearch(
             item,
@@ -4467,6 +4572,9 @@ module.exports = {
   probeScopes,
   groupFilters,
   groupMin,
+  isExactLevelRollText,
+  exactLevelRoll,
+  shrinkSpecsForComplexity,
   mercenaryMods,
   defaultEnabledIds,
   defaultRuneAllowed,

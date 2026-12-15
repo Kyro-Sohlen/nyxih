@@ -1,8 +1,10 @@
 # Nyxih Services — design draft
 
 **Status:** design draft (2026-12-15). Phase 0 local backend is scaffolded,
-tested and committed under [`services/`](../services/README.md); Nyxih UI/game
-integration and Cloudflare deployment are not built yet.
+tested and committed under [`services/`](../services/README.md); the Services
+menu and full preview window are implemented in Nyxih as a sample-data preview
+(see [`SERVICES-UI.md`](SERVICES-UI.md)). Live backend wiring, game integration
+and Cloudflare deployment are not built yet.
 
 Presence-aware listing board for in-game services: boss carries, trials, group
 runs, and bulk exchanges. Nyxih is a **listing board only** — no payments,
@@ -502,7 +504,7 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 ## 11. Phases and open decisions
 
-### Phase 0 — backend scaffolded; UI next
+### Phase 0 — backend scaffolded; preview UI built
 
 - **Done locally (no Cloudflare account):** D1 migration, domain validation,
   Worker-compatible API, local Node SQLite server, admin routes, and tests in
@@ -514,6 +516,14 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 - **Next:** mock Services UI in Nyxih (online/AFK/offline sellers, Available now,
   post form, incoming-request popup, Accept/Invite buttons, completion/review
   prompt) against `services/dev-server.mjs`; then game integration.
+  - **Preview UI done (0.103.3):** Companion Services menu + tray entry, full
+    Services window (Board, Post a service, Requests, My listings, incoming
+    request popup, review prompt, report/reviews/help modals) using sample data.
+    Details: [`SERVICES-UI.md`](SERVICES-UI.md). Not yet wired to
+    `services/dev-server.mjs` or any cloud backend.
+  - **Next:** main-process bridge to the local backend (link identity, token,
+    heartbeat, board/listings, requests, Client.txt watcher, one-action game
+    sends), then Cloudflare D1/Worker deployment and live two-account test.
 
 ### Phase 1 — v1 launch
 

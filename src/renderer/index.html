@@ -20,6 +20,11 @@
         <path d="M3 19h18M5 16l4-5 3 3 5-7" />
         <path d="M3 12h18" opacity=".35" />
       </symbol>
+      <symbol id="i-services" viewBox="0 0 24 24">
+        <circle cx="8" cy="8" r="3" />
+        <circle cx="16" cy="8" r="3" />
+        <path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5" />
+      </symbol>
       <symbol id="i-feed" viewBox="0 0 24 24">
         <circle cx="6" cy="7" r="1.6" />
         <circle cx="6" cy="12" r="1.6" />
@@ -122,6 +127,9 @@
           <button class="rail-btn" data-view="market" title="Market" aria-label="Market">
             <svg class="icon"><use href="#i-market" /></svg>
           </button>
+          <button class="rail-btn" data-view="services" title="Services" aria-label="Services">
+            <svg class="icon"><use href="#i-services" /></svg>
+          </button>
           <button class="rail-btn" data-view="custom-hotkeys" title="Custom hotkeys" aria-label="Custom hotkeys">
             <svg class="icon"><use href="#i-hotkey" /></svg>
           </button>
@@ -154,6 +162,7 @@
           <section class="view" data-view-panel="mini-categories" id="view-mini-categories" hidden></section>
           <section class="view" data-view-panel="mini-runs" id="view-mini-runs" hidden></section>
           <section class="view" data-view-panel="market" id="view-market" hidden></section>
+          <section class="view" data-view-panel="services" id="view-services" hidden></section>
           <section class="view" data-view-panel="custom-hotkeys" id="view-custom-hotkeys" hidden></section>
           <section class="view" data-view-panel="settings" id="view-settings" hidden></section>
         </div>

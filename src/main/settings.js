@@ -48,6 +48,7 @@ const DEFAULTS = {
   // Native trade-search window position.
   searchWindow: { x: null, y: null, width: 1400, height: 900 },
   marketWindow: { x: null, y: null, width: 1060, height: 760 },
+  servicesWindow: { x: null, y: null, width: 1180, height: 820 },
   marketFavorites: { x: null, y: null, width: 250, height: 260 },
   regexBuilder: { x: null, y: null, width: 980, height: 700 },
   compare: { x: null, y: null, width: 940, height: 760 },
@@ -283,6 +284,7 @@ function sanitize(patch) {
     miniTimer: ['x', 'y'],
     searchWindow: ['x', 'y', 'width', 'height'],
     marketWindow: ['x', 'y', 'width', 'height'],
+    servicesWindow: ['x', 'y', 'width', 'height'],
     marketFavorites: ['x', 'y', 'width', 'height'],
     compare: ['x', 'y', 'width', 'height'],
     regexBuilder: ['x', 'y', 'width', 'height'],

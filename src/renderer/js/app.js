@@ -3,6 +3,7 @@ import * as feedView from './views/feed.js';
 import * as settingsView from './views/settings.js';
 import * as customHotkeysView from './views/custom-hotkeys.js';
 import * as marketView from './views/market.js';
+import * as servicesView from './views/services.js';
 import { regexView, notesView } from './views/library.js';
 import { render as renderMini, bind as bindMini } from './views/mini.js';
 import {
@@ -24,6 +25,7 @@ const VIEWS = {
   'mini-categories': { render: renderMiniCategories, bind: bindMiniCategories },
   'mini-runs': { render: renderMiniRuns, bind: bindMiniRuns },
   market: marketView,
+  services: servicesView,
   'custom-hotkeys': customHotkeysView,
   settings: settingsView
 };
@@ -36,6 +38,7 @@ const TITLES = {
   'mini-categories': 'Timer categories',
   'mini-runs': 'Saved timers',
   market: 'Market',
+  services: 'Services',
   'custom-hotkeys': 'Custom hotkeys',
   settings: 'Settings'
 };
@@ -57,6 +60,7 @@ const panels = {
   'mini-categories': document.getElementById('view-mini-categories'),
   'mini-runs': document.getElementById('view-mini-runs'),
   market: document.getElementById('view-market'),
+  services: document.getElementById('view-services'),
   'custom-hotkeys': document.getElementById('view-custom-hotkeys'),
   settings: document.getElementById('view-settings')
 };

@@ -869,6 +869,38 @@ check(
   'normal rolls must search explicit; runes must search rune; source families must stay separated'
 );
 check(
+  'exact +level rolls stay exact through price checks and search',
+  read('src/main/trade/client.js').includes('function isExactLevelRollText') &&
+    read('src/main/trade/client.js').includes('function exactLevelRoll') &&
+    read('src/main/trade/client.js').includes('function shrinkSpecsForComplexity') &&
+    read('src/main/trade/client.js').includes('const exact = active.filter((group) => exactLevelRoll(group) !== null)') &&
+    read('src/main/trade/client.js').includes('keepExact(groups)') &&
+    read('src/renderer/js/views/price.js').includes('readonly aria-readonly="true"') &&
+    read('src/renderer/js/price-window.js').includes('function isExactPriceFilter') &&
+    read('test/level-roll-exact.test.mjs').includes('ignore margins, widening, unique softening and user overrides') &&
+    read('test/level-roll-exact.test.mjs').includes('Price Check keeps +level rolls exact in the query') &&
+    read('test/level-roll-exact.test.mjs').includes('PoE1 +level gems modifiers are also exact'),
+  'exact +level rolls must survive margins, widening, unique fallbacks, overrides and queries'
+);
+check(
+  'Services preview menu, window, requests and incoming popup are wired',
+  read('src/renderer/index.html').includes('data-view="services"') &&
+    read('src/renderer/js/views/services.js').includes('Preview incoming request') &&
+    read('src/renderer/js/app.js').includes("services: 'Services'") &&
+    read('src/main/window.js').includes('function createServicesWindow') &&
+    read('src/main/main.js').includes('async function openServicesWindow') &&
+    read('src/main/ipc.js').includes('nyxih:services:open') &&
+    read('src/preload/preload.js').includes('onServicesOpen') &&
+    read('src/main/tray.js').includes("label: 'Services'") &&
+    read('src/main/settings.js').includes('servicesWindow: {') &&
+    read('src/renderer/js/services-window.js').includes('Incoming request') &&
+    read('src/renderer/js/services-window.js').includes('One action per click') &&
+    read('src/renderer/js/services-window.js').includes('Review request') &&
+    read('src/main/main.js').includes('servicesBoardOk') &&
+    read('test/services-ui.test.mjs').includes('Services window, IPC, tray and overlay wiring are present'),
+  'Services must remain reachable from Companion/tray and keep the preview flows intact'
+);
+check(
   'game databases are selected from the running game profile, never inferred from item text',
   read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
     read('src/main/ipc.js').includes('detectItemGame') === false &&

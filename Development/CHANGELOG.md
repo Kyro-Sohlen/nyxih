@@ -1,5 +1,101 @@
 # Changelog
 
+## 0.103.3 - 2026-12-15 - exact +level search + Services preview
+
+### Exact +level to gems / skills
+
+- **User request:** the S1 `+3 to Level of all Melee Skills` row showed min 2 in
+  Price Check. +2 vs +3 is night and day for price, so any +level-to-gem/skill
+  roll must stay exact and must not be lowered by the normal 90% margin or by
+  widening.
+- **Rule (`src/main/trade/client.js`):** exact when the resolved trade stat has
+  the level itself as the `#` roll:
+  - `(?:\+\s*)?#\s+to Level\b` (e.g. `# to Level of all Melee Skills`, `+# to
+    Level of Socketed Gems`, `Gems Socketed in Red Sockets have +# to Level`);
+  - `\bLevel\s+#` (e.g. `Grants Level #`, `Grants Skill: Level #`, `Supported by
+    Level #`, `Trigger Level #`, `Uses level #`, `Cast Level #`);
+  - `\bto Level of\b` (covered above; kept for legacy texts).
+  - Explicitly **not** exact: fixed literal levels inside another roll
+    (`#% chance to Trigger Level 20 …`), `below level #` requirements, Jobs for
+    Heists, Monster/Character Level, per-Level scaling. Trade stat texts with a
+    level `#` have no other `#` (verified across both cached stat tables).
+- **Implementation:**
+  - `isExactLevelRollText` / `exactLevelRoll`; `groupFilters` sets
+    `group.exactRoll`.
+  - `groupMin` checks exact first: ignores margins, tier floors, unique
+    softening, `rangeMin` and `mins` overrides. `groupSpecsFor` and the Price
+    Check filter list set `min = max = roll` and `exact: true`.
+  - `widenSteps` keeps exact groups in every step and never emits a base-only
+    step while an exact level roll is active; other mods are dropped first.
+  - `uniqueRelaxationGroups` and `uniqueFallbackCandidates` preserve exact
+    groups; presence-only fallback specs keep exact min/max instead of null.
+  - `shrinkSpecsForComplexity` keeps `exact` specs while halving the rest.
+  - `price.js` renders exact min/max read-only, ignores pending overrides and
+    titles the fields "Exact +level roll — search stays at 3; never lowered".
+  - `price-window.js` `setMin/setMinLive/setMax/setMaxLive` ignore exact filter
+    IDs.
+  - Listing "Open in Trade" already sends min=max for numeric mods, so +3
+    listing searches stay exact.
+- **Verified offline** (saved trade tables + local DB; no live GGG requests):
+  reported amulet suffix `+3 to Level of all Melee Skills` →
+  `explicit.stat_9187492`, roll 3, min 3, max 3, `exact: true`; passing
+  `mins: {id: 2}`, `maxs: {id: 99}` still returns 3/3; query filter
+  `{value:{min:3,max:3}}`; PoE 1 `+1 to Level of Socketed Gems` →
+  `explicit.stat_2843100721`, 1/1 exact; non-level rows keep tier-floor
+  behaviour. Tests: `test/level-roll-exact.test.mjs` (6 tests).
+
+### Services menu + preview window
+
+- **Companion menu:** new rail button `Services` (`i-services`), `views/services.js`
+  menu with Open Services, Post a service, Requests, Preview incoming request,
+  category shortcuts (Carries boss/trial/leveling/map/challenges/crafting/bulk)
+  and the listing-board safety note. CSS in `views.css`.
+- **Dedicated window:** `services.html`, `js/services-window.js`,
+  `styles/services.css`; native window 1180×820 (min 980×640), bounds persisted
+  as `servicesWindow`; overlay surface supported (`build-overlay-bundles.mjs`,
+  `.services-top` drag selector).
+- **Screens:** Board (presence Available/AFK/Offline, category tree with counts,
+  search, game/league switch, Available-now toggle, rich listing cards,
+  priorities, Request/Report/Manage), Post a service (3 category cards,
+  sub-type pills, conditional structured fields, game/league/region, price,
+  contacts, safety notes, live card preview, validation, publish into My
+  listings), Requests (incoming request card + popup with Accept / Invite /
+  Decline / Copy reply / Copy `/invite` / Mark done; outgoing card with status
+  track, `I got the service`, cancel; review prompt Good/Bad + ≤200 chars +
+  Skip + submitted state), My listings (Bump, Pause/Resume, linked identity,
+  rating totals, reviews), modals for incoming popup, buyer request whisper,
+  report, seller reviews and How it works; toasts.
+- **Sample data:** 8 sellers + own listing, 10 listings across PoE 2
+  Conquerors and PoE 1 Standard, presence states, sample reviews, incoming
+  request `NX-7K3F2A` (Astra on own T16 waystone listing) and outgoing request
+  `NX-4M2P9Q` (CraftyMira, invited). Everything is in-memory and resets on
+  restart; preview banner and every action toast say demo.
+- **One-action policy:** Accept and Invite are separate buttons; Invite disabled
+  until accepted; Mark done/completion/reviews are state changes; Copy is
+  always available; nothing auto-sends or sends game input.
+- **Wiring:** `createServicesWindow` in `window.js`; `openServicesWindow`/
+  `closeServicesWindow` and context methods in `main.js`; window lists/focus
+  checks include servicesWindow; IPC `nyxih:services:open|close|copy`; preload
+  `openServices`, `closeServices`, `servicesCopy`, `onServicesOpen`; tray
+  `Services` item; settings default/sanitize; Companion rail/view.
+- **Tests:** `test/services-ui.test.mjs` (3 tests) + smoke coverage: board,
+  incoming modal, Accept→Invite separation, requests desk, buyer completion,
+  review submit, post form, publish into My listings, report modal, request
+  modal, Companion menu open. Screenshots copied to `Documentation/media/
+  services-{board,incoming,requests,post,menu}.png`. Docs:
+  `docs/SERVICES-UI.md`, updated `docs/SERVICES.md`, `docs/FEATURES.md`.
+- **Still not live:** no Cloudflare deploy, no backend connection, no trade
+  login link, heartbeat, Client.txt watcher or game input; backend Phase 0 is
+  present under `services/`.
+
+### Release verification
+
+- Full matrix: 279/279 tests; overlay audit: 94 checks; startup smoke green
+  (including all Services flows and zero renderer errors).
+- No live GGG trade requests during either task.
+- Version 0.103.3; release notes checked; installer built; auto-update and
+  installed verification recorded below after release.
+
 ## 0.103.2 - 2026-12-15 - roll-source search audit
 
 - **Symptom:** after 0.103.1 fixed the Hunter's prefix, the reported Crimson
@@ -3056,7 +3152,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
