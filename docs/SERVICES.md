@@ -148,34 +148,44 @@ categories are added after the rules/fields are agreed.
 - **No account age or challenge verification** is available right now. Show
   only what we actually have: linked account/character, game, league, level,
   region, current presence, listing history, request history, and
-  **request-bound votes**.
-- **Votes are tied to requests, not open to everyone.** A buyer can vote only
-  after a real Nyxih request to that seller reached accepted/invited (or
-  completed). This stops drive-by up/down votes, random review bombing and
-  fake accounts with no interaction. Rules:
-  - one vote per request (+1 / −1), buyer → seller in v1;
+  **request-bound votes + short reviews**.
+- **Votes and reviews are tied to completed requests, not open to everyone.**
+  A buyer can vote/review only after a real Nyxih request to that seller was
+  **completed**. GGG gives us no delivery signal, so completion is explicit:
+  - the seller can mark **Done** once accepted/invited;
+  - the buyer confirms **I got the service** (after accepted/invited, before
+    auto-close); only buyer confirmation sets `completed`, so the reviewer is
+    the person who says they received the service;
+  - requests that are never confirmed auto-close after ~24 h with no review.
+  Rules:
+  - one review per completed request: 👍 or 👎 plus **optional short text**
+    (e.g. ≤ 200 chars), buyer → seller only in v1;
   - no self-votes; buyer and seller must be different linked accounts;
-  - vote window ~24 h after the request becomes accepted/invited; closed
-    requests can no longer be voted on;
+  - no open voting, no star ratings, no seller-written reviews;
+  - the buyer can edit or delete their own review within 24 h; mods can hide a
+    review/account; reviews are kept against the request for audit;
   - show raw counts and positive percentage, e.g. `👍 12 · 👎 1`, plus the
-    number of Nyxih requests that reached accepted/invited;
-  - no free-text reviews or star ratings in v1 (moderation cost); report
-    abusive/scam behaviour separately;
-  - mods can nullify a vote/account; vote rows are kept against the request for
-    audit.
-  Votes are still **self-reported** and can be farmed with alt accounts; they
-  are a useful signal, not proof. If we later want open "endorsements" or
-  seller→buyer ratings, add them as separate, clearly labelled signals.
-- **Vote prompt:** once a request is accepted/invited, wait ~10 min (or next
-  time the buyer opens Services) and show a small local prompt: "How was your
-  service with @Seller?" 👍 / 👎 / Skip. Remember Skip; never nag.
+    number of completed Nyxih requests;
+  - review text is plain text (no links/HTML), length-capped and reported
+    through the same report queue.
+  This stops drive-by votes and random review bombing, but reviews are still
+  **self-reported** and alt accounts are possible; they are a signal, not proof.
+  If we later want open "endorsements" or seller→buyer ratings, add them as
+  separate, clearly labelled signals.
+- **Review prompt:** after the buyer confirms the request completed, wait
+  ~5–10 min (or next time they open Services) and show a small local prompt:
+  "How was your service with @Seller?" 👍 / 👎 + optional short review / Skip.
+  Remember Skip; never nag. The same prompt appears if the seller marked Done
+  first, once the buyer confirms.
 - **Reports** on listings and sellers; report reasons; mod queue; hide/remove,
   warn, suspend, ban. Repeated fake reports are rate-limited.
 - **Disclaimer** in the Services tab and on posts: Nyxih is a listing board,
   not a party to the trade, no escrow/insurance/payments, trade at your own
   risk; not affiliated with or endorsed by Grinding Gear Games.
-- Start conservative: new accounts/categories can require mod approval until
-  the rules settle.
+- **Moderation scope for launch:** structural limits (completed-request-only
+  reviews, length caps, no links, rate limits, reports) plus reactive mod tools
+  (hide/remove/ban). A full dispute/arbitration process is deliberately
+  deferred; add moderators when real usage shows what is needed.
 
 ## 6. Requests, whisper detection and one-click actions
 
@@ -220,8 +230,11 @@ automatically in the game.
    or **Invited**. The buyer accepts the in-game invite manually; no auto-join.
 6. Request states: `pending → whispered → seen → accepted → invited →
    completed` (or `declined`, `cancelled`, `expired`). Pending expires in ~5
-   min; accepted/invited expires in ~30 min; either side can mark complete;
-   auto-close after a couple of hours. Votes open once accepted/invited.
+   min. Once accepted/invited, the seller can mark **Done** (prompts the
+   buyer); the **buyer confirms the service was received**, which is the only
+   way the request becomes `completed` and unlocks the review. Unconfirmed
+   requests auto-close after ~24 h. The seller's Done click is a server state
+   change, not a game action.
 
 ### Wire format and safety
 
@@ -234,6 +247,9 @@ automatically in the game.
   and outgoing `@To` lines.
 - One active request per buyer/listing; create cooldown; request/send limits;
   no requests to offline or AFK sellers; no automatic retry on send failure.
+- The log watcher triggers a **Nyxih popup** (UI only); it never sends game
+  input. Game input happens only when the user clicks Accept/Invite (one
+  action per click).
 - Fallback if a Client.txt format differs or a whisper is missed: while online
   and Services is enabled, the seller's Nyxih can poll
   `GET /requests/incoming` (e.g. 5 s) and show pending requests. This only
@@ -292,21 +308,23 @@ requests (                             -- one service request per buyer/listing
   game TEXT, league TEXT, summary TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending', -- pending|seen|accepted|invited|declined|cancelled|completed|expired
   created_at INTEGER NOT NULL, whispered_at INTEGER, seen_at INTEGER,
-  accepted_at INTEGER, invited_at INTEGER, completed_at INTEGER,
+  accepted_at INTEGER, invited_at INTEGER, seller_done_at INTEGER, completed_at INTEGER,
   closed_at INTEGER, expires_at INTEGER NOT NULL
 );
 CREATE INDEX requests_buyer ON requests(buyer_user_id, created_at);
 CREATE INDEX requests_seller ON requests(seller_user_id, status, created_at);
 
-votes (                                -- buyer→seller, one per request
+reviews (                              -- buyer→seller, one per completed request
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   request_id TEXT NOT NULL UNIQUE REFERENCES requests(id) ON DELETE CASCADE,
   buyer_user_id TEXT NOT NULL, seller_user_id TEXT NOT NULL, listing_id TEXT,
   value INTEGER NOT NULL CHECK (value IN (-1, 1)),
+  body TEXT NOT NULL DEFAULT '',       -- optional short review, <= 200 chars
   created_at INTEGER NOT NULL,
+  updated_at INTEGER,
   removed_at INTEGER, removed_by TEXT, remove_reason TEXT
 );
-CREATE INDEX votes_seller ON votes(seller_user_id, removed_at, created_at);
+CREATE INDEX reviews_seller ON reviews(seller_user_id, removed_at, created_at);
 
 reports (
   id INTEGER PRIMARY KEY AUTOINCREMENT, listing_id TEXT, reporter_user_id TEXT,
@@ -329,11 +347,11 @@ Notes:
   period (e.g. 7 days).
 - Listings: default expiry 48 h; seller can refresh/bump (rate-limited);
   archived/removed rows purged after 7–30 days. Reports kept ~90 days; mod
-  actions ~180 days. Closed requests kept ~90–180 days for vote/audit integrity;
-  pending/expired requests purged after ~7 days. Account deletion removes
-  listings, presence, requests and votes (or anonymizes them); reports are
-  anonymized.
-- Vote counts and positive percentage are computed with indexed queries; no
+  actions ~180 days. Closed requests kept ~90–180 days for review/audit
+  integrity; pending/expired requests purged after ~7 days. Account deletion
+  removes listings, presence, requests and reviews (or anonymizes them);
+  reports are anonymized.
+- Review counts and positive percentage are computed with indexed queries; no
   denormalized counters to keep in sync.
 - D1 Time Travel + a periodic export for backups (no R2/image billing needed
   for v1).
@@ -353,7 +371,7 @@ window.
   inGame, afk, afkSince, accepting}`; server sets timestamps/TTL; returns
   `{now, ttl, banned}`. Also `POST /presence/offline` for final event.
 - `GET /board?game=&league=&kind=&available=1&region=&q=&cursor=` — returns
-  open listings + computed presence + vote summary/request counts; default
+  open listings + computed presence + review summary/request counts; default
   `available=1`; short edge cache (10–15 s).
 - `POST /listings` (max 5 active per account), `PATCH /listings/:id`,
   `DELETE /listings/:id`, `POST /listings/:id/bump`.
@@ -364,13 +382,17 @@ window.
   gets request details; marks `seen` via `POST /requests/:id/seen`.
 - `GET /requests/active` — buyer/seller active request list for polling; seller
   incoming-request fallback if log detection misses a whisper.
-- `POST /requests/:id/accept|decline|invite|complete|cancel` — state
-  transitions; validates the acting side. The **client** performs at most one
-  game action on the matching click (`Accept` reply whisper, `Invite` `/invite`);
-  the server never triggers game input.
-- `POST /requests/:id/vote` — buyer vote `{value: 1 | -1}`; only after
-  accepted/invited/completed, once per request, vote window enforced; no
-  self-votes; returns updated summary.
+- `POST /requests/:id/accept|decline|invite|done|complete|cancel` — state
+  transitions; validates the acting side. `done` is seller-only and `complete`
+  is buyer-only (confirms service received). The **client** performs at most one
+  game action on the matching click (`Accept` reply whisper, `Invite`
+  `/invite`); the server never triggers game input.
+- `POST /requests/:id/review` — buyer review `{value: 1 | -1, body?: string}`;
+  only when `status = completed`, once per request; body ≤ 200 chars; no
+  self-votes; returns updated review summary. `PATCH /reviews/:id` /
+  `DELETE /reviews/:id` for the buyer's own review within 24 h.
+- `GET /sellers/:id/reviews` — recent public reviews for a seller/listing
+  (excludes removed reviews).
 - `POST /reports` — listing/user report.
 - Admin routes under a separate secret/Cloudflare Access-protected path (queue,
   hide, pause, ban); report alerts to a Discord webhook.
@@ -379,10 +401,12 @@ Validation/limits:
 
 - Allowlists for game, league, kind, currency, region, report reasons.
 - Title ≤ 80, description ≤ 500, preview/details caps; reject HTML, URLs and
-  unknown fields; strip/escape on render.
+  unknown fields; strip/escape on render. Review body ≤ 200 chars, plain text;
+  no links/HTML; reject or strip on write.
 - One active listing per user per **kind** (or at most 5 total), create/edit
   rate limits, post cooldown, report limits; per-token and per-IP limits; one
-  pending request per buyer/listing and a request cooldown.
+  pending request per buyer/listing and a request cooldown; one review per
+  completed request; review edit/delete window 24 h.
 - Board polling only while Services tab is open (20–30 s, plus manual refresh).
   Active requests / incoming-request fallback poll every ~5 s only while in
   game and Services is enabled. Heartbeat only while accepting/online. No
@@ -424,7 +448,8 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 ## 10. Moderation and bans
 
 - Report reasons: scam/not delivered, banned service (account sharing, RMT,
-  botting), abusive, spam, fake listing, other.
+  botting), abusive review, spam, fake listing, other. Reviews are reportable
+  and hideable; sellers cannot delete buyer reviews.
 - Admin can hide/pause a listing, remove it, suspend or ban the account, and
   record a mod action. Banned tokens are rejected on every write and listed
   post; listings are hidden. Ban reasons recorded; no full chat logs exist.
@@ -438,20 +463,23 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 - Spec, D1 schema/migrations, Worker skeleton + tests using local D1, mock
   Services UI in Nyxih (sample online/AFK/offline sellers, Available now filter,
-  post form, request/incoming popup, Accept/Invite buttons, vote counts).
+  post form, request/incoming popup, Accept/Invite buttons, review prompt/counts).
 
 ### Phase 1 — v1 launch
 
 - Trade-login linking, listings CRUD, heartbeat/presence, Available now,
-  request + whisper detection + one-action Accept/Invite, request-bound votes,
-  reports/admin, expiry, categories above, `services.nyxih.com` on the free
-  plan. Copy fallback is always present.
+  request + whisper detection + one-action Accept/Invite, buyer-confirmed
+  completion, request-bound votes + optional short reviews, reports/admin,
+  expiry, categories above, `services.nyxih.com` on the free plan. Copy fallback
+  is always present.
 
 ### Phase 2 — later
 
 - Verified GGG OAuth if registration reopens; crafting/collateral with
-  safeguards; richer trust/reputation; images (R2 + moderation) only if worth
-  the risk; WebSocket presence via Durable Object if load warrants.
+  safeguards; heavier moderation/dispute tooling once usage shows what's
+  needed; seller replies to reviews; open endorsements; images (R2 + moderation)
+  only if worth the risk; WebSocket presence via Durable Object if load
+  warrants.
 
 ### Open decisions before Phase 1 code
 
@@ -464,10 +492,17 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 4. **Accept button:** mark accepted + send one prewritten reply whisper on the
    same click, with **Invite** as a separate click? (Recommended; one game
    action per click. State-only Accept is the alternative.)
-5. **Votes:** request-bound buyer→seller 👍/👎 in v1, one per request, no free
-   text/open voting? (Recommended; open votes are too easy to game.)
-6. **Request code flow:** direct one-click whisper + Client.txt detection, with
+5. **Completion:** buyer confirms "I got the service" (after accepted/invited);
+   seller "Done" only prompts the buyer; unconfirmed requests auto-close after
+   ~24 h. (Recommended; GGG gives us no delivery signal.)
+6. **Reviews:** request-bound buyer→seller 👍/👎 + optional ≤200-char text in
+   v1, one per completed request, buyer edit/delete within 24 h, no open voting
+   or stars. (Recommended; open votes are too easy to game.)
+7. **Request code flow:** direct one-click whisper + Client.txt detection, with
    copy fallback and incoming-request polling as a safety net? (Recommended.)
-7. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
+8. **UI location:** new top-level **Services** rail page + an incoming-request
+   popup styled like the Live Search popup (top of screen), with Accept /
+   Invite / Decline / Copy. (Recommended.)
+9. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
