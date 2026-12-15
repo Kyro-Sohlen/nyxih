@@ -247,6 +247,43 @@ function gggCurrencyShort(code) {
   return gggCurrencyLabel(code).replace(/\s+Orb$/i, '');
 }
 
+/**
+ * Small 7-day change-trend graph for bulk items. poe.ninja's exchange overview
+ * supplies recent percentage-change samples (the final point is the 7-day
+ * change); draw them around zero with the same green/red semantics as the
+ * market window.
+ */
+function currencyTrendHtml(currency) {
+  const c = currency || {};
+  const data = (Array.isArray(c.sparkline) ? c.sparkline : [])
+    .map((value) => Number(value))
+    .filter((value) => Number.isFinite(value));
+  if (data.length < 2) return '';
+  const width = 112;
+  const height = 28;
+  const padX = 2;
+  const padY = 3;
+  const min = Math.min(0, ...data);
+  const max = Math.max(0, ...data);
+  const span = max - min || 1;
+  const xFor = (index) => padX + (index / (data.length - 1)) * (width - padX * 2);
+  const yFor = (value) => padY + ((max - value) / span) * (height - padY * 2);
+  const points = data
+    .map((value, index) => `${xFor(index).toFixed(1)},${yFor(value).toFixed(1)}`)
+    .join(' ');
+  const last = data[data.length - 1];
+  const change = Number.isFinite(c.change) ? c.change : last;
+  const up = change >= 0;
+  const title = `poe.ninja 7-day change trend: ${change > 0 ? '+' : ''}${Math.round(change * 100) / 100}%`;
+  return `<span class="currency-trend" title="${esc(title)}">
+    <svg class="currency-spark ${up ? 'is-up' : 'is-down'}" viewBox="0 0 ${width} ${height}" role="img" aria-label="7-day price trend">
+      <line class="currency-spark-base" x1="${padX}" y1="${yFor(0).toFixed(1)}" x2="${width - padX}" y2="${yFor(0).toFixed(1)}" />
+      <polyline points="${points}" />
+      <circle cx="${xFor(data.length - 1).toFixed(1)}" cy="${yFor(last).toFixed(1)}" r="2" />
+    </svg>
+  </span>`;
+}
+
 function gggPropertyClass(name, index) {
   const property = String(name || '').toLowerCase();
   if (/fire/.test(property)) return 'ggg-val-fire';
@@ -415,9 +452,20 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
     const c = result.currency;
     const round = (value) => (Number.isFinite(value) ? Math.round(value * 100) / 100 : null);
     const source =
-      c.source === 'poe.ninja' ? 'poe.ninja' : c.source === 'live' ? 'live offers' : 'reference';
+      c.source === 'poe.ninja' ? 'poe.ninja' : c.source === 'live' ? 'GGG exchange' : 'reference';
     const plural =
       {
+        Astrolabe: 'astrolabes',
+        Runegraft: 'runegrafts',
+        AllflameEmber: 'allflame embers',
+        EnshroudingCrystal: 'enshrouding crystals',
+        Thread: 'threads',
+        Omen: 'omens',
+        Tattoo: 'tattoos',
+        DeliriumOrb: 'delirium orbs',
+        Artifact: 'artifacts',
+        DjinnCoin: 'djinn coins',
+        Ducat: 'ducats',
         Oil: 'oils',
         DivinationCard: 'divination cards',
         Fragment: 'fragments',
@@ -459,17 +507,12 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
       )
       .join('');
 
-    const offers = (c.offers || [])
-      .map((offer) => `<li>${offer.get} for ${offer.pay} ${offer.currency} · stock ${offer.stock}</li>`)
-      .join('');
-
     return `<section class="card">
       <div class="card-head">
         <span class="eyebrow">Bulk exchange</span>
         <span class="chip">${source}</span>
       </div>
       ${siblings ? `<div class="sibling-head">Other ${plural}</div><ul class="sibling-list">${siblings}</ul>` : ''}
-      ${offers ? `<div class="sibling-head">Live offers</div><ul class="currency-offers">${offers}</ul>` : ''}
     </section>`;
   }
 
@@ -900,6 +943,9 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
       stackTotal !== null
         ? `<div class="muted small stack-worth">You have ×${stackSize} · ≈ <strong>${stackTotal}</strong> ${esc(unitLabel)}</div>`
         : '';
+    const sparse = c.source === 'live' && c.sparse;
+    const priceLabel =
+      c.source === 'poe.ninja' ? 'Value ≈' : sparse ? 'Indicative ≈' : 'Buy ≈';
     const detail =
       c.source === 'poe.ninja'
         ? `${Number(c.volume || 0).toLocaleString('en-US')} chaos traded/hour${
@@ -910,10 +956,13 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
               : ''
           }`
         : c.source === 'live'
-          ? `${(c.offers || []).length || (result.listings || []).length} live offer${
-              ((c.offers || []).length || (result.listings || []).length) === 1 ? '' : 's'
-            }${c.stock ? ` · ${c.stock} in stock` : ''}`
+          ? `${Number(c.offerCount || 0)} GGG exchange offer${
+              Number(c.offerCount || 0) === 1 ? '' : 's'
+            } · median${c.sparse ? ' · sparse, indicative only' : ''}${
+              c.stock ? ` · ${c.stock} in stock` : ''
+            }`
           : '';
+    const trend = currencyTrendHtml(c);
 
     return `
     <section class="card">
@@ -924,7 +973,7 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
           ${
             c.source === 'base'
               ? '<div class="muted small">Reference currency</div>'
-              : `<div class="item-price"><span class="muted small">Buy ≈</span> <strong>${value}</strong>${
+              : `<div class="item-price"><span class="muted small">${priceLabel}</span> <strong>${value}</strong>${
                   unitIcon
                     ? `<img class="coin" src="${esc(unitIcon)}" alt="" title="${unitName}" />`
                     : ''
@@ -932,17 +981,9 @@ function summaryHtml(result, compact = false, ctx = {}, embedded = false) {
           }
           ${stackLine}
           ${detail ? `<div class="muted small">${detail}</div>` : ''}
+          ${trend}
         </div>
       </div>
-      ${
-        result.priceWarning
-          ? `<div class="price-alert">
-               Price sources disagree: poe.ninja ${esc(result.priceWarning.ninja)} chaos each ·
-               live best ${esc(result.priceWarning.best)} chaos ·
-               live median ${esc(result.priceWarning.trade)} chaos (${esc(result.priceWarning.count)} offers)
-             </div>`
-          : ''
-      }
     </section>`;
   }
 
@@ -1169,19 +1210,10 @@ export function render(ctx) {
 
   // A currency check has no item stat filters; the bulk card carries the summary.
   if (result.currency) {
-    const currencyListings = (result.listings || [])
-      .map((listing) => listingHtml(listing, ctx.openListings, result.item?.game || 'poe1'))
-      .join('');
-    const listingCard = currencyListings
-      ? `<section class="card">
-          <div class="card-head">
-            <span class="eyebrow">Exchange listings</span>
-            <span class="chip">${result.listings.length} shown</span>
-          </div>
-          <div class="listing-list">${currencyListings}</div>
-        </section>`
-      : '';
-    return layout(summary, `${searchError}${listingCard}${filters}`);
+    // Bulk values are aggregate prices from poe.ninja / GGG's exchange, not
+    // individual website listings. Never render listing cards for these — a
+    // single stale 1:1 exchange offer is not a market price.
+    return layout(summary, `${searchError}${filters}`);
   }
 
   const listings = result.listings

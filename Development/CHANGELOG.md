@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.103.8 - 2026-12-15 - PoE1 bulk pricing: poe.ninja category values, 7-day trend, no website listings
+
+### Report / root cause
+
+- Runic Astrolabe (PoE1 `Currency Item`, id `runic-astrolabe`) showed **1
+  Divine** in Price Check; PoE Overlay showed ~5c and a 7-day graph.
+- Reproduced with a controlled PoE1 Covens check: parsed correctly as currency
+  and routed to `priceCurrency`; poe.ninja returned null, then GGG exchange was
+  queried. On 2026-12-15 `have=chaos, want=runic-astrolabe` returned **0
+  offers**; `have=divine` returned **one stale 1:1 offer** (indexed
+  2026-12-14, account `reflexz_R#5053`). The old fallback picked the cheapest
+  offer and rendered it: 1 Divine, 1 live offer, 1 in stock.
+- Why poe.ninja missed: `typesFor()` only tried `Currency`/`Fragment`, but
+  poe.ninja publishes astrolabes under **`Astrolabe`**. The Runic line has
+  `primaryValue: 4.37`, `volumePrimaryValue: 25.5–26`, `totalChange: 78.23`,
+  and 7 sparkline samples. Other modern bulk categories were similarly missing
+  (Runegraft, AllflameEmber, EnshroudingCrystal, DeliriumOrb, Thread, Omen,
+  Artifact, Ducat, DjinnCoin), and `omen`/`thread` patterns were wrong.
+
+### Backend
+
+- `src/main/trade/ninja.js`:
+  - `typesFor()` now maps all PoE1 exchange categories before the generic
+    Currency/Fragment fallbacks: Astrolabe, Runegraft, AllflameEmber,
+    EnshroudingCrystal, DeliriumOrb, Omen, Tattoo, Essence, Thread, Ducat,
+    DjinnCoin, Artifact (Burial Medallion/Astragali/Exotic Coinage/Scrap
+    Metal), Oil, Fossil, Resonator, Scarab, Catalyst→Currency, Fragment.
+  - Extracted pure `parseNinjaOverview(json, wanted, type)` and exported it;
+    adds `sparkline` (numeric `sparkline.data`) to the returned price shape.
+- `src/main/trade/client.js`:
+  - poe.ninja result carries `sparkline`; remains the first choice for PoE1
+    bulk checks.
+  - Removed divination-card live exchange fetch/listings (`cardMarket`,
+    `unitChaos`, `priceWarning`); currency checks no longer produce exchange
+    listings for cards.
+  - Added `aggregateLiveOffers(offers)` (exported): median, count, stock,
+    sparse = count < 2, min/max. GGG fallback now returns median `lowest`,
+    `offerCount`, `sparse`, `listings: []`, and no `offers` array.
+
+### Renderer
+
+- `src/renderer/js/views/price.js`:
+  - Bulk card source chip: `poe.ninja` / `GGG exchange` (was "live offers");
+    value label `Value ≈` for ninja, `Indicative ≈` for sparse fallback, else
+    `Buy ≈`.
+  - GGG fallback detail: `N GGG exchange offers · median · sparse, indicative
+    only · N in stock`, no raw offer rows.
+  - Added `currencyTrendHtml()` → green/red 7-day sparkline SVG
+    (`.currency-spark`, zero baseline, last-point dot) from poe.ninja's
+    `sparkline.data`; placed under the volume/7d line.
+  - Removed the `Exchange listings` card, the `Live offers` list, and the
+    price-disagreement alert. Bulk results never render `.listing` cards.
+  - Added sibling plural labels for new categories.
+- `src/renderer/js/price-window.js`: bulk success toast now shows
+  `Runic Astrolabe · 4.37 chaos` instead of `0 buyable now`.
+- `src/renderer/styles/windows.css`: added `.currency-trend` /
+  `.currency-spark` styles, removed `.currency-offers`.
+
+### Tests / smoke / docs
+
+- New `test/currency-pricing.test.mjs` (4): category mapping for Runic and the
+  other categories; `parseNinjaOverview` Runic line produces 4.37 / +78.23 /
+  25.5 / 7 sparkline points / sorted siblings; `aggregateLiveOffers` median and
+  sparse; source contracts (no Exchange listings/Live offers/currency-offers/
+  priceWarning; sparkline, offerCount, Value/Indicative labels, CSS).
+  Added to test matrix.
+- New real captured fixture `test/fixtures/price-result-runic-astrolabe.json`
+  from a controlled PoE1 Covens `priceCheck` (source poe.ninja, 4.37, +78.23,
+  volume 26, 7 sparkline samples, 9 siblings, listings [], no offers).
+  `src/main/ipc.js` mock selects it when the printed item is Runic Astrolabe.
+- Startup smoke: `priceBulkOk` renders that fixture and asserts title, 4.37
+  chaos coin, poe.ninja source, volume 26, +78.23% 7d, green sparkline,
+  ≥5 siblings incl. Timeless Astrolabe, `Value ≈`, 0 listing cards, no Exchange
+  listings/Live offers/currency-offers, no "buyable now" toast; capture
+  `price-bulk-runic`.
+- New `docs/BULK-PRICING.md` (root cause, category map, median fallback, why
+  GGG's raw book is not an average, limits); update `docs/FEATURES.md`, README,
+  audit check (104).
+- Counts: matrix **318/318**, audit **104**.
+- No live GGG trade searches were sent for this fix; the controlled check used
+  a temporary rate budget and only fetched poe.ninja.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.7 - 2026-12-15 - Services Beasts/PoE1 bosses, expandable Live Search popup, Regex Builder split
 
 ### Services: PoE1 bosses + Bestiary Beasts in bulk exchange

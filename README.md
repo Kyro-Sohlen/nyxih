@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -62,7 +62,23 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.7
+## Status: 0.103.8
+
+- **Bulk item pricing fixed — poe.ninja values, 7-day trend, no website listings
+  (0.103.8).**
+  - **Runic Astrolabe** was showing **1 Divine** because poe.ninja keeps
+    astrolabes in their own `Astrolabe` category (the lookup only tried
+    Currency/Fragment), then GGG's exchange had no chaos offers and one stale
+    1:1 divine offer. Nyxih now looks up the right poe.ninja category:
+    **4.37 chaos**, **+78.23% 7d**, 26 chaos traded/hour, with a **7-day trend
+    graph** and other astrolabe prices.
+  - Bulk values use the poe.ninja average first, with the **median** of GGG
+    exchange offers as fallback (one-offer books flagged sparse/indicative).
+    Bulk cards no longer render website listings/offers, and divination cards
+    no longer show exchange listings.
+  - The same category fix covers Runegraft, Allflame Ember, Thread, Omen,
+    Delirium Orb, Enshrouding Crystal, Artifact, Ducat and the existing bulk
+    categories. See [docs/BULK-PRICING.md](docs/BULK-PRICING.md).
 
 - **Services bosses + Beasts, expandable Live Search popup, Regex Builder split
   (0.103.7).**
@@ -402,7 +418,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

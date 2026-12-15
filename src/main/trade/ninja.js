@@ -31,16 +31,81 @@ function typesFor(name, itemClass = '') {
   const klass = String(itemClass || '');
   if (/divination card/i.test(klass)) return ['DivinationCard'];
   if (/map fragment/i.test(klass)) return ['Fragment', 'Currency'];
-  if (/oil$/i.test(text)) return ['Oil', 'Currency'];
-  if (/fossil$/i.test(text)) return ['Fossil', 'Currency'];
-  if (/resonator$/i.test(text)) return ['Resonator', 'Currency'];
-  if (/scarab$/i.test(text)) return ['Scarab'];
-  if (/omen$/i.test(text)) return ['Omen'];
-  if (/tattoo/i.test(text)) return ['Tattoo'];
-  if (/essence/i.test(text)) return ['Essence'];
-  if (/catalyst$/i.test(text)) return ['Currency'];
-  if (/splinter|vessel|thread|fragment|offering|invitation/i.test(text)) return ['Fragment', 'Currency'];
+  // poe.ninja keeps several modern bulk categories separate from Currency.
+  // Runic Astrolabe, for example, lives under Astrolabe (not Currency/Fragment);
+  // missing that category made the checker fall through to a single stale GGG
+  // exchange offer. Order newest/most-specific categories before the generic
+  // Currency/Fragment fallbacks.
+  if (/astrolabe/i.test(text)) return ['Astrolabe', 'Currency', 'Fragment'];
+  if (/runegraft/i.test(text)) return ['Runegraft', 'Currency', 'Fragment'];
+  if (/allflame ember/i.test(text)) return ['AllflameEmber', 'Currency', 'Fragment'];
+  if (/enshrouding crystal/i.test(text)) return ['EnshroudingCrystal', 'Currency', 'Fragment'];
+  if (/delirium orb/i.test(text)) return ['DeliriumOrb', 'Currency', 'Fragment'];
+  if (/^omen\b/i.test(text)) return ['Omen', 'Currency', 'Fragment'];
+  if (/tattoo/i.test(text)) return ['Tattoo', 'Currency', 'Fragment'];
+  if (/essence/i.test(text)) return ['Essence', 'Currency', 'Fragment'];
+  if (/thread/i.test(text)) return ['Thread', 'Fragment', 'Currency'];
+  if (/ducat/i.test(text)) return ['Ducat', 'Currency', 'Fragment'];
+  if (/djinn coin/i.test(text)) return ['DjinnCoin', 'Currency', 'Fragment'];
+  if (/burial medallion|astragali|exotic coinage|scrap metal|artifact/i.test(text)) {
+    return ['Artifact', 'Currency', 'Fragment'];
+  }
+  if (/oil$/i.test(text)) return ['Oil', 'Currency', 'Fragment'];
+  if (/fossil$/i.test(text)) return ['Fossil', 'Currency', 'Fragment'];
+  if (/resonator$/i.test(text)) return ['Resonator', 'Currency', 'Fragment'];
+  if (/scarab$/i.test(text)) return ['Scarab', 'Currency', 'Fragment'];
+  if (/catalyst$/i.test(text)) return ['Currency', 'Fragment'];
+  if (/splinter|vessel|fragment|offering|invitation/i.test(text)) {
+    return ['Fragment', 'Currency'];
+  }
   return ['Currency', 'Fragment'];
+}
+
+/**
+ * Turn one poe.ninja exchange overview into the compact price shape. Pure so
+ * tests can lock the Runic Astrolabe (Astrolabe category) parsing without
+ * hitting the network.
+ */
+function parseNinjaOverview(json, wanted, type) {
+  const lines = Array.isArray(json?.lines) ? json.lines : [];
+  const line = lines.find((entry) => entry.id === wanted);
+  if (!line || !Number.isFinite(line.primaryValue)) return null;
+
+  // The rest of the category, so the popup can show what the neighbours cost.
+  const siblings = lines
+    .filter((entry) => entry.id && Number.isFinite(entry.primaryValue))
+    .map((entry) => ({
+      id: entry.id,
+      chaos: entry.primaryValue,
+      volume: Number.isFinite(entry.volumePrimaryValue) ? entry.volumePrimaryValue : 0,
+      change:
+        entry.sparkline && Number.isFinite(entry.sparkline.totalChange)
+          ? entry.sparkline.totalChange
+          : null
+    }))
+    .sort((a, b) => b.chaos - a.chaos);
+
+  return {
+    id: wanted,
+    chaos: line.primaryValue,
+    volume: Number.isFinite(line.volumePrimaryValue) ? line.volumePrimaryValue : 0,
+    change:
+      line.sparkline && Number.isFinite(line.sparkline.totalChange)
+        ? line.sparkline.totalChange
+        : null,
+    // Recent trend samples for the highest-volume pair (percentage points).
+    // The popup draws them as the 7-day sparkline next to the average value.
+    sparkline: Array.isArray(line.sparkline?.data)
+      ? line.sparkline.data.filter((value) => Number.isFinite(value))
+      : [],
+    primary: (json.core && json.core.primary) || 'chaos',
+    divineRate:
+      json.core && json.core.rates && Number.isFinite(json.core.rates.divine)
+        ? json.core.rates.divine
+        : null,
+    type,
+    siblings
+  };
 }
 
 function getJson(url) {
@@ -117,35 +182,10 @@ async function ninjaPrice(name, { league, cacheDir, itemClass = '' } = {}) {
     } catch {
       continue;
     }
-    const line = (json.lines || []).find((entry) => entry.id === wanted);
-    if (!line || !Number.isFinite(line.primaryValue)) continue;
-
-    // The rest of the category, so the popup can show what the neighbours cost.
-    const siblings = (json.lines || [])
-      .filter((entry) => entry.id && Number.isFinite(entry.primaryValue))
-      .map((entry) => ({
-        id: entry.id,
-        chaos: entry.primaryValue,
-        volume: Number.isFinite(entry.volumePrimaryValue) ? entry.volumePrimaryValue : 0,
-        change: entry.sparkline && Number.isFinite(entry.sparkline.totalChange) ? entry.sparkline.totalChange : null
-      }))
-      .sort((a, b) => b.chaos - a.chaos);
-
-    return {
-      id: wanted,
-      chaos: line.primaryValue,
-      volume: Number.isFinite(line.volumePrimaryValue) ? line.volumePrimaryValue : 0,
-      change: line.sparkline && Number.isFinite(line.sparkline.totalChange) ? line.sparkline.totalChange : null,
-      primary: (json.core && json.core.primary) || 'chaos',
-      divineRate:
-        json.core && json.core.rates && Number.isFinite(json.core.rates.divine)
-          ? json.core.rates.divine
-          : null,
-      type,
-      siblings
-    };
+    const parsed = parseNinjaOverview(json, wanted, type);
+    if (parsed) return parsed;
   }
   return null;
 }
 
-module.exports = { ninjaPrice, slug, typesFor };
+module.exports = { ninjaPrice, parseNinjaOverview, slug, typesFor };

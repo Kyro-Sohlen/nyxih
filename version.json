@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.7",
+  "latestAppVersion": "0.103.8",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.7 — Services adds PoE1 bosses The Black Barya and Zorath plus all 51 Beasts in bulk exchange; the Live Search minipanel is bigger and expands into a scroll-stable list with Back to top; Regex Builder modifiers are split into Available and Added with Clear all.",
+  "notes": "Nyxih 0.103.8 — PoE1 bulk prices now use poe.ninja values and 7-day trends (Runic Astrolabe 4.37c instead of 1 divine) with no website listings; includes 0.103.7's Services bosses/Beasts, expandable Live Search popup and Regex Builder split.",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.7-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.7-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.8-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.8-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

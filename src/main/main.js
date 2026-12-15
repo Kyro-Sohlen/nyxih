@@ -4089,6 +4089,7 @@ async function runSmoke() {
   let servicesEditSpotsOk = false;
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
+  let priceBulkOk = false;
   let lensHitTestOk = false;
   let lensStaleFocusClickOk = false;
   let livePopupExpandOk = false;
@@ -4442,6 +4443,72 @@ async function runSmoke() {
       await wait(300);
       await capture(priceWin, 'price-expanded');
     }
+
+    // Bulk price check: Runic Astrolabe must show poe.ninja's average value and
+    // 7-day trend, not the single stale 1-divine GGG exchange offer, and no raw
+    // exchange listings/offers. The mock branch in ipc.js picks this fixture
+    // from the printed item name.
+    closePrice();
+    await wait(250);
+    await openPriceCheck({
+      itemText: [
+        'Item Class: Currency Item',
+        'Rarity: Currency',
+        'Runic Astrolabe',
+        '--------',
+        'Stack Size: 1/10',
+        '--------',
+        'Adds an Empowered Shaped Region containing an Expedition Encounter'
+      ].join('\n')
+    });
+    await wait(1200);
+    const bulkPriceState = await priceWin.webContents.executeJavaScript(
+      `(() => {
+        const text = document.body.innerText;
+        const spark = document.querySelector('svg.currency-spark');
+        return {
+          title: document.querySelector('.currency-name')?.textContent?.trim() || '',
+          value: document.querySelector('.item-price strong')?.textContent?.trim() || '',
+          coin: document.querySelector('.item-price img.coin')?.getAttribute('title') || '',
+          source: text.includes('poe.ninja'),
+          volume: text.includes('26 chaos traded/hour'),
+          change: text.includes('+78.23% 7d'),
+          spark: Boolean(spark),
+          sparkUp: Boolean(spark && spark.classList.contains('is-up')),
+          siblings: document.querySelectorAll('.sibling').length,
+          siblingTimeless: [...document.querySelectorAll('.sibling-name')].some((el) =>
+            el.textContent.includes('Timeless Astrolabe')
+          ),
+          valueLabel: text.includes('Value ≈'),
+          listingCards: document.querySelectorAll('.listing, [data-listing-toggle]').length,
+          exchangeListings: text.includes('Exchange listings'),
+          liveOffers: text.includes('Live offers'),
+          offerRows: document.querySelectorAll('.currency-offers').length,
+          buyableToast: text.includes('buyable now')
+        };
+      })()`
+    );
+    priceBulkOk = Boolean(
+      bulkPriceState.title === 'Runic Astrolabe' &&
+        bulkPriceState.value === '4.37' &&
+        bulkPriceState.coin === 'Chaos Orb' &&
+        bulkPriceState.source &&
+        bulkPriceState.volume &&
+        bulkPriceState.change &&
+        bulkPriceState.spark &&
+        bulkPriceState.sparkUp &&
+        bulkPriceState.siblings >= 5 &&
+        bulkPriceState.siblingTimeless &&
+        bulkPriceState.valueLabel &&
+        bulkPriceState.listingCards === 0 &&
+        !bulkPriceState.exchangeListings &&
+        !bulkPriceState.liveOffers &&
+        bulkPriceState.offerRows === 0 &&
+        !bulkPriceState.buyableToast
+    );
+    await capture(priceWin, 'price-bulk-runic');
+    closePrice();
+    await wait(250);
 
     // The lens must disappear with the panel and come back when the panel closes,
     // whichever path closed it.
@@ -5480,6 +5547,7 @@ async function runSmoke() {
       priceLocked,
       priceFirstClickOk,
       priceToggleDeferredOk,
+      priceBulkOk,
       lensHitTestOk,
       lensStaleFocusClickOk,
       livePopupExpandOk,
@@ -5568,6 +5636,7 @@ async function runSmoke() {
     if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
+    if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

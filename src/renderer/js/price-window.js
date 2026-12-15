@@ -1007,7 +1007,17 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
       }
     }
 
-    if (result.ok && !result.needsUnique) toast(`${result.total} buyable now`, 'good');
+    if (result.ok && !result.needsUnique && result.currency) {
+      // Bulk values are aggregate prices, not search results; "0 buyable now"
+      // would describe a listing search that does not exist.
+      const c = result.currency;
+      const isDivine = c.base === 'divine' || (Number.isFinite(c.divine) && c.divine >= 1);
+      const value = isDivine ? (c.base === 'divine' ? c.lowest : c.divine) : c.lowest;
+      const unit = isDivine ? 'divine' : 'chaos';
+      if (Number.isFinite(value)) {
+        toast(`${c.name || 'Bulk item'} · ${Math.round(value * 100) / 100} ${unit}`, 'good');
+      }
+    } else if (result.ok && !result.needsUnique) toast(`${result.total} buyable now`, 'good');
     else if (result.reason === 'not-an-item') toast('Clipboard is not an item.', 'error');
     else if (result.reason === 'rate-limited') toast('GGG rate limit — waiting.', 'error');
   } catch (error) {

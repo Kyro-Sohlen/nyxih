@@ -411,7 +411,12 @@ function registerIpc(ctx) {
     // Smoke runs render a captured API response instead of touching the network.
     if (ctx.mockPrice) {
       try {
-        const fixture = path.join(app.getAppPath(), 'test', 'fixtures', 'price-result.json');
+        // The startup smoke covers both a normal item card and the PoE1 bulk
+        // Runic Astrolabe card (poe.ninja average + 7-day trend, no listings).
+        const fixtureName = /Runic Astrolabe/i.test(itemText || '')
+          ? 'price-result-runic-astrolabe.json'
+          : 'price-result.json';
+        const fixture = path.join(app.getAppPath(), 'test', 'fixtures', fixtureName);
         return JSON.parse(fs.readFileSync(fixture, 'utf8'));
       } catch (error) {
         return { ok: false, reason: 'mock-missing', message: error.message };

@@ -2147,6 +2147,28 @@ function median(values) {
 }
 
 /**
+ * Collapse raw GGG bulk-exchange offers into a resilient fallback value.
+ * Bulk exchange books can be nearly empty and a single 1:1 stale offer is not a
+ * market; use the median (not the cheapest) and mark one-offer books as sparse.
+ * Individual offers are never shown for bulk items.
+ */
+function aggregateLiveOffers(offers = []) {
+  const list = Array.isArray(offers) ? offers : [];
+  const units = list
+    .map((offer) => Number(offer?.unit))
+    .filter((value) => Number.isFinite(value) && value > 0);
+  if (!units.length) return null;
+  return {
+    median: median(units),
+    lowest: Math.min(...units),
+    highest: Math.max(...units),
+    count: list.length,
+    stock: list.reduce((sum, offer) => sum + (Number.isFinite(offer?.stock) ? offer.stock : 0), 0),
+    sparse: list.length < 2
+  };
+}
+
+/**
  * Read a still-valid chaos-rate cache entry without touching the network. Used
  * on the first-price fast path so mixed-currency listings never wait for the
  * bulk-exchange API: missing rates are warmed in the background for the next
@@ -2373,7 +2395,6 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
     currencyIdFor(name, { cacheDir, game }),
     currencyMetaFor(name, { cacheDir, game })
   ]);
-  const isDivinationCard = /divination card/i.test(item.itemClass || '');
 
   const base = {
     ok: true,
@@ -2474,69 +2495,8 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
           icon: icons[entry.id] || null
         }));
 
-      // Divination cards are traded on the bulk exchange. Fetch the live offers
-      // so the popup can show sellers/stock, not just the ninja average.
-      let cardMarket = {};
-      if (isDivinationCard) {
-        try {
-          const wantId = id || ninja.id || String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          const offers = [];
-          for (const payId of ['chaos', 'divine']) {
-            try {
-              const live = await liveBuyOffers({ league, wantId, payId, cacheDir });
-              offers.push(...live.offers);
-            } catch {
-              /* try the next currency */
-            }
-          }
-          // 1 divine is worth many chaos; sorting raw units puts a 1-divine offer
-          // ahead of a 3-chaos one. Compare in chaos space.
-          const divineRate = Number.isFinite(ninja.divineRate) && ninja.divineRate > 0 ? ninja.divineRate : null;
-          for (const offer of offers) {
-            offer.unitChaos =
-              offer.currency === 'divine'
-                ? divineRate
-                  ? offer.unit / divineRate
-                  : Number.POSITIVE_INFINITY
-                : offer.unit;
-          }
-          offers.sort((a, b) => a.unitChaos - b.unitChaos);
-          if (offers.length) {
-            cardMarket = {
-              total: offers.length,
-              warning: marketPriceWarning({
-                ninjaChaos: ninja.chaos,
-                offers,
-                volume: ninja.volume
-              }),
-              listings: offers.slice(0, LISTING_DEFAULT).map((offer, index) => ({
-                id: `card-${index}-${offer.account || 'seller'}`,
-                price: { amount: round2(offer.unit), currency: offer.currency, type: offer.currency },
-                account: offer.account || '',
-                indexed: offer.indexed || null,
-                rarity: 'divination',
-                card: true,
-                stackSize: offer.stock,
-                name: '',
-                typeLine: name,
-                baseType: name,
-                ilvl: null,
-                corrupted: false,
-                quality: null,
-                mods: []
-              })),
-              url: exchangePageUrl(game, league, 'chaos', id)
-            };
-          }
-        } catch {
-          /* keep the bulk price */
-        }
-      }
-
       return {
         ...base,
-        ...cardMarket,
-        priceWarning: cardMarket.warning || null,
         currency: {
           id,
           name,
@@ -2554,6 +2514,7 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
           chaosIcon,
           divineIcon,
           siblings,
+          sparkline: ninja.sparkline || [],
           source: 'poe.ninja'
         }
       };
@@ -2583,44 +2544,26 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
     if (payId === id) continue;
     try {
       const live = await liveBuyOffers({ league, wantId: id, payId, cacheDir, game });
-      if (!live.offers.length) continue;
-      // The cheapest five are a fair range; a single joke listing should not
-      // stretch it.
-      const shown = live.offers.slice(0, 5);
-      const liveListings = isDivinationCard
-        ? shown.map((offer, index) => ({
-            id: `card-live-${index}-${offer.account || 'seller'}`,
-            price: { amount: round2(offer.unit), currency: offer.currency, type: offer.currency },
-            account: offer.account || '',
-            indexed: offer.indexed || null,
-            rarity: 'divination',
-            card: true,
-            stackSize: offer.stock,
-            name: '',
-            typeLine: name,
-            baseType: name,
-            ilvl: null,
-            corrupted: false,
-            quality: null,
-            mods: []
-          }))
-        : [];
+      const summary = aggregateLiveOffers(live.offers);
+      if (!summary) continue;
       return {
         ...base,
         total: live.total,
         url: exchangePageUrl(game, league, payId, id),
-        listings: liveListings,
+        // Bulk values are aggregates; never ship raw exchange listings to the UI.
+        listings: [],
         currency: {
           id,
           name,
-          base: shown[0].currency,
-          lowest: round2(shown[0].unit),
-          highest: round2(shown[shown.length - 1].unit),
+          base: payId,
+          lowest: round2(summary.median),
+          highest: round2(summary.highest),
           volume: 0,
-          stock: shown.reduce((sum, offer) => sum + offer.stock, 0),
+          stock: summary.stock,
+          offerCount: summary.count,
+          sparse: summary.sparse,
           chaosIcon,
           divineIcon,
-          offers: shown,
           source: 'live',
           league
         }
@@ -4621,6 +4564,7 @@ module.exports = {
   mapListing,
   cleanTradeModText,
   marketPriceWarning,
+  aggregateLiveOffers,
   buildMapQuery,
   resolveLeague,
   pickDefaultLeague,

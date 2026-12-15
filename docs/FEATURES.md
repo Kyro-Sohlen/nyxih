@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.103.7 (2026-12-15)
+**Status:** current as of 0.103.8 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -121,6 +121,17 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   payloads across changed filters, does not wait up to 900 ms for bulk-exchange
   rates, and overlaps icons/card extras/ordering. See
   [PRICE-CHECK-PERFORMANCE.md](PRICE-CHECK-PERFORMANCE.md).
+- **Bulk item values (0.103.8):** currency, fragments, divination cards, oils,
+  essences, astrolabes, runegrafts, allflame embers, threads, omens, tattoos,
+  fossils, resonators and the other bulk-exchange groups use **poe.ninja**'s
+  category average as the primary value, with volume, 7-day change and a
+  **7-day trend sparkline** next to the value (e.g. Runic Astrolabe: 4.37 chaos,
+  +78.23% 7d). If poe.ninja has no line, Nyxih falls back to the **median** of
+  GGG's bulk-exchange offers (a single offer is flagged sparse/indicative).
+  Bulk checks **never render website listings or individual offers** and no
+  longer show "0 buyable now"; the round Exchange listings/Live offers sections
+  are gone. `Value ≈` is used for the poe.ninja average. See
+  [BULK-PRICING.md](BULK-PRICING.md).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and

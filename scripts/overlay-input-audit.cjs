@@ -1359,6 +1359,28 @@ check(
   })(),
   'every PoE1 zone needs a guide step and the rich tip data must be the used guide'
 );
+check(
+  'PoE1 bulk items use poe.ninja values (Runic Astrolabe = Astrolabe category) with trend and never raw listings',
+  read('src/main/trade/ninja.js').includes('if (/astrolabe/i.test(text))') &&
+    read('src/main/trade/ninja.js').includes('parseNinjaOverview') &&
+    read('src/main/trade/ninja.js').includes('sparkline:') &&
+    read('src/main/trade/client.js').includes('sparkline: ninja.sparkline || []') &&
+    read('src/main/trade/client.js').includes('aggregateLiveOffers(live.offers)') &&
+    read('src/main/trade/client.js').includes('offerCount: summary.count') &&
+    read('src/main/trade/client.js').includes('cardMarket') === false &&
+    read('src/renderer/js/views/price.js').includes('currency-spark') &&
+    read('src/renderer/js/views/price.js').includes('Value ≈') &&
+    read('src/renderer/js/views/price.js').includes('Exchange listings') === false &&
+    read('src/renderer/js/views/price.js').includes('currency-offers') === false &&
+    read('src/renderer/js/price-window.js').includes('Bulk item') &&
+    read('src/renderer/styles/windows.css').includes('.currency-spark.is-up') &&
+    read('src/main/ipc.js').includes('price-result-runic-astrolabe.json') &&
+    read('test/currency-pricing.test.mjs').includes('Runic Astrolabe') &&
+    read('test/fixtures/price-result-runic-astrolabe.json').includes('"source": "poe.ninja"') &&
+    read('docs/BULK-PRICING.md').includes('Runic Astrolabe') &&
+    read('docs/BULK-PRICING.md').includes('Astrolabe'),
+  'bulk price checks must use poe.ninja category averages + 7-day trend, fall back to median exchange values, and never show website listings/offers'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);
