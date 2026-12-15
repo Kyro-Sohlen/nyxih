@@ -31,7 +31,7 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
-| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with Path of Exile-style listing cards, saved searches, Instant Buyout, travel/whisper and server sorting. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
+| **Trade Search** | from the tray or **Open in Trade** on a price check | 1400×900 default, resizable | Full Path of Exile 1 & 2 market search with Path of Exile-style listing cards, saved searches, Instant Buyout, travel/whisper and server sorting, with visible searching/sorting/load-more feedback. The maximize button toggles between the last windowed size and a large view, and remembers the windowed size. |
 | **Screen check** | on `Alt+S` | same popup | Opens the Windows snipping overlay; drag a box around a tooltip the game will not copy (glass cases, previews) and only that image is OCR'd. |
 | **Regex palette** | on `Alt+G` | 300×390 | Small list of saved regex names. Click one to copy it and paste it into the game's focused search field. |
 
@@ -61,7 +61,14 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.102.0
+## Status: 0.103.0
+
+- **Trade Search working feedback (0.103.0).** Search, Price Check imports,
+  server sorts, Load more and the initial filter download now show a spinner
+  plus an elapsed timer on the button, the Listings chip, a status strip and a
+  results loading card. Failures show a red strip (with dismiss ×) and restore
+  the previous results; Load more keeps existing listings visible while it
+  loads. One main operation runs at a time.
 
 - **Banner, Stopwatch rebuild and no map auto-start (0.102.0).** About now uses
   the new **NYXIH** gradient banner, centered; the README banner is the same
@@ -312,7 +319,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

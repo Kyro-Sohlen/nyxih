@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.103.0 - 2026-12-15 - Trade Search working feedback
+
+- **Problem:** pressing Trade Search's Search while the website/API was slow
+  only disabled the button and wrote a tiny note in the Saved searches pane;
+  results stayed unchanged, so it looked like nothing happened.
+- **Visible search activity** (`search-activity.js`, `search.js`, `search.css`,
+  `search.html`): a status strip above the results plus a results loading card
+  and a spinner/`Searching…` Search button; the Listings chip says
+  `Searching…`; elapsed time updates every 100 ms (`0.0s`, `3.2s`, `12s`,
+  `1m 05s`). `search-activity.js` is a pure, unit-tested helper for labels,
+  busy keys and elapsed formatting; loaded before `search.js`.
+- **Coverage:** Search (`search`), Price Check import (`import`), server sort
+  (`sort`), Load more (`more`), and initial filter/league load (`init`).
+  Load more keeps existing results and spins its own button (`Loading…`) plus
+  the strip; Search/Sort/Import use the loading card and disable Search/Live.
+  The results area scrolls to the top for the loading card so feedback is
+  visible even when scrolled down.
+- **Errors:** failures now show a red activity strip with the message and a
+  dismiss × (auto-hides after 12 s), clear the loading card/timer, and restore
+  the previous results (or the initial prompt). Sorts/sorts-import restore
+  correctly. Search/import failures also keep the small sidebar note.
+- **No overlaps:** `searchOperationActive()` ignores a second Search/Import/
+  Sort while one is running; Load more skips while a main operation runs.
+  `clear-filters` is ignored during a main search, and a fallback init prompt
+  waits for active operations.
+- **Tests:** new `test/search-feedback.test.mjs` (labels/elapsed, markup/scripts,
+  all seven waiting paths, error restore, load-more button, CSS spinner);
+  `test/live-search.test.mjs` contract retained (stop live before search).
+  Smoke adds `searchFeedbackOk`: simulated busy state (strip, aria-busy,
+  button spinner, loading card, spinner animation, count), idle restore and
+  error bar; waits for initial filter load first.
+- **Verified in dev:** simulated slow search (2.4 s) showed strip
+  `Searching the trade site… 2.4s`, Search button `Searching…`, chip
+  `Searching…`, centered card + spinner animation; real Mageblood search
+  showed busy state at 1 ms, then 10/328 results with strip hidden; Load more
+  showed `Loading more listings…` + button `Loading…`, 10 → 20 cards; server
+  sort showed `Sorting on the trade server…` + loading card, then a failed
+  sort displayed the red error strip, restored 20 cards/328 count, and ×
+  dismissed; Price Check import showed `Opening search in Nyxih Trade…` and
+  delivered 10/330 results.
+- Full matrix 256 tests, audit 91 checks, smoke green (`searchFeedbackOk`).
+
 ## 0.102.0 - 2026-12-15 - centered banner, rebuilt Stopwatch, no map auto-start
 
 - **About banner:** replaced `src/renderer/assets/nyxih-banner.png` and
@@ -2854,8 +2896,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
-
 
 
 

@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.102.0 (2026-12-15)
+**Status:** current as of 0.103.0 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -60,7 +60,11 @@
   ranges and names, granted skills, buyout, price/fee/seller/listed age, and
   travel / whisper / ignore actions.
 - Instant Buyout default, saved searches, stat filters, server-side sorting,
-  hide filters, open on site and load more.
+  hide filters, open on site and load more. **Working feedback:** Search,
+  Price Check imports, server sorting, Load more and initial filter loading
+  show a spinner with elapsed time on the button, Listings chip, activity
+  strip and results loading card; failures show a dismissible red strip and
+  restore the previous results.
 - **Live Search** for both games: press **Live** to watch the current search.
   New listings arrive with a NEW badge pinned at the top, and a compact overlay
   popup appears at the top of the primary screen (default

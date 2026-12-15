@@ -278,6 +278,31 @@ check(
   'trade UI needs searchable dropdowns, stat badges and load-more'
 );
 check(
+  'Trade Search shows visible searching, sorting and load-more feedback',
+  read('src/renderer/search.html').includes('id="search-activity"') &&
+    read('src/renderer/search.html').includes('js/search-activity.js') &&
+    read('src/renderer/search.html').indexOf('js/search-activity.js') <
+      read('src/renderer/search.html').indexOf('js/search.js') &&
+    read('src/renderer/js/search-activity.js').includes('Searching the trade site…') &&
+    read('src/renderer/js/search-activity.js').includes('Loading more listings…') &&
+    read('src/renderer/js/search.js').includes("startSearchActivity('search'") &&
+    read('src/renderer/js/search.js').includes("startSearchActivity('sort'") &&
+    read('src/renderer/js/search.js').includes("startSearchActivity('import'") &&
+    read('src/renderer/js/search.js').includes("startSearchActivity('more'") &&
+    read('src/renderer/js/search.js').includes("startSearchActivity('init'") &&
+    read('src/renderer/js/search.js').includes('renderSearchLoading') &&
+    read('src/renderer/js/search.js').includes('Waiting for the official trade site') &&
+    read('src/renderer/js/search.js').includes('showSearchError') &&
+    read('src/renderer/js/search.js').includes('restoreResultsAfterFailure') &&
+    read('src/renderer/js/search.js').includes("note('Searching…')") === false &&
+    read('src/renderer/styles/search.css').includes('@keyframes search-spin') &&
+    read('src/renderer/styles/search.css').includes('.search-loading') &&
+    read('src/renderer/styles/search.css').includes('.btn.is-busy::before') &&
+    read('src/main/main.js').includes('searchFeedbackOk') &&
+    read('test/search-feedback.test.mjs').includes('visible activity strip'),
+  'slow trade requests must show a spinner, elapsed time and busy Search/Load more controls, and restore results on failure'
+);
+check(
   'PoE2 traps map to the official trade category',
   read('src/main/trade/categories.js').includes("Traps: 'weapon.trap'") &&
     read('src/main/trade/client.js').includes("if (/trap/.test(klass)) return 'weapon';"),

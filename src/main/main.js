@@ -3762,6 +3762,7 @@ async function runSmoke() {
   let searchSortOk = false;
   let searchCardOk = false;
   let searchHoverOk = false;
+  let searchFeedbackOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4306,6 +4307,48 @@ async function runSmoke() {
         document.querySelectorAll('.is-demo-hover').forEach((el) => el.classList.remove('is-demo-hover'));
       })()`);
     }
+    // Let the initial filter/leagues load finish before driving the busy UI.
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const ready = await searchWindow.webContents.executeJavaScript(
+        "document.getElementById('search-activity').hidden && !document.querySelector('.search-loading') && !document.getElementById('run-search').disabled"
+      );
+      if (ready) break;
+      await wait(100);
+    }
+    searchFeedbackOk = await searchWindow.webContents.executeJavaScript(`(() => {
+      const S = window.NyxihSearchActivity;
+      if (!S) return false;
+      clearSearchError();
+      renderSearchActivity();
+      startSearchActivity('search', S.label('search').text);
+      renderSearchLoading('search');
+      const strip = document.getElementById('search-activity');
+      const button = document.getElementById('run-search');
+      const spinner = document.querySelector('.search-loading .search-spinner');
+      const loading = document.querySelector('.search-loading');
+      const busyOk = !strip.hidden &&
+        strip.getAttribute('aria-busy') === 'true' &&
+        button.disabled &&
+        button.classList.contains('is-busy') &&
+        button.textContent.includes('Searching') &&
+        !!loading &&
+        loading.textContent.includes('Searching the trade site') &&
+        !!spinner &&
+        getComputedStyle(spinner).animationName === 'search-spin' &&
+        document.getElementById('results-count').textContent === 'Searching…';
+      stopSearchActivity('search');
+      renderEmptyResults();
+      updateDirtyIndicator();
+      const idleOk = strip.hidden && !button.disabled && !button.classList.contains('is-busy') && button.textContent === 'Search';
+      showSearchError('Simulated slow trade site');
+      const errorOk = !strip.hidden &&
+        strip.classList.contains('is-error') &&
+        document.getElementById('search-activity-text').textContent.includes('Simulated slow trade site') &&
+        !loading.isConnected;
+      clearSearchError();
+      renderSearchActivity();
+      return busyOk && idleOk && errorOk && strip.hidden;
+    })()`);
     await capture(searchWindow, 'search-brand');
     closeSearchWindow({ focusGame: false });
     await wait(350);
@@ -4367,6 +4410,7 @@ async function runSmoke() {
       searchSortOk,
       searchCardOk,
       searchHoverOk,
+      searchFeedbackOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -4400,6 +4444,7 @@ async function runSmoke() {
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
+    if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!tasksShown) throw new Error('pinned task panel did not show');
     if (!taskToggleWorks) throw new Error('manual task toggle did not round-trip');
     if (!guideLensOverlapResolved) throw new Error('mini guide and S overlap');

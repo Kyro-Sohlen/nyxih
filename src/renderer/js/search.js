@@ -18,6 +18,10 @@ const selectedStatsEl = document.getElementById('selected-stats');
 const resultsEl = document.getElementById('results');
 const resultsCount = document.getElementById('results-count');
 const noteEl = document.getElementById('search-note');
+const searchActivityEl = document.getElementById('search-activity');
+const searchActivityText = document.getElementById('search-activity-text');
+const searchActivityElapsed = document.getElementById('search-activity-elapsed');
+const searchActivityClose = document.getElementById('search-activity-close');
 const toggleLiveBtn = document.getElementById('toggle-live');
 const liveBar = document.getElementById('live-bar');
 const liveStatusEl = document.getElementById('live-status');
@@ -121,6 +125,7 @@ const {
   findStatIdForModKey
 } = window.NyxihSearchSort;
 const { modAffixes, modHoverText, listedAgo, artSizeFor } = window.NyxihSearchCard;
+const { elapsedLabel, label: activityLabel, busyKey } = window.NyxihSearchActivity;
 
 function formatStat(value, key) {
   if (!Number.isFinite(value)) return '';
@@ -187,6 +192,7 @@ const state = {
   selectedSavedId: null,
   lastListings: [],
   loadingMore: false,
+  searchInitializing: false,
   lastListingRequestAt: 0,
   scrollBound: false,
   iconChoices: [],
@@ -326,6 +332,145 @@ function esc(value) {
 function note(message) {
   noteEl.textContent = message || '';
   if (message) setTimeout(() => { if (noteEl.textContent === message) noteEl.textContent = ''; }, 3500);
+}
+
+/* ---------- Search activity feedback ---------- */
+const searchActivities = new Map();
+let searchActivityTicker = null;
+let searchActivityError = '';
+let searchActivityErrorTimer = null;
+
+function activeSearchKey() {
+  return busyKey([...searchActivities.keys()]);
+}
+
+function searchOperationActive() {
+  return ['search', 'import', 'sort'].some((key) => searchActivities.has(key));
+}
+
+function updateSearchActivityElapsed() {
+  const entries = [...searchActivities.values()];
+  if (!entries.length) {
+    stopSearchActivityTicker();
+    return;
+  }
+  const startedAt = Math.min(...entries.map((entry) => entry.startedAt));
+  const text = elapsedLabel(Date.now() - startedAt);
+  if (searchActivityElapsed) searchActivityElapsed.textContent = text;
+  resultsEl.querySelectorAll('.search-loading-elapsed').forEach((el) => {
+    el.textContent = text;
+  });
+}
+
+function startSearchActivityTicker() {
+  if (searchActivityTicker) return;
+  searchActivityTicker = setInterval(updateSearchActivityElapsed, 100);
+  updateSearchActivityElapsed();
+}
+
+function stopSearchActivityTicker() {
+  if (!searchActivityTicker) return;
+  clearInterval(searchActivityTicker);
+  searchActivityTicker = null;
+}
+
+function clearSearchErrorTimer() {
+  if (!searchActivityErrorTimer) return;
+  clearTimeout(searchActivityErrorTimer);
+  searchActivityErrorTimer = null;
+}
+
+function clearSearchError() {
+  clearSearchErrorTimer();
+  searchActivityError = '';
+}
+
+function updateLoadMoreButton() {
+  const button = resultsEl.querySelector('#load-more');
+  if (!button) return;
+  button.classList.toggle('is-busy', state.loadingMore);
+  button.disabled = state.loadingMore;
+  button.textContent = state.loadingMore ? activityLabel('more').button : 'Load more';
+}
+
+function renderSearchActivity() {
+  const entries = [...searchActivities.values()];
+  const busy = entries.length > 0;
+  const error = busy ? '' : searchActivityError;
+  if (searchActivityEl) {
+    searchActivityEl.hidden = !busy && !error;
+    searchActivityEl.classList.toggle('is-error', !busy && Boolean(error));
+    searchActivityEl.classList.toggle('is-busy', busy);
+    searchActivityEl.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+  if (busy) {
+    if (searchActivityText) searchActivityText.textContent = entries[entries.length - 1].message;
+    if (searchActivityElapsed) searchActivityElapsed.hidden = false;
+    if (searchActivityClose) searchActivityClose.hidden = true;
+    startSearchActivityTicker();
+  } else if (error) {
+    if (searchActivityText) searchActivityText.textContent = error;
+    if (searchActivityElapsed) searchActivityElapsed.hidden = true;
+    if (searchActivityClose) searchActivityClose.hidden = false;
+    stopSearchActivityTicker();
+  } else {
+    stopSearchActivityTicker();
+  }
+  if (resultsEl) resultsEl.setAttribute('aria-busy', busy ? 'true' : 'false');
+  updateDirtyIndicator();
+  updateLoadMoreButton();
+  setLiveUi();
+}
+
+function startSearchActivity(key, message) {
+  clearSearchErrorTimer();
+  searchActivityError = '';
+  searchActivities.set(key, {
+    message: message || activityLabel(key).text,
+    startedAt: Date.now()
+  });
+  renderSearchActivity();
+}
+
+function stopSearchActivity(key) {
+  if (!searchActivities.has(key)) return;
+  searchActivities.delete(key);
+  renderSearchActivity();
+}
+
+function showSearchError(message) {
+  const text = String(message || 'Search failed.').trim() || 'Search failed.';
+  clearSearchError();
+  searchActivityError = text;
+  renderSearchActivity();
+  searchActivityErrorTimer = setTimeout(() => {
+    if (searchActivityError !== text) return;
+    searchActivityError = '';
+    searchActivityErrorTimer = null;
+    renderSearchActivity();
+  }, 12000);
+}
+
+function renderSearchLoading(key) {
+  const info = activityLabel(key);
+  resultsEl.innerHTML = `<div class="search-loading" role="status" aria-live="polite">
+    <span class="search-spinner" aria-hidden="true"></span>
+    <div class="search-loading-title">${esc(info.text)}</div>
+    <div class="search-loading-sub">Waiting for the official trade site — <span class="search-loading-elapsed" aria-hidden="true">${esc(elapsedLabel(0))}</span></div>
+  </div>`;
+  resultsCount.textContent = info.chip || activityLabel('search').chip;
+  resultsEl.scrollTop = 0;
+  updateSearchActivityElapsed();
+}
+
+function renderEmptyResults() {
+  resultsEl.innerHTML = '<p class="muted small">Choose filters and press Search.</p>';
+  resultsCount.textContent = 'No search yet';
+}
+
+function restoreResultsAfterFailure() {
+  if (state.lastResult) renderResults();
+  else renderEmptyResults();
 }
 
 function optionValue(value, selected) {
@@ -648,16 +793,16 @@ function saveIgnoredAccounts() {
 async function loadMoreListings({ silent = false, force = false } = {}) {
   const current = state.lastResult;
   if (!current || !current.id || state.loadingMore) return false;
+  if (activeSearchKey()) return false;
   if (!current.idsTotal || current.nextOffset >= current.idsTotal) return false;
   const wait = 1200 - (Date.now() - state.lastListingRequestAt);
-  if (wait > 0) {
-    if (!force) return false;
-    await new Promise((resolve) => setTimeout(resolve, wait));
-  }
-  state.lastListingRequestAt = Date.now();
+  if (wait > 0 && !force) return false;
   state.loadingMore = true;
-  if (!silent) note('Loading more listings…');
+  startSearchActivity('more', activityLabel('more').text);
+  updateLoadMoreButton();
   try {
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    state.lastListingRequestAt = Date.now();
     const more = await window.nyxih.tradeSearchMore({
       id: current.id,
       offset: current.nextOffset,
@@ -666,7 +811,7 @@ async function loadMoreListings({ silent = false, force = false } = {}) {
     });
     if (state.lastResult !== current) return false;
     if (!more || more.ok === false) {
-      if (!silent) note(more?.message || 'Could not load more listings.');
+      if (!silent) showSearchError(more?.message || 'Could not load more listings.');
       return false;
     }
     current.listings = [...(current.listings || []), ...(more.listings || [])];
@@ -676,10 +821,13 @@ async function loadMoreListings({ silent = false, force = false } = {}) {
       + (more.listings || []).filter((listing) => listing.hideoutToken).length;
     return true;
   } catch (error) {
-    if (!silent) note(error.message);
+    if (!silent) showSearchError(error?.message || 'Could not load more listings.');
     return false;
   } finally {
     state.loadingMore = false;
+    stopSearchActivity('more');
+    updateLoadMoreButton();
+    updateDirtyIndicator();
   }
 }
 
@@ -709,39 +857,71 @@ async function requestServerSort(sortKey) {
 
 async function serverSortByKey(deepKey) {
   if (!state.lastResult?.id) return false;
-  if (state.live.active || state.live.visible) await stopLive({ silent: true });
   const sortKey = SERVER_SORT_KEYS[deepKey];
   if (!sortKey) return false;
-  const wait = 1200 - (Date.now() - state.lastListingRequestAt);
-  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-  state.lastListingRequestAt = Date.now();
-  note('Sorting on the trade server…');
-  const result = await requestServerSort(sortKey);
-  if (!result?.ok) {
-    note(result?.message || 'Server sort failed.');
+  if (searchOperationActive()) return false;
+  startSearchActivity('sort', activityLabel('sort').text);
+  renderSearchLoading('sort');
+  note('');
+  try {
+    if (state.live.active || state.live.visible) await stopLive({ silent: true });
+    const wait = 1200 - (Date.now() - state.lastListingRequestAt);
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    state.lastListingRequestAt = Date.now();
+    const result = await requestServerSort(sortKey);
+    if (!result?.ok) {
+      stopSearchActivity('sort');
+      restoreResultsAfterFailure();
+      showSearchError(result?.message || 'Server sort failed.');
+      return false;
+    }
+    stopSearchActivity('sort');
+    state.lastResult = result;
+    return true;
+  } catch (error) {
+    stopSearchActivity('sort');
+    restoreResultsAfterFailure();
+    showSearchError(error?.message || 'Server sort failed.');
     return false;
+  } finally {
+    stopSearchActivity('sort');
+    updateDirtyIndicator();
   }
-  state.lastResult = result;
-  return true;
 }
 
 async function serverSortByModifier(key) {
   const statId = findStatIdForModKey(state.meta, key);
   if (!statId || !state.lastResult?.id) return false;
-  if (state.live.active || state.live.visible) await stopLive({ silent: true });
-  const wait = 1200 - (Date.now() - state.lastListingRequestAt);
-  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-  state.lastListingRequestAt = Date.now();
-  note('Sorting on the trade server…');
-  // The API expects the stat's domain-qualified id (`explicit.stat_*`),
-  // not `stat.explicit.stat_*`.
-  const result = await requestServerSort(statSortKey(statId));
-  if (!result?.ok) {
-    note(result?.message || 'Server sort failed.');
+  if (searchOperationActive()) return false;
+  startSearchActivity('sort', activityLabel('sort').text);
+  renderSearchLoading('sort');
+  note('');
+  try {
+    if (state.live.active || state.live.visible) await stopLive({ silent: true });
+    const wait = 1200 - (Date.now() - state.lastListingRequestAt);
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    state.lastListingRequestAt = Date.now();
+    // The API expects the stat's domain-qualified id (`explicit.stat_*`),
+    // not `stat.explicit.stat_*`.
+    const result = await requestServerSort(statSortKey(statId));
+    if (!result?.ok) {
+      stopSearchActivity('sort');
+      restoreResultsAfterFailure();
+      showSearchError(result?.message || 'Server sort failed.');
+      return false;
+    }
+    stopSearchActivity('sort');
+    state.lastResult = result;
+    return true;
+  } catch (error) {
+    stopSearchActivity('sort');
+    restoreResultsAfterFailure();
+    showSearchError(error?.message || 'Server sort failed.');
     return false;
+  } finally {
+    stopSearchActivity('sort');
+    updateDirtyIndicator();
   }
-  state.lastResult = result;
-  return true;
 }
 
 function renderResults(result) {
@@ -1021,11 +1201,9 @@ function renderResults(result) {
       note(`Ignoring ${listing.account}.`);
     });
   });
-  resultsEl.querySelector('#load-more')?.addEventListener('click', async (event) => {
-    event.currentTarget.disabled = true;
+  resultsEl.querySelector('#load-more')?.addEventListener('click', async () => {
     const added = await loadMoreListings({ force: true });
     if (added) renderResults();
-    else event.currentTarget.disabled = false;
   });
   resultsEl.querySelectorAll('[data-whisper-index]').forEach((button) => {
     button.addEventListener('click', async () => {
@@ -1113,12 +1291,21 @@ function searchPayloadKey() {
 function updateDirtyIndicator() {
   const button = document.getElementById('run-search');
   if (!button) return;
+  const busyKeyName = activeSearchKey();
+  const busy = Boolean(busyKeyName);
   const dirty =
     Boolean(state.lastResult) &&
     !state.importedQuery &&
     Boolean(state.lastPayloadKey) &&
     searchPayloadKey() !== state.lastPayloadKey;
-  button.classList.toggle('is-dirty', dirty);
+  button.classList.toggle('is-busy', busy);
+  button.classList.toggle('is-dirty', !busy && dirty);
+  button.disabled = busy || Boolean(state.searchInitializing);
+  if (busy) {
+    button.textContent = activityLabel(busyKeyName).button;
+    button.title = activityLabel(busyKeyName).text;
+    return;
+  }
   button.textContent = dirty ? 'Search •' : 'Search';
   button.title = dirty ? 'Filters changed — run the search' : 'Run the search';
 }
@@ -1597,7 +1784,8 @@ function setLiveUi() {
   const running = Boolean(live.active && ['connecting', 'searching', 'waiting'].includes(live.status));
   const failed = Boolean(live.status && ['error', 'rate-limited', 'login-required'].includes(live.status));
   const visible = Boolean(live.visible || live.active || live.watchId);
-  toggleLiveBtn.disabled = !(state.lastResult?.id || live.active || visible);
+  toggleLiveBtn.disabled =
+    Boolean(activeSearchKey()) || !(state.lastResult?.id || live.active || visible);
   toggleLiveBtn.classList.toggle('is-live', running);
   toggleLiveBtn.classList.toggle('is-error', Boolean(live.active && failed));
   toggleLiveBtn.setAttribute('aria-pressed', running ? 'true' : 'false');
@@ -1862,16 +2050,21 @@ if (window.nyxih.onTradeSearchLiveSettings) {
 
 async function runSearch() {
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
-  const button = document.getElementById('run-search');
-  button.disabled = true;
-  toggleLiveBtn.disabled = true;
-  note('Searching…');
+  if (searchOperationActive()) return;
+  startSearchActivity('search', activityLabel('search').text);
+  renderSearchLoading('search');
+  note('');
   try {
     const result = await window.nyxih.tradeSearchRun(payloadState());
     if (!result || result.ok === false) {
-      note(result?.message || 'Search failed.');
+      const message = result?.message || 'Search failed.';
+      stopSearchActivity('search');
+      restoreResultsAfterFailure();
+      showSearchError(message);
+      note(message);
       return;
     }
+    stopSearchActivity('search');
     state.importedQuery = null;
     state.lastPayloadKey = searchPayloadKey();
     state.lastSearchLabel = queryNameEl.value.trim() || state.league;
@@ -1880,9 +2073,13 @@ async function runSearch() {
     setLiveUi();
     note('');
   } catch (error) {
-    note(error.message);
+    const message = error?.message || 'Search failed.';
+    stopSearchActivity('search');
+    restoreResultsAfterFailure();
+    showSearchError(message);
+    note(message);
   } finally {
-    button.disabled = false;
+    stopSearchActivity('search');
     setLiveUi();
     updateDirtyIndicator();
   }
@@ -2048,6 +2245,10 @@ document.getElementById('toggle-filters').addEventListener('click', () => {
 document.getElementById('open-trade').addEventListener('click', () => {
   if (state.lastUrl) window.nyxih.openExternal(state.lastUrl);
 });
+searchActivityClose?.addEventListener('click', () => {
+  clearSearchError();
+  renderSearchActivity();
+});
 document.getElementById('clear-ignored').addEventListener('click', () => {
   state.ignoredAccounts.clear();
   saveIgnoredAccounts();
@@ -2141,6 +2342,7 @@ livePopupBtn.addEventListener('click', async () => {
   }
 });
 document.getElementById('clear-filters').addEventListener('click', async () => {
+  if (activeSearchKey()) return;
   if (state.live.active || state.live.visible) await stopLive({ silent: true });
   state.liveHitIds.clear();
   state.filters = {};
@@ -2157,8 +2359,10 @@ document.getElementById('clear-filters').addEventListener('click', async () => {
   state.importedQuery = null;
   state.lastSearchLabel = '';
   setFiltersCollapsed(false);
+  clearSearchError();
   updateDirtyIndicator();
   setLiveUi();
+  renderSearchActivity();
   note('Filters cleared.');
 });
 document.addEventListener('keydown', (event) => {
@@ -2175,21 +2379,25 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function runImportedQuery(payload) {
-  if (state.live.active || state.live.visible) await stopLive({ silent: true });
-  const button = document.getElementById('run-search');
-  if (button) button.disabled = true;
-  note('Opening search in Nyxih Trade…');
+  const queryBody =
+    payload.queryBody && payload.queryBody.query
+      ? payload.queryBody
+      : payload.query
+        ? { query: payload.query, sort: payload.sort || { price: 'asc' } }
+        : null;
+  if (!queryBody) {
+    note('Nothing to open in Trade.');
+    return;
+  }
+  if (searchOperationActive()) {
+    note('Wait for the current search to finish.');
+    return;
+  }
+  startSearchActivity('import', activityLabel('import').text);
+  renderSearchLoading('import');
+  note('');
   try {
-    const queryBody =
-      payload.queryBody && payload.queryBody.query
-        ? payload.queryBody
-        : payload.query
-          ? { query: payload.query, sort: payload.sort || { price: 'asc' } }
-          : null;
-    if (!queryBody) {
-      note('Nothing to open in Trade.');
-      return;
-    }
+    if (state.live.active || state.live.visible) await stopLive({ silent: true });
     const leagueSelect = document.getElementById('query-league');
     if (payload.league) {
       if (![...leagueSelect.options].some((option) => option.value === payload.league)) {
@@ -2209,9 +2417,14 @@ async function runImportedQuery(payload) {
       game: payload.game || state.game
     });
     if (!result?.ok) {
-      note(result?.message || 'Could not open that search.');
+      const message = result?.message || 'Could not open that search.';
+      stopSearchActivity('import');
+      restoreResultsAfterFailure();
+      showSearchError(message);
+      note(message);
       return;
     }
+    stopSearchActivity('import');
     state.importedQuery = {
       queryBody,
       league: payload.league || result.league || state.league,
@@ -2228,9 +2441,13 @@ async function runImportedQuery(payload) {
     setLiveUi();
     note(payload.label ? `Opened in Trade: ${payload.label}` : 'Search opened from Price Check.');
   } catch (error) {
-    note(error.message);
+    const message = error?.message || 'Could not open that search.';
+    stopSearchActivity('import');
+    restoreResultsAfterFailure();
+    showSearchError(message);
+    note(message);
   } finally {
-    if (button) button.disabled = false;
+    stopSearchActivity('import');
     updateDirtyIndicator();
   }
 }
@@ -2331,6 +2548,10 @@ let searchInitialized = false;
 async function initializeSearch(payload = null) {
   if (searchInitialized) return;
   searchInitialized = true;
+  state.searchInitializing = true;
+  startSearchActivity('init', activityLabel('init').text);
+  renderSearchLoading('init');
+  note('');
   try {
     const meta = await window.nyxih.tradeSearchMeta();
     state.meta = meta;
@@ -2361,6 +2582,17 @@ async function initializeSearch(payload = null) {
   } catch (error) {
     searchInitialized = false;
     filtersPane.innerHTML = `<p class="pane-empty">Could not load official filters: ${esc(error.message)}</p>`;
+    stopSearchActivity('init');
+    restoreResultsAfterFailure();
+    showSearchError(`Could not load official filters: ${error.message}`);
+  } finally {
+    state.searchInitializing = false;
+    stopSearchActivity('init');
+    if (!state.lastResult && !activeSearchKey() && resultsEl.querySelector('.search-loading')) {
+      renderEmptyResults();
+    }
+    updateDirtyIndicator();
+    setLiveUi();
   }
 }
 

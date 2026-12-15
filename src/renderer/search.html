@@ -86,6 +86,12 @@
               <button class="btn small" id="clear-filters" type="button">Clear</button>
             </div>
           </div>
+          <div class="search-activity" id="search-activity" role="status" aria-live="polite" hidden>
+            <span class="search-activity-spinner" aria-hidden="true"></span>
+            <span class="search-activity-text" id="search-activity-text"></span>
+            <span class="search-activity-elapsed" id="search-activity-elapsed" aria-hidden="true"></span>
+            <button class="search-activity-close" id="search-activity-close" type="button" title="Dismiss" aria-label="Dismiss" hidden>×</button>
+          </div>
           <div class="live-bar" id="live-bar" hidden>
             <span class="live-dot" aria-hidden="true"></span>
             <span class="live-status" id="live-status">Live search</span>
@@ -164,8 +170,9 @@
         <p class="muted small" style="margin:10px 14px 14px">Renaming a category updates all its saved searches. Deleting it moves those searches to Uncategorized.</p>
       </div>
     </div>
-    <script src="./js/search-sort.js"></script>
-    <script src="./js/search-card.js"></script>
-    <script src="./js/search.js"></script>
+  <script src="./js/search-sort.js"></script>
+  <script src="./js/search-card.js"></script>
+  <script src="./js/search-activity.js"></script>
+  <script src="./js/search.js"></script>
   </body>
 </html>
