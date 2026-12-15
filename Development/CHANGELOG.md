@@ -85,6 +85,15 @@
 - **Docs:** new `docs/search-source-mapping.md` (GGG citations + full PoE1/PoE2
   source table + architecture + verification); updated `docs/FEATURES.md`,
   `docs/roll-classification.md`.
+  Released as 0.103.2 (`5e8c129`, tag `v0.103.2`, workflow 49614348757,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.2). Auto-update
+  0.103.1 → 0.103.2 verified on the first launch (installed by ~25 s). The
+  installed 0.103.2 package was run against the reported amulet: desecrated
+  Life → `explicit.stat_3299347043` (label desecrated, no orIds), implicit Life
+  Regen → `implicit.stat_3325883026` (disabled), Accuracy →
+  `explicit.stat_803737631`, crafted chaos → explicit. State restored to PoE2 /
+  Automatic / Conquerors, clean mini, icon 46,368, Helper 12,120, window
+  24,540, live popup 1581,8, sound+popup true.
 
 ## 0.103.1 - 2026-12-15 - normal affixes with influence-like names
 
@@ -3047,7 +3056,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
