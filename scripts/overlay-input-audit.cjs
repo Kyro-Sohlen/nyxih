@@ -64,6 +64,20 @@ check(
   'the global hook must own in-game drags; DOM drag is a fallback, and the lens must follow the cursor across the Helper'
 );
 check(
+  'live search uses verified PoE1/new PoE2 endpoints, caps watchers and always closes sockets',
+  read('src/main/trade/live-protocol.js').includes("wss://pathofexile2.com/api/trade/live") &&
+    read('src/main/trade/live-protocol.js').includes('maxWatches: 2') &&
+    read('src/main/trade/live-search.js').includes("cookie.name === 'POESESSID'") &&
+    read('src/main/trade/live-search.js').includes('for (const token of ids)') &&
+    read('src/main/trade/live-search.js').includes('code === 1013') &&
+    read('src/main/main.js').includes("pathofexile2.com/login") &&
+    read('src/main/main.js').includes('liveSearch.stopAll()') &&
+    read('src/renderer/js/search.js').includes('tradeSearchLiveStart') &&
+    read('src/renderer/search.html').includes('id="live-bar"') &&
+    read('test/live-search.test.mjs').includes('live search stays inside GGG-safe limits'),
+  'live sockets must use the verified authenticated endpoints, stay within 2 watches, fetch short-lived tokens singly, and close with the panel/app'
+);
+check(
   'trade search is not excluded from game ownership',
   !main.includes('win === searchWindow || win === tradeLoginWindow'),
   'trade search must not stay topmost over the desktop'

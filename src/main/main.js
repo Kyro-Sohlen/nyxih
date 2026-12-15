@@ -8,7 +8,7 @@
  * use. All state lives here; renderers get snapshots.
  */
 
-const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, screen, session } = require('electron');
+const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, Notification, protocol, screen, session } = require('electron');
 const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
@@ -46,6 +46,7 @@ const settingsStore = require('./settings');
 const mini = require('./mini');
 const library = require('./library');
 const tradeHttp = require('./trade/http');
+const liveSearch = require('./trade/live-search');
 const {
   copyHoveredItem,
   readClipboardText,
@@ -153,6 +154,10 @@ let searchWindowExpanded = false;
 let searchWindowRestore = null;
 let tradeLoginWindow = null;
 let tradeLoginPoll = null;
+let tradeLoginGame = 'poe1';
+let liveNotifyTimer = null;
+let liveNotifyPending = null;
+let liveNotifyLastAt = 0;
 let marketWindow = null;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
@@ -2010,17 +2015,21 @@ async function logoutTradeAccount() {
   try {
     const cookies = await session.defaultSession.cookies.get({});
     for (const cookie of cookies) {
-      if (!/pathofexile\.com$/i.test(cookie.domain || '')) continue;
+      const domain = String(cookie.domain || '');
+      if (!/(?:^|\.)pathofexile2?\.com$/i.test(domain)) continue;
       const url = `https://${String(cookie.domain || 'www.pathofexile.com').replace(/^\./, '')}${cookie.path || '/'}`;
       await session.defaultSession.cookies.remove(url, cookie.name);
     }
-    await session.defaultSession.clearStorageData({
-      origin: 'https://www.pathofexile.com',
-      storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage']
-    });
+    for (const origin of ['https://www.pathofexile.com', 'https://pathofexile2.com']) {
+      await session.defaultSession.clearStorageData({
+        origin,
+        storages: ['cookies', 'localstorage', 'sessionstorage', 'cachestorage']
+      });
+    }
   } catch {
     /* logout is best effort */
   }
+  liveSearch.stopAll();
   return { loggedIn: false, account: '' };
 }
 
@@ -2045,12 +2054,35 @@ function restoreAfterTradeLogin() {
   applyMiniSurfaces();
 }
 
-function openTradeLogin() {
-  if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
-    tradeLoginWindow.show();
-    tradeLoginWindow.focus();
-    return;
+async function tradeLoginSucceeded(game = tradeLoginGame) {
+  if (game === 'poe2') {
+    try {
+      return (await liveSearch.newSiteProfile()).loggedIn;
+    } catch {
+      return false;
+    }
   }
+  return hasPoesessid();
+}
+
+function openTradeLogin(game = 'poe1') {
+  const target = game === 'poe2' ? 'poe2' : 'poe1';
+  if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) {
+    if (tradeLoginGame !== target) {
+      tradeLoginGame = target;
+      tradeLoginWindow.setTitle(target === 'poe2' ? 'Nyxih — Path of Exile 2 login' : 'Nyxih — Path of Exile login');
+      tradeLoginWindow.loadURL(target === 'poe2' ? 'https://pathofexile2.com/login' : 'https://www.pathofexile.com/login');
+      tradeLoginWindow.show();
+      tradeLoginWindow.focus();
+      return;
+    } else {
+      tradeLoginWindow.show();
+      tradeLoginWindow.focus();
+      return;
+    }
+  }
+  tradeLoginGame = target;
+  const isPoe2 = target === 'poe2';
   tradeLoginWindow = new BrowserWindow({
     width: 980,
     height: 760,
@@ -2058,7 +2090,7 @@ function openTradeLogin() {
     minHeight: 500,
     alwaysOnTop: true,
     skipTaskbar: true,
-    title: 'Nyxih — Path of Exile login',
+    title: isPoe2 ? 'Nyxih — Path of Exile 2 login' : 'Nyxih — Path of Exile login',
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -2070,6 +2102,7 @@ function openTradeLogin() {
     try {
       const host = new URL(url).hostname;
       return host === 'pathofexile.com' || host.endsWith('.pathofexile.com')
+        || host === 'pathofexile2.com' || host.endsWith('.pathofexile2.com')
         || host === 'cloudflare.com' || host.endsWith('.cloudflare.com');
     } catch {
       return false;
@@ -2082,12 +2115,18 @@ function openTradeLogin() {
   tradeLoginWindow.webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   // Do NOT replace Electron's stock user agent here. Cloudflare Turnstile
   // rejects a plain-Chrome UA that ships no matching client hints.
-  tradeLoginWindow.loadURL('https://www.pathofexile.com/login');
+  tradeLoginWindow.loadURL(isPoe2 ? 'https://pathofexile2.com/login' : 'https://www.pathofexile.com/login');
   tradeLoginWindow.webContents.on('did-navigate', async (_event, url) => {
     writeHotkeyDebug({ event: 'login-navigate', url: String(url).slice(0, 160) });
-    if (!/pathofexile\.com\/(?:account\/view-profile|my-account)/i.test(url)) return;
-    if (await hasPoesessid()) {
-      noteTradeLogin();
+    if (isPoe2) {
+      let host = '';
+      try { host = new URL(url).hostname; } catch { /* ignore */ }
+      if (!host.endsWith('pathofexile2.com') || /\/login/i.test(url)) return;
+    } else if (!/pathofexile\.com\/(?:account\/view-profile|my-account)/i.test(url)) {
+      return;
+    }
+    if (await tradeLoginSucceeded(target)) {
+      noteTradeLogin(target);
       closeTradeLogin();
     }
   });
@@ -2097,29 +2136,97 @@ function openTradeLogin() {
     tradeLoginWindow.focus();
   });
   tradeLoginWindow.on('closed', () => {
+    const closedGame = tradeLoginGame;
     if (tradeLoginPoll) clearInterval(tradeLoginPoll);
     tradeLoginPoll = null;
     tradeLoginWindow = null;
+    tradeLoginGame = 'poe1';
     restoreAfterTradeLogin();
+    // If the user closed the window right after finishing login, make sure the
+    // Trade Search header still learns about it.
+    void tradeLoginSucceeded(closedGame).then((ok) => {
+      if (ok) noteTradeLogin(closedGame);
+    });
   });
   tradeLoginPoll = setInterval(async () => {
     if (!tradeLoginWindow || tradeLoginWindow.isDestroyed()) return;
-    if (!(await hasPoesessid())) return;
+    if (!(await tradeLoginSucceeded(tradeLoginGame))) return;
     try {
       await session.defaultSession.cookies.flushStore();
     } catch {
       /* persistence is best effort */
     }
     closeTradeLogin();
-    noteTradeLogin();
+    noteTradeLogin(tradeLoginGame);
   }, 2000);
   tradeLoginPoll.unref?.();
 }
 
-function noteTradeLogin() {
+function noteTradeLogin(game = 'poe1') {
   if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) {
-    searchWindow.webContents.send('nyxih:trade-search:login-ok');
+    searchWindow.webContents.send('nyxih:trade-search:login-ok', { game });
   }
+}
+
+function sendLiveEvent(payload) {
+  if (!searchWindow || searchWindow.isDestroyed()) return;
+  try {
+    searchWindow.webContents.send('nyxih:trade-search:live', payload);
+  } catch {
+    /* window is going away */
+  }
+}
+
+function showLiveNotification({ watch, listings = [], count = 0 } = {}) {
+  try {
+    const focused = searchWindow && !searchWindow.isDestroyed()
+      && searchWindow.isVisible() && searchWindow.isFocused();
+    if (focused) return;
+    if (!Notification.isSupported()) return;
+    const first = listings[0] || {};
+    const label = watch?.label || watch?.league || 'Trade Search';
+    const amount = count > 1 ? `${count} new listings` : 'New listing';
+    const detail = count > 1
+      ? label
+      : `${first.name || first.typeLine || 'New listing'}${Number.isFinite(Number(first.price?.amount)) && first.price?.currency ? ` — ${first.price.amount} ${first.price.currency}` : ''}`;
+    const notification = new Notification({
+      title: `Nyxih Live Search — ${label}`.slice(0, 120),
+      body: `${amount}${detail ? ` · ${detail}` : ''}`.slice(0, 200),
+      silent: true
+    });
+    notification.on('click', () => {
+      void openSearchWindow();
+      if (searchWindow && !searchWindow.isDestroyed()) {
+        searchWindow.show();
+        searchWindow.focus();
+      }
+    });
+    notification.show();
+  } catch {
+    /* notifications are best effort */
+  }
+}
+
+function notifyLiveHits({ watch, listings = [], count = 0 } = {}) {
+  // High-volume searches can produce several hits per second; coalesce desktop
+  // notifications into at most one every 2.5 seconds.
+  if (!liveNotifyPending) {
+    liveNotifyPending = { watch, listings: [], count: 0 };
+  }
+  liveNotifyPending.watch = watch || liveNotifyPending.watch;
+  liveNotifyPending.count += Number(count) || 0;
+  liveNotifyPending.listings.push(...(Array.isArray(listings) ? listings : []));
+  if (liveNotifyPending.listings.length > 5) liveNotifyPending.listings = liveNotifyPending.listings.slice(0, 5);
+  if (liveNotifyTimer) return;
+  const wait = Math.max(0, 2500 - (Date.now() - liveNotifyLastAt));
+  liveNotifyTimer = setTimeout(() => {
+    liveNotifyTimer = null;
+    const pending = liveNotifyPending;
+    liveNotifyPending = null;
+    liveNotifyLastAt = Date.now();
+    if (pending) showLiveNotification(pending);
+  }, wait);
+  liveNotifyTimer.unref?.();
 }
 
 function sendWhenReady(win, channel, payload) {
@@ -2150,6 +2257,7 @@ async function openSearchWindow(payload = null) {
       searchWindow = null;
       searchWindowExpanded = false;
       searchWindowRestore = null;
+      liveSearch.stopAll();
     });
   }
   // Trade search is an in-game panel too; own it before the first visible frame
@@ -2223,6 +2331,9 @@ function closeRegexBuilderWindow() {
 }
 
 function closeSearchWindow({ focusGame = true } = {}) {  if (!searchWindow || searchWindow.isDestroyed()) return;
+  // Live search sockets are tied to the Trade Search panel; never leave one
+  // running after the panel is hidden.
+  liveSearch.stopAll();
   // A login window is a deliberate external foreground window. Do not pull
   // focus back to the game while the user is logging in.
   if (tradeLoginWindow && !tradeLoginWindow.isDestroyed()) focusGame = false;
@@ -2611,6 +2722,11 @@ let shuttingDown = false;
 function shutdownCleanly() {
   if (shuttingDown) return;
   shuttingDown = true;
+  try {
+    liveSearch.stopAll();
+  } catch {
+    /* live sockets */
+  }
   try {
     if (cursorPollTimer) clearInterval(cursorPollTimer);
     if (overlayDebugTimer) clearInterval(overlayDebugTimer);
@@ -3204,9 +3320,17 @@ async function start() {
         return { ok: false, message: error.message };
       }
     },
-    tradeSearchLogin: () => openTradeLogin(),
+    tradeSearchLogin: (payload = {}) => openTradeLogin(payload?.game || settingsStore.get().gameProfile || 'poe2'),
     tradeSearchLogout: () => logoutTradeAccount(),
-    tradeSearchLoginStatus: () => searchService.loginProfile(),
+    tradeSearchLoginStatus: (payload = {}) => liveSearch.liveLoginStatus(payload?.game || settingsStore.get().gameProfile || 'poe2'),
+    tradeSearchLiveStart: (payload = {}) => liveSearch.start({
+      ...payload,
+      cacheDir: path.join(app.getPath('userData'), 'cache'),
+      onEvent: sendLiveEvent,
+      onNotify: notifyLiveHits
+    }),
+    tradeSearchLiveStop: (payload = {}) => liveSearch.stop(payload?.id),
+    tradeSearchLiveStatus: () => liveSearch.getState(),
     marketData: (payload = {}) => getMarketData(app, {
       game: settingsStore.get().gameProfile || 'poe2',
       league: settingsStore.get().trade?.league || '',

@@ -18,6 +18,14 @@ const selectedStatsEl = document.getElementById('selected-stats');
 const resultsEl = document.getElementById('results');
 const resultsCount = document.getElementById('results-count');
 const noteEl = document.getElementById('search-note');
+const toggleLiveBtn = document.getElementById('toggle-live');
+const liveBar = document.getElementById('live-bar');
+const liveStatusEl = document.getElementById('live-status');
+const liveLeagueEl = document.getElementById('live-league');
+const liveHitsEl = document.getElementById('live-hits');
+const liveLoginBtn = document.getElementById('live-login');
+const liveRetryBtn = document.getElementById('live-retry');
+const liveStopBtn = document.getElementById('live-stop');
 const savedList = document.getElementById('saved-list');
 const itemSuggestionsEl = document.getElementById('item-suggestions');
 const queryNameEl = document.getElementById('query-name');
@@ -78,6 +86,10 @@ const STAT_DEFS = [
   ['ward', 'Ward'],
   ['spirit', 'Spirit']
 ];
+
+// Keep the live "NEW" feed bounded: GGG's own site caps live results at 500,
+// but our cards are heavier, so 200 extra cards keeps rendering responsive.
+const LIVE_UI_MAX_HITS = 200;
 
 // Statistics that can also be expressed as a real trade query filter. Used for
 // deep sorting: raise/lower the threshold and ask GGG for a new server page.
@@ -188,7 +200,23 @@ const state = {
   sortModKey: '',
   lastPayloadKey: '',
   importedQuery: null,
-  saveDraft: { icon: '', color: '#c9ccd1' }
+  lastSearchLabel: '',
+  saveDraft: { icon: '', color: '#c9ccd1' },
+  live: {
+    active: false,
+    visible: false,
+    watchId: '',
+    game: '',
+    league: '',
+    searchId: '',
+    label: '',
+    status: '',
+    message: '',
+    hits: 0,
+    unread: 0,
+    pendingStart: false
+  },
+  liveHitIds: new Set()
 };
 
 try {
@@ -677,6 +705,7 @@ async function requestServerSort(sortKey) {
 
 async function serverSortByKey(deepKey) {
   if (!state.lastResult?.id) return false;
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
   const sortKey = SERVER_SORT_KEYS[deepKey];
   if (!sortKey) return false;
   const wait = 1200 - (Date.now() - state.lastListingRequestAt);
@@ -695,6 +724,7 @@ async function serverSortByKey(deepKey) {
 async function serverSortByModifier(key) {
   const statId = findStatIdForModKey(state.meta, key);
   if (!statId || !state.lastResult?.id) return false;
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
   const wait = 1200 - (Date.now() - state.lastListingRequestAt);
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   state.lastListingRequestAt = Date.now();
@@ -716,11 +746,23 @@ function renderResults(result) {
   const allSource = state.lastResult?.listings || [];
   state.lastListings = allSource;
   const source = allSource.filter((listing) => !state.ignoredAccounts.has(listing.account));
-  const listings = sortListings(source, {
-    sortKey: state.sortKey,
-    sortDir: state.sortDir,
-    sortModKey: state.sortModKey
-  });
+  // New live-search hits stay pinned at the top (newest first) so they cannot
+  // be buried by a price/mod sort; sorting all listings once the user clicks a
+  // sort header clears the pin and sorts everything normally.
+  const liveNew = state.liveHitIds.size
+    ? source.filter((listing) => state.liveHitIds.has(listing.id))
+    : [];
+  const rest = state.liveHitIds.size
+    ? source.filter((listing) => !state.liveHitIds.has(listing.id))
+    : source;
+  const listings = [
+    ...liveNew,
+    ...sortListings(rest, {
+      sortKey: state.sortKey,
+      sortDir: state.sortDir,
+      sortModKey: state.sortModKey
+    })
+  ];
   state.lastOrdered = listings;
   const clearIgnored = document.getElementById('clear-ignored');
   if (clearIgnored) {
@@ -878,12 +920,13 @@ function renderResults(result) {
           )
           .join('')}</div>`
       : '';
-    return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}">
+    const isLiveNew = state.liveHitIds.has(listing.id);
+    return `<article class="result-card ggg-card rarity-border-${rarity} rarity-frame-${rarity}${isLiveNew ? ' is-live-new' : ''}">
       <div class="ggg-layout">
         <div class="ggg-item${artClass ? ` art-${artClass}` : ''}"><div class="ggg-art">${icon}${socketsRow}</div></div>
         <div class="ggg-info">
           <div class="ggg-head">
-            <div class="ggg-title">${esc(title)}</div>
+            <div class="ggg-title">${esc(title)}${isLiveNew ? '<span class="ggg-live-badge">NEW</span>' : ''}</div>
             ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
             ${listing.corrupted ? `<div class="ggg-corrupt">${esc('Corrupted')}</div>` : ''}
           </div>
@@ -934,6 +977,7 @@ function renderResults(result) {
         state.sortDir = -1;
         state.sortModKey = '';
       }
+      state.liveHitIds.clear();
       const deepKey = canonicalStatKey(key.startsWith('prop:') ? key.slice(5) : key);
       renderResults();
       if (SERVER_SORT_KEYS[deepKey]) {
@@ -954,6 +998,7 @@ function renderResults(result) {
         state.sortModKey = key;
         state.sortDir = -1;
       }
+      state.liveHitIds.clear();
       renderResults();
       try {
         if (await serverSortByModifier(key)) renderResults();
@@ -1490,9 +1535,284 @@ function closeCategoryDialog() {
   categoryDialog.hidden = true;
 }
 
+/* ---------------- live search ---------------- */
+
+let liveAudio = null;
+
+function primeLiveAudio() {
+  try {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    liveAudio = liveAudio || new AudioCtor();
+    if (liveAudio.state === 'suspended') void liveAudio.resume();
+  } catch {
+    /* sound is optional */
+  }
+}
+
+function freshLiveState(overrides = {}) {
+  return {
+    active: false,
+    visible: false,
+    watchId: '',
+    game: '',
+    league: '',
+    searchId: '',
+    label: '',
+    status: '',
+    message: '',
+    hits: 0,
+    unread: 0,
+    pendingStart: false,
+    ...overrides
+  };
+}
+
+function liveLabelText() {
+  const name = queryNameEl.value.trim();
+  return (state.lastSearchLabel || name || state.lastResult?.label || state.league || 'Trade Search').slice(0, 80);
+}
+
+function setLiveUi() {
+  const live = state.live;
+  const running = Boolean(live.active && ['connecting', 'searching', 'waiting'].includes(live.status));
+  const failed = Boolean(live.status && ['error', 'rate-limited', 'login-required'].includes(live.status));
+  const visible = Boolean(live.visible || live.active || live.watchId);
+  toggleLiveBtn.disabled = !(state.lastResult?.id || live.active || visible);
+  toggleLiveBtn.classList.toggle('is-live', running);
+  toggleLiveBtn.classList.toggle('is-error', Boolean(live.active && failed));
+  toggleLiveBtn.setAttribute('aria-pressed', running ? 'true' : 'false');
+  toggleLiveBtn.title = running
+    ? 'Live Search is on — click to stop'
+    : live.status === 'login-required'
+      ? 'Log in to use Live Search'
+      : failed
+        ? 'Live Search needs attention'
+        : 'Watch this search for new listings';
+  liveBar.hidden = !visible;
+  liveBar.classList.toggle('is-error', failed);
+  liveBar.classList.toggle('is-waiting', live.status === 'waiting');
+  if (!visible) return;
+  const fallback = live.status === 'connecting'
+    ? 'Connecting to live search…'
+    : live.status === 'searching'
+      ? 'Live — watching for new listings'
+      : live.status === 'waiting'
+        ? 'Reconnecting…'
+        : live.status === 'stopped'
+          ? 'Live search stopped.'
+          : 'Live search';
+  liveStatusEl.textContent = live.message || fallback;
+  liveLeagueEl.textContent = live.league || '';
+  liveHitsEl.textContent = `${Number(live.hits) || 0} new`;
+  liveHitsEl.classList.toggle('is-zero', !Number(live.hits));
+  liveLoginBtn.hidden = live.status !== 'login-required';
+  liveRetryBtn.hidden = !(live.active && live.status === 'error');
+  liveStopBtn.textContent = live.active ? 'Stop' : 'Dismiss';
+}
+
+function clearLive({ keepHits = false, render = true } = {}) {
+  state.live = freshLiveState();
+  if (!keepHits) state.liveHitIds.clear();
+  if (render && state.lastResult) renderResults();
+  setLiveUi();
+}
+
+async function stopLive({ silent = false } = {}) {
+  const watchId = state.live.watchId;
+  try {
+    await window.nyxih.tradeSearchLiveStop(watchId ? { id: watchId } : {});
+  } catch {
+    /* stopping is best effort */
+  }
+  clearLive({ keepHits: false });
+  if (!silent) note('Live search stopped.');
+}
+
+async function startLive(overrides = {}) {
+  primeLiveAudio();
+  const game = overrides.game || state.game;
+  const league = overrides.league || state.lastResult?.league || state.league;
+  const searchId = overrides.searchId || state.lastResult?.id;
+  const label = overrides.label || liveLabelText();
+  if (!searchId) {
+    note('Run a search before starting Live Search.');
+    return { ok: false, reason: 'no-search', message: 'Run a search before starting Live Search.' };
+  }
+  if (state.live.active || state.live.watchId) await stopLive({ silent: true });
+  let result;
+  try {
+    result = await window.nyxih.tradeSearchLiveStart({ game, league, searchId, label });
+  } catch (error) {
+    result = { ok: false, reason: 'error', message: error?.message || 'Could not start Live Search.' };
+  }
+  if (!result || result.ok === false) {
+    state.live = freshLiveState({
+      visible: true,
+      game,
+      league,
+      searchId,
+      label,
+      status: result?.reason || 'error',
+      message: result?.message || 'Could not start Live Search.',
+      pendingStart: result?.reason === 'login-required'
+    });
+    setLiveUi();
+    note(result?.message || 'Could not start Live Search.');
+    return result;
+  }
+  const watch = result.watch || {};
+  state.live = freshLiveState({
+    active: true,
+    visible: true,
+    watchId: watch.id || '',
+    game: watch.game || game,
+    league: watch.league || league,
+    searchId: watch.searchId || searchId,
+    label: watch.label || label,
+    status: watch.status || 'connecting',
+    message: watch.message || 'Connecting to live search…',
+    hits: Number(watch.hits) || 0
+  });
+  state.liveHitIds.clear();
+  setLiveUi();
+  note('Live search started — waiting for new listings.');
+  return result;
+}
+
+async function restartLive() {
+  primeLiveAudio();
+  const info = {
+    game: state.live.game || state.game,
+    league: state.live.league || state.lastResult?.league || state.league,
+    searchId: state.live.searchId || state.lastResult?.id,
+    label: state.live.label || liveLabelText()
+  };
+  await stopLive({ silent: true });
+  await startLive(info);
+}
+
+async function liveLogin() {
+  state.live.pendingStart = true;
+  const game = state.live.game || state.game;
+  note(game === 'poe2'
+    ? 'Log in on pathofexile2.com; Live Search will start automatically.'
+    : 'Log in on pathofexile.com; Live Search will start automatically.');
+  await window.nyxih.tradeSearchLogin({ game });
+}
+
+function playLiveChime(count = 1) {
+  try {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    liveAudio = liveAudio || new AudioCtor();
+    if (liveAudio.state === 'suspended') void liveAudio.resume();
+    const now = liveAudio.currentTime;
+    const notes = count > 1 ? [660, 880] : [880];
+    notes.forEach((frequency, index) => {
+      const oscillator = liveAudio.createOscillator();
+      const gain = liveAudio.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, now + index * 0.12);
+      gain.gain.linearRampToValueAtTime(0.11, now + index * 0.12 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.12 + 0.34);
+      oscillator.connect(gain).connect(liveAudio.destination);
+      oscillator.start(now + index * 0.12);
+      oscillator.stop(now + index * 0.12 + 0.36);
+    });
+  } catch {
+    /* sound is optional */
+  }
+}
+
+function applyLiveWatch(watch) {
+  state.live = {
+    ...state.live,
+    active: watch.status !== 'stopped',
+    visible: true,
+    watchId: watch.id,
+    game: watch.game || state.live.game || state.game,
+    league: watch.league || state.live.league,
+    searchId: watch.searchId || state.live.searchId,
+    label: watch.label || state.live.label,
+    status: watch.status,
+    message: watch.message || '',
+    hits: Math.max(Number(watch.hits) || 0, Number(state.live.hits) || 0),
+    pendingStart: false
+  };
+  setLiveUi();
+}
+
+function handleLiveEvent(event) {
+  const watch = event?.watch;
+  if (!watch || !state.live.watchId || state.live.watchId !== watch.id) return;
+  if (event.type === 'listings') {
+    if (!state.lastResult || state.lastResult.id !== watch.searchId) return;
+    const existing = new Set((state.lastResult.listings || []).map((listing) => listing.id));
+    const fresh = (Array.isArray(event.listings) ? event.listings : [])
+      .filter((listing) => listing && listing.id && !existing.has(listing.id));
+    if (!fresh.length) return;
+    const room = Math.max(0, LIVE_UI_MAX_HITS - state.liveHitIds.size);
+    const accepted = fresh.slice(0, room);
+    state.lastResult.total = (Number(state.lastResult.total) || 0) + (Number(event.count) || fresh.length);
+    state.live.active = true;
+    state.live.visible = true;
+    state.live.status = watch.status || 'searching';
+    state.live.message = watch.message || 'Live — watching for new listings';
+    state.live.hits = Math.max(Number(watch.hits) || 0, Number(state.live.hits) || 0);
+    state.live.unread += fresh.length;
+    if (!accepted.length) {
+      setLiveUi();
+      note('Live display is full (200 new hits) — stop and restart Live to refresh.');
+      return;
+    }
+    state.lastResult.listings = [...accepted, ...(state.lastResult.listings || [])];
+    for (const listing of accepted) state.liveHitIds.add(listing.id);
+    renderResults();
+    playLiveChime(accepted.length);
+    setLiveUi();
+    note(`${accepted.length} new listing${accepted.length === 1 ? '' : 's'} — Live Search.`);
+    return;
+  }
+  if (watch.status === 'stopped') {
+    clearLive({ keepHits: true });
+    return;
+  }
+  state.live.active = true;
+  state.live.visible = true;
+  state.live.status = watch.status;
+  state.live.message = watch.message || '';
+  state.live.hits = Math.max(Number(watch.hits) || 0, Number(state.live.hits) || 0);
+  setLiveUi();
+  if (['error', 'rate-limited', 'login-required'].includes(watch.status)) {
+    note(watch.message || 'Live search needs attention.');
+  }
+}
+
+async function syncLiveFromBackend() {
+  try {
+    const watches = await window.nyxih.tradeSearchLiveStatus();
+    if (!Array.isArray(watches) || !watches.length) {
+      if (state.live.active || state.live.watchId) clearLive({ keepHits: true });
+      return;
+    }
+    const current = watches.find((watch) => watch.id === state.live.watchId) || watches[0];
+    if (current.searchId === state.lastResult?.id) applyLiveWatch(current);
+  } catch {
+    /* status is optional */
+  }
+}
+
+if (window.nyxih.onTradeSearchLive) {
+  window.nyxih.onTradeSearchLive((event) => handleLiveEvent(event));
+}
+
 async function runSearch() {
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
   const button = document.getElementById('run-search');
   button.disabled = true;
+  toggleLiveBtn.disabled = true;
   note('Searching…');
   try {
     const result = await window.nyxih.tradeSearchRun(payloadState());
@@ -1502,13 +1822,16 @@ async function runSearch() {
     }
     state.importedQuery = null;
     state.lastPayloadKey = searchPayloadKey();
+    state.lastSearchLabel = queryNameEl.value.trim() || state.league;
     setFiltersCollapsed((Number(result.total) || 0) > 0);
     renderResults(result);
+    setLiveUi();
     note('');
   } catch (error) {
     note(error.message);
   } finally {
     button.disabled = false;
+    setLiveUi();
     updateDirtyIndicator();
   }
 }
@@ -1690,33 +2013,66 @@ function setLoggedIn(statusOrBoolean) {
   const logout = document.getElementById('trade-logout');
   button.textContent = status.loggedIn ? (status.account ? `Logged in · ${status.account}` : 'Logged in') : 'Login';
   button.title = status.loggedIn
-    ? `Logged in as ${status.account || 'PoE account'}`
-    : 'Log in to pathofexile.com for Travel to Hideout';
+    ? `Logged in as ${status.account || 'PoE account'} on ${state.game === 'poe2' ? 'pathofexile2.com' : 'pathofexile.com'}`
+    : state.game === 'poe2'
+      ? 'Log in on pathofexile2.com for Live Search'
+      : 'Log in on pathofexile.com for Travel to Hideout and Live Search';
   button.classList.toggle('is-logged-in', Boolean(status.loggedIn));
   logout.hidden = !status.loggedIn;
 }
 
 document.getElementById('trade-login').addEventListener('click', async () => {
-  const status = await window.nyxih.tradeSearchLoginStatus();
+  const status = await window.nyxih.tradeSearchLoginStatus({ game: state.game });
   if (status?.loggedIn) {
     note(`Already logged in${status.account ? ` as ${status.account}` : ''}. Use Log out to switch account.`);
     return;
   }
-  note('Log in with your PoE account, then Travel will work.');
-  await window.nyxih.tradeSearchLogin();
+  if (state.live.status === 'login-required') state.live.pendingStart = true;
+  note(state.game === 'poe2'
+    ? 'Log in on pathofexile2.com for Live Search.'
+    : 'Log in on pathofexile.com for Travel to Hideout and Live Search.');
+  await window.nyxih.tradeSearchLogin({ game: state.game });
 });
 document.getElementById('trade-logout').addEventListener('click', async () => {
-  await window.nyxih.tradeSearchLogout();
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
+  await window.nyxih.tradeSearchLogout({ game: state.game });
   setLoggedIn(false);
   note('Logged out. Click Login to sign in again.');
 });
 if (window.nyxih.onTradeSearchLogin) {
   window.nyxih.onTradeSearchLogin(() => {
     setLoggedIn(true);
-    note('Logged in. Travel to Hideout is ready.');
+    const resume = state.live.pendingStart || state.live.status === 'login-required';
+    const info = {
+      game: state.live.game || state.game,
+      league: state.live.league || state.lastResult?.league || state.league,
+      searchId: state.live.searchId || state.lastResult?.id,
+      label: state.live.label || liveLabelText()
+    };
+    state.live.pendingStart = false;
+    note(state.game === 'poe2'
+      ? 'Logged in. Live Search is ready.'
+      : 'Logged in. Travel to Hideout and Live Search are ready.');
+    if (resume && info.searchId) void startLive(info);
   });
 }
-document.getElementById('clear-filters').addEventListener('click', () => {
+toggleLiveBtn.addEventListener('click', async () => {
+  if (state.live.active || state.live.watchId) {
+    await stopLive();
+    return;
+  }
+  if (state.live.status === 'login-required') {
+    await liveLogin();
+    return;
+  }
+  await startLive();
+});
+liveStopBtn.addEventListener('click', () => { void stopLive(); });
+liveRetryBtn.addEventListener('click', () => { void restartLive(); });
+liveLoginBtn.addEventListener('click', () => { void liveLogin(); });
+document.getElementById('clear-filters').addEventListener('click', async () => {
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
+  state.liveHitIds.clear();
   state.filters = {};
   state.stats = [];
   state.itemKind = null;
@@ -1729,8 +2085,10 @@ document.getElementById('clear-filters').addEventListener('click', () => {
   state.lastResult = null;
   state.lastPayloadKey = '';
   state.importedQuery = null;
+  state.lastSearchLabel = '';
   setFiltersCollapsed(false);
   updateDirtyIndicator();
+  setLiveUi();
   note('Filters cleared.');
 });
 document.addEventListener('keydown', (event) => {
@@ -1747,6 +2105,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 async function runImportedQuery(payload) {
+  if (state.live.active || state.live.visible) await stopLive({ silent: true });
   const button = document.getElementById('run-search');
   if (button) button.disabled = true;
   note('Opening search in Nyxih Trade…');
@@ -1789,12 +2148,14 @@ async function runImportedQuery(payload) {
       game: payload.game || result.game || state.game,
       label: payload.label || ''
     };
+    state.lastSearchLabel = payload.label || queryNameEl.value.trim() || state.league;
     state.lastPayloadKey = '';
     state.sortKey = '';
     state.sortDir = -1;
     state.sortModKey = '';
     setFiltersCollapsed(true);
     renderResults(result);
+    setLiveUi();
     note(payload.label ? `Opened in Trade: ${payload.label}` : 'Search opened from Price Check.');
   } catch (error) {
     note(error.message);
@@ -1805,9 +2166,13 @@ async function runImportedQuery(payload) {
 }
 
 async function handleTradeOpen(payload) {
-  if (!payload) return;
+  if (!payload) {
+    await syncLiveFromBackend();
+    return;
+  }
   if (payload.queryBody || payload.query) {
     await runImportedQuery(payload);
+    await syncLiveFromBackend();
     return;
   }
   // Fallback for callers that only know the item: open a base/unique search.
@@ -1824,6 +2189,7 @@ async function handleTradeOpen(payload) {
     if (payload.status) document.getElementById('query-status').value = payload.status;
     await runSearch();
   }
+  await syncLiveFromBackend();
 }
 
 let searchInitialized = false;
@@ -1847,10 +2213,12 @@ async function initializeSearch(payload = null) {
     enhanceSelects(document.querySelector('.search-fields'));
     syncSelects();
     try {
-      setLoggedIn(await window.nyxih.tradeSearchLoginStatus());
+      setLoggedIn(await window.nyxih.tradeSearchLoginStatus({ game: state.game }));
     } catch {
       setLoggedIn(false);
     }
+    setLiveUi();
+    await syncLiveFromBackend();
     document.getElementById('add-stat-group').disabled = false;
     await refreshSaved();
     if (payload) await handleTradeOpen(payload);

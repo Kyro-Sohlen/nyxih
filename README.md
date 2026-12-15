@@ -61,7 +61,16 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.99.7
+## Status: 0.100.0
+
+- **Live Search (0.100.0).** Trade Search can watch a search for new listings,
+  for Path of Exile 1 and for the new `pathofexile2.com` PoE2 trade site. New
+  hits get a NEW badge and are pinned at the top, with a chime and desktop
+  notification when Trade Search is not focused. A live bar shows connection
+  state and new-hit count with Stop / Retry / Log in. One live search runs at a
+  time (hard cap of two); disconnects and rate limits stop cleanly instead of
+  looping; starting a new search or closing Trade Search closes the socket.
+  PoE2 uses the new-site Login once; PoE1 uses the existing login.
 
 - **i button cursor (0.99.7).** Hovering the round i under the N shows the normal
   hand pointer instead of a text I-beam; the click behaviour is unchanged.
@@ -278,7 +287,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

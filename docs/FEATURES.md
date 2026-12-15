@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.99.7 (2026-12-15)
+**Status:** current as of 0.100.0 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -57,6 +57,14 @@
   travel / whisper / ignore actions.
 - Instant Buyout default, saved searches, stat filters, server-side sorting,
   hide filters, open on site and load more.
+- **Live Search** for both games: press **Live** to watch the current search.
+  New listings arrive with a NEW badge pinned at the top, with a chime and a
+  desktop notification when Trade Search is not focused. The live bar shows
+  connection state, league and new-hit count with Stop / Retry live / Log in.
+  PoE2 uses the new `pathofexile2.com` site session (one-time Login); PoE1 uses
+  the existing pathofexile.com session. One live search runs at a time (hard cap
+  of two), auth/rate-limit failures stop instead of looping, and starting a new
+  search or closing Trade Search closes the socket.
 - The maximize button toggles between the remembered windowed size and a large
   view without losing the windowed bounds.
 
@@ -151,7 +159,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   client, because the client has no unique→base/mod relation.
 - PoE2 data was re-extracted from the installed 1.0 client (Steam build `27312575`); the item catalog covers all released base names. The PoE2 POB `Uniques/` export exists but is **partial** — e.g. dagger/axe/sword/claw/flail/soulcore have **0 entries** in both our vendored copy and the current POB-PoE2 dev tree. That is why PoE2 unique layouts/base mappings cannot be filled the same way as PoE1.
 - No fabricated prices, campaign objectives or item layouts. Missing data stays missing.
-- Trade API is used for **live price searches only**; Nyxih does not scrape the trade website or mass-crawl it.
+- The official trade API and live-search WebSockets are used for price and live search only; Nyxih does not scrape the trade website or mass-crawl it.
 - No game memory, game process reading, or automatic item copying.
 
 ---

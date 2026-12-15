@@ -703,3 +703,86 @@
   .ggg-actions .result-action svg,
   .ggg-actions .result-ignore-icon svg { width: 12px; height: 12px; }
 }
+
+/* ---------- live search ---------- */
+.live-toggle.is-live {
+  border-color: rgba(127, 227, 200, 0.65);
+  color: #c8fff2;
+  background: rgba(80, 180, 160, 0.16);
+  box-shadow: 0 0 0 1px rgba(127, 227, 200, 0.12);
+}
+.live-toggle.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #7fe3c8;
+  vertical-align: 1px;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+.live-toggle.is-error {
+  border-color: rgba(255, 178, 122, 0.55);
+  color: #ffd2ac;
+}
+.live-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 8px;
+  padding: 6px 9px;
+  border: 1px solid rgba(127, 227, 200, 0.26);
+  border-radius: 6px;
+  background: rgba(14, 32, 34, 0.72);
+  color: var(--text-2, var(--muted));
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.live-bar[hidden] { display: none; }
+.live-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fe3c8;
+  box-shadow: 0 0 0 3px rgba(127, 227, 200, 0.12);
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+.live-bar.is-error { border-color: rgba(255, 178, 122, 0.34); background: rgba(40, 28, 18, 0.72); }
+.live-bar.is-error .live-dot { background: #ffb27a; box-shadow: 0 0 0 3px rgba(255, 178, 122, 0.12); animation: none; }
+.live-bar.is-waiting .live-dot { background: #e8cf98; box-shadow: 0 0 0 3px rgba(232, 207, 152, 0.12); }
+.live-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-league { color: var(--faint, var(--muted)); white-space: nowrap; }
+.live-league:not(:empty)::before { content: '·'; margin-right: 6px; }
+.live-hits {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(127, 227, 200, 0.14);
+  color: #b6f7e8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.live-hits.is-zero { color: var(--muted); background: rgba(255, 255, 255, 0.05); }
+.live-spacer { flex: 1 1 auto; }
+.live-bar .btn { flex: 0 0 auto; }
+@keyframes live-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.ggg-card.is-live-new {
+  border-color: rgba(127, 227, 200, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(127, 227, 200, 0.14);
+}
+.ggg-live-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(127, 227, 200, 0.18);
+  color: #a9f5e4;
+  font: 700 8.5px/1.4 var(--font, sans-serif);
+  letter-spacing: 0.07em;
+  vertical-align: 2px;
+}

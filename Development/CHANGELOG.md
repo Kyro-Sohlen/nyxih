@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.100.0 - 2026-12-15 - Live Search for PoE 1 and PoE 2
+
+- **Live Search backend** (`src/main/trade/live-search.js`,
+  `live-protocol.js`):
+  - PoE1: verified `wss://www.pathofexile.com/api/trade/live/<league>/<id>`
+    with the existing pathofexile.com session.
+  - PoE2: new-site `wss://pathofexile2.com/api/trade/live/poe2/<league>/<id>`.
+    The new site's HTTP API uses a DPoP bearer token, but its WebSocket
+    handshake carries cookies; logging in through the PoE2 OAuth flow sets a
+    pathofexile2.com `POESESSID`, which the live socket accepts. The old
+    `/api/trade2/live` route is never used. Verified open + `auth:true` and
+    live hits on the new host.
+  - Live protocol finding: both games now send `{count, result: "<JWT>"}`.
+    The token is short-lived (~8 s) and is NOT accepted comma-joined in the old
+    fetch endpoint ("Invalid query; Token is invalid"). Tokens are now fetched
+    promptly, one token per fetch request, through the shared `fetch` rate
+    limiter; batching several tokens caused the earlier 400s.
+  - PoE2 login support: `openTradeLogin(game)` loads
+    `pathofexile2.com/login` (OAuth via pathofexile.com, allowed hosts include
+    both sites + Cloudflare); poll/did-navigate/close detects the new-site
+    `POESESSID` session and closes the window; header reads the game-specific
+    login status. Logout clears both domains.
+  - Limits: max 2 watchers (UI runs one), no retry on 401/403/429 or close 1013,
+    at most two backed-off retries (15 s / 30 s) for unexpected drops, a custom
+    "live search" status for clean failures, short token collection (400 ms),
+    and teardown on Trade Search close/quit/logout.
+  - Renderer: Live toggle + live bar (status, league, new count, Log in / Retry
+    live / Stop), NEW badges and pinned live hits, light chime (AudioContext
+    primed on the Live click), desktop notifications when Trade Search is not
+    focused (coalesced to at most one per 2.5 s), 200-new-card live display cap,
+    live hits sorted normally after a sort click, and automatic stop before any
+    new search / server sort / imported query / filter clear.
+  - New tests: `test/live-protocol.test.mjs` and `test/live-search.test.mjs`;
+    audit check for endpoints/cap/teardown.
+  - Verified in dev build: PoE1 live open/auth/hit and PoE2 live open/auth/hits
+    on the new site; 0.99.7 -> 0.100.0 background auto-update verified after
+    release.
+
 ## 0.99.7 - 2026-12-15 - Helper i button pointer cursor
 
 - The round i button in `guide-toggle.html` contains the text "i", so Chromium
@@ -2713,7 +2751,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 

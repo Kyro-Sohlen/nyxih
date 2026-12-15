@@ -81,9 +81,20 @@
               <button class="btn small" id="toggle-filters" type="button" title="Hide the top stat filters (side filters stay visible)">Hide filters</button>
               <button class="btn small" id="save-search" type="button" title="Save this search">Save search</button>
               <button class="btn small" id="open-trade" type="button" disabled>Open on site</button>
+              <button class="btn small live-toggle" id="toggle-live" type="button" title="Watch this search for new listings" aria-pressed="false" disabled>Live</button>
               <button class="btn small primary" id="run-search" type="button">Search</button>
               <button class="btn small" id="clear-filters" type="button">Clear</button>
             </div>
+          </div>
+          <div class="live-bar" id="live-bar" hidden>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="live-status" id="live-status">Live search</span>
+            <span class="live-league" id="live-league"></span>
+            <span class="live-hits" id="live-hits">0 new</span>
+            <span class="live-spacer"></span>
+            <button class="btn small" id="live-login" type="button" hidden>Log in</button>
+            <button class="btn small" id="live-retry" type="button" hidden>Retry live</button>
+            <button class="btn small" id="live-stop" type="button">Stop</button>
           </div>
           <div class="results" id="results">
             <p class="muted small">Choose filters and press Search.</p>

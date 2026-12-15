@@ -202,12 +202,15 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:meta', () => ctx.tradeSearchMeta?.() || null);
   ipcMain.handle('nyxih:trade-search:leagues', () => ctx.tradeSearchLeagues?.() || []);
   ipcMain.handle('nyxih:trade-search:travel', (_event, payload) => ctx.tradeSearchTravel?.(payload || {}) || { ok: false });
-  ipcMain.handle('nyxih:trade-search:login', () => {
-    ctx.tradeSearchLogin?.();
+  ipcMain.handle('nyxih:trade-search:login', (_event, payload) => {
+    ctx.tradeSearchLogin?.(payload || {});
     return true;
   });
-  ipcMain.handle('nyxih:trade-search:login-status', () => ctx.tradeSearchLoginStatus?.() || { loggedIn: false, account: '' });
-  ipcMain.handle('nyxih:trade-search:logout', () => ctx.tradeSearchLogout?.() || { loggedIn: false });
+  ipcMain.handle('nyxih:trade-search:login-status', (_event, payload) => ctx.tradeSearchLoginStatus?.(payload || {}) || { loggedIn: false, account: '' });
+  ipcMain.handle('nyxih:trade-search:logout', (_event, payload) => ctx.tradeSearchLogout?.(payload || {}) || { loggedIn: false });
+  ipcMain.handle('nyxih:trade-search:live-start', (_event, payload) => ctx.tradeSearchLiveStart?.(payload || {}) || { ok: false, reason: 'unavailable' });
+  ipcMain.handle('nyxih:trade-search:live-stop', (_event, payload) => ctx.tradeSearchLiveStop?.(payload || {}) || { ok: false });
+  ipcMain.handle('nyxih:trade-search:live-status', () => ctx.tradeSearchLiveStatus?.() || []);
   ipcMain.handle('nyxih:market:data', (_event, payload) => ctx.marketData?.(payload) || null);
   ipcMain.handle('nyxih:market:open', () => { ctx.openMarket?.(); return true; });
   ipcMain.handle('nyxih:market:favorites-open', () => { ctx.openMarketFavorites?.(); return true; });
