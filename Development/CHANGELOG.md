@@ -84,7 +84,29 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.103.8 (`cceada8`, tag `v0.103.8`, workflow 49661387976,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.8). Auto-update
+  0.103.7 → 0.103.8 verified on first launch (~25–35 s).
+- Installed package checks:
+  - installed source has `Astrolabe` mapping + `parseNinjaOverview` +
+    `sparkline`; `aggregateLiveOffers`; no `cardMarket`; price view has
+    `currency-spark`, `Value ≈`, `Indicative ≈`, no `Exchange listings`/
+    `currency-offers`/`priceWarning`; price-window has the bulk toast; CSS has
+    `.currency-spark.is-up`; Runic fixture + mock selector present.
+  - installed `priceCheck` for Runic Astrolabe (Covens, temp budget) returned
+    `source: poe.ninja`, `lowest: 4.37`, `change: 78.23`, `volume: 26`,
+    7 sparkline samples, 9 siblings, `listings: 0`, no offers; stages only
+    `parsed → search` (no GGG exchange request).
+  - app left running (8 processes): PoE2 / Automatic / Conquerors, PoE1 league
+    Covens, mini clean, window 24,540 (420×780), live popup 1581,8, sound+popup
+    true; game foreground and `game-focus` focused:true (`poe2`); Helper at
+    12,120 (height 338), Guide toggle at 61,528, lens auto-resolved to 46,466
+    so it stays clear of the taller Helper; lens position 46,466 persisted.
+- Startup smoke rendered the Runic fixture and passed `priceBulkOk` (plus all
+  0.103.7 features); screenshot copied to
+  `Documentation/media/price-bulk-runic.png`.
+- No live GGG trade searches were sent; the only external request for this
+  change was the poe.ninja public economy overview.
 
 ## 0.103.7 - 2026-12-15 - Services Beasts/PoE1 bosses, expandable Live Search popup, Regex Builder split
 
