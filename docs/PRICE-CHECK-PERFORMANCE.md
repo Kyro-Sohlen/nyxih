@@ -182,7 +182,8 @@ top listings for a changed query, the fetch is skipped entirely.
     price-check call started and the dirty flag cleared;
   - clicks a filter toggle, asserts no request starts and Search shows dirty,
     then one real Search click starts exactly one check.
-- Full matrix 294/294; audit 98 checks. No live GGG requests were made for the
+- At 0.103.5: full matrix 294/294; audit 98 checks (now 296/296 and 100 checks
+  with the 0.103.6 lens tests). No live GGG requests were made for the
   automated tests; the two controlled live queries above are the only live
   requests and are recorded separately from the user's rate-limit state.
 

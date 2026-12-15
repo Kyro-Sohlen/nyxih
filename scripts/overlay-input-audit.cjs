@@ -64,6 +64,41 @@ check(
   'the global hook must own in-game drags; DOM drag is a fallback, and the lens must follow the cursor across the Helper'
 );
 check(
+  'N lens verifies stale-focus clicks against WindowFromPoint, not the 800 ms focus poll',
+  read('src/main/clickthrough.js').includes('WindowFromPoint(POINT point)') &&
+    read('src/main/clickthrough.js').includes('GetAncestor(child, 2)') &&
+    read('src/main/clickthrough.js').includes('function hitTest(x, y)') &&
+    read('src/main/clickthrough.js').includes('function hitAllowsLens(hit, iconHwnd)') &&
+    read('src/main/clickthrough.js').includes('function prepare()') &&
+    main.includes('function beginLensGesture') &&
+    main.includes('function verifyLensPress') &&
+    main.includes('const press = beginLensGesture(cursor, event, { pending: true });') &&
+    main.includes('clickthrough.hitTest(press.hitPoint.x, press.hitPoint.y)') &&
+    main.includes("event: allowed ? 'lens-hit-allowed' : 'lens-hit-blocked'") &&
+    main.includes('lens-up-pending') &&
+    main.includes('lastCompanionToggleAt < press.pressAt') &&
+    main.includes('clickthrough.prepare()') &&
+    !main.includes('pointInWindow(iconWindow, cursor) && lensInputAllowed()') &&
+    main.includes('lensHitTestOk') &&
+    main.includes('lensStaleFocusClickOk') &&
+    read('test/lens-hit.test.mjs').includes('N lens click after alt-tab is verified by WindowFromPoint instead of the focus poll') &&
+    read('docs/LENS-ALT-TAB.md').includes('click-time WindowFromPoint verification') &&
+    read('docs/LENS-ALT-TAB.md').includes('GameWatch'),
+  'a stale gameFocused must not turn a real lens click into a no-op; verify the window under the cursor'
+);
+check(
+  'click-time lens hit test fails closed when another app covers the lens',
+  read('src/main/clickthrough.js').includes("root !== '' && root !== '0' && root === String(iconHwnd)") &&
+    main.includes('if (!allowed) {') &&
+    main.includes('if (lensDrag && lensDrag.verifying) lensDrag = null;') &&
+    read('test/lens-hit.test.mjs').includes('lens hit-test accepts only the lens root HWND and fails closed') &&
+    read('test/lens-hit.test.mjs').includes("hitAllowsLens({ root: '33' }, '22')") &&
+    read('docs/LENS-ALT-TAB.md').includes('fail closed') &&
+    read('docs/LENS-ALT-TAB.md').includes('a click on a covering app never reaches') &&
+    read('test/lens-drag.test.mjs').includes('the global mouse hook keeps ownership of a lens drag once it starts'),
+  'a click on Chrome covering the lens must not toggle Nyxih; non-lens, null and helper-failure results must be rejected'
+);
+check(
   'live search uses verified PoE1/new PoE2 endpoints, caps watchers and always closes sockets',
   read('src/main/trade/live-protocol.js').includes("wss://pathofexile2.com/api/trade/live") &&
     read('src/main/trade/live-protocol.js').includes('maxWatches: 2') &&

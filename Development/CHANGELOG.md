@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.103.6 - 2026-12-15 - N lens reacts on the first click after alt-tab
+
+### Root cause
+
+- Since 0.99.5 the N lens was deliberately gated by `lensInputAllowed()` =
+  `gameFocused || BrowserWindow.getFocusedWindow()`. `gameFocused` comes from
+  GameWatch, whose PowerShell helper polls `GetForegroundWindow()` every 800 ms.
+- After tabbing out and back, the poll could still say `focused:false` for one
+  or more samples while the lens was already clickable. PoE's mouse capture also
+  swallows Chromium's DOM click fallback, so the global hook was the only path
+  and it rejected the press. Clicking inside the game let the watcher catch up;
+  the next N click worked. The 0.99.5 note called this a deliberate trade-off
+  because a rectangle check could toggle Nyxih through Chrome covering the lens.
+
+### Fix (click-time WindowFromPoint verification)
+
+- `src/main/clickthrough.js` (the existing persistent native hit-test helper)
+  gained `hit x y`: `WindowFromPoint` + `GetAncestor(..., GA_ROOT)` +
+  `GetForegroundWindow`, returned as child/root/foreground HWNDs. Exposed
+  `hitTest`, pure `hitAllowsLens(hit, iconHwnd)` and `prepare` for warm-up.
+- `src/main/main.js`:
+  - Normal focused clicks keep the immediate fast path.
+  - If `lensInputAllowed()` is false, `beginLensGesture(..., { pending: true })`
+    creates a pending press; `verifyLensPress` calls the native hit test. It is
+    allowed **only** when the root HWND under the cursor is the lens root
+    (`hitAllowsLens`); anything else (Chrome, game, desktop, null, helper
+    failure) fails closed and clears the gesture.
+  - Pending press tracks moved/released state and `pressAt`; if the mouse is
+    released during the check, verification toggles once when allowed; a drag
+    moves to the final cursor position and resolves overlap; a new press
+    elsewhere cancels the pending check.
+  - Duplicate suppression: if the DOM fallback handled the same press,
+    `lastCompanionToggleAt >= pressAt` prevents a second toggle.
+  - Physical hook coordinates are passed to `WindowFromPoint`; DIP→physical
+    conversion covers the smoke/test path. The helper is warmed at startup
+    beside the input hook; a cold hit check gets 4 s.
+  - `lens-up-pending`, `lens-hit-allowed` and `lens-hit-blocked` are written to
+    `hotkey-debug.log` for future diagnosis.
+- Scope: N lens only; normal fast path, DOM fallback, game-owned non-topmost
+  window model, and the i Helper toggle's native-mode DOM ownership are
+  unchanged.
+
+### Tests / docs
+
+- New `test/lens-hit.test.mjs` (2 tests): `hitAllowsLens` accepts only the lens
+  root and fails closed on other/null/zero; source lock for the hit helper,
+  pending press path, release handling, duplicate guard and warm-up.
+- `test/lens-drag.test.mjs` updated for the shared `beginLensGesture` builder.
+- Smoke additions (`lensHitTestOk`, `lensStaleFocusClickOk`): make the lens
+  topmost, verify `WindowFromPoint` resolves to it, set `gameFocused=false`,
+  create a pending press, release it, verify the Companion opens.
+- Docs: new `docs/LENS-ALT-TAB.md`; FEATURES/README updated.
+- Matrix 296/296; overlay input audit 100 checks.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.5 - 2026-12-15 - Price Check: first-click fix + faster prices
 
 ### First Search click lost after editing (root cause + fix)

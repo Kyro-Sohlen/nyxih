@@ -15,7 +15,11 @@ test('the global mouse hook keeps ownership of a lens drag once it starts', () =
   assert.doesNotMatch(iconDrag, /lensDrag = null/);
   // If the DOM fallback already started, the global hook takes over on the
   // same press instead of running two loops or getting stuck on stale state.
-  assert.match(main, /iconDomDrag = null;\s*\n\s*lensDrag = \{/);
+  // The press object (normal and hit-test-verified) is built in beginLensGesture.
+  assert.match(
+    main,
+    /iconDomDrag = null;\s*\n\s*const press = \{[\s\S]*?\n  \};\s*\n\s*lensDrag = press;/
+  );
 });
 
 test('overlap resolution never yanks the lens away while it is being dragged', () => {

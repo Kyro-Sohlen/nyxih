@@ -700,6 +700,144 @@ function lensInputAllowed() {
   return gameFocused || Boolean(BrowserWindow.getFocusedWindow());
 }
 
+/**
+ * The focus watcher is a poll, so its cached `gameFocused` can still be false
+ * right after alt-tabbing back while the lens is already the window under the
+ * cursor. Before the poll catches up, verify the press against the real window
+ * under the cursor (`WindowFromPoint`): the lens may take the click only if it
+ * is actually on top at that point. This keeps the old safety guarantee (a
+ * covered lens must not toggle Nyxih through Chrome) without making the first
+ * N click after alt-tab depend on the next 800 ms focus sample.
+ */
+function lensHitPoint(event, cursor) {
+  if (event && Number.isFinite(event.x) && Number.isFinite(event.y)) {
+    return { x: event.x, y: event.y };
+  }
+  try {
+    return screen.dipToScreenPoint({ x: Math.round(cursor.x), y: Math.round(cursor.y) });
+  } catch {
+    return { x: Math.round(cursor.x), y: Math.round(cursor.y) };
+  }
+}
+
+function beginLensGesture(cursor, event, { pending = false } = {}) {
+  if (!iconWindow || iconWindow.isDestroyed()) return null;
+  writeHotkeyDebug({
+    event: pending ? 'lens-down-pending' : 'lens-down',
+    cursor,
+    attached: overlay.isAttached()
+  });
+  const [winX, winY] = iconWindow.getPosition();
+  // The global hook is the reliable owner. If the DOM fallback already started
+  // for this press, take over (and ignore its later moves) rather than running
+  // two drag loops or blocking a real drag on stale DOM state.
+  iconDomDrag = null;
+  const press = {
+    startX: cursor.x,
+    startY: cursor.y,
+    winX,
+    winY,
+    moved: false,
+    verifying: pending,
+    allowed: !pending,
+    released: false,
+    pressAt: Date.now(),
+    lastCursor: cursor,
+    hitPoint: lensHitPoint(event, cursor)
+  };
+  lensDrag = press;
+  if (!pending) {
+    const iconTarget = surfaceDragTargetAt(cursor);
+    if (iconTarget) {
+      surfaceDrag = {
+        name: iconTarget.surface.name,
+        mode: 'move',
+        edge: '',
+        bounds: iconTarget.bounds,
+        startX: cursor.x,
+        startY: cursor.y,
+        moved: false
+      };
+      overlay.setShapeSuppressed(true);
+    }
+  }
+  return press;
+}
+
+function updateLensGesture(press, cursor) {
+  if (!press || press !== lensDrag) return;
+  press.lastCursor = cursor;
+  const dx = cursor.x - press.startX;
+  const dy = cursor.y - press.startY;
+  if (!press.moved && Math.hypot(dx, dy) < 12) return;
+  press.moved = true;
+  // A pending press must not drag anything until WindowFromPoint confirms the
+  // lens is the window under the cursor.
+  if (press.verifying && !press.allowed) return;
+  moveIcon({ x: Math.round(press.winX + dx), y: Math.round(press.winY + dy) });
+}
+
+async function verifyLensPress(press) {
+  if (!press || press !== lensDrag) return;
+  let hit = null;
+  try {
+    hit = await clickthrough.hitTest(press.hitPoint.x, press.hitPoint.y);
+  } catch {
+    hit = null;
+  }
+  if (press !== lensDrag) return;
+  const iconHwnd = windowHwndString(iconWindow);
+  const allowed = clickthrough.hitAllowsLens(hit, iconHwnd);
+  writeHotkeyDebug({
+    event: allowed ? 'lens-hit-allowed' : 'lens-hit-blocked',
+    hit,
+    iconHwnd,
+    foreground: hit?.foreground || null
+  });
+  if (!allowed) {
+    lensDrag = null;
+    surfaceDrag = null;
+    overlay.setShapeSuppressed(false);
+    return;
+  }
+  press.verifying = false;
+  press.allowed = true;
+  iconDomDrag = null;
+  // The pointer may have moved or been released while the native check was in
+  // flight. Finish that gesture now rather than losing the click.
+  if (press.moved) {
+    const target = press.lastCursor;
+    moveIcon({
+      x: Math.round(press.winX + target.x - press.startX),
+      y: Math.round(press.winY + target.y - press.startY)
+    });
+  }
+  if (press.released) {
+    const moved = press.moved;
+    lensDrag = null;
+    if (!moved) {
+      // The renderer's DOM fallback may already have handled this same press.
+      if (lastCompanionToggleAt < press.pressAt) toggleCompanion();
+    } else {
+      resolveLensGuideOverlap();
+    }
+    return;
+  }
+  const iconTarget = surfaceDragTargetAt(press.lastCursor);
+  if (iconTarget) {
+    surfaceDrag = {
+      name: iconTarget.surface.name,
+      mode: 'move',
+      edge: '',
+      bounds: iconTarget.bounds,
+      startX: press.startX,
+      startY: press.startY,
+      moved: false
+    };
+    overlay.setShapeSuppressed(true);
+  }
+}
+
 function setGuidePassthrough(value) {
   if (value === guidePassthroughActive) return;
   guidePassthroughActive = Boolean(value);
@@ -2995,14 +3133,22 @@ function startCursorPoll() {
       lastButtonProbeAt = Date.now();
       overlay.isLeftButtonDown().then((down) => {
         if (down) return;
-        const lensClick = lensDrag && !lensDrag.moved;
-        const lensMoved = Boolean(lensDrag && lensDrag.moved);
+        const pendingLens = lensDrag && lensDrag.verifying && !lensDrag.allowed ? lensDrag : null;
+        const lensClick = Boolean(lensDrag && !lensDrag.moved && !pendingLens);
+        const lensMoved = Boolean(lensDrag && lensDrag.moved && !pendingLens);
         const guideClick = guideTogglePress;
-        lensDrag = null;
+        if (pendingLens) {
+          // Wait for the click-time hit test; it decides on release.
+          pendingLens.released = true;
+          pendingLens.lastCursor = screen.getCursorScreenPoint();
+          writeHotkeyDebug({ event: 'lens-up-pending', moved: pendingLens.moved, via: 'poll' });
+        } else {
+          lensDrag = null;
+          if (lensClick) toggleCompanion();
+          if (lensMoved) resolveLensGuideOverlap();
+        }
         surfaceDrag = null;
         guideTogglePress = false;
-        if (lensClick) toggleCompanion();
-        if (lensMoved) resolveLensGuideOverlap();
         // In the default native-window mode the i button's own DOM click owns
         // the toggle; only the one-DOM experiment needs the global hook here.
         if (guideClick && overlayHostEnabled) toggleMiniGuide();
@@ -3013,9 +3159,12 @@ function startCursorPoll() {
       const cursor = screen.getCursorScreenPoint();
       const dx = cursor.x - lensDrag.startX;
       const dy = cursor.y - lensDrag.startY;
+      lensDrag.lastCursor = cursor;
       if (lensDrag.moved || Math.hypot(dx, dy) >= 12) {
         lensDrag.moved = true;
-        moveIcon({ x: Math.round(lensDrag.winX + dx), y: Math.round(lensDrag.winY + dy) });
+        if (!lensDrag.verifying || lensDrag.allowed) {
+          moveIcon({ x: Math.round(lensDrag.winX + dx), y: Math.round(lensDrag.winY + dy) });
+        }
       }
     }
     if (!overlay.isAttached() || overlay.isDomDragging()) return;
@@ -3129,8 +3278,10 @@ async function start() {
   }
 
   // Start the input hook now, not inside the hotkey handler: the first
-  // synthetic keystroke is lost while the hook thread spins up.
+  // synthetic keystroke is lost while the hook thread spins up. Warm the native
+  // helper early as well so a stale-focus lens click does not wait for it.
   writeHotkeyDebug({ event: 'input-init', ready: prepareInput() });
+  clickthrough.prepare();
 
   // Print Screen can open the Windows snipping front end without a detectable
   // process in time. Suspend Nyxih immediately; the watcher extends the suspension
@@ -3166,35 +3317,19 @@ async function start() {
     // but never a click. Drive the lens from the global hook instead. Use the
     // Electron cursor point so hit testing stays in DIPs on scaled displays.
     const cursor = hookPointer(event);
-    if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor) && lensInputAllowed()) {
-      writeHotkeyDebug({ event: 'lens-down', cursor, attached: overlay.isAttached() });
-      const [winX, winY] = iconWindow.getPosition();
-      // The global hook is the reliable owner. If the DOM fallback already
-      // started for this press, take over (and ignore its later moves) rather
-      // than running two drag loops or blocking a real drag on stale DOM state.
-      iconDomDrag = null;
-      lensDrag = {
-        startX: cursor.x,
-        startY: cursor.y,
-        winX,
-        winY,
-        moved: false
-      };
-      const iconTarget = surfaceDragTargetAt(cursor);
-      if (iconTarget) {
-        surfaceDrag = {
-          name: iconTarget.surface.name,
-          mode: 'move',
-          edge: '',
-          bounds: iconTarget.bounds,
-          startX: cursor.x,
-          startY: cursor.y,
-          moved: false
-        };
-        overlay.setShapeSuppressed(true);
+    if ((event.button === 0 || event.button === 1) && pointInWindow(iconWindow, cursor)) {
+      if (lensInputAllowed()) {
+        beginLensGesture(cursor, event, { pending: false });
+      } else {
+        // Focus poll may lag after alt-tab. Let WindowFromPoint decide whether
+        // this press really landed on the lens before arming the gesture.
+        const press = beginLensGesture(cursor, event, { pending: true });
+        if (press) void verifyLensPress(press);
       }
       return;
     }
+    // Any new press outside the lens invalidates an unresolved click-time check.
+    if (lensDrag && lensDrag.verifying) lensDrag = null;
     if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor) && lensInputAllowed()) {
       guideTogglePress = true;
       return;
@@ -3329,12 +3464,7 @@ async function start() {
         else if (overlay.isInteractive()) overlay.setPassive();
       }
     }
-    if (!lensDrag) return;
-    const dx = cursor.x - lensDrag.startX;
-    const dy = cursor.y - lensDrag.startY;
-    if (!lensDrag.moved && Math.hypot(dx, dy) < 12) return;
-    lensDrag.moved = true;
-    moveIcon({ x: Math.round(lensDrag.winX + dx), y: Math.round(lensDrag.winY + dy) });
+    updateLensGesture(lensDrag, cursor);
   });
 
   onMouseUp((event) => {
@@ -3359,6 +3489,12 @@ async function start() {
     }
     if (!lensDrag) return;
     if (event.button !== 0 && event.button !== 1) return;
+    lensDrag.lastCursor = hookPointer(event);
+    if (lensDrag.verifying) {
+      lensDrag.released = true;
+      writeHotkeyDebug({ event: 'lens-up-pending', moved: lensDrag.moved, via: 'up' });
+      return;
+    }
     const moved = lensDrag.moved;
     lensDrag = null;
     writeHotkeyDebug({ event: 'lens-up', moved });
@@ -3915,6 +4051,8 @@ async function runSmoke() {
   let servicesEditSpotsOk = false;
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
+  let lensHitTestOk = false;
+  let lensStaleFocusClickOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4299,6 +4437,44 @@ async function runSmoke() {
     const iconMovedPersisted = storedIcon.x === startPos[0] + 24 && storedIcon.y === startPos[1] + 24;
     iconWindow.setPosition(startPos[0], startPos[1]);
     await wait(900);
+
+    // N lens after alt-tab: GameWatch polls focus, so its cached gameFocused can
+    // still be false when the lens is already clickable. The press must be
+    // verified against the real window under the cursor and open the Companion.
+    closePrice();
+    hideCompanion();
+    await wait(300);
+    if (nativeOwnershipTimer) {
+      clearInterval(nativeOwnershipTimer);
+      nativeOwnershipTimer = null;
+    }
+    const lensWasTopmost = iconWindow.isAlwaysOnTop();
+    iconWindow.setAlwaysOnTop(true, 'screen-saver');
+    iconWindow.showInactive();
+    await wait(250);
+    const hitLensPos = iconWindow.getPosition();
+    const hitLensDip = { x: hitLensPos[0] + 28, y: hitLensPos[1] + 28 };
+    const hitLensPhysical = lensHitPoint(null, hitLensDip);
+    const hitLensResult = await clickthrough.hitTest(hitLensPhysical.x, hitLensPhysical.y);
+    const hitLensHwnd = windowHwndString(iconWindow);
+    lensHitTestOk = clickthrough.hitAllowsLens(hitLensResult, hitLensHwnd);
+    const focusedBeforeStaleTest = gameFocused;
+    gameFocused = false;
+    await wait(350);
+    const staleLensPress = beginLensGesture(hitLensDip, null, { pending: true });
+    if (staleLensPress) {
+      staleLensPress.released = true;
+      await verifyLensPress(staleLensPress);
+      await wait(300);
+      lensStaleFocusClickOk = Boolean(
+        companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()
+      );
+    }
+    gameFocused = focusedBeforeStaleTest;
+    hideCompanion();
+    await wait(250);
+    iconWindow.setAlwaysOnTop(lensWasTopmost);
+    startNativeOwnershipWatch();
 
     // Opening the panel while click-through is on must hand the mouse back, or the
     // panel cannot be closed and the lens stays hidden — the "S disappeared" bug.
@@ -4945,6 +5121,8 @@ async function runSmoke() {
       priceLocked,
       priceFirstClickOk,
       priceToggleDeferredOk,
+      lensHitTestOk,
+      lensStaleFocusClickOk,
       noteLensOk,
       brandLogosOk,
       dividerOk,
@@ -5022,6 +5200,8 @@ async function runSmoke() {
     if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
+    if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
+    if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

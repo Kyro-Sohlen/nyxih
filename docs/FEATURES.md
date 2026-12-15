@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.103.0 (2026-12-15)
+**Status:** current as of 0.103.6 (2026-12-15)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -38,6 +38,13 @@
 - The **N** lens follows the cursor while dragged (the game-aware mouse hook
   keeps the drag; the DOM fallback only takes over if the hook missed the
   press) and is not pushed away by the Helper overlap check mid-drag.
+- **N lens after alt-tab (0.103.6):** the first click after tabbing back into
+  the game now opens the menu immediately. When the 800 ms focus watcher still
+  reports `focused: false`, the press is verified with the real window under
+  the cursor (`WindowFromPoint`): only a click that actually lands on the lens
+  toggles, so a covered lens still cannot be clicked through Chrome. Drags and
+  fast releases during the check finish cleanly, and the DOM fallback's clicks
+  are de-duplicated. See [LENS-ALT-TAB.md](LENS-ALT-TAB.md).
 - **Stopwatch** is a separate Companion page. **Create** a timer (name +
   category); it appears directly below the Create block as a persistent card
   with Play/Pause, Stop, a **Show in panel** switch and remove. Multiple timers

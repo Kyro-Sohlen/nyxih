@@ -1,12 +1,18 @@
 'use strict';
 
 /**
- * Native hit-test authority for the overlay host.
+ * Native hit-test authority for the overlay host and click-time lens gating.
  *
  * Electron's setIgnoreMouseEvents() can report success while the HWND still has
  * WS_EX_TRANSPARENT set after focus transitions. This helper sets the style
  * directly and returns after Windows has applied it. Keep it deliberately
  * one-shot: a periodic watchdog that flips this bit can wedge Windows input.
+ *
+ * The same helper answers WindowFromPoint for lens clicks. The game-focus
+ * watcher is a poll (up to 800 ms per sample), so after alt-tabbing back its
+ * cached `gameFocused` can still be false while the lens is already the window
+ * under the cursor. A click-time root-HWND check lets that real click through
+ * without toggling Nyxih through whatever app covers the lens.
  */
 
 const { spawn } = require('node:child_process');
@@ -23,6 +29,19 @@ public class NyxihHitTest {
   [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr dwNewLong);
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey);
+  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT point);
+  [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
+  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  public struct POINT { public int X; public int Y; }
+  public static string Hit(int x, int y) {
+    POINT point;
+    point.X = x;
+    point.Y = y;
+    IntPtr child = WindowFromPoint(point);
+    IntPtr root = child == IntPtr.Zero ? IntPtr.Zero : GetAncestor(child, 2);
+    IntPtr foreground = GetForegroundWindow();
+    return child.ToInt64() + " " + root.ToInt64() + " " + foreground.ToInt64();
+  }
 }
 "@
 $TRANSPARENT = 0x20
@@ -38,6 +57,10 @@ while ($true) {
   if ($parts[0] -eq 'lbutton') {
     $down = ([NyxihHitTest]::GetAsyncKeyState(0x01) -band 0x8000) -ne 0
     Write-Output ("state " + $(if ($down) { '1' } else { '0' }))
+    continue
+  }
+  if ($parts[0] -eq 'hit') {
+    Write-Output ("hit " + [NyxihHitTest]::Hit([int]$parts[1], [int]$parts[2]))
     continue
   }
   $hwnd = [IntPtr]([long]$parts[1])
@@ -91,6 +114,7 @@ function ensureStarted() {
     else if (value === 'owner-ok') finish(true);
     else if (value === 'owner-fail') finish(false);
     else if (value.startsWith('state ')) finish(value === 'state 1');
+    else if (value.startsWith('hit ')) finish(value);
   });
   child.on('error', () => {
     starting = false;
@@ -106,7 +130,7 @@ function ensureStarted() {
   return true;
 }
 
-function run(command) {
+function run(command, timeoutMs = 2000) {
   return new Promise((resolve) => {
     if (!ensureStarted() || !child) {
       resolve(false);
@@ -126,7 +150,7 @@ function run(command) {
         pending.splice(index, 1);
         resolve(false);
       }
-    }, 2000).unref?.();
+    }, timeoutMs).unref?.();
   });
 }
 
@@ -145,8 +169,40 @@ function setOwner(hwnd, ownerHwnd) {
   return run(`owner ${hwnd} ${ownerHwnd}`);
 }
 
+/**
+ * Root HWND under a physical screen point. Used only when the focus poll says
+ * the game isn't focused yet; the answer decides whether this click actually
+ * landed on the lens or on an app covering it.
+ */
+function hitTest(x, y) {
+  const px = Math.round(Number(x));
+  const py = Math.round(Number(y));
+  if (!Number.isFinite(px) || !Number.isFinite(py)) return Promise.resolve(null);
+  // The helper is warmed at startup; allow extra time for a very early click
+  // while its PowerShell/Add-Type startup is still finishing.
+  return run(`hit ${px} ${py}`, 4000).then((value) => {
+    if (typeof value !== 'string' || !value.startsWith('hit ')) return null;
+    const parts = value.slice(4).trim().split(' ');
+    if (parts.length < 3) return null;
+    const [child, root, foreground] = parts;
+    if (!/^\d+$/.test(child) || !/^\d+$/.test(root) || !/^\d+$/.test(foreground)) return null;
+    return { child, root, foreground };
+  });
+}
+
+/** Pure decision used by the lens press gate and its tests. */
+function hitAllowsLens(hit, iconHwnd) {
+  if (!hit || !iconHwnd) return false;
+  const root = String(hit.root || '');
+  return root !== '' && root !== '0' && root === String(iconHwnd);
+}
+
 function leftButtonDown() {
   return run('lbutton 0 0');
+}
+
+function prepare() {
+  return ensureStarted();
 }
 
 function stop() {
@@ -164,4 +220,13 @@ function stop() {
   while (pending.length) finish(false);
 }
 
-module.exports = { setIgnore, setToolWindow, setOwner, leftButtonDown, stop };
+module.exports = {
+  setIgnore,
+  setToolWindow,
+  setOwner,
+  hitTest,
+  hitAllowsLens,
+  leftButtonDown,
+  prepare,
+  stop
+};
