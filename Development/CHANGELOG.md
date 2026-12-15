@@ -118,6 +118,27 @@
 - Screenshots refreshed + new `services-board-bulk`, `services-post-bulk`,
   `services-request`; copied to `Documentation/media`.
 
+### Release verification
+
+- Released as 0.103.4 (`7d416cc`, tag `v0.103.4`, workflow 49632817587,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.4). Auto-update
+  0.103.3 → 0.103.4 verified on first launch (~25 s).
+- Installed package verified: Services assets present (window/menu/CSS,
+  `catalog.js`, `log-bridge.js`), new strings/pickers/CSP present and overlay
+  bundle rebuilt with the new Services code; catalog 52 PoE2 bosses, 26 PoE1
+  bosses, 10 PoE2 trial runs, all-8-points options.
+- Installed bridge tested read-only against the real PoE2 `Client.txt`:
+  `watching: true`, real AFK line parsed (`AFK mode is now OFF` → `afk:false`),
+  real PoE1 area line parsed (`WeAreTheSame has left the area` → `area leave`).
+  No test or live search modified the game log.
+- State restored to PoE2 / Automatic / Conquerors, guideOn true, clean mini,
+  icon 46,368, Helper 12,120, window 24,540 (420×780), live popup 1581,8,
+  sound+popup true.
+- Known follow-up for the next Services pass: on a log-path restart while the
+  Services window is open, a fresh `AFK mode is now OFF` prime can show the
+  “no auto AFK was active” toast; prime should emit only AFK ON (or the
+  renderer should ignore initial OFF). Normal startup/open flow is unaffected.
+
 ## 0.103.3 - 2026-12-15 - exact +level search + Services preview
 
 ### Exact +level to gems / skills
@@ -3281,4 +3302,3 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
