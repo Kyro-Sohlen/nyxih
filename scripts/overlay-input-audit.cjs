@@ -941,6 +941,42 @@ check(
   'AFK/return and accepted-buyer area joins/leaves must feed presence and open spots from Client.txt'
 );
 check(
+  'Price Check first Search click works after edits and filter toggles wait for Search',
+  read('src/renderer/js/price-window.js').includes('function markDirtyLight()') &&
+    (read('src/renderer/js/price-window.js').match(/markDirtyLight\(\);/g) || []).length >= 4 &&
+    (read('src/renderer/js/price-window.js').match(/void runCheck\(\{ exactSelection: true \}\)/g) || []).length === 2 &&
+    (read('src/renderer/js/price-window.js').match(/void runCheck\(\{ exactSelection: true, force: true \}\)/g) || []).length === 2 &&
+    read('src/renderer/js/price-window.js').includes('Filters changed — run the search') &&
+    read('src/renderer/js/price-window.js').includes('markDirty();') &&
+    read('src/renderer/js/views/price.js').includes("const searchLabel = busy ? 'Searching…' : ctx.dirty ? 'Search •' : 'Search';") &&
+    read('src/renderer/js/views/price.js').includes('ctx.setMinLive(input.dataset.min, value)') &&
+    read('src/renderer/js/views/price.js').includes('ctx.setMaxLive(input.dataset.max, raw === \'\' ? NaN : Number(raw))') &&
+    read('src/main/main.js').includes('priceFirstClickOk') &&
+    read('src/main/main.js').includes('priceToggleDeferredOk') &&
+    read('test/price-latency.test.mjs').includes('Price Check first page defaults to one 10-listing fetch batch') &&
+    read('docs/PRICE-CHECK-PERFORMANCE.md').includes('First Search click lost after editing') &&
+    read('docs/PRICE-CHECK-PERFORMANCE.md').includes('Listing payload reuse'),
+  'Editing a min/max must not replace the Search button under the mouse, and filter toggles must not silently auto-search'
+);
+check(
+  'Price Check fetches ten listings first, reuses listing payloads and never blocks on chaos rates',
+  read('src/main/trade/client.js').includes('const LISTING_DEFAULT = 10;') &&
+    read('src/renderer/js/price-window.js').includes('listingLimit: 10,') &&
+    read('src/main/ipc.js').includes('Number(payload.listingLimit) || 10') &&
+    read('src/main/trade/client.js').includes('const listingEntryCache = new TtlCache') &&
+    read('src/main/trade/client.js').includes('options.entryCache || listingEntryCache') &&
+    read('src/main/trade/client.js').includes("onProgress('fetch-cache-hit'") &&
+    !read('src/main/trade/client.js').includes('CHAOS_RATE_WAIT_MS') &&
+    read('src/main/trade/client.js').includes('function readChaosRateCache') &&
+    read('src/main/trade/client.js').includes('function warmChaosRates') &&
+    read('src/main/trade/client.js').includes('await Promise.all([iconsPromise, extrasPromise])') &&
+    read('test/price-latency.test.mjs').includes('changed filters reuse already-fetched listing payloads and only fetch new ids') &&
+    read('test/price-latency.test.mjs').includes('mixed-currency ordering never waits for missing bulk-exchange rates') &&
+    read('docs/PRICE-CHECK-PERFORMANCE.md').includes('900 ms') &&
+    read('src/main/main.js').includes('priceStartCount'),
+  'First price must need one search + one fetch; filter edits must reuse payloads and skip the old 900 ms chaos-rate wait'
+);
+check(
   'game databases are selected from the running game profile, never inferred from item text',
   read('src/main/ipc.js').includes('const game = settings.gameProfile') &&
     read('src/main/ipc.js').includes('detectItemGame') === false &&

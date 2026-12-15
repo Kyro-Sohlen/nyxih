@@ -121,7 +121,11 @@ function bundledIcon(kind, name, game = 'poe1') {
 }
 
 const LEAGUES_URL = 'https://www.pathofexile.com/api/trade/data/leagues';const FETCH_BATCH = 10;
-const LISTING_DEFAULT = 20;
+// The price popup fits ten collapsed listings. Fetching ten first means one
+// search + one fetch for the first price (the old default of 20 needed two
+// parallel fetches, so every first check waited for the slower one). "Load 10
+// more" fetches the next batch on demand.
+const LISTING_DEFAULT = 10;
 const LISTING_MAX = 30;
 
 function clampListingLimit(value) {
@@ -138,6 +142,11 @@ let leaguesCache = { poe1: null, poe2: null };
 const SEARCH_TTL_MS = 300_000;
 const searchCache = new TtlCache({ ttlMs: SEARCH_TTL_MS });
 const fetchCache = new TtlCache({ ttlMs: SEARCH_TTL_MS });
+// Fetched listing payloads keyed by listing id, independent of the search id.
+// Changing a min/max or toggling a stat produces a new query id, but most of the
+// top listing ids stay the same; reusing their already-fetched payloads avoids a
+// second (or third) fetch wait and the matching GGG rate-limit spend.
+const listingEntryCache = new TtlCache({ ttlMs: SEARCH_TTL_MS, max: 800 });
 
 /** Last query sent, for diagnosing unexpected result counts. No clipboard data. */
 let debugDir = null;
@@ -2122,7 +2131,7 @@ const OFFER_CACHE_MS = 2 * 60 * 1000;
 const offerCache = new Map();
 const chaosRateCache = new Map();
 const CHAOS_RATE_MS = 5 * 60 * 1000;
-const CHAOS_RATE_WAIT_MS = 900;
+const chaosWarmInFlight = new Set();
 
 function chaosRateFile(cacheDir, game, league) {
   if (!cacheDir) return null;
@@ -2138,6 +2147,34 @@ function median(values) {
 }
 
 /**
+ * Read a still-valid chaos-rate cache entry without touching the network. Used
+ * on the first-price fast path so mixed-currency listings never wait for the
+ * bulk-exchange API: missing rates are warmed in the background for the next
+ * check instead.
+ */
+function readChaosRateCache({ game, league, cacheDir } = {}) {
+  const key = `${game}|${league}`;
+  let cached = chaosRateCache.get(key);
+  if (cached && Date.now() - cached.at < CHAOS_RATE_MS) return { ...cached.rates };
+  // Exchange rates survive an app restart. Read the file synchronously: this is
+  // a tiny JSON read and it lets a warm cache skip the exchange wait entirely.
+  const file = chaosRateFile(cacheDir, game, league);
+  try {
+    if (file && fs.existsSync(file)) {
+      const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (disk && Number.isFinite(disk.at) && Date.now() - disk.at < CHAOS_RATE_MS) {
+        cached = { at: disk.at, rates: disk.rates || { chaos: 1 } };
+        chaosRateCache.set(key, cached);
+        return { ...cached.rates };
+      }
+    }
+  } catch {
+    /* cache is best effort */
+  }
+  return null;
+}
+
+/**
  * Chaos value for every non-chaos currency present in the listings, using GGG's
  * live bulk exchange. Cached for five minutes; any missing/failed rate simply
  * leaves those listings in official order.
@@ -2146,24 +2183,8 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
   const wanted = [...new Set(currencies)].filter((currency) => currency && currency !== 'chaos');
   if (!wanted.length) return { chaos: 1 };
   const key = `${game}|${league}`;
-  let cached = chaosRateCache.get(key);
-  if (!cached || Date.now() - cached.at >= CHAOS_RATE_MS) {
-    // Exchange rates survive an app restart; without this every first check
-    // had to wait for the bulk-exchange API before it could show listings.
-    const file = chaosRateFile(cacheDir, game, league);
-    try {
-      if (file && fs.existsSync(file)) {
-        const disk = JSON.parse(fs.readFileSync(file, 'utf8'));
-        if (disk && Number.isFinite(disk.at) && Date.now() - disk.at < CHAOS_RATE_MS) {
-          cached = { at: disk.at, rates: disk.rates || { chaos: 1 } };
-          chaosRateCache.set(key, cached);
-        }
-      }
-    } catch {
-      /* cache is best effort */
-    }
-  }
-  let rates = cached && Date.now() - cached.at < CHAOS_RATE_MS ? cached.rates : { chaos: 1 };
+  const cachedRates = readChaosRateCache({ game, league, cacheDir });
+  let rates = cachedRates ? { ...cachedRates } : { chaos: 1 };
   const errors = {};
   let changed = false;
   for (const currency of wanted) {
@@ -2191,7 +2212,7 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
       errors[currency] = error.message;
     }
   }
-  if (changed || !cached || Date.now() - cached.at >= CHAOS_RATE_MS) {
+  if (changed || !cachedRates) {
     chaosRateCache.set(key, { at: Date.now(), rates: { ...rates } });
     try {
       const file = chaosRateFile(cacheDir, game, league);
@@ -2203,19 +2224,31 @@ async function chaosRates({ game, league, cacheDir, currencies }) {
   return { ...rates, __errors: errors };
 }
 
-async function orderListingsByChaos(listings, options) {
+/** Warm missing rates after the price is already on screen; one request set per league. */
+function warmChaosRates(options) {
+  const key = `${options?.game}|${options?.league}`;
+  if (chaosWarmInFlight.has(key)) return;
+  chaosWarmInFlight.add(key);
+  chaosRates(options)
+    .catch(() => {})
+    .finally(() => chaosWarmInFlight.delete(key));
+}
+
+async function orderListingsByChaos(listings, options = {}) {
   if (listings.length < 2) return { listings, ordering: 'official' };
   const currencies = listings.map((listing) => listing.price?.currency).filter(Boolean);
   if (new Set(currencies).size < 2) return { listings, ordering: 'official' };
-  // Never hold the first price display hostage to a slow bulk-exchange call.
-  // The request keeps running and fills the cache for the next check.
-  const rates = await Promise.race([
-    chaosRates({ ...options, currencies }),
-    new Promise((resolve) => setTimeout(() => resolve(null), CHAOS_RATE_WAIT_MS))
-  ]);
-  if (!rates) return { listings, ordering: 'official' };
-  const errors = rates.__errors || {};
-  delete rates.__errors;
+  const wanted = [...new Set(currencies)].filter((currency) => currency !== 'chaos');
+  const cached = readChaosRateCache(options);
+  // Never hold the first price display for the bulk-exchange API. If no usable
+  // rate is cached, show GGG's official order now and fill the cache for the
+  // next check in the background. Warm cached entries are used immediately, so
+  // follow-up checks can still sort by chaos value without any wait.
+  if (!cached || wanted.some((currency) => !Number.isFinite(cached[currency]))) {
+    if (options.warm !== false) warmChaosRates({ ...options, currencies });
+  }
+  if (!cached) return { listings, ordering: 'official' };
+  const rates = cached;
   const indexed = listings.map((listing, index) => {
     const rate = rates[listing.price?.currency];
     return {
@@ -2622,26 +2655,63 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
  * than by stat filters (gems, maps). Both use the same limiter, cache and listing
  * mapping as normal checks.
  */
-async function fetchListingResults(ids, queryId, game = 'poe1', onProgress = () => {}) {
+function listingEntryKey(game, league, id) {
+  return TtlCache.key('listing', game, league || '', id);
+}
+
+async function fetchListingResults(ids, queryId, game = 'poe1', onProgress = () => {}, options = {}) {
   game = normalizeGame(game);
+  const league = options.league || '';
+  const requestImpl = options.request || request;
+  const entryCache = options.entryCache || listingEntryCache;
   const chunks = [];
   for (let offset = 0; offset < ids.length; offset += FETCH_BATCH) {
     const chunk = ids.slice(offset, offset + FETCH_BATCH);
     const key = TtlCache.key('fetch', game, queryId, chunk);
     chunks.push({ chunk, key, cached: fetchCache.get(key) || null });
   }
-  // Listing fetches are independent. Running the 10-id chunks together halves
-  // the wait for a 20-listing check (fetch policy allows 12 per 4 s).
+  // Listing fetches are independent. Each chunk first reuses the exact
+  // query+chunk response, then individual listings already seen in a previous
+  // search; only genuinely new ids hit GGG.
   const settled = await Promise.allSettled(
     chunks.map(async ({ chunk, key, cached }) => {
-      if (cached) return { fetched: cached, cached: true };
-      const startedAt = Date.now();
-      const { json } = await request(
-        `${gameConfig(game).fetch}/${chunk.join(',')}?query=${encodeURIComponent(queryId)}`,
-        { policy: FETCH_POLICY, parallel: true }
-      );
-      onProgress('fetch-chunk', { ms: Date.now() - startedAt, count: chunk.length });
-      return { fetched: fetchCache.set(key, json), cached: false };
+      if (cached) {
+        for (const entry of cached.result || []) {
+          if (entry && entry.id) entryCache.set(listingEntryKey(game, league, entry.id), entry);
+        }
+        return { entries: cached.result || [], cached: true };
+      }
+      const known = new Map();
+      const missing = [];
+      for (const id of chunk) {
+        const entry = entryCache.get(listingEntryKey(game, league, id));
+        if (entry) known.set(id, entry);
+        else missing.push(id);
+      }
+      if (missing.length) {
+        const startedAt = Date.now();
+        const { json } = await requestImpl(
+          `${gameConfig(game).fetch}/${missing.join(',')}?query=${encodeURIComponent(queryId)}`,
+          { policy: FETCH_POLICY, parallel: true }
+        );
+        onProgress('fetch-chunk', { ms: Date.now() - startedAt, count: missing.length });
+        for (const entry of json.result || []) {
+          if (!entry || !entry.id) continue;
+          known.set(entry.id, entry);
+          entryCache.set(listingEntryKey(game, league, entry.id), entry);
+        }
+        // Only an all-miss chunk is a valid full entry for query+chunk caching;
+        // a partial response must never be served as the whole chunk later.
+        if (missing.length === chunk.length) fetchCache.set(key, json);
+      } else {
+        onProgress('fetch-cache-hit', { count: chunk.length });
+      }
+      const entries = [];
+      for (const id of chunk) {
+        const entry = known.get(id);
+        if (entry) entries.push(entry);
+      }
+      return { entries, cached: missing.length === 0 };
     })
   );
   const results = settled.filter((entry) => entry.status === 'fulfilled').map((entry) => entry.value);
@@ -2652,7 +2722,7 @@ async function fetchListingResults(ids, queryId, game = 'poe1', onProgress = () 
   const entries = [];
   let allCached = true;
   for (const result of results) {
-    entries.push(...(result.fetched.result || []));
+    entries.push(...(result.entries || []));
     if (!result.cached) allCached = false;
   }
   return { entries, cached: allCached };
@@ -2767,7 +2837,7 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   onProgress('fetch');
   let fetched;
   try {
-    fetched = await fetchListingResults(ids, search.id, game, onProgress);
+    fetched = await fetchListingResults(ids, search.id, game, onProgress, { league });
   } catch (error) {
     if (error.code === 'rate-limited') {
       return {
@@ -2782,6 +2852,9 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   }
   onProgress('fetch-ready');
 
+  // Icons, rich GGG card extras, and chaos-value ordering are independent of
+  // each other; overlap them instead of waiting in series after the fetch.
+  const iconsPromise = loadCurrencyIcons({ cacheDir, game }).catch(() => null);
   const influenceLabels =
     game === 'poe1'
       ? (() => {
@@ -2795,18 +2868,15 @@ async function priceWithBody(item, { body, meta = {}, league, cacheDir, game = '
   const mappedListings = fetched.entries
     .map((entry) => mapListing(entry, new Map(), influenceLabels, game))
     .filter(Boolean);
+  const extrasPromise = attachGggCardExtras(mappedListings, fetched.entries, { game, league, cacheDir });
   const ordered = await orderListingsByChaos(mappedListings, { game, league, cacheDir });
   const listings = ordered.listings;
-  try {
-    const icons = await loadCurrencyIcons({ cacheDir, game });
+  const [icons] = await Promise.all([iconsPromise, extrasPromise]);
+  if (icons) {
     for (const listing of listings) {
       listing.price.icon = icons[listing.price.currency] || null;
     }
-  } catch {
-    /* text-only prices are fine */
   }
-
-  await attachGggCardExtras(listings, fetched.entries, { game, league, cacheDir });
 
   const presentation = listingPresentation(listings, item);
   const icon = await resolveResultIcon(item, presentation, { league, cacheDir, game });
@@ -4433,12 +4503,13 @@ async function priceCheck({
   onProgress('fetch');
   let fetched;
   try {
-    fetched = await fetchListingResults(ids, search.id, game, onProgress);
+    fetched = await fetchListingResults(ids, search.id, game, onProgress, { league });
   } catch (error) {
     if (error.code === 'rate-limited') return rateLimitPreview(error);
     throw error;
   }
 
+  const iconsPromise = loadCurrencyIcons({ cacheDir, game }).catch(() => null);
   const userModsByText = modsByText(item.mods.map((mod) => ({ text: mod.text })));
   let influenceLabels = null;
   if (game === 'poe1') {
@@ -4451,21 +4522,19 @@ async function priceCheck({
   const mappedListings = fetched.entries
     .map((entry) => mapListing(entry, userModsByText, influenceLabels, game))
     .filter(Boolean);
+  const extrasPromise = attachGggCardExtras(mappedListings, fetched.entries, { game, league, cacheDir });
   const ordered = await orderListingsByChaos(mappedListings, { game, league, cacheDir });
   const listings = ordered.listings;
 
   // Currency icons come from GGG's static data (the same images the trade site
-  // uses); a failure here must not break the price list.
-  try {
-    const icons = await loadCurrencyIcons({ cacheDir, game });
+  // uses); a failure here must not break the price list. Icons, card extras and
+  // ordering run together so none of them adds a serial wait after the fetch.
+  const [icons] = await Promise.all([iconsPromise, extrasPromise]);
+  if (icons) {
     for (const listing of listings) {
       listing.price.icon = icons[listing.price.currency] || null;
     }
-  } catch {
-    /* text-only prices are fine */
   }
-
-  await attachGggCardExtras(listings, fetched.entries, { game, league, cacheDir });
 
   const presentation = listingPresentation(listings, item);
   if (String(item.rarity || '').toLowerCase() === 'unique') {
@@ -4570,6 +4639,12 @@ module.exports = {
   twiceCorruptedForSpecs,
   filterRelaxationInfo,
   probeScopes,
+  LISTING_DEFAULT,
+  LISTING_MAX,
+  clampListingLimit,
+  fetchListingResults,
+  orderListingsByChaos,
+  readChaosRateCache,
   groupFilters,
   groupMin,
   isExactLevelRollText,

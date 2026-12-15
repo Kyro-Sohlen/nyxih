@@ -430,7 +430,10 @@ test('price listings expand into GGG tooltips while the main body stays compact'
   assert.match(clientSrc, /unresolvedBaseImplicit/);
   assert.match(clientSrc, /baseImplicit: item\.specialBase \? item\.baseImplicit/);
   assert.match(clientSrc, /async function attachGggCardExtras/);
-  assert.equal((clientSrc.match(/await attachGggCardExtras\(listings, fetched\.entries/g) || []).length, 2);
+  // Both price paths start the rich card extras in parallel with icons and
+  // chaos ordering (instead of adding another serial wait after the fetch).
+  assert.equal((clientSrc.match(/const extrasPromise = attachGggCardExtras\(mappedListings, fetched\.entries/g) || []).length, 2);
+  assert.equal((clientSrc.match(/await Promise\.all\(\[iconsPromise, extrasPromise\]\)/g) || []).length, 2);
   assert.match(clientSrc, /const \{ mapFetchedListings \} = require\('\.\/search-service'\)/);
   assert.match(clientSrc, /listing\.displayMods = card\.mods/);
   assert.match(serviceSrc, /mapFetchedListings,/);

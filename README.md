@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -62,7 +62,18 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.103.4
+## Status: 0.103.5
+
+- **Price Check: one-click Search + faster prices (0.103.5).** Editing any
+  min/max/roll value no longer tears down the Search button under the mouse, so
+  the first Search click works. Filter toggles wait for one explicit Search
+  instead of firing hidden requests. The popup now fetches the first **10**
+  listings in one request (Load 10 more on demand), reuses already-fetched
+  listings when a changed filter returns the same top ids, drops the old 900 ms
+  bulk-rate wait, and overlaps icon/card/ordering work. A controlled first
+  check returned in **0.8 s** (one search + one fetch) and a follow-up changed
+  query in **85 ms**; a 2.3 s worst case in the old logs is gone. See
+  [docs/PRICE-CHECK-PERFORMANCE.md](docs/PRICE-CHECK-PERFORMANCE.md).
 
 - **Services round 2 (0.103.4).** Readable type scale across the Services window
   and menu; request whisper now reads `/w Character requests: …` (no product
@@ -365,7 +376,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

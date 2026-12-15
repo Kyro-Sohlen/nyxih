@@ -1,0 +1,137 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const client = require('../src/main/trade/client.js');
+const { TtlCache } = require('../src/main/trade/cache.js');
+
+test('Price Check first page defaults to one 10-listing fetch batch', () => {
+  assert.equal(client.LISTING_DEFAULT, 10);
+  assert.equal(client.LISTING_MAX, 30);
+  assert.equal(client.clampListingLimit(undefined), 10);
+  assert.equal(client.clampListingLimit(5), 10);
+  assert.equal(client.clampListingLimit(20), 20);
+  assert.equal(client.clampListingLimit(30), 30);
+});
+
+test('changed filters reuse already-fetched listing payloads and only fetch new ids', async () => {
+  const entryCache = new TtlCache({ ttlMs: 60_000, max: 100 });
+  const calls = [];
+  const fakeRequest = async (url) => {
+    calls.push(url);
+    const ids = url.split('/fetch/')[1].split('?')[0].split(',').filter(Boolean);
+    return {
+      json: {
+        result: ids.map((id) => ({
+          id,
+          listing: { account: { name: `seller-${id}` } },
+          price: { amount: 1, currency: 'chaos', type: 'chaos' }
+        }))
+      }
+    };
+  };
+  const progress = [];
+  const options = {
+    league: 'LatencyTestLeague',
+    request: fakeRequest,
+    entryCache
+  };
+
+  const first = await client.fetchListingResults(
+    ['a', 'b', 'c'],
+    'latency-q1',
+    'poe2',
+    (stage, extra) => progress.push({ stage, ...extra }),
+    options
+  );
+  assert.equal(calls.length, 1);
+  assert.deepEqual(first.entries.map((entry) => entry.id), ['a', 'b', 'c']);
+  assert.equal(first.cached, false);
+  assert.ok(progress.some((entry) => entry.stage === 'fetch-chunk'));
+
+  // Same listing ids, new query id (e.g. a min/max or stat toggle changed):
+  // every payload is already known, so no fetch request is made at all.
+  const second = await client.fetchListingResults(
+    ['a', 'b', 'c'],
+    'latency-q2',
+    'poe2',
+    (stage, extra) => progress.push({ stage, ...extra }),
+    options
+  );
+  assert.equal(calls.length, 1);
+  assert.deepEqual(second.entries.map((entry) => entry.id), ['a', 'b', 'c']);
+  assert.equal(second.cached, true);
+  assert.ok(progress.some((entry) => entry.stage === 'fetch-cache-hit'));
+
+  // One new id: only that id hits GGG; the known two come from the entry cache.
+  const third = await client.fetchListingResults(
+    ['b', 'c', 'd'],
+    'latency-q3',
+    'poe2',
+    () => {},
+    options
+  );
+  assert.equal(calls.length, 2);
+  assert.match(calls[1], /\/fetch\/d\?query=latency-q3$/);
+  assert.deepEqual(third.entries.map((entry) => entry.id), ['b', 'c', 'd']);
+  assert.equal(third.cached, false);
+
+  // Exact query+chunk hit still works from the full fetch cache.
+  const fourth = await client.fetchListingResults(['a', 'b', 'c'], 'latency-q1', 'poe2', () => {}, options);
+  assert.equal(calls.length, 2);
+  assert.equal(fourth.entries.length, 3);
+  assert.equal(fourth.cached, true);
+});
+
+test('mixed-currency ordering never waits for missing bulk-exchange rates', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nyxih-chaos-rates-'));
+  try {
+    const listings = [
+      { id: 'divine', price: { amount: 1, currency: 'divine' } },
+      { id: 'chaos', price: { amount: 50, currency: 'chaos' } },
+      { id: 'exalted', price: { amount: 1000, currency: 'exalted' } }
+    ];
+
+    // No rate cache: official order immediately; no blocking bulk-exchange wait.
+    const startedCold = Date.now();
+    const cold = await client.orderListingsByChaos(listings, {
+      game: 'poe2',
+      league: 'ColdRateTest',
+      cacheDir: dir,
+      warm: false
+    });
+    const coldMs = Date.now() - startedCold;
+    assert.equal(cold.ordering, 'official');
+    assert.deepEqual(cold.listings.map((entry) => entry.id), ['divine', 'chaos', 'exalted']);
+    assert.ok(coldMs < 250, `cold ordering blocked for ${coldMs}ms`);
+    assert.equal(
+      client.readChaosRateCache({ game: 'poe2', league: 'ColdRateTest', cacheDir: dir }),
+      null
+    );
+
+    // A valid disk cache is used immediately, so known rates sort by chaos value
+    // with no wait and no exchange request.
+    fs.writeFileSync(
+      path.join(dir, 'chaos-rates-poe2-WarmRateTest.json'),
+      JSON.stringify({ at: Date.now(), rates: { chaos: 1, divine: 200, exalted: 0.01 } }),
+      'utf8'
+    );
+    const startedWarm = Date.now();
+    const warm = await client.orderListingsByChaos(listings, {
+      game: 'poe2',
+      league: 'WarmRateTest',
+      cacheDir: dir,
+      warm: false
+    });
+    const warmMs = Date.now() - startedWarm;
+    assert.equal(warm.ordering, 'chaos-value');
+    assert.deepEqual(warm.listings.map((entry) => entry.id), ['exalted', 'chaos', 'divine']);
+    assert.ok(warmMs < 250, `warm ordering took ${warmMs}ms`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

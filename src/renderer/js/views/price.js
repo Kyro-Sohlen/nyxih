@@ -402,11 +402,12 @@ function filtersHtml(result, ctx = {}, headerHtml = '') {
   const busy = ctx.tradeStatus === 'loading' || Boolean(ctx.busy);
   const hasItem = Boolean(ctx.lastItemText) || Boolean(result.item);
   const searchDisabled = busy || !hasItem;
+  const searchLabel = busy ? 'Searching…' : ctx.dirty ? 'Search •' : 'Search';
   const searchButton = `
       <div class="stat-actions">
         <button class="btn btn-primary ${ctx.dirty ? 'is-dirty' : ''}" data-action="search" ${searchDisabled ? 'disabled' : ''}
-          title="${ctx.dirty ? 'Filters changed — run the search' : 'Run a search with these filters'}">
-          ${ctx.dirty ? 'Search •' : 'Search'}
+          title="${busy ? 'Searching the trade site…' : ctx.dirty ? 'Filters changed — run the search' : 'Run a search with these filters'}">
+          ${searchLabel}
         </button>
       </div>`;
 
@@ -1473,6 +1474,13 @@ export function bind(panel, ctx) {
   });
 
   panel.querySelectorAll('[data-max]').forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.readOnly || !ctx.setMaxLive) return;
+      const raw = input.value.trim();
+      if (raw === '' || Number.isFinite(Number(raw))) {
+        ctx.setMaxLive(input.dataset.max, raw === '' ? NaN : Number(raw));
+      }
+    });
     input.addEventListener('change', () => {
       if (input.readOnly) return;
       const raw = input.value.trim();
@@ -1482,6 +1490,11 @@ export function bind(panel, ctx) {
   });
 
   panel.querySelectorAll('[data-min]').forEach((input) => {
+    input.addEventListener('input', () => {
+      if (input.readOnly || !ctx.setMinLive) return;
+      const value = Number(input.value);
+      if (Number.isFinite(value)) ctx.setMinLive(input.dataset.min, value);
+    });
     input.addEventListener('change', () => {
       if (input.readOnly) return;
       const value = Number(input.value);

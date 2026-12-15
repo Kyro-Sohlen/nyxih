@@ -1,0 +1,197 @@
+# Price Check speed and first-click fix
+
+**Date:** 2026-12-15  
+**Scope:** Price Check popup — Search click handling and latency (0.103.5)
+
+## What was reported
+
+1. After changing anything in Price Check, the first click on **Search** did not
+   work; a second click was needed.
+2. Receiving a price and loading the stats took noticeably longer than Awakened
+   PoE Trade.
+
+## Evidence from the real app
+
+`price-debug.log`, `copy-debug.log` and `rate-limit.json` in `%APPDATA%\Nyxih`
+record real checks, stage timestamps and GGG rate-limit budgets. The local
+parse/stats/items work is fast; the wait was in network requests and one old
+blocking ordering step.
+
+| Check (local time, 2026-12-15) | Total | Breakdown |
+| --- | --- | --- |
+| 20:13:08 | 167 ms | search cached (10 ms), one fetch (~50 ms), post-fetch ~50 ms |
+| 20:13:10 | 168 ms | search cached (10 ms), one fetch (~50 ms), post-fetch ~50 ms |
+| 20:32:09 | 2,303 ms | search 439 ms, two parallel fetch chunks 312 ms / 765 ms, **~996 ms after the last chunk** |
+| 20:32:20 | 1,287 ms | search 444 ms, two fetch chunks 316 ms / 707 ms, post-fetch ~50 ms |
+| 20:32:22 | 143 ms | cached search/fetch result |
+| Every check | — | copy from game 90–200 ms; parse + stats + items 45–70 ms |
+
+The ~996 ms gap on the 20:32:09 check was the old `orderListingsByChaos` wait:
+when a check mixed currencies (for example chaos + divine), it waited up to
+**900 ms** for GGG's bulk-exchange rates before showing the listings. The
+20-listings default also forced **two** fetch requests, so every first check
+waited for the slower chunk.
+
+## Root causes
+
+### 1. First Search click lost after editing (confirmed)
+
+The old flow:
+
+1. A min/max (or roll) input has focus.
+2. The player presses the mouse on **Search**. On mousedown, the input blurs and
+   fires `change`.
+3. `change` called `setMin`/`setMax` → `markDirty()` → `draw()` → `root.innerHTML
+   = render(ctx)`, replacing the whole form, including the Search button that
+   the mouse was still down on.
+4. mouseup lands on the new button; the browser does not deliver a click to the
+   old one. Result: the first click only committed the value; a second click was
+   needed to actually search.
+
+Filter toggles had a related inconsistency: the stat checkboxes only marked the
+search dirty, but sockets/ilvl/exact-base/links/granted-skill/corrupted/
+non-corrupted/mode toggles silently started a request immediately. That made the
+Search button appear unresponsive while the hidden request ran and spent GGG
+rate-limit budget on every toggle.
+
+### 2. Two fetch requests before the first price
+
+The default was 20 listings. GGG's fetch endpoint accepts at most 10 ids per
+request, so every first check issued two requests and waited for the slower one.
+The popup only fits ten collapsed listings anyway; the rest were already below
+the scroll and only reachable via “Load 10 more”.
+
+### 3. Blocking chaos-rate wait
+
+Mixed-currency listings waited up to 900 ms for bulk-exchange rates before the
+price was returned. With a cold/partial rate file (the existing cache had
+exalted/chance but not divine) this happened on normal checks.
+
+### 4. Fetch cache keyed to the old query id
+
+Changing a min/max or toggling a stat changes the search query id. The fetch
+cache was keyed by `queryId + chunk`, so even when the search returned the same
+top listing ids, every listing payload was fetched again.
+
+### 5. Serial post-fetch work
+
+Currency icons, rich GGG card extras and chaos-value ordering ran one after
+another after the fetch.
+
+### 6. GGG search latency itself
+
+The first POST to `/api/trade/search` took 345–1,650 ms in the logged checks;
+a cached search took ~10 ms. That network round-trip cannot be removed locally.
+Awakened also has to ask GGG; the wins here are eliminating the extra requests
+and waits around it. The diagnosis used the recorded real checks above and
+offline tests; the single controlled post-fix live check is recorded below.
+
+## Changes in 0.103.5
+
+### First Search click + consistent explicit search
+
+- `markDirtyLight()` updates the Search button in place (`Search •`, enabled)
+  and **never replaces the form DOM**. Min/max inputs, sliders and roll fields
+  use it (`setMin`, `setMinLive`, `setMax`, `setMaxLive`), so blur/change no
+  longer tears down the button under the mouse. The button survives and the
+  click runs the search.
+- `[data-min]` / `[data-max]` inputs also update the pending state live on
+  `input`, so Search and Enter always use the value currently typed.
+- All filter toggles now match the stat checkboxes: they mark the search dirty
+  and wait for **one** Search click. This covers sockets, ilvl, exact base,
+  links, granted skill, corrupted, non-corrupted and stats/base mode. Only
+  explicit actions still auto-run: new item, league change, unique chooser,
+  Widen, Load more.
+- While a search is in flight, the Search button reads **Searching…** and the
+  rows show the existing spinner; old listings stay visible until the new
+  result replaces them.
+
+### First price: one search + one fetch
+
+- `LISTING_DEFAULT` is now **10** (was 20) and the renderer/main defaults match.
+  `Load 10 more` requests the next batch on demand.
+- Result: first checks need one search POST and one fetch GET instead of two
+  parallel fetches. The 20:32:09 example's 439 ms search + 312 ms first chunk
+  + ~50 ms mapping would be ~0.8 s instead of 2.3 s; the 20:32:20 example drops
+  from ~1.29 s to ~0.8 s, before cache hits.
+
+### Listing payload reuse across changed filters
+
+- New `listingEntryCache` (5-minute TTL, 800 listing payloads) keyed by
+  `game | league | listing id`.
+- `fetchListingResults` first reuses the exact query+chunk response, then
+  already-known listing ids from any earlier search, and requests **only the
+  missing ids** (never caching a partial response as a full chunk). A new
+  query that returns the same top ids needs **zero** fetch requests; one new id
+  needs one small fetch.
+- `onProgress('fetch-cache-hit')` records cache-only chunks in diagnostics.
+
+### No blocking chaos ordering
+
+- `readChaosRateCache` reads memory/disk synchronously and is used by
+  `orderListingsByChaos`. If the rates are valid, listings are sorted by chaos
+  value immediately; if missing, GGG's official order is shown immediately and
+  missing rates are warmed once per league in the background (`warmChaosRates`)
+  for the next check. `CHAOS_RATE_WAIT_MS` is gone.
+
+### Post-fetch work in parallel
+
+- Icons, rich GGG card extras (`attachGggCardExtras`) and chaos ordering now
+  overlap (`Promise.all([iconsPromise, extrasPromise])` after mapping) instead
+  of running in series.
+
+## What to expect
+
+- Changing a min/max and clicking **Search** once now runs the search; no
+  second click, no hidden auto-search from toggling filters.
+- The first check still depends on GGG's search POST (hundreds of ms, sometimes
+  ~1 s) plus one fetch; the 2-second worst case from two fetches + the 900 ms
+  chaos wait is gone.
+- Tweaking filters where most of the top listings are unchanged should now
+  mostly cost only the search request (or be instant if the exact query was
+  already cached); listings already seen are not fetched again.
+- Control clicks (“Load 10 more”, Widen, league change) still issue a search as
+  expected and obey the existing GGG rate limiter.
+
+## Controlled live verification (post-fix)
+
+One controlled check was run against the real PoE 2 trade API with a cached
+fixture item (`Volatile Wand`, Conquerors of Wraeclast), two queries six seconds
+apart, using a temporary rate-limit state file so the user's saved budget was
+not touched. Only one real search POST and one fetch GET were issued:
+
+| Query | Total | Breakdown |
+| --- | --- | --- |
+| first query (10-listing default) | **798 ms** | parsed 59 ms, search→fetch 396 ms, one fetch 291 ms, mapping ~50 ms; 10 listings returned |
+| second query (`widenLevel=1`, new query) | **85 ms** | cached search + known listing payloads; no network fetch; chaos-value ordering from warmed rates |
+
+The 2.3 s worst case in the pre-fix log was 20 listings (two fetch chunks) plus
+the ~996 ms chaos wait; the first query above now returns the first ten listings
+in under a second. The second query shows path reuse: when GGG returns the same
+top listings for a changed query, the fetch is skipped entirely.
+
+## Verification
+
+- `test/price-latency.test.mjs` (3 tests): 10-listing default, listing payload
+  reuse across query ids (including partial missing-id fetch and full cache
+  hit), and chaos ordering timing with cold vs warm cache.
+- `test/price-ggg-and-updates.test.mjs` updated for parallel extras/icons.
+- Startup smoke:
+  - edits a min field, dispatches change, asserts the Search button is the same
+    DOM node and dirty, sends one **real** mouse click, and asserts exactly one
+    price-check call started and the dirty flag cleared;
+  - clicks a filter toggle, asserts no request starts and Search shows dirty,
+    then one real Search click starts exactly one check.
+- Full matrix 294/294; audit 98 checks. No live GGG requests were made for the
+  automated tests; the two controlled live queries above are the only live
+  requests and are recorded separately from the user's rate-limit state.
+
+## Not done / possible next steps
+
+- Search POST latency is GGG-side; a persistent warm HTTP connection or
+  cross-restart search/fetch cache could shave more, but both add complexity and
+  restart-stale prices. The current changes remove everything app-side that was
+  avoidable without changing the search service.
+- If a filter tweak returns a mostly-new set of listing ids (for example a very
+  different roll range), the entry cache cannot help; the check is still one
+  search + one fetch.

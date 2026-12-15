@@ -175,6 +175,7 @@ let marketWindow = null;
 let servicesWindow = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
+let priceCheckCallCount = 0;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
 let compareWindow = null;
@@ -3669,6 +3670,9 @@ async function start() {
       applyNativeThemeBackgrounds();
     },
     onRendererError: reportRendererError,
+    onPriceCheck: () => {
+      priceCheckCallCount += 1;
+    },
     mockPrice: SMOKE && !process.argv.includes('--live')
   });
 
@@ -3909,6 +3913,8 @@ async function runSmoke() {
   let servicesPriceTypingOk = false;
   let servicesBulkIconsOk = false;
   let servicesEditSpotsOk = false;
+  let priceFirstClickOk = false;
+  let priceToggleDeferredOk = false;
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -3932,6 +3938,26 @@ async function runSmoke() {
     );
     if (!clicked) throw new Error(`selector not found: ${selector}`);
   };
+
+  // Real mouse click through Chromium (not el.click()) so focus/blur/change and
+  // hit-testing behave like the player's click. Coordinates are CSS px, which
+  // match Electron's DIP input coordinates.
+  const realClick = async (win, selector) => {
+    win.focus();
+    await wait(180);
+    const pos = await win.webContents.executeJavaScript(
+      `(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`
+    );
+    if (!pos) throw new Error(`selector not found for real click: ${selector}`);
+    win.webContents.sendInputEvent({ type: 'mouseMove', x: pos.x, y: pos.y });
+    win.webContents.sendInputEvent({ type: 'mouseDown', x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
+    win.webContents.sendInputEvent({ type: 'mouseUp', x: pos.x, y: pos.y, button: 'left', clickCount: 1 });
+    return true;
+  };
+
+  // Each Price Check IPC call increments a main-process counter (including the
+  // smoke mock), proving how many checks a click actually issued.
+  const priceStartCount = () => priceCheckCallCount;
 
   try {
     await wait(1200);
@@ -4073,6 +4099,96 @@ async function runSmoke() {
     await wait(6000);
     await capture(priceWin, 'price');
     priceLocked = !priceWin.isResizable();
+
+    // Search click after editing a stat: the old blur/change handler redrew the
+    // whole form while the Search button was under the mouse, so the click never
+    // reached it and a second click was needed. Keep the button node alive and
+    // prove one real click issues exactly one check.
+    const priceSeed = await priceWin.webContents.executeJavaScript(`(() => {
+      const el = document.querySelector('[data-min]:not([readonly]):not([disabled])');
+      const btn = document.querySelector('[data-action="search"]');
+      if (!el || !btn) return null;
+      el.focus();
+      el.select();
+      return { value: el.value };
+    })()`);
+    if (priceSeed) {
+      await wait(160);
+      for (const keyCode of ['2', '1']) {
+        priceWin.webContents.sendInputEvent({ type: 'char', keyCode });
+      }
+      await wait(180);
+      const edited = await priceWin.webContents.executeJavaScript(`(() => {
+        const el = document.querySelector('[data-min]:not([readonly]):not([disabled])');
+        if (!el) return { value: '', identity: false, dirty: false };
+        if (el.value === ${JSON.stringify(priceSeed.value)}) {
+          el.value = '21';
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        window.__priceSearchBtn = document.querySelector('[data-action="search"]');
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+        const btn = document.querySelector('[data-action="search"]');
+        return {
+          value: el.value,
+          identity: window.__priceSearchBtn === btn,
+          dirty: !!btn && btn.classList.contains('is-dirty')
+        };
+      })()`);
+      await wait(120);
+      const startsBefore = priceStartCount();
+      await realClick(priceWin, '[data-action="search"]');
+      await wait(1100);
+      const after = await priceWin.webContents.executeJavaScript(`(() => {
+        const btn = document.querySelector('[data-action="search"]');
+        return {
+          dirty: !!btn && btn.classList.contains('is-dirty'),
+          listings: document.querySelectorAll('[data-listing-toggle]').length
+        };
+      })()`);
+      priceFirstClickOk = Boolean(
+        edited.value !== priceSeed.value &&
+        edited.identity &&
+        edited.dirty &&
+        priceStartCount() === startsBefore + 1 &&
+        !after.dirty &&
+        after.listings >= 1
+      );
+    }
+
+    // Filter toggles now only mark the search dirty (same as stat checkboxes):
+    // no hidden auto-request, one click on Search runs exactly one check.
+    const toggleSetup = await priceWin.webContents.executeJavaScript(`(() => {
+      const toggle = document.querySelector('[data-action="exact-base"]');
+      if (!toggle) return null;
+      const starts = ${JSON.stringify(priceStartCount())};
+      toggle.click();
+      return { starts };
+    })()`);
+    if (toggleSetup) {
+      await wait(450);
+      const afterToggle = await priceWin.webContents.executeJavaScript(`(() => {
+        const btn = document.querySelector('[data-action="search"]');
+        return {
+          starts: ${JSON.stringify(priceStartCount())},
+          dirty: !!btn && btn.classList.contains('is-dirty')
+        };
+      })()`);
+      await realClick(priceWin, '[data-action="search"]');
+      await wait(1100);
+      const afterSearch = await priceWin.webContents.executeJavaScript(`(() => {
+        const btn = document.querySelector('[data-action="search"]');
+        return {
+          starts: ${JSON.stringify(priceStartCount())},
+          dirty: !!btn && btn.classList.contains('is-dirty')
+        };
+      })()`);
+      priceToggleDeferredOk = Boolean(
+        afterToggle.dirty &&
+        afterToggle.starts === toggleSetup.starts &&
+        afterSearch.starts === afterToggle.starts + 1 &&
+        !afterSearch.dirty
+      );
+    }
 
     // Manual picker: async result repaint must keep its click handlers. A dead
     // list here looks like an unresponsive popup to the player.
@@ -4827,6 +4943,8 @@ async function runSmoke() {
       compareThemeOk,
       themeVariantsOk,
       priceLocked,
+      priceFirstClickOk,
+      priceToggleDeferredOk,
       noteLensOk,
       brandLogosOk,
       dividerOk,
@@ -4902,6 +5020,8 @@ async function runSmoke() {
     if (!servicesBulkIconsOk) throw new Error('Services bulk item icons or price icons did not render');
     if (!servicesAutoOk) throw new Error('Services AFK auto-presence preview did not update');
     if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
+    if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
+    if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!servicesMenuOk) throw new Error('Companion Services menu did not render');
     if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open Services');
     if (!tasksShown) throw new Error('pinned task panel did not show');

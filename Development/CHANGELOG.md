@@ -1,5 +1,81 @@
 # Changelog
 
+## 0.103.5 - 2026-12-15 - Price Check: first-click fix + faster prices
+
+### First Search click lost after editing (root cause + fix)
+
+- **Cause:** after editing a min/max/roll input, pressing Search blurred the
+  input first; `change` fired `setMin`/`setMax` → `markDirty()` → `draw()` →
+  `root.innerHTML = render(ctx)`, replacing the Search button while the mouse
+  was still down. mouseup landed on the new button and no click reached the old
+  one, so the first click was consumed and a second click was required.
+- **Fix:** new `markDirtyLight()` updates `ctx.dirty`, clears `ctx.busy` and
+  patches the Search button in place (`is-dirty`, `Search •`, enabled) without
+  redrawing the form. `setMin`, `setMinLive`, `setMax`, `setMaxLive` use it, so
+  blur/change keeps the button node alive. `[data-min]`/`[data-max]` also update
+  pending state on `input` (so Search/Enter always use the typed value).
+- **Consistent explicit search:** filter toggles previously split behaviour
+  (stat checkboxes dirty-only; sockets/ilvl/exact-base/links/skill/corrupted/
+  non-corrupted/mode auto-ran). All now mark dirty and wait for one Search
+  click. Remaining auto-run actions: new item, league change, unique chooser,
+  Widen, Load more. This removes hidden requests, prevents Search from looking
+  dead while the button is disabled, and stops burning GGG budget on every
+  toggle. `searchNow`/`widen`/`pickUnique`/league remain the only auto paths.
+- Search button now reads **Searching…** while busy; old listings stay visible
+  under the busy state until the new result arrives.
+
+### Latency work (evidence: real price-debug.log + copy-debug.log)
+
+- Pre-fix observed breakdown (real checks): copy 90–200 ms; parse+stats+items
+  45–70 ms; search 10 ms cached / 345–1,650 ms real; fetch chunks 312–1,347 ms;
+  post-fetch 45–60 ms normally, but **~996 ms** after the last chunk on the
+  20:32:09 check (the old 900 ms chaos-rate wait). 20 at 20:32:09 = 2,303 ms;
+  20 at 20:32:20 = 1,287 ms; cached check = 143 ms.
+- **Default first page 10, one fetch:** `LISTING_DEFAULT` 20 → 10 (client,
+  renderer, IPC fallbacks, manual/open paths). Fetch batches are 10; first
+  check is one fetch instead of two; Load 10 more fetches the next batch.
+  Popup already fits ten collapsed listings.
+- **Per-listing payload reuse:** new `listingEntryCache` (`TtlCache`, 5 min,
+  max 800) keyed `game|league|listing id`. `fetchListingResults` checks the
+  exact fetch-cache chunk, then known listing ids; requests only missing ids
+  (a partial response is never stored as a full chunk), and reports
+  `fetch-cache-hit`. Changed filters returning the same top ids need zero fetch
+  requests.
+- **No blocking chaos ordering:** removed `CHAOS_RATE_WAIT_MS` (900 ms) and the
+  `Promise.race` hold. `readChaosRateCache` (memory/disk, sync) feeds
+  `orderListingsByChaos` immediately; missing rates return official order now and
+  warm once per league in the background (`warmChaosRates`, deduped) for the
+  next check. Cached rates still sort by chaos value.
+- **Parallel post-fetch:** icons promise + `attachGggCardExtras` + chaos
+  ordering overlap; both price paths `await Promise.all([iconsPromise,
+  extrasPromise])` after mapping.
+- **Controlled live check (post-fix):** fixture `poe2-volatile-wand.txt`,
+  Conquerors of Wraeclast, temporary rate-limit state file (user's saved budget
+  untouched), two queries 6 s apart, one real search + one fetch:
+  - first query: 798 ms total (parsed 59 ms, search→fetch 396 ms, fetch 291 ms,
+    10 listings, limit 10, order official);
+  - second query (`widenLevel=1`): 85 ms, cached search + known listings
+    (no fetch), order chaos-value from warmed rates.
+  - `test/fixtures` item; no user's live searches repeated.
+
+### Tests / docs
+
+- New `test/price-latency.test.mjs` (3 tests): 10-listing default and
+  clamp; listing payload reuse (full cache, entry-cache zero-fetch, partial
+  missing-id fetch only, query-chunk hit); chaos ordering cold vs warm timing
+  (<250 ms) with no blocking wait.
+- `test/price-ggg-and-updates.test.mjs` updated for parallel extras/icons.
+- Smoke: real-mouse first-click test after editing a min field (button DOM
+  identity + dirty + exactly one price-check IPC call via `priceCheckCallCount`);
+  filter-toggle test (no request, dirty, one real Search click → one call);
+  main-side `onPriceCheck` hook for deterministic counting.
+- Docs: new `docs/PRICE-CHECK-PERFORMANCE.md`; updated FEATURES, README.
+- Matrix 294/294; audit 98 checks.
+
+### Release verification
+
+- (recorded after release)
+
 ## 0.103.4 - 2026-12-15 - Services round 2: readable UI, Send request, auto AFK/spots, item icons
 
 ### Typography + request wording

@@ -1,13 +1,13 @@
 {
   "app": "nyxih",
-  "latestAppVersion": "0.103.4",
+  "latestAppVersion": "0.103.5",
   "dataVersion": "0.1.0-sample",
   "released": "2026-12-15",
   "minSupportedVersion": "0.1.0",
-  "notes": "Nyxih 0.103.4 — Services round 2: larger readable text, request whisper /w Name requests: … with Send request, required title, boss/trial dropdowns, editable + auto-updating open spots, AFK and buyer join/leave sync from Client.txt, bulk item and price icons, and the 100→001 price-field fix.",
+  "notes": "Nyxih 0.103.5 — Price Check: first Search click now works after edits, filter toggles wait for one Search, and prices arrive faster (10 listings in one fetch, reused listing data across filter changes, no 900 ms exchange-rate wait).",
   "downloads": {
-    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.4-portable.exe",
-    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.4-setup.exe"
+    "portable": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.5-portable.exe",
+    "installer": "https://github.com/Kyro-Sohlen/nyxih/releases/latest/download/Nyxih-0.103.5-setup.exe"
   },
   "data": {
     "poe1": "https://raw.githubusercontent.com/Kyro-Sohlen/nyxih/main/data/poe1-campaign.json",

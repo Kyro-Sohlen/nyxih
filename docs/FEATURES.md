@@ -100,6 +100,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   printed value (`+3` searches exactly `+3`, never lowered to `+2`). The min/max
   fields are read-only for those rows, and widening, unique fallbacks and
   overrides keep them exact ([details](level-roll-exactness.md)).
+- **One-click Search + faster first price (0.103.5):** editing a min/max value
+  no longer replaces the Search button under the mouse — the first click runs
+  the search. Filter toggles (sockets, ilvl, exact base, links, granted skill,
+  corrupted, non-corrupted, stats/base mode) mark the search dirty and wait for
+  one Search click instead of silently firing requests. The popup fetches the
+  first **10** listings in one request (Load 10 more on demand), reuses listing
+  payloads across changed filters, does not wait up to 900 ms for bulk-exchange
+  rates, and overlaps icons/card extras/ordering. See
+  [PRICE-CHECK-PERFORMANCE.md](PRICE-CHECK-PERFORMANCE.md).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and

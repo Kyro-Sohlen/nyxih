@@ -36,7 +36,7 @@ const ctx = {
   busy: null,
   maxs: {},
   widenLevel: 0,
-  listingLimit: 20,
+  listingLimit: 10,
   dirty: false,
   mode: 'stats',
   savedStats: null,
@@ -729,7 +729,7 @@ async function manualUse() {
       league: ctx.league || undefined,
       mins: {},
       maxs: {},
-      listingLimit: ctx.listingLimit || 20
+      listingLimit: ctx.listingLimit || 10
       }),
       new Promise((_resolve, reject) => {
         setTimeout(() => reject(new Error('The trade API did not answer in time. Try again.')), 25_000);
@@ -868,7 +868,7 @@ function applyOptions(opts) {
   if ('socketEnabled' in opts) ctx.socketEnabled = Boolean(opts.socketEnabled);
   if ('skillEnabled' in opts) ctx.skillEnabled = Boolean(opts.skillEnabled);
   if ('widenLevel' in opts) ctx.widenLevel = Number(opts.widenLevel) || 0;
-  if ('listingLimit' in opts) ctx.listingLimit = Number(opts.listingLimit) || 20;
+  if ('listingLimit' in opts) ctx.listingLimit = Number(opts.listingLimit) || 10;
   if (typeof opts.itemText === 'string') ctx.lastItemText = opts.itemText;
 }
 
@@ -876,6 +876,24 @@ function markDirty() {
   ctx.dirty = true;
   ctx.busy = null;
   draw();
+}
+
+/**
+ * Lightweight dirty state for edits inside the filter form (min/max fields and
+ * sliders). A full draw here replaces the DOM while the just-clicked button is
+ * still under the mouse: the browser then delivers mouseup to the new button and
+ * the click never reaches the old one, so Search needed a second click. Update
+ * the Search button in place and let the next explicit action redraw.
+ */
+function markDirtyLight() {
+  ctx.dirty = true;
+  ctx.busy = null;
+  const button = root.querySelector('[data-action="search"]');
+  if (!button) return;
+  button.disabled = false;
+  button.classList.add('is-dirty');
+  button.textContent = 'Search •';
+  button.title = 'Filters changed — run the search';
 }
 
 async function waitForBudget() {
@@ -927,7 +945,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
         fromOcr: ctx.fromOcr === true,
         mins: ctx.mins,
         maxs: ctx.maxs,
-        listingLimit: ctx.listingLimit || 20,
+        listingLimit: ctx.listingLimit || 10,
         exactBase: ctx.exactBase,
         fracturedOnly: ctx.fracturedOnly,
         corruptedOnly: ctx.corruptedOnly,
@@ -957,7 +975,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
     }
     ctx.openListings.clear();
     ctx.dirty = false;
-    if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 20;
+    if (result.ok) ctx.listingLimit = result.listingLimit || ctx.listingLimit || 10;
     if (result.ok && !result.needsUnique && Array.isArray(result.filters)) {
       ctx.enabledIds = result.filters.filter((filter) => filter.enabled).map((filter) => filter.id);
       if (ctx.mode === 'base') {
@@ -1032,7 +1050,7 @@ function widen() {
 
 function loadMore() {
   if (!ctx.trade || !ctx.trade.canLoadMore) return;
-  ctx.listingLimit = Math.min(30, (ctx.trade.listingLimit || ctx.listingLimit || 20) + 10);
+  ctx.listingLimit = Math.min(30, (ctx.trade.listingLimit || ctx.listingLimit || 10) + 10);
   void runCheck();
 }
 
@@ -1047,7 +1065,6 @@ function toggleFilter(id) {
 function toggleSocketFilter() {
   ctx.socketEnabled = !ctx.socketEnabled;
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function enabledFilterIds() {
@@ -1063,7 +1080,6 @@ function toggleIlvlFilter() {
   else mins['misc.ilvl'] = Number.isFinite(ctx.trade?.item?.itemLevel) ? ctx.trade.item.itemLevel : 85;
   ctx.mins = mins;
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function toggleExactBase() {
@@ -1083,7 +1099,6 @@ function toggleExactBase() {
     ctx.exactBase = false;
   }
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function toggleLinksFilter() {
@@ -1098,13 +1113,11 @@ function toggleLinksFilter() {
   }
   ctx.enabledIds = [...ids];
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function toggleSkillFilter() {
   ctx.skillEnabled = !ctx.skillEnabled;
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function isExactPriceFilter(id) {
@@ -1115,14 +1128,14 @@ function setMin(id, value) {
   if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
-  markDirty();
+  markDirtyLight();
 }
 
 function setMinLive(id, value) {
   if (isExactPriceFilter(id)) return;
   if (!Number.isFinite(value)) return;
   ctx.mins = { ...ctx.mins, [id]: Math.round(value * 100) / 100 };
-  ctx.dirty = true;
+  markDirtyLight();
 }
 
 function setMax(id, value) {
@@ -1131,7 +1144,7 @@ function setMax(id, value) {
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];
   ctx.maxs = next;
-  markDirty();
+  markDirtyLight();
 }
 
 function setMaxLive(id, value) {
@@ -1140,7 +1153,7 @@ function setMaxLive(id, value) {
   if (Number.isFinite(value)) next[id] = Math.round(value * 100) / 100;
   else delete next[id];
   ctx.maxs = next;
-  ctx.dirty = true;
+  markDirtyLight();
 }
 
 /**
@@ -1171,7 +1184,7 @@ function switchToBase() {
   ctx.maxs = {};
   ctx.parts = {};
   ctx.exactBase = true;
-  void runCheck({ exactSelection: true });
+  markDirty();
 }
 
 function switchToStats() {
@@ -1181,14 +1194,13 @@ function switchToStats() {
   ctx.mins = {};
   ctx.maxs = {};
   ctx.parts = {};
-  void runCheck({ exactSelection: true });
+  markDirty();
 }
 
 function toggleCorrupted() {
   ctx.corruptedOnly = !ctx.corruptedOnly;
   ctx.nonCorruptedOnly = false;
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function toggleNonCorrupted() {
@@ -1196,7 +1208,6 @@ function toggleNonCorrupted() {
   if (ctx.nonCorruptedOnly) ctx.corruptedOnly = false;
   else ctx.corruptedOnly = undefined;
   markDirty();
-  void runCheck({ exactSelection: true });
 }
 
 function pickUnique(name) {
@@ -1322,7 +1333,7 @@ window.nyxih.onPriceBegin((payload) => {
   draw();
   // A new item is not a filter tweak: run immediately and show the full loading
   // state instead of the debounced background refresh.
-  priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 20, immediate: true });
+  priceCheck({ itemText: text, enabledIds: undefined, mins: {}, maxs: {}, widenLevel: 0, listingLimit: 10, immediate: true });
   // Tell the main process the first frame is painted so it can show the window
   // already filled — avoids the empty flash when it appears.
   signalPriceReady();
