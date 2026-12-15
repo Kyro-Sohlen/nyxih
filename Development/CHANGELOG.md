@@ -95,6 +95,17 @@
 - No live GGG trade requests during either task.
 - Version 0.103.3; release notes checked; installer built; auto-update and
   installed verification recorded below after release.
+  Released as 0.103.3 (`611598d`, tag `v0.103.3`, workflow 49621413866,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.3). Auto-update
+  0.103.2 → 0.103.3 verified on first launch (installed by ~25 s). Installed
+  package verified: Services assets present (`services.html`,
+  `services-window.js`, `services.css`, `views/services.js`), overlay bundle
+  contains `nyxih-services`; installed Price Check with the reported amulet and
+  forced overrides `mins: {explicit.stat_9187492: 2}`, `maxs: {...: 99}` returns
+  `+3 to Level of all Melee Skills` as roll 3, min 3, max 3, `exact: true`;
+  desecrated Life remains explicit and implicit Life Regen remains implicit.
+  State restored to PoE2 / Automatic / Conquerors, guideOn true, clean mini,
+  icon 46,368, Helper 12,120, window 24,540, live popup 1581,8, sound+popup true.
 
 ## 0.103.2 - 2026-12-15 - roll-source search audit
 
@@ -3152,7 +3163,6 @@ to show.
 - Real PoE 1 log: `Lioneye's Watch` → Act 1 in the feed.
 - Real PoE 2 log via profile switch: `The Manor Ramparts` from `[SCENE] Set Source`, empty-data
   card shown instead of a broken checklist.
-
 
 
 
