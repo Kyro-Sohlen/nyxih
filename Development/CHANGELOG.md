@@ -87,7 +87,31 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.103.7 (`ae6edbb`, tag `v0.103.7`, workflow 49657537593,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.103.7). Auto-update
+  0.103.6 → 0.103.7 verified on first launch (~25–35 s).
+- Installed package checks:
+  - installed `catalog.bossLabels('poe1')` includes both new bosses; installed
+    `bulk-beasts.js` has 51 entries and merges 51 for PoE1 / 0 for PoE2;
+  - installed `live-popup-data.js`: WIDTH 420, ROW_HEIGHT 36, compact 152,
+    expanded(12) 440, `canExpand(4)` true; installed `live-popup.html` has
+    expand/foot/back-to-top; `live-popup.js` has `captureScrollAnchor`;
+    `main.js` has `livePopupExpanded` / `setLivePopupExpanded`;
+  - installed Services renderer has `bulk-show-beasts` and `beasts` type;
+    `beast.svg` present; installed Regex Builder has `rb-affix-split` /
+    `rb-clear-all`; rebuilt overlay bundle includes the Services Beasts and
+    Regex Builder changes (`live-popup` is native-only, not in the one-DOM
+    bundle);
+  - app left running (8 processes); visible windows: lens at 46,368, Helper at
+    12,120, Guide toggle at 61,430 (Companion hidden); foreground is the game
+    and `game-focus` logged focused:true for `poe2`; state restored PoE2 /
+    Automatic / Conquerors of Wraeclast, mini clean, window 24,540 (420×780),
+    live popup 1581,8, sound+popup true.
+- Dev startup smoke (same source shipped) covered the Services Beasts/boss UI,
+  Live Search expand/scroll/back-to-top flow, and Regex split/Clear flow; see
+  screenshots copied to `Documentation/media/`.
+- One GET to GGG's public PoE1 trade static data supplied the Beasts list; no
+  live trade searches were sent.
 
 ## 0.103.6 - 2026-12-15 - N lens reacts on the first click after alt-tab
 
