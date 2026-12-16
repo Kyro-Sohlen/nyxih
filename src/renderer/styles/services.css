@@ -111,6 +111,17 @@ button { color: inherit; }
 .services-me-card > .svc-btn { width: 100%; }
 .svc-check-row { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12.5px; cursor: pointer; user-select: none; }
 .svc-check-row input { accent-color: var(--brass); width: 14px; height: 14px; }
+.svc-auto-row {
+  display: flex; align-items: center; gap: 9px; padding: 8px 9px;
+  border: 1px solid var(--stroke); border-radius: 8px; background: rgba(0,0,0,.16);
+}
+.svc-auto-row.is-missing { border-color: rgba(216,178,106,.35); background: rgba(216,178,106,.06); }
+.svc-auto-copy { display: flex; align-items: flex-start; gap: 7px; min-width: 0; flex: 1; }
+.svc-auto-copy > .icon { width: 14px; height: 14px; color: var(--brass); margin-top: 1px; }
+.svc-auto-copy > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.svc-auto-copy strong { color: var(--muted); font-size: 12px; font-weight: 600; }
+.svc-auto-copy span { color: var(--faint); font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.svc-auto-row .svc-btn { flex: none; }
 
 /* ---------- layout ---------- */
 .services-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); flex: 1; min-height: 0; }
@@ -333,6 +344,11 @@ button { color: inherit; }
 .svc-textarea { height: auto; min-height: 88px; padding: 9px 10px; resize: vertical; line-height: 1.45; }
 .svc-input:focus, .svc-textarea:focus, .svc-select:focus { border-color: var(--brass-line); }
 .svc-input::placeholder, .svc-textarea::placeholder { color: var(--faint); }
+.svc-input-readonly, .svc-input[readonly] {
+  background: rgba(0,0,0,.26); border-style: dashed; color: var(--muted);
+  cursor: default; text-overflow: ellipsis;
+}
+.svc-input-readonly:focus, .svc-input[readonly]:focus { border-color: var(--stroke); }
 .svc-currency-control { position: relative; }
 .svc-currency-control .svc-select { padding-right: 48px; }
 .svc-currency-preview { position: absolute; right: 27px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; pointer-events: none; }

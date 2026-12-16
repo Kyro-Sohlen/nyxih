@@ -5,7 +5,8 @@
  * Runs the full listing/request lifecycle against a deployed (or local) Nyxih
  * Services backend:
  *
- *   health/meta → link seller + buyer → heartbeats → listing → board
+ *   health/meta → link requires a character → link seller (explicit display
+ *   name) + buyer (no display name → character fallback) → heartbeats → listing → board
  *   → pause/resume → prepare request (code-free whisper) → seller code lookup
  *   → accept → invite → done → buyer complete → review → report
  *   → DELETE /me for both identities → confirm the board is clean again.
@@ -170,6 +171,7 @@ async function main() {
     baseUrl: '',
     source: '',
     client: null,
+    healthVersion: '',
     seller: null,
     buyer: null,
     listingId: null,
@@ -253,12 +255,18 @@ async function main() {
       assertOk(response, 'health');
       expect(response.body.service === 'nyxih-services', `unexpected service: ${response.body.service}`);
       expect(typeof response.body.now === 'number', 'health.now must be a timestamp');
+      expect(typeof response.body.version === 'string' && response.body.version, 'health.version must be set');
+      ctx.healthVersion = response.body.version;
       return `service=${response.body.service} version=${response.body.version ?? '?'}`;
     });
 
     await step('GET /meta', async () => {
       const response = await ctx.client.call('GET', '/meta');
       assertOk(response, 'meta');
+      expect(
+        response.body.version === ctx.healthVersion,
+        `health/meta version mismatch: health ${ctx.healthVersion}, meta ${response.body.version}`
+      );
       const labels = (response.body.categories || []).map((group) => group.label);
       for (const label of ['Carries', 'Crafting services', 'Bulk exchange']) {
         expect(labels.includes(label), `meta.categories is missing "${label}"`);
@@ -270,7 +278,7 @@ async function main() {
         .find((group) => group.key === 'carries')
         ?.subtypes?.map((subtype) => subtype.key);
       expect(boss?.includes('boss'), 'meta.carries is missing the boss subtype');
-      return `categories=${labels.join(', ')}; presence TTL=${response.body.ttl.presence}s`;
+      return `version=${response.body.version}; categories=${labels.join(', ')}; presence TTL=${response.body.ttl.presence}s`;
     });
 
     await step('board baseline', async () => {
@@ -279,6 +287,15 @@ async function main() {
       expect(Array.isArray(response.body.listings), 'board.listings must be an array');
       ctx.baselineTotal = Number(response.body.total) || 0;
       return `listings before: ${ctx.baselineTotal}`;
+    });
+
+    await step('link requires poeCharacter (400)', async () => {
+      const response = await ctx.client.call('POST', '/auth/link', {
+        body: { displayName: 'No Character', region: 'EU' }
+      });
+      assertStatus(response, 400, 'link without character');
+      expect(response.body?.error?.field === 'poeCharacter', `expected field poeCharacter, got ${response.body?.error?.field}`);
+      return 'character missing → 400 poeCharacter (no identity created)';
     });
 
     await step('link two temporary identities (POST /auth/link)', async () => {
@@ -293,6 +310,8 @@ async function main() {
       assertStatus(sellerLink, 201, 'seller link');
       expect(/^nxs_[a-f0-9]{64}$/.test(sellerLink.body?.token || ''), 'seller token has unexpected format');
       expect(sellerLink.body?.user?.banned === false, 'seller identity must not be banned');
+      expect(sellerLink.body.user.poeCharacter === sellerChar, 'seller poeCharacter mismatch');
+      expect(sellerLink.body.user.displayName === `OC Seller ${suffix}`, 'seller explicit displayName not kept');
       ctx.seller = {
         token: sellerLink.body.token,
         id: sellerLink.body.user.id,
@@ -300,24 +319,27 @@ async function main() {
         displayName: sellerLink.body.user.displayName
       };
 
+      // Buyer omits displayName: the server must fall back to the character
+      // (old clients that send both are covered by the seller link above).
       const buyerLink = await ctx.client.call('POST', '/auth/link', {
         body: {
           poeAccount: `OcAcctB${suffix}`,
           poeCharacter: buyerChar,
-          displayName: `OC Buyer ${suffix}`,
           region: 'EU'
         }
       });
       assertStatus(buyerLink, 201, 'buyer link');
       expect(/^nxs_[a-f0-9]{64}$/.test(buyerLink.body?.token || ''), 'buyer token has unexpected format');
       expect(buyerLink.body?.user?.banned === false, 'buyer identity must not be banned');
+      expect(buyerLink.body.user.poeCharacter === buyerChar, 'buyer poeCharacter mismatch');
+      expect(buyerLink.body.user.displayName === buyerChar, 'buyer displayName did not fall back to character');
       ctx.buyer = {
         token: buyerLink.body.token,
         id: buyerLink.body.user.id,
         character: buyerChar,
         displayName: buyerLink.body.user.displayName
       };
-      return `seller=${ctx.seller.id} buyer=${ctx.buyer.id} (tokens held in memory only)`;
+      return `seller=${ctx.seller.id} buyer=${ctx.buyer.id}; buyer displayName fell back to ${buyerChar} (tokens held in memory only)`;
     });
 
     await step('presence heartbeats (seller accepting, buyer in game)', async () => {

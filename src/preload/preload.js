@@ -127,6 +127,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   servicesUpdateProfile: (payload) => ipcRenderer.invoke('nyxih:services:update-profile', payload || {}),
   servicesUnlink: (payload) => ipcRenderer.invoke('nyxih:services:unlink', payload || {}),
   servicesSetPresence: (payload) => ipcRenderer.invoke('nyxih:services:set-presence', payload || {}),
+  servicesRefreshProfile: () => ipcRenderer.invoke('nyxih:services:refresh-profile'),
   servicesBoard: (query) => ipcRenderer.invoke('nyxih:services:board', query || {}),
   servicesMyListings: () => ipcRenderer.invoke('nyxih:services:my-listings'),
   servicesCreateListing: (payload) => ipcRenderer.invoke('nyxih:services:create-listing', payload || {}),

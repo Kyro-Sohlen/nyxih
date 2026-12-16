@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.0 (2026-12-16)
+**Status:** current as of 0.108.1 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -183,6 +183,19 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Services identity from Client.txt (0.108.1):**
+  - **Character + Level are required and read-only**, auto-read from the
+    Client.txt/campaign profile; **Display name is optional** (blank defaults
+    to the character; clearing it resets to the character). Auto-refresh +
+    **Refresh from Client.txt**, inline missing-field gating, character-change
+    auto-sync (custom display names preserved), Contact IGN rename and a
+    party-play hint on region.
+  - Backend 0.1.2 requires `poeCharacter` on `POST /auth/link` and allows a
+    blank display name; 0.108.0 clients that send a character still work.
+  - Window, menu, focus and hotkey behaviour is **unchanged from 0.108.0**;
+    the non-activating-window experiment is not part of this release.
+  - Cloudflare setup, auth/limits and open-vs-closed backend notes:
+    [SERVICES-ARCHITECTURE.md](SERVICES-ARCHITECTURE.md).
 - **Services is online (0.108.0):**
   - Cloudflare Worker + D1 deployed at **https://services.nyxih.com**
     (fallback `nyxih-services.kyro-sohlen.workers.dev`); services 0.1.1 with
@@ -337,7 +350,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## Services
 
-- **Services is online (0.108.0):** open from the Companion rail or tray.
+- **Services is online (0.108.1):** open from the Companion rail or tray.
   Presence-aware listing board for in-game services: boss/trial/map/leveling
   carries, crafting services and bulk exchange, with reviews, reports and
   moderation. A Cloudflare Worker + D1 backend is live at
@@ -347,11 +360,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
   [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
   - **Browse without linking:** anyone can open the board; linking an identity
-    (display name/IGN, character, region, optional Discord and level) is needed
-    to post, set presence, send/accept requests or report. This is a **linked**
-    identity, not GGG OAuth verification (OAuth registration is closed); PoE 1
-    account name is attached when the local trade login has one. Unlink or
-    delete all Services data from the identity dialog.
+    is needed to post, set presence, send/accept requests or report.
+    **Character and level are required and auto-read from Client.txt**
+    (read-only, with Refresh from Client.txt); **display name is optional**
+    (defaults to the character; clearing it resets to the character). Switching
+    characters auto-syncs the stored character while a custom display name is
+    kept. Region stays for party play; Contact IGN/Discord are optional. This is
+    a **linked** identity, not GGG OAuth verification (OAuth registration is
+    closed); PoE 1 account name is attached when the local trade login has one.
+    Unlink or delete all Services data from the identity dialog.
   - **Presence:** Available / AFK / Offline, with AFK/return auto-sync from
     Client.txt and a 60 s heartbeat while in game; final offline on game exit,
     manual offline or unlink. Available now requires a fresh in-game heartbeat,

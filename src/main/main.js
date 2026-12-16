@@ -4173,6 +4173,7 @@ async function start() {
     servicesUpdateProfile: (payload) => servicesBridgeCall('updateProfile', payload || {}),
     servicesUnlink: (payload) => servicesBridgeCall('unlink', payload || {}),
     servicesSetPresence: (payload) => servicesBridgeCall('setPresence', payload || {}),
+    servicesRefreshProfile: () => servicesBridgeCall('refreshProfile'),
     servicesBoard: (query) => servicesBridgeCall('board', query || {}),
     servicesMyListings: () => servicesBridgeCall('myListings'),
     servicesCreateListing: (payload) => servicesBridgeCall('createListing', payload || {}),
@@ -6457,13 +6458,25 @@ async function runSmoke() {
       await wait(160);
     };
 
-    // ---- A. Unlinked browse -> link identity -> prepare/send request ----
+    // ---- A. Unlinked browse -> identity link (Client.txt auto fields) -> prepare/send request ----
+    // The injected profile represents the Client.txt/campaign profile: start empty
+    // to exercise missing-field gating, then fill it and use Refresh from Client.txt.
+    let linkLogWatching = false;
+    const linkProfile = {
+      game: 'poe2',
+      league: 'Conquerors of Wraeclast',
+      character: '',
+      className: 'Stormweaver',
+      level: null
+    };
     await installServicesRuntime({
       transport: createSmokeTransport(),
       game: createSmokeGameAdapter(),
       noSmokeToken: true,
       incomingPollMs: 600000,
-      heartbeatMs: 600000
+      heartbeatMs: 600000,
+      getProfile: () => ({ ...linkProfile }),
+      getLogStatus: () => ({ watching: linkLogWatching, path: 'C:/smoke/Client.txt', error: null, afk: false })
     });
     await servicesBridge.whenIdle();
     const svcGameA = servicesSmoke.game;
@@ -6512,59 +6525,343 @@ async function runSmoke() {
     if (!servicesUnlinkedOk) console.log('SMOKE_UNLINKED ' + JSON.stringify(unlinkedState, null, 2));
     await capture(servicesWindow, 'services-board-unlinked');
 
-    // Link an identity from the modal; empty display name must be rejected client-side.
+    // ---- identity contract (0.108.1): Client.txt auto character/level + optional display name ----
+    const readIdentityModal = async () =>
+      svcEval(
+        servicesWindow,
+        `(() => {
+          const modal = document.querySelector('.svc-modal[aria-label="Link Services identity"], .svc-modal[aria-label="Services identity"]');
+          const char = document.querySelector('#identity-poeCharacter');
+          const level = document.querySelector('#identity-level');
+          const display = document.querySelector('#identity-displayName');
+          const submit = modal?.querySelector('[data-action="identity-submit"]');
+          const missing = modal?.querySelector('[data-identity-missing]');
+          return {
+            open: !!modal,
+            aria: modal?.getAttribute('aria-label') || '',
+            fields: ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-contactDiscord', '#identity-region', '#identity-showLevel'].filter((id) => !!document.querySelector(id)).length,
+            displayValue: display ? display.value : null,
+            displayPlaceholder: display ? display.getAttribute('placeholder') || '' : '',
+            characterValue: char ? char.value : null,
+            levelValue: level ? level.value : null,
+            characterReadonly: !!char && char.readOnly === true && char.getAttribute('aria-readonly') === 'true' && char.dataset.identityReadonly === '1',
+            levelReadonly: !!level && level.readOnly === true && level.getAttribute('aria-readonly') === 'true' && level.dataset.identityReadonly === '1',
+            refreshButton: !!modal?.querySelector('[data-action="identity-refresh"]'),
+            refreshLabel: modal?.querySelector('[data-action="identity-refresh"]')?.textContent.trim() || '',
+            submitDisabled: !!submit?.disabled,
+            unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
+            deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
+            missingAttr: missing ? missing.getAttribute('data-identity-missing') || '' : '',
+            missingText: missing ? missing.textContent.trim() : '',
+            autoRowMissing: !!modal?.querySelector('.svc-auto-row.is-missing'),
+            autoCopy: modal?.querySelector('.svc-auto-row')?.textContent || '',
+            encryptedCopy: /encrypted|DPAPI/i.test(modal?.innerText || '')
+          };
+        })()`
+      );
+    const svcRefreshIdentity = async () => {
+      await svcClick(servicesWindow, '.svc-modal [data-action="identity-refresh"]');
+      await svcWaitFor(
+        servicesWindow,
+        `(() => {
+          const button = document.querySelector('.svc-modal [data-action="identity-refresh"]');
+          return !!button && !button.disabled && !(button.textContent || '').includes('Refreshing');
+        })()`,
+        { label: 'identity refresh from Client.txt' }
+      );
+      await wait(240);
+    };
+    const linkedUserNow = () => {
+      const snap = svcTransportA.snapshot();
+      return {
+        snap,
+        user: Object.values(snap.users).find((entry) => String(entry.id).startsWith('usr_smoke_link_')) || null
+      };
+    };
+
     await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Link Services identity\"]')", { label: 'link identity modal' });
-    await wait(280);
-    await capture(servicesWindow, 'services-identity-link');
-    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
-    await wait(220);
-    const linkValidation = await svcEval(servicesWindow, "document.querySelector('.svc-modal .svc-form-error')?.textContent.trim() || ''");
-    const linkModalState = await svcEval(
-      servicesWindow,
-      `(() => {
-        const fields = ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-contactDiscord', '#identity-region', '#identity-showLevel'];
-        return {
-          fields: fields.filter((id) => !!document.querySelector(id)).length,
-          prefilledCharacter: document.querySelector('#identity-poeCharacter')?.value || '',
-          submitLabel: document.querySelector('.svc-modal [data-action="identity-submit"]')?.textContent.trim() || ''
-        };
-      })()`
+    await wait(300);
+    const missingBoth = await readIdentityModal();
+    await capture(servicesWindow, 'services-identity-missing');
+    const tokensBeforeLink = Object.keys(svcTransportA.snapshot().tokens).length;
+    const noCharBridge = await servicesBridge.link({ displayName: 'Ignored', poeCharacter: 'Spoofed', level: 90 });
+    const tokensAfterMissingLink = Object.keys(svcTransportA.snapshot().tokens).length;
+    const missingBothOk = Boolean(
+      missingBoth.open &&
+        missingBoth.fields === 7 &&
+        missingBoth.displayValue === '' &&
+        /Optional/.test(missingBoth.displayPlaceholder) &&
+        missingBoth.characterValue === '' &&
+        missingBoth.levelValue === '' &&
+        missingBoth.characterReadonly &&
+        missingBoth.levelReadonly &&
+        missingBoth.refreshButton &&
+        /Refresh from Client\.txt/.test(missingBoth.refreshLabel) &&
+        missingBoth.submitDisabled &&
+        missingBoth.autoRowMissing &&
+        missingBoth.missingAttr.includes('character') &&
+        missingBoth.missingAttr.includes('level') &&
+        /Character and level are not available from Client\.txt yet/.test(missingBoth.missingText) &&
+        noCharBridge.ok === false &&
+        noCharBridge.error.code === 'character_required' &&
+        noCharBridge.error.field === 'poeCharacter' &&
+        tokensAfterMissingLink === tokensBeforeLink &&
+        servicesBridge.isLinked() === false
     );
-    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
-    await svcSetInput(servicesWindow, '#identity-poeCharacter', 'SmokeLinker');
-    await svcSetInput(servicesWindow, '#identity-level', '90');
+
+    // Refresh with an empty Client.txt profile keeps the modal blocked.
+    await svcRefreshIdentity();
+    const stillMissing = await readIdentityModal();
+    const stillMissingOk = Boolean(
+      stillMissing.open &&
+        stillMissing.submitDisabled &&
+        stillMissing.characterValue === '' &&
+        stillMissing.levelValue === '' &&
+        stillMissing.missingAttr.includes('character') &&
+        stillMissing.missingAttr.includes('level')
+    );
+
+    // Character available, level still missing: Level message + bridge code, no API call.
+    linkProfile.character = 'NyxihTester';
+    await svcRefreshIdentity();
+    const missingLevel = await readIdentityModal();
+    const noLevelBridge = await servicesBridge.link({ displayName: 'Ignored' });
+    const missingLevelOk = Boolean(
+      missingLevel.open &&
+        missingLevel.characterValue === 'NyxihTester' &&
+        missingLevel.levelValue === '' &&
+        missingLevel.characterReadonly &&
+        missingLevel.levelReadonly &&
+        missingLevel.submitDisabled &&
+        missingLevel.missingAttr === 'level' &&
+        /Level is not available from Client\.txt yet/.test(missingLevel.missingText) &&
+        noLevelBridge.ok === false &&
+        noLevelBridge.error.code === 'level_required' &&
+        noLevelBridge.error.field === 'level' &&
+        Object.keys(svcTransportA.snapshot().tokens).length === tokensBeforeLink
+    );
+
+    // An invalid character name read from the log is rejected (character_invalid), no API call.
+    linkProfile.character = 'Bad!Name';
+    await svcRefreshIdentity();
+    const badCharacter = await readIdentityModal();
+    const badNameBridge = await servicesBridge.link({});
+    const badCharacterOk = Boolean(
+      badCharacter.open &&
+        badCharacter.characterValue === '' &&
+        badCharacter.levelValue === '' &&
+        badCharacter.characterReadonly &&
+        badCharacter.submitDisabled &&
+        badCharacter.missingAttr.includes('character') &&
+        badNameBridge.ok === false &&
+        badNameBridge.error.code === 'character_invalid' &&
+        badNameBridge.error.field === 'poeCharacter' &&
+        Object.keys(svcTransportA.snapshot().tokens).length === tokensBeforeLink
+    );
+
+    // Once Client.txt provides both values, Refresh fills the read-only fields and enables Link.
+    linkLogWatching = true;
+    linkProfile.character = 'NyxihTester';
+    linkProfile.level = 87;
+    await svcRefreshIdentity();
+    const readyToLink = await readIdentityModal();
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-identity-link');
+    const readyToLinkOk = Boolean(
+      readyToLink.open &&
+        readyToLink.characterValue === 'NyxihTester' &&
+        readyToLink.levelValue === '87' &&
+        readyToLink.characterReadonly &&
+        readyToLink.levelReadonly &&
+        readyToLink.submitDisabled === false &&
+        readyToLink.missingAttr === '' &&
+        !readyToLink.autoRowMissing &&
+        /Character & level come from Client\.txt/.test(readyToLink.autoCopy) &&
+        /Refresh from Client\.txt/.test(readyToLink.refreshLabel)
+    );
+
+    // Blank display name links with the character fallback; character/level come from Client.txt.
     await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
     await svcWaitFor(
       servicesWindow,
       `(() => {
         const me = document.querySelector('.services-me-card');
-        return !document.querySelector('.svc-modal') && me && me.innerText.includes('SmokeLinker') && me.innerText.includes('Linked via Nyxih login');
+        return !document.querySelector('.svc-modal') && me && me.innerText.includes('NyxihTester') && me.innerText.includes('Linked via Nyxih login');
       })()`,
-      { label: 'identity linked' }
+      { label: 'identity linked with character fallback' }
     );
-    await wait(500);
+    await wait(550);
     const linkSnap = svcTransportA.snapshot();
-    const linkedUser = Object.values(linkSnap.users).find((user) => user.displayName === 'SmokeLinker');
+    const linkedUser = Object.values(linkSnap.users).find((entry) => String(entry.id).startsWith('usr_smoke_link_')) || null;
+    const linkedPresence = linkedUser ? linkSnap.presence[linkedUser.id] : null;
+    const linkedTokenCount = Object.keys(linkSnap.tokens).length;
     const linkTokenSource = servicesBridge.tokenSource();
-    const linkTokenCount = Object.keys(linkSnap.tokens).length;
+    const blankLinkOk = Boolean(
+      linkedUser &&
+        linkedUser.displayName === 'NyxihTester' &&
+        linkedUser.poeCharacter === 'NyxihTester' &&
+        linkedTokenCount === tokensBeforeLink + 1 &&
+        linkTokenSource === 'memory' &&
+        linkedPresence &&
+        linkedPresence.character === 'NyxihTester' &&
+        linkedPresence.level === 87 &&
+        servicesBridge.isLinked() === true
+    );
 
-    // Linked identity modal: update / unlink / delete are gated and the token stays encrypted.
+    // Update modal: read-only auto fields; a Client.txt profile change re-syncs them live.
     await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'linked identity modal' });
-    const identityModal = await svcEval(
+    await wait(320);
+    const updateInitial = await readIdentityModal();
+    const updateInitialOk = Boolean(
+      updateInitial.open &&
+        updateInitial.aria === 'Services identity' &&
+        updateInitial.displayValue === 'NyxihTester' &&
+        updateInitial.characterValue === 'NyxihTester' &&
+        updateInitial.levelValue === '87' &&
+        updateInitial.characterReadonly &&
+        updateInitial.levelReadonly &&
+        updateInitial.refreshButton &&
+        updateInitial.submitDisabled === false &&
+        updateInitial.unlink &&
+        updateInitial.deleteData &&
+        updateInitial.encryptedCopy
+    );
+    linkProfile.character = 'AutoChar';
+    linkProfile.level = 91;
+    await servicesBridge.handleProfileChange();
+    await svcWaitForFlag(() => {
+      const { user } = linkedUserNow();
+      return Boolean(user && user.poeCharacter === 'AutoChar' && user.displayName === 'AutoChar');
+    }, 'profile change PATCH to AutoChar');
+    await svcWaitFor(
       servicesWindow,
       `(() => {
         const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
-        const text = modal?.innerText || '';
+        const char = document.querySelector('#identity-poeCharacter');
+        const level = document.querySelector('#identity-level');
+        return !!modal && char?.value === 'AutoChar' && level?.value === '91' &&
+          char.readOnly === true && level.readOnly === true && !modal.querySelector('.svc-auto-row.is-missing');
+      })()`,
+      { label: 'identity modal auto-refresh' }
+    );
+    const autoRefreshed = await readIdentityModal();
+    const afterProfile = linkedUserNow();
+    const afterProfilePresence = afterProfile.user ? afterProfile.snap.presence[afterProfile.user.id] : null;
+    const autoRefreshOk = Boolean(
+      autoRefreshed.open &&
+        autoRefreshed.characterValue === 'AutoChar' &&
+        autoRefreshed.levelValue === '91' &&
+        autoRefreshed.characterReadonly &&
+        autoRefreshed.levelReadonly &&
+        afterProfile.user &&
+        afterProfile.user.poeCharacter === 'AutoChar' &&
+        afterProfile.user.displayName === 'AutoChar' &&
+        afterProfilePresence &&
+        afterProfilePresence.character === 'AutoChar' &&
+        afterProfilePresence.level === 91
+    );
+    await svcClick(servicesWindow, '.svc-modal [data-action="close-modal"]');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
+    await wait(300);
+
+    // Custom display name saves; clearing it resets to the character.
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 2' });
+    await wait(280);
+    const updateBeforeCustom = await readIdentityModal();
+    // A non-empty invalid display name is rejected client-side; nothing is saved.
+    await svcSetInput(servicesWindow, '#identity-displayName', 'x');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
+    await wait(300);
+    const invalidNameState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
         return {
-          save: !!modal?.querySelector('[data-action="identity-submit"]'),
-          unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
-          deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
-          encryptedCopy: /encrypted|DPAPI/i.test(text)
+          modalOpen: !!modal,
+          error: modal?.querySelector('.svc-form-error')?.textContent.trim() || '',
+          displayValue: document.querySelector('#identity-displayName')?.value ?? null,
+          stillAutoCharacter: document.querySelector('#identity-poeCharacter')?.value ?? null
         };
       })()`
     );
+    const invalidNameUser = linkedUserNow().user;
+    const invalidNameOk = Boolean(
+      invalidNameState.modalOpen &&
+        /2–32 characters/.test(invalidNameState.error) &&
+        /leave it blank to use your character name/.test(invalidNameState.error) &&
+        invalidNameState.displayValue === 'x' &&
+        invalidNameUser &&
+        invalidNameUser.displayName === 'AutoChar' &&
+        invalidNameUser.poeCharacter === 'AutoChar'
+    );
+    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
+    await svcWaitForFlag(() => {
+      const { user } = linkedUserNow();
+      return Boolean(user && user.displayName === 'SmokeLinker' && user.poeCharacter === 'AutoChar');
+    }, 'custom display name saved');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'custom identity modal closed' });
+    await wait(450);
+    const customNameOk = Boolean(
+      updateBeforeCustom.displayValue === 'AutoChar' &&
+        updateBeforeCustom.characterValue === 'AutoChar' &&
+        updateBeforeCustom.levelValue === '91'
+    );
+
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 3' });
+    await wait(280);
+    const updateBeforeReset = await readIdentityModal();
+    await svcSetInput(servicesWindow, '#identity-displayName', '');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
+    await svcWaitForFlag(() => {
+      const { user } = linkedUserNow();
+      return Boolean(user && user.displayName === 'AutoChar' && user.poeCharacter === 'AutoChar');
+    }, 'blank display name reset to character');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'reset identity modal closed' });
+    await wait(450);
+    const blankResetOk = Boolean(updateBeforeReset.displayValue === 'SmokeLinker');
+
+    // A custom display name is preserved when the Client.txt character changes; a
+    // display name matching the old character follows it (verified by the PATCH above).
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'update identity modal 4' });
+    await wait(280);
+    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
+    await svcWaitForFlag(() => {
+      const { user } = linkedUserNow();
+      return Boolean(user && user.displayName === 'SmokeLinker');
+    }, 'custom display name re-saved');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'custom modal closed' });
+    await wait(380);
+    linkProfile.character = 'FinalChar';
+    linkProfile.level = 93;
+    await servicesBridge.handleProfileChange();
+    await svcWaitForFlag(() => {
+      const { user } = linkedUserNow();
+      return Boolean(user && user.poeCharacter === 'FinalChar');
+    }, 'profile change to FinalChar');
+    await wait(450);
+    const finalUser = linkedUserNow().user;
+    const finalPresence = finalUser ? linkedUserNow().snap.presence[finalUser.id] : null;
+    const customPreservedOk = Boolean(
+      finalUser &&
+        finalUser.poeCharacter === 'FinalChar' &&
+        finalUser.displayName === 'SmokeLinker' &&
+        finalPresence &&
+        finalPresence.character === 'FinalChar' &&
+        finalPresence.level === 93
+    );
+
+    // Final auto fields + linked modal gates + refreshed release screenshot.
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'final identity modal' });
+    await wait(340);
+    const finalModal = await readIdentityModal();
     await svcCleanCaptures(servicesWindow);
     await capture(servicesWindow, 'services-identity');
     await svcClick(servicesWindow, '.svc-modal [data-action="identity-unlink"]');
@@ -6587,18 +6884,18 @@ async function runSmoke() {
     await wait(200);
     await svcClick(servicesWindow, '.svc-modal [data-action="close-modal"]');
     await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
-    servicesLinkOk = Boolean(
-      linkValidation.includes('display name') &&
-        linkModalState.fields === 7 &&
-        linkModalState.prefilledCharacter === 'NyxihTester' &&
-        linkedUser &&
-        linkedUser.displayName === 'SmokeLinker' &&
-        linkTokenCount === 7 &&
-        linkTokenSource === 'memory' &&
-        identityModal.save &&
-        identityModal.unlink &&
-        identityModal.deleteData &&
-        identityModal.encryptedCopy &&
+    const finalModalOk = Boolean(
+      finalModal.open &&
+        finalModal.displayValue === 'SmokeLinker' &&
+        finalModal.characterValue === 'FinalChar' &&
+        finalModal.levelValue === '93' &&
+        finalModal.characterReadonly &&
+        finalModal.levelReadonly &&
+        finalModal.refreshButton &&
+        finalModal.submitDisabled === false &&
+        finalModal.unlink &&
+        finalModal.deleteData &&
+        finalModal.encryptedCopy &&
         unlinkConfirm.shown &&
         unlinkConfirm.confirmButton &&
         unlinkConfirm.keepButton &&
@@ -6606,17 +6903,62 @@ async function runSmoke() {
         linkedAfterConfirmGate &&
         tokenSourceAfterGate === 'memory'
     );
+    servicesLinkOk = Boolean(
+      missingBothOk &&
+        stillMissingOk &&
+        missingLevelOk &&
+        badCharacterOk &&
+        readyToLinkOk &&
+        blankLinkOk &&
+        updateInitialOk &&
+        autoRefreshOk &&
+        invalidNameOk &&
+        customNameOk &&
+        blankResetOk &&
+        customPreservedOk &&
+        finalModalOk
+    );
     if (!servicesLinkOk) {
       console.log(
-        'SMOKE_LINK ' +
+        'SMOKE_IDENTITY ' +
           JSON.stringify(
-            { linkValidation, linkModalState, linkedUser, linkTokenCount, linkTokenSource, identityModal, unlinkConfirm, linkedAfterConfirmGate, tokenSourceAfterGate },
+            {
+              missingBoth,
+              stillMissing,
+              missingLevel,
+              badCharacter,
+              readyToLink,
+              linkedUser,
+              linkedTokenCount,
+              linkTokenSource,
+              updateInitial,
+              autoRefreshed,
+              invalidNameState,
+              updateBeforeCustom,
+              updateBeforeReset,
+              finalModal,
+              unlinkConfirm,
+              flags: {
+                missingBothOk,
+                stillMissingOk,
+                missingLevelOk,
+                badCharacterOk,
+                readyToLinkOk,
+                blankLinkOk,
+                updateInitialOk,
+                autoRefreshOk,
+                invalidNameOk,
+                customNameOk,
+                blankResetOk,
+                customPreservedOk,
+                finalModalOk
+              }
+            },
             null,
             2
           )
       );
     }
-
     // Prepare + Send request: one whisper, one recorded game action, no retry.
     const trialWhisper = '/w Warden requests: Trial carry — Sekhemas, Trial of the Sekhemas (4 floors) — 5 exalted';
     await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
@@ -8128,7 +8470,7 @@ async function runSmoke() {
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!servicesLogoOk) throw new Error('Services brand logo did not load');
     if (!servicesUnlinkedOk) throw new Error('Services unlinked browse did not show the live board, link banner or link gate');
-    if (!servicesLinkOk) throw new Error('Services identity link or linked modal safety gates did not behave');
+    if (!servicesLinkOk) throw new Error('Services identity auto Client.txt fields, blank display name fallback, missing-field gating or update sync failed');
     if (!servicesBoardOk) throw new Error('Services board did not render the live listings, own listing, search or game filter');
     if (!servicesRequestModalOk) throw new Error('Services request modal did not prepare the live whisper or sent game input early');
     if (!servicesSendRequestOk) throw new Error('Services Send request did not record exactly one whisper or reach the requests desk');

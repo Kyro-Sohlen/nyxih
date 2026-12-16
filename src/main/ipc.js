@@ -264,6 +264,7 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:services:set-presence', (_event, payload) =>
     callServices(ctx.servicesSetPresence, payload || {})
   );
+  ipcMain.handle('nyxih:services:refresh-profile', () => callServices(ctx.servicesRefreshProfile));
   ipcMain.handle('nyxih:services:board', (_event, query) => callServices(ctx.servicesBoard, query || {}));
   ipcMain.handle('nyxih:services:my-listings', () => callServices(ctx.servicesMyListings));
   ipcMain.handle('nyxih:services:create-listing', (_event, payload) =>

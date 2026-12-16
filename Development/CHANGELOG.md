@@ -1,5 +1,83 @@
 # Changelog
 
+## 0.108.1 - 2026-12-16 - Services identity from Client.txt (window/menu unchanged)
+
+### Context
+
+- Re-applies **only** the Services identity changes on top of the restored
+  0.108.0 build. The short-lived 0.109.0 non-activating-window experiment was
+  rolled back (too risky in real use); **window, menu, focus and hotkey
+  behaviour in 0.108.1 is identical to 0.108.0**. The 0.109.0 experiment is
+  preserved on branch `experiment/window-focus-0.109.0` for reference only.
+- The 0.108.0 stable backup (`C:\AI\Projects\Nyxih-backups\0.108.0-stable-2026-12-16\`,
+  `stable/0.108.0` branch / `stable-0.108.0` tag, release `v0.108.0`) stays
+  intact.
+
+### Backend 0.1.2 (identity rules)
+
+- Deployed Worker version `7c627d8a-dc68-4e27-bcc5-bc9522db6ef0`
+  (2026-12-16T12:13:21Z); rollback target `dd1d22c6` (0.1.1 + Bestiary/unit
+  fix). No schema change; health/meta report 0.1.2.
+- `POST /auth/link` requires `poeCharacter` (400 field `poeCharacter` if
+  missing/blank/invalid). Display name is optional and falls back to the
+  character; an explicit name is honoured; old clients sending both fields
+  still work. `PATCH /me` still rejects an empty supplied display name and
+  keeps the current name when omitted. Account/region stay optional.
+- Backend tests 10/10; online check 20/20 on `services.nyxih.com` (now also
+  verifies missing-character rejection and blank-display-name fallback);
+  cleanup leaves the board empty.
+
+### Bridge + window identity
+
+- `link()` force-reads the Client.txt/campaign profile, requires a valid
+  character (2–32 chars, backend regex) and integer level 1–100, ignores
+  client-supplied character/level and fails before any API call with
+  `character_required` / `character_invalid` / `level_required`; blank or
+  omitted display name → character. `updateProfile()` auto-fills character
+  (fallback: linked user character) and level (fallback: stored local level),
+  resets blank display name to the character, and PATCHes a non-empty display
+  name + auto character (never level). A character change while linked
+  best-effort PATCHes `/me` (display name follows only while it still matched
+  the old character; custom names preserved; failures never break presence).
+- New `servicesRefreshProfile()` (bridge `refreshProfile` + IPC + preload) for
+  the modal's Refresh control.
+- Identity modal: **Character + Level are required, read-only and auto-read
+  from Client.txt** (`status.profile`, presence, linked-character fallback for
+  updates), auto-resync while open, **Refresh from Client.txt**, inline
+  missing-field message and disabled/blocked Link/Save while Unlink/Delete/
+  Close remain usable. **Display name is optional** (blank → character; update
+  blank resets). Region stays with a party-play hint; the separate contact
+  field is renamed **Contact IGN** (`optional · shown to buyers`); copy updated.
+- No window-focus code, preload focus shim, keyboard markers, focus IPC or
+  `window.js` changes were reintroduced; window/menu code is 0.108.0.
+- Tests: bridge 41/41; renderer 28/28; live-smoke 7/7; log 8/8; catalog 7/7
+  (services suites 91/91).
+
+### Verification
+
+- Automated checks: **444/444**; overlay audit: **123** checks.
+- Backend: 10/10; online check **20/20** (v0.1.2 custom domain); admin auth
+  verified; D1 clean (only the intentional link rate-limit row).
+- Dev startup smoke: `SMOKE_OK` — 27/27 Services flags, identity
+  missing→Refresh→read-only auto→blank-display link→update auto-refresh→custom
+  name/blank reset→unlink gate all pass, 0 renderer errors, 0 hotkey failures.
+  No window-focus flags/checks.
+- Installed 0.108.0 auto-updated to 0.108.1; installed startup smoke recorded
+  after the release build.
+- Screenshots refreshed in `Documentation/media/`: `services-identity-link.png`,
+  `services-identity.png`; new `services-identity-missing.png`.
+- Cloudflare setup and open/closed-source options documented in
+  [SERVICES-ARCHITECTURE.md](docs/SERVICES-ARCHITECTURE.md).
+
+### Not included / rollback
+
+- Non-activating windows, focus policy, `window-focus.js` and its docs/tests
+  remain only on `experiment/window-focus-0.109.0`; they are not part of
+  0.108.1. Window/menu/focus behaviour is exactly 0.108.0.
+- To return to 0.108.0: restore the 0.108.0 backup app + Worker `dd1d22c6` +
+  `stable/0.108.0` source, or simply stay on 0.108.0. The 0.108.1 changes are
+  identity-only and do not touch window code.
+
 ## 0.108.0 - 2026-12-16 - Services is online (live v1)
 
 ### Goal

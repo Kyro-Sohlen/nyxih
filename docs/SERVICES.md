@@ -1,9 +1,11 @@
 # Nyxih Services — design and v1 launch notes
 
-**Status:** v1 **live in 0.108.0** (2026-12-16). The Cloudflare Worker + D1
-backend (v0.1.1) is deployed at `https://services.nyxih.com` (fallback
-`nyxih-services.kyro-sohlen.workers.dev`; deploy record and 19/19 online check
-in [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
+**Status:** v1 **live in 0.108.0** (2026-12-16); **0.108.1** (2026-12-16) adds
+Client.txt auto-read character/level identity fields (display name optional,
+character fallback). The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
+`https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`;
+deploy record and 20/20 online check in
+[`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
 bridge (token store, heartbeat/presence, board/listings, requests, incoming
 whisper matching + polling, one-action game sends), the live Services window /
 menu / popup and the offline smoke transport are wired in Nyxih; preview sample
@@ -53,13 +55,30 @@ escrow, chat, account access, or real-money trading.
 ## 2. Identity
 
 - One tiny Services identity per installation, created automatically from the
-  existing trade login. No separate username/password/signup.
+  game profile Nyxih already reads from Client.txt (campaign tracker). No
+  separate username/password/signup.
 - The app stores a random service token locally (OS-protected storage); the
   server stores only its hash. Every Services request uses that bearer token.
-- Link what we can:
-  - PoE 1 account name from the local trade session.
-  - Character name / IGN (PoE 2: confirm once because the new-site login does
-    not give us the account name; or link a PoE 1 account if present).
+- **Character name + level are auto-read from Client.txt and required
+  (0.108.1).** The most recent level-up line (`<Name> (Class) is now level N`)
+  names the active character and level; the link and update dialogs show both
+  read-only ("auto from Client.txt") and refresh them when the profile changes,
+  with a **Refresh from Client.txt** control. If no character/level has been
+  read yet (the game is not running/logged in, or no level-up line was seen
+  yet), linking/saving is blocked with an instruction to open the game, log in
+  (and level once) and refresh. Character-level values sent by the renderer are
+  ignored — the main process overrides them with the auto-read profile.
+- **Display name is optional (0.108.1).** A blank display name links with the
+  character name as the public name; a custom display name can be set in the
+  update dialog, and clearing it resets back to the character. The backend
+  `POST /auth/link` (v0.1.2) also falls back to `poeCharacter` when
+  `displayName` is omitted, so older clients keep working.
+- PoE 1 account name is still read from the local trade session when available
+  and attached as `poeAccount` (optional, no cookies/passwords ever sent).
+- While linked, a character change read from Client.txt updates the stored
+  character on the server (`PATCH /me {poeCharacter}`); a custom display name is
+  kept, while a display name that still matched the old character follows the
+  new one. Level stays local-only (never sent to the API).
 - Show **"Linked via Nyxih login"**, not "verified". A linked session proves
   local possession of a GGG session to the app; it is not a backend-verified
   identity.
@@ -588,8 +607,10 @@ completion, request-bound reviews, code-free initial whisper with whisper
 matching + polling, Services rail page + minimal standalone popup, and a
 Cloudflare Worker + D1 on the free plan.
 
-1. **Identity:** accept "linked via trade login" for now, with PoE 2 sellers
-   confirming their IGN/character once? (Recommended; OAuth is closed.)
+1. **Identity:** “linked via trade login” for now (OAuth is closed); since
+   0.108.1 the character name + level are auto-read from Client.txt and
+   display name is optional (defaults to character), with the PoE 1 account
+   name still optional from the local trade session.
 2. **Category guardrails:** use the tree above; leveling carry = group play
    only; crafting services = in-game trades/collateral only, never account
    access; report/ban account sharing, piloting, RMT and bots. Confirm these

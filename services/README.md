@@ -41,9 +41,10 @@ cd services; npm test          # same tests
 Tests use in-memory SQLite and cover auth/link, category validation,
 presence/availability, request lifecycle (accept/invite/done/complete),
 request-bound reviews and edits, expiry/cooldowns, reports, admin actions and
-bans, plus pause/resume listing guards, the code-free initial whisper and
-reply/legacy request-code parsing, and `DELETE /me` cleanup. The test suite is
-part of `npm run test:matrix`.
+bans, plus the character-first identity link (required `poeCharacter`, optional
+`displayName` fallback, `PATCH /me` display-name rules), pause/resume listing
+guards, the code-free initial whisper and reply/legacy request-code parsing,
+and `DELETE /me` cleanup. The test suite is part of `npm run test:matrix`.
 
 Two-identity online smoke against the deployed backend (or a local
 `services/dev-server.mjs`):
@@ -54,7 +55,9 @@ node scripts/services-online-check.mjs
 node scripts/services-online-check.mjs http://127.0.0.1:8787   # local dev server
 ```
 
-It links two temporary identities, exercises presence, listing + pause/resume,
+It checks that a link without a character is rejected (`400 poeCharacter`),
+links the seller with an explicit display name and the buyer without one
+(expecting the character fallback), exercises presence, listing + pause/resume,
 board, request (code-free whisper), accept/invite/done/complete, review and
 report, then deletes both identities via `DELETE /me` and confirms the board is
 clean. It tries `services.nyxih.com` first and falls back to workers.dev when
@@ -73,13 +76,17 @@ cleaned up even on failure.
   reports, and `/admin/*`.
 - `src/index.js` — Cloudflare Worker entry (`env.DB` D1 binding).
 - `src/node-d1.js` / `dev-server.mjs` — local SQLite adapter + HTTP server.
-- `test/services.test.mjs` — local integration tests (9).
+- `test/services.test.mjs` — local integration tests (10).
 
 ### Endpoint summary
 
 - Public: `GET /health`, `GET /meta`, `GET /board`, `GET /sellers/:id/reviews`.
-- Auth: `POST /auth/link` (returns a service token **once**; bearer token for
-  everything else), `GET/PATCH/DELETE /me`, `GET /me/listings`.
+- Auth: `POST /auth/link` — requires `poeCharacter` (`400` with field
+  `poeCharacter` when missing/invalid); `displayName` is optional and falls
+  back to the character; account/region/contact stay optional; returns a
+  service token **once** (bearer token for everything else). `GET/PATCH/DELETE
+  /me`, `GET /me/listings`; `PATCH /me` keeps a supplied `displayName`
+  non-empty.
 - Seller: `POST/PATCH/DELETE /listings`, `POST /listings/:id/bump`,
   `POST /listings/:id/pause` / `POST /listings/:id/resume` (seller-only
   open↔paused; removed/expired rejected; returns `{ok, listing}`),
@@ -107,6 +114,12 @@ cleaned up even on failure.
 
 - Service tokens are random `nxs_` tokens; only SHA-256 hashes are stored. The
   link response shows the token once.
+- Character-first identity (0.1.2): the in-game character is the required
+  identity field (it can come straight from Client.txt), while display name is
+  optional and defaults to the character. A link without a character is
+  rejected (`400`, field `poeCharacter`) even if an account or display name is
+  sent. Old clients that send both fields still link as before; `PATCH /me`
+  accepts `poeCharacter` and optional non-empty `displayName` independently.
 - No PoE cookies/passwords, no IP history (the link rate-limit key is a hash),
   no chat logs, no images, no payment data.
 - The initial request whisper is code-free; the single-use request code stays on
@@ -144,9 +157,10 @@ Only when `migrations/` changes:
 secret with `npx wrangler secret put ADMIN_TOKEN` (local copy:
 `%APPDATA%\Nyxih\services-admin-token.txt`, never commit/print it).
 
-Resources, the 0.1.1 contract (pause/resume, code-free initial whisper, reply
-code parser), rollback (`npx wrangler rollback <version-id> --yes`), the local
-DNS caveat and the full verification log are in
+Resources, the 0.1.2 contract (required character + optional display name,
+pause/resume, code-free initial whisper, reply code parser), rollback
+(`npx wrangler rollback <version-id> --yes`), the DNS note and the full
+verification log are in
 [../docs/SERVICES-DEPLOYMENT.md](../docs/SERVICES-DEPLOYMENT.md).
 
 D1/Workers Free limits: 100k requests/day, 5M row reads/day, 100k row writes/day,
@@ -155,11 +169,11 @@ requires a billing profile).
 
 ## Not built yet
 
-- Nyxih desktop bridge: trade-login → service token, presence heartbeat,
-  Client.txt request/whisper matching, one-action whisper/invite sending,
-  incoming-request popup wiring. Contract and progress:
-  [../docs/SERVICES-ONLINE.md](../docs/SERVICES-ONLINE.md).
 - Background cleanup cron for old presence/requests/listings (can be added in
   Worker `scheduled()`; expiry is already enforced lazily on read/action).
 - Report alerts (Discord webhook) and a small admin UI.
 - Open decisions in [docs/SERVICES.md](../docs/SERVICES.md) §11.
+
+The desktop bridge and live Services window landed in app 0.108.0; their
+contract and follow-ups are tracked in
+[../docs/SERVICES-ONLINE.md](../docs/SERVICES-ONLINE.md).

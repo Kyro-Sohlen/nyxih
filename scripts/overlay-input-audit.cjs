@@ -1060,6 +1060,68 @@ check(
   'Request copy comes from the bridge whisper (code-free requests: …), required title/dropdown carries/editable spots/icon pickers must stay, and an empty SMOKE catalog falls back to a custom unit name'
 );
 check(
+  'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
+  (() => {
+    const js = read('src/renderer/js/services-window.js');
+    const main = read('src/main/main.js');
+    const ipc = read('src/main/ipc.js');
+    const preload = read('src/preload/preload.js');
+    const bridge = read('src/main/services/live-bridge.js');
+    const ui = read('docs/SERVICES-UI.md');
+    const design = read('docs/SERVICES.md');
+    return (
+      js.includes('function identityAutoValues()') &&
+      js.includes('function identityAutoIssue()') &&
+      js.includes('function syncIdentityAutoFields()') &&
+      js.includes('function refreshIdentityFromClient()') &&
+      js.includes('function reloadStatusForIdentity()') &&
+      js.includes('servicesRefreshProfile') &&
+      js.includes('data-action="identity-refresh"') &&
+      js.includes('Refresh from Client.txt') &&
+      js.includes('data-identity-readonly="1"') &&
+      js.includes('readonly aria-readonly="true"') &&
+      js.includes('data-identity-auto="character"') &&
+      js.includes('data-identity-auto="level"') &&
+      js.includes('optional · defaults to character') &&
+      js.includes('Optional — defaults to your character name') &&
+      js.includes('auto from Client.txt · required') &&
+      js.includes('not available from Client.txt yet') &&
+      js.includes('data-identity-missing') &&
+      js.includes('Character &amp; level come from Client.txt') &&
+      js.includes('Contact IGN') &&
+      js.includes('optional · shown to buyers') &&
+      js.includes('used for party play') &&
+      !js.includes('Display name / IGN') &&
+      !js.includes('In-game name (IGN)') &&
+      !js.includes('Give a display name or IGN.') &&
+      !js.includes('Shown on your listings') &&
+      !js.includes('optional · local only') &&
+      bridge.includes('CHARACTER_RE') &&
+      bridge.includes('function validCharacterName') &&
+      bridge.includes('function resolveIdentityProfile') &&
+      bridge.includes('character_required') &&
+      bridge.includes('level_required') &&
+      bridge.includes('character_invalid') &&
+      bridge.includes('async function syncProfileCharacter') &&
+      bridge.includes('async function refreshProfile') &&
+      main.includes('servicesRefreshProfile') &&
+      ipc.includes('nyxih:services:refresh-profile') &&
+      preload.includes('servicesRefreshProfile:') &&
+      read('test/services-bridge.test.mjs').includes('link auto-reads character and level from Client.txt; missing/invalid data returns actionable errors with no API call') &&
+      read('test/services-bridge.test.mjs').includes('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks') &&
+      read('test/services-ui.test.mjs').includes('data-identity-readonly="1"') &&
+      read('test/services-ui.test.mjs').includes('Refresh from Client.txt') &&
+      read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
+      ui.includes('Character** and **Level** are read-only fields auto-read from Client.txt') &&
+      ui.includes('Display name** is optional') &&
+      design.includes('Display name is optional') &&
+      design.includes('Refresh from Client.txt') &&
+      design.includes('auto-read from Client.txt')
+    );
+  })(),
+  'The identity modal must read character+level from Client.txt as read-only required fields (with Refresh from Client.txt and missing-field gating), keep display name optional with a character fallback, and let the main bridge reject spoofed/missing values before any API call'
+);
+check(
   'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
   read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
     read('src/main/services/log-bridge.js').includes('has joined the area') &&
@@ -1126,12 +1188,15 @@ check(
   'The service token is encrypted with safeStorage/DPAPI in userData and API calls stay in the main bridge; the Services renderer keeps CSP connect-src none and never touches a token'
 );
 check(
-  'Services live backend, deployment record and two-identity online check are present (v0.1.1)',
+  'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
   read('services/wrangler.toml').includes('name = "nyxih-services"') &&
     read('services/wrangler.toml').includes('custom_domain = true') &&
     read('services/wrangler.toml').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c') &&
     read('services/migrations/0001_init.sql').includes('CREATE TABLE') &&
-    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.1'") &&
+    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.2'") &&
+    read('services/src/app.js').includes('const poeCharacter = cleanCharacter(body.poeCharacter, {') &&
+    read('services/src/app.js').includes("field: 'poeCharacter',") &&
+    read('services/src/app.js').includes("cleanCharacter(body.displayName, { field: 'displayName' }) || poeCharacter") &&
     read('services/src/app.js').includes('function handleListingPauseResume') &&
     read('services/src/app.js').includes('(pause|resume)') &&
     read('services/src/app.js').includes("'/requests/incoming'") &&
@@ -1140,13 +1205,21 @@ check(
     read('services/src/domain.js').includes('function parseRequestCode') &&
     read('services/src/domain.js').includes('function whisperText') &&
     read('services/test/services.test.mjs').includes('pause and resume: seller-only, board visibility, expiry and removed guards') &&
+    read('services/test/services.test.mjs').includes('auth/link requires a character; display name is optional and falls back to it') &&
     read('services/README.md').includes('POST /listings/:id/pause') &&
     read('scripts/services-online-check.mjs').includes("const CUSTOM_DOMAIN = 'https://services.nyxih.com'") &&
     read('scripts/services-online-check.mjs').includes("const FALLBACK_BASE_URL = 'https://nyxih-services.kyro-sohlen.workers.dev'") &&
+    read('scripts/services-online-check.mjs').includes('link requires poeCharacter (400)') &&
+    read('scripts/services-online-check.mjs').includes('displayName') &&
     read('scripts/services-online-check.mjs').includes('DELETE /me') &&
     read('scripts/services-online-check.mjs').includes('Tokens are never printed') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.1') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('19/19') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.2') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('7c627d8a-dc68-4e27-bcc5-bc9522db6ef0') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('identity reapply for 0.108.1') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('API changes in 0.1.2') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('20/20') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('10/10') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('0.109.0') === false &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('services.nyxih.com') &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('nyxih-services.kyro-sohlen.workers.dev') &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('Rollback') &&
@@ -1154,7 +1227,7 @@ check(
     read('docs/SERVICES-ONLINE.md').includes('https://services.nyxih.com') &&
     read('package.json').includes('"services:check": "node scripts/services-online-check.mjs"') &&
     read('package.json').includes('"test:services": "node --test services/test/services.test.mjs"'),
-  'The Cloudflare Worker/D1 v0.1.1 backend (pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
+  'The Cloudflare Worker/D1 v0.1.2 backend (character-required link + optional display name fallback, pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
 );
 check(
   'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
@@ -1176,6 +1249,14 @@ check(
     read('src/main/main.js').includes('realServicesTokenPath') &&
     read('src/main/main.js').includes('servicesIsolationOk') &&
     read('src/main/main.js').includes('servicesNoDemoOk') &&
+    read('src/main/main.js').includes('linkProfile') &&
+    read('src/main/main.js').includes('getProfile: () => ({ ...linkProfile })') &&
+    read('src/main/main.js').includes('identity-refresh') &&
+    read('src/main/main.js').includes('services-identity-missing') &&
+    read('src/main/main.js').includes('handleProfileChange') &&
+    read('src/main/main.js').includes('character_required') &&
+    read('src/main/main.js').includes('level_required') &&
+    read('src/main/main.js').includes('character_invalid') &&
     read('src/main/main.js').includes("'SMOKE_OK'") &&
     !read('src/main/main.js').includes('new-incoming') &&
     !read('src/main/main.js').includes('Preview incoming') &&
@@ -1189,7 +1270,7 @@ check(
     read('src/main/services/smoke-transport.js').includes('failSends') &&
     read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
     read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
-  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), offline/retry, token isolation and no preview-era checks or sample copy'
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, offline/retry, token isolation and no preview-era checks or sample copy'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
