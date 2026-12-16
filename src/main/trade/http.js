@@ -62,6 +62,14 @@ const MAX_REDIRECTS = 3;
 
 /** Beyond this, do not hold the request open — tell the user how long it is. */
 const MAX_SLEEP_MS = 90_000;
+/**
+ * GGG's edge answers invalid/over-quota trade traffic with a plain openresty
+ * 405 (and sometimes 403) instead of a JSON 429. Retrying those requests both
+ * burns the invalid-request threshold and keeps the popup spinning, so a
+ * refusal pauses every trade policy and surfaces a clear wait message.
+ */
+const REFUSAL_BLOCK_MS = 180_000;
+const REFUSAL_STATUSES = new Set([403, 405]);
 
 const limiter = new RateLimiter({ floorMs: 400, safetyMs: 300 });
 
@@ -86,6 +94,15 @@ class HttpError extends Error {
     this.code = code;
     this.retryAfter = retryAfter;
   }
+}
+
+/** Map an edge refusal status to the user-facing temporary-block error. */
+function refusalError(status) {
+  if (!REFUSAL_STATUSES.has(Number(status))) return null;
+  return new HttpError(
+    'GGG is temporarily refusing trade requests. Wait a few minutes and try again.',
+    { status: Number(status), code: 'rate-limited', retryAfter: Math.ceil(REFUSAL_BLOCK_MS / 1000) }
+  );
 }
 
 /**
@@ -338,6 +355,13 @@ function requestOnce(url, { method = 'GET', body = null, policy = 'data', parall
       });
     }
 
+    const refusal = refusalError(response.status);
+    if (refusal) {
+      limiter.blockAll(REFUSAL_BLOCK_MS);
+      persist();
+      throw refusal;
+    }
+
     persist();
 
     if (response.status < 200 || response.status >= 300) {
@@ -407,5 +431,8 @@ module.exports = {
   lastRateFor,
   HttpError,
   USER_AGENT,
-  MAX_SLEEP_MS
+  MAX_SLEEP_MS,
+  REFUSAL_BLOCK_MS,
+  REFUSAL_STATUSES,
+  refusalError
 };

@@ -78,6 +78,10 @@ function registerIpc(ctx) {
       /* diagnostics only */
     }
   };
+  // A newer price check supersedes any older one still walking its unique
+  // fallback ladder. The old request stops at its next progress point instead
+  // of spending the user's GGG search budget on a result nobody will see.
+  let priceCheckGeneration = 0;
   const initialSettings = ctx.settings.get();
   library.configure(initialSettings.libraryPath, {
     migrateLegacy: !initialSettings.libraryPath
@@ -277,6 +281,7 @@ function registerIpc(ctx) {
   });
 
   ipcMain.handle('nyxih:price:close', () => {
+    priceCheckGeneration += 1;
     ctx.closePrice?.();
     return true;
   });
@@ -415,6 +420,8 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade:price-check', async (_event, payload = {}) => {
     ctx.onPriceCheck?.(payload);
     const settings = ctx.settings.get();
+    const generation = ++priceCheckGeneration;
+    const superseded = () => generation !== priceCheckGeneration;
     const itemText = typeof payload.itemText === 'string' ? payload.itemText : await readClipboardText();
     priceDebug('start', {
       chars: itemText.length,
@@ -503,6 +510,9 @@ function registerIpc(ctx) {
         if (Number.isFinite(mins[id]) && maxs[id] < mins[id]) delete maxs[id];
       }
       priceDebug('search-start', { league });
+      if (superseded()) {
+        return { ok: false, reason: 'superseded', message: 'A newer price check replaced this one.' };
+      }
       const result = await Promise.race([
         priceCheck({
           itemText,
@@ -524,8 +534,19 @@ function registerIpc(ctx) {
           socketEnabled,
           skillEnabled,
           previewOnly,
-          onProgress: (stage, extra = {}) => priceDebug('progress', { stage, ...extra }),
+          onProgress: (stage, extra = {}) => {
+            if (superseded()) {
+              const stop = new Error('A newer price check replaced this one.');
+              // The client's every fallback loop stops on rate-limited; the old
+              // result is ignored by the renderer's request id anyway.
+              stop.code = 'rate-limited';
+              stop.retryAfter = 0;
+              throw stop;
+            }
+            priceDebug('progress', { stage, ...extra });
+          },
           onParsed: (preview) => {
+            if (superseded()) return;
             if (event.sender && !event.sender.isDestroyed()) {
               event.sender.send('nyxih:price:parsed', { ...preview, requestId: payload.requestId });
             }

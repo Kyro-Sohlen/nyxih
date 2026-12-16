@@ -1862,6 +1862,51 @@ check(
   })(),
   'The i button must be removed; helper toggle, instant timer and open-timers hotkeys must be wired through shared actions, and smoke must restore the user timer/guide state'
 );
+check(
+  'GGG 405/403 refusals fail fast, pause every trade policy, stop old fallback ladders and enforce conservative search pacing',
+  (() => {
+    const http = read('src/main/trade/http.js');
+    const limiter = read('src/main/trade/limiter.js');
+    const client = read('src/main/trade/client.js');
+    const ipc = read('src/main/ipc.js');
+    const tests = read('test/rate-limit.test.mjs');
+    return (
+      http.includes('const REFUSAL_BLOCK_MS = 180_000;') &&
+      http.includes('const REFUSAL_STATUSES = new Set([403, 405]);') &&
+      http.includes('function refusalError(status)') &&
+      http.includes('limiter.blockAll(REFUSAL_BLOCK_MS)') &&
+      http.includes('throw refusal;') &&
+      !http.includes('[502, 503, 504, 405]') &&
+      limiter.includes('const SEARCH_SAFETY_RULES = [') &&
+      limiter.includes('{ hits: 5, period: 10 }') &&
+      limiter.includes('{ hits: 15, period: 60 }') &&
+      limiter.includes('{ hits: 30, period: 300 }') &&
+      limiter.includes('{ hits: 600, period: 21600 }') &&
+      limiter.includes('seedSafety()') &&
+      limiter.includes("this.bucket('search', 'IpSafety')") &&
+      limiter.includes('blockAll(ms)') &&
+      limiter.includes("const POLICIES = ['search', 'fetch', 'exchange', 'data', 'leagues'];") &&
+      client.includes("if (error.code === 'rate-limited') return rateLimitPreview(error);") &&
+      client.includes("if (retryError.code === 'rate-limited') return rateLimitPreview(retryError);") &&
+      ipc.includes('let priceCheckGeneration = 0;') &&
+      ipc.includes('const generation = ++priceCheckGeneration;') &&
+      ipc.includes('const superseded = () => generation !== priceCheckGeneration;') &&
+      ipc.includes("stop.code = 'rate-limited';") &&
+      ipc.includes('if (superseded()) return;') &&
+      ipc.includes('priceCheckGeneration += 1;') &&
+      tests.includes('edge 405/403 refusals become a clear temporary block') &&
+      tests.includes('a refusal blocks every trade policy locally') &&
+      tests.includes('conservative search safety caps stay below GGG IP quotas') &&
+      tests.includes('a superseded price check stops at the next progress point') &&
+      tests.includes('a rate-limited result renders the parsed item and refusal message instead of a spinner') &&
+      read('docs/PRICE-CHECK-REFUSALS.md').includes('405 Not Allowed') &&
+      read('docs/FEATURES.md').includes('PRICE-CHECK-REFUSALS.md') &&
+      read('README.md').includes('docs/PRICE-CHECK-REFUSALS.md') &&
+      read('docs/FEATURES.md').includes('5/10 s, 15/60 s, 30/300 s, 600/6 h')
+    );
+  })(),
+  'A 405/403 refusal must become a temporary block with no ladder retries, old price checks must stop when superseded, and search pacing must stay within the conservative IP safety window'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

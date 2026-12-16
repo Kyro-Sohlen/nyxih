@@ -35,6 +35,23 @@ const DEFAULT_RULES = {
   leagues: []
 };
 
+/**
+ * GGG's declared IP limits have tightened over time (the public search endpoint
+ * currently advertises 5:10, 15:60, 30:300, 600:21600). Its heads-up headers can
+ * still lag or differ for authenticated sessions, and a burst over the IP quota
+ * makes the edge return a plain 405 instead of a JSON 429. Keep a safety bucket
+ * in addition to whatever the server advertises so price checks never spend more
+ * than these conservative windows.
+ */
+const SEARCH_SAFETY_RULES = [
+  { hits: 5, period: 10 },
+  { hits: 15, period: 60 },
+  { hits: 30, period: 300 },
+  { hits: 600, period: 21600 }
+];
+
+const POLICIES = ['search', 'fetch', 'exchange', 'data', 'leagues'];
+
 /** "5:10:60,15:60:300" → [{ hits: 5, period: 10, penalty: 60 }, …] */
 function parseLimit(value) {
   return String(value || '')
@@ -63,6 +80,7 @@ class RateLimiter {
     this.safetyMs = safetyMs;
     this.buckets = new Map(); // policy -> Map(rule -> bucket)
     this.seedDefaults();
+    this.seedSafety();
   }
 
   seedDefaults() {
@@ -70,6 +88,10 @@ class RateLimiter {
       if (!rules.length) continue;
       this.bucket(policy, 'Ip').rules = rules.map((rule) => ({ ...rule }));
     }
+  }
+
+  seedSafety() {
+    this.bucket('search', 'IpSafety').rules = SEARCH_SAFETY_RULES.map((rule) => ({ ...rule }));
   }
 
   bucket(policy, rule) {
@@ -173,6 +195,18 @@ class RateLimiter {
     return until;
   }
 
+  /** WAF/IP-level refusal: pause every trade policy, not just the one that hit it. */
+  blockAll(ms) {
+    const until = this.clock() + Math.max(0, ms);
+    for (const policy of POLICIES) {
+      if (!this.bucketsFor(policy).length) this.bucket(policy, 'Ip');
+      for (const bucket of this.bucketsFor(policy)) {
+        bucket.blockedUntil = Math.max(bucket.blockedUntil, until);
+      }
+    }
+    return until;
+  }
+
   /** Remaining block in ms. */
   remaining(policy) {
     const now = this.clock();
@@ -256,4 +290,4 @@ class RateLimiter {
   }
 }
 
-module.exports = { RateLimiter, parseLimit, parseState, DEFAULT_RULES };
+module.exports = { RateLimiter, parseLimit, parseState, DEFAULT_RULES, SEARCH_SAFETY_RULES };

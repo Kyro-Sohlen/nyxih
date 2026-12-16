@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.107.0 (2026-12-16)
+**Status:** current as of 0.107.1 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -110,6 +110,17 @@
 Triggered by **Alt+Q** (default), or by the price-check button. It sends the game's own copy shortcut once, reads the clipboard, parses the item text, and searches the official trade API.
 
 - **PoE1 and PoE2** are separate profiles, leagues and databases.
+- **Temporary GGG refusals (0.107.1):** GGG's trade edge sometimes answers with
+  a plain openresty **405** (or 403) when an IP/account has spent its trade
+  budget across the app, trade site and in-game trade. That is now treated as a
+  temporary refusal, not a retryable failure: all trade policies pause for
+  180 s, the unique fallback ladder stops immediately, a superseded or closed
+  check stops at its next progress point, and the popup shows the parsed item
+  with **GGG is temporarily refusing trade requests. Wait a few minutes and try
+  again.** instead of a spinner. Search pacing also keeps a conservative
+  **5/10 s, 15/60 s, 30/300 s, 600/6 h** safety window on top of GGG's headers
+  (the account rule still applies). See
+  [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md).
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
@@ -164,6 +175,18 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Price Check survives GGG temporary refusals (0.107.1):**
+  - GGG's trade edge can return a plain **405** (or 403) when the IP/account
+    trade budget is spent. It is now a clear temporary refusal with a 180 s
+    local pause across all trade policies; the unique fallback ladder stops
+    instead of retrying, and the popup shows the parsed item + **Not priced**
+    message rather than hanging on a spinner.
+  - A newer check or closing the popup supersedes an older one at its next
+    progress point, so overlapping Alt+Q presses can no longer keep spending
+    requests in the background.
+  - Added a conservative search safety window (5/10 s, 15/60 s, 30/300 s,
+    600/6 h) on top of GGG's headers, with the account limit still applied.
+  - See [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md).
 - **Cleaner lens + Helper/Stopwatch hotkeys (0.107.0):**
   - Removed the standalone round **i** guide toggle under the lens. Helper is
     toggled from the Companion switch or **Ctrl+Shift+G**; Helper and Stopwatch

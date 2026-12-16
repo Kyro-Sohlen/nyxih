@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.107.1 - 2026-12-16 - Price Check: GGG temporary refusals (405)
+
+### Report
+
+- Price Check sat on **reading clipboard…** with no item and no prices after
+  **Alt+Q**; the popup never resolved.
+
+### Diagnosis
+
+- Logs showed the GGG trade edge returning a plain openresty **405 Not Allowed**
+  for search POSTs; direct probes of both `www.pathofexile.com/api/trade2` and
+  `pathofexile2.com/api/trade2` got the same 405 while the same search returned
+  200 again a few minutes later (and a PoE1 search also returned 200). This is a
+  temporary IP/account trade refusal, not a broken endpoint or item.
+- 0.107.0 treated 405 as a generic error. The unique fallback ladder caught it
+  and tried up to ten more candidates (each another refused request), repeatedly
+  press **Alt+Q** started overlapping checks that kept running, and the popup
+  stayed in its loading state. Older session headers also allowed a 6-search
+  burst inside 10 s even though the current public rule is 5/10 s.
+
+### Fix
+
+- **405/403 = temporary refusal:** `http.js` maps both to a rate-limited error,
+  pauses **every** trade policy for **180 s** (`RateLimiter.blockAll`, persisted),
+  and surfaces `GGG is temporarily refusing trade requests. Wait a few minutes
+  and try again.` No retry/fallback ladder runs.
+- **Superseded checks stop:** `ipc.js` gives each price check a generation; a
+  newer check or closing the popup makes the older one stop at its next
+  progress point (`stop.code = 'rate-limited'`), so fallback ladders stop
+  spending the user's budget. Parsed previews from superseded checks are not
+  sent.
+- **Search safety window:** `limiter.js` adds an `IpSafety` bucket capped at
+  **5/10 s, 15/60 s, 30/300 s, 600/6 h** on top of GGG's advertised headers; the
+  account rule (e.g. `3:5`) still applies. This stays below the current public
+  IP quotas even when older headers are more optimistic.
+- **No silent spinner:** a refusal returns the parsed item and filters with a
+  **Not priced / rate-limited** message; the loader is cleared. Subsequent
+  attempts fail fast with the local countdown.
+- New `docs/PRICE-CHECK-REFUSALS.md`; FEATURES/README updated.
+
+### Verification
+
+- 374/374 automated checks; 118 overlay audit checks.
+- `test/rate-limit.test.mjs`: 405/403 refusal mapping, all-policy pause,
+  conservative safety caps vs looser adopted headers, account rule, supersession
+  stop, and rate-limited rendering (parsed item + message, no spinner).
+- Live probes after the block lifted confirmed PoE2 and PoE1 search POSTs
+  returned 200 with listings again. Dev startup smoke `SMOKE_OK` (all 0.107.0
+  hotkey/timer/i-button checks and `priceCorruptedOk` still true, profile
+  `poe2` + auto `true`). Installed 0.107.1 verification recorded below after
+  the release build.
+
 ## 0.107.0 - 2026-12-16 - Cleaner lens + Helper/timer hotkeys
 
 ### Report
