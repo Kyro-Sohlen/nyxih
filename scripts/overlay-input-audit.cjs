@@ -14,7 +14,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.dirname(__dirname);
-const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8');
+// Normalize newlines so the contract holds for LF working trees and CRLF
+// checkouts (Windows CI checks out text files with CRLF).
+const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8').replace(/\r\n/g, '\n');
 const exists = (relative) => fs.existsSync(path.join(ROOT, relative));
 
 const failures = [];
