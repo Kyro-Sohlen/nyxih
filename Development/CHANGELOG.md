@@ -164,7 +164,7 @@
   (`kofi-symbol.png`, 16 old captures), updated Services/FEATURES/README docs,
   added `theme.test.mjs`, included new tests in `test:matrix`.
 
-### Verification (source; installed record added after release)
+### Verification
 
 - Full suite **463/463**; overlay audit **125/125**; `validate:data` 2 files
   valid, 31 pre-existing PoE1 duplicate-zone warnings; guide tests 27/27;
@@ -183,6 +183,34 @@
 - Backend split verified: private repo `isPrivate:true`, initial commit
   pushed; public repo no backend files/scripts; real user Regex untouched
   (Waystones + Tablets manifest); settings restored after smoke.
+- **Installed verification:** built `Nyxih-0.108.4-setup.exe` locally
+  (145,414,437 bytes; packaged `src` diff 0 and DB SHA-256 equal to the
+  tree), installed over the earlier 0.108.4 build (23:36) with `/S` (exit 0;
+  installed exe 0.108.4.0; installed `src` diff 0 / DB equal). Installed
+  startup smoke **`SMOKE_OK`** —
+  themeWiringOk, compareThemeOk, themeVariantsOk, searchCardOk, searchHoverOk,
+  regexSplitOk, regexClearOk, priceTabletOk, servicesLinkOk,
+  communityLinksOk; 0 renderer errors, 0 hotkey failures. Installed app then
+  launched normally (6 processes); user settings restored and real Regex
+  untouched after smoke.
+- **Release record:** tag `v0.108.4` → commit `16867d27` (main); release
+  [v0.108.4](https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.108.4)
+  published 2026-12-16 23:56 UTC with `Nyxih-0.108.4-setup.exe`
+  (145,426,854 bytes), `Nyxih-0.108.4-portable.exe` (129,795,497 bytes, MZ),
+  `Nyxih-0.108.4-setup.exe.blockmap` and `latest.yml`; downloaded setup SHA-512
+  matches `latest.yml`; release notes body set to the player-facing 0.108.4
+  notes; all release media/download URLs return 200.
+- **CI:** workflow run
+  [49935537321](https://github.com/Kyro-Sohlen/nyxih/actions/runs/49935537321)
+  passed in 5m25s (install, validate, audit, portable+NSIS build, metadata,
+  attach). The first run (`49935265811`) failed only because Windows checkout
+  turned LF into CRLF for three multi-line audit strings; `read()` now
+  normalizes newlines and a clean CRLF worktree passed 125/125 before the tag
+  was re-pointed (no release existed at that point).
+- **Online backend check:** from the private repo against
+  `https://services.nyxih.com` — **20/20** checks (health/meta 0.1.2, link,
+  presence, board, pause/resume, request/whisper, accept/invite, done/complete,
+  review, report, DELETE /me cleanup, board empty 0 listings).
 
 ## 0.108.3 - 2026-12-16 - Slim Discord + official Ko-fi buttons
 
