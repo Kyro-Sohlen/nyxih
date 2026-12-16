@@ -5,83 +5,491 @@ import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
 const read = (relative) => fs.readFileSync(new URL(`../${relative}`, import.meta.url), 'utf8');
-const { render: renderServicesMenu } = await import('../src/renderer/js/views/services.js');
+const { render: renderServicesMenu, bind: bindServicesMenu } = await import('../src/renderer/js/views/services.js');
 const require = createRequire(import.meta.url);
 const bulkBeasts = require('../src/main/services/bulk-beasts.js');
 
-/**
- * Load the plain renderer script in a VM with inert DOM stubs so bulk-picker
- * helpers can be exercised directly. `readyState: 'loading'` keeps init() from
- * running, so no real listener or IPC wiring is touched.
- */
-function loadServicesWindow() {
-  const source = read('src/renderer/js/services-window.js');
-  const sandbox = {
-    console,
-    setTimeout,
-    clearTimeout,
-    window: { nyxih: {} },
-    document: {
-      readyState: 'loading',
-      activeElement: null,
-      addEventListener() {},
-      getElementById() { return null; },
-      querySelector() { return null; },
-      querySelectorAll() { return []; }
-    }
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(
-    `${source}\n;globalThis.__servicesWindow = { state, window, BULK_TYPES, defaultPostDraft, defaultIncoming, bulkItemIsBeast, bulkTypeOptions, beastBulkCount, bulkDisplayItems, bulkPickerMatches, bulkCountLabel, bulkGridMarkup, renderBulkItemPicker, renderPost, renderIncomingDeclined, incomingDeclineText, declineIncoming, applyIncomingStateFromMain, applyIncomingActionFromMain, syncIncomingToMain, openIncomingModal, acceptIncoming, inviteIncoming, handleClick, handleChange };`,
-    sandbox,
-    { filename: 'services-window.js' }
-  );
-  return sandbox.__servicesWindow;
-}
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+const plain = (value) => JSON.parse(JSON.stringify(value));
 
 const BULK_CURRENCIES = [
   { id: 'chaos', name: 'Chaos Orb', icon: 'nyxih-icon://chaos' },
   { id: 'exalted', name: 'Exalted Orb', icon: 'nyxih-icon://exalted' }
 ];
 
-test('Companion Services menu offers the board, post form, requests and incoming preview', () => {
+/* ---------- fixtures ---------- */
+
+const nowSec = () => Math.floor(Date.now() / 1000);
+
+function linkedStatus(overrides = {}) {
+  return {
+    ok: true,
+    linked: true,
+    online: true,
+    backend: { ok: true, baseUrl: 'https://services.nyxih.com', version: '1.0.0', error: null },
+    user: {
+      id: 'usr_me',
+      displayName: 'MeChar',
+      poeCharacter: 'MeChar',
+      poeAccount: 'MeAcc',
+      contactDiscord: 'me#1234',
+      contactIgn: 'MeChar',
+      region: 'EU',
+      showLevel: true,
+      banned: false
+    },
+    presence: {
+      mode: 'available',
+      inGame: true,
+      afk: false,
+      accepting: true,
+      character: 'MeChar',
+      className: 'Stormweaver',
+      level: 92,
+      game: 'poe2',
+      league: 'Conquerors of Wraeclast',
+      fresh: true
+    },
+    profile: { game: 'poe2', league: 'Conquerors of Wraeclast', character: 'MeChar', className: 'Stormweaver', level: 92 },
+    log: { watching: true, path: 'C:/games/Client.txt', error: null, afk: false },
+    lastError: null,
+    ...overrides
+  };
+}
+
+function unlinkedStatus(overrides = {}) {
+  return {
+    ok: true,
+    linked: false,
+    online: true,
+    backend: { ok: true, baseUrl: 'https://services.nyxih.com', version: '1.0.0', error: null },
+    user: null,
+    presence: null,
+    profile: { game: 'poe2', league: 'Conquerors of Wraeclast', character: null, className: null, level: null },
+    log: { watching: false, path: null, error: null, afk: false },
+    lastError: null,
+    ...overrides
+  };
+}
+
+function listingRaw(overrides = {}) {
+  const base = {
+    id: 'lst_other',
+    userId: 'usr_other',
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    category: 'carries',
+    subtype: 'boss',
+    title: 'Arbiter carry — loot yours',
+    description: 'I tank and damage; you take the loot.',
+    price: { amount: 2, currency: 'divine' },
+    priceLabel: '2 divine',
+    region: 'EU',
+    details: { target: 'The Arbiter', lootRule: 'your_loot', spots: 2 },
+    status: 'open',
+    createdAt: nowSec() - 600,
+    updatedAt: nowSec() - 300,
+    bumpedAt: nowSec() - 120,
+    expiresAt: nowSec() + 3600,
+    seller: {
+      id: 'usr_other',
+      displayName: 'VaalBossRuns',
+      region: 'EU',
+      contact: {},
+      online: true,
+      afk: false,
+      available: true,
+      accepting: true,
+      inGame: true,
+      character: 'VaalQueen',
+      characterClass: 'Stormweaver',
+      level: 94,
+      league: 'Conquerors of Wraeclast',
+      lastSeenAt: nowSec() - 120,
+      afkSince: null
+    },
+    reviews: { positive: 12, negative: 1, total: 13, positivePct: 92, completedRequests: 15 }
+  };
+  return {
+    ...base,
+    ...overrides,
+    seller: { ...base.seller, ...(overrides.seller || {}) },
+    reviews: { ...base.reviews, ...(overrides.reviews || {}) }
+  };
+}
+
+function myListingRaw(overrides = {}) {
+  const base = listingRaw({
+    id: 'lst_own',
+    userId: 'usr_me',
+    title: 'T16 Waystone carry — 5 runs',
+    description: 'Group play only; you keep the drops.',
+    details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 2 },
+    seller: { id: 'usr_me', displayName: 'MeChar', character: 'MeChar', characterClass: 'Stormweaver', level: 92 }
+  });
+  return { ...base, ...overrides, seller: { ...base.seller, ...(overrides.seller || {}) } };
+}
+
+function sellerRequestRaw(overrides = {}) {
+  const base = {
+    id: 'req_s1',
+    code: 'NX-AAAA2222',
+    status: 'pending',
+    summary: 'Boss carry — The Arbiter — 2 Divine',
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    listingId: 'lst_own',
+    buyerCharacter: 'Astra',
+    sellerCharacter: 'MeChar',
+    sellerDone: false,
+    createdAt: nowSec() - 120,
+    seenAt: null,
+    acceptedAt: null,
+    invitedAt: null,
+    sellerDoneAt: null,
+    completedAt: null,
+    closedAt: null,
+    expiresAt: nowSec() + 300,
+    role: 'seller',
+    buyer: { id: 'usr_buyer', displayName: 'AstraVale', character: 'Astra', characterClass: 'Deadeye', level: 88, contact: {} },
+    seller: { id: 'usr_me', displayName: 'MeChar', character: 'MeChar', characterClass: 'Stormweaver', level: 92, contact: {} },
+    review: null,
+    actions: {
+      canAccept: true,
+      canDecline: true,
+      canInvite: false,
+      canMarkDone: false,
+      canComplete: false,
+      canCancel: false,
+      canReview: false,
+      canEditReview: false
+    }
+  };
+  return { ...base, ...overrides, actions: { ...base.actions, ...(overrides.actions || {}) } };
+}
+
+function buyerRequestRaw(overrides = {}) {
+  const base = {
+    id: 'req_b1',
+    code: 'NX-BBBB3333',
+    status: 'accepted',
+    summary: 'Crafting service — +2 amulet — 3 Divine',
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    listingId: 'lst_gone',
+    buyerCharacter: 'MeChar',
+    sellerCharacter: 'Mira',
+    sellerDone: false,
+    createdAt: nowSec() - 300,
+    expiresAt: nowSec() + 3600,
+    role: 'buyer',
+    buyer: { id: 'usr_me', displayName: 'MeChar', character: 'MeChar', characterClass: 'Stormweaver', level: 92, contact: {} },
+    seller: { id: 'usr_crafty', displayName: 'CraftyMira', character: 'Mira', characterClass: 'Sorceress', level: 95, contact: {} },
+    review: null,
+    actions: {
+      canAccept: false,
+      canDecline: false,
+      canInvite: false,
+      canMarkDone: false,
+      canComplete: true,
+      canCancel: true,
+      canReview: false,
+      canEditReview: false
+    }
+  };
+  return { ...base, ...overrides, actions: { ...base.actions, ...(overrides.actions || {}) } };
+}
+
+function metaFixture() {
+  return {
+    bosses: { poe2: [{ group: 'Pinnacle', options: ['The Arbiter', 'Xesht'] }], poe1: [{ group: 'Pinnacle', options: ['Uber Shaper'] }] },
+    trials: { poe2: [{ group: 'Trial of the Sekhemas', options: ['Sekhemas — 4 floors'] }], poe1: [] },
+    currencies: { poe2: BULK_CURRENCIES, poe1: BULK_CURRENCIES },
+    bulkItems: { poe2: BULK_CURRENCIES, poe1: BULK_CURRENCIES },
+    leagues: {
+      poe2: [{ id: 'Conquerors of Wraeclast', text: 'Conquerors of Wraeclast' }, { id: 'Standard', text: 'Standard' }],
+      poe1: [{ id: 'Standard', text: 'Standard' }, { id: 'Covens', text: 'Covens' }]
+    },
+    log: { watching: true, path: 'C:/games/Client.txt', error: null, afk: false },
+    baseUrl: 'https://services.nyxih.com'
+  };
+}
+
+/* ---------- harnesses ---------- */
+
+/**
+ * Load the plain renderer script in a VM with inert DOM stubs and fake timers,
+ * so live IPC mapping, rendering and actions can be exercised without Electron.
+ * `readyState: 'loading'` keeps init() from running.
+ */
+function loadServicesWindow(nyxih = {}) {
+  const source = read('src/renderer/js/services-window.js');
+  const root = {
+    innerHTML: '',
+    scrollTop: 0,
+    addEventListener() {},
+    querySelector() { return null; },
+    contains() { return false; }
+  };
+  const storageMap = new Map();
+  const storage = {
+    getItem: (key) => (storageMap.has(key) ? storageMap.get(key) : null),
+    setItem: (key, value) => storageMap.set(key, String(value)),
+    removeItem: (key) => storageMap.delete(key)
+  };
+  const timers = new Map();
+  let timerId = 0;
+  const fakeSetTimeout = (fn, ms) => {
+    timerId += 1;
+    timers.set(timerId, { fn, ms });
+    return timerId;
+  };
+  const fakeClearTimeout = (id) => {
+    timers.delete(id);
+  };
+  const windowRef = { nyxih, localStorage: storage };
+  const documentStub = {
+    readyState: 'loading',
+    visibilityState: 'visible',
+    activeElement: null,
+    addEventListener() {},
+    getElementById(id) { return id === 'services-root' ? root : null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  };
+  const sandbox = {
+    console,
+    setTimeout: fakeSetTimeout,
+    clearTimeout: fakeClearTimeout,
+    setInterval: () => 0,
+    clearInterval: () => {},
+    window: windowRef,
+    document: documentStub
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    `${source}\n;globalThis.__servicesWindow = {
+      state, BULK_TYPES, defaultPostDraft, CATEGORY_TREE, REPORT_REASONS,
+      mapListing, mapRequest, normalizeIncomingLive, sellerRequests, buyerRequests,
+      incomingForListing, activeIncomingCount, requestById, requestWhisperFor,
+      replyTextFor, declineTextFor, reviewStateFor, isListingAvailable, isListingRequestable,
+      listingById, ownEffectivePresence, relativeTime, timeLeft,
+      postDraftListing, postPayload, validatePostDraft,
+      renderBoard, renderPost, renderRequests, renderMyListings, renderListingCard,
+      renderIncomingCard, renderOutgoingCard, renderReviewBlock, renderRequestModal,
+      renderIdentityModal, renderReviewsModal, renderReportModal, renderSpotsModal,
+      renderHelpModal, renderBanners, renderApp, renderBulkItemPicker, renderSidebar,
+      bulkItemIsBeast, bulkTypeOptions, beastBulkCount, bulkDisplayItems,
+      bulkPickerMatches, bulkCountLabel, bulkGridMarkup,
+      applyStatusPayload, loadStatus, loadMeta, loadBoard, loadRequests, loadMyListings,
+      handleStatusEvent, handleLogEvent, applyIncomingStateFromMain, applyIncomingActionFromMain,
+      openIncomingModal, openIdentityModal, submitIdentity, executeUnlink, executeDelete,
+      openRequestModal, sendPreparedRequest, closeModal, setPresence, publishListing,
+      bumpListing, togglePauseListing, openSpotsModal, saveSpots, deleteListing,
+      openReviews, fetchReviews, openReport, submitReport, requestAction, reviewDraftFor,
+      submitReview, skipReview, handleClick, handleChange, handleInput, applyPayload,
+      loadSkippedReviews, updatePostPreview
+    };`,
+    sandbox,
+    { filename: 'services-window.js' }
+  );
+  const svc = sandbox.__servicesWindow;
+  svc.windowRef = windowRef;
+  svc.root = root;
+  svc.storage = storage;
+  svc.flushTimers = () => {
+    const entries = [...timers.entries()];
+    timers.clear();
+    for (const [, entry] of entries) entry.fn();
+  };
+  svc.pendingTimerCount = () => timers.size;
+  return svc;
+}
+
+function fakePanel() {
+  const note = { textContent: '', hidden: true, className: 'services-menu-live-note' };
+  const makeButton = (dataset) => ({
+    dataset,
+    handlers: {},
+    addEventListener(type, fn) { this.handlers[type] = fn; }
+  });
+  const tabButtons = [
+    makeButton({ openTab: 'board' }),
+    makeButton({ openTab: 'post' }),
+    makeButton({ openTab: 'requests' }),
+    makeButton({ openTab: 'board', openCategory: 'carries', openSubtype: 'boss' })
+  ];
+  const incomingButtons = [makeButton({ openIncomingLive: '1' })];
+  const panel = {
+    querySelector(selector) { return selector === '#services-menu-live-note' ? note : null; },
+    querySelectorAll(selector) {
+      if (selector === '[data-open-tab]') return tabButtons;
+      if (selector === '[data-open-incoming-live]') return incomingButtons;
+      return [];
+    }
+  };
+  return { panel, note, tabButtons, incomingButtons };
+}
+
+/* ---------- Companion Services menu ---------- */
+
+test('Services menu opens the live Services screens and never fabricates an incoming request', async () => {
   const html = renderServicesMenu();
   assert.match(html, /id="services-open-board"/);
   assert.match(html, /data-open-tab="post"/);
   assert.match(html, /data-open-tab="requests"/);
-  assert.match(html, /data-open-incoming="1"/);
+  assert.match(html, /data-open-incoming-live="1"/);
   assert.match(html, /data-open-category="crafting"/);
   assert.match(html, /Boss carry/);
   assert.match(html, /Leveling carries are group play only/);
-  assert.match(html, /Preview/);
+  assert.match(html, /Open incoming request/);
+  assert.match(html, /only while a buyer request is waiting/);
+  assert.doesNotMatch(html, /Preview/i);
+  assert.doesNotMatch(html, /sample listings/i);
+  assert.doesNotMatch(html, /data-open-incoming="1"/);
+
+  const { panel, note, tabButtons, incomingButtons } = fakePanel();
+  const calls = [];
+  const incoming = { state: null, open: null };
+  globalThis.window = {
+    nyxih: {
+      openServices: (payload) => calls.push(['openServices', payload]),
+      incomingRequestState: async () => incoming.state,
+      openIncomingRequest: async (payload) => {
+        calls.push(['openIncomingRequest', payload]);
+        return incoming.open;
+      }
+    }
+  };
+  try {
+    bindServicesMenu(panel);
+    tabButtons[1].handlers.click();
+    assert.deepEqual(calls.at(-1), ['openServices', { tab: 'post' }]);
+    tabButtons[3].handlers.click();
+    assert.deepEqual(calls.at(-1), ['openServices', { tab: 'board', category: 'carries', subtype: 'boss' }]);
+
+    // No live request: a small message appears instead of opening a fake popup.
+    incoming.state = null;
+    await incomingButtons[0].handlers.click();
+    assert.equal(calls.filter(([name]) => name === 'openIncomingRequest').length, 0);
+    assert.equal(note.hidden, false);
+    assert.match(note.textContent, /No active request right now/);
+    assert.match(note.className, /is-warn/);
+
+    // Live request: opens the real popup without any demo reset payload.
+    calls.length = 0;
+    incoming.state = { buyerCharacter: 'Astra', listingTitle: 'T16 Waystone carry', displayPrice: '30 Chaos' };
+    incoming.open = { ok: true, opened: true };
+    await incomingButtons[0].handlers.click();
+    const popupCalls = calls.filter(([name]) => name === 'openIncomingRequest');
+    assert.equal(popupCalls.length, 1);
+    assert.deepEqual(popupCalls[0][1], {});
+    assert.equal('reset' in popupCalls[0][1], false);
+    assert.equal(note.hidden, true);
+  } finally {
+    delete globalThis.window;
+  }
 });
 
-test('Services window is a self-contained preview for the intended service flows', () => {
+test('Services menu source no longer ships preview-only copy or incoming fabrication', () => {
+  const js = read('src/renderer/js/views/services.js');
+  assert.doesNotMatch(js, /Preview incoming|Sample listings|openIncomingRequest\?\.\(\{ reset: true \}\)|reset: true|data-open-incoming=/);
+  assert.match(js, /incomingRequestState/);
+  assert.match(js, /No active request right now/);
+  const css = read('src/renderer/styles/views.css');
+  assert.match(css, /\.services-menu-live-note/);
+  assert.doesNotMatch(css, /\.services-preview-chip/);
+});
+
+/* ---------- static live-wiring contract ---------- */
+
+test('Services window and incoming popup are live-wired with no sample data or preview-only UI', () => {
   const html = read('src/renderer/services.html');
   assert.match(html, /id="services-root"/);
   assert.match(html, /services-window\.js/);
   assert.match(html, /Content-Security-Policy/);
+  assert.match(html, /connect-src 'none'/);
   assert.match(html, /img-src[^;]*nyxih-icon:/);
-  assert.match(html, /img-src[^;]*https:/);
-  assert.equal((html.match(/<script\b/g) || []).length, 1, 'Beasts need no extra script tag in services.html');
+  assert.equal((html.match(/<script\b/g) || []).length, 1);
 
   const js = read('src/renderer/js/services-window.js');
-  assert.match(js, /Preview mode/);
+  for (const method of [
+    'servicesStatus',
+    'servicesLink',
+    'servicesUpdateProfile',
+    'servicesUnlink',
+    'servicesSetPresence',
+    'servicesBoard',
+    'servicesMyListings',
+    'servicesCreateListing',
+    'servicesDeleteListing',
+    'servicesBumpListing',
+    'servicesPauseListing',
+    'servicesSetListingSpots',
+    'servicesRequests',
+    'servicesPrepareRequest',
+    'servicesSendRequest',
+    'servicesRequestAction',
+    'servicesReviews',
+    'servicesReport',
+    'onServicesStatus',
+    'onServicesRequestsChanged',
+    'onServicesListingsChanged',
+    'onServicesIncomingState',
+    'onServicesIncomingAction',
+    'onServicesOpen',
+    'onServicesLog',
+    'incomingRequestState',
+    'openIncomingRequest'
+  ]) {
+    assert.match(js, new RegExp(`window\\.nyxih\\??\\.${method}`), `${method} should be called through window.nyxih`);
+  }
   assert.match(js, /const CATEGORY_TREE = \{/);
-  assert.match(js, /function defaultIncoming\(\)/);
-  assert.match(js, /function defaultOutgoing\(\)/);
-  assert.match(js, /The Arbiter/);
-  assert.match(js, /One action per click/);
-  assert.match(js, /Decline queues a decline whisper/);
+  assert.match(js, /function defaultPostDraft\(\)/);
+  assert.match(js, /function mapRequest\(raw\)/);
+  assert.match(js, /function mapListing\(raw/);
+  assert.match(js, /function normalizeIncomingLive\(raw\)/);
+  assert.match(js, /function ownEffectivePresence\(\)/);
+  assert.match(js, /one action per click/i);
+  assert.match(js, /Decline sends a decline whisper/);
   assert.match(js, /New request/);
-  assert.match(js, /function incomingDeclineText/);
+  assert.match(js, /function declineTextFor/);
   assert.match(js, /was declined\./);
-  assert.match(js, /window\.nyxih\?\.openIncomingRequest\?\./);
-  assert.doesNotMatch(js, /function renderIncomingModal/);
-  assert.doesNotMatch(js, /svc-modal-mini/);
-  assert.doesNotMatch(js, /data-action="popup-/);
+  assert.match(js, /Review request/);
+  assert.match(js, /Mark done/);
+  assert.match(js, /Report listing/);
+  assert.match(js, /How Services works/);
+  assert.match(js, /Send request/);
+  assert.match(js, /data-action="send-request"/);
+  assert.match(js, /data-action="publish-listing"/);
+  assert.match(js, /data-action="edit-spots"/);
+  assert.match(js, /data-action="save-spots"/);
+  assert.match(js, /data-action="open-identity"/);
+  assert.match(js, /Link Services identity/);
+  assert.match(js, /Unlink this PC/);
+  assert.match(js, /Delete Services data/);
+  assert.match(js, /servicesReport/);
+  assert.match(js, /targetType: 'listing'/);
+  assert.match(js, /Publish listing/);
 
-  // The popup is its own bottom-centre window, not a modal inside Services.
+  // Removed preview/demo surface: sample data, demo actions, preview strip/pill,
+  // old main-process sync hack and direct game/network access.
+  assert.doesNotMatch(js, /demoSellers|demoListings|demoReviews|defaultIncoming|defaultOutgoing/);
+  assert.doesNotMatch(js, /NyxihTester|u-vaal|l-own|AstraVale|req-in-1|req-out-1/);
+  assert.doesNotMatch(js, /Preview mode|Preview join|Preview leave|New sample request|Preview incoming|Preview presence|services-preview-strip|Preview pill/);
+  assert.doesNotMatch(js, /data-action="demo-|demo-afk|demo-return|demo-party/);
+  assert.doesNotMatch(js, /servicesIncomingSync|syncIncomingToMain|applyAutoPresence|handlePartySignal/);
+  assert.doesNotMatch(js, /Queue whisper|Nyxih request #|queue-request/);
+  assert.doesNotMatch(js, /\bfetch\s*\(/);
+  assert.doesNotMatch(js, /sendChatCommand|sendCtrlV|executeJavaScript/);
+  assert.doesNotMatch(js, /nxs_[a-z0-9]|NYXIH_SERVICES|localStorage.*token|services-token\.bin/i);
+
+  // No product name in the player request whisper; the bridge owns the exact line.
+  assert.match(js, /return `\/w \$\{seller\} requests: \$\{summary\}`/);
+  assert.doesNotMatch(js, /data-action="popup-/);
+  assert.doesNotMatch(js, /function renderIncomingModal/);
+
+  // The popup is its own bottom-centre window, live and main-owned.
   const incomingHtml = read('src/renderer/incoming-request.html');
   const incomingJs = read('src/renderer/js/incoming-request.js');
   const incomingCss = read('src/renderer/styles/incoming-request.css');
@@ -93,84 +501,31 @@ test('Services window is a self-contained preview for the intended service flows
   assert.match(incomingJs, /brand-rule incoming-rule/);
   assert.match(incomingJs, /src = '\.\/assets\/div\.png'/);
   assert.match(incomingJs, /incomingRequestAction/);
-  assert.match(incomingJs, /data-action = 'invite'|dataset\.action = 'invite'/);
+  assert.match(incomingJs, /dataset\.action = 'invite'/);
   assert.match(incomingJs, /dataset\.action = 'decline'/);
+  assert.match(incomingJs, /incoming-notice/);
+  assert.match(incomingJs, /No active request/);
+  assert.match(incomingJs, /onIncomingRequest/);
+  assert.match(incomingJs, /incomingRequestState/);
+  assert.doesNotMatch(incomingJs, /reset|demo|sample|AstraVale|Preview/i);
+  assert.doesNotMatch(incomingJs, /\bfetch\s*\(|sendChatCommand|executeJavaScript/);
   assert.match(incomingCss, /\.incoming-popup/);
   assert.match(incomingCss, /border-radius: 13px/);
-  assert.match(read('src/renderer/js/views/services.js'), /openIncomingRequest\?\.\(\{ reset: true \}\)/);
-  assert.match(read('src/renderer/js/views/services.js'), /data-open-incoming="1"/);
-  assert.match(js, /Review request/);
-  assert.match(js, /Mark done/);
-  assert.match(js, /Report listing/);
-  assert.match(js, /How Services works/);
-  // Request wording: no product name in the player whisper; primary button is
-  // "Send request" (not a queued whisper placeholder).
-  assert.match(js, /return `\/w \$\{seller\.character\} requests: \$\{listingSummary\(listing\)\}`/);
-  assert.match(js, /Send request/);
-  assert.match(js, /data-action="send-request"/);
-  assert.doesNotMatch(js, /Queue whisper/);
-  assert.doesNotMatch(js, /Nyxih request #/);
-  assert.doesNotMatch(js, /queue-request/);
+  assert.match(incomingCss, /\.incoming-notice/);
 
-  // Posting rules: title required, boss/trial dropdowns, editable spots.
-  assert.match(js, /required · max 80/);
-  assert.match(js, /Which boss\?/);
-  assert.match(js, /Which trial & points\?/);
-  assert.match(js, /Trial of the Chaos|Trial of Chaos/);
-  assert.match(js, /CUSTOM_TARGET/);
-  assert.match(js, /Open spots/);
-  assert.match(js, /Edit open spots/);
-  assert.match(js, /data-action="edit-spots"/);
-  assert.match(js, /data-action="save-spots"/);
-
-  // Bulk item + price icons and icon picker.
-  assert.match(js, /function renderBulkItemPicker/);
-  assert.match(js, /svc-bulk-item/);
-  assert.match(js, /svc-item-icon/);
-  assert.match(js, /svc-coin/);
-  assert.match(js, /function bulkItemFor/);
-  assert.match(js, /function currencyIcon/);
-  assert.match(js, /svc-currency-preview/);
-
-  // PoE1 Bestiary bulk items: shared beast icon, beast-aware type, search and pick.
-  assert.match(js, /beasts: 'Beasts'/);
-  assert.match(js, /function bulkItemIsBeast/);
-  assert.match(js, /kind === 'beast'/);
-  assert.match(js, /item\.group/);
-  assert.match(js, /function bulkTypeOptions/);
-  assert.match(js, /data-item-kind/);
-  assert.match(js, /generic beast icon/);
-  assert.doesNotMatch(js, /bulk items with icons/);
-
-  // Client.txt auto presence + party-driven spots (with preview controls).
-  assert.match(js, /function applyAutoPresence/);
-  assert.match(js, /function handlePartySignal/);
-  assert.match(js, /function handleLogEvent/);
-  assert.match(js, /function incomingPartyMarkup/);
-  assert.match(js, /data-action="demo-afk"/);
-  assert.match(js, /data-action="demo-return"/);
-  assert.match(js, /data-action="demo-party-join"/);
-  assert.match(js, /data-action="demo-party-leave"/);
-  assert.match(js, /onServicesLog/);
-  assert.match(js, /servicesMeta/);
-
-  // Typing in the form must update only the preview card, never re-render the
-  // input (the 100 -> 001 caret regression).
-  const inputFn = js.slice(js.indexOf('function handleInput'), js.indexOf('function handleChange'));
-  const postBranch = inputFn.slice(inputFn.indexOf('target.dataset.postField'), inputFn.indexOf('target.dataset.reviewField'));
-  assert.match(postBranch, /updatePostPreview\(\)/);
-  assert.doesNotMatch(postBranch, /render\s*\(/);
-
-  // Preview only: no network or game input from this window.
-  assert.doesNotMatch(js, /\bfetch\s*\(/);
-  assert.doesNotMatch(js, /sendChatCommand|sendCtrlV|executeJavaScript/);
+  // Menu and window copy stay accurate about one-action/no-automation safety.
+  assert.match(js, /Nyxih never auto-accepts, auto-invites or retries/);
+  assert.match(js, /No account sharing, piloting, RMT or botting/);
+  assert.match(js, /Listing board only/);
 });
 
 test('Services typography keeps small labels readable (no sub-10px text)', () => {
-  const css = read('src/renderer/styles/services.css');
-  const sizes = [...css.matchAll(/font-size:\s*([0-9.]+)px/g)].map((match) => Number(match[1]));
-  assert.ok(sizes.length > 40, 'Services styles should declare readable sizes');
-  for (const size of sizes) assert.ok(size >= 10, `font-size ${size}px is too small`);
+  for (const file of ['src/renderer/styles/services.css', 'src/renderer/styles/incoming-request.css']) {
+    const css = read(file);
+    const sizes = [...css.matchAll(/font-size:\s*([0-9.]+)px/g)].map((match) => Number(match[1]));
+    if (file.endsWith('services.css')) assert.ok(sizes.length > 40, 'Services styles should declare readable sizes');
+    for (const size of sizes) assert.ok(size >= 10, `${file}: font-size ${size}px is too small`);
+  }
   const viewCss = read('src/renderer/styles/views.css');
   const menuCss = viewCss.slice(viewCss.indexOf('.services-menu-view'), viewCss.indexOf('/* ---------------- Regex builder'));
   const menuSizes = [...menuCss.matchAll(/font-size:\s*([0-9.]+)px/g)].map((match) => Number(match[1]));
@@ -178,84 +533,1457 @@ test('Services typography keeps small labels readable (no sub-10px text)', () =>
   for (const size of menuSizes) assert.ok(size >= 10, `menu font-size ${size}px is too small`);
 });
 
-test('Services window, IPC, tray and overlay wiring are present', () => {
-  const main = read('src/main/main.js');
-  assert.match(main, /createServicesLogBridge/);
-  assert.match(main, /async function buildServicesMeta/);
-  assert.match(main, /servicesMeta: \(\) => buildServicesMeta\(\)/);
-  assert.match(main, /nyxih:services:log-event/);
-  assert.match(main, /BOSS_GROUPS/);
-  assert.match(main, /TRIAL_GROUPS/);
-  assert.match(main, /const \{ mergeBeastBulkItems \} = require\('\.\/services\/bulk-beasts'\)/);
-  assert.match(main, /meta\.bulkItems\[game\] = mergeBeastBulkItems\(game, bulkItems\)/);
-  assert.match(main, /loadCurrencyIcons/);
-  assert.match(main, /async function openServicesWindow/);
-  assert.match(main, /sendWhenReady\(servicesWindow, 'nyxih:services:open'/);
-  assert.match(main, /closeServicesWindow/);
-  assert.match(main, /onServices: \(\) =>/);
-  assert.match(main, /openServices: \(payload\) => openServicesWindow/);
+test('Server and main-process text is escaped before it reaches the DOM', () => {
+  const svc = loadServicesWindow({});
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
 
-  const windowSrc = read('src/main/window.js');
-  assert.match(windowSrc, /function createServicesWindow/);
-  assert.match(windowSrc, /services\.html/);
+  const nasty = svc.mapListing(
+    listingRaw({
+      title: '<img src=x onerror=alert(1)>',
+      description: '<script>alert(1)</script>',
+      details: { target: '<b>Boss</b>', lootRule: 'your_loot', spots: 1 },
+      seller: { displayName: '<i>Seller</i>', character: '<b>Char</b>' }
+    })
+  );
+  svc.state.listings = [nasty];
+  svc.state.boardLoaded = true;
+  const boardHtml = svc.renderBoard();
+  assert.doesNotMatch(boardHtml, /<img src=x|<script>alert|<i>Seller<\/i>|<b>Char<\/b>/);
+  assert.match(boardHtml, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(boardHtml, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(boardHtml, /&lt;i&gt;Seller&lt;\/i&gt;/);
 
-  const ipc = read('src/main/ipc.js');
-  assert.match(ipc, /nyxih:services:open/);
-  assert.match(ipc, /nyxih:services:close/);
-  assert.match(ipc, /nyxih:services:meta/);
-  assert.match(ipc, /nyxih:services:copy/);
+  // Request desk + review text + notices/errors.
+  svc.state.tab = 'requests';
+  svc.state.requests = [
+    sellerRequestRaw({ id: 'req_xss', summary: '<b>summary</b>', buyer: { id: 'usr_b', displayName: '<img src=x>', character: '<b>Astra</b>' } }),
+    buyerRequestRaw({ id: 'req_xss2', status: 'completed', summary: '<svg onload=alert(1)>', actions: { canReview: true } })
+  ];
+  svc.state.requestsLoaded = true;
+  svc.state.myListings = [svc.mapListing(myListingRaw(), { own: true })];
+  let html = svc.renderRequests();
+  assert.doesNotMatch(html, /<b>summary<\/b>|<img src=x>|<b>Astra<\/b>|<svg onload=/);
+  assert.match(html, /&lt;b&gt;summary&lt;\/b&gt;/);
 
-  const preload = read('src/preload/preload.js');
-  assert.match(preload, /openServices: \(payload\)/);
-  assert.match(preload, /closeServices/);
-  assert.match(preload, /onServicesOpen/);
-  assert.match(preload, /servicesMeta: \(\)/);
-  assert.match(preload, /onServicesLog/);
+  // Review modal: escaped buyer + body.
+  svc.openReviews('usr_other');
+  svc.state.modal.loading = false;
+  svc.state.reviewsCache.usr_other = {
+    reviews: [{ id: 'r1', value: 1, body: '<img src=x onerror=alert(1)>', buyer: '<b>Buyer</b>', ago: '1h ago' }],
+    summary: { positive: 1, negative: 0, completedRequests: 1 }
+  };
+  html = svc.renderReviewsModal();
+  assert.doesNotMatch(html, /<img src=x onerror|<b>Buyer<\/b>/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  svc.closeModal();
 
-  const tray = read('src/main/tray.js');
-  assert.match(tray, /label: 'Services'/);
+  // Notice banner and toast escape the message.
+  svc.state.tab = 'board';
+  svc.state.notice = { text: '<img src=x onerror=alert(1)>', kind: 'warn' };
+  svc.state.toast = '<script>alert(1)</script>';
+  html = svc.renderApp();
+  assert.doesNotMatch(html, /<img src=x onerror|<script>alert\(1\)<\/script>/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
 
-  const settings = read('src/main/settings.js');
-  assert.match(settings, /servicesWindow: \{/);
-
-  const index = read('src/renderer/index.html');
-  assert.match(index, /data-view="services"/);
-  assert.match(index, /view-services/);
-  assert.match(index, /id="i-services"/);
-
-  const app = read('src/renderer/js/app.js');
-  assert.match(app, /servicesView/);
-  assert.match(app, /services: 'Services'/);
-  assert.match(app, /services: document\.getElementById\('view-services'\)/);
-
-  const overlay = read('scripts/build-overlay-bundles.mjs');
-  assert.match(overlay, /\['services', 'services\.html'\]/);
-  const host = read('src/renderer/js/overlay-host.js');
-  assert.match(host, /\.services-top/);
+  // Identity modal escapes field values inside attributes.
+  svc.state.notice = null;
+  svc.state.toast = '';
+  svc.openIdentityModal();
+  svc.state.identity.fields.displayName = '"><img src=x onerror=alert(1)>';
+  html = svc.renderIdentityModal();
+  assert.doesNotMatch(html, /"><img src=x onerror/);
+  assert.match(html, /&quot;&gt;&lt;img src=x onerror=alert\(1\)&gt;/);
 });
 
-test('Beast bulk icon asset is a clean 64x64 transparent brass SVG for the dark Services UI', () => {
-  const svg = read('src/renderer/assets/beast.svg');
-  assert.match(svg, /<svg\b[^>]*width="64"[^>]*height="64"[^>]*viewBox="0 0 64 64"/);
-  assert.match(svg, /linearGradient id="beast-brass"/);
-  assert.match(svg, /fill="url\(#beast-brass\)"/);
-  assert.doesNotMatch(svg, /<rect\b/i, 'no background plate — the icon stays transparent');
-  assert.doesNotMatch(svg, /<image\b|<script\b|href="https?:|url\(['"]?https?:/i, 'self-contained vector art only');
-  const stops = [...svg.matchAll(/stop-color="#([0-9a-f]{6})"/gi)].map((match) => match[1]);
-  assert.ok(stops.length >= 2, 'gradient defines brass/tan stops');
-  for (const hex of stops) {
-    const [r, g, b] = [0, 2, 4].map((index) => parseInt(hex.slice(index, index + 2), 16));
-    assert.ok(r >= g && g >= b, `stop #${hex} stays warm brass/tan`);
-    assert.ok(r >= 120 && b >= 60, `stop #${hex} reads on the dark Services surface`);
+/* ---------- mapping ---------- */
+
+test('Backend listing and seller shapes map to the existing board model', () => {
+  const svc = loadServicesWindow({});
+  svc.applyStatusPayload(linkedStatus());
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+
+  const mapped = svc.mapListing(listingRaw());
+  assert.equal(mapped.title, 'Arbiter carry — loot yours');
+  assert.equal(mapped.priceAmount, 2);
+  assert.equal(mapped.priceCurrency, 'divine');
+  assert.equal(mapped.seller.account, 'VaalBossRuns');
+  assert.equal(mapped.seller.character, 'VaalQueen');
+  assert.equal(mapped.seller.className, 'Stormweaver');
+  assert.equal(mapped.seller.level, 94);
+  assert.equal(mapped.seller.presence, 'available');
+  assert.deepEqual(plain(mapped.seller.rating), { up: 12, down: 1, completed: 15 });
+  assert.equal(mapped.isOwn, false);
+  assert.match(mapped.expiresLabel, /left$/);
+  assert.match(mapped.bumpedLabel, /ago|just now/);
+
+  // Level and class are omitted when the seller hides them (showLevel=false).
+  const hidden = svc.mapListing(listingRaw({ seller: { characterClass: null, level: null } }));
+  assert.equal(hidden.seller.level, null);
+  assert.equal(hidden.seller.className, '');
+  const card = svc.renderListingCard(hidden);
+  assert.doesNotMatch(card, /Lnull|undefined/);
+
+  // AFK/offline sellers map to the matching presence labels.
+  const afk = svc.mapListing(listingRaw({ seller: { available: false, afk: true, afkSince: nowSec() - 240 } }));
+  assert.equal(afk.seller.presence, 'afk');
+  assert.match(afk.seller.afkLabel, /m$/);
+  const offline = svc.mapListing(listingRaw({ seller: { available: false, online: false, afk: false, lastSeenAt: nowSec() - 7200 } }));
+  assert.equal(offline.seller.presence, 'offline');
+  assert.match(offline.seller.lastSeenLabel, /h ago/);
+});
+
+test('Board cards mark own listings and only offer Request for available non-own listings', () => {
+  const svc = loadServicesWindow({});
+  svc.applyStatusPayload(linkedStatus());
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+
+  const available = svc.mapListing(listingRaw({ id: 'lst_avail' }));
+  const unavailable = svc.mapListing(listingRaw({ id: 'lst_off', seller: { available: false, online: false, afk: false } }));
+  const full = svc.mapListing(listingRaw({ id: 'lst_full', details: { target: 'The Arbiter', lootRule: 'your_loot', spots: 0 }, seller: { available: true } }));
+  const own = svc.mapListing(myListingRaw(), { own: true });
+  assert.equal(own.isOwn, true);
+  svc.state.listings = [available, unavailable, full, own];
+
+  const availCard = svc.renderListingCard(available);
+  assert.match(availCard, /data-action="request" data-listing="lst_avail"/);
+  assert.match(availCard, /Request/);
+  assert.match(availCard, /data-action="report" data-listing="lst_avail"/);
+  assert.match(availCard, /data-action="seller-reviews" data-seller="usr_other"/);
+
+  const offCard = svc.renderListingCard(unavailable);
+  assert.doesNotMatch(offCard, /data-action="request"/);
+  assert.match(offCard, /disabled/);
+  assert.match(offCard, /Unavailable/);
+
+  const fullCard = svc.renderListingCard(full);
+  assert.doesNotMatch(fullCard, /data-action="request"/);
+  assert.match(fullCard, /Full/);
+
+  const ownCard = svc.renderListingCard(own);
+  assert.match(ownCard, /Your listing/);
+  assert.match(ownCard, /Manage listing/);
+  assert.doesNotMatch(ownCard, /data-action="request"/);
+  assert.doesNotMatch(ownCard, /svc-report-btn/);
+
+  // Own availability follows the live presence state, not the board's snapshot.
+  assert.equal(svc.isListingAvailable(own), true);
+  svc.applyStatusPayload(linkedStatus({ presence: { mode: 'offline', inGame: false, afk: false, accepting: false, fresh: false } }));
+  assert.equal(svc.isListingAvailable(svc.mapListing(myListingRaw(), { own: true })), false);
+  assert.equal(svc.renderListingCard(svc.mapListing(myListingRaw(), { own: true })).includes('data-action="request"'), false);
+
+  // Unlinked browsing still renders cards; request buttons remain gated by the server data.
+  svc.applyStatusPayload(unlinkedStatus());
+  const unlinkedOwn = svc.mapListing(listingRaw({ userId: 'usr_someone' }));
+  assert.equal(unlinkedOwn.isOwn, false);
+  assert.match(svc.renderListingCard(unlinkedOwn), /data-action="request"/);
+});
+
+test('Backend requests map into seller/buyer desk cards with actions and review state', () => {
+  const svc = loadServicesWindow({});
+  svc.applyStatusPayload(linkedStatus());
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.state.myListings = [svc.mapListing(myListingRaw(), { own: true })];
+  svc.state.requests = [sellerRequestRaw(), buyerRequestRaw()];
+  svc.state.requestsLoaded = true;
+
+  const seller = svc.sellerRequests();
+  assert.equal(seller.length, 1);
+  const mapped = seller[0];
+  assert.equal(mapped.buyerAccount, 'AstraVale');
+  assert.equal(mapped.buyerCharacter, 'Astra');
+  assert.equal(mapped.listingTitle, 'T16 Waystone carry — 5 runs'); // filled from own listing cache
+  assert.equal(mapped.priceAmount, 2);
+  assert.equal(mapped.priceCurrency, 'divine');
+  assert.deepEqual(plain(mapped.actions), sellerRequestRaw().actions);
+  assert.equal(svc.incomingForListing('lst_own'), 1);
+  assert.equal(svc.activeIncomingCount(), 1);
+
+  const buyer = svc.buyerRequests();
+  assert.equal(buyer.length, 1);
+  assert.equal(buyer[0].sellerAccount, 'CraftyMira');
+  assert.equal(buyer[0].status, 'accepted');
+
+  const incomingCard = svc.renderIncomingCard(mapped);
+  assert.match(incomingCard, /data-action="accept" data-request="req_s1"/);
+  assert.doesNotMatch(incomingCard, /data-action="accept"[^>]*disabled/);
+  assert.match(incomingCard, /data-action="decline" data-request="req_s1"/);
+  assert.match(incomingCard, /data-action="invite"[^>]*disabled/);
+  assert.match(incomingCard, /Copy reply/);
+  assert.doesNotMatch(incomingCard, /data-action="mark-done"/);
+  assert.match(incomingCard, /One action per click/);
+
+  const outgoingCard = svc.renderOutgoingCard(buyer[0]);
+  assert.match(outgoingCard, /data-action="buyer-complete" data-request="req_b1"/);
+  assert.match(outgoingCard, /data-action="cancel-outgoing" data-request="req_b1"/);
+  assert.match(outgoingCard, /I got the service/);
+  assert.match(outgoingCard, /svc-status-track/);
+
+  // Request whisper wording uses the request's summary + seller character.
+  assert.equal(
+    svc.requestWhisperFor(buyer[0]),
+    '/w Mira requests: Crafting service — +2 amulet — 3 Divine'
+  );
+  assert.equal(svc.replyTextFor(mapped), '/w Astra Nyxih #NX-AAAA2222 accepted — invite coming');
+  assert.equal(svc.declineTextFor(mapped), '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.');
+
+  // Review prompt only for a completed request with canReview; Skip is local.
+  const reviewRequest = buyerRequestRaw({
+    id: 'req_review',
+    status: 'completed',
+    actions: { canComplete: false, canCancel: false, canReview: true, canEditReview: false }
+  });
+  svc.state.requests = [reviewRequest];
+  assert.equal(svc.reviewStateFor(svc.buyerRequests()[0]), 'prompt');
+  let html = svc.renderRequests();
+  assert.match(html, /Review request/);
+  assert.match(html, /id="review-body"/);
+  assert.match(html, /data-action="review-submit" data-request="req_review"/);
+  svc.skipReview('req_review');
+  assert.equal(svc.reviewStateFor(svc.buyerRequests()[0]), 'skipped');
+  assert.ok(svc.storage.getItem('nyxih.services.skippedReviews').includes('req_review'));
+  html = svc.renderRequests();
+  assert.doesNotMatch(html, /Review request/);
+  assert.match(html, /Review skipped/);
+
+  // Closed review window and already-posted review.
+  svc.state.requests = [buyerRequestRaw({ id: 'req_closed', status: 'completed', actions: { canReview: false } })];
+  assert.equal(svc.reviewStateFor(svc.buyerRequests()[0]), 'closed');
+  assert.match(svc.renderRequests(), /Review window closed/);
+  svc.state.requests = [
+    buyerRequestRaw({
+      id: 'req_posted',
+      status: 'completed',
+      review: { id: 'rev_1', value: 1, body: 'Smooth run', removed: false },
+      actions: { canReview: false, canEditReview: true }
+    })
+  ];
+  assert.equal(svc.reviewStateFor(svc.buyerRequests()[0]), 'posted');
+  html = svc.renderRequests();
+  assert.match(html, /Review posted/);
+  assert.match(html, /Smooth run/);
+  assert.doesNotMatch(html, /data-action="review-submit"/);
+});
+
+/* ---------- unlinked / status ---------- */
+
+test('Unlinked users can browse; posting, requesting, presence and reporting open the link modal', async () => {
+  const calls = [];
+  const svc = loadServicesWindow({
+    servicesStatus: async () => unlinkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [listingRaw()], total: 1, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: false, error: { code: 'not_linked', message: 'Link a Services identity first.' } }),
+    servicesMyListings: async () => ({ ok: false, error: { code: 'not_linked', message: 'Link a Services identity first.' } }),
+    servicesPrepareRequest: async (id) => {
+      calls.push(['prepare', id]);
+      return { ok: true, request: { id: 'req_1' }, whisper: '/w VaalQueen requests: x' };
+    },
+    servicesCreateListing: async () => {
+      calls.push(['create']);
+      return { ok: true, listing: myListingRaw() };
+    },
+    servicesSetPresence: async (payload) => {
+      calls.push(['presence', payload]);
+      return { ok: true, status: linkedStatus() };
+    }
+  });
+  await svc.loadStatus({ silent: true });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadBoard({ silent: true });
+  await svc.loadRequests({ silent: true });
+  await svc.loadMyListings({ silent: true });
+
+  assert.equal(svc.state.linked, false);
+  assert.equal(svc.state.online, true);
+  assert.equal(svc.state.requestsError, '');
+  assert.equal(svc.state.myError, '');
+  assert.equal(svc.state.requests.length, 0);
+  assert.equal(svc.state.listings.length, 1);
+  assert.match(svc.renderBoard(), /Arbiter carry/);
+  assert.match(svc.renderRequests(), /Link a Services identity to use the request desk/);
+  assert.match(svc.renderMyListings(), /Link a Services identity to post listings/);
+  assert.match(svc.renderApp(), /Browsing without a linked identity/);
+  assert.match(svc.renderApp(), /No identity linked/);
+
+  // Request → identity modal, no prepare call.
+  await svc.openRequestModal('lst_other');
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.equal(calls.length, 0);
+  svc.closeModal();
+
+  // Publish → identity modal, no create call.
+  svc.state.tab = 'post';
+  await svc.publishListing();
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.equal(calls.length, 0);
+  svc.closeModal();
+
+  // Presence → identity modal, no presence call.
+  await svc.setPresence('afk');
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.equal(calls.length, 0);
+  svc.closeModal();
+
+  // Report → identity modal, no report call.
+  svc.openReport('lst_other');
+  assert.equal(svc.state.modal.type, 'identity');
+  svc.closeModal();
+
+  // Identity modal is openable from the sidebar and shows the link form.
+  svc.openIdentityModal();
+  const html = svc.renderIdentityModal();
+  assert.match(html, /Link a Services identity/);
+  assert.match(html, /identity-displayName/);
+  assert.match(html, /identity-poeCharacter/);
+  assert.match(html, /identity-level/);
+  assert.match(html, /identity-contactDiscord/);
+  assert.match(html, /identity-contactIgn/);
+  assert.match(html, /identity-region/);
+  assert.match(html, /identity-showLevel/);
+  assert.match(html, /No PoE passwords or session cookies are sent/);
+  assert.match(html, /Services token on this PC/);
+  assert.doesNotMatch(html, /nxs_|Reveal|password field/i);
+});
+
+test('Board loading covers loading, empty, offline/error and retry states', async () => {
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] })
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.state.linked = true;
+  svc.state.online = true;
+  svc.state.statusLoaded = true;
+
+  // Initial loading state (before the first response).
+  svc.state.boardLoading = true;
+  assert.match(svc.renderBoard(), /Loading the board/);
+  svc.state.boardLoading = false;
+
+  await svc.loadBoard();
+  svc.state.boardLoaded = true;
+  assert.equal(svc.state.boardError, '');
+  assert.match(svc.renderBoard(), /No open listings yet/);
+  assert.match(svc.renderBoard(), /Post a service/);
+
+  // Server error with no listings → error state + retry banner.
+  svc.windowRef.nyxih.servicesBoard = async () => ({ ok: false, error: { code: 'offline', message: 'Could not reach the Services backend.' } });
+  await svc.loadBoard();
+  assert.match(svc.state.boardError, /Could not reach/);
+  const errorHtml = svc.renderBoard();
+  assert.match(errorHtml, /Could not load the board/);
+  assert.match(errorHtml, /data-action="retry"/);
+  assert.match(svc.renderBanners(), /role="alert"/);
+  assert.match(svc.renderBanners(), /Could not reach the Services backend/);
+  assert.match(svc.renderBanners(), /Retry/);
+
+  // Error with previously loaded listings → keep cards, show the error banner.
+  svc.windowRef.nyxih.servicesBoard = async () => ({ ok: true, listings: [listingRaw()], total: 1, fetchedAt: Date.now() });
+  await svc.loadBoard({ silent: true });
+  svc.windowRef.nyxih.servicesBoard = async () => ({ ok: false, error: { code: 'offline', message: 'Services is offline.' } });
+  await svc.loadBoard({ silent: true });
+  assert.equal(svc.state.listings.length, 1);
+  assert.match(svc.renderBoard(), /svc-card/);
+  assert.match(svc.renderBanners(), /Services is offline/);
+
+  // Offline status wins even when cached listings exist.
+  svc.applyStatusPayload(linkedStatus({ online: false, backend: { ok: false, baseUrl: '', error: 'DNS failed' } }));
+  const banners = svc.renderBanners();
+  assert.match(banners, /Services is offline/);
+  assert.match(banners, /DNS failed/);
+  assert.match(svc.renderApp(), /Services offline/);
+  assert.match(svc.renderApp(), /data-action="retry"/);
+});
+
+test('Initial render shows checking/loading states before the first bridge responses', () => {
+  const svc = loadServicesWindow({});
+  const html = svc.renderApp();
+  assert.match(html, /Loading the board/);
+  assert.match(html, /Checking Services/);
+  assert.doesNotMatch(html, /No identity linked/);
+  assert.doesNotMatch(html, /No open listings yet/);
+  assert.doesNotMatch(html, /Services offline/);
+  assert.equal(svc.renderRequests().includes('Checking Services'), true);
+  assert.equal(svc.renderMyListings().includes('Checking Services'), true);
+  // The board request button stays absent until live rows arrive.
+  assert.doesNotMatch(html, /data-action="request"/);
+});
+
+/* ---------- request modal ---------- */
+
+test('Request modal prepares, sends one request, shows copy fallback and cancels on close', async () => {
+  const calls = [];
+  let prepareResult = null;
+  let sendResult = null;
+  let actionResult = null;
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] }),
+    servicesBoard: async () => ({ ok: true, listings: [listingRaw()], total: 1, fetchedAt: Date.now() }),
+    servicesPrepareRequest: async (id) => {
+      calls.push(['prepare', id]);
+      return prepareResult;
+    },
+    servicesSendRequest: async (id) => {
+      calls.push(['send', id]);
+      return sendResult;
+    },
+    servicesRequestAction: async (payload) => {
+      calls.push(['action', payload]);
+      return actionResult || { ok: true, request: { id: payload.id, status: 'cancelled' }, notice: '' };
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadBoard({ silent: true });
+  await svc.loadRequests({ silent: true });
+
+  const prep = {
+    ok: true,
+    request: { id: 'req_new', code: 'NX-NEW12345', status: 'pending', summary: 'Boss carry — The Arbiter — 2 Divine' },
+    whisper: '/w VaalQueen requests: Boss carry — The Arbiter — 2 Divine',
+    sellerCharacter: 'VaalQueen',
+    buyerCharacter: 'MeChar'
+  };
+  prepareResult = prep;
+  await svc.openRequestModal('lst_other');
+  assert.deepEqual(plain(calls[0]), ['prepare', 'lst_other']);
+  assert.equal(svc.state.modal.type, 'request');
+  assert.equal(svc.state.modal.loading, false);
+  let modalHtml = svc.renderRequestModal();
+  assert.match(modalHtml, /Send request/);
+  assert.match(modalHtml, /Copy whisper/);
+  assert.match(modalHtml, /\/w VaalQueen requests: Boss carry — The Arbiter — 2 Divine/);
+  assert.match(modalHtml, /One click, one request/);
+  assert.match(modalHtml, /No retries and no auto-invite/);
+  assert.doesNotMatch(modalHtml, /Preview mode sends nothing/);
+  assert.match(modalHtml, /data-action="send-request"/);
+  assert.match(modalHtml, /data-action="copy-request-whisper"/);
+
+  // Successful direct send.
+  sendResult = { ok: true, gameAction: { attempted: true, ok: true, copied: false }, request: { id: 'req_new', status: 'pending' }, notice: '' };
+  await svc.sendPreparedRequest();
+  assert.deepEqual(plain(calls.filter(([name]) => name === 'send')), [['send', 'req_new']]);
+  assert.equal(svc.state.modal, null);
+  assert.equal(svc.state.tab, 'requests');
+  assert.equal(svc.state.notice.kind, 'ok');
+  assert.match(svc.state.notice.text, /Request sent/);
+  svc.flushTimers();
+
+  // Copy fallback: request exists, whisper copied, visible warning — not a failure.
+  prepareResult = { ...prep, request: { ...prep.request, id: 'req_copy', code: 'NX-COPY2222' } };
+  await svc.openRequestModal('lst_other');
+  sendResult = {
+    ok: true,
+    gameAction: { attempted: true, ok: false, copied: true, text: prep.whisper, reason: 'focus failed' },
+    notice: 'Copied to clipboard — paste in game.',
+    request: { id: 'req_copy', status: 'pending' }
+  };
+  await svc.sendPreparedRequest();
+  assert.equal(svc.state.modal, null);
+  assert.equal(svc.state.notice.kind, 'warn');
+  assert.match(svc.state.notice.text, /Copied to clipboard/);
+  assert.match(svc.renderBanners(), /Copied to clipboard/);
+  svc.flushTimers();
+
+  // Closing the modal without sending cancels the prepared request.
+  calls.length = 0;
+  prepareResult = { ...prep, request: { ...prep.request, id: 'req_cancel', code: 'NX-CANC3333' } };
+  await svc.openRequestModal('lst_other');
+  svc.closeModal();
+  await tick();
+  assert.equal(svc.state.modal, null);
+  const cancelCalls = calls.filter(([name, payload]) => name === 'action' && payload.action === 'cancel');
+  assert.equal(cancelCalls.length, 1);
+  assert.equal(cancelCalls[0][1].id, 'req_cancel');
+  svc.flushTimers();
+
+  // Prepare error → server message shown, no send available.
+  calls.length = 0;
+  prepareResult = { ok: false, error: { code: 'not_available', message: 'That seller is not available right now.' } };
+  await svc.openRequestModal('lst_other');
+  modalHtml = svc.renderRequestModal();
+  assert.match(modalHtml, /That seller is not available right now\./);
+  assert.match(modalHtml, /Try again/);
+  assert.doesNotMatch(modalHtml, /data-action="send-request"/);
+  svc.closeModal();
+
+  // Send error keeps the modal open and shows the server message.
+  calls.length = 0;
+  prepareResult = prep;
+  await svc.openRequestModal('lst_other');
+  sendResult = { ok: false, error: { code: 'invalid_state', message: 'This request has expired.' } };
+  await svc.sendPreparedRequest();
+  assert.equal(svc.state.modal?.type, 'request');
+  assert.match(svc.state.modal.error, /This request has expired/);
+  assert.match(svc.renderRequestModal(), /This request has expired/);
+  svc.closeModal();
+  await tick();
+  svc.flushTimers();
+});
+
+/* ---------- request actions ---------- */
+
+test('Seller Accept/Invite/Decline/Done and buyer Complete/Cancel/Review go through servicesRequestAction', async () => {
+  const calls = [];
+  let response = null;
+  let requestState = [sellerRequestRaw(), buyerRequestRaw()];
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: requestState }),
+    servicesMyListings: async () => ({ ok: true, listings: [myListingRaw()] }),
+    servicesRequestAction: async (payload) => {
+      calls.push(payload);
+      return response;
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadRequests({ silent: true });
+
+  // Seller accept — default send=true (one reply whisper), no extra payload keys.
+  response = {
+    ok: true,
+    request: sellerRequestRaw({
+      status: 'accepted',
+      actions: { canAccept: false, canDecline: true, canInvite: true, canMarkDone: true }
+    }),
+    replyWhisper: '/w Astra Nyxih #NX-AAAA2222 accepted — invite coming',
+    gameAction: { attempted: true, ok: true, copied: false },
+    notice: ''
+  };
+  requestState = [response.request, buyerRequestRaw()];
+  await svc.requestAction('req_s1', 'accept');
+  assert.equal(calls.at(-1).action, 'accept');
+  assert.equal(calls.at(-1).id, 'req_s1');
+  assert.equal('send' in calls.at(-1), false, 'accept leaves send at the bridge default (true)');
+  assert.equal(svc.state.notice.kind, 'ok');
+  assert.match(svc.state.notice.text, /Accepted — one reply whisper sent/);
+  let html = svc.renderRequests();
+  assert.match(html, /data-action="invite" data-request="req_s1"/);
+  assert.doesNotMatch(html, /data-action="invite" data-request="req_s1"[^>]*disabled/);
+  assert.match(html, /data-action="mark-done" data-request="req_s1"/);
+  svc.flushTimers();
+
+  // Seller invite with copy fallback → warning notice is visible, not a failure.
+  response = {
+    ok: true,
+    request: sellerRequestRaw({
+      status: 'invited',
+      actions: { canAccept: false, canDecline: true, canInvite: false, canMarkDone: true }
+    }),
+    inviteCommand: '/invite Astra',
+    gameAction: { attempted: true, ok: false, copied: true, text: '/invite Astra' },
+    notice: 'Copied to clipboard — paste in game.'
+  };
+  requestState = [response.request, buyerRequestRaw()];
+  await svc.requestAction('req_s1', 'invite');
+  assert.equal(calls.at(-1).action, 'invite');
+  assert.equal(svc.state.notice.kind, 'warn');
+  assert.match(svc.state.notice.text, /Copied to clipboard/);
+  assert.match(svc.renderBanners(), /Copied to clipboard/);
+  assert.match(svc.renderRequests(), /Invited/);
+  svc.flushTimers();
+
+  // Seller done + decline.
+  response = {
+    ok: true,
+    request: sellerRequestRaw({ status: 'invited', sellerDone: true, actions: { canMarkDone: false } }),
+    gameAction: null,
+    notice: ''
+  };
+  requestState = [response.request, buyerRequestRaw()];
+  await svc.requestAction('req_s1', 'done');
+  assert.equal(calls.at(-1).action, 'done');
+  assert.equal('send' in calls.at(-1), false);
+  assert.match(svc.state.notice.text, /Marked done/);
+  assert.match(svc.renderRequests(), /Done — waiting/);
+  svc.flushTimers();
+
+  // Decline send failure with no copy → warning explains Copy fallback.
+  response = {
+    ok: true,
+    request: sellerRequestRaw({ status: 'declined', actions: { canAccept: false, canDecline: false } }),
+    replyWhisper: '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.',
+    gameAction: { attempted: true, ok: false, copied: false, reason: 'focus failed' },
+    notice: ''
+  };
+  requestState = [response.request, buyerRequestRaw()];
+  await svc.requestAction('req_s1', 'decline');
+  assert.equal(calls.at(-1).action, 'decline');
+  assert.equal(svc.state.notice.kind, 'warn');
+  assert.match(svc.state.notice.text, /Copy as a fallback/);
+  svc.flushTimers();
+
+  // Server error → error notice with the server message, request reloaded.
+  response = { ok: false, error: { code: 'invalid_state', message: 'Cannot decline an invited request.' } };
+  requestState = [sellerRequestRaw({ status: 'invited' }), buyerRequestRaw()];
+  await svc.requestAction('req_s1', 'decline');
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /Cannot decline an invited request\./);
+  assert.match(svc.renderBanners(), /Cannot decline an invited request\./);
+  svc.flushTimers();
+
+  // Buyer complete + cancel.
+  response = {
+    ok: true,
+    request: buyerRequestRaw({ status: 'completed', actions: { canComplete: false, canCancel: false, canReview: true } }),
+    notice: ''
+  };
+  requestState = [response.request];
+  await svc.requestAction('req_b1', 'complete');
+  assert.equal(calls.at(-1).action, 'complete');
+  assert.match(svc.state.notice.text, /Service confirmed/);
+  requestState = [buyerRequestRaw()];
+  await svc.requestAction('req_b1', 'cancel');
+  assert.equal(calls.at(-1).action, 'cancel');
+  assert.match(svc.state.notice.text, /Request cancelled/);
+  svc.flushTimers();
+
+  // Buyer review → value/body passed through; server error shown.
+  requestState = [buyerRequestRaw({
+    id: 'req_review',
+    status: 'completed',
+    actions: { canReview: true, canEditReview: false }
+  })];
+  await svc.loadRequests({ silent: true });
+  svc.reviewDraftFor('req_review').value = 1;
+  svc.reviewDraftFor('req_review').body = '  Smooth run, fast invite.  ';
+  response = {
+    ok: true,
+    request: buyerRequestRaw({
+      id: 'req_review',
+      status: 'completed',
+      review: { id: 'rev_9', value: 1, body: 'Smooth run, fast invite.', removed: false },
+      actions: { canReview: false, canEditReview: true }
+    }),
+    notice: ''
+  };
+  requestState = [response.request];
+  await svc.submitReview('req_review');
+  assert.deepEqual(plain(calls.at(-1)), { id: 'req_review', action: 'review', value: 1, body: 'Smooth run, fast invite.' });
+  assert.match(svc.state.notice.text, /Review posted/);
+  assert.match(svc.renderRequests(), /Review posted/);
+  svc.flushTimers();
+
+  // Missing Good/Bad choice → inline error, no IPC call.
+  calls.length = 0;
+  requestState = [buyerRequestRaw({ id: 'req_review2', status: 'completed', actions: { canReview: true } })];
+  await svc.loadRequests({ silent: true });
+  await svc.submitReview('req_review2');
+  assert.equal(calls.length, 0);
+  assert.match(svc.state.reviewErrors.req_review2, /Choose Good or Bad/);
+  assert.match(svc.renderRequests(), /Choose Good or Bad first\./);
+  svc.flushTimers();
+});
+
+/* ---------- incoming state / popup wiring ---------- */
+
+test('Main-owned incoming state and actions update the desk; no active popup shows a clear message', async () => {
+  const popupCalls = [];
+  let popupState = null;
+  let popupOpenResult = { ok: true };
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [myListingRaw()] }),
+    incomingRequestState: async () => popupState,
+    openIncomingRequest: async (payload) => {
+      popupCalls.push(payload);
+      return popupOpenResult;
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadRequests({ silent: true });
+  await svc.loadMyListings({ silent: true });
+
+  // No incoming request: desk shows empty state, inbox button shows no badge.
+  svc.applyIncomingStateFromMain(null);
+  assert.equal(svc.state.incomingState, null);
+  assert.equal(svc.activeIncomingCount(), 0);
+  assert.match(svc.renderRequests(), /No incoming requests yet/);
+  assert.doesNotMatch(svc.renderApp(), /services-tab-badge/);
+
+  // Live incoming state from main (old desk shape + actions + listing title).
+  const live = {
+    id: 'req_live',
+    code: 'NX-LIVE9999',
+    buyerAccount: 'AstraVale',
+    buyerCharacter: 'Astra',
+    buyerClass: 'Deadeye',
+    buyerLevel: 88,
+    listingId: 'lst_own',
+    listingTitle: 'T16 Waystone carry — 5 runs',
+    displayPrice: '30 Chaos',
+    summary: 'Map carry — T16 Waystones — 30 Chaos',
+    priceAmount: 30,
+    priceCurrency: 'chaos',
+    game: 'poe2',
+    status: 'pending',
+    sellerDone: false,
+    message: '',
+    declineMessage: '',
+    createdAtLabel: 'just now',
+    actions: { canAccept: true, canDecline: true, canInvite: false, canMarkDone: false }
+  };
+  svc.applyIncomingStateFromMain(live);
+  assert.equal(svc.state.incomingState.status, 'pending');
+  assert.equal(svc.activeIncomingCount(), 1);
+  assert.match(svc.renderApp(), /services-tab-badge/);
+  const html = svc.renderRequests();
+  assert.match(html, /NX-LIVE9999/);
+  assert.match(html, /AstraVale/);
+  assert.match(html, /T16 Waystone carry — 5 runs/);
+  assert.match(html, /data-action="accept" data-request="req_live"/);
+
+  // Popup action from main: status + copy-fallback notice sync back to the desk.
+  svc.applyIncomingActionFromMain({
+    action: 'invite',
+    state: { ...live, status: 'invited', actions: { canAccept: false, canDecline: true, canInvite: false, canMarkDone: true } },
+    gameAction: { attempted: true, ok: false, copied: true, text: '/invite Astra' },
+    notice: 'Copied to clipboard — paste in game.'
+  });
+  assert.equal(svc.state.incomingState.status, 'invited');
+  assert.equal(svc.state.notice.kind, 'warn');
+  assert.match(svc.state.notice.text, /Copied to clipboard/);
+  assert.match(svc.renderBanners(), /Copied to clipboard/);
+  assert.match(svc.renderRequests(), /Mark done/);
+  svc.flushTimers();
+  await tick();
+
+  // Popup action error from main is visible and does not pretend success.
+  svc.applyIncomingActionFromMain({
+    action: 'invite',
+    error: { code: 'invalid_state', message: 'Accept the request before inviting the buyer.' }
+  });
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /Accept the request before inviting/);
+  svc.flushTimers();
+
+  // Popup shortcut with no live request: small message, no popup call.
+  popupState = null;
+  svc.state.incomingState = null;
+  popupCalls.length = 0;
+  await svc.openIncomingModal();
+  assert.equal(popupCalls.length, 0);
+  assert.equal(svc.state.notice.kind, 'info');
+  assert.match(svc.state.notice.text, /No active incoming request right now/);
+
+  // Live popup: opens the real popup without any reset payload.
+  popupState = { buyerCharacter: 'Astra', listingTitle: 'T16 Waystone carry — 5 runs', displayPrice: '30 Chaos', status: 'pending' };
+  popupOpenResult = { ok: true, opened: true };
+  await svc.openIncomingModal();
+  assert.deepEqual(plain(popupCalls), [{}]);
+  assert.equal('reset' in popupCalls[0], false);
+  assert.notEqual(svc.state.notice?.text, 'No active incoming request right now.');
+
+  // Main says there is nothing live after all.
+  popupOpenResult = { ok: false, reason: 'none' };
+  popupState = { buyerCharacter: 'Astra' };
+  await svc.openIncomingModal();
+  assert.equal(svc.state.notice.kind, 'warn');
+  assert.match(svc.state.notice.text, /No active incoming request right now/);
+
+  // Accepted/invited requests are handled by the desk, not the popup.
+  popupState = null;
+  svc.applyIncomingStateFromMain({ ...live, status: 'accepted', actions: { canAccept: false, canInvite: true, canMarkDone: true } });
+  popupCalls.length = 0;
+  await svc.openIncomingModal();
+  assert.equal(popupCalls.length, 0);
+  assert.equal(svc.state.tab, 'requests');
+});
+
+test('AFK, area and status log events refresh live state without local demo mutations', async () => {
+  const calls = [];
+  let spots = 2;
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => {
+      calls.push(['myListings', spots]);
+      return { ok: true, listings: [myListingRaw({ details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots } })] };
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadMyListings({ silent: true });
+  assert.equal(svc.state.myListings[0].details.spots, 2);
+
+  // Status event → log row updates.
+  svc.handleLogEvent({ type: 'status', status: { watching: true, path: 'C:/games/Client.txt', error: null, afk: false } });
+  assert.match(svc.renderApp(), /Client\.txt connected/);
+
+  // Auto-AFK is owned by main: the renderer only refreshes status, never flips presence itself.
+  svc.handleStatusEvent(linkedStatus({
+    presence: { mode: 'available', inGame: true, afk: true, accepting: false, character: 'MeChar', className: 'Stormweaver', level: 92, fresh: true }
+  }));
+  assert.equal(svc.ownEffectivePresence(), 'afk');
+  assert.match(svc.renderApp(), /AFK · auto/);
+  assert.match(svc.renderApp(), /Auto: AFK from game/);
+
+  // Area join: main changes spots; the renderer must not mutate the listing locally,
+  // then picks up the refreshed listing when the bridge reports it.
+  svc.handleLogEvent({ type: 'area', action: 'join', player: 'Astra' });
+  assert.equal(svc.state.myListings[0].details.spots, 2, 'renderer must not guess open spots locally');
+  spots = 1;
+  svc.flushTimers();
+  await tick();
+  await tick();
+  assert.equal(svc.state.myListings[0].details.spots, 1);
+  assert.ok(calls.filter(([name]) => name === 'myListings').length >= 2);
+  assert.equal(svc.state.status.presence.mode, 'available', 'refreshed status comes from main, not local guessing');
+});
+
+/* ---------- identity modal ---------- */
+
+test('Identity modal links, updates, unlinks and deletes Services data through IPC with confirmations', async () => {
+  const calls = [];
+  let linked = false;
+  const statusFor = (value) => (value ? linkedStatus() : unlinkedStatus());
+  const svc = loadServicesWindow({
+    servicesStatus: async () => statusFor(linked),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => (linked ? { ok: true, requests: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
+    servicesMyListings: async () => (linked ? { ok: true, listings: [] } : { ok: false, error: { code: 'not_linked', message: 'Link first.' } }),
+    servicesLink: async (payload) => {
+      calls.push(['link', payload]);
+      linked = true;
+      return { ok: true, status: linkedStatus() };
+    },
+    servicesUpdateProfile: async (payload) => {
+      calls.push(['update', payload]);
+      return { ok: true, status: linkedStatus({ user: { ...linkedStatus().user, displayName: payload.displayName } }) };
+    },
+    servicesUnlink: async (payload) => {
+      calls.push(['unlink', payload]);
+      linked = false;
+      return { ok: true, status: unlinkedStatus() };
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  await svc.loadStatus({ silent: true });
+
+  // Link: client validation catches a too-short display name before IPC.
+  svc.openIdentityModal();
+  svc.state.identity.fields.displayName = 'x';
+  await svc.submitIdentity();
+  assert.match(svc.state.identity.error, /2–32 characters/);
+  assert.equal(calls.length, 0);
+
+  svc.state.identity.fields = {
+    displayName: 'MeChar',
+    poeCharacter: 'MeChar',
+    level: '92',
+    contactIgn: 'MeChar',
+    contactDiscord: 'me#1234',
+    region: 'EU',
+    showLevel: true
+  };
+  await svc.submitIdentity();
+  const linkPayload = calls.find(([name]) => name === 'link')[1];
+  assert.deepEqual(Object.keys(linkPayload).sort(), ['contactDiscord', 'contactIgn', 'displayName', 'level', 'poeCharacter', 'region', 'showLevel']);
+  assert.equal(linkPayload.level, 92);
+  assert.equal('poeAccount' in linkPayload, false, 'PoE account name is added by main from the local trade session');
+  assert.equal('token' in linkPayload, false);
+  assert.equal(svc.state.linked, true);
+  assert.equal(svc.state.modal, null);
+  assert.equal(svc.state.notice.kind, 'ok');
+  assert.match(svc.renderApp(), /MeChar/);
+  assert.match(svc.renderApp(), /Linked via Nyxih login/);
+
+  // Update: linked panel shows real account/source and edit controls.
+  svc.openIdentityModal();
+  let html = svc.renderIdentityModal();
+  assert.match(html, /MeAcc/);
+  assert.match(html, /Nyxih login/);
+  assert.match(html, /DPAPI/);
+  assert.match(html, /Save changes/);
+  assert.match(html, /Unlink this PC/);
+  assert.match(html, /Delete Services data/);
+  svc.state.identity.fields.displayName = 'MeRenamed';
+  svc.state.identity.fields.contactDiscord = '';
+  svc.state.identity.fields.showLevel = false;
+  await svc.submitIdentity();
+  assert.deepEqual(plain(calls.at(-1)), ['update', {
+    displayName: 'MeRenamed',
+    poeCharacter: 'MeChar',
+    contactDiscord: '',
+    contactIgn: 'MeChar',
+    region: 'EU',
+    showLevel: false,
+    level: 92
+  }]);
+  assert.match(svc.state.notice.text, /Identity updated/);
+
+  // Unlink requires a confirmation click; nothing is sent before it.
+  svc.openIdentityModal();
+  const unlinkButton = { dataset: { action: 'identity-unlink' } };
+  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? unlinkButton : null) } });
+  assert.equal(svc.state.identity.confirm, 'unlink');
+  html = svc.renderIdentityModal();
+  assert.match(html, /Unlink this PC\?/);
+  assert.match(html, /Confirm unlink/);
+  assert.equal(calls.some(([name]) => name === 'unlink'), false);
+
+  // A failed unlink keeps the confirmation (and its error) visible.
+  const goodUnlink = svc.windowRef.nyxih.servicesUnlink;
+  svc.windowRef.nyxih.servicesUnlink = async () => ({ ok: false, error: { code: 'offline', message: 'Could not reach the Services backend.' } });
+  await svc.executeUnlink();
+  assert.equal(svc.state.linked, true);
+  assert.equal(svc.state.identity.confirm, 'unlink');
+  assert.match(svc.state.identity.error, /Could not reach the Services backend/);
+  assert.match(svc.renderIdentityModal(), /Could not reach the Services backend/);
+  assert.match(svc.renderIdentityModal(), /Confirm unlink/);
+  svc.windowRef.nyxih.servicesUnlink = goodUnlink;
+
+  await svc.executeUnlink();
+  assert.deepEqual(plain(calls.find(([name]) => name === 'unlink')), ['unlink', {}]);
+  assert.equal(svc.state.linked, false);
+  assert.equal(svc.state.modal, null);
+  assert.match(svc.state.notice.text, /Unlinked from this PC/);
+
+  // Delete requires its own confirmation and calls deleteRemote.
+  svc.openIdentityModal();
+  linked = true;
+  svc.applyStatusPayload(linkedStatus());
+  svc.openIdentityModal();
+  const deleteButton = { dataset: { action: 'identity-delete' } };
+  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? deleteButton : null) } });
+  assert.equal(svc.state.identity.confirm, 'delete');
+  html = svc.renderIdentityModal();
+  assert.match(html, /Delete Services data\?/);
+  assert.match(html, /cannot be undone/);
+  assert.equal(calls.filter(([name]) => name === 'unlink').length, 1);
+  await svc.executeDelete();
+  const deleteCall = calls.filter(([name]) => name === 'unlink').at(-1);
+  assert.deepEqual(plain(deleteCall), ['unlink', { deleteRemote: true }]);
+  assert.equal(svc.state.linked, false);
+  assert.match(svc.state.notice.text, /Services data deleted/);
+
+  // Server error on link stays in the modal and does not pretend success.
+  svc.applyStatusPayload(unlinkedStatus());
+  svc.windowRef.nyxih.servicesLink = async () => ({ ok: false, error: { code: 'invalid_request', message: 'displayName has invalid characters', field: 'displayName' } });
+  svc.openIdentityModal();
+  svc.state.identity.fields.displayName = 'MeChar';
+  await svc.submitIdentity();
+  assert.equal(svc.state.linked, false);
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.match(svc.state.identity.error, /displayName has invalid characters/);
+  assert.match(svc.renderIdentityModal(), /displayName has invalid characters/);
+});
+
+/* ---------- posting ---------- */
+
+test('Publishing maps the draft to the backend listing payload and shows server errors', async () => {
+  const calls = [];
+  let createResult = null;
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] }),
+    servicesCreateListing: async (payload) => {
+      calls.push(['create', payload]);
+      return createResult;
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  svc.state.tab = 'post';
+
+  // Client validation: required title.
+  await svc.publishListing();
+  assert.equal(svc.state.postError, 'Give the listing a title.');
+  assert.equal(calls.length, 0);
+  assert.match(svc.renderPost(), /Give the listing a title\./);
+
+  // Server error is shown and the draft is kept.
+  Object.assign(svc.state.postDraft, {
+    title: 'The Arbiter — loot yours',
+    description: 'Fast duo carry; you keep the loot.',
+    target: 'The Arbiter',
+    priceAmount: '2',
+    priceCurrency: 'divine',
+    spots: '2'
+  });
+  createResult = { ok: false, error: { code: 'listing_limit', message: 'You can have at most 5 active listings.' } };
+  await svc.publishListing();
+  assert.equal(svc.state.postError, 'You can have at most 5 active listings.');
+  assert.equal(svc.state.postDraft.title, 'The Arbiter — loot yours');
+  assert.match(svc.renderPost(), /at most 5 active listings/);
+  assert.equal(calls.length, 1);
+
+  // Successful publish sends exactly the validateListingInput payload, resets and lands on My listings.
+  createResult = { ok: true, listing: myListingRaw() };
+  await svc.publishListing();
+  const payload = calls.at(-1)[1];
+  assert.deepEqual(Object.keys(payload).sort(), ['category', 'description', 'details', 'game', 'league', 'priceAmount', 'priceCurrency', 'region', 'subtype', 'title']);
+  assert.equal(payload.game, 'poe2');
+  assert.equal(payload.league, 'Conquerors of Wraeclast');
+  assert.equal(payload.category, 'carries');
+  assert.equal(payload.subtype, 'boss');
+  assert.equal(payload.priceAmount, 2);
+  assert.equal(payload.priceCurrency, 'divine');
+  assert.equal(payload.region, 'EU');
+  assert.deepEqual(plain(payload.details), { target: 'The Arbiter', lootRule: 'your_loot', spots: 2 });
+  assert.equal('contactIgn' in payload, false, 'contact comes from the linked identity');
+  assert.equal(svc.state.postDraft.title, '');
+  assert.equal(svc.state.tab, 'my');
+  assert.equal(svc.state.postError, '');
+  assert.match(svc.state.notice.text, /Listing published/);
+
+  // Bulk payload: only backend-allowed details keys, min ≤ quantity validation.
+  svc.state.tab = 'post';
+  Object.assign(svc.state.postDraft, { category: 'bulk', subtype: 'bulk', title: 'Exalted Orbs in bulk', description: 'In-game trade only.', bulkType: 'currency', quantity: '100', unit: 'Exalted Orb', minQuantity: '150', preview: 'Fast trade', priceAmount: '0', priceCurrency: 'free' });
+  await svc.publishListing();
+  assert.match(svc.state.postError, /Minimum per trade cannot be higher than the quantity/);
+  svc.state.postDraft.minQuantity = '10';
+  calls.length = 0;
+  createResult = { ok: true, listing: myListingRaw() };
+  await svc.publishListing();
+  const bulkPayload = calls.at(-1)[1];
+  assert.deepEqual(plain(bulkPayload.details), { bulkType: 'currency', quantity: 100, unit: 'Exalted Orb', minQuantity: 10, preview: 'Fast trade' });
+  assert.equal(bulkPayload.priceCurrency, 'free');
+  assert.equal(bulkPayload.priceAmount, 0);
+
+  // Bestiary posts under the backend "beasts" bulk type with the beast unit.
+  svc.state.tab = 'post';
+  Object.assign(svc.state.postDraft, { category: 'bulk', subtype: 'bulk', title: 'Bestiary bulk', description: 'Beasts in bulk.', bulkType: 'beasts', quantity: '5', unit: 'Black Mórrigan', minQuantity: '', preview: '', priceAmount: '1', priceCurrency: 'divine', game: 'poe1', league: 'Standard' });
+  assert.match(svc.renderPost(), /Bestiary bulk/);
+  calls.length = 0;
+  createResult = { ok: true, listing: myListingRaw() };
+  await svc.publishListing();
+  assert.deepEqual(plain(calls.at(-1)[1].details), { bulkType: 'beasts', quantity: 5, unit: 'Black Mórrigan' });
+  assert.equal(calls.at(-1)[1].game, 'poe1');
+
+  // Carries validation: spots must be 1–6; boss/trial require a loot rule; target required.
+  svc.state.tab = 'post';
+  Object.assign(svc.state.postDraft, { category: 'carries', subtype: 'boss', title: 'Boss run', description: 'Desc', target: '', spots: '2', lootRule: 'your_loot' });
+  await svc.publishListing();
+  assert.match(svc.state.postError, /Choose a boss from the list/);
+  svc.state.postDraft.target = 'The Arbiter';
+  svc.state.postDraft.spots = '9';
+  await svc.publishListing();
+  assert.match(svc.state.postError, /between 1 and 6 open spots/);
+  svc.state.postDraft.spots = '2';
+  svc.state.postDraft.lootRule = 'nonsense';
+  await svc.publishListing();
+  assert.match(svc.state.postError, /Choose a loot rule/);
+
+  // Unlinked publish opens the identity modal instead of calling IPC.
+  svc.applyStatusPayload(unlinkedStatus());
+  calls.length = 0;
+  svc.state.postDraft.target = 'The Arbiter';
+  svc.state.postDraft.lootRule = 'your_loot';
+  svc.state.postDraft.spots = '2';
+  await svc.publishListing();
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.equal(calls.length, 0);
+});
+
+/* ---------- my listings ---------- */
+
+test('My listings pause/resume, bump, spots and delete go through IPC with server errors shown', async () => {
+  const calls = [];
+  let myListings = [myListingRaw()];
+  let bumpResult = { ok: false, error: { code: 'bump_cooldown', message: 'You can bump a listing once per hour.' } };
+  let pauseResult = null;
+  let spotsResult = null;
+  let deleteResult = { ok: true };
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [], total: 0, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: myListings }),
+    servicesBumpListing: async (id) => {
+      calls.push(['bump', id]);
+      return bumpResult;
+    },
+    servicesPauseListing: async (id, paused) => {
+      calls.push(['pause', id, paused]);
+      return pauseResult;
+    },
+    servicesSetListingSpots: async (id, spots) => {
+      calls.push(['spots', id, spots]);
+      return spotsResult;
+    },
+    servicesDeleteListing: async (id) => {
+      calls.push(['delete', id]);
+      return deleteResult;
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadMyListings({ silent: true });
+
+  let html = svc.renderMyListings();
+  assert.match(html, /T16 Waystone carry — 5 runs/);
+  assert.match(html, /Open/);
+  assert.match(html, /2 open spots/);
+  assert.match(html, /data-action="edit-spots" data-listing="lst_own"/);
+  assert.match(html, /data-action="bump-listing"/);
+  assert.match(html, /data-action="pause-listing"/);
+  assert.match(html, /data-action="delete-listing"/);
+  assert.match(html, /data-action="bump-listing"[^>]*>Bump/);
+  assert.match(html, />Pause</);
+  assert.match(html, /server-enforced/);
+
+  // Bump cooldown error from the server is shown.
+  await svc.bumpListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['bump', 'lst_own']);
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /once per hour/);
+  assert.match(svc.renderBanners(), /once per hour/);
+  svc.flushTimers();
+
+  // Pause → IPC(id, true), list refreshes to Paused with Resume.
+  pauseResult = { ok: true, listing: { ...myListingRaw(), status: 'paused' } };
+  myListings = [myListingRaw({ status: 'paused' })];
+  await svc.togglePauseListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['pause', 'lst_own', true]);
+  assert.match(svc.state.notice.text, /Listing paused/);
+  html = svc.renderMyListings();
+  assert.match(html, /Paused/);
+  assert.match(html, /Resume/);
+  svc.flushTimers();
+
+  // Resume → IPC(id, false).
+  pauseResult = { ok: true, listing: myListingRaw() };
+  myListings = [myListingRaw()];
+  await svc.togglePauseListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['pause', 'lst_own', false]);
+  assert.match(svc.state.notice.text, /Listing resumed/);
+  svc.flushTimers();
+
+  // Pause error from the server stays visible.
+  pauseResult = { ok: false, error: { code: 'listing_not_open', message: 'Listing is not open.' } };
+  await svc.togglePauseListing('lst_own');
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /Listing is not open/);
+  svc.flushTimers();
+
+  // Edit spots: modal uses backend timestamp state and calls servicesSetListingSpots.
+  svc.openSpotsModal('lst_own');
+  html = svc.renderSpotsModal();
+  assert.match(html, /id="spots-value"/);
+  assert.match(html, /Open-spot sync|Auto-sync/);
+  assert.doesNotMatch(html, /Preview join|Preview leave/);
+  assert.match(html, /data-action="save-spots"/);
+  svc.state.spotsDraft.value = '4';
+  spotsResult = { ok: false, error: { code: 'invalid_request', message: 'details.spots must be an integer from 0 to 6' } };
+  await svc.saveSpots();
+  assert.deepEqual(plain(calls.at(-1)), ['spots', 'lst_own', 4]);
+  assert.match(svc.state.spotsError, /integer from 0 to 6/);
+  assert.match(svc.renderSpotsModal(), /integer from 0 to 6/);
+  spotsResult = { ok: true, listing: myListingRaw({ details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 4 } }) };
+  myListings = [myListingRaw({ details: { target: 'T16 Waystones (5 runs)', lootRule: 'not_applicable', spots: 4 } })];
+  await svc.saveSpots();
+  assert.equal(svc.state.modal, null);
+  assert.match(svc.state.notice.text, /Open spots updated to 4/);
+  assert.equal(svc.state.myListings[0].details.spots, 4);
+  svc.flushTimers();
+
+  // Delete needs an inline confirmation, then calls servicesDeleteListing.
+  svc.state.deleteConfirm = '';
+  const deleteClick = { dataset: { action: 'delete-listing', listing: 'lst_own' } };
+  await svc.handleClick({ target: { closest: (selector) => (selector === '[data-action]' ? deleteClick : null) } });
+  assert.equal(svc.state.deleteConfirm, 'lst_own');
+  assert.match(svc.renderMyListings(), /Delete “T16 Waystone carry — 5 runs”\?/);
+  assert.equal(calls.some(([name]) => name === 'delete'), false);
+  myListings = [];
+  await svc.deleteListing('lst_own');
+  assert.deepEqual(plain(calls.at(-1)), ['delete', 'lst_own']);
+  assert.equal(svc.state.myListings.length, 0);
+  assert.match(svc.state.notice.text, /Listing deleted/);
+  svc.flushTimers();
+
+  // Delete error from the server is shown.
+  myListings = [myListingRaw()];
+  await svc.loadMyListings({ silent: true });
+  deleteResult = { ok: false, error: { code: 'not_found', message: 'Listing not found.' } };
+  await svc.deleteListing('lst_own');
+  assert.equal(svc.state.notice.kind, 'error');
+  assert.match(svc.state.notice.text, /Listing not found/);
+  svc.flushTimers();
+
+  // Expired listings are not bumpable/pausable and say so.
+  myListings = [myListingRaw({ status: 'expired', expiresAt: nowSec() - 60 })];
+  await svc.loadMyListings({ silent: true });
+  html = svc.renderMyListings();
+  assert.match(html, /Expired/);
+  assert.match(html, /has expired and is no longer on the board/);
+  assert.doesNotMatch(html, /data-action="bump-listing"/);
+  assert.doesNotMatch(html, /data-action="pause-listing"/);
+  assert.match(html, /data-action="delete-listing"/);
+});
+
+/* ---------- reviews / report ---------- */
+
+test('Reviews modal fetches live reviews; reports submit through IPC with server errors shown', async () => {
+  const calls = [];
+  let reportResult = { ok: true };
+  let reviewsResult = null;
+  const svc = loadServicesWindow({
+    servicesStatus: async () => linkedStatus(),
+    servicesBoard: async () => ({ ok: true, listings: [listingRaw()], total: 1, fetchedAt: Date.now() }),
+    servicesRequests: async () => ({ ok: true, requests: [] }),
+    servicesMyListings: async () => ({ ok: true, listings: [] }),
+    servicesReviews: async (sellerId) => {
+      calls.push(['reviews', sellerId]);
+      return reviewsResult;
+    },
+    servicesReport: async (payload) => {
+      calls.push(['report', payload]);
+      return reportResult;
+    }
+  });
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.applyStatusPayload(linkedStatus());
+  await svc.loadBoard({ silent: true });
+
+  // Reviews modal: loading, live data, empty/error states.
+  reviewsResult = {
+    ok: true,
+    seller: { id: 'usr_other', displayName: 'VaalBossRuns' },
+    summary: { positive: 2, negative: 0, completedRequests: 3 },
+    reviews: [
+      { id: 'rev_1', value: 1, body: 'Clean Arbiter kill.', createdAt: nowSec() - 3600, buyerCharacter: 'Astra' },
+      { id: 'rev_2', value: -1, body: '', createdAt: nowSec() - 86400, buyerCharacter: 'Tane' }
+    ]
+  };
+  svc.openReviews('usr_other');
+  assert.deepEqual(plain(calls.at(-1)), ['reviews', 'usr_other']);
+  assert.match(svc.renderReviewsModal(), /Loading reviews/);
+  await tick();
+  let html = svc.renderReviewsModal();
+  assert.match(html, /VaalBossRuns/);
+  assert.match(html, /2 good · 0 bad · 3 completed Nyxih requests/);
+  assert.match(html, /Clean Arbiter kill\./);
+  assert.match(html, /No written review\./);
+  assert.match(html, /Tane/);
+  svc.closeModal();
+
+  reviewsResult = { ok: false, error: { code: 'not_found', message: 'Seller not found.' } };
+  svc.openReviews('usr_missing');
+  await tick();
+  assert.match(svc.renderReviewsModal(), /Seller not found\./);
+  assert.match(svc.renderReviewsModal(), /data-action="retry-reviews"/);
+  svc.closeModal();
+
+  // Report modal: submit maps to servicesReport, success closes and confirms.
+  svc.openReport('lst_other');
+  assert.equal(svc.state.modal.type, 'report');
+  html = svc.renderReportModal();
+  assert.match(html, /Report listing/);
+  assert.match(html, /data-action="submit-report"/);
+  assert.doesNotMatch(html, /Preview mode only shows the flow/);
+  svc.state.report.reason = 'fake_listing';
+  svc.state.report.note = 'Looks like a duplicate posting.';
+  await svc.submitReport();
+  assert.deepEqual(plain(calls.at(-1)), ['report', { targetType: 'listing', targetId: 'lst_other', reason: 'fake_listing', note: 'Looks like a duplicate posting.' }]);
+  assert.equal(svc.state.modal, null);
+  assert.match(svc.state.notice.text, /Report submitted to moderation/);
+  svc.flushTimers();
+
+  // Server error stays in the report modal.
+  reportResult = { ok: false, error: { code: 'rate_limited', message: 'Too many reports — try again later.' } };
+  svc.openReport('lst_other');
+  svc.state.report.note = 'again';
+  await svc.submitReport();
+  assert.equal(svc.state.modal.type, 'report');
+  assert.match(svc.state.report.error, /Too many reports/);
+  assert.match(svc.renderReportModal(), /Too many reports/);
+  svc.closeModal();
+
+  // Unlinked report opens the identity modal.
+  svc.applyStatusPayload(unlinkedStatus());
+  calls.length = 0;
+  svc.openReport('lst_other');
+  assert.equal(svc.state.modal.type, 'identity');
+  assert.equal(calls.length, 0);
+});
+
+/* ---------- incoming popup renderer ---------- */
+
+test('Incoming popup stays a standalone bottom-centre live popup: no Services modal, no demo/reset path, copy fallback notice', async () => {
+  class FakeNode {
+    constructor(tag) {
+      this.tag = tag;
+      this.className = '';
+      this.textContent = '';
+      this.dataset = {};
+      this.attrs = {};
+      this.children = [];
+      this.disabled = false;
+      this.src = '';
+    }
+    append(...nodes) {
+      for (const node of nodes) this.children.push(node);
+    }
+    replaceChildren(...nodes) {
+      this.children = [...nodes];
+    }
+    setAttribute(key, value) {
+      this.attrs[key] = String(value);
+    }
+    querySelectorAll(selector) {
+      const out = [];
+      const walk = (node) => {
+        for (const child of node.children || []) {
+          if (child.tag === selector) out.push(child);
+          walk(child);
+        }
+      };
+      walk(this);
+      return out;
+    }
+    closest(selector) {
+      if (selector === '[data-action]' && this.dataset.action) return this;
+      return null;
+    }
   }
-  assert.equal(fs.existsSync(new URL('../src/renderer/assets/beast.svg', import.meta.url)), true);
-  assert.equal(bulkBeasts.BEAST_ICON, './assets/beast.svg', 'relative renderer path matches the asset');
-  const html = read('src/renderer/services.html');
-  assert.match(html, /img-src[^;]*'self'/, 'CSP already permits same-origin asset images');
+  const flatten = (node) => [node.textContent || '', ...(node.children || []).map(flatten)].join(' ').replace(/\s+/g, ' ').trim();
+  const root = new FakeNode('div');
+  root.id = 'incoming-root';
+  const listeners = {};
+  const documentStub = {
+    createElement: (tag) => new FakeNode(tag),
+    getElementById: (id) => (id === 'incoming-root' ? root : null),
+    addEventListener: (type, fn) => {
+      (listeners[type] = listeners[type] || []).push(fn);
+    }
+  };
+  const actionCalls = [];
+  let actionResult = null;
+  let dataListener = null;
+  let liveState = null;
+  const windowRef = {
+    nyxih: {
+      onIncomingRequest: (cb) => {
+        dataListener = cb;
+      },
+      incomingRequestState: async () => liveState,
+      incomingRequestAction: async (payload) => {
+        actionCalls.push(payload);
+        return actionResult;
+      }
+    }
+  };
+  const sandbox = { console, window: windowRef, document: documentStub };
+  vm.createContext(sandbox);
+  vm.runInContext(read('src/renderer/js/incoming-request.js'), sandbox, { filename: 'incoming-request.js' });
+  await tick();
+
+  // No live request → small empty state, no fake sample.
+  assert.match(flatten(root), /No active request/);
+  assert.equal(root.querySelectorAll('button').some((button) => button.dataset.action === 'invite'), false);
+
+  // Live popup data from main.
+  dataListener({ buyerCharacter: 'Astra', listingTitle: 'T16 Waystone carry — 5 runs', displayPrice: '30 Chaos', status: 'pending', code: 'NX-LIVE9999' });
+  let text = flatten(root);
+  assert.match(text, /New request/);
+  assert.match(text, /@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"/);
+  const rule = root.children[0].children.find((node) => node.tag === 'img');
+  assert.equal(rule.className, 'brand-rule incoming-rule');
+  assert.equal(rule.src, './assets/div.png');
+  let buttons = root.querySelectorAll('button');
+  const invite = buttons.find((button) => button.dataset.action === 'invite');
+  const decline = buttons.find((button) => button.dataset.action === 'decline');
+  assert.ok(invite && decline);
+  assert.equal(invite.textContent, 'Invite');
+  assert.equal(decline.textContent, 'Decline');
+
+  // Invite with copy fallback → visible notice, buttons disabled, one IPC call.
+  actionResult = {
+    ok: true,
+    action: 'invite',
+    gameAction: { attempted: true, ok: false, copied: true, text: '/invite Astra' },
+    notice: 'Copied to clipboard — paste in game.'
+  };
+  await listeners.click[0]({ target: invite });
+  await tick();
+  assert.deepEqual(plain(actionCalls), [{ action: 'invite' }]);
+  text = flatten(root);
+  assert.match(text, /Copied to clipboard — paste in game\./);
+  buttons = root.querySelectorAll('button');
+  const inviteAfter = buttons.find((button) => button.dataset.action === 'invite');
+  assert.equal(inviteAfter.disabled, true);
+  const closeAfter = buttons.find((button) => button.dataset.action === 'close');
+  assert.equal(closeAfter.disabled, false, 'close stays available while the fallback notice is shown');
+
+  // Server error → message shown, buttons re-enabled, popup stays open.
+  dataListener({ buyerCharacter: 'Astra', listingTitle: 'T16 Waystone carry — 5 runs', displayPrice: '30 Chaos', status: 'pending' });
+  actionResult = { ok: false, error: { code: 'invalid_state', message: 'Accept the request before inviting the buyer.' } };
+  buttons = root.querySelectorAll('button');
+  const decline2 = buttons.find((button) => button.dataset.action === 'decline');
+  await listeners.click[0]({ target: decline2 });
+  await tick();
+  assert.deepEqual(plain(actionCalls.at(-1)), { action: 'decline' });
+  text = flatten(root);
+  assert.match(text, /Accept the request before inviting the buyer\./);
+  buttons = root.querySelectorAll('button');
+  assert.equal(buttons.find((button) => button.dataset.action === 'decline').disabled, false);
+  assert.equal(buttons.find((button) => button.dataset.action === 'invite').disabled, false);
+
+  // Closing sends the close action; null data → empty state again.
+  actionResult = { ok: true, action: 'close' };
+  await listeners.click[0]({ target: buttons.find((button) => button.dataset.action === 'close') });
+  await tick();
+  assert.deepEqual(plain(actionCalls.at(-1)), { action: 'close' });
+  assert.match(flatten(root), /No active request/);
+  dataListener(null);
+  assert.match(flatten(root), /No active request/);
 });
+
+test('Typing in the post form updates only the live preview card, never re-renders the input (100 -> 001 caret regression)', () => {
+  const js = read('src/renderer/js/services-window.js');
+  // The post-field input branch (price "100" turning into "001" when the caret
+  // jumped) must update only the preview card, not rebuild the form DOM.
+  const inputFn = js.slice(js.indexOf('function handleInput'), js.indexOf('function handleChange'));
+  const postBranch = inputFn.slice(inputFn.indexOf('target.dataset.postField'), inputFn.indexOf('target.dataset.reviewField'));
+  assert.match(postBranch, /updatePostPreview\(\)/);
+  assert.doesNotMatch(postBranch, /render\s*\(/);
+
+  const svc = loadServicesWindow({});
+  svc.state.postDraft = svc.defaultPostDraft();
+  svc.state.meta = metaFixture();
+  svc.state.metaLoaded = true;
+  svc.handleInput({ target: { dataset: { postField: 'priceAmount' }, value: '100' } });
+  assert.equal(svc.state.postDraft.priceAmount, '100');
+  svc.handleInput({ target: { dataset: { postField: 'priceAmount' }, value: '1000' } });
+  assert.equal(svc.state.postDraft.priceAmount, '1000');
+  // The live preview reflects the draft without touching the input value.
+  const previewHtml = svc.renderListingCard(svc.postDraftListing(), { preview: true });
+  assert.match(previewHtml, /svc-card-preview/);
+  assert.match(previewHtml, /Your card/);
+  assert.match(previewHtml, /1000/);
+});
+
+/* ---------- bulk picker (retained from the preview implementation) ---------- */
 
 test('Bulk picker ranks, searches and counts Bestiary beasts supplied through meta', () => {
-  const svc = loadServicesWindow();
+  const svc = loadServicesWindow(undefined);
   const card = { id: 'a-chilling-wind', name: 'A Chilling Wind', icon: 'nyxih-icon://card' };
   const poe1 = bulkBeasts.mergeBeastBulkItems('poe1', [...BULK_CURRENCIES, card]);
   svc.state.meta = { bulkItems: { poe1, poe2: BULK_CURRENCIES } };
@@ -306,8 +2034,7 @@ test('Bulk picker ranks, searches and counts Bestiary beasts supplied through me
   assert.doesNotMatch(svc.bulkCountLabel(draft()), /with icons/);
   svc.state.bulkSearch = '';
 
-  // Grid cards expose kind/group and use the relative beast asset; selected beast copy
-  // explains the generic Bestiary icon rather than claiming trade-data art.
+  // Grid cards expose kind/group and use the relative beast asset.
   svc.state.bulkSearch = 'beast';
   const grid = svc.bulkGridMarkup(draft());
   assert.match(grid, /data-item-kind="beast"/);
@@ -344,7 +2071,7 @@ test('Bulk picker ranks, searches and counts Bestiary beasts supplied through me
 });
 
 test('Show Beasts shortcut filters the open bulk picker to all Bestiary beasts', () => {
-  const svc = loadServicesWindow();
+  const svc = loadServicesWindow(undefined);
   svc.state.meta = {
     bulkItems: {
       poe1: bulkBeasts.mergeBeastBulkItems('poe1', BULK_CURRENCIES),
@@ -370,42 +2097,8 @@ test('Show Beasts shortcut filters the open bulk picker to all Bestiary beasts',
   assert.equal((picker.match(/class="svc-bulk-item/g) || []).length, 51);
 });
 
-test('Bulk search and beast helpers recognise kind and group markers from meta', () => {
-  const svc = loadServicesWindow();
-  svc.state.meta = {
-    bulkItems: {
-      poe1: [
-        { id: 'kind-only', name: 'Kind Only', icon: bulkBeasts.BEAST_ICON, kind: 'beast' },
-        { id: 'group-only', name: 'Group Only', icon: bulkBeasts.BEAST_ICON, group: 'Beasts' },
-        { id: 'other', name: 'Other Thing', icon: 'nyxih-icon://other' }
-      ],
-      poe2: []
-    }
-  };
-  svc.state.metaLoaded = true;
-  svc.state.postDraft = svc.defaultPostDraft();
-  svc.state.postDraft.category = 'bulk';
-  svc.state.postDraft.game = 'poe1';
-  assert.equal(svc.bulkItemIsBeast({ kind: 'beast' }), true);
-  assert.equal(svc.bulkItemIsBeast({ group: 'Beasts' }), true);
-  assert.equal(svc.bulkItemIsBeast({ kind: 'currency', group: 'Currency' }), false);
-  assert.equal(svc.bulkItemIsBeast(null), false);
-  assert.equal(svc.beastBulkCount('poe1'), 2);
-  for (const query of ['beast', 'beasts']) {
-    svc.state.bulkSearch = query;
-    const ids = Array.from(svc.bulkPickerMatches(svc.state.postDraft).map((item) => item.id)).sort();
-    assert.deepEqual(ids, ['group-only', 'kind-only'], `${query} matches kind and group markers`);
-  }
-  svc.state.bulkSearch = 'group';
-  assert.deepEqual(Array.from(svc.bulkPickerMatches(svc.state.postDraft).map((item) => item.id)), ['group-only']);
-  svc.state.bulkSearch = 'kind-only';
-  assert.deepEqual(Array.from(svc.bulkPickerMatches(svc.state.postDraft).map((item) => item.id)), ['kind-only']);
-  svc.state.bulkSearch = '';
-  assert.equal(svc.bulkCountLabel(svc.state.postDraft), '3 of 3 shown · 3 bulk items · 2 beasts');
-});
-
 test('Beasts bulk type is offered only for PoE1 and resets on a game switch', () => {
-  const svc = loadServicesWindow();
+  const svc = loadServicesWindow(undefined);
   svc.state.meta = { bulkItems: { poe1: [], poe2: [] } };
   svc.state.metaLoaded = true;
   svc.state.postDraft = svc.defaultPostDraft();
@@ -434,7 +2127,7 @@ test('Beasts bulk type is offered only for PoE1 and resets on a game switch', ()
 });
 
 test('Picking a Bestiary beast auto-selects the Beasts bulk type', () => {
-  const svc = loadServicesWindow();
+  const svc = loadServicesWindow(undefined);
   svc.state.meta = { bulkItems: { poe1: bulkBeasts.mergeBeastBulkItems('poe1', BULK_CURRENCIES), poe2: BULK_CURRENCIES } };
   svc.state.metaLoaded = true;
   svc.state.postDraft = svc.defaultPostDraft();
@@ -475,83 +2168,99 @@ test('Picking a Bestiary beast auto-selects the Beasts bulk type', () => {
   assert.equal(svc.state.postDraft.bulkType, 'currency');
 });
 
-test('Incoming request opens the standalone bottom-centre popup, never a Services modal', () => {
-  const svc = loadServicesWindow();
-  svc.state.incoming = svc.defaultIncoming();
-  const calls = [];
-  svc.window.nyxih = { openIncomingRequest: (payload) => calls.push(payload) };
-  svc.openIncomingModal();
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].reset, false);
-  assert.equal(svc.state.modal, null);
-
-  // Once accepted/invited, the desk owns the flow; no new-request popup.
-  svc.state.incoming = { ...svc.state.incoming, status: 'invited' };
-  calls.length = 0;
-  svc.openIncomingModal();
-  assert.equal(calls.length, 0);
-  assert.equal(svc.state.tab, 'requests');
+test('Beast bulk icon asset is a clean 64x64 transparent brass SVG for the dark Services UI', () => {
+  const svg = read('src/renderer/assets/beast.svg');
+  assert.match(svg, /<svg\b[^>]*width="64"[^>]*height="64"[^>]*viewBox="0 0 64 64"/);
+  assert.match(svg, /linearGradient id="beast-brass"/);
+  assert.match(svg, /fill="url\(#beast-brass\)"/);
+  assert.doesNotMatch(svg, /<rect\b/i, 'no background plate — the icon stays transparent');
+  assert.doesNotMatch(svg, /<image\b|<script\b|href="https?:|url\(['"]?https?:/i, 'self-contained vector art only');
+  const stops = [...svg.matchAll(/stop-color="#([0-9a-f]{6})"/gi)].map((match) => match[1]);
+  assert.ok(stops.length >= 2, 'gradient defines brass/tan stops');
+  for (const hex of stops) {
+    const [r, g, b] = [0, 2, 4].map((index) => parseInt(hex.slice(index, index + 2), 16));
+    assert.ok(r >= g && g >= b, `stop #${hex} stays warm brass/tan`);
+    assert.ok(r >= 120 && b >= 60, `stop #${hex} reads on the dark Services surface`);
+  }
+  assert.equal(fs.existsSync(new URL('../src/renderer/assets/beast.svg', import.meta.url)), true);
+  assert.equal(bulkBeasts.BEAST_ICON, './assets/beast.svg', 'relative renderer path matches the asset');
+  const html = read('src/renderer/services.html');
+  assert.match(html, /img-src[^;]*'self'/, 'CSP already permits same-origin asset images');
 });
 
-test('Decline queues a clear "your request was declined" whisper and syncs to the popup/main state', () => {
-  const svc = loadServicesWindow();
-  svc.state.incoming = svc.defaultIncoming();
-  const syncs = [];
-  svc.window.nyxih = { servicesIncomingSync: (state) => syncs.push(state) };
-  svc.declineIncoming();
-  assert.equal(svc.state.incoming.status, 'declined');
-  assert.equal(
-    svc.state.incoming.declineMessage,
-    '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.'
-  );
-  assert.match(svc.state.toast, /Declined — message queued/);
-  assert.equal(syncs.length, 1);
-  assert.equal(syncs[0].status, 'declined');
-  assert.equal(syncs[0].declineMessage, svc.state.incoming.declineMessage);
-  const declined = svc.renderIncomingDeclined();
-  assert.match(declined, /Request declined/);
-  assert.match(declined, /Message queued for Astra/);
-  assert.match(declined, /Your request for/);
-  clearTimeout(svc.state.toastTimer);
-});
+/* ---------- main / preload / shell wiring ---------- */
 
-test('Popup actions update the request desk: Invite accepts+invites; Decline shows the queued message', () => {
-  const svc = loadServicesWindow();
-  svc.state.incoming = svc.defaultIncoming();
-  svc.applyIncomingActionFromMain({
-    action: 'invite',
-    message: '/invite Astra',
-    state: { status: 'invited', sellerDone: false }
-  });
-  assert.equal(svc.state.incoming.status, 'invited');
-  assert.match(svc.state.toast, /Invite queued: \/invite Astra/);
-  clearTimeout(svc.state.toastTimer);
+test('Services main, IPC, preload, tray and overlay wiring are present', () => {
+  const main = read('src/main/main.js');
+  assert.match(main, /createServicesLogBridge/);
+  assert.match(main, /async function buildServicesMeta/);
+  assert.match(main, /servicesLogStatusSnapshot/);
+  assert.match(main, /BOSS_GROUPS/);
+  assert.match(main, /TRIAL_GROUPS/);
+  assert.match(main, /async function openServicesWindow/);
+  assert.match(main, /closeServicesWindow/);
+  assert.match(main, /nyxih:services:log-event/);
+  assert.doesNotMatch(main, /demoIncomingRequestState/);
 
-  const declined = loadServicesWindow();
-  declined.state.incoming = declined.defaultIncoming();
-  const message = '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.';
-  declined.applyIncomingActionFromMain({
-    action: 'decline',
-    message,
-    state: { status: 'declined', declineMessage: message, sellerDone: false }
-  });
-  assert.equal(declined.state.incoming.status, 'declined');
-  assert.equal(declined.state.incoming.declineMessage, message);
-  assert.match(declined.state.toast, /Declined — message queued/);
-  assert.match(declined.renderIncomingDeclined(), /Message queued for Astra/);
-  clearTimeout(declined.state.toastTimer);
-});
+  const windowSrc = read('src/main/window.js');
+  assert.match(windowSrc, /function createServicesWindow/);
+  assert.match(windowSrc, /function createIncomingRequestWindow/);
+  assert.match(windowSrc, /services\.html/);
+  assert.match(windowSrc, /incoming-request\.html/);
 
-test('Request-desk Accept/Invite keep the standalone popup state in sync', () => {
-  const svc = loadServicesWindow();
-  svc.state.incoming = svc.defaultIncoming();
-  const syncs = [];
-  svc.window.nyxih = { servicesIncomingSync: (state) => syncs.push(state) };
-  svc.acceptIncoming();
-  assert.equal(svc.state.incoming.status, 'accepted');
-  assert.equal(syncs.at(-1).status, 'accepted');
-  svc.inviteIncoming();
-  assert.equal(svc.state.incoming.status, 'invited');
-  assert.equal(syncs.at(-1).status, 'invited');
-  clearTimeout(svc.state.toastTimer);
+  const ipc = read('src/main/ipc.js');
+  for (const channel of ['nyxih:services:open', 'nyxih:services:close', 'nyxih:services:meta', 'nyxih:services:copy', 'nyxih:services:status', 'nyxih:services:board', 'nyxih:services:requests', 'nyxih:services:link', 'nyxih:services:request-action', 'nyxih:incoming-request:open', 'nyxih:incoming-request:action', 'nyxih:incoming-request:state']) {
+    assert.match(ipc, new RegExp(channel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${channel} IPC handler should exist`);
+  }
+
+  const preload = read('src/preload/preload.js');
+  for (const method of [
+    'servicesStatus',
+    'servicesLink',
+    'servicesUpdateProfile',
+    'servicesUnlink',
+    'servicesSetPresence',
+    'servicesBoard',
+    'servicesMyListings',
+    'servicesCreateListing',
+    'servicesDeleteListing',
+    'servicesBumpListing',
+    'servicesPauseListing',
+    'servicesSetListingSpots',
+    'servicesRequests',
+    'servicesPrepareRequest',
+    'servicesSendRequest',
+    'servicesRequestAction',
+    'servicesReviews',
+    'servicesReport',
+    'onServicesStatus',
+    'onServicesRequestsChanged',
+    'onServicesListingsChanged',
+    'onServicesOpen',
+    'onServicesLog',
+    'onServicesIncomingState',
+    'onServicesIncomingAction',
+    'openIncomingRequest',
+    'incomingRequestAction',
+    'incomingRequestState',
+    'onIncomingRequest'
+  ]) {
+    assert.match(preload, new RegExp(`${method}:`), `preload should expose ${method}`);
+  }
+
+  const tray = read('src/main/tray.js');
+  assert.match(tray, /label: 'Services'/);
+  const settings = read('src/main/settings.js');
+  assert.match(settings, /servicesWindow: \{/);
+  const index = read('src/renderer/index.html');
+  assert.match(index, /data-view="services"/);
+  assert.match(index, /view-services/);
+  assert.match(index, /id="i-services"/);
+  const app = read('src/renderer/js/app.js');
+  assert.match(app, /servicesView/);
+  assert.match(app, /services: 'Services'/);
+  const overlay = read('scripts/build-overlay-bundles.mjs');
+  assert.match(overlay, /\['services', 'services\.html'\]/);
+  const host = read('src/renderer/js/overlay-host.js');
+  assert.match(host, /\.services-top/);
 });

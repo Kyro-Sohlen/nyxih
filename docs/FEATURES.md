@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.107.2 (2026-12-16)
+**Status:** current as of 0.108.0 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -183,6 +183,27 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Services is online (0.108.0):**
+  - Cloudflare Worker + D1 deployed at **https://services.nyxih.com**
+    (fallback `nyxih-services.kyro-sohlen.workers.dev`); services 0.1.1 with
+    seller pause/resume, code-free initial whispers and reply-code parsing.
+  - Live main-process bridge: encrypted service token (Electron safeStorage),
+    link/update/unlink/delete identity, presence heartbeat + auto-AFK + manual
+    modes + party/open-spot sync, board, listing create/pause/resume/bump/
+    delete/spots, request prepare/send/actions/reviews/reports, incoming popup
+    via Client.txt whisper matching + 5 s poll, one game action per user click
+    with clipboard fallback and no retries. Token never reaches a renderer.
+  - Services window/menu/popup fully live: browse unlinked, link identity in
+    window, live board/posting/requests/My listings/reviews/reports, offline/
+    retry/loading states; all sample data, preview labels and demo buttons
+    removed. Incoming requests open the standalone bottom-centre popup even
+    with Services closed.
+  - Online two-identity check: `npm run services:check` (link, presence,
+    listing, board, pause/resume, request → accept → invite → done → complete,
+    review, report, cleanup).
+  - Details: [SERVICES-ONLINE.md](SERVICES-ONLINE.md),
+    [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md),
+    [SERVICES-UI.md](SERVICES-UI.md).
 - **Quiet GGG request-budget warning (0.107.2):**
   - No permanent bar and no numeric values. A compact warning strip appears
     only when **one request or fewer** is left in the tightest GGG-reported
@@ -316,14 +337,59 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 
 ## Services
 
-- **Services menu and preview window (0.103.3, refined 0.103.4):** open from the
-  Companion rail or tray. Includes a listing board with presence (Available /
-  AFK / Offline), the fixed category tree (Carries: Boss, Trial, Leveling, Map,
-  Challenges, Other; Crafting services; Bulk exchange), structured post form
-  with live card preview, request desk (minimal New request popup with
-  Invite / Decline; detailed Accept / Copy / Mark done controls and outgoing
-  confirmation + review prompt), My
-  listings, reviews, reports and safety rules.
+- **Services is online (0.108.0):** open from the Companion rail or tray.
+  Presence-aware listing board for in-game services: boss/trial/map/leveling
+  carries, crafting services and bulk exchange, with reviews, reports and
+  moderation. A Cloudflare Worker + D1 backend is live at
+  `https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`);
+  the desktop main process talks to it, stores the service token encrypted on
+  this PC and never exposes it to a renderer. See
+  [SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
+  [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
+  - **Browse without linking:** anyone can open the board; linking an identity
+    (display name/IGN, character, region, optional Discord and level) is needed
+    to post, set presence, send/accept requests or report. This is a **linked**
+    identity, not GGG OAuth verification (OAuth registration is closed); PoE 1
+    account name is attached when the local trade login has one. Unlink or
+    delete all Services data from the identity dialog.
+  - **Presence:** Available / AFK / Offline, with AFK/return auto-sync from
+    Client.txt and a 60 s heartbeat while in game; final offline on game exit,
+    manual offline or unlink. Available now requires a fresh in-game heartbeat,
+    accepting, not AFK and matching game/league. Listings stay listed for
+    offline sellers (with last-seen/AFK state) under All.
+  - **Live board + listings:** 25 s refresh while the window is visible plus a
+    Refresh button; loading/empty/offline-retry states. Post with the fixed
+    category tree and structured fields; up to 5 active listings, 48 h expiry,
+    one bump/hour, pause/resume, edit open spots, delete. Accepted buyers
+    joining/leaving your area adjust open spots automatically (0–6, passive
+    Client.txt input; no game automations).
+  - **Requests:** buyer **Send request** prepares a server request and sends one
+    whisper `/w Character requests: <summary>` (no code in the first whisper).
+    The seller's Nyxih matches it from Client.txt (buyer character + summary)
+    and/or the 5 s incoming poll, marks it seen and opens the standalone
+    **New request** popup (works with Services closed). **Invite** accepts +
+    sends one `/invite`; **Decline** sends one decline whisper. The desk keeps
+    Accept (one reply whisper), Invite, Decline, Copy, Mark done, party/open-spot
+    sync; the buyer confirms **I got the service**, then can leave one
+    Good/Bad + optional ≤200-char review. One user click = at most one game
+    action; clipboard copy is always the fallback; there are no retries or
+    timed/auto game inputs. Request codes stay in replies (`Nyxih #NX-…`) and
+    are parsed for buyer reply matching.
+  - **Safety/limits:** listing board only — no payments, escrow, chat, account
+    access or real-money trading; banned services (account sharing, piloting,
+    RMT, botting) are reportable/moderatable. Server enforces validation, text
+    limits, plain text/no links, per-token quotas, one active request per
+    buyer/listing, 5-min pending expiry, 24 h completion window, request-bound
+    reviews and report/admin routes (admin token kept outside the repo).
+    Client.txt parsing and polling only update UI/server state; game input only
+    happens on an explicit user click.
+- **Preview history (0.103.3–0.106.0):** the preview menu/window established the
+  listing board with presence (Available / AFK / Offline), the fixed category
+  tree (Carries: Boss, Trial, Leveling, Map, Challenges, Other; Crafting
+  services; Bulk exchange), structured post form with live card preview,
+  request desk (minimal New request popup with Invite / Decline; detailed
+  Accept / Copy / Mark done controls and outgoing confirmation + review
+  prompt), My listings, reviews, reports and safety rules.
   - **0.103.4:** readable type scale; request whisper is
     `/w Character requests: …` with a **Send request** button; title required;
     boss/trial targets use proper dropdowns (plus Other fallback); open spots
@@ -345,8 +411,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     `/w Buyer Your request for "…" was declined.` The request desk keeps
     Accept, Copy, Mark done and party sync.
     See [SERVICES-UI.md](SERVICES-UI.md).
-  - Preview sellers, listings and requests are still sample data with no
-    backend, game input or payments. See
+  - Those sample-data screens were replaced by the live wiring in 0.108.0. See
     [docs/SERVICES-UI.md](SERVICES-UI.md) and
     [docs/SERVICES-CLIENT-LOG.md](SERVICES-CLIENT-LOG.md).
 

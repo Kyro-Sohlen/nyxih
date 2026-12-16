@@ -65,6 +65,20 @@ const DEFAULTS = {
   // Compact Live Search popup position and its two switches.
   livePopup: { x: null, y: null },
   liveSearch: { sound: true, popup: true },
+  // Services identity (token lives encrypted in services-token.bin, never here).
+  // `profile` mirrors the backend user plus the local-only level.
+  services: {
+    baseUrl: '',
+    profile: {
+      displayName: '',
+      poeCharacter: '',
+      contactDiscord: '',
+      contactIgn: '',
+      region: 'EU',
+      showLevel: true,
+      level: null
+    }
+  },
   ui: { notes: '', lastView: 'mini', theme: 'blue', lensPlacement: 1 },
   // Quest ids the player has ticked off, per game. Survives restarts.
   progress: { poe1: {}, poe2: {} },
@@ -119,7 +133,20 @@ function merge(base, patch) {
     const current = out[key];
     if (current && typeof current === 'object' && !Array.isArray(current) && value && typeof value === 'object') {
       for (const [k, v] of Object.entries(value)) {
-        if (k in current) current[k] = v;
+        if (!(k in current)) continue;
+        if (
+          key === 'services' &&
+          k === 'profile' &&
+          current.profile &&
+          typeof current.profile === 'object' &&
+          v &&
+          typeof v === 'object'
+        ) {
+          // The Services profile is patched field-by-field (e.g. level only).
+          current.profile = { ...current.profile, ...v };
+        } else {
+          current[k] = v;
+        }
       }
     } else {
       out[key] = value;
@@ -307,6 +334,40 @@ function sanitize(patch) {
     if (typeof patch.liveSearch.sound === 'boolean') liveSearch.sound = patch.liveSearch.sound;
     if (typeof patch.liveSearch.popup === 'boolean') liveSearch.popup = patch.liveSearch.popup;
     if (Object.keys(liveSearch).length) clean.liveSearch = liveSearch;
+  }
+
+  if (patch.services && typeof patch.services === 'object') {
+    const services = {};
+    if (typeof patch.services.baseUrl === 'string') {
+      const baseUrl = patch.services.baseUrl.trim().replace(/\/+$/, '');
+      if (!baseUrl || (/^https?:\/\/[^\s]{1,290}$/i.test(baseUrl) && baseUrl.length <= 300)) {
+        services.baseUrl = baseUrl;
+      }
+    }
+    if (patch.services.profile && typeof patch.services.profile === 'object') {
+      const source = patch.services.profile;
+      const profile = {};
+      if (typeof source.displayName === 'string') profile.displayName = source.displayName.trim().slice(0, 80);
+      if (typeof source.poeCharacter === 'string') profile.poeCharacter = source.poeCharacter.trim().slice(0, 32);
+      if (typeof source.contactDiscord === 'string') {
+        profile.contactDiscord = source.contactDiscord.trim().slice(0, 48);
+      }
+      if (typeof source.contactIgn === 'string') profile.contactIgn = source.contactIgn.trim().slice(0, 32);
+      if (typeof source.region === 'string' && ['EU', 'NA', 'ASIA', 'OCE', 'OTHER'].includes(source.region)) {
+        profile.region = source.region;
+      }
+      if (typeof source.showLevel === 'boolean') profile.showLevel = source.showLevel;
+      if ('level' in source) {
+        if (source.level === null || source.level === undefined || source.level === '') {
+          profile.level = null;
+        } else {
+          const level = Number(source.level);
+          if (Number.isInteger(level) && level >= 1 && level <= 100) profile.level = level;
+        }
+      }
+      if (Object.keys(profile).length) services.profile = profile;
+    }
+    if (Object.keys(services).length) clean.services = services;
   }
 
   return clean;

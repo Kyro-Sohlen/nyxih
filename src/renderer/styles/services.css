@@ -55,11 +55,6 @@ button { color: inherit; }
   border: 1px solid var(--stroke); border-radius: 6px; background: rgba(0,0,0,.2);
   color: var(--muted); font-size: 12px; white-space: nowrap; max-width: 230px; overflow: hidden; text-overflow: ellipsis;
 }
-.services-preview-pill {
-  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px;
-  border: 1px solid var(--brass-line); border-radius: 999px; background: var(--brass-soft);
-  color: var(--brass-bright); font: 700 11px var(--font); letter-spacing: .1em; text-transform: uppercase;
-}
 .services-presence-pill {
   display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px;
   border: 1px solid var(--stroke); border-radius: 6px; background: rgba(0,0,0,.2);
@@ -83,14 +78,39 @@ button { color: inherit; }
   color: var(--muted); font-size: 20px; cursor: pointer;
 }
 .services-close:hover { color: var(--text); background: rgba(255,255,255,.07); }
-.services-preview-strip {
-  display: flex; align-items: center; justify-content: center; gap: 7px; height: 31px; flex: none;
-  padding: 0 12px; border-bottom: 1px solid var(--stroke);
-  background: linear-gradient(90deg, rgba(183,154,104,.08), rgba(183,154,104,.03));
-  color: var(--muted); font-size: 12px; letter-spacing: .01em;
+/* ---------- live banners + identity rows ---------- */
+.services-banners { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 0; flex: none; }
+.svc-banner {
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+  border: 1px solid var(--stroke); border-radius: 8px; background: rgba(255,255,255,.03);
+  color: var(--muted); font-size: 12px; line-height: 1.4;
 }
-.services-preview-strip strong { color: var(--brass-bright); font-weight: 600; }
-.services-preview-strip .icon { width: 12px; height: 12px; color: var(--brass); }
+.svc-banner > .icon { width: 14px; height: 14px; color: var(--brass); flex: none; }
+.svc-banner > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.svc-banner .svc-btn { flex: none; }
+.svc-banner.is-error { border-color: rgba(217,112,112,.35); background: rgba(217,112,112,.08); color: #e7b3a8; }
+.svc-banner.is-error > .icon { color: #e29b8e; }
+.svc-banner.is-warn { border-color: rgba(216,178,106,.32); background: rgba(216,178,106,.07); color: #e4c98f; }
+.svc-banner.is-warn > .icon { color: var(--warn); }
+.svc-banner.is-ok { border-color: rgba(118,201,138,.3); background: rgba(118,201,138,.07); color: #a8d8b2; }
+.svc-banner.is-ok > .icon { color: #8edca0; }
+.svc-banner.is-info > .icon { color: var(--brass); }
+.svc-banner-close {
+  width: 24px; height: 24px; flex: none; border: 0; border-radius: 5px; background: transparent;
+  color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.svc-banner-close:hover { color: var(--text); background: rgba(255,255,255,.07); }
+.svc-link-btn {
+  border: 0; background: transparent; padding: 0; color: var(--brass-bright); font-size: 12px;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.svc-link-btn:hover { color: #f0dcb2; }
+.services-id-rows { display: flex; flex-direction: column; gap: 3px; }
+.services-id-rows span { color: var(--faint); font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.services-id-rows b { color: var(--muted); font-weight: 600; margin-right: 3px; }
+.services-me-card > .svc-btn { width: 100%; }
+.svc-check-row { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12.5px; cursor: pointer; user-select: none; }
+.svc-check-row input { accent-color: var(--brass); width: 14px; height: 14px; }
 
 /* ---------- layout ---------- */
 .services-layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); flex: 1; min-height: 0; }
@@ -219,6 +239,9 @@ button { color: inherit; }
 .services-empty strong { font: 600 17px var(--font-display); }
 .services-empty span { color: var(--muted); font-size: 12.5px; max-width: 360px; line-height: 1.45; }
 .services-empty-actions { display: flex; gap: 7px; margin-top: 3px; }
+.services-empty.is-compact { min-height: 132px; padding: 16px; gap: 6px; }
+.services-empty.is-compact strong { font-size: 14.5px; }
+.services-empty.is-compact .icon { width: 22px; height: 22px; }
 
 .svc-card {
   position: relative; display: flex; flex-direction: column; gap: 9px; min-width: 0;
@@ -445,6 +468,29 @@ button { color: inherit; }
   word-break: break-word;
 }
 .svc-whisper .icon { width: 13px; height: 13px; color: var(--brass); margin-top: 2px; }
+.svc-inline-notice {
+  display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px;
+  border: 1px solid rgba(216,178,106,.3); border-radius: 7px; background: rgba(216,178,106,.07);
+  color: #e4c98f; font-size: 11.5px; line-height: 1.4;
+}
+.svc-inline-notice .icon { width: 12px; height: 12px; margin-top: 2px; flex: none; color: var(--warn); }
+.svc-confirm {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px;
+  border: 1px solid rgba(217,112,112,.35); border-radius: 9px; background: rgba(217,112,112,.07);
+  color: var(--muted); font-size: 12px; line-height: 1.45;
+}
+.svc-confirm strong { color: #e7b3a8; }
+.svc-confirm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-history { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+.svc-history-title { color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 0 2px; }
+.svc-history-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--stroke); border-radius: 8px; background: rgba(0,0,0,.12);
+  color: var(--faint); font-size: 11.5px; line-height: 1.4;
+}
+.svc-history-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 200px; }
+.svc-history-main strong { color: var(--muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.svc-history-main span { overflow-wrap: anywhere; }
 .svc-review {
   display: flex; flex-direction: column; gap: 9px; padding: 12px; border: 1px solid rgba(183,154,104,.32);
   border-radius: 10px; background: linear-gradient(180deg, rgba(183,154,104,.09), rgba(0,0,0,.12));
@@ -466,6 +512,7 @@ button { color: inherit; }
 /* ---------- my listings ---------- */
 .services-my-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
 .svc-my-list { display: flex; flex-direction: column; gap: 9px; }
+.svc-my-item { display: flex; flex-direction: column; gap: 6px; }
 .svc-my-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--stroke);
   border-radius: 10px; background: rgba(255,255,255,.025);
@@ -497,15 +544,6 @@ button { color: inherit; }
 }
 .services-log-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin-top: 4px; flex: none; }
 .services-log-dot.is-on { background: #78ca8e; box-shadow: 0 0 7px rgba(120,202,142,.55); }
-.services-auto-btns { display: flex; gap: 6px; }
-.services-auto-btns button {
-  flex: 1; height: 28px; padding: 0 7px; border: 1px solid var(--stroke); border-radius: 6px;
-  background: transparent; color: var(--muted); font-size: 11px; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-}
-.services-auto-btns button:hover { border-color: var(--brass-line); color: var(--brass-bright); background: var(--brass-soft); }
-.services-auto-btns .icon { width: 12px; height: 12px; }
-
 /* ---------- modals ---------- */
 .svc-modal-backdrop {
   position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center;

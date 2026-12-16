@@ -8,7 +8,7 @@
  * use. All state lives here; renderers get snapshots.
  */
 
-const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, screen, session } = require('electron');
+const { app, Menu, globalShortcut, BrowserWindow, clipboard, ipcMain, net, protocol, safeStorage, screen, session } = require('electron');
 const snip = require('./snip');
 const { focusGame, warmFocus, stopFocus } = require('./focus');
 const { loadStats } = require('./trade/stats');
@@ -94,13 +94,19 @@ const {
 const { toggleSearchWindow } = require('./search-window-bounds');
 const { registerIpc } = require('./ipc');
 const searchService = require('./trade/search-service');
-const { warmPriceData } = require('./trade/client');
+const { warmPriceData, getLeagues, resolveLeague } = require('./trade/client');
 const { parseItem } = require('./trade/item-parser');
 const { getMarketData } = require('./market');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createCampaignService } = require('./game/service');
 const { createServicesLogBridge } = require('./services/log-bridge');
+const { createLiveBridge } = require('./services/live-bridge');
+const { createTokenStore: createServicesTokenStore } = require('./services/token-store');
+const {
+  createSmokeTransport,
+  createSmokeGameAdapter
+} = require('./services/smoke-transport');
 const {
   BOSS_GROUPS,
   TRIAL_GROUPS,
@@ -180,6 +186,10 @@ let marketWindow = null;
 let servicesWindow = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
+let servicesBridge = null;
+let servicesSmoke = null;
+let servicesLeagueCache = { key: '', at: 0, league: '' };
+let incomingPopupShowPromise = Promise.resolve(false);
 let incomingRequestWindow = null;
 let incomingRequestState = null;
 let priceCheckCallCount = 0;
@@ -2467,16 +2477,144 @@ function servicesLogStatusSnapshot() {
     : { watching: false, path: null, error: null, afk: false };
 }
 
+/** The saved trade league for one game (never the other game's league). */
+function savedTradeLeague(settings, game) {
+  const perGame = settings.trade?.leagues?.[game];
+  if (typeof perGame === 'string' && perGame) return perGame;
+  return settings.trade?.game === game && typeof settings.trade?.league === 'string'
+    ? settings.trade.league
+    : '';
+}
+
+/** Display-only base URL when the bridge has not been created yet. */
+function servicesBaseUrlPreview() {
+  const envBase =
+    typeof process.env.NYXIH_SERVICES_BASE_URL === 'string'
+      ? process.env.NYXIH_SERVICES_BASE_URL.trim().replace(/\/+$/, '')
+      : '';
+  if (envBase) return envBase;
+  const fromSettings = String(settingsStore.get().services?.baseUrl || '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (fromSettings) return fromSettings;
+  return 'https://services.nyxih.com';
+}
+
+function fallbackServicesLeagues(game) {
+  const saved = savedTradeLeague(settingsStore.get(), game);
+  const base =
+    game === 'poe2'
+      ? ['Standard', 'Hardcore']
+      : ['Standard', 'Hardcore', 'Ruthless', 'Hardcore Ruthless'];
+  const ids = [];
+  if (saved) ids.push(saved);
+  for (const id of base) if (!ids.includes(id)) ids.push(id);
+  return ids.map((id) => ({ id, text: id }));
+}
+
+/** Live league lists for the Services posting/identity forms; static fallback. */
+async function resolveServicesLeagues() {
+  const result = {};
+  // SMOKE stays fully offline: no trade/GGG league lookups, static fallback only.
+  if (SMOKE) {
+    return { poe1: fallbackServicesLeagues('poe1'), poe2: fallbackServicesLeagues('poe2') };
+  }
+  for (const game of ['poe1', 'poe2']) {
+    let timer = null;
+    try {
+      // Never let a slow GGG data endpoint stall the Services window; fall back
+      // to the static lists after a short bound.
+      const list = await Promise.race([
+        getLeagues(game),
+        new Promise((resolve) => {
+          timer = setTimeout(() => resolve(null), 2500);
+        })
+      ]);
+      const entries = (Array.isArray(list) ? list : [])
+        .filter((entry) => entry && entry.id)
+        .map((entry) => ({ id: entry.id, text: entry.text || entry.id }));
+      result[game] = entries.length ? entries : fallbackServicesLeagues(game);
+    } catch {
+      result[game] = fallbackServicesLeagues(game);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+  return result;
+}
+
+/**
+ * League for the presence heartbeat: resolved trade league for the active game,
+ * falling back to the saved/current league. Never blocks a heartbeat for long.
+ */
+async function resolveServicesPresenceLeague(game, settings) {
+  const preferred = savedTradeLeague(settings, game);
+  // Never touch the network for an unlinked installation: startup stays offline
+  // and uses the saved league (or a previously resolved one) for display only.
+  if (!servicesBridge?.isLinked?.()) {
+    if (preferred) return preferred;
+    return servicesLeagueCache.key.startsWith(`${game}|`) ? servicesLeagueCache.league || '' : '';
+  }
+  const key = `${game}|${preferred}`;
+  if (
+    servicesLeagueCache.key === key &&
+    servicesLeagueCache.league &&
+    Date.now() - servicesLeagueCache.at < 5 * 60 * 1000
+  ) {
+    return servicesLeagueCache.league;
+  }
+  let league = preferred;
+  let timer = null;
+  try {
+    const resolved = await Promise.race([
+      resolveLeague(preferred, game),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(preferred || ''), 2500);
+      })
+    ]);
+    if (typeof resolved === 'string' && resolved) league = resolved;
+  } catch {
+    league = preferred || '';
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+  if (league) servicesLeagueCache = { key, at: Date.now(), league };
+  return league || '';
+}
+
+/** Local presence profile: campaign tracker first, then the saved Services profile. */
+async function resolveServicesPresenceProfile() {
+  const settings = settingsStore.get();
+  const game = settings.gameProfile === 'poe2' ? 'poe2' : 'poe1';
+  const stored = settings.services?.profile || {};
+  const tracker = campaignService?.state?.() || {};
+  const active = tracker.character || null;
+  const character =
+    (active && typeof active.name === 'string' && active.name.trim()) ||
+    stored.poeCharacter ||
+    stored.displayName ||
+    '';
+  const className = active?.className || null;
+  const rawLevel = active?.level != null ? active.level : stored.level;
+  const numericLevel = Number(rawLevel);
+  const level =
+    Number.isInteger(numericLevel) && numericLevel >= 1 && numericLevel <= 100 ? numericLevel : null;
+  const league = await resolveServicesPresenceLeague(game, settings);
+  return { game, league, character, className, level };
+}
+
 /**
  * Services posting metadata: boss/trial option lists plus icon catalogs from
  * the cached trade static data. Icons resolve through nyxih-icon:// so the
  * standalone Services window can show real currency/bulk item art without
  * reaching the network from the renderer. Catalog data is cached per session;
- * the log status is always live.
+ * the log status, league lists and working base URL are always live.
  */
 async function buildServicesMeta() {
   const log = servicesLogStatusSnapshot();
-  if (servicesMetaCache) return { ...servicesMetaCache, log };
+  const baseUrl = servicesBridge?.baseUrl?.() || servicesBaseUrlPreview();
+  const leagues = await resolveServicesLeagues();
+  if (servicesMetaCache) return { ...servicesMetaCache, log, leagues, baseUrl };
   const cacheDir = path.join(app.getPath('userData'), 'cache');
   const meta = {
     bosses: BOSS_GROUPS,
@@ -2484,7 +2622,9 @@ async function buildServicesMeta() {
     currencies: { poe2: [], poe1: [] },
     bulkItems: { poe2: [], poe1: [] }
   };
-  for (const game of ['poe2', 'poe1']) {
+  // SMOKE must not fetch GGG static data: catalogs stay text-only (renderer has
+  // built-in currency labels and a custom bulk-item fallback).
+  for (const game of SMOKE ? [] : ['poe2', 'poe1']) {
     try {
       const [resolvedIcons, staticData] = await Promise.all([
         loadCurrencyIcons({ cacheDir, game, cacheOnly: true }).catch(() => null),
@@ -2514,73 +2654,25 @@ async function buildServicesMeta() {
     }
   }
   servicesMetaCache = meta;
-  return { ...meta, log };
+  return { ...meta, log, leagues, baseUrl };
 }
 
 /* ---------- incoming request popup (standalone, works with Services closed) ---------- */
 
 const INCOMING_POPUP_MARGIN = 18;
 
-function demoIncomingRequestState() {
-  return {
-    id: 'req-in-1',
-    code: 'NX-7K3F2A',
-    buyerAccount: 'AstraVale',
-    buyerCharacter: 'Astra',
-    buyerClass: 'Deadeye',
-    buyerLevel: 88,
-    listingId: 'l-own',
-    listingTitle: 'T16 Waystone carry — 5 runs',
-    displayPrice: '30 Chaos',
-    summary: 'Map carry — T16 Waystones (5 runs) — 30 Chaos',
-    priceAmount: 30,
-    priceCurrency: 'chaos',
-    game: 'poe2',
-    message: 'Ready when you are — I can join right now.',
-    status: 'pending',
-    sellerDone: false,
-    declineMessage: '',
-    createdAtLabel: 'just now'
-  };
+/**
+ * The live bridge owns incoming request state; these helpers only move it
+ * between the main-owned popup and the Services window. There is no demo or
+ * fabricated request: null means "no active incoming request".
+ */
+function incomingStateForServices() {
+  return servicesBridge ? servicesBridge.getIncomingState() : incomingRequestState || null;
 }
 
-if (!incomingRequestState) incomingRequestState = demoIncomingRequestState();
-
-function incomingDeclineWhisper(state = incomingRequestState) {
-  return `/w ${state.buyerCharacter} Your request for "${state.listingTitle}" was declined.`;
-}
-
-/** Full preview state for the Services request desk. */
-function incomingStateForServices(state = incomingRequestState) {
-  return {
-    id: state.id,
-    code: state.code,
-    buyerAccount: state.buyerAccount,
-    buyerCharacter: state.buyerCharacter,
-    buyerClass: state.buyerClass,
-    buyerLevel: state.buyerLevel,
-    listingId: state.listingId,
-    summary: state.summary,
-    priceAmount: state.priceAmount,
-    priceCurrency: state.priceCurrency,
-    game: state.game,
-    message: state.message,
-    status: state.status,
-    sellerDone: Boolean(state.sellerDone),
-    declineMessage: state.declineMessage || '',
-    createdAtLabel: state.createdAtLabel
-  };
-}
-
-/** Minimal data rendered by the standalone bottom-centre popup window. */
-function incomingPopupData(state = incomingRequestState) {
-  return {
-    buyerCharacter: state.buyerCharacter,
-    listingTitle: state.listingTitle,
-    displayPrice: state.displayPrice,
-    declineMessage: state.declineMessage || incomingDeclineWhisper(state),
-    code: state.code
-  };
+/** Minimal data rendered by the standalone bottom-centre popup window, or null. */
+function incomingPopupData() {
+  return servicesBridge ? servicesBridge.getPopupState() : null;
 }
 
 function sendIncomingStateToServices() {
@@ -2617,11 +2709,8 @@ function repositionIncomingRequestWindow() {
   }
 }
 
-async function openIncomingRequestWindow({ reset = false } = {}) {
-  if (reset || !['pending', 'seen'].includes(incomingRequestState.status)) {
-    incomingRequestState = demoIncomingRequestState();
-    sendIncomingStateToServices();
-  }
+async function showIncomingPopupWindow(popupData) {
+  if (!popupData || typeof popupData !== 'object') return false;
   if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) {
     incomingRequestWindow = createIncomingRequestWindow({ preloadPath: PRELOAD });
     incomingRequestWindow.on('closed', () => {
@@ -2631,7 +2720,7 @@ async function openIncomingRequestWindow({ reset = false } = {}) {
   repositionIncomingRequestWindow();
   const sendData = () => {
     if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) return;
-    incomingRequestWindow.webContents.send('nyxih:incoming-request:data', incomingPopupData());
+    incomingRequestWindow.webContents.send('nyxih:incoming-request:data', popupData);
   };
   if (incomingRequestWindow.webContents.isLoading()) {
     incomingRequestWindow.webContents.once('did-finish-load', sendData);
@@ -2639,82 +2728,338 @@ async function openIncomingRequestWindow({ reset = false } = {}) {
     sendData();
   }
   await showNativeGameWindow(incomingRequestWindow);
-  return incomingRequestWindow;
-}
-
-function handleIncomingRequestAction(payload = {}) {
-  const action = String(payload.action || '');
-  if (action !== 'invite' && action !== 'decline') {
-    hideIncomingRequestWindow();
-    return true;
-  }
-  if (!['pending', 'seen'].includes(incomingRequestState.status)) {
-    hideIncomingRequestWindow();
-    return true;
-  }
-  let message = '';
-  if (action === 'invite') {
-    message = `/invite ${incomingRequestState.buyerCharacter}`;
-    incomingRequestState = {
-      ...incomingRequestState,
-      status: 'invited',
-      sellerDone: false,
-      declineMessage: ''
-    };
-  } else {
-    message = incomingDeclineWhisper();
-    incomingRequestState = {
-      ...incomingRequestState,
-      status: 'declined',
-      sellerDone: false,
-      declineMessage: message
-    };
-  }
-  hideIncomingRequestWindow();
-  if (servicesWindow && !servicesWindow.isDestroyed()) {
-    try {
-      servicesWindow.webContents.send('nyxih:services:incoming-action', {
-        action,
-        message,
-        state: incomingStateForServices()
-      });
-    } catch {
-      /* window is closing; state stays in main for the next open */
-    }
-  }
   return true;
 }
 
-/** Full request-desk buttons keep the standalone popup and main state in sync. */
+/** Track the async popup show so an IPC open call can await the window. */
+function onShowIncomingPopup(popupData) {
+  incomingPopupShowPromise = showIncomingPopupWindow(popupData).catch(() => false);
+  return incomingPopupShowPromise;
+}
+
+/**
+ * Open the standalone popup only for a live pending/seen request. The old
+ * `{reset:true}` payload is accepted for compatibility but never fabricates a
+ * request; when nothing is live this returns `{ok:false, reason:'none'}`.
+ */
+async function openIncomingRequestWindow() {
+  if (!servicesBridge) return { ok: false, reason: 'none', opened: false };
+  const result = await servicesBridge.openIncomingRequest();
+  if (!result || !result.ok) {
+    hideIncomingRequestWindow();
+    return { ok: false, reason: 'none', opened: false };
+  }
+  await incomingPopupShowPromise.catch(() => false);
+  return { ok: true, opened: true };
+}
+
+/** Live incoming state callback from the bridge (whisper match, poll, action). */
+function applyLiveIncomingState(state) {
+  incomingRequestState = state || null;
+  sendIncomingStateToServices();
+  if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) {
+    const popup = incomingPopupData();
+    if (popup) {
+      try {
+        incomingRequestWindow.webContents.send('nyxih:incoming-request:data', popup);
+      } catch {
+        /* window is closing */
+      }
+    } else if (!state || ['declined', 'cancelled', 'completed', 'expired'].includes(state.status)) {
+      // Accepted/invited keeps the popup open for a retry only until the action
+      // handler decides; terminal states always close it.
+      hideIncomingRequestWindow();
+    }
+  }
+}
+
+async function handleIncomingRequestAction(payload = {}) {
+  const action = String(payload.action || '');
+  if (!servicesBridge) {
+    return { ok: false, action, error: { code: 'unavailable', message: 'Services is not ready.' } };
+  }
+  if (action !== 'invite' && action !== 'decline' && action !== 'close') {
+    hideIncomingRequestWindow();
+    return {
+      ok: false,
+      action,
+      error: { code: 'invalid_action', message: 'Unknown incoming request action.' }
+    };
+  }
+  const result = await servicesBridge.handleIncomingAction(action);
+  if (action === 'close' || result.ok) hideIncomingRequestWindow();
+  if (action !== 'close' && servicesWindow && !servicesWindow.isDestroyed()) {
+    const state = result.state || incomingStateForServices();
+    try {
+      servicesWindow.webContents.send('nyxih:services:incoming-action', {
+        action,
+        state: state || null,
+        ...(result.notice ? { notice: result.notice } : {}),
+        ...(result.message ? { message: result.message } : {}),
+        ...(result.gameAction ? { gameAction: result.gameAction } : {}),
+        ...(result.error ? { error: result.error } : {})
+      });
+    } catch {
+      /* window is closing; the live state is kept in main for the next open */
+    }
+  }
+  return result;
+}
+
+/**
+ * Legacy request-desk sync channel. The server is the source of truth for
+ * request state, so the bridge only re-publishes the live state here; it never
+ * applies local-only status changes.
+ */
 function syncIncomingFromServices(patch = {}) {
-  if (!patch || typeof patch !== 'object') return;
-  const allowed = [
-    'id',
-    'code',
-    'buyerAccount',
-    'buyerCharacter',
-    'buyerClass',
-    'buyerLevel',
-    'listingId',
-    'summary',
-    'priceAmount',
-    'priceCurrency',
-    'game',
-    'message',
-    'status',
-    'sellerDone',
-    'declineMessage',
-    'createdAtLabel'
-  ];
-  const next = { ...incomingRequestState };
-  for (const key of allowed) {
-    if (key in patch) next[key] = patch[key];
+  if (!servicesBridge || !patch || typeof patch !== 'object') return;
+  const current = incomingStateForServices();
+  if (!current || (patch.id && patch.id !== current.id)) return;
+  sendIncomingStateToServices();
+  if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) {
+    const popup = incomingPopupData();
+    if (popup) {
+      try {
+        incomingRequestWindow.webContents.send('nyxih:incoming-request:data', popup);
+      } catch {
+        /* window is closing */
+      }
+    }
   }
-  if (!next.declineMessage && next.status === 'declined') {
-    next.declineMessage = incomingDeclineWhisper(next);
+}
+
+/* ---------- Services runtime (live bridge + deterministic SMOKE transport) ---------- */
+
+function servicesUnavailableStatus() {
+  const settings = settingsStore.get();
+  const game = settings.gameProfile === 'poe2' ? 'poe2' : 'poe1';
+  const stored = settings.services?.profile || {};
+  const baseUrl = servicesBaseUrlPreview();
+  return {
+    ok: true,
+    linked: false,
+    online: false,
+    backend: { ok: false, baseUrl, version: null, error: null },
+    baseUrl,
+    user: null,
+    presence: null,
+    profile: {
+      game,
+      league: null,
+      character: stored.poeCharacter || stored.displayName || null,
+      className: null,
+      level: stored.level == null ? null : stored.level
+    },
+    log: servicesLogStatusSnapshot(),
+    lastError: null
+  };
+}
+
+/** Call one bridge method from IPC; never throws across the boundary. */
+function servicesBridgeCall(method, ...args) {
+  if (!servicesBridge || typeof servicesBridge[method] !== 'function') {
+    return Promise.resolve({
+      ok: false,
+      error: { code: 'unavailable', message: 'Services is not ready. Try again in a moment.' },
+      message: 'Services is not ready. Try again in a moment.'
+    });
   }
-  incomingRequestState = next;
+  try {
+    return Promise.resolve(servicesBridge[method](...args));
+  } catch (error) {
+    const message = error && error.message ? error.message : 'Services request failed.';
+    return Promise.resolve({ ok: false, error: { code: 'error', message }, message });
+  }
+}
+
+/** Broadcast the full servicesStatus() payload to every Nyxih window. */
+function broadcastServicesStatus(status) {
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win || win.isDestroyed()) continue;
+    try {
+      win.webContents.send('nyxih:services:status', status);
+    } catch {
+      /* window is closing */
+    }
+  }
+}
+
+function sendServicesEvent(channel, payload) {
+  if (!servicesWindow || servicesWindow.isDestroyed()) return;
+  try {
+    servicesWindow.webContents.send(channel, payload);
+  } catch {
+    /* window is closing */
+  }
+}
+
+/** Fire-and-forget bridge work from callbacks without unhandled rejections. */
+function runServicesTask(task) {
+  if (task && typeof task.catch === 'function') task.catch(() => {});
+  return task;
+}
+
+async function resolvePoeAccountForLink() {
+  try {
+    // Only PoE 1's local trade session exposes the account name; never send a
+    // session cookie anywhere.
+    if (settingsStore.get().gameProfile !== 'poe1') return '';
+    const profile = await searchService.loginProfile();
+    return profile && profile.loggedIn && profile.account ? String(profile.account) : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Build one Services runtime. Everything is injectable so tests/SMOKE can swap
+ * the transport, token, profile, game state and game sender without touching
+ * Electron or the network.
+ *
+ * In SMOKE the defaults are the in-process fake transport + recorded game
+ * sender + memory-only token store + no-op settings writes, so a smoke run can
+ * never hit the real API, type into the game, or touch the real Services token.
+ */
+function createServicesRuntime(overrides = {}) {
+  const smoke = overrides.smoke !== undefined ? Boolean(overrides.smoke) : SMOKE;
+  let transport = overrides.transport || null;
+  let smokeGame = overrides.game || null;
+  if (smoke && !overrides.fetchImpl && !overrides.api) {
+    if (!transport) transport = createSmokeTransport();
+    if (!smokeGame) smokeGame = createSmokeGameAdapter();
+  }
+  if (smoke) servicesSmoke = { transport: transport || null, game: smokeGame || null };
+
+  const env = overrides.env || (smoke ? {} : process.env);
+  const userDataDir = overrides.userDataDir || app.getPath('userData');
+  const tokenStore =
+    overrides.tokenStore ||
+    createServicesTokenStore({
+      safeStorage: smoke ? null : safeStorage,
+      userDataDir: smoke ? '' : userDataDir,
+      env,
+      memoryOnly: smoke
+    });
+  if (overrides.token) tokenStore.setMemoryToken(overrides.token);
+  else if (smoke && transport && !overrides.tokenStore && !overrides.noSmokeToken) {
+    tokenStore.setMemoryToken(transport.token);
+  }
+
+  const settingsForBridge =
+    overrides.settings ||
+    (smoke
+      ? {
+          get: () => {
+            const current = settingsStore.get();
+            return {
+              ...current,
+              services: { baseUrl: '', profile: {} }
+            };
+          },
+          update: () => ({})
+        }
+      : settingsStore);
+
+  const getProfile =
+    overrides.getProfile ||
+    (transport
+      ? () => transport.profile
+      : () => resolveServicesPresenceProfile());
+  const getGameState =
+    overrides.getGameState || (() => ({ running: gameRunning, focused: gameFocused }));
+  const getLogStatus = overrides.getLogStatus || (() => servicesLogStatusSnapshot());
+
+  const game =
+    smokeGame ||
+    overrides.game ||
+    (smoke
+      ? {
+          focus: async () => ({ ok: true }),
+          send: async () => ({ ok: false, reason: 'no-input' }),
+          copy: () => false
+        }
+      : {
+          focus: async () => {
+            try {
+              await focusGame(settingsStore.get().gameProfile === 'poe1' ? 'poe1' : 'poe2');
+              return { ok: true };
+            } catch {
+              return { ok: false };
+            }
+          },
+          send: async (text) => sendChatCommand(text),
+          copy: (text) => {
+            try {
+              clipboard.writeText(String(text || ''));
+              return true;
+            } catch {
+              return false;
+            }
+          }
+        });
+
+  const bridge = createLiveBridge({
+    settings: settingsForBridge,
+    tokenStore,
+    env,
+    ...(transport ? { fetchImpl: transport.fetchImpl } : {}),
+    ...(overrides.fetchImpl ? { fetchImpl: overrides.fetchImpl } : {}),
+    ...(overrides.primaryBaseUrl ? { primaryBaseUrl: overrides.primaryBaseUrl } : {}),
+    ...(overrides.fallbackBaseUrl ? { fallbackBaseUrl: overrides.fallbackBaseUrl } : {}),
+    ...(overrides.heartbeatMs !== undefined ? { heartbeatMs: overrides.heartbeatMs } : {}),
+    ...(overrides.incomingPollMs !== undefined ? { incomingPollMs: overrides.incomingPollMs } : {}),
+    ...(overrides.focusDelayMs !== undefined
+      ? { focusDelayMs: overrides.focusDelayMs }
+      : smoke
+        ? { focusDelayMs: 0 }
+        : {}),
+    ...(overrides.requestTimeoutMs !== undefined ? { requestTimeoutMs: overrides.requestTimeoutMs } : {}),
+    ...(overrides.healthTimeoutMs !== undefined ? { healthTimeoutMs: overrides.healthTimeoutMs } : {}),
+    ...(overrides.identityTimeoutMs !== undefined ? { identityTimeoutMs: overrides.identityTimeoutMs } : {}),
+    ...(overrides.shutdownTimeoutMs !== undefined ? { shutdownTimeoutMs: overrides.shutdownTimeoutMs } : {}),
+    getProfile,
+    getGameState,
+    getLogStatus,
+    getPoeAccount: overrides.getPoeAccount || (smoke ? null : resolvePoeAccountForLink),
+    game,
+    onStatus: overrides.onStatus || ((status) => broadcastServicesStatus(status)),
+    onIncoming: overrides.onIncoming || ((state) => applyLiveIncomingState(state)),
+    onShowPopup: overrides.onShowPopup || ((popup) => onShowIncomingPopup(popup)),
+    onBuyerReply:
+      overrides.onBuyerReply ||
+      ((info) => sendServicesEvent('nyxih:services:request-update', info)),
+    onListingsChanged:
+      overrides.onListingsChanged ||
+      ((info) => sendServicesEvent('nyxih:services:listings-changed', info)),
+    log: overrides.log || ((entry) => writeHotkeyDebug({ event: 'services', ...entry }))
+  });
+  return { bridge, transport, game, tokenStore };
+}
+
+/** Stop the current runtime without a final network heartbeat (SMOKE/tests). */
+function stopServicesRuntime() {
+  if (servicesBridge) {
+    try {
+      servicesBridge.stop();
+    } catch {
+      /* best effort */
+    }
+    servicesBridge = null;
+  }
+  incomingRequestState = null;
   hideIncomingRequestWindow();
+}
+
+/**
+ * Build and start a fresh runtime, replacing the current one. SMOKE/tests call
+ * this to reset the deterministic transport/game sender or inject overrides.
+ */
+async function installServicesRuntime(overrides = {}) {
+  stopServicesRuntime();
+  const runtime = createServicesRuntime(overrides);
+  servicesBridge = runtime.bridge;
+  servicesBridge.start();
+  return runtime;
 }
 
 async function openServicesWindow(payload = {}) {
@@ -3242,6 +3587,13 @@ function shutdownCleanly() {
     campaignService?.stop();
   } catch {
     /* stopping is best effort */
+  }
+  // Send one final inGame:false heartbeat before the app goes away; bounded and
+  // best effort so a dead network never delays quitting.
+  try {
+    runServicesTask(servicesBridge?.shutdown?.());
+  } catch {
+    /* best effort */
   }
   try {
     servicesLogBridge?.stop();
@@ -3816,6 +4168,25 @@ async function start() {
     openServices: (payload) => openServicesWindow(payload || {}),
     closeServices: () => closeServicesWindow(),
     servicesMeta: () => buildServicesMeta(),
+    servicesStatus: () => (servicesBridge ? servicesBridgeCall('getStatus') : Promise.resolve(servicesUnavailableStatus())),
+    servicesLink: (payload) => servicesBridgeCall('link', payload || {}),
+    servicesUpdateProfile: (payload) => servicesBridgeCall('updateProfile', payload || {}),
+    servicesUnlink: (payload) => servicesBridgeCall('unlink', payload || {}),
+    servicesSetPresence: (payload) => servicesBridgeCall('setPresence', payload || {}),
+    servicesBoard: (query) => servicesBridgeCall('board', query || {}),
+    servicesMyListings: () => servicesBridgeCall('myListings'),
+    servicesCreateListing: (payload) => servicesBridgeCall('createListing', payload || {}),
+    servicesUpdateListing: (id, payload) => servicesBridgeCall('updateListing', id, payload || {}),
+    servicesDeleteListing: (id) => servicesBridgeCall('deleteListing', id),
+    servicesBumpListing: (id) => servicesBridgeCall('bumpListing', id),
+    servicesPauseListing: (id, paused) => servicesBridgeCall('pauseListing', id, paused),
+    servicesSetListingSpots: (id, spots) => servicesBridgeCall('setListingSpots', id, spots),
+    servicesRequests: () => servicesBridgeCall('requests'),
+    servicesPrepareRequest: (listingId) => servicesBridgeCall('prepareRequest', listingId),
+    servicesSendRequest: (id) => servicesBridgeCall('sendRequest', id),
+    servicesRequestAction: (payload) => servicesBridgeCall('requestAction', payload || {}),
+    servicesReviews: (sellerId) => servicesBridgeCall('reviews', sellerId),
+    servicesReport: (payload) => servicesBridgeCall('report', payload || {}),
     openIncomingRequest: (payload = {}) => openIncomingRequestWindow(payload || {}),
     incomingRequestAction: (payload = {}) => handleIncomingRequestAction(payload || {}),
     incomingRequestState: () => incomingPopupData(),
@@ -3982,6 +4353,8 @@ async function start() {
       registerHotkeys();
       campaignService?.restartIfNeeded();
       servicesLogBridge?.restartIfNeeded();
+      // A game-profile / league change can change the presence profile.
+      runServicesTask(servicesBridge?.handleProfileChange?.());
       applyNativeThemeBackgrounds();
     },
     onRendererError: reportRendererError,
@@ -4016,18 +4389,32 @@ async function start() {
         companionWindow.webContents.send('nyxih:campaign:changed', state);
       }
       pushTasksState();
+      // Character / level changes are immediate presence events.
+      runServicesTask(servicesBridge?.handleProfileChange?.());
     }
   });
   campaignService.start();
   // Services presence + party sync: Client.txt is passive input only. It feeds
-  // the Services preview (and future heartbeat) so AFK/return and accepted
-  // buyers joining/leaving the area update open spots without extra clicks.
+  // the live bridge (AFK/return, whisper matching, accepted-buyer party sync)
+  // and the Services window log status. Nothing here sends game input.
   servicesLogBridge = createServicesLogBridge({
     enabled: !SMOKE,
     getPath: () => settingsStore.get().clientLogPath || '',
-    onEvent: (event) => sendWhenReady(servicesWindow, 'nyxih:services:log-event', event),
-    onStatus: (status) => sendWhenReady(servicesWindow, 'nyxih:services:log-event', { type: 'status', status })
+    onEvent: (event) => {
+      sendWhenReady(servicesWindow, 'nyxih:services:log-event', event);
+      runServicesTask(servicesBridge?.handleLogEvent?.(event));
+    },
+    onStatus: (status) => {
+      sendWhenReady(servicesWindow, 'nyxih:services:log-event', { type: 'status', status });
+      runServicesTask(servicesBridge?.handleLogStatus?.(status));
+    }
   });
+  // Services live bridge. Unlinked startup makes no network calls; SMOKE uses
+  // the deterministic in-process transport and a recorded game sender (no real
+  // token, no real userData write, no game input).
+  const servicesRuntime = createServicesRuntime({});
+  servicesBridge = servicesRuntime.bridge;
+  servicesBridge.start();
   servicesLogBridge.start();
   ensureLensPlacementMigration();
   ensureIconWindow();
@@ -4041,6 +4428,12 @@ async function start() {
       gameRunning = status.running;
       gameFocused = status.focused;
       captureFrontActive = Boolean(status.capture);
+      runServicesTask(
+        servicesBridge?.handleGameStateChange?.({
+          running: gameRunning,
+          focused: gameFocused
+        })
+      );
       if (status.running) ensureCoreWindows();
       if (status.hwnd) {
         nativeGameOwnerHwnd = String(status.hwnd);
@@ -4238,6 +4631,7 @@ async function runSmoke() {
   let timerHotkeyOk = false;
   let timerOpenHotkeyOk = false;
   let hotkeyRegistrationOk = false;
+  let hotkeyExternalConflicts = [];
   let helperPageOk = false;
   let stopwatchPageOk = false;
   let tasksShown = false;
@@ -4261,26 +4655,32 @@ async function runSmoke() {
   let searchProfileSwitchOk = false;
   let searchFeedbackOk = false;
   let servicesLogoOk = false;
+  let servicesUnlinkedOk = false;
+  let servicesLinkOk = false;
   let servicesBoardOk = false;
+  let servicesRequestModalOk = false;
+  let servicesSendRequestOk = false;
+  let servicesSendFallbackOk = false;
   let servicesIncomingOk = false;
+  let servicesInviteOk = false;
+  let servicesDeclineOk = false;
   let servicesActionsOk = false;
   let servicesReviewOk = false;
-  let servicesPostOk = false;
-  let servicesMenuOk = false;
   let servicesReviewSubmitOk = false;
-  let servicesPostPublishOk = false;
   let servicesReportOk = false;
-  let servicesRequestModalOk = false;
+  let servicesPostOk = false;
+  let servicesPostPublishOk = false;
+  let servicesMenuOk = false;
   let servicesMenuOpenOk = false;
   let servicesAutoOk = false;
   let servicesSpotSyncOk = false;
-  let servicesTitleRequiredOk = false;
   let servicesPriceTypingOk = false;
-  let servicesBulkIconsOk = false;
-  let servicesBeastsOk = false;
   let servicesPoe1BossesOk = false;
+  let servicesMyListingsOk = false;
   let servicesEditSpotsOk = false;
-  let servicesPopupStandaloneOk = false;
+  let servicesOfflineOk = false;
+  let servicesIsolationOk = false;
+  let servicesNoDemoOk = true;
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
   let priceBulkOk = false;
@@ -4389,10 +4789,31 @@ async function runSmoke() {
     // startup conflict gets the normal retry treatment before checking.
     registerHotkeys();
     await wait(220);
+    // Another running app can legitimately own a default accelerator (for example
+    // Control+Shift+G or Alt+R). That is environmental, not a wiring failure:
+    // record the conflict in hotkeyFailures, still exercise the actions directly
+    // below, and only fail when an action has no accelerator or fails to register
+    // for a reason other than "already in use".
+    hotkeyExternalConflicts = [];
     hotkeyRegistrationOk = ['toggleGuide', 'timerInstant', 'timerOpen'].every((action) => {
       const accelerator = settingsStore.get().hotkeys?.[action];
-      return Boolean(accelerator) && globalShortcut.isRegistered(accelerator);
+      if (!accelerator) return false;
+      if (globalShortcut.isRegistered(accelerator)) return true;
+      const conflict = hotkeyFailures.find(
+        (entry) =>
+          entry.action === action &&
+          entry.accelerator === accelerator &&
+          /already in use/i.test(String(entry.error || ''))
+      );
+      if (conflict) {
+        hotkeyExternalConflicts.push({ action, accelerator });
+        return true;
+      }
+      return false;
     });
+    if (hotkeyExternalConflicts.length) {
+      console.warn('SMOKE_HOTKEY_EXTERNAL ' + JSON.stringify(hotkeyExternalConflicts));
+    }
     if (!hotkeyRegistrationOk) {
       console.log(
         'SMOKE_HOTKEY_REG ' +
@@ -5915,519 +6336,1418 @@ async function runSmoke() {
     closeMarketWindow();
     await wait(350);
 
+    /* ---------------- Services: live wiring against the SMOKE transport ---------------- */
+    // Everything here runs on the deterministic in-process smoke transport and a
+    // recorded game adapter: no production network, no real game input and no
+    // real token/userData writes. Two fresh runtimes cover the unlinked -> link
+    // buyer flow and the seeded linked seller/buyer flow.
+    const servicesTokenPath = path.join(app.getPath('userData'), 'services-token.bin');
+    const realServicesDir = path.join(process.env.APPDATA || '', 'Nyxih');
+    const realServicesTokenPath = path.join(realServicesDir, 'services-token.bin');
+    const realServicesSettingsPath = path.join(realServicesDir, 'settings.json');
+    const svcFileState = (file) => {
+      try {
+        const stat = fs.statSync(file);
+        return { exists: true, size: stat.size, mtimeMs: Math.round(stat.mtimeMs) };
+      } catch {
+        return { exists: false, size: 0, mtimeMs: 0 };
+      }
+    };
+    const svcFileServices = (file) => {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return JSON.stringify(parsed && typeof parsed === 'object' ? parsed.services ?? null : null);
+      } catch {
+        return 'missing';
+      }
+    };
+    const svcTokenFileBefore = svcFileState(servicesTokenPath);
+    const svcSettingsBefore = JSON.stringify(settingsStore.get().services || null);
+    const svcRealTokenBefore = svcFileState(realServicesTokenPath);
+    const svcRealServicesBefore = svcFileServices(realServicesSettingsPath);
+
+    const svcEval = (win, script) => win.webContents.executeJavaScript(script);
+    const svcWaitFor = async (win, script, { timeout = 7000, interval = 120, label = 'condition' } = {}) => {
+      const started = Date.now();
+      while (Date.now() - started < timeout) {
+        try {
+          if (win && !win.isDestroyed()) {
+            const value = await svcEval(win, script);
+            if (value) return value;
+          }
+        } catch {
+          /* window may be mid-render */
+        }
+        await wait(interval);
+      }
+      throw new Error(`Services smoke timed out waiting for ${label}`);
+    };
+    const svcWaitForFlag = async (checkFn, label, timeout = 7000) => {
+      const started = Date.now();
+      while (Date.now() - started < timeout) {
+        try {
+          if (checkFn()) return true;
+        } catch {
+          /* keep polling */
+        }
+        await wait(110);
+      }
+      throw new Error(`Services smoke timed out waiting for ${label}`);
+    };
+    const svcClick = async (win, selector) => {
+      const clicked = await svcEval(
+        win,
+        `(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`
+      );
+      if (!clicked) throw new Error(`Services smoke could not click ${selector}`);
+    };
+    const svcSetInput = async (win, selector, value) => {
+      const set = await svcEval(
+        win,
+        `(() => {
+          const el = document.querySelector(${JSON.stringify(selector)});
+          if (!el) return false;
+          el.focus();
+          el.value = ${JSON.stringify(value)};
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          return true;
+        })()`
+      );
+      if (!set) throw new Error(`Services smoke could not set ${selector}`);
+      await wait(90);
+    };
+    const svcSetSelect = async (win, selector, value) => {
+      const set = await svcEval(
+        win,
+        `(() => {
+          const el = document.querySelector(${JSON.stringify(selector)});
+          if (!el) return false;
+          el.value = ${JSON.stringify(value)};
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        })()`
+      );
+      if (!set) throw new Error(`Services smoke could not select ${selector}`);
+      await wait(170);
+    };
+    const svcNoDemo = async (win, rootSelector = '') =>
+      svcEval(
+        win,
+        `(() => {
+          const root = ${rootSelector ? `document.querySelector(${JSON.stringify(rootSelector)})` : 'document.body'};
+          const bad = document.querySelector('.services-preview-strip, .services-preview-chip, [data-action^="demo-"], [data-action^="new-"]');
+          const text = root ? root.innerText : '';
+          return !bad && !/Preview\s+mode|Preview\s+join|Preview\s+leave|New\s+sample\s+request|Preview\s+incoming|Sample\s+listings|CraftyMira/.test(text);
+        })()`
+      );
+
+    const svcCleanCaptures = async (win) => {
+      // Persistent banners/toasts from earlier smoke actions would otherwise sit in
+      // release screenshots: dismiss the banner and wait out the toast first.
+      await svcEval(
+        win,
+        "(() => { const b = document.querySelector('.services-banners .svc-banner-close'); if (b) b.click(); return true; })()"
+      ).catch(() => {});
+      const started = Date.now();
+      while (Date.now() - started < 4200) {
+        const toast = await svcEval(win, "Boolean(document.querySelector('.svc-toast'))").catch(() => false);
+        if (!toast) break;
+        await wait(150);
+      }
+      await wait(160);
+    };
+
+    // ---- A. Unlinked browse -> link identity -> prepare/send request ----
+    await installServicesRuntime({
+      transport: createSmokeTransport(),
+      game: createSmokeGameAdapter(),
+      noSmokeToken: true,
+      incomingPollMs: 600000,
+      heartbeatMs: 600000
+    });
+    await servicesBridge.whenIdle();
+    const svcGameA = servicesSmoke.game;
+    const svcTransportA = servicesSmoke.transport;
+
     await openServicesWindow({ tab: 'board' });
-    await wait(1500);
-    servicesLogoOk = await servicesWindow.webContents.executeJavaScript(
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3", { label: 'unlinked live board' });
+    await wait(300);
+    servicesLogoOk = await svcEval(
+      servicesWindow,
       "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
     );
-    servicesBoardOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const cards = document.querySelectorAll('.svc-card').length;
-      const tabs = document.querySelectorAll('.services-tab').length;
-      const cats = document.querySelectorAll('.services-cat-row').length;
-      const preview = document.querySelector('.services-preview-strip')?.textContent.includes('Preview mode');
-      const sample = [...document.querySelectorAll('.svc-card')].some((card) => card.textContent.includes('The Arbiter'));
-      const bulkCard = document.querySelector('.svc-card-bulk');
-      const bulkIcons = bulkCard ? bulkCard.querySelectorAll('img.svc-coin, img.svc-item-icon').length : 0;
-      return cards >= 4 && tabs === 4 && cats >= 4 && preview && sample && bulkIcons >= 2;
-    })()`);
-    await capture(servicesWindow, 'services-board');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-card-bulk')?.scrollIntoView({ block: 'center' })");
-    await wait(300);
-    await capture(servicesWindow, 'services-board-bulk');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-content')?.scrollTo(0, 0)");
+    const unlinkedState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const cards = [...document.querySelectorAll('.svc-card')];
+        const me = document.querySelector('.services-me-card');
+        return {
+          cards: cards.length,
+          titles: cards.map((card) => card.querySelector('.svc-title')?.textContent.trim() || ''),
+          infoBanner: (document.querySelector('.services-banners .svc-banner.is-info')?.textContent || '').includes('Browsing without a linked identity'),
+          noIdentity: (me?.innerText || '').includes('No identity linked'),
+          requestButtons: document.querySelectorAll('.svc-card [data-action="request"]').length,
+          tabs: document.querySelectorAll('.services-tab').length,
+          ownCards: document.querySelectorAll('.svc-card-own').length,
+          linkButtons: document.querySelectorAll('.services-me-card [data-action="open-identity"]').length
+        };
+      })()`
+    );
+    const expectedUnlinkedTitles = [
+      'Boss carry — The Arbiter & Xesht (T15+)',
+      'T16 Waystone carry — 5 runs',
+      'Sekhemas trial carry — 4 floors'
+    ];
+    servicesUnlinkedOk = Boolean(
+      unlinkedState.cards === 3 &&
+        expectedUnlinkedTitles.every((title) => unlinkedState.titles.includes(title)) &&
+        unlinkedState.infoBanner &&
+        unlinkedState.noIdentity &&
+        unlinkedState.requestButtons === 3 &&
+        unlinkedState.tabs === 4 &&
+        unlinkedState.ownCards === 0 &&
+        unlinkedState.linkButtons >= 1
+    );
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
+    if (!servicesUnlinkedOk) console.log('SMOKE_UNLINKED ' + JSON.stringify(unlinkedState, null, 2));
+    await capture(servicesWindow, 'services-board-unlinked');
+
+    // Link an identity from the modal; empty display name must be rejected client-side.
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Link Services identity\"]')", { label: 'link identity modal' });
+    await wait(280);
+    await capture(servicesWindow, 'services-identity-link');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
     await wait(220);
+    const linkValidation = await svcEval(servicesWindow, "document.querySelector('.svc-modal .svc-form-error')?.textContent.trim() || ''");
+    const linkModalState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const fields = ['#identity-displayName', '#identity-poeCharacter', '#identity-level', '#identity-contactIgn', '#identity-contactDiscord', '#identity-region', '#identity-showLevel'];
+        return {
+          fields: fields.filter((id) => !!document.querySelector(id)).length,
+          prefilledCharacter: document.querySelector('#identity-poeCharacter')?.value || '',
+          submitLabel: document.querySelector('.svc-modal [data-action="identity-submit"]')?.textContent.trim() || ''
+        };
+      })()`
+    );
+    await svcSetInput(servicesWindow, '#identity-displayName', 'SmokeLinker');
+    await svcSetInput(servicesWindow, '#identity-poeCharacter', 'SmokeLinker');
+    await svcSetInput(servicesWindow, '#identity-level', '90');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-submit"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => {
+        const me = document.querySelector('.services-me-card');
+        return !document.querySelector('.svc-modal') && me && me.innerText.includes('SmokeLinker') && me.innerText.includes('Linked via Nyxih login');
+      })()`,
+      { label: 'identity linked' }
+    );
+    await wait(500);
+    const linkSnap = svcTransportA.snapshot();
+    const linkedUser = Object.values(linkSnap.users).find((user) => user.displayName === 'SmokeLinker');
+    const linkTokenSource = servicesBridge.tokenSource();
+    const linkTokenCount = Object.keys(linkSnap.tokens).length;
 
-    // Preview Client.txt AFK / return: presence chip and Available-now visibility.
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"demo-afk\"]')?.click()");
-    await wait(380);
-    const afkOn = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !!document.querySelector('.services-auto-chip') &&
-        document.querySelector('.services-presence-pill')?.textContent.includes('AFK · auto') &&
-        !document.querySelector('.svc-card-own');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"demo-return\"]')?.click()");
-    await wait(380);
-    const afkOff = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !document.querySelector('.services-auto-chip') &&
-        document.querySelector('.services-presence-pill')?.textContent.includes('Available') &&
-        !!document.querySelector('.svc-card-own');
-    })()`);
-    servicesAutoOk = Boolean(afkOn && afkOff);
-    // Let the AFK/return toast clear before capturing the minimal New request popup.
-    await wait(2500);
-
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-icon-btn[data-action=\"open-incoming\"]')?.click()");
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
-      await wait(150);
-    }
-    await wait(350);
-    const popupIndependent = Boolean(
-      incomingRequestWindow &&
-        !incomingRequestWindow.isDestroyed() &&
-        incomingRequestWindow !== servicesWindow &&
-        incomingRequestWindow.isVisible()
+    // Linked identity modal: update / unlink / delete are gated and the token stays encrypted.
+    await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Services identity\"]')", { label: 'linked identity modal' });
+    const identityModal = await svcEval(
+      servicesWindow,
+      `(() => {
+        const modal = document.querySelector('.svc-modal[aria-label="Services identity"]');
+        const text = modal?.innerText || '';
+        return {
+          save: !!modal?.querySelector('[data-action="identity-submit"]'),
+          unlink: !!modal?.querySelector('[data-action="identity-unlink"]'),
+          deleteData: !!modal?.querySelector('[data-action="identity-delete"]'),
+          encryptedCopy: /encrypted|DPAPI/i.test(text)
+        };
+      })()`
     );
-    const popupBounds = popupIndependent ? incomingRequestWindow.getBounds() : null;
-    const popupArea = screen.getPrimaryDisplay().workArea;
-    const incomingState = popupIndependent
-      ? await incomingRequestWindow.webContents.executeJavaScript(`(() => {
-          const popup = document.querySelector('.incoming-popup');
-          if (!popup) return null;
-          const rule = popup.querySelector('img.brand-rule');
-          return {
-            title: popup.querySelector('.incoming-title')?.textContent.trim() || '',
-            ruleLoaded: !!rule && rule.complete && rule.naturalWidth > 0,
-            text: popup.querySelector('.incoming-line')?.textContent.trim() || '',
-            buttons: [...popup.querySelectorAll('.incoming-actions .svc-btn')].map((b) => b.textContent.trim()),
-            width: Math.round(popup.getBoundingClientRect().width),
-            body: popup.innerText
-          };
-        })()`)
-      : null;
-    const servicesModalOpen = await servicesWindow.webContents.executeJavaScript(
-      "Boolean(document.querySelector('.svc-modal-mini, .svc-modal-incoming'))"
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-identity');
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-unlink"]');
+    await wait(240);
+    const unlinkConfirm = await svcEval(
+      servicesWindow,
+      `(() => {
+        const confirm = document.querySelector('.svc-modal .svc-confirm');
+        return {
+          shown: !!confirm,
+          text: confirm?.innerText || '',
+          confirmButton: !!confirm?.querySelector('[data-action="identity-confirm-unlink"]'),
+          keepButton: !!confirm?.querySelector('[data-action="identity-confirm-cancel"]')
+        };
+      })()`
     );
-    servicesIncomingOk = Boolean(
-      popupIndependent &&
-        incomingState &&
-        incomingState.title === 'New request' &&
-        incomingState.ruleLoaded &&
-        incomingState.text === '@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"' &&
-        incomingState.buttons.length === 2 &&
-        incomingState.buttons[0] === 'Invite' &&
-        incomingState.buttons[1] === 'Decline' &&
-        incomingState.width <= 460 &&
-        !/Accept|One action per click|Copy reply|NX-7K3F2A|Ready when you are/.test(incomingState.body) &&
-        !servicesModalOpen &&
-        popupBounds &&
-        Math.abs(popupBounds.x + popupBounds.width / 2 - (popupArea.x + popupArea.width / 2)) <= 2 &&
-        Math.abs(popupBounds.y + popupBounds.height - (popupArea.y + popupArea.height - 18)) <= 2
+    const linkedAfterConfirmGate = servicesBridge.isLinked();
+    const tokenSourceAfterGate = servicesBridge.tokenSource();
+    await svcClick(servicesWindow, '.svc-modal [data-action="identity-confirm-cancel"]');
+    await wait(200);
+    await svcClick(servicesWindow, '.svc-modal [data-action="close-modal"]');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'identity modal closed' });
+    servicesLinkOk = Boolean(
+      linkValidation.includes('display name') &&
+        linkModalState.fields === 7 &&
+        linkModalState.prefilledCharacter === 'NyxihTester' &&
+        linkedUser &&
+        linkedUser.displayName === 'SmokeLinker' &&
+        linkTokenCount === 7 &&
+        linkTokenSource === 'memory' &&
+        identityModal.save &&
+        identityModal.unlink &&
+        identityModal.deleteData &&
+        identityModal.encryptedCopy &&
+        unlinkConfirm.shown &&
+        unlinkConfirm.confirmButton &&
+        unlinkConfirm.keepButton &&
+        /Unlink this PC\?/.test(unlinkConfirm.text) &&
+        linkedAfterConfirmGate &&
+        tokenSourceAfterGate === 'memory'
     );
-    if (!servicesIncomingOk) {
+    if (!servicesLinkOk) {
       console.log(
-        'SMOKE_INCOMING ' +
+        'SMOKE_LINK ' +
           JSON.stringify(
-            { incomingState, popupBounds, popupArea, popupIndependent, servicesModalOpen },
+            { linkValidation, linkModalState, linkedUser, linkTokenCount, linkTokenSource, identityModal, unlinkConfirm, linkedAfterConfirmGate, tokenSourceAfterGate },
             null,
             2
           )
       );
     }
-    await capture(incomingRequestWindow, 'services-incoming');
 
-    // Decline: closes the popup, queues the "your request was declined" whisper.
-    await incomingRequestWindow.webContents.executeJavaScript(
-      "document.querySelector('.incoming-actions [data-action=\"decline\"]')?.click()"
-    );
-    await wait(450);
-    const popupHiddenAfterDecline = Boolean(
-      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
-    );
-    const declineToast = await servicesWindow.webContents.executeJavaScript(
-      "document.querySelector('.svc-toast')?.textContent || ''"
-    );
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"requests\"]')?.click()");
-    await wait(350);
-    const declineMessage = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const card = document.querySelector('.svc-req-card');
-      return { text: card?.innerText || '', message: card?.querySelector('code')?.textContent || '' };
-    })()`);
-    const declineOk = Boolean(
-      popupHiddenAfterDecline &&
-        declineToast.includes('Declined — message queued') &&
-        declineMessage.message === '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.'
-    );
-
-    // Fresh sample request -> standalone popup; Invite accepts + invites in one click.
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"new-incoming\"]')?.click()");
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
-      await wait(150);
-    }
+    // Prepare + Send request: one whisper, one recorded game action, no retry.
+    const trialWhisper = '/w Warden requests: Trial carry — Sekhemas, Trial of the Sekhemas (4 floors) — 5 exalted';
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-card [data-action=\"request\"][data-listing=\"lst_smoke_trial\"]')", { label: 'trial request button' });
     await wait(300);
-    await incomingRequestWindow.webContents.executeJavaScript(
-      "document.querySelector('.incoming-actions [data-action=\"invite\"]')?.click()"
+    await svcClick(servicesWindow, '.svc-card [data-action="request"][data-listing="lst_smoke_trial"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] .svc-whisper')", { label: 'request modal prepared' });
+    await wait(220);
+    const prepareState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const modal = document.querySelector('.svc-modal[aria-label="Send request"]');
+        const whisper = modal?.querySelector('.svc-whisper')?.innerText.replace(/\\s+/g, ' ').trim() || '';
+        return {
+          whisper,
+          hasSend: !!modal?.querySelector('[data-action="send-request"]'),
+          hasCopy: !!modal?.querySelector('[data-action="copy-request-whisper"]'),
+          body: modal?.innerText || ''
+        };
+      })()`
     );
-    await wait(450);
-    const popupHiddenAfterInvite = Boolean(
-      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
+    const sendsAtPrepare = svcGameA.state.sends.slice();
+    servicesRequestModalOk = Boolean(
+      prepareState.whisper.includes(trialWhisper) &&
+        prepareState.hasSend &&
+        prepareState.hasCopy &&
+        sendsAtPrepare.length === 0 &&
+        !prepareState.body.includes('Nyxih request #')
     );
-    const invitedState = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const toast = document.querySelector('.svc-toast')?.textContent || '';
-      const card = document.querySelector('.svc-req-card');
-      return { toast, cardText: card?.innerText || '' };
-    })()`);
-    const invited = Boolean(
-      popupHiddenAfterInvite &&
-        invitedState.toast.includes('Invite queued: /invite Astra') &&
-        invitedState.cardText.includes('Invited')
+    if (!servicesRequestModalOk) console.log('SMOKE_REQUEST_MODAL ' + JSON.stringify({ prepareState, sendsAtPrepare }, null, 2));
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-request');
+    await svcClick(servicesWindow, '[data-action="send-request"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => {
+        if (document.querySelector('.svc-modal')) return false;
+        if (document.querySelector('.services-tab.is-active')?.dataset.tab !== 'requests') return false;
+        return [...document.querySelectorAll('.svc-req-card')].some((card) => card.textContent.includes('Warden'));
+      })()`,
+      { label: 'outgoing request card' }
     );
+    await wait(550);
+    const sendResultState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = [...document.querySelectorAll('.svc-req-card')].find((entry) => entry.textContent.includes('Warden'));
+        return {
+          card: card?.innerText || '',
+          banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim()),
+          toast: document.querySelector('.svc-toast')?.textContent || ''
+        };
+      })()`
+    );
+    const sendsAfterRequest = svcGameA.state.sends.slice();
+    const copiesAfterRequest = svcGameA.state.copies.slice();
+    const focusesAfterRequest = svcGameA.state.focuses;
+    const reqSnapA = svcTransportA.snapshot();
+    const newTrialRequest = reqSnapA.requests.find((row) => String(row.id).startsWith('req_smoke_new_') && row.listingId === 'lst_smoke_trial');
+    servicesSendRequestOk = Boolean(
+      sendsAfterRequest.length === 1 &&
+        sendsAfterRequest[0] === trialWhisper &&
+        copiesAfterRequest.length === 0 &&
+        focusesAfterRequest >= 1 &&
+        newTrialRequest &&
+        newTrialRequest.status === 'pending' &&
+        /your request/i.test(sendResultState.card) &&
+        sendResultState.card.includes('Warden') &&
+        sendResultState.card.includes('Waiting for seller') &&
+        (sendResultState.banners.some((text) => text.includes('Request sent — one whisper was sent to the seller.')) ||
+          sendResultState.toast.includes('Request sent'))
+    );
+    if (!servicesSendRequestOk) {
+      console.log('SMOKE_SEND_REQUEST ' + JSON.stringify({ sendsAfterRequest, copiesAfterRequest, focusesAfterRequest, newTrialRequest, sendResultState }, null, 2));
+    }
 
-    // Party/area sync on the request desk card: buyer joins -> one open spot held; leaves -> back.
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-join\"]')?.click()");
-    await wait(420);
-    const joined = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const card = document.querySelector('.svc-req-card');
-      const sync = card?.querySelector('.svc-party-sync');
-      return !!sync && sync.classList.contains('is-joined') && card.innerText.includes('1 open left') &&
-        !card.querySelector('[data-action="demo-party-leave"]')?.disabled;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-leave\"]')?.click()");
-    await wait(420);
-    const partyLeft = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const card = document.querySelector('.svc-req-card');
-      const sync = card?.querySelector('.svc-party-sync');
-      return !!sync && !sync.classList.contains('is-joined') &&
-        !card.querySelector('[data-action="demo-party-join"]')?.disabled;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-join\"]')?.click()");
-    await wait(420);
-    const partyRejoined = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !!document.querySelector('.svc-req-card .svc-party-sync.is-joined');
-    })()`);
-    servicesSpotSyncOk = Boolean(joined && partyLeft && partyRejoined);
-
-    const requestsReady = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return document.querySelectorAll('.svc-req-card').length >= 2 && !!document.querySelector('[data-action="buyer-complete"]');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"buyer-complete\"]')?.click()");
+    // Copy fallback: a failed direct send copies once and never retries.
+    const bossWhisper = '/w VaalQueen requests: Boss carry — The Arbiter & Xesht (T15+) — 2 divine';
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-card [data-action=\"request\"][data-listing=\"lst_smoke_boss\"]')", { label: 'boss request button' });
+    await wait(300);
+    await svcClick(servicesWindow, '.svc-card [data-action="request"][data-listing="lst_smoke_boss"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] .svc-whisper')", { label: 'boss request modal' });
+    await wait(200);
+    svcGameA.state.failSends = true;
+    await svcClick(servicesWindow, '[data-action="send-request"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => !document.querySelector('.svc-modal') && document.querySelector('.services-tab.is-active')?.dataset.tab === 'requests' && [...document.querySelectorAll('.svc-req-card')].some((card) => card.textContent.includes('VaalQueen')))()`,
+      { label: 'copy-fallback outgoing card' }
+    );
+    await wait(550);
+    svcGameA.state.failSends = false;
+    const fallbackState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = [...document.querySelectorAll('.svc-req-card')].find((entry) => entry.textContent.includes('VaalQueen'));
+        return {
+          card: card?.innerText || '',
+          warnBanner: [...document.querySelectorAll('.services-banners .svc-banner.is-warn')].map((b) => b.textContent.trim()),
+          banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim())
+        };
+      })()`
+    );
+    const sendsAfterFallback = svcGameA.state.sends.slice();
+    const copiesAfterFallback = svcGameA.state.copies.slice();
+    const newBossRequest = svcTransportA.snapshot().requests.find((row) => String(row.id).startsWith('req_smoke_new_') && row.listingId === 'lst_smoke_boss');
+    servicesSendFallbackOk = Boolean(
+      sendsAfterFallback.length === 2 &&
+        sendsAfterFallback[1] === bossWhisper &&
+        copiesAfterFallback.length === 1 &&
+        copiesAfterFallback[0] === bossWhisper &&
+        newBossRequest &&
+        newBossRequest.status === 'pending' &&
+        fallbackState.warnBanner.some((text) => text.includes('Copied to clipboard — paste in game.')) &&
+        fallbackState.card.includes('Waiting for seller')
+    );
+    if (!servicesSendFallbackOk) {
+      console.log('SMOKE_SEND_FALLBACK ' + JSON.stringify({ sendsAfterFallback, copiesAfterFallback, newBossRequest, fallbackState }, null, 2));
+    }
+    closeServicesWindow();
     await wait(350);
-    servicesReviewOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const review = document.querySelector('.svc-review');
-      return !!review && review.textContent.includes('How was your service with CraftyMira') && !!document.querySelector('[data-action="review-submit"]');
-    })()`);
-    await capture(servicesWindow, 'services-requests');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"review-up\"]')?.click()");
-    await wait(180);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"review-submit\"]')?.click()");
-    await wait(320);
-    servicesReviewSubmitOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const done = document.querySelector('.svc-review-done');
-      return !!done && done.textContent.includes('Good') && document.querySelector('.svc-review')?.textContent.includes('Review posted');
-    })()`);
-    servicesActionsOk = Boolean(invited && declineOk && requestsReady);
 
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
+    // ---- B. Seeded linked runtime: standalone popup, menu, desk, listings, post, offline ----
+    await installServicesRuntime({
+      transport: createSmokeTransport(),
+      game: createSmokeGameAdapter(),
+      incomingPollMs: 600000,
+      heartbeatMs: 600000
+    });
+    await servicesBridge.whenIdle();
+    const svcGameB = servicesSmoke.game;
+    const svcTransportB = servicesSmoke.transport;
+    const svcIds = svcTransportB.ids;
+
+    // A new pending request pops automatically as the standalone bottom-centre popup, Services closed.
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
+      await wait(120);
+    }
     await wait(450);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"publish-listing\"]')?.click()");
-    await wait(250);
-    servicesTitleRequiredOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const error = document.querySelector('.svc-form-error');
-      return !!error && /title/i.test(error.textContent);
-    })()`);
-    const bossOptionsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const select = document.getElementById('post-target');
-      return !!select && select.options.length > 20 && select.querySelectorAll('optgroup').length >= 2;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"trial\"]')?.click()");
-    await wait(280);
-    const trialOptionsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const select = document.getElementById('post-target');
-      if (!select) return false;
-      const text = [...select.options].map((option) => option.textContent).join('|');
-      return text.includes('Trial of the Sekhemas — all 8 points') &&
-        text.includes('3rd & 4th points') &&
-        text.includes('Trial of Chaos');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"carries\"]')?.click()");
-    await wait(400);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"boss\"]')?.click()");
-    await wait(280);
-    servicesPostOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !!document.getElementById('post-title') && document.querySelectorAll('.svc-type-card').length === 3 && !!document.querySelector('.svc-preview-pane .svc-card');
-    })()`) && bossOptionsOk && trialOptionsOk;
+    const popupReady = Boolean(incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible());
+    const popupState = popupReady
+      ? await svcEval(
+          incomingRequestWindow,
+          `(() => {
+            const popup = document.querySelector('.incoming-popup');
+            if (!popup) return null;
+            const rule = popup.querySelector('img.brand-rule');
+            return {
+              title: popup.querySelector('.incoming-title')?.textContent.trim() || '',
+              ruleLoaded: !!rule && rule.complete && rule.naturalWidth > 0,
+              line: popup.querySelector('.incoming-line')?.textContent.trim() || '',
+              buttons: [...popup.querySelectorAll('.incoming-actions .svc-btn')].map((b) => b.textContent.trim()),
+              width: Math.round(popup.getBoundingClientRect().width),
+              body: popup.innerText || ''
+            };
+          })()`
+        )
+      : null;
+    const servicesWindowClosed = !servicesWindow || servicesWindow.isDestroyed() || !servicesWindow.isVisible();
+    const popupIndependent = Boolean(popupReady && incomingRequestWindow !== servicesWindow && servicesWindowClosed);
+    const popupBounds = popupIndependent ? incomingRequestWindow.getBounds() : null;
+    const popupArea = screen.getPrimaryDisplay().workArea;
+    servicesIncomingOk = Boolean(
+      popupIndependent &&
+        popupState &&
+        popupState.title === 'New request' &&
+        popupState.ruleLoaded &&
+        popupState.line === '@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"' &&
+        popupState.buttons.length === 2 &&
+        popupState.buttons[0] === 'Invite' &&
+        popupState.buttons[1] === 'Decline' &&
+        popupState.width <= 460 &&
+        !/Accept|One action per click|Copy reply|NX-|Ready when you are/.test(popupState.body) &&
+        popupBounds &&
+        Math.abs(popupBounds.x + popupBounds.width / 2 - (popupArea.x + popupArea.width / 2)) <= 2 &&
+        Math.abs(popupBounds.y + popupBounds.height - (popupArea.y + popupArea.height - 18)) <= 2
+    );
+    if (!servicesIncomingOk) {
+      console.log('SMOKE_INCOMING ' + JSON.stringify({ popupReady, popupState, popupBounds, popupArea, popupIndependent, servicesWindowClosed }, null, 2));
+    }
+    await capture(incomingRequestWindow, 'services-incoming');
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(incomingRequestWindow));
 
-    // Price field regression: typing 100 must not become 001 (no re-render of
-    // the form while typing; preview updates separately).
-    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-priceAmount'); window.__svcPriceEl = el; el.focus(); el.value = ''; return true; })()");
+    // Popup Invite = exactly one recorded /invite, no retries, Services window stays closed.
+    await svcClick(incomingRequestWindow, '.incoming-actions [data-action="invite"]');
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      if (!incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()) break;
+      await wait(120);
+    }
+    await wait(320);
+    const popupHiddenAfterInvite = Boolean(!incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible());
+    const inviteSends = svcGameB.state.sends.slice();
+    const inviteCopies = svcGameB.state.copies.slice();
+    const inviteFocuses = svcGameB.state.focuses;
+    const astraRow = svcTransportB.snapshot().requests.find((row) => row.id === svcIds.incomingRequest);
+    const servicesStillClosedAfterInvite = !servicesWindow || servicesWindow.isDestroyed() || !servicesWindow.isVisible();
+    servicesInviteOk = Boolean(
+      popupHiddenAfterInvite &&
+        servicesStillClosedAfterInvite &&
+        inviteSends.length === 1 &&
+        inviteSends[0] === '/invite Astra' &&
+        inviteCopies.length === 0 &&
+        inviteFocuses >= 1 &&
+        astraRow &&
+        astraRow.status === 'invited'
+    );
+    if (!servicesInviteOk) {
+      console.log('SMOKE_INVITE ' + JSON.stringify({ popupHiddenAfterInvite, servicesStillClosedAfterInvite, inviteSends, inviteCopies, inviteFocuses, astraStatus: astraRow && astraRow.status }, null, 2));
+    }
+
+    // The next pending request (Kael) pops once; Decline = exactly one recorded whisper.
+    await servicesBridge.refreshIncoming({ showNew: true, reason: 'smoke' });
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
+      await wait(120);
+    }
+    await wait(480);
+    const kaelPopupReady = Boolean(incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible());
+    const kaelPopup = kaelPopupReady
+      ? await svcEval(
+          incomingRequestWindow,
+          `(() => {
+            const popup = document.querySelector('.incoming-popup');
+            return {
+              line: popup?.querySelector('.incoming-line')?.textContent.trim() || '',
+              buttons: [...(popup?.querySelectorAll('.incoming-actions .svc-btn') || [])].map((b) => b.textContent.trim()),
+              title: popup?.querySelector('.incoming-title')?.textContent.trim() || ''
+            };
+          })()`
+        )
+      : null;
+    const kaelExpectedLine = '@From Kael: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"';
+    const declineLine = '/w Kael Your request for "T16 Waystone carry — 5 runs" was declined.';
+    if (kaelPopup && kaelPopup.line === kaelExpectedLine) {
+      await svcClick(incomingRequestWindow, '.incoming-actions [data-action="decline"]');
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        if (!incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()) break;
+        await wait(120);
+      }
+    }
+    await wait(320);
+    const popupHiddenAfterDecline = Boolean(!incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible());
+    const declineSends = svcGameB.state.sends.slice();
+    const declineCopies = svcGameB.state.copies.slice();
+    const kaelRow = svcTransportB.snapshot().requests.find((row) => row.id === svcIds.incomingRequest2);
+    servicesDeclineOk = Boolean(
+      kaelPopup &&
+        kaelPopup.title === 'New request' &&
+        kaelPopup.line === kaelExpectedLine &&
+        kaelPopup.buttons.join('|') === 'Invite|Decline' &&
+        popupHiddenAfterDecline &&
+        declineSends.length === 2 &&
+        declineSends[1] === declineLine &&
+        declineCopies.length === 0 &&
+        kaelRow &&
+        kaelRow.status === 'declined'
+    );
+    if (!servicesDeclineOk) {
+      console.log('SMOKE_DECLINE ' + JSON.stringify({ kaelPopupReady, kaelPopup, popupHiddenAfterDecline, declineSends, declineCopies, kaelStatus: kaelRow && kaelRow.status }, null, 2));
+    }
+
+    // Companion menu: live cards, no preview chip, and "Open incoming request" never fabricates a request.
+    await svcEval(companionWindow, "document.querySelector('.rail-btn[data-view=\"services\"]')?.click()");
+    await svcWaitFor(companionWindow, "!!document.querySelector('#services-open-board')", { label: 'services menu' });
+    await wait(380);
+    const menuState = await svcEval(
+      companionWindow,
+      `(() => {
+        const menu = document.querySelector('.services-menu-view');
+        const incomingBtn = document.querySelector('#services-open-incoming');
+        return {
+          openBoard: !!document.querySelector('#services-open-board'),
+          cards: document.querySelectorAll('.services-menu-card').length,
+          incomingLive: !!incomingBtn && incomingBtn.dataset.openIncomingLive === '1',
+          previewChip: !!document.querySelector('.services-preview-chip'),
+          previewCopy: /Preview\s+incoming|New\s+sample\s+request|Preview\s+mode|sample/i.test(menu?.innerText || ''),
+          safetyNote: /Listing board only/.test(menu?.innerText || '')
+        };
+      })()`
+    );
+    await svcClick(companionWindow, '#services-open-incoming');
+    await wait(650);
+    const menuNote = await svcEval(
+      companionWindow,
+      `(() => {
+        const note = document.querySelector('#services-menu-live-note');
+        return { text: note?.textContent || '', hidden: note ? note.hidden : true };
+      })()`
+    );
+    const popupHiddenAfterMenuClick = Boolean(!incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible());
+    const servicesClosedAtMenu = !servicesWindow || servicesWindow.isDestroyed() || !servicesWindow.isVisible();
+    servicesMenuOk = Boolean(
+      menuState.openBoard &&
+        menuState.cards >= 3 &&
+        menuState.incomingLive &&
+        !menuState.previewChip &&
+        !menuState.previewCopy &&
+        menuState.safetyNote &&
+        !menuNote.hidden &&
+        menuNote.text.includes('No active request right now') &&
+        popupHiddenAfterMenuClick &&
+        servicesClosedAtMenu
+    );
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(companionWindow, '.services-menu-view'));
+    if (!servicesMenuOk) {
+      console.log('SMOKE_MENU ' + JSON.stringify({ menuState, menuNote, popupHiddenAfterMenuClick, servicesClosedAtMenu }, null, 2));
+    }
+    await capture(companionWindow, 'services-menu');
+
+    await svcClick(companionWindow, '#services-open-board');
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      if (servicesWindow && !servicesWindow.isDestroyed() && servicesWindow.isVisible()) break;
+      await wait(120);
+    }
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3 && !!document.querySelector('.svc-card-own')", { label: 'board opened from menu' });
+    await wait(450);
+    servicesMenuOpenOk = Boolean(
+      servicesWindow &&
+        !servicesWindow.isDestroyed() &&
+        servicesWindow.isVisible() &&
+        (await svcEval(servicesWindow, "document.querySelectorAll('.svc-card').length")) >= 3
+    );
+
+    // Live board: seeded listings map to cards, own listing flagged, search and game filter work.
+    servicesLogoOk =
+      servicesLogoOk &&
+      (await svcEval(servicesWindow, "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"));
+    const boardState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const cards = [...document.querySelectorAll('.svc-card')];
+        const own = document.querySelector('.svc-card-own');
+        const me = document.querySelector('.services-me-card')?.innerText || '';
+        return {
+          cards: cards.length,
+          titles: cards.map((card) => card.querySelector('.svc-title')?.textContent.trim() || ''),
+          ownFlag: (own?.textContent || '').includes('Your listing'),
+          ownTitle: own?.querySelector('.svc-title')?.textContent.trim() || '',
+          manageButton: !!own?.querySelector('[data-action="tab"][data-tab="my"]'),
+          ownIncomingButton: (own?.textContent || '').includes('Incoming ·'),
+          requestButtons: document.querySelectorAll('.svc-card [data-action="request"]').length,
+          linkedMe: me.includes('NyxihTester') && me.includes('Linked via Nyxih login'),
+          onlineRow: me.includes('Services online'),
+          bannerError: !!document.querySelector('.services-banners .svc-banner.is-error')
+        };
+      })()`
+    );
+    await svcSetInput(servicesWindow, '#services-search', 'Sekhemas');
+    await wait(320);
+    const searchState = await svcEval(
+      servicesWindow,
+      "(() => ({ cards: document.querySelectorAll('.svc-card').length, titles: [...document.querySelectorAll('.svc-title')].map((n) => n.textContent.trim()) }))()"
+    );
+    await svcSetInput(servicesWindow, '#services-search', '');
+    await wait(320);
+    await svcSetSelect(servicesWindow, '#services-game-filter', 'poe1');
+    await wait(450);
+    const poe1State = await svcEval(
+      servicesWindow,
+      "(() => ({ cards: document.querySelectorAll('.svc-card').length, titles: [...document.querySelectorAll('.svc-title')].map((n) => n.textContent.trim()) }))()"
+    );
+    await svcSetSelect(servicesWindow, '#services-game-filter', 'poe2');
+    await wait(450);
+    const poe2State = await svcEval(
+      servicesWindow,
+      "(() => ({ cards: document.querySelectorAll('.svc-card').length, titles: [...document.querySelectorAll('.svc-title')].map((n) => n.textContent.trim()) }))()"
+    );
+    servicesBoardOk = Boolean(
+      boardState.cards === 3 &&
+        ['T16 Waystone carry — 5 runs', 'Boss carry — The Arbiter & Xesht (T15+)', 'Sekhemas trial carry — 4 floors'].every((title) => boardState.titles.includes(title)) &&
+        boardState.ownFlag &&
+        boardState.ownTitle === 'T16 Waystone carry — 5 runs' &&
+        boardState.manageButton &&
+        boardState.ownIncomingButton &&
+        boardState.requestButtons === 2 &&
+        boardState.linkedMe &&
+        boardState.onlineRow &&
+        !boardState.bannerError &&
+        searchState.cards === 1 &&
+        searchState.titles.includes('Sekhemas trial carry — 4 floors') &&
+        poe1State.cards === 2 &&
+        poe1State.titles.includes('Uber Shaper carry — Standard') &&
+        poe1State.titles.includes('Essence + prefix craft for +2 skill amulet') &&
+        poe2State.cards === 3
+    );
+    if (!servicesBoardOk) {
+      console.log('SMOKE_BOARD ' + JSON.stringify({ boardState, searchState, poe1State, poe2State }, null, 2));
+    }
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-board');
+
+    // Request desk: invited/declined states sync from the popup actions; review prompt only for completed.
+    await svcClick(servicesWindow, '.services-tab[data-tab="requests"]');
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-req-card').length >= 3", { label: 'request desk cards' });
+    await wait(500);
+    const deskState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const cards = [...document.querySelectorAll('.svc-req-card')];
+        const astra = cards.find((card) => card.dataset.requestCard === 'req_smoke_in');
+        const kaelHistory = document.querySelector('.svc-history')?.innerText || '';
+        const vaalCompleted = cards.find((card) => card.dataset.requestCard === 'req_smoke_out_done');
+        const review = document.querySelector('.svc-review');
+        return {
+          cards: cards.length,
+          astraInvited: (astra?.innerText || '').includes('Invited'),
+          kaelDeclined:
+            /declined/i.test(kaelHistory) &&
+            kaelHistory.includes('/w Kael Your request for "T16 Waystone carry — 5 runs" was declined.'),
+          outgoingWarden: cards.some((card) => card.dataset.requestCard === 'req_smoke_out' && card.textContent.includes('Warden')),
+          completeButton: !!document.querySelector('[data-action="buyer-complete"][data-request="req_smoke_out"]'),
+          completedVaal: !!vaalCompleted && vaalCompleted.textContent.includes('VaalQueen'),
+          reviewText: review?.innerText || '',
+          reviewUp: !!document.querySelector('.svc-review [data-action="review-up"][data-request="req_smoke_out_done"]'),
+          reviewBody: !!document.querySelector('#review-body'),
+          reviewSubmit: !!document.querySelector('.svc-review [data-action="review-submit"][data-request="req_smoke_out_done"]'),
+          actionsNote: cards.some((card) => card.innerText.includes('One action per click'))
+        };
+      })()`
+    );
+    servicesReviewOk = Boolean(
+      deskState.reviewText.includes('How was your service with VaalQueen?') &&
+        deskState.reviewUp &&
+        deskState.reviewBody &&
+        deskState.reviewSubmit
+    );
+    servicesActionsOk = Boolean(deskState.astraInvited && deskState.kaelDeclined && deskState.outgoingWarden && deskState.completeButton && deskState.completedVaal && deskState.actionsNote);
+    if (!servicesActionsOk || !servicesReviewOk) {
+      console.log('SMOKE_DESK ' + JSON.stringify({ deskState }, null, 2));
+    }
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-requests');
+
+    // Review submit: Good + short text, server state only, no game input.
+    const sendsBeforeReview = svcGameB.state.sends.slice();
+    await svcClick(servicesWindow, '.svc-review [data-action="review-up"][data-request="req_smoke_out_done"]');
+    await wait(280);
+    await svcSetInput(servicesWindow, '#review-body', 'Great run, smooth.');
+    await svcClick(servicesWindow, '.svc-review [data-action="review-submit"][data-request="req_smoke_out_done"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => {
+        const done = document.querySelector('.svc-review .svc-review-done');
+        return !!done && done.textContent.includes('Good') && (document.querySelector('.svc-review')?.textContent || '').includes('Review posted');
+      })()`,
+      { label: 'review posted' }
+    );
+    await wait(400);
+    const postedReview = svcTransportB.snapshot().reviews.find((review) => review.requestId === 'req_smoke_out_done');
+    const reviewState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const blocks = [...document.querySelectorAll('.svc-review')];
+        const posted = blocks.find((block) => block.textContent.includes('Review posted'));
+        return {
+          doneText: posted?.querySelector('.svc-review-done')?.textContent.trim() || '',
+          stillPrompt: blocks.some((block) => block.textContent.includes('How was your service with'))
+        };
+      })()`
+    );
+    servicesReviewSubmitOk = Boolean(
+      postedReview &&
+        postedReview.value === 1 &&
+        postedReview.body === 'Great run, smooth.' &&
+        reviewState.doneText.includes('Good') &&
+        !reviewState.stillPrompt &&
+        svcGameB.state.sends.length === sendsBeforeReview.length
+    );
+    if (!servicesReviewSubmitOk) {
+      console.log('SMOKE_REVIEW ' + JSON.stringify({ postedReview, reviewState, sends: svcGameB.state.sends }, null, 2));
+    }
+
+    // Seller desk one-action rules on a fresh request created by Kael (as if from another device).
+    const kaelRaw = await svcTransportB.fetchImpl(`https://services.test/listings/${svcIds.ownListing}/request`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${svcTransportB.tokens.buyerKael}`, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    const kaelCreated = JSON.parse(await kaelRaw.text());
+    const kaelRequestId = kaelCreated && kaelCreated.request ? kaelCreated.request.id : '';
+    const kaelCode = kaelCreated && kaelCreated.request ? kaelCreated.request.code : '';
+    await servicesBridge.refreshIncoming({ showNew: false, preferredId: kaelRequestId, reason: 'smoke' });
+    await wait(300);
+    await svcClick(servicesWindow, '[data-action="refresh-requests"]');
+    await svcWaitFor(servicesWindow, `!!document.querySelector('.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="accept"]')`, { label: 'new incoming request card' });
+    await wait(400);
+    // Accept: one reply whisper.
+    const sendsBeforeAccept = svcGameB.state.sends.slice();
+    await svcClick(servicesWindow, `.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="accept"]`);
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().requests.find((entry) => entry.id === kaelRequestId);
+      return row && row.status === 'accepted';
+    }, 'desk accept server state');
+    await wait(550);
+    const sendsAfterAccept = svcGameB.state.sends.slice();
+    const acceptReply = `/w Kael Nyxih #${kaelCode} accepted — invite coming`;
+    // Invite: separate click, one /invite.
+    await svcWaitFor(servicesWindow, `!!document.querySelector('.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="invite"]:not([disabled])')`, { label: 'invite enabled' });
+    await svcClick(servicesWindow, `.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="invite"]`);
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().requests.find((entry) => entry.id === kaelRequestId);
+      return row && row.status === 'invited';
+    }, 'desk invite server state');
+    await wait(500);
+    const sendsAfterInvite = svcGameB.state.sends.slice();
+    // Mark done: server state only, no game input.
+    await svcWaitFor(servicesWindow, `!!document.querySelector('.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="mark-done"]:not([disabled])')`, { label: 'mark done enabled' });
+    await svcClick(servicesWindow, `.svc-req-card[data-request-card="${kaelRequestId}"] [data-action="mark-done"]`);
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().requests.find((entry) => entry.id === kaelRequestId);
+      return row && row.sellerDoneAt != null;
+    }, 'desk mark done state');
+    await wait(500);
+    const sendsAfterDone = svcGameB.state.sends.slice();
+    const kaelDeskState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = document.querySelector('.svc-req-card[data-request-card="${kaelRequestId}"]');
+        const text = card?.innerText || '';
+        return {
+          text,
+          invitedLabel: text.includes('Invited'),
+          doneNotice: text.includes('Marked done') || text.includes('Done — waiting') || text.includes('awaiting buyer')
+        };
+      })()`
+    );
+    // Buyer confirmation is a server state change: no game input, unlocks Warden's review prompt.
+    const sendsBeforeComplete = svcGameB.state.sends.slice();
+    await svcClick(servicesWindow, '[data-action="buyer-complete"][data-request="req_smoke_out"]');
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().requests.find((entry) => entry.id === 'req_smoke_out');
+      return row && row.status === 'completed';
+    }, 'buyer complete state');
+    await wait(650);
+    const sendsAfterComplete = svcGameB.state.sends.slice();
+    const completeState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = document.querySelector('.svc-req-card[data-request-card="req_smoke_out"]');
+        return {
+          card: card?.innerText || '',
+          wardenReview: [...document.querySelectorAll('.svc-review')].some((block) => /How was your service with Warden/.test(block.textContent || ''))
+        };
+      })()`
+    );
+    // Live seller reviews modal.
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(servicesWindow, `!!document.querySelector('.svc-rating-btn[data-action="seller-reviews"][data-seller="${svcIds.sellerVaal}"]')`, { label: 'seller rating button' });
+    await svcClick(servicesWindow, `.svc-rating-btn[data-action="seller-reviews"][data-seller="${svcIds.sellerVaal}"]`);
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Seller reviews\"] .svc-review-row')", { label: 'seller reviews modal' });
+    await wait(300);
+    const reviewsModal = await svcEval(
+      servicesWindow,
+      `(() => {
+        const modal = document.querySelector('.svc-modal[aria-label="Seller reviews"]');
+        return { text: modal?.innerText || '', rows: modal?.querySelectorAll('.svc-review-row').length || 0 };
+      })()`
+    );
+    await svcClick(servicesWindow, '.svc-modal [data-action="close-modal"]');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'reviews modal closed' });
+    servicesActionsOk = Boolean(
+      servicesActionsOk &&
+        kaelCreated.ok &&
+        kaelRequestId &&
+        sendsAfterAccept.length === sendsBeforeAccept.length + 1 &&
+        sendsAfterAccept[sendsAfterAccept.length - 1] === acceptReply &&
+        sendsAfterInvite.length === sendsAfterAccept.length + 1 &&
+        sendsAfterInvite[sendsAfterInvite.length - 1] === '/invite Kael' &&
+        sendsAfterDone.length === sendsAfterInvite.length &&
+        kaelDeskState.invitedLabel &&
+        kaelDeskState.doneNotice &&
+        completeState.card.includes('Completed — service received') &&
+        completeState.wardenReview &&
+        sendsAfterComplete.length === sendsBeforeComplete.length &&
+        reviewsModal.rows >= 2 &&
+        reviewsModal.text.includes('Fast and clean — would book again.') &&
+        reviewsModal.text.includes('completed Nyxih requests')
+    );
+    if (!servicesActionsOk) {
+      console.log(
+        'SMOKE_ACTIONS ' +
+          JSON.stringify(
+            { kaelCreated, sendsAfterAccept, acceptReply, sendsAfterInvite, sendsAfterDone, kaelDeskState, completeState, sendsAfterComplete, reviewsModal },
+            null,
+            2
+          )
+      );
+    }
+
+    // Report: live modal + server report, no game input.
+    const sendsBeforeReport = svcGameB.state.sends.slice();
+    await svcClick(servicesWindow, `.svc-report-btn[data-action="report"][data-listing="${svcIds.bossListing}"]`);
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Report listing\"]')", { label: 'report modal' });
+    await svcSetInput(servicesWindow, '#report-note', 'Smoke report — please ignore.');
+    await svcClick(servicesWindow, '.svc-modal [data-action="submit-report"]');
+    await svcWaitFor(servicesWindow, "!document.querySelector('.svc-modal')", { label: 'report submitted' });
+    await wait(400);
+    const reportSnap = svcTransportB.snapshot();
+    const reportState = await svcEval(
+      servicesWindow,
+      `(() => ({
+        toast: document.querySelector('.svc-toast')?.textContent || '',
+        banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim())
+      }))()`
+    );
+    servicesReportOk = Boolean(
+      reportSnap.reports.length === 1 &&
+        reportSnap.reports[0].targetId === svcIds.bossListing &&
+        reportSnap.reports[0].reason === 'scam' &&
+        (reportState.toast.includes('Report submitted to moderation.') || reportState.banners.some((text) => text.includes('Report submitted to moderation.'))) &&
+        svcGameB.state.sends.length === sendsBeforeReport.length
+    );
+    if (!servicesReportOk) console.log('SMOKE_REPORT ' + JSON.stringify({ reports: reportSnap.reports, reportState }, null, 2));
+
+    // My listings: live row, delete confirmation gate, bump, spots, pause/resume.
+    await svcClick(servicesWindow, '.services-tab[data-tab="my"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-my-row')", { label: 'my listings rows' });
+    await wait(500);
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-my-listings');
+    const myState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry — 5 runs'));
+        return {
+          rows: document.querySelectorAll('.svc-my-row').length,
+          text: row?.innerText || '',
+          editSpots: !!row?.querySelector('[data-action="edit-spots"]'),
+          bump: !!row?.querySelector('[data-action="bump-listing"]'),
+          pauseLabel: (row?.querySelector('[data-action="pause-listing"]')?.textContent || '').trim(),
+          del: !!row?.querySelector('[data-action="delete-listing"]'),
+          incomingShortcut: !!row?.querySelector('[data-action="tab"][data-tab="requests"]')
+        };
+      })()`
+    );
+    await svcClick(servicesWindow, '[data-action="delete-listing"][data-listing="lst_smoke_own"]');
+    await wait(280);
+    const deleteGate = await svcEval(
+      servicesWindow,
+      `(() => {
+        const confirm = document.querySelector('.svc-confirm');
+        return {
+          shown: !!confirm,
+          text: confirm?.innerText || '',
+          confirmButton: !!confirm?.querySelector('[data-action="delete-listing-confirm"]'),
+          keepButton: !!confirm?.querySelector('[data-action="delete-listing-cancel"]')
+        };
+      })()`
+    );
+    const ownBeforeCancel = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own');
+    await svcClick(servicesWindow, '[data-action="delete-listing-cancel"]');
+    await wait(240);
+    const ownAfterCancel = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own');
+    const deleteGateClosed = await svcEval(servicesWindow, "!document.querySelector('.svc-confirm')");
+    // Bump: advances bumpedAt, no game input.
+    const bumpBefore = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own').bumpedAt;
+    const sendsBeforeListingActions = svcGameB.state.sends.slice();
+    await svcClick(servicesWindow, '[data-action="bump-listing"][data-listing="lst_smoke_own"]');
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().listings.find((entry) => entry.id === 'lst_smoke_own');
+      return row && row.bumpedAt > bumpBefore;
+    }, 'bump bumpedAt');
+    await wait(550);
+    const bumpState = await svcEval(
+      servicesWindow,
+      `(() => ({
+        toast: document.querySelector('.svc-toast')?.textContent || '',
+        banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim()),
+        row: [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry'))?.innerText || ''
+      }))()`
+    );
+    // Edit spots: 2 -> 4.
+    await svcClick(servicesWindow, '[data-action="edit-spots"][data-listing="lst_smoke_own"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Edit open spots\"] #spots-value')", { label: 'spots modal' });
+    await svcSetSelect(servicesWindow, '#spots-value', '4');
+    await svcClick(servicesWindow, '[data-action="save-spots"]');
+    await svcWaitFor(
+      servicesWindow,
+      "!document.querySelector('.svc-modal') && [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('4 open spots'))",
+      { label: 'spots saved' }
+    );
+    await wait(400);
+    const spotsSnap = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own');
+    servicesEditSpotsOk = Boolean(spotsSnap && spotsSnap.details && spotsSnap.details.spots === 4);
+    // Pause leaves the board; resume brings it back.
+    await svcClick(servicesWindow, '[data-action="pause-listing"][data-listing="lst_smoke_own"]');
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().listings.find((entry) => entry.id === 'lst_smoke_own');
+      return row && row.status === 'paused';
+    }, 'pause state');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => {
+        const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry'));
+        return !!row && row.textContent.includes('Paused') && (row.querySelector('[data-action="pause-listing"]')?.textContent || '').includes('Resume') && !row.querySelector('[data-action="bump-listing"]');
+      })()`,
+      { label: 'paused row' }
+    );
+    await wait(350);
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await wait(700);
+    const boardWhilePaused = await svcEval(servicesWindow, "(() => ({ cards: document.querySelectorAll('.svc-card').length, own: !!document.querySelector('.svc-card-own') }))()");
+    await svcClick(servicesWindow, '.services-tab[data-tab="my"]');
+    await svcWaitFor(servicesWindow, `!!document.querySelector('[data-action="pause-listing"][data-listing="lst_smoke_own"]')`, { label: 'my tab after pause' });
+    await wait(350);
+    const pauseRow = await svcEval(servicesWindow, "(() => ({ label: (document.querySelector('[data-action=\"pause-listing\"][data-listing=\"lst_smoke_own\"]')?.textContent || '').trim(), paused: [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('Paused')) }))()");
+    await svcClick(servicesWindow, '[data-action="pause-listing"][data-listing="lst_smoke_own"]');
+    await svcWaitForFlag(() => {
+      const row = svcTransportB.snapshot().listings.find((entry) => entry.id === 'lst_smoke_own');
+      return row && row.status === 'open';
+    }, 'resume state');
+    await wait(550);
+    const resumeRow = await svcEval(
+      servicesWindow,
+      `(() => {
+        const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('T16 Waystone carry'));
+        return {
+          text: row?.innerText || '',
+          resumeLabel: (row?.querySelector('[data-action="pause-listing"]')?.textContent || '').trim(),
+          hasBump: !!row?.querySelector('[data-action="bump-listing"]')
+        };
+      })()`
+    );
+    servicesMyListingsOk = Boolean(
+      myState.rows === 1 &&
+        myState.text.includes('T16 Waystone carry — 5 runs') &&
+        myState.text.includes('Open') &&
+        myState.text.includes('2 open spots') &&
+        myState.text.includes('30 Chaos') &&
+        myState.editSpots &&
+        myState.bump &&
+        myState.pauseLabel === 'Pause' &&
+        myState.del &&
+        myState.incomingShortcut &&
+        deleteGate.shown &&
+        deleteGate.confirmButton &&
+        deleteGate.keepButton &&
+        /Delete “T16 Waystone carry — 5 runs”\?/.test(deleteGate.text) &&
+        ownBeforeCancel &&
+        ownBeforeCancel.status === 'open' &&
+        ownAfterCancel &&
+        ownAfterCancel.status === 'open' &&
+        deleteGateClosed &&
+        (bumpState.banners.some((text) => text.includes('Listing bumped — it moves to the top of the board.')) || bumpState.toast.includes('Listing bumped')) &&
+        bumpState.row.includes('bumped just now') &&
+        boardWhilePaused.cards === 2 &&
+        !boardWhilePaused.own &&
+        pauseRow.label.includes('Resume') &&
+        pauseRow.paused &&
+        resumeRow.text.includes('Open') &&
+        resumeRow.hasBump &&
+        svcGameB.state.sends.length === sendsBeforeListingActions.length
+    );
+    if (!servicesMyListingsOk) {
+      console.log(
+        'SMOKE_MY_LISTINGS ' +
+          JSON.stringify({ myState, deleteGate, ownBeforeCancel, ownAfterCancel, deleteGateClosed, bumpState, boardWhilePaused, pauseRow, resumeRow }, null, 2)
+      );
+    }
+
+    // AFK auto-presence from the passive log event: chip + Available-now filter follow it; no game input.
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3 && !!document.querySelector('.svc-card-own')", { label: 'board before AFK' });
+    await wait(400);
+    const sendsBeforeAfk = svcGameB.state.sends.slice();
+    const afkEventOn = { type: 'afk', afk: true, at: Date.now() };
+    // Mirror the Client.txt log bridge: the renderer gets the log event (refreshes
+    // presence-backed board rows) and the bridge gets it (heartbeat + status).
+    if (servicesWindow && !servicesWindow.isDestroyed()) {
+      servicesWindow.webContents.send('nyxih:services:log-event', afkEventOn);
+    }
+    await servicesBridge.handleLogEvent(afkEventOn);
+    await svcWaitFor(
+      servicesWindow,
+      `(() => (document.querySelector('.services-presence-pill')?.textContent || '').includes('AFK · auto') && !!document.querySelector('.services-auto-chip'))()`,
+      { label: 'AFK auto presence' }
+    );
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length === 2 && !document.querySelector('.svc-card-own')", { label: 'own listing hidden while AFK' });
+    await wait(300);
+    const afkState = await svcEval(
+      servicesWindow,
+      `(() => ({
+        pill: document.querySelector('.services-presence-pill')?.textContent.trim() || '',
+        autoChip: !!document.querySelector('.services-auto-chip'),
+        cards: document.querySelectorAll('.svc-card').length
+      }))()`
+    );
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-afk');
+    await svcEval(
+      servicesWindow,
+      "(() => { const el = document.getElementById('services-available-only'); if (!el) return false; el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()"
+    );
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length === 3 && !!document.querySelector('.svc-card-own')", { label: 'AFK listing shown when filter off' });
+    const afkBoardOff = await svcEval(servicesWindow, "(() => ({ cards: document.querySelectorAll('.svc-card').length, own: !!document.querySelector('.svc-card-own') }))()");
+    await svcEval(
+      servicesWindow,
+      "(() => { const el = document.getElementById('services-available-only'); if (!el) return false; el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); return true; })()"
+    );
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length === 2 && !document.querySelector('.svc-card-own')", { label: 'AFK listing hidden again' });
+    const afkEventOff = { type: 'afk', afk: false, at: Date.now() };
+    if (servicesWindow && !servicesWindow.isDestroyed()) {
+      servicesWindow.webContents.send('nyxih:services:log-event', afkEventOff);
+    }
+    await servicesBridge.handleLogEvent(afkEventOff);
+    await svcWaitFor(
+      servicesWindow,
+      `(() => (document.querySelector('.services-presence-pill')?.textContent || '').includes('Available') && !document.querySelector('.services-auto-chip') && !!document.querySelector('.svc-card-own'))()`,
+      { label: 'AFK cleared' }
+    );
+    await wait(350);
+    servicesAutoOk = Boolean(
+      afkState.autoChip &&
+        afkState.pill.includes('AFK · auto') &&
+        afkState.cards === 2 &&
+        afkBoardOff.cards === 3 &&
+        afkBoardOff.own &&
+        svcGameB.state.sends.length === sendsBeforeAfk.length
+    );
+    if (!servicesAutoOk) console.log('SMOKE_AUTO ' + JSON.stringify({ afkState, afkBoardOff }, null, 2));
+
+    // Party/area join/leave auto-syncs the accepted buyer's open spots (4 -> 3 -> 4), no game input.
+    await svcClick(servicesWindow, '.services-tab[data-tab="my"]');
+    await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-my-row')", { label: 'my tab for party sync' });
+    await wait(450);
+    const joinResult = await servicesBridge.handleLogEvent(svcTransportB.areaEvent('join', kaelRequestId, 'Kael'));
+    await svcWaitFor(
+      servicesWindow,
+      `(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('3 open spots')))()`,
+      { label: 'party join spots 3' }
+    );
+    const spotsAfterJoin = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own').details.spots;
+    await servicesBridge.handleLogEvent(svcTransportB.areaEvent('leave', kaelRequestId, 'Kael'));
+    await svcWaitFor(
+      servicesWindow,
+      `(() => [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('T16 Waystone carry') && row.textContent.includes('4 open spots')))()`,
+      { label: 'party leave spots 4' }
+    );
+    await wait(350);
+    const spotsAfterLeave = svcTransportB.snapshot().listings.find((row) => row.id === 'lst_smoke_own').details.spots;
+    servicesSpotSyncOk = Boolean(
+      joinResult && joinResult.ok && spotsAfterJoin === 3 && spotsAfterLeave === 4 && svcGameB.state.sends.length === sendsBeforeAfk.length
+    );
+    if (!servicesSpotSyncOk) {
+      console.log('SMOKE_SPOT_SYNC ' + JSON.stringify({ joinResult, spotsAfterJoin, spotsAfterLeave }, null, 2));
+    }
+
+    // Post form: live preview, required title, boss/trial catalogs, PoE1 bosses, price typing.
+    await svcClick(servicesWindow, '.services-tab[data-tab="post"]');
+    await svcWaitFor(servicesWindow, "!!document.getElementById('post-form') && !!document.querySelector('.svc-preview-pane .svc-card')", { label: 'post form' });
+    await wait(400);
+    const postFormState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const target = document.getElementById('post-target');
+        const preview = document.querySelector('.svc-preview-pane .svc-card');
+        return {
+          typeCards: document.querySelectorAll('.svc-type-card').length,
+          hasForm: !!document.getElementById('post-form'),
+          preview: !!preview,
+          previewOwnFlag: (preview?.textContent || '').includes('Your card'),
+          bossOptions: target ? target.options.length : 0,
+          bossGroups: target ? target.querySelectorAll('optgroup').length : 0,
+          bossText: target ? [...target.options].map((option) => option.textContent).join('|') : ''
+        };
+      })()`
+    );
+    await svcCleanCaptures(servicesWindow);
+    await capture(servicesWindow, 'services-post');
+    await svcClick(servicesWindow, '[data-action="publish-listing"]');
+    await wait(280);
+    const titleRequired = await svcEval(servicesWindow, "document.querySelector('.svc-form-error')?.textContent.trim() || ''");
+    await svcClick(servicesWindow, '.svc-subtype-pill[data-subtype="trial"]');
+    await wait(350);
+    const trialText = await svcEval(
+      servicesWindow,
+      "(() => { const el = document.getElementById('post-target'); return el ? [...el.options].map((option) => option.textContent).join('|') : ''; })()"
+    );
+    await svcClick(servicesWindow, '.svc-subtype-pill[data-subtype="boss"]');
+    await wait(300);
+    // Price field regression: typing 100 must not become 001 (no form re-render while typing).
+    await svcEval(servicesWindow, "(() => { const el = document.getElementById('post-priceAmount'); window.__svcPriceEl = el; el.focus(); el.value = ''; return true; })()");
     for (const keyCode of ['1', '0', '0']) {
       await servicesWindow.webContents.sendInputEvent({ type: 'char', keyCode });
     }
-    await wait(300);
-    servicesPriceTypingOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const el = document.getElementById('post-priceAmount');
-      return window.__svcPriceEl === el && el.value === '100';
-    })()`);
-    await capture(servicesWindow, 'services-post');
-    const setServiceField = async (id, value) => {
-      await servicesWindow.webContents.executeJavaScript(`(() => {
-        const el = document.getElementById(${JSON.stringify(id)});
-        if (!el) return false;
-        el.value = ${JSON.stringify(value)};
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        return true;
-      })()`);
-      await wait(90);
-    };
-    await setServiceField('post-title', 'Uber Arbiter carry — loot yours');
-    await setServiceField('post-description', 'Fast boss carry for the preview publish flow.');
-    await servicesWindow.webContents.executeJavaScript(`(() => {
-      const el = document.getElementById('post-target');
-      const option = [...el.options].find((entry) => entry.value === 'Arbiter of Divinity');
-      if (!option) return false;
-      el.value = option.value;
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    })()`);
-    await wait(300);
-    await setServiceField('post-priceAmount', '2');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"publish-listing\"]')?.click()");
-    await wait(500);
-    servicesPostPublishOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return document.querySelector('.services-tab.is-active')?.dataset.tab === 'my' &&
-        document.querySelector('.svc-my-list')?.textContent.includes('Uber Arbiter carry');
-    })()`);
-    await capture(servicesWindow, 'services-my-listings');
-
-    // Spots can be edited by the advertiser at any time.
-    await servicesWindow.webContents.executeJavaScript(`(() => {
-      const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('Uber Arbiter carry'));
-      row?.querySelector('[data-action="edit-spots"]')?.click();
-    })()`);
-    await wait(350);
-    const spotsModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !!document.getElementById('spots-value') && document.querySelector('.svc-modal')?.textContent.includes('Edit open spots');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('spots-value'); if (!el) return; el.value = '4'; el.dispatchEvent(new Event('change', { bubbles: true })); })()");
-    await wait(160);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"save-spots\"]')?.click()");
+    await wait(320);
+    servicesPriceTypingOk = await svcEval(
+      servicesWindow,
+      "(() => { const el = document.getElementById('post-priceAmount'); return window.__svcPriceEl === el && el.value === '100'; })()"
+    );
+    // PoE1 boss catalog.
+    await svcSetSelect(servicesWindow, '#post-game', 'poe1');
+    await wait(450);
+    const poe1BossText = await svcEval(
+      servicesWindow,
+      "(() => { const el = document.getElementById('post-target'); return el ? [...el.options].map((option) => option.textContent).join('|') : ''; })()"
+    );
+    servicesPoe1BossesOk = Boolean(
+      poe1BossText.includes('The Black Barya (Saresh, of the Weeping Black)') && poe1BossText.includes('Zorath, Vile Assembled')
+    );
+    // Bulk posting uses the offline catalog fallback in SMOKE (no network/cache read): custom unit name.
+    await svcClick(servicesWindow, '[data-action="reset-post"]');
+    await wait(380);
+    await svcClick(servicesWindow, '.svc-type-card[data-category="bulk"]');
     await wait(420);
-    servicesEditSpotsOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('Uber Arbiter carry'));
-      return !!row && row.textContent.includes('4 open spots') && !document.querySelector('.svc-modal');
-    })()`) && spotsModalOk;
-
-    // Bulk exchange: icon catalog, search, pick, preview item icon + price coin.
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
-    await wait(400);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"bulk\"]')?.click()");
-    await wait(400);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"toggle-bulk-picker\"]')?.click()");
-    await wait(600);
-    const bulkListOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const items = document.querySelectorAll('.svc-bulk-item');
-      const loaded = [...items].filter((item) => {
-        const img = item.querySelector('img');
-        return !!img && img.complete && img.naturalWidth > 0;
-      }).length;
-      return items.length >= 20 && loaded >= 5 && !!document.getElementById('post-bulk-search');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-bulk-search'); if (!el) return; el.focus(); el.value = 'Exalted'; el.dispatchEvent(new Event('input', { bubbles: true })); })()");
-    await wait(350);
-    const bulkSearchOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const grid = document.getElementById('post-bulk-grid');
-      return !!grid && grid.textContent.includes('Exalted Orb') && grid.querySelectorAll('.svc-bulk-item img').length >= 2;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("(() => { const item = [...document.querySelectorAll('.svc-bulk-item')].find((entry) => entry.textContent.includes('Exalted Orb')); item?.click(); })()");
-    await wait(350);
-    await setServiceField('post-priceAmount', '12');
-    await servicesWindow.webContents.executeJavaScript("(() => { const el = document.getElementById('post-priceCurrency'); if (!el) return; el.value = 'divine'; el.dispatchEvent(new Event('change', { bubbles: true })); })()");
-    await wait(350);
-    const bulkPickOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const selected = document.querySelector('.svc-bulk-selected');
-      const card = document.querySelector('.svc-preview-pane .svc-card');
-      return !!selected && selected.textContent.includes('Exalted Orb') &&
-        !!card?.querySelector('img.svc-item-icon') && !!card?.querySelector('img.svc-coin');
-    })()`);
-    await capture(servicesWindow, 'services-post-bulk');
-    servicesBulkIconsOk = Boolean(bulkListOk && bulkSearchOk && bulkPickOk);
-
-    // PoE1 bulk exchange: all 51 Bestiary beasts are reachable via the quick
-    // link / search, use the generic beast icon, and picking one selects the
-    // Beasts bulk type. PoE1 bosses include The Black Barya and Zorath.
-    await servicesWindow.webContents.executeJavaScript(`(() => {
-      const game = document.getElementById('post-game');
-      if (!game) return false;
-      game.value = 'poe1';
-      game.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    })()`);
-    await wait(450);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"toggle-bulk-picker\"]')?.click()");
-    await wait(500);
-    const beastsShortcutOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const shortcut = document.querySelector('[data-action="bulk-show-beasts"]');
-      return !!shortcut && shortcut.textContent.includes('Show Beasts (51)');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"bulk-show-beasts\"]')?.click()");
-    await wait(600);
-    const beastsAllOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const items = [...document.querySelectorAll('.svc-bulk-item')];
-      const loaded = items
-        .map((item) => item.querySelector('img'))
-        .filter((img) => img && img.complete && img.naturalWidth > 0).length;
-      const search = document.getElementById('post-bulk-search');
-      const counts = document.getElementById('post-bulk-count')?.textContent || '';
-      return {
-        items: items.length,
-        beasts: items.filter((item) => item.dataset.itemKind === 'beast' && item.dataset.itemGroup === 'Beasts').length,
-        loaded,
-        search: search?.value || '',
-        counts,
-        allGeneric: items.length > 0 && items.every((item) => (item.querySelector('img')?.getAttribute('src') || '') === './assets/beast.svg')
-      };
-    })()`);
-    await capture(servicesWindow, 'services-bulk-beasts');
-    await servicesWindow.webContents.executeJavaScript("(() => { const item = [...document.querySelectorAll('.svc-bulk-item')].find((entry) => entry.textContent.includes('Black Mórrigan')); item?.click(); })()");
-    await wait(550);
-    const beastsPickOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const selected = document.querySelector('.svc-bulk-selected');
-      const type = document.getElementById('post-bulkType');
-      const card = document.querySelector('.svc-preview-pane .svc-card');
-      const icon = document.querySelector('.svc-bulk-selected img');
-      return {
-        selected: selected?.textContent || '',
-        type: type?.value || '',
-        card: card?.textContent || '',
-        icon: icon?.getAttribute('src') || ''
-      };
-    })()`);
-    servicesBeastsOk = Boolean(
-      beastsShortcutOk &&
-        beastsAllOk.items === 51 &&
-        beastsAllOk.beasts === 51 &&
-        beastsAllOk.loaded >= 4 &&
-        beastsAllOk.search === 'beasts' &&
-        beastsAllOk.counts.includes('51 of 51 shown') &&
-        beastsAllOk.counts.includes('51 beasts') &&
-        beastsAllOk.allGeneric &&
-        beastsPickOk.selected.includes('Black Mórrigan') &&
-        beastsPickOk.selected.includes('Bestiary beast') &&
-        beastsPickOk.type === 'beasts' &&
-        beastsPickOk.card.includes('Black Mórrigan') &&
-        beastsPickOk.icon === './assets/beast.svg'
+    const bulkFallback = await svcEval(
+      servicesWindow,
+      `(() => {
+        const picker = document.querySelector('.svc-bulk-custom');
+        return {
+          custom: !!picker,
+          hasUnit: !!document.getElementById('post-unit'),
+          copy: picker?.innerText || ''
+        };
+      })()`
     );
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-category\"][data-category=\"carries\"]')?.click()");
-    await wait(400);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"post-subtype\"][data-subtype=\"boss\"]')?.click()");
-    await wait(350);
-    const poe1BossOptions = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const select = document.getElementById('post-target');
-      const text = select ? [...select.options].map((option) => option.textContent).join('|') : '';
-      return {
-        barya: text.includes('The Black Barya (Saresh, of the Weeping Black)'),
-        zorath: text.includes('Zorath, Vile Assembled')
-      };
-    })()`);
-    servicesPoe1BossesOk = Boolean(poe1BossOptions.barya && poe1BossOptions.zorath);
-
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"board\"]')?.click()");
-    await wait(350);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-report-btn')?.click()");
-    await wait(280);
-    servicesReportOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal');
-      return !!modal && modal.textContent.includes('Report listing') && !!modal.querySelector('[data-action="submit-report"]');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
-    await wait(220);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-rating-btn')?.click()");
-    await wait(280);
-    const servicesReviewsModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal');
-      return !!modal && modal.textContent.includes('Seller reviews') && modal.textContent.includes('completed Nyxih requests');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
-    await wait(220);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-card [data-action=\"request\"]:not([disabled])')?.click()");
-    await wait(300);
-    servicesRequestModalOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal');
-      return !!modal && modal.textContent.includes('Send request') && modal.textContent.includes('requests:') && !modal.textContent.includes('Nyxih request');
-    })()`);
-    await capture(servicesWindow, 'services-request');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"close-modal\"]')?.click()");
-    await wait(220);
-    servicesActionsOk = Boolean(servicesActionsOk && servicesReviewsModalOk);
-    closeServicesWindow();
-    await wait(300);
-
-    if (companionWindow && !companionWindow.isDestroyed()) {
-      await companionWindow.webContents.executeJavaScript("document.querySelector('.rail-btn[data-view=\"services\"]')?.click()");
-      await wait(450);
-      servicesMenuOk = await companionWindow.webContents.executeJavaScript(`(() => {
-        return !!document.getElementById('services-open-board') && document.querySelectorAll('.services-menu-card').length >= 3 && !!document.querySelector('.services-preview-chip');
-      })()`);
-      await capture(companionWindow, 'services-menu');
-      await companionWindow.webContents.executeJavaScript("document.getElementById('services-open-board')?.click()");
-      await wait(1200);
-      servicesMenuOpenOk = Boolean(servicesWindow && !servicesWindow.isDestroyed() && servicesWindow.isVisible());
-      closeServicesWindow();
-      await wait(250);
-      await companionWindow.webContents.executeJavaScript("document.querySelector('.rail-btn[data-view=\"mini\"]')?.click()");
-      await wait(350);
-    }
-
-    // Standalone New request popup: works with the big Services window closed,
-    // sits bottom-centre, and Decline queues the message; reopening Services
-    // shows the declined request in the desk.
-    if (servicesWindow && !servicesWindow.isDestroyed()) closeServicesWindow();
-    await wait(300);
-    await openIncomingRequestWindow({ reset: true });
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
-      await wait(150);
-    }
-    await wait(350);
-    const standaloneVisible = Boolean(
-      incomingRequestWindow &&
-        !incomingRequestWindow.isDestroyed() &&
-        incomingRequestWindow.isVisible() &&
-        (!servicesWindow || servicesWindow.isDestroyed() || !servicesWindow.isVisible())
+    await svcSetInput(servicesWindow, '#post-title', 'Bulk Exalted Orbs — 100 for 12 divine');
+    await svcSetInput(servicesWindow, '#post-description', 'Stack of 100 Exalted Orbs. Trade in game, no account access.');
+    await svcSetInput(servicesWindow, '#post-quantity', '100');
+    await svcSetInput(servicesWindow, '#post-minQuantity', '10');
+    await svcSetInput(servicesWindow, '#post-unit', 'Exalted Orb');
+    await svcSetInput(servicesWindow, '#post-priceAmount', '12');
+    await svcSetSelect(servicesWindow, '#post-priceCurrency', 'divine');
+    await wait(320);
+    const postPreview = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = document.querySelector('.svc-preview-pane .svc-card');
+        return { text: card?.innerText || '', formError: document.querySelector('.svc-form-error')?.textContent.trim() || '' };
+      })()`
     );
-    const standalonePopup = standaloneVisible
-      ? await incomingRequestWindow.webContents.executeJavaScript(`(() => {
-          const popup = document.querySelector('.incoming-popup');
-          if (!popup) return null;
-          const rule = popup.querySelector('img.brand-rule');
-          return {
-            title: popup.querySelector('.incoming-title')?.textContent.trim() || '',
-            ruleLoaded: !!rule && rule.complete && rule.naturalWidth > 0,
-            text: popup.querySelector('.incoming-line')?.textContent.trim() || '',
-            buttons: [...popup.querySelectorAll('.incoming-actions .svc-btn')].map((b) => b.textContent.trim())
-          };
-        })()`)
-      : null;
-    await capture(incomingRequestWindow, 'services-incoming-standalone');
-    await incomingRequestWindow.webContents.executeJavaScript(
-      "document.querySelector('.incoming-actions [data-action=\"decline\"]')?.click()"
+    servicesPostOk = Boolean(
+      postFormState.hasForm &&
+        postFormState.typeCards === 3 &&
+        postFormState.preview &&
+        postFormState.previewOwnFlag &&
+        postFormState.bossOptions > 20 &&
+        postFormState.bossGroups >= 2 &&
+        postFormState.bossText.includes('Arbiter of Divinity') &&
+        postFormState.bossText.includes('Xesht') &&
+        /title/i.test(titleRequired) &&
+        trialText.includes('Trial of the Sekhemas — all 8 points') &&
+        trialText.includes('3rd & 4th points') &&
+        trialText.includes('Trial of Chaos') &&
+        bulkFallback.custom &&
+        bulkFallback.hasUnit &&
+        /Item catalog unavailable/.test(bulkFallback.copy)
     );
-    await wait(450);
-    const standaloneHidden = Boolean(
-      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
-    );
-    await openServicesWindow({ tab: 'requests' });
-    await wait(1200);
-    const standaloneDesk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const card = document.querySelector('.svc-req-card');
-      return {
-        text: card?.innerText || '',
-        message: card?.querySelector('code')?.textContent || '',
-        modal: Boolean(document.querySelector('.svc-modal-mini, .svc-modal-incoming'))
-      };
-    })()`);
-    servicesPopupStandaloneOk = Boolean(
-      standaloneVisible &&
-        standalonePopup &&
-        standalonePopup.title === 'New request' &&
-        standalonePopup.ruleLoaded &&
-        standalonePopup.text === '@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"' &&
-        standalonePopup.buttons.join('|') === 'Invite|Decline' &&
-        standaloneHidden &&
-        standaloneDesk.text.includes('Request declined') &&
-        standaloneDesk.message === '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.' &&
-        !standaloneDesk.modal
-    );
-    if (!servicesPopupStandaloneOk) {
+    if (!servicesPostOk || !servicesPriceTypingOk || !servicesPoe1BossesOk) {
       console.log(
-        'SMOKE_STANDALONE ' +
-          JSON.stringify({ standaloneVisible, standalonePopup, standaloneHidden, standaloneDesk }, null, 2)
+        'SMOKE_POST ' +
+          JSON.stringify(
+            { postFormState, titleRequired, trialText, priceTypingOk: servicesPriceTypingOk, poe1BossText, bulkFallback },
+            null,
+            2
+          )
       );
     }
+    await capture(servicesWindow, 'services-post-bulk');
+    // Publish the bulk listing: lands in My listings and on the live board.
+    await svcClick(servicesWindow, '[data-action="publish-listing"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => document.querySelector('.services-tab.is-active')?.dataset.tab === 'my' && [...document.querySelectorAll('.svc-my-row')].some((row) => row.textContent.includes('Bulk Exalted Orbs — 100 for 12 divine')))()`,
+      { label: 'listing published' }
+    );
+    await wait(600);
+    const publishedSnap = svcTransportB.snapshot();
+    const publishedListing = publishedSnap.listings.find((row) => row.title === 'Bulk Exalted Orbs — 100 for 12 divine');
+    const postPublishState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const row = [...document.querySelectorAll('.svc-my-row')].find((entry) => entry.textContent.includes('Bulk Exalted Orbs — 100 for 12 divine'));
+        return {
+          rows: document.querySelectorAll('.svc-my-row').length,
+          row: row?.innerText || '',
+          banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim()),
+          toast: document.querySelector('.svc-toast')?.textContent || ''
+        };
+      })()`
+    );
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(
+      servicesWindow,
+      "[...document.querySelectorAll('.svc-card')].some((card) => card.textContent.includes('Bulk Exalted Orbs — 100 for 12 divine'))",
+      { label: 'bulk card on board' }
+    );
+    await wait(550);
+    const boardBulkState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const card = [...document.querySelectorAll('.svc-card')].find((entry) => entry.textContent.includes('Bulk Exalted Orbs — 100 for 12 divine'));
+        return { cards: document.querySelectorAll('.svc-card').length, text: card?.innerText || '', own: !!card?.classList.contains('svc-card-own') };
+      })()`
+    );
+    await svcCleanCaptures(servicesWindow);
+    await svcEval(
+      servicesWindow,
+      "(() => { const card = [...document.querySelectorAll('.svc-card')].find((entry) => entry.textContent.includes('Bulk Exalted Orbs — 100 for 12 divine')); card?.scrollIntoView({ block: 'center' }); return true; })()"
+    );
+    await wait(320);
+    await capture(servicesWindow, 'services-board-bulk');
+    servicesPostPublishOk = Boolean(
+      publishedListing &&
+        publishedListing.status === 'open' &&
+        publishedListing.category === 'bulk' &&
+        publishedListing.details &&
+        publishedListing.details.quantity === 100 &&
+        publishedListing.details.unit === 'Exalted Orb' &&
+        publishedListing.priceAmount === 12 &&
+        publishedListing.priceCurrency === 'divine' &&
+        postPublishState.rows === 2 &&
+        postPublishState.row.toLowerCase().includes('bulk exalted orbs') &&
+        postPublishState.row.includes('Open') &&
+        postPublishState.row.toLowerCase().includes('12 divine') &&
+        (postPublishState.banners.some((text) => text.includes('Listing published — it is live on the board for 48 hours.')) || postPublishState.toast.includes('Listing published')) &&
+        /Bulk Exalted Orbs — 100 for 12 divine/.test(postPreview.text) &&
+        /100 × Exalted Orb/.test(postPreview.text) &&
+        postPreview.formError === '' &&
+        boardBulkState.cards === 4 &&
+        boardBulkState.own &&
+        /100 × Exalted Orb/.test(boardBulkState.text)
+    );
+    if (!servicesPostPublishOk) {
+      console.log(
+        'SMOKE_POST_PUBLISH ' +
+          JSON.stringify({ publishedListing, postPublishState, postPreview, boardBulkState }, null, 2)
+      );
+    }
+
+    // Offline/retry: a clear error banner + Retry, cached rows stay, then recovery once back online.
+    await svcClick(servicesWindow, '.services-tab[data-tab="board"]');
+    await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length === 4", { label: 'board before offline' });
+    await wait(400);
+    const cardsBeforeOffline = await svcEval(servicesWindow, "document.querySelectorAll('.svc-card').length");
+    const sendsBeforeOffline = svcGameB.state.sends.slice();
+    await svcCleanCaptures(servicesWindow);
+    svcTransportB.setOffline(true);
+    await svcClick(servicesWindow, '.services-page-actions [data-action="refresh"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => {
+        const banner = document.querySelector('.services-banners .svc-banner.is-error');
+        return !!banner && (banner.textContent || '').includes('Services is offline') && !!banner.querySelector('[data-action="retry"]');
+      })()`,
+      { label: 'offline banner' }
+    );
+    await wait(450);
+    const offlineState = await svcEval(
+      servicesWindow,
+      `(() => {
+        const banner = document.querySelector('.services-banners .svc-banner.is-error');
+        const me = document.querySelector('.services-me-card')?.innerText || '';
+        return {
+          banner: banner?.textContent.trim() || '',
+          retry: !!banner?.querySelector('[data-action="retry"]'),
+          cards: document.querySelectorAll('.svc-card').length,
+          sidebarOffline: me.includes('Services offline')
+        };
+      })()`
+    );
+    await capture(servicesWindow, 'services-offline');
+    svcTransportB.setOffline(false);
+    await svcClick(servicesWindow, '.services-banners .svc-banner.is-error [data-action="retry"]');
+    await svcWaitFor(
+      servicesWindow,
+      `(() => !document.querySelector('.services-banners .svc-banner.is-error') && (document.querySelector('.services-me-card')?.innerText || '').includes('Services online'))()`,
+      { label: 'offline recovery' }
+    );
+    await wait(550);
+    const onlineState = await svcEval(
+      servicesWindow,
+      `(() => ({
+        cards: document.querySelectorAll('.svc-card').length,
+        banners: [...document.querySelectorAll('.services-banners .svc-banner')].map((b) => b.textContent.trim()),
+        sidebarOnline: (document.querySelector('.services-me-card')?.innerText || '').includes('Services online')
+      }))()`
+    );
+    servicesOfflineOk = Boolean(
+      offlineState.banner.includes('Services is offline') &&
+        offlineState.banner.includes('Check your connection and retry.') &&
+        offlineState.retry &&
+        offlineState.cards === cardsBeforeOffline &&
+        offlineState.sidebarOffline &&
+        onlineState.cards === cardsBeforeOffline &&
+        onlineState.sidebarOnline &&
+        !onlineState.banners.some((text) => text.includes('Services is offline')) &&
+        svcTransportB.isOffline() === false &&
+        svcGameB.state.sends.length === sendsBeforeOffline.length
+    );
+    if (!servicesOfflineOk) {
+      console.log('SMOKE_OFFLINE ' + JSON.stringify({ cardsBeforeOffline, offlineState, onlineState }, null, 2));
+    }
+
+    // Isolation: the real token/profile were never touched; SMOKE ran on the memory token + fake transport.
+    const svcTokenFileAfter = svcFileState(servicesTokenPath);
+    const svcSettingsAfter = JSON.stringify(settingsStore.get().services || null);
+    const svcRealTokenAfter = svcFileState(realServicesTokenPath);
+    const svcRealServicesAfter = svcFileServices(realServicesSettingsPath);
+    const svcIsolation = {
+      linked: servicesBridge.isLinked(),
+      tokenSource: servicesBridge.tokenSource(),
+      hasStoredToken: servicesBridge.hasStoredToken(),
+      tokenFileUnchanged: JSON.stringify(svcTokenFileAfter) === JSON.stringify(svcTokenFileBefore),
+      settingsUnchanged: svcSettingsAfter === svcSettingsBefore,
+      realTokenUnchanged: JSON.stringify(svcRealTokenAfter) === JSON.stringify(svcRealTokenBefore),
+      realServicesUnchanged: svcRealServicesAfter === svcRealServicesBefore,
+      fakeTransport: Boolean(servicesSmoke && servicesSmoke.transport === svcTransportB && servicesSmoke.game === svcGameB)
+    };
+    servicesIsolationOk = Boolean(
+      svcIsolation.linked &&
+        svcIsolation.tokenSource === 'memory' &&
+        svcIsolation.hasStoredToken === false &&
+        svcIsolation.tokenFileUnchanged &&
+        svcIsolation.settingsUnchanged &&
+        svcIsolation.realTokenUnchanged &&
+        svcIsolation.realServicesUnchanged &&
+        svcIsolation.fakeTransport
+    );
+    if (!servicesIsolationOk) console.log('SMOKE_ISOLATION ' + JSON.stringify(svcIsolation, null, 2));
+    servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
+    if (!servicesNoDemoOk) console.log('SMOKE_DEMO_FREE failed: preview/demo/sample markers found in live Services UI');
+
     closeServicesWindow();
-    await wait(250);
-    hideIncomingRequestWindow();
+    await wait(300);
+    stopServicesRuntime();
+
 
     await openRegexBuilderWindow();
     await wait(900);
@@ -6736,26 +8056,32 @@ async function runSmoke() {
       searchProfileSwitchOk,
       searchFeedbackOk,
       servicesLogoOk,
+      servicesUnlinkedOk,
+      servicesLinkOk,
       servicesBoardOk,
+      servicesRequestModalOk,
+      servicesSendRequestOk,
+      servicesSendFallbackOk,
       servicesIncomingOk,
+      servicesInviteOk,
+      servicesDeclineOk,
       servicesActionsOk,
       servicesReviewOk,
-      servicesPostOk,
-      servicesMenuOk,
       servicesReviewSubmitOk,
-      servicesPostPublishOk,
       servicesReportOk,
-      servicesRequestModalOk,
+      servicesPostOk,
+      servicesPostPublishOk,
+      servicesMenuOk,
       servicesMenuOpenOk,
       servicesAutoOk,
       servicesSpotSyncOk,
-      servicesTitleRequiredOk,
       servicesPriceTypingOk,
-      servicesBulkIconsOk,
-      servicesBeastsOk,
       servicesPoe1BossesOk,
+      servicesMyListingsOk,
       servicesEditSpotsOk,
-      servicesPopupStandaloneOk,
+      servicesOfflineOk,
+      servicesIsolationOk,
+      servicesNoDemoOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -6765,6 +8091,7 @@ async function runSmoke() {
       inputAvailable: inputAvailable(),
       clickThrough,
       hotkeyFailures,
+      hotkeyExternalConflicts,
       rendererErrors
     };
     fs.writeFileSync(path.join(SMOKE_DIR, 'report.json'), JSON.stringify(report, null, 2), 'utf8');
@@ -6800,24 +8127,32 @@ async function runSmoke() {
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!servicesLogoOk) throw new Error('Services brand logo did not load');
-    if (!servicesBoardOk) throw new Error('Services board did not render sample listings and navigation');
-    if (!servicesIncomingOk) throw new Error('Services New request was not the standalone bottom-centre minimal popup');
-    if (!servicesActionsOk) throw new Error('Services popup Invite / Decline or the requests desk did not behave');
+    if (!servicesUnlinkedOk) throw new Error('Services unlinked browse did not show the live board, link banner or link gate');
+    if (!servicesLinkOk) throw new Error('Services identity link or linked modal safety gates did not behave');
+    if (!servicesBoardOk) throw new Error('Services board did not render the live listings, own listing, search or game filter');
+    if (!servicesRequestModalOk) throw new Error('Services request modal did not prepare the live whisper or sent game input early');
+    if (!servicesSendRequestOk) throw new Error('Services Send request did not record exactly one whisper or reach the requests desk');
+    if (!servicesSendFallbackOk) throw new Error('Services copy fallback did not attempt once and copy the whisper');
+    if (!servicesIncomingOk) throw new Error('Services live New request popup was not the standalone bottom-centre minimal popup');
+    if (!servicesInviteOk) throw new Error('Services popup Invite did not record exactly one /invite');
+    if (!servicesDeclineOk) throw new Error('Services popup Decline did not record exactly one decline whisper');
+    if (!servicesMenuOk) throw new Error('Companion Services menu was not live or fabricated an incoming request');
+    if (!servicesMenuOpenOk) throw new Error('Companion Services menu did not open the Services window');
     if (!servicesReviewOk) throw new Error('Services buyer completion did not unlock the review prompt');
-    if (!servicesReviewSubmitOk) throw new Error('Services review did not submit');
-    if (!servicesPostOk) throw new Error('Services post form and live preview did not render');
-    if (!servicesPostPublishOk) throw new Error('Services post did not publish into My listings');
-    if (!servicesTitleRequiredOk) throw new Error('Services posting did not require a title');
-    if (!servicesEditSpotsOk) throw new Error('Services advertiser could not edit open spots');
-    if (!servicesReportOk) throw new Error('Services report modal did not open');
-    if (!servicesRequestModalOk) throw new Error('Services request modal did not render');
+    if (!servicesReviewSubmitOk) throw new Error('Services review did not submit through the live bridge');
+    if (!servicesActionsOk) throw new Error('Services desk one-action rules or live seller reviews did not behave');
+    if (!servicesReportOk) throw new Error('Services report did not submit to the live moderation queue');
+    if (!servicesPostOk) throw new Error('Services post form, live preview, catalogs or required title did not behave');
+    if (!servicesPostPublishOk) throw new Error('Services post did not publish a live listing into My listings and the board');
     if (!servicesPriceTypingOk) throw new Error('Services price typing regression (100 became 001)');
-    if (!servicesBulkIconsOk) throw new Error('Services bulk item icons or price icons did not render');
-    if (!servicesBeastsOk) throw new Error('Services bulk picker did not offer all 51 PoE1 Beasts');
     if (!servicesPoe1BossesOk) throw new Error('Services PoE1 boss list is missing The Black Barya or Zorath');
-    if (!servicesAutoOk) throw new Error('Services AFK auto-presence preview did not update');
-    if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
-    if (!servicesPopupStandaloneOk) throw new Error('Standalone New request popup did not work with Services closed or did not sync its Decline');
+    if (!servicesMyListingsOk) throw new Error('Services My listings did not bump/pause/resume or guard delete');
+    if (!servicesEditSpotsOk) throw new Error('Services advertiser could not edit open spots');
+    if (!servicesAutoOk) throw new Error('Services AFK auto-presence did not update the presence chip and Available-now board');
+    if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots from Client.txt');
+    if (!servicesOfflineOk) throw new Error('Services offline banner / retry recovery did not behave');
+    if (!servicesIsolationOk) throw new Error('Services smoke touched real user data or left the memory token');
+    if (!servicesNoDemoOk) throw new Error('Services live UI still shows preview/demo/sample markers');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');

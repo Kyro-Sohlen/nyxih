@@ -1,7 +1,17 @@
 # Services: PoE1 bosses + Bestiary Beasts in bulk exchange
 
 **Date:** 2026-12-15  
-**Scope:** Services posting catalog (0.103.7)
+**Updated:** 2026-12-16 (0.108.0 live launch)  
+**Scope:** Services posting catalog (0.103.7; live-wired in 0.108.0)
+
+> **0.108.0 live-launch update:** PoE1 Beasts now post as
+> `bulkType: 'beasts'` directly — the backend `BULK_TYPES` allowlist includes
+> `beasts` and the bulk `details.unit` cap is 80 characters (long beast names
+> like `Farric Flame Hellion Alpha` fit). SMOKE does not read the local trade
+> catalog (it stays fully offline), so the picker/51-beast coverage lives in
+> `test/services-ui.test.mjs` and the backend suite, while startup smoke keeps
+> the PoE1 boss options, post-form preview/title checks and the custom-unit
+> fallback.
 
 ## Requests
 
@@ -55,7 +65,8 @@ from the picker and from the count/search.
 ### Services UI
 
 - `BULK_TYPES` gains `beasts: 'Beasts'`; the option appears only for PoE1 and
-  is reset to `currency` if the drafted game switches to PoE2.
+  is reset to `currency` if the drafted game switches to PoE2. Publishing posts
+  `details.bulkType: 'beasts'` directly (no client-side rewrite to `other`).
 - Choosing Bulk type **Beasts** before opening the picker filters the grid to
   the 51 Beasts.
 - Searching matches name, id, and group, so `beast` / `beasts` returns all 51;
@@ -87,18 +98,19 @@ from the picker and from the count/search.
   - Bulk type Beasts is PoE1-only and resets on game switch; picking a beast
     auto-selects the type; `bulkType === 'beasts'` filters the open picker;
   - main meta wiring is asserted.
-- Startup smoke:
-  - switches the Services post form to PoE1, opens the bulk picker, verifies
-    the `Show Beasts (51)` link, filters to **51** cards all marked
-    `kind="beast"` / `group="Beasts"` with the generic SVG icon and count
-    `51 of 51 shown · … · 51 beasts`;
-  - picks `Black Mórrigan`, verifies the selected copy, `post-bulkType=beasts`,
-    preview card name and icon;
-  - switches to Boss carry and verifies PoE1 target options contain
-    `The Black Barya (Saresh, of the Weeping Black)` and
-    `Zorath, Vile Assembled`.
-  - Report fields: `servicesBeastsOk`, `servicesPoe1BossesOk`; screenshot
-    `nyxih-services-bulk-beasts.png`.
+- `services/test/services.test.mjs` (9/9): PoE1 Bestiary bulk posts accept
+  `bulkType: 'beasts'` and a long (~25-char) unit name under the 80-char cap.
+- Startup smoke (live-wired, offline SMOKE transport):
+  - switches the Services post form to PoE1 and verifies the PoE1 target
+    options contain `The Black Barya (Saresh, of the Weeping Black)` and
+    `Zorath, Vile Assembled` (`servicesPoe1BossesOk`);
+  - verifies the post form, live preview, required title, trial/boss dropdowns
+    and the empty-catalog bulk fallback (`Item catalog unavailable …`), then
+    publishes a real bulk listing through the fake backend
+    (`servicesPostOk`, `servicesPostPublishOk`);
+  - SMOKE intentionally has no trade catalog (no network/cache read), so the
+    bulk picker/51-beast UI is not exercised there; `scripts/overlay-input-audit.cjs`
+    enforces the renderer tests, backend beasts/unit checks and meta merge.
 
 ## Limits / notes
 

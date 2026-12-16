@@ -157,12 +157,15 @@ check(
     main.includes("const { mergeBeastBulkItems } = require('./services/bulk-beasts')") &&
     main.includes('meta.bulkItems[game] = mergeBeastBulkItems(game, bulkItems)') &&
     read('src/renderer/assets/beast.svg').includes('beast-brass') &&
-    main.includes('servicesBeastsOk') &&
     main.includes('servicesPoe1BossesOk') &&
+    read('services/src/domain.js').includes("beasts: 'Beasts'") &&
+    read('services/src/domain.js').includes('max: 80') &&
+    read('services/test/services.test.mjs').includes("bulkType: 'beasts'") &&
+    read('services/test/services.test.mjs').includes('Farric Flame Hellion Alpha') &&
     read('test/services-catalog.test.mjs').includes('The Black Barya') &&
     read('test/services-ui.test.mjs').includes('Show Beasts shortcut filters the open bulk picker to all Bestiary beasts') &&
     read('docs/SERVICES-BEASTS-BOSSES.md').includes('Beasts'),
-  'The Black Barya/Zorath must be in the PoE1 boss list, and every Beasts type must be pickable for bulk exchange'
+  'The Black Barya/Zorath must be in the PoE1 boss list; PoE1 Bestiary bulk posts use bulkType beasts with the 80-char unit cap (backend-validated), the picker/search is renderer-tested, and SMOKE keeps PoE1 boss coverage'
 );
 check(
   'live search uses verified PoE1/new PoE2 endpoints, caps watchers and always closes sockets',
@@ -984,62 +987,209 @@ check(
   'exact +level rolls must survive margins, widening, unique fallbacks, overrides and queries'
 );
 check(
-  'Services preview menu, window, requests and incoming popup are wired',
+  'Services live bridge, menu, window, IPC, preload and tray wiring are in place',
   read('src/renderer/index.html').includes('data-view="services"') &&
-    read('src/renderer/js/views/services.js').includes('Preview incoming request') &&
+    read('src/renderer/js/views/services.js').includes('data-open-incoming-live="1"') &&
+    read('src/renderer/js/views/services.js').includes('incomingRequestState') &&
+    read('src/renderer/js/views/services.js').includes('No active request right now') &&
+    !read('src/renderer/js/views/services.js').includes('Preview incoming request') &&
+    !read('src/renderer/js/views/services.js').includes('data-open-incoming="1"') &&
     read('src/renderer/js/app.js').includes("services: 'Services'") &&
     read('src/main/window.js').includes('function createServicesWindow') &&
+    read('src/main/window.js').includes('function createIncomingRequestWindow') &&
     read('src/main/main.js').includes('async function openServicesWindow') &&
+    read('src/main/main.js').includes('function createServicesRuntime') &&
+    read('src/main/main.js').includes('function installServicesRuntime') &&
+    read('src/main/main.js').includes('function servicesBridgeCall') &&
+    read('src/main/main.js').includes('function onShowIncomingPopup') &&
+    read('src/main/main.js').includes('function applyLiveIncomingState') &&
+    read('src/main/main.js').includes('function handleIncomingRequestAction') &&
     read('src/main/ipc.js').includes('nyxih:services:open') &&
+    read('src/main/ipc.js').includes('nyxih:services:status') &&
+    read('src/main/ipc.js').includes('nyxih:services:board') &&
+    read('src/main/ipc.js').includes('nyxih:services:link') &&
+    read('src/main/ipc.js').includes('nyxih:services:request-action') &&
+    read('src/main/ipc.js').includes('nyxih:incoming-request:action') &&
     read('src/preload/preload.js').includes('onServicesOpen') &&
+    read('src/preload/preload.js').includes('servicesStatus:') &&
+    read('src/preload/preload.js').includes('servicesBoard:') &&
+    read('src/preload/preload.js').includes('servicesRequestAction:') &&
+    read('src/preload/preload.js').includes('openIncomingRequest:') &&
+    read('src/preload/preload.js').includes('incomingRequestAction:') &&
     read('src/main/tray.js').includes("label: 'Services'") &&
     read('src/main/settings.js').includes('servicesWindow: {') &&
-    read('src/renderer/js/services-window.js').includes('Incoming request') &&
+    read('src/main/services/live-bridge.js').includes('function createLiveBridge') &&
+    read('src/main/services/live-bridge.js').includes('function handleIncomingAction') &&
+    read('src/renderer/js/services-window.js').includes('window.nyxih.servicesStatus') &&
+    read('src/renderer/js/services-window.js').includes('window.nyxih.servicesBoard') &&
+    read('src/renderer/js/services-window.js').includes('window.nyxih.servicesRequestAction') &&
     read('src/renderer/js/services-window.js').includes('One action per click') &&
     read('src/renderer/js/services-window.js').includes('Review request') &&
     read('src/main/main.js').includes('servicesBoardOk') &&
-    read('test/services-ui.test.mjs').includes('Services window, IPC, tray and overlay wiring are present'),
-  'Services must remain reachable from Companion/tray and keep the preview flows intact'
+    read('test/services-ui.test.mjs').includes('Services main, IPC, preload, tray and overlay wiring are present') &&
+    read('test/services-bridge.test.mjs').includes('IPC, preload and main wiring expose the full live Services contract') &&
+    read('docs/SERVICES-ONLINE.md').includes('Main ↔ renderer IPC contract'),
+  'Services must stay reachable from Companion/tray and run on the live main-process bridge with the full IPC/preload surface'
 );
 check(
-  'Services request wording, carry pickers, spot editing and bulk icons are in place',
-  read('src/renderer/js/services-window.js').includes('/w ${seller.character} requests: ${listingSummary(listing)}') &&
+  'Services live request wording, carry pickers, spot editing, title validation and icon pickers are in place',
+  read('src/renderer/js/services-window.js').includes('function requestWhisperFor') &&
+    read('src/renderer/js/services-window.js').includes('return `/w ${seller} requests: ${summary}`;') &&
+    read('src/renderer/js/services-window.js').includes('servicesPrepareRequest') &&
+    read('src/renderer/js/services-window.js').includes('servicesSendRequest') &&
     !read('src/renderer/js/services-window.js').includes('Queue whisper') &&
     !read('src/renderer/js/services-window.js').includes('Nyxih request #') &&
     read('src/renderer/js/services-window.js').includes('Send request') &&
     read('src/renderer/js/services-window.js').includes('Which boss?') &&
     read('src/renderer/js/services-window.js').includes('Which trial & points?') &&
+    read('src/renderer/js/services-window.js').includes('Give the listing a title.') &&
     read('src/renderer/js/services-window.js').includes('function renderBulkItemPicker') &&
+    read('src/renderer/js/services-window.js').includes('Item catalog unavailable') &&
     read('src/renderer/js/services-window.js').includes('svc-coin') &&
     read('src/renderer/js/services-window.js').includes('function updatePostPreview') &&
     read('src/renderer/js/services-window.js').includes('data-action="edit-spots"') &&
+    read('src/main/services/incoming.js').includes('function buildInitialWhisper') &&
+    read('src/main/services/incoming.js').includes('`requests: ${') &&
     read('src/main/services/catalog.js').includes('Trial of the Sekhemas — all 8 points') &&
     read('src/main/main.js').includes('async function buildServicesMeta') &&
     read('src/renderer/services.html').includes('nyxih-icon:') &&
+    read('src/main/main.js').includes('servicesRequestModalOk') &&
+    read('src/main/main.js').includes('servicesSendRequestOk') &&
     read('test/services-catalog.test.mjs').includes('trial dropdown data explains trial type') &&
     read('test/services-ui.test.mjs').includes('100 -> 001'),
-  'Request copy, required title, dropdown carries, editable spots, and icon pickers must stay'
+  'Request copy comes from the bridge whisper (code-free requests: …), required title/dropdown carries/editable spots/icon pickers must stay, and an empty SMOKE catalog falls back to a custom unit name'
 );
 check(
-  'Services AFK and party/area auto-sync read Client.txt passively and update spots',
+  'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
   read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
     read('src/main/services/log-bridge.js').includes('has joined the area') &&
     read('src/main/services/log-bridge.js').includes('has left the area') &&
     read('src/main/services/log-bridge.js').includes('has joined the party') &&
+    read('src/main/services/log-bridge.js').includes('WHISPER_RE') &&
     read('src/main/main.js').includes('createServicesLogBridge') &&
+    read('src/main/main.js').includes('servicesBridge?.handleLogEvent') &&
+    read('src/main/main.js').includes('servicesBridge?.handleLogStatus') &&
     read('src/main/main.js').includes("sendWhenReady(servicesWindow, 'nyxih:services:log-event'") &&
     read('src/main/main.js').includes('servicesLogBridge?.restartIfNeeded()') &&
     read('src/main/ipc.js').includes('nyxih:services:meta') &&
     read('src/preload/preload.js').includes('onServicesLog') &&
     read('src/preload/preload.js').includes('servicesMeta:') &&
-    read('src/renderer/js/services-window.js').includes('function handlePartySignal') &&
-    read('src/renderer/js/services-window.js').includes('function applyAutoPresence') &&
-    read('src/renderer/js/services-window.js').includes('data-action="demo-afk"') &&
-    read('src/renderer/js/services-window.js').includes('data-action="demo-party-join"') &&
-    read('test/services-log.test.mjs').includes('Client.txt AFK on/off lines') &&
+    read('src/main/services/live-bridge.js').includes('function handlePartyEvent') &&
+    read('src/main/services/live-bridge.js').includes('function applyListingSpots') &&
+    read('src/main/services/live-bridge.js').includes('function handleLogEvent') &&
+    read('src/main/services/live-bridge.js').includes('matchAcceptedBuyer') &&
+    read('src/main/services/live-bridge.js').includes('onListingsChanged') &&
+    read('src/renderer/js/services-window.js').includes('function handleLogEvent') &&
+    read('src/renderer/js/services-window.js').includes('onServicesListingsChanged') &&
+    !read('src/renderer/js/services-window.js').includes('function handlePartySignal') &&
+    !read('src/renderer/js/services-window.js').includes('function applyAutoPresence') &&
+    !read('src/renderer/js/services-window.js').includes('data-action="demo-afk"') &&
+    !read('src/renderer/js/services-window.js').includes('data-action="demo-party-join"') &&
+    read('test/services-log.test.mjs').includes('area and party join/leave lines become party signals, not chat events') &&
+    read('test/services-log.test.mjs').includes('whisper lines become passive whisper events and never presence/party events') &&
+    read('test/services-bridge.test.mjs').includes('party area join/leave adjusts open spots for an accepted buyer') &&
     read('src/main/main.js').includes('servicesAutoOk') &&
     read('src/main/main.js').includes('servicesSpotSyncOk'),
-  'AFK/return and accepted-buyer area joins/leaves must feed presence and open spots from Client.txt'
+  'AFK/return and accepted-buyer area joins/leaves must feed the live bridge (presence + open spots) from Client.txt; the renderer only refreshes, with no demo controls and no game input'
+);
+check(
+  'Services token and network stay in the main process; renderers never see the token or call the API',
+  read('src/main/services/token-store.js').includes('safeStorage.encryptString') &&
+    read('src/main/services/token-store.js').includes('services-token.bin') &&
+    read('src/main/services/token-store.js').includes('secure_storage_unavailable') &&
+    read('src/main/services/token-store.js').includes('memoryOnly') &&
+    read('src/main/services/token-store.js').includes("ENV_KEY = 'NYXIH_SERVICES_TOKEN'") &&
+    read('src/main/services/api.js').includes('function createApiClient') &&
+    read('src/main/services/api.js').includes('DEFAULT_PRIMARY_BASE_URL') &&
+    read('src/main/services/api.js').includes('DEFAULT_FALLBACK_BASE_URL') &&
+    read('src/main/services/api.js').includes('function redactSecrets') &&
+    read('src/main/services/live-bridge.js').includes("require('./api')") &&
+    read('src/main/services/live-bridge.js').includes("require('./token-store')") &&
+    read('src/main/main.js').includes('createServicesTokenStore') &&
+    read('src/main/main.js').includes('memoryOnly: smoke') &&
+    read('src/main/main.js').includes('safeStorage: smoke ? null : safeStorage') &&
+    read('src/main/main.js').includes('function servicesBridgeCall') &&
+    read('src/main/ipc.js').includes('const callServices = async') &&
+    !read('src/main/ipc.js').includes('servicesToken') &&
+    !read('src/preload/preload.js').includes('servicesToken') &&
+    read('src/renderer/services.html').includes("connect-src 'none'") &&
+    !read('src/renderer/js/services-window.js').includes('fetch(') &&
+    !read('src/renderer/js/services-window.js').includes('XMLHttpRequest') &&
+    !read('src/renderer/js/services-window.js').includes('nxs_') &&
+    !read('src/renderer/js/incoming-request.js').includes('fetch(') &&
+    read('test/services-bridge.test.mjs').includes('service token is stored encrypted (never plaintext) and can be cleared') &&
+    read('test/services-bridge.test.mjs').includes('NYXIH_SERVICES_TOKEN overrides in memory and is never persisted; clear suppresses it') &&
+    read('test/services-bridge.test.mjs').includes('real HTTP round-trip: local server link -> encrypted token -> presence -> unlink offline') &&
+    read('docs/SERVICES-ONLINE.md').includes('Never call the Services API from a renderer') &&
+    read('docs/SERVICES-ONLINE.md').includes('services-token.bin') &&
+    read('docs/SERVICES-UI.md').includes('live'),
+  'The service token is encrypted with safeStorage/DPAPI in userData and API calls stay in the main bridge; the Services renderer keeps CSP connect-src none and never touches a token'
+);
+check(
+  'Services live backend, deployment record and two-identity online check are present (v0.1.1)',
+  read('services/wrangler.toml').includes('name = "nyxih-services"') &&
+    read('services/wrangler.toml').includes('custom_domain = true') &&
+    read('services/wrangler.toml').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c') &&
+    read('services/migrations/0001_init.sql').includes('CREATE TABLE') &&
+    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.1'") &&
+    read('services/src/app.js').includes('function handleListingPauseResume') &&
+    read('services/src/app.js').includes('(pause|resume)') &&
+    read('services/src/app.js').includes("'/requests/incoming'") &&
+    read('services/src/app.js').includes('DELETE FROM rate_limits WHERE key IN') &&
+    read('services/src/domain.js').includes('REQUEST_CODE_RE') &&
+    read('services/src/domain.js').includes('function parseRequestCode') &&
+    read('services/src/domain.js').includes('function whisperText') &&
+    read('services/test/services.test.mjs').includes('pause and resume: seller-only, board visibility, expiry and removed guards') &&
+    read('services/README.md').includes('POST /listings/:id/pause') &&
+    read('scripts/services-online-check.mjs').includes("const CUSTOM_DOMAIN = 'https://services.nyxih.com'") &&
+    read('scripts/services-online-check.mjs').includes("const FALLBACK_BASE_URL = 'https://nyxih-services.kyro-sohlen.workers.dev'") &&
+    read('scripts/services-online-check.mjs').includes('DELETE /me') &&
+    read('scripts/services-online-check.mjs').includes('Tokens are never printed') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.1') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('19/19') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('services.nyxih.com') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('nyxih-services.kyro-sohlen.workers.dev') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('Rollback') &&
+    read('docs/SERVICES-ONLINE.md').includes('deployed 2026-12-16') &&
+    read('docs/SERVICES-ONLINE.md').includes('https://services.nyxih.com') &&
+    read('package.json').includes('"services:check": "node scripts/services-online-check.mjs"') &&
+    read('package.json').includes('"test:services": "node --test services/test/services.test.mjs"'),
+  'The Cloudflare Worker/D1 v0.1.1 backend (pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
+);
+check(
+  'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
+  read('src/main/main.js').includes("require('./services/smoke-transport')") &&
+    read('src/main/main.js').includes('createSmokeTransport') &&
+    read('src/main/main.js').includes('createSmokeGameAdapter') &&
+    read('src/main/main.js').includes('await installServicesRuntime({') &&
+    read('src/main/main.js').includes('noSmokeToken: true') &&
+    read('src/main/main.js').includes('incomingPollMs: 600000') &&
+    read('src/main/main.js').includes('servicesSmoke.game') &&
+    read('src/main/main.js').includes('state.sends') &&
+    read('src/main/main.js').includes('state.copies') &&
+    read('src/main/main.js').includes('state.failSends = true') &&
+    read('src/main/main.js').includes('setOffline(true)') &&
+    read('src/main/main.js').includes('setOffline(false)') &&
+    read('src/main/main.js').includes('isOffline()') &&
+    read('src/main/main.js').includes('tokenSource()') &&
+    read('src/main/main.js').includes('hasStoredToken()') &&
+    read('src/main/main.js').includes('realServicesTokenPath') &&
+    read('src/main/main.js').includes('servicesIsolationOk') &&
+    read('src/main/main.js').includes('servicesNoDemoOk') &&
+    read('src/main/main.js').includes("'SMOKE_OK'") &&
+    !read('src/main/main.js').includes('new-incoming') &&
+    !read('src/main/main.js').includes('Preview incoming') &&
+    !read('src/main/main.js').includes('New sample request') &&
+    !read('src/main/main.js').includes('data-action="demo-afk"') &&
+    !read('src/main/main.js').includes('data-action="demo-party-join"') &&
+    !read('src/main/main.js').includes('reset: true') &&
+    read('src/main/services/smoke-transport.js').includes('setOffline') &&
+    read('src/main/services/smoke-transport.js').includes('requestIncomingWhisper') &&
+    read('src/main/services/smoke-transport.js').includes('areaEvent') &&
+    read('src/main/services/smoke-transport.js').includes('failSends') &&
+    read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
+    read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), offline/retry, token isolation and no preview-era checks or sample copy'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
@@ -1551,7 +1701,7 @@ check(
   'Tradeable classes (Tablets, Waystones, Logbooks, Relics, Baryas, Ultimatums, Breachstones, uncut/meta gems, PoE1 heist/league items) must map; untradeable/legacy classes must be listed; unknown classes must fail clearly'
 );
 check(
-  'Services New request is a standalone bottom-centre popup (not a Services modal), works with Services closed, and queues the decline whisper',
+  'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
   (() => {
     const js = read('src/renderer/js/services-window.js');
     const popup = read('src/renderer/js/incoming-request.js');
@@ -1560,44 +1710,70 @@ check(
     const windowSrc = read('src/main/window.js');
     const main = read('src/main/main.js');
     const menu = read('src/renderer/js/views/services.js');
+    const incoming = read('src/main/services/incoming.js');
+    const bridge = read('src/main/services/live-bridge.js');
     return (
       windowSrc.includes('function createIncomingRequestWindow') &&
       windowSrc.includes('INCOMING_REQUEST') &&
       windowSrc.includes('workArea') &&
       main.includes('function openIncomingRequestWindow') &&
-      main.includes('function incomingDeclineWhisper') &&
+      main.includes('function incomingPopupData') &&
       main.includes('function handleIncomingRequestAction') &&
-      main.includes('servicesPopupStandaloneOk') &&
-      main.includes('openIncomingRequestWindow({ reset: true })') &&
+      main.includes('servicesBridge.openIncomingRequest()') &&
+      !main.includes('servicesPopupStandaloneOk') &&
+      !main.includes('openIncomingRequestWindow({ reset: true })') &&
+      !main.includes('incomingDeclineWhisper') &&
       main.includes('incomingRequestWindow.getBounds()') &&
       main.includes("services-incoming") &&
+      incoming.includes('function buildPopupData') &&
+      incoming.includes('function declineWhisper') &&
+      incoming.includes('function matchIncomingRequest') &&
+      incoming.includes('function parseIncomingWhisper') &&
+      bridge.includes('function getPopupState') &&
+      bridge.includes('function handleIncomingAction') &&
+      bridge.includes('async function openIncomingRequest') &&
       js.includes('window.nyxih?.openIncomingRequest?.') &&
       !js.includes('function renderIncomingModal') &&
       !js.includes('svc-modal-mini') &&
       !js.includes('data-action="popup-') &&
-      js.includes('function incomingDeclineText') &&
-      js.includes('was declined.') &&
-      js.includes('Message queued for') &&
-      js.includes('state.incoming.declineMessage = message') &&
+      js.includes('function renderIncomingCard') &&
+      js.includes('One action per click') &&
+      popup.includes('function normalize') &&
       popup.includes('New request') &&
       popup.includes('Requested to join') &&
       popup.includes('brand-rule incoming-rule') &&
       popup.includes("src = './assets/div.png'") &&
       popup.includes('incomingRequestAction') &&
+      popup.includes('incomingRequestState') &&
+      popup.includes('onIncomingRequest') &&
       popup.includes("dataset.action = 'invite'") &&
       popup.includes("dataset.action = 'decline'") &&
+      popup.includes('incoming-notice') &&
+      popup.includes('No active request') &&
+      !popup.includes('reset') &&
+      !popup.includes('Astra') &&
       popupHtml.includes('incoming-root') &&
       popupCss.includes('.incoming-popup') &&
-      menu.includes("button.dataset.openIncoming === '1'") &&
-      menu.includes('openIncomingRequest?.({ reset: true })') &&
-      menu.includes('data-open-incoming="1"') &&
-      read('test/services-ui.test.mjs').includes('standalone bottom-centre popup') &&
+      menu.includes('data-open-incoming-live="1"') &&
+      menu.includes('incomingRequestState') &&
+      menu.includes('No active request right now') &&
+      !menu.includes('Preview incoming request') &&
+      !menu.includes('data-open-incoming="1"') &&
+      main.includes('servicesIncomingOk') &&
+      main.includes('servicesInviteOk') &&
+      main.includes('servicesDeclineOk') &&
+      main.includes('refreshIncoming({ showNew: true') &&
+      main.includes("'/invite Astra'") &&
+      main.includes('was declined.') &&
+      main.includes('hideIncomingRequestWindow()') &&
+      read('test/services-ui.test.mjs').includes('Incoming popup stays a standalone bottom-centre live popup') &&
+      read('test/services-bridge.test.mjs').includes('popup actions: Invite (accept then /invite), Decline (one whisper), close, no incoming/open fallbacks') &&
       read('docs/SERVICES-UI.md').includes('standalone bottom-centre window') &&
-      read('docs/SERVICES.md').includes('standalone bottom-centre') &&
+      read('docs/SERVICES-ONLINE.md').includes('standalone popup') &&
       read('src/renderer/assets/div.png').length > 0
     );
   })(),
-  'The seller popup must be its own bottom-centre window: New request, Nyxih divider, one ask line, Invite/Decline; opens with Services closed; detailed actions stay in the desk; Decline queues a clear whisper'
+  'The seller popup must be its own bottom-centre window: live request line, Invite/Decline, opens with Services closed, never fabricates a request, and each click records exactly one game action (Invite accepts + /invite; Decline one whisper)'
 );
 check(
   'PoE1 edge cases: logbook area/faction/Underground, blueprint/contract level + jobs, rolled implicits, Sanctum Research pin, chart type mapping, corrected currency/legacy ledger',

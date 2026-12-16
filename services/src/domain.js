@@ -91,6 +91,7 @@ export const BULK_TYPES = {
   maps: 'Maps / waystones',
   items: 'Items',
   sets: 'Sets',
+  beasts: 'Beasts',
   other: 'Other'
 };
 
@@ -303,7 +304,7 @@ export function validateDetails(category, subtype, raw) {
     if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 1e9) {
       fail('details.quantity must be a positive number', 'details.quantity');
     }
-    const unit = cleanText(raw.unit, { field: 'details.unit', max: 24, required: true });
+  const unit = cleanText(raw.unit, { field: 'details.unit', max: 80, required: true });
     let minQuantity = null;
     if (raw.minQuantity != null && raw.minQuantity !== '') {
       minQuantity = Number(raw.minQuantity);

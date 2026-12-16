@@ -10,8 +10,10 @@
  *   - "[INFO Client 123] : Astra has joined the area."
  *   - "[INFO Client 123] : Astra has left the area."
  * Some builds/tools also log "has joined/left the party" and "has gone
- * offline"; those are accepted too. Chat lines (`$Name:`, `#Name:`, `@From`)
- * are never treated as presence or party events.
+ * offline"; those are accepted too. Whispers (`@From <name>: <message>` and
+ * `@To <name>: <message>`) are emitted as passive `whisper` events so the
+ * Services bridge can match an incoming request; they are never treated as
+ * presence or party events. Global/local chat (`$Name:`, `#Name:`) is ignored.
  */
 
 const fs = require('node:fs');
@@ -26,6 +28,7 @@ const LEAVE_AREA_RE = /^(.+?) has left the area\.?$/i;
 const OFFLINE_RE = /^(.+?) has gone offline\.?$/i;
 const SELF_JOIN_RE = /^You have joined the (?:party|area)\.?$/i;
 const SELF_LEAVE_RE = /^You have left the (?:party|area)\.?$/i;
+const WHISPER_RE = /\[INFO Client \d+\]\s*@(From|To)\s+([^:]+?):\s*(.*?)\s*$/i;
 const TIMESTAMP_RE = /^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2}):(\d{2})/;
 
 const FRESH_AFK_MS = 15 * 60 * 1000;
@@ -68,6 +71,23 @@ function parseServiceLogLine(line) {
         at: parseTimestamp(line)
       }
     ];
+  }
+  // Passive whisper events: used only for request matching / reply detection,
+  // never as presence or party signals.
+  const whisper = WHISPER_RE.exec(line);
+  if (whisper) {
+    const name = cleanPlayer(whisper[2]);
+    if (name) {
+      return [
+        {
+          type: 'whisper',
+          from: name,
+          message: String(whisper[3] || '').trim(),
+          outgoing: whisper[1].toUpperCase() === 'TO',
+          at: parseTimestamp(line)
+        }
+      ];
+    }
   }
   const system = SYSTEM_RE.exec(line);
   if (!system) return [];
@@ -213,6 +233,7 @@ function createServicesLogBridge({
 
 module.exports = {
   AFK_RE,
+  WHISPER_RE,
   FRESH_AFK_MS,
   parseServiceLogLine,
   latestAfkMode,

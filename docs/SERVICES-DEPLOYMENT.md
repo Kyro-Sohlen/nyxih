@@ -22,8 +22,9 @@ repo** — the Worker secret and its local copy stay outside git.
 | workers.dev fallback | https://nyxih-services.kyro-sohlen.workers.dev |
 | Wrangler config | `services/wrangler.toml` (Worker name, `DB` binding + D1 id, custom-domain route) |
 | Admin secret | Worker secret `ADMIN_TOKEN`; local copy at `%APPDATA%\Nyxih\services-admin-token.txt` |
-| Current deployed version | `0012648c-8dc9-4568-913b-0a9cb97503d4` (v0.1.1, deployed 2026-12-16T09:22:23Z) |
-| Previous version | `3f58f19e-db95-402b-8a27-1ab145b0f1e8` (v0.1.0, deployed 2026-12-16T09:15:24Z) |
+| Current deployed version | `dd1d22c6-47c5-427d-a6f0-e0533c9ce851` (v0.1.1 + Bestiary/unit fix, deployed 2026-12-16T09:40Z) |
+| Previous version | `0012648c-8dc9-4568-913b-0a9cb97503d4` (v0.1.1, deployed 2026-12-16T09:22:23Z) |
+| Earlier version | `3f58f19e-db95-402b-8a27-1ab145b0f1e8` (v0.1.0, deployed 2026-12-16T09:15:24Z) |
 | Runtime | `compatibility_date = "2026-12-15"`, Workers Free; no paid add-ons, no R2 |
 
 Auth for deploys is the existing Wrangler OAuth login (`npx wrangler whoami`);
@@ -59,6 +60,10 @@ These are the pieces the desktop bridge relies on; details are in
 - **Account deletion:** `DELETE /me` now also removes the deleted user's
   per-user `rate_limits` rows (listing-create/edit, request-create, review,
   report). `link:<ip-hash>` rows intentionally remain for link throttling.
+- **Bestiary bulk + long unit names (deployed after the initial 0.1.1 cut):**
+  `BULK_TYPES` includes `beasts` for PoE1 Bestiary listings (the renderer posts
+  `bulkType: "beasts"` directly), and `details.unit` accepts up to 80 chars so
+  long beast/item names (e.g. `Farric Flame Hellion Alpha`) validate.
 - **Version:** `GET /health` and `GET /meta` report `"version": "0.1.1"`.
 
 ## Deploying

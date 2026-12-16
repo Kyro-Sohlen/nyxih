@@ -284,6 +284,25 @@ test('listing categories validate structured fields and enforce limits', async (
   assert.equal(bulk.status, 201, JSON.stringify(bulk.body));
   assert.equal(bulk.body.listing.details.quantity, 40);
 
+  // PoE1 Bestiary bulk posts use their own "beasts" bulk type; long beast
+  // names (previously cut off by the 24-char unit cap) must be accepted.
+  const beastSeller = await setupSeller(app, { heartbeat: false, name: 'BeastSeller' });
+  const beasts = await createListing(app, beastSeller, {
+    game: 'poe1',
+    league: 'Standard',
+    category: 'bulk',
+    subtype: 'bulk',
+    title: 'Bestiary bulk',
+    details: {
+      bulkType: 'beasts',
+      quantity: 5,
+      unit: 'Farric Flame Hellion Alpha'
+    }
+  });
+  assert.equal(beasts.status, 201, JSON.stringify(beasts.body));
+  assert.equal(beasts.body.listing.details.bulkType, 'beasts');
+  assert.equal(beasts.body.listing.details.unit, 'Farric Flame Hellion Alpha');
+
   // Invalid details/text/price.
   const invalidCases = [
     { category: 'carries', subtype: 'boss', title: 'Bad', details: { target: 'Maven' } },

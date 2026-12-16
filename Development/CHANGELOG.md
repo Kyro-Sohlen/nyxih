@@ -1,5 +1,139 @@
 # Changelog
 
+## 0.108.0 - 2026-12-16 - Services is online (live v1)
+
+### Goal
+
+- Services was a sample-data preview with a local Phase 0 backend. This release
+  wires it properly end to end and puts the backend online:
+  Cloudflare Worker + D1 at **https://services.nyxih.com**
+  (fallback `https://nyxih-services.kyro-sohlen.workers.dev`), with the desktop
+  main process owning every API call, token and game input.
+
+### Backend online (services 0.1.1)
+
+- Worker `nyxih-services` deployed on the existing Cloudflare account; D1
+  `nyxih-services` created (EEUR) and `0001_init.sql` applied remotely;
+  custom domain `services.nyxih.com` attached; `workers.dev` fallback enabled.
+  Admin `ADMIN_TOKEN` set as a Worker secret; local copy only at
+  `%APPDATA%\Nyxih\services-admin-token.txt` (never committed).
+- Backend 0.1.1: seller `POST /listings/:id/pause|resume`; initial request
+  whisper is now `requests: <summary>` (no code); reply codes parsed from
+  `Nyxih #NX-… accepted|declined`; `DELETE /me` cleans per-user rate-limit rows;
+  Bestiary `bulkType: "beasts"` + 80-char `details.unit`; lazy expiry,
+  request-bound reviews, reports/admin/bans unchanged.
+- `scripts/services-online-check.mjs` / `npm run services:check`: two temporary
+  identities against the live backend — link, presence, listing, board,
+  pause/resume, request → accept → invite → done → complete, review, report,
+  cleanup via `DELETE /me`; 19/19 checks pass and D1 is left clean.
+- Deployment record: [SERVICES-DEPLOYMENT.md](docs/SERVICES-DEPLOYMENT.md).
+
+### Desktop bridge (main process)
+
+- **API client** (`src/main/services/api.js`): base URL
+  `NYXIH_SERVICES_BASE_URL` → `settings.services.baseUrl` →
+  `services.nyxih.com` with pre-connect fallback to `workers.dev`; 8 s
+  timeouts; normalised `{code,message,field?}` errors; no retries on writes;
+  tokens redacted.
+- **Identity/token** (`token-store.js`, `live-bridge.js`): `POST /auth/link`
+  creates the service identity; token stored encrypted in
+  `userData/services-token.bin` via Electron `safeStorage` (DPAPI), never in
+  settings/logs/renderer; memory-only env override for tests; link fails before
+  any network call if safeStorage is unavailable. Update profile, local unlink,
+  and delete-all-Services-data (`DELETE /me`) from the UI; PoE 1 account name is
+  optionally attached from the local trade login (no PoE cookies sent).
+- **Presence**: 60 s heartbeat while linked + in game + not offline; immediate
+  events on link/mode change, game focus/running, Client.txt AFK/return,
+  character/level change, listing changes, game exit; final `inGame:false` on
+  exit/manual offline/unlink. Manual Available/AFK/Offline modes; auto-AFK only
+  while Available; character/class/level from the campaign tracker with
+  identity fallback; if incomplete, the heartbeat is skipped and surfaced
+  rather than inventing a level.
+- **Board/listings**: live board, own listings, create, update, delete, bump,
+  pause/resume, set-spots; server errors surfaced; own open-spot count follows
+  accepted buyers joining/leaving the area (clamped 0–6, no game input).
+- **Requests**: `prepareRequest` (server request + code-free whisper), one-click
+  `sendRequest` (one whisper; copy fallback; never retries), cancel, seller
+  `seen/accept/decline/invite/done`, buyer `complete/cancel`, request-bound
+  review and report. Accept sends one reply whisper; Invite sends one `/invite`;
+  Decline sends one title-specific whisper; done/complete/cancel/seen/review
+  send no game input. One user click = at most one game action.
+- **Incoming popup**: live main-owned state replaces the preview demo; Client.txt
+  `@From Buyer: requests: <summary>` matching (buyer character + normalised
+  summary) with a 5 s `/requests/incoming` fallback; each request pops once;
+  backlog does not replace an open popup; Invite accepts-then-sends one
+  `/invite`, Decline sends one decline whisper; copy fallback notice.
+  Buyer reply whispers (`Nyxih #CODE`) and 5 s request polling update the desk.
+- **IPC/preload**: 19 live Services methods + status/request/listing events;
+  legacy channel names preserved. No Services network/token access from a
+  renderer.
+
+### Services window, menu and popup
+
+- Full live rewrite of `services-window.js` and `incoming-request.js`; sample
+  sellers/listings/requests/reviews/presence, preview strip/pill/labels, demo
+  buttons/toasts and “not connected” copy are gone.
+- Browse without linking; posting/requesting/presence/reporting opens the
+  identity link modal and resumes the pending action after linking. Identity
+  dialog links/updates, shows linked source/account/character/contact/region,
+  and offers unlink/delete-data with inline confirmation.
+- Board loads on open/refresh + 25 s poll with loading/empty/offline-retry
+  states; client-side game/category/search/available filters and counts as
+  before; Request only for available non-own non-full listings.
+- Posting maps the structured form to the backend payload (including Bestiary
+  `beasts`) and surfaces validation/server errors; My listings pause/resume,
+  bump, edit spots and delete; reviews modal fetches live reviews; reports
+  submit through the bridge.
+- Requests desk polls every 5 s while visible, gates actions on backend
+  `actions`, shows one-action/copy-fallback notices, and renders the review
+  prompt only for completed unreviewed requests (`canReview`).
+- Services menu in Companion: preview/sample copy and “Preview incoming request”
+  removed; shortcut opens the real popup only when a live pending request
+  exists, otherwise shows “No active request right now”.
+- Incoming popup remains a standalone bottom-centre window (468×188) that opens
+  even with Services closed and renders only title, divider, one-line ask and
+  Invite/Decline (plus copy-fallback/error notice when needed).
+
+### Safety, privacy and limits
+
+- Listing board only: no payments, escrow, chat, account access or RMT; banned
+  services remain reportable/moderatable. Linked identity is not GGG OAuth
+  verification (OAuth registration is closed).
+- No GGG cookies/POESESSID sent to the Services backend; service token encrypted
+  at rest; admin token outside the repo; plain-text/length/URL validation remains
+  server-side; per-token quotas and request/review rules unchanged.
+- Client.txt parsing and polling only update UI/server state; game input only on
+  an explicit user click, with clipboard fallback, no retries or timers.
+- Admin is API-only for now (routes protected by `ADMIN_TOKEN`); no admin UI.
+
+### Verification
+
+- Automated checks: 437/437; overlay audit: 122 checks.
+- Services suites: backend 9/9; bridge 37/37; renderer 27/27; live smoke
+  contract 6/6; related app suites green.
+- Live backend: `npm run services:check` 19/19 via custom domain; D1 clean after
+  cleanup (only the intentional link rate-limit row).
+- Live bridge-to-production check: the real main-process bridge linked a
+  temporary identity, created a listing, read it on the board and in My
+  listings, paused/resumed it, deleted the identity, and confirmed the board was
+  clean — all passed; zero game lines were sent.
+- Dev startup smoke `SMOKE_OK` with every Services flag true
+  (`servicesLogoOk` … `servicesNoDemoOk`, 27 checks), `servicesOfflineOk`,
+  `servicesIsolationOk`, zero renderer errors, zero hotkey failures; isolated
+  smoke profile used so the real Services token/profile were untouched.
+- Installed 0.107.2 auto-updated to 0.108.0; installed startup smoke recorded
+  below after the release build.
+- Screenshots: live board, requests desk, incoming popup, post/My listings,
+  identity/link, offline/AFK, services menu in `Documentation/media/`.
+
+### Known limits / follow-ups
+
+- A real two-human-account game test still needs a second player; the live
+  online check covers two identities end to end, and SMOKE exercises the full
+  UI/API/game-action path with a recorded game adapter.
+- No WebSockets in v1: board 25 s, requests 5 s, incoming 5 s while visible/in
+  game; no admin UI; no image uploads; GGG OAuth verification remains deferred.
+
 ## 0.107.2 - 2026-12-16 - Quiet GGG request-budget warning
 
 ### Report

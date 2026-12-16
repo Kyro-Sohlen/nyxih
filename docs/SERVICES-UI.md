@@ -1,15 +1,13 @@
-# Services preview UI
+# Services UI — live window (with preview history)
 
-**Date:** 2026-12-15  
-**Status:** preview/menu improved in 0.103.4; backend is built locally but not
-deployed and not yet connected to this window.
-
-The Services menu and window let us review the full listing-board design inside
-Nyxih before wiring Cloudflare. Sellers, listings, requests and reviews are
-sample data held in memory; the window makes no HTTP requests and sends no game
-input. It does read the local trade icon catalog (via IPC) and passively listens
-to your own Client.txt for AFK and area join/leave lines (see
-[SERVICES-CLIENT-LOG.md](SERVICES-CLIENT-LOG.md)).
+**Status:** live in **0.108.0** (2026-12-16). The Services menu, window and
+incoming-request popup now run on the main-process bridge to the deployed
+backend (`services.nyxih.com`, Worker v0.1.1; see
+[SERVICES-ONLINE.md](SERVICES-ONLINE.md) and
+[SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md)). Sellers, listings, requests,
+reviews, reports and presence are live data; sample sellers/listings and the
+preview strip are gone. The earlier sample-data preview rounds are kept at the
+end of this file as history.
 
 ## Where to open it
 
@@ -17,97 +15,120 @@ to your own Client.txt for AFK and area join/leave lines (see
    - **Open Services** — the full board;
    - **Post a service** — the create-listing form;
    - **Requests** — incoming / outgoing request desk and reviews;
-   - **Preview incoming request** — opens the standalone seller request popup
-     directly (the big Services window stays closed);
+   - **Open incoming request** — opens the standalone seller popup **only when
+     a live buyer request is waiting** (otherwise it says “No active request
+     right now” and opens nothing; there is no demo request);
    - category shortcuts (Boss/Trial/Leveling/Map/Challenges/Crafting/Bulk).
 2. **Tray → Services** opens the board directly.
 3. Inside the window, the top tabs switch between **Board**, **Post a service**,
    **Requests** and **My listings**. The left menu keeps the category tree and
-   your preview presence available everywhere.
+   your live presence available everywhere.
 
-## Screens
+## Screens (live data)
 
 | Screen | What it shows |
 | --- | --- |
-| Board | Available-now sellers (default) or all open listings; presence dots; category menu; search; game/league filter; cards with category-colour accent, seller character/class/level, rating, price, structured details, Request / Report / Your-listing actions. Own listing appears first with a “Your listing” flag and an incoming-request shortcut. |
-| Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title**, open spots, live card preview, icon-picked bulk item, currency icon, contact fields, safety rules and publish/reset. Publishing adds a sample listing to My listings and the board. |
-| Requests | Seller-side incoming request card (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done) with **Preview join / Preview leave** party sync, and buyer-side outgoing request card with status track, “I got the service”, Cancel, and the review prompt with Good / Bad, optional short text, Post review and Skip. The desk is the detailed control surface; the popup stays minimal. |
-| My listings | Own open/paused sample listings with **Edit spots**, Bump and Pause/Resume, open/in-party counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
-| Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + queues `/invite Astra`; Decline closes the popup and queues `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. |
-| Request modal | Buyer-side modal showing the exact product-name-free wording `/w Character requests: …`, Copy whisper and **Send request** (preview sends nothing). |
-| Reviews / Report / How it works | Seller review history (completed-request-only rule), report reasons/note, and the safety/flow explanation. |
+| Board | Live open listings from the backend (`GET /board`): Available-now sellers by default or all open listings; presence dots; category menu with live counts; search; game/league filter; cards with category-colour accent, seller character/class/level, rating from completed requests, price, structured details, Request / Report / Manage-listing actions. Your own listing is flagged “Your listing” and shows an incoming-request shortcut. Refresh button; error banner with Retry when offline. |
+| Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title and description**, open spots, live card preview, icon-picked bulk item (from the local trade catalog; custom-name fallback when the catalog is unavailable), currency icon, safety rules and publish. Publishing creates a real 48 h listing through `servicesCreateListing` and lands in My listings / on the board. |
+| Requests | Seller-side live incoming cards (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done / Open popup) with automatic open-spot sync from Client.txt, and buyer-side outgoing cards with status track, “I got the service”, Cancel, Copy request, and the review prompt (Good / Bad, optional short text, Post review, Skip remembered locally). The desk is the detailed control surface; the popup stays minimal. |
+| My listings | Your live open/paused/expired listings (`GET /me/listings`) with **Edit spots**, Bump, Pause/Resume, delete confirmation, open-spot counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
+| Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + sends one `/invite Astra`; Decline closes the popup and sends one `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. Copy-fallback and server errors stay inside the popup as a notice. |
+| Request modal | Buyer-side modal showing the server whisper `/w Character requests: …` (no product code), Copy whisper and **Send request** (one click = one game action; copy fallback when direct send fails, never retried). Closing without sending cancels the prepared server request. |
+| Reviews / Report / How it works | Live seller reviews (completed-request-only rule), report reasons/note submitted to moderation, and the safety/flow explanation. |
 
-Sample screenshots live in `Documentation/media/`:
+Refreshed live screenshots live in `Documentation/media/`:
 
 - [Services board](../Documentation/media/services-board.png)
-- [Bulk listing with item + price icons](../Documentation/media/services-board-bulk.png)
+- [Board while unlinked — browse, link banner, Link identity](../Documentation/media/services-board-unlinked.png)
+- [Link identity modal](../Documentation/media/services-identity-link.png)
+- [Linked identity / unlink / delete confirmation gates](../Documentation/media/services-identity.png)
+- [Request desk — live incoming + outgoing + review prompt](../Documentation/media/services-requests.png)
 - [Incoming request popup](../Documentation/media/services-incoming.png)
-- [Request desk + review prompt](../Documentation/media/services-requests.png)
+- [Send request modal (server whisper)](../Documentation/media/services-request.png)
 - [Post a service + live preview](../Documentation/media/services-post.png)
-- [Bulk item picker and live preview](../Documentation/media/services-post-bulk.png)
-- [Send request modal](../Documentation/media/services-request.png)
-- [My listings + edit spots](../Documentation/media/services-my-listings.png)
-- [Companion Services menu](../Documentation/media/services-menu.png)
+- [Board after publishing a bulk listing (live, own listing + 4 cards)](../Documentation/media/services-board-bulk.png)
+- [My listings (bump / pause / spots / delete gate)](../Documentation/media/services-my-listings.png)
+- [Companion Services menu (live “no active request” behaviour)](../Documentation/media/services-menu.png)
+- [Offline banner + Retry](../Documentation/media/services-offline.png)
+- [AFK auto-presence — own listing leaves Available now](../Documentation/media/services-afk.png)
 
-## What is real vs preview
+## What is live now
 
-**Real (usable now):**
+- **Identity and token:** `servicesLink` / `servicesUpdateProfile` /
+  `servicesUnlink` (`deleteRemote` for “Delete Services data”). The service
+  token is stored encrypted in `userData/services-token.bin` via Electron
+  `safeStorage` (DPAPI); the renderer never sees it and never calls the API.
+  The linked-identity modal keeps Unlink and Delete behind explicit
+  confirmations; nothing is sent before the confirm click.
+- **Presence:** Available / AFK / Offline controls call `servicesSetPresence`;
+  heartbeats run while in game. **AFK / return** and **party/area joins/leaves**
+  are read passively from Client.txt by the main-process log bridge: AFK moves
+  your presence to “AFK · auto” and hides your listing under Available now;
+  an accepted buyer joining/leaving your area updates open spots (0–6) for the
+  matching listing and refreshes the desk. No game input is generated from log
+  parsing or polling.
+- **Board and listings:** live `servicesBoard` / `servicesMyListings`; creating,
+  editing, bumping, pausing/resuming, spots and deleting all go through IPC and
+  the server is the source of truth. Server errors are shown verbatim.
+- **Requests:** `servicesRequests`, `servicesPrepareRequest`,
+  `servicesSendRequest`, `servicesRequestAction` (seen / accept / decline /
+  invite / done / complete / cancel / review), `servicesReviews`,
+  `servicesReport`. One click = at most one game action; the bridge records one
+  send attempt, never retries, and copies the line to the clipboard when direct
+  send fails.
+- **Incoming popup:** main-process owned; driven by the bridge’s live incoming
+  cache (`@From` whisper matching and `/requests/incoming` polling). The popup
+  opens only for a live pending/seen request and is never fabricated; Invite on
+  a pending/seen request performs server accept + one `/invite`; Decline sends
+  one title-specific decline whisper.
+- **Unlinked browsing:** the board and seller reviews are readable without an
+  identity; Request / Publish / Presence / Report open the link modal and resume
+  the intended action after a successful link.
+- **Reviews:** good/bad + optional ≤200-char text, only on a buyer-confirmed
+  completed request; Skip is remembered per PC in `localStorage`; no open
+  voting or stars.
+- **Offline/retry:** an error banner with Retry appears when the backend is
+  unreachable; cached rows stay visible, and Retry recovers without a restart.
+- **Readable type scale:** Services text is at least 10.5 px and body copy is
+  12.5–13 px.
 
-- Companion rail menu, tray entry, window management and remembered window size.
-- Fixed category tree: Carries (Boss, Trial, Leveling, Map, Challenges, Other),
-  Crafting services, Bulk exchange.
-- Presence states (Available / AFK / Offline), Available-now filtering, game
-  switching, search, category counts and presence legend.
-- **AFK / return auto-presence** from the local Client.txt for your own seller
-  state, with preview AFK / return controls; **open-spot auto-sync** when an
-  accepted buyer joins/leaves your area (area/party lines), plus manual Edit
-  spots at any time.
-- Structured listing cards, boss/trial dropdowns, required title, bulk item
-  icon picker, price currency icons, live validation and preview card.
-- Readable type scale: Services text is at least 10.5 px and body copy is
-  12.5–13 px (the 0.103.3 pass was too small).
-- Minimal **New request** popup as a standalone bottom-centre window (title,
-  Nyxih divider, one-line ask, Invite / Decline), usable with Services closed.
-  Invite accepts + queues one `/invite`; Decline queues one “your request was
-  declined” whisper. The request desk keeps Accept, Copy, Mark done and
-  completion as separate state/action controls.
-- Buyer confirmation → review prompt → Good/Bad + optional text → Skip
-  remembered; review tied to the completed request.
-- Report flow, seller reviews, safety/help copy, preview-mode notice.
+## Deliberate limits and offline fallbacks
 
-**Preview only (not wired yet):**
+- **No payments, escrow, chat, account access or automation.** Listing board
+  only; leveling carries are group play only; crafting is in-game trades with
+  seller-declared collateral. Banned services (account sharing, piloting, RMT,
+  botting, scripts) are called out in report reasons and help copy.
+- **No links/HTML/images/full item dumps** in listing text; plain text with
+  length caps enforced by the backend.
+- **Bulk catalog fallback:** the posting/currency icons come from the local
+  trade item cache (`nyxih-icon://`). When that catalog has not been downloaded
+  (for example in `--smoke`, which stays fully offline and does not read the
+  trade cache), the bulk picker shows the custom-unit input with “Item catalog
+  unavailable — custom name will show without an icon.” The real app fills the
+  icon picker from the cached catalog.
+- **SMOKE mode** uses the deterministic in-process transport and a recorded
+  game adapter (memory-only token, no real network, no real game input), so the
+  live UI/IPC/popup paths are exercised without touching the real Services
+  token or profile.
 
-- Sellers, listings, requests, reviews and presence are sample in-memory data;
-  they reset when the window restarts.
-- No HTTP calls, no Cloudflare Worker/D1, no trade-login bridge, no service
-  token, no network heartbeat, no remote-seller Client.txt, no game input.
-  Buttons show “demo” in their toasts and send nothing.
-- Party/area spot changes and AFK state apply to your own preview listing only;
-  other sellers are sample data until the backend is connected.
-- No account binding, persistence, moderation queue, or real report delivery.
+## Preview history (removed)
 
-## Backend hooks already built
+- **0.103.3–0.103.4:** Companion Services menu + tray entry; full sample-data
+  Services window; readable type scale; `/w Character requests: …` with **Send
+  request**; required title; boss/trial dropdowns; open-spot editing and
+  Client.txt join/leave sync; bulk/currency icons from the cached trade catalog;
+  price-input caret fix.
+- **0.106.0:** minimal **New request** popup became a standalone bottom-centre
+  window (title, Nyxih divider, one-line ask, Invite / Decline), usable with
+  Services closed; request desk kept Accept / Copy / Mark done / party sync.
+- **0.107.x:** live-bridge scaffolding (token store, API client, incoming
+  matching, smoke transport) landed behind the preview UI.
+- **0.108.0:** preview sample data, preview strip/chip, demo AFK/party controls,
+  “New sample request” and “Preview incoming request” were removed; the window,
+  menu and popup are live-wired. Sample sellers/listings/requests and their
+  screenshots were retired.
 
-The local Phase 0 backend under [`services/`](../services/README.md) already
-implements auth/link, presence heartbeat, board, listings CRUD, request
-lifecycle, completion/reviews, reports and admin actions. The next step is a
-main-process bridge (not renderer calls) for:
-
-1. link service identity from the existing trade login; store token hash only;
-2. fetch board/listings and send presence heartbeats;
-3. create/cancel requests and accept/invite/done/complete state transitions;
-4. Client.txt request detection + incoming-request polling (the AFK/area bridge
-   already exists locally; request matching still needs buyer-character +
-   summary matching because the whisper no longer carries a product name/code);
-5. send presence (including auto AFK) and open spots in the heartbeat so remote
-   sellers' boards update; allow spots 0 in the backend (done locally);
-6. one-action game input on explicit clicks; Copy fallback;
-7. Cloudflare Worker + D1 deploy and optional `services.nyxih.com`.
-
-The renderer is already structured around those operations; swapping sample
-data for IPC-backed calls will not change the layout.
-
-## Safety and trust rules encoded in the preview
+## Safety and trust rules (encoded in the live UI and bridge)
 
 - Listing board only: no payments, escrow, account access or automation.
 - Leveling carry copy: group play only; buyer joins party and plays/travels;
@@ -116,13 +137,12 @@ data for IPC-backed calls will not change the layout.
   collateral/materials are seller-declared.
 - No links/HTML/images/full item dumps; plain text and length caps.
 - Incoming request popup: **Invite** and **Decline** are the two actions. Invite
-  accepts + queues one `/invite`; Decline queues one decline whisper. Each is
-  one user click; no auto-accept, auto-invite, retry or timed game action. The
+  accepts + sends one `/invite`; Decline sends one decline whisper. Each is one
+  user click; no auto-accept, auto-invite, retry or timed game action. The
   request desk keeps the detailed Accept / Copy / Mark done controls.
-- The popup is main-process owned (demo state in the main process), so it opens
-  from the Companion menu's **Preview incoming request** without opening the
-  Services window. Popup actions sync back to the request desk when Services is
-  open, or are waiting there when it is opened later.
+- The popup is main-process owned, so it opens for a real buyer request even
+  while the Services window is closed. Popup actions sync to the request desk
+  when Services is open, or are waiting there when it is opened later.
 - Reviews: one per completed request, buyer-confirmed completion only, optional
   ≤200-char text, no open votes or stars, Skip remembered.
 - Banned services (account sharing, piloting, RMT, botting, scripts) are called
@@ -130,18 +150,31 @@ data for IPC-backed calls will not change the layout.
 
 ## Verification
 
-- `test/services-ui.test.mjs` (4 tests) checks the Companion menu, window flows,
-  no-network/no-game-input rule, readable type floor, request wording, icon
-  pickers, preview-only typing path, and main/IPC/preload/tray/settings/overlay
-  wiring.
-- `test/services-log.test.mjs` (7) and `test/services-catalog.test.mjs` (4)
-  cover Client.txt parsing/watcher behavior, boss/trial data and currency icon
-  lookup data.
-- Smoke opens the Services window, verifies the board and bulk icons, toggles
-  preview AFK/return, accepts and invites the sample request, joins/leaves the
-  party to move open spots, confirms completion and submits a review, checks
-  required title, boss/trial options and the price-typing regression, publishes
-  a listing, edits its open spots, searches/picks a bulk item with icons,
-  opens report/request modals with the new whisper wording, and opens Services
-  from the Companion menu.
-- No live GGG or Cloudflare requests are involved.
+- `test/services-ui.test.mjs` (27 tests) checks the Companion menu, live window
+  flows and DOM copy, no-network/no-game-input rule, readable type floor,
+  request wording, icon pickers, live mapping, unlinked gating, offline/retry,
+  bulk/beasts picker data, and main/IPC/preload/tray/settings/overlay wiring.
+- `test/services-bridge.test.mjs` (37) covers link/token encryption, presence,
+  board/listing CRUD, request one-action/no-retry rules, copy fallback, incoming
+  whisper/poll/popup, party sync, base-URL fallback, error redaction and the
+  full IPC/preload/main contract; `test/services-log.test.mjs` (8) and
+  `test/services-catalog.test.mjs` (4) cover Client.txt parsing/watcher
+  behaviour and boss/trial/currency data.
+- `test/services-live-smoke.test.mjs` covers the offline contract the startup
+  smoke relies on (SMOKE transport/seed, one-action game recording, copy
+  fallback, offline switch, token isolation) and audits the smoke block.
+- **Startup smoke** (`npm run smoke`) now drives the live-wired Services UI
+  against the deterministic SMOKE transport: unlinked browse + identity link,
+  prepare/send (one recorded whisper) + copy fallback, standalone popup
+  Invite/Decline (one recorded game action each), request desk Accept/Invite/
+  Mark done/Complete/Review/Report, My listings bump/Edit spots/Pause/Resume,
+  AFK auto-presence, party area join/leave spot sync, live post + publish,
+  offline banner + Retry, and token/profile isolation. It asserts the UI has no
+  preview strip, demo buttons or sample data. `servicesNoDemoOk` and
+  `servicesIsolationOk` are reported in `.smoke/report.json`.
+- Backend: `node --test services/test/services.test.mjs` (9/9) and
+  `node scripts/services-online-check.mjs` against the deployed Worker; see
+  [SERVICES-DEPLOYMENT.md](SERVICES-DEPLOYMENT.md).
+- No live GGG or Cloudflare requests are made by the Services smoke; the
+  separate online check is the only script that touches production, and it
+  deletes both test identities.

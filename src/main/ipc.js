@@ -93,6 +93,20 @@ function registerIpc(ctx) {
     }
   };
 
+  // Services handlers resolve to plain objects and never throw across IPC.
+  const callServices = async (fn, ...args) => {
+    try {
+      if (typeof fn !== 'function') {
+        const message = 'Services is not ready. Try again in a moment.';
+        return { ok: false, error: { code: 'unavailable', message }, message };
+      }
+      return await fn(...args);
+    } catch (error) {
+      const message = error && error.message ? error.message : 'Services request failed.';
+      return { ok: false, error: { code: 'error', message }, message };
+    }
+  };
+
   function watchLibraries() {
     library.stopWatching();
     for (const kind of ['notes', 'regex']) {
@@ -239,19 +253,64 @@ function registerIpc(ctx) {
     clipboard.writeText(String(text || '').slice(0, 2000));
     return true;
   });
+  ipcMain.handle('nyxih:services:status', () => callServices(ctx.servicesStatus));
+  ipcMain.handle('nyxih:services:link', (_event, payload) => callServices(ctx.servicesLink, payload || {}));
+  ipcMain.handle('nyxih:services:update-profile', (_event, payload) =>
+    callServices(ctx.servicesUpdateProfile, payload || {})
+  );
+  ipcMain.handle('nyxih:services:unlink', (_event, payload) =>
+    callServices(ctx.servicesUnlink, payload || {})
+  );
+  ipcMain.handle('nyxih:services:set-presence', (_event, payload) =>
+    callServices(ctx.servicesSetPresence, payload || {})
+  );
+  ipcMain.handle('nyxih:services:board', (_event, query) => callServices(ctx.servicesBoard, query || {}));
+  ipcMain.handle('nyxih:services:my-listings', () => callServices(ctx.servicesMyListings));
+  ipcMain.handle('nyxih:services:create-listing', (_event, payload) =>
+    callServices(ctx.servicesCreateListing, payload || {})
+  );
+  ipcMain.handle('nyxih:services:update-listing', (_event, id, payload) =>
+    callServices(ctx.servicesUpdateListing, String(id || ''), payload || {})
+  );
+  ipcMain.handle('nyxih:services:delete-listing', (_event, id) =>
+    callServices(ctx.servicesDeleteListing, String(id || ''))
+  );
+  ipcMain.handle('nyxih:services:bump-listing', (_event, id) =>
+    callServices(ctx.servicesBumpListing, String(id || ''))
+  );
+  ipcMain.handle('nyxih:services:pause-listing', (_event, id, paused) =>
+    callServices(ctx.servicesPauseListing, String(id || ''), paused !== false)
+  );
+  ipcMain.handle('nyxih:services:set-listing-spots', (_event, id, spots) =>
+    callServices(ctx.servicesSetListingSpots, String(id || ''), spots)
+  );
+  ipcMain.handle('nyxih:services:requests', () => callServices(ctx.servicesRequests));
+  ipcMain.handle('nyxih:services:prepare-request', (_event, listingId) =>
+    callServices(ctx.servicesPrepareRequest, String(listingId || ''))
+  );
+  ipcMain.handle('nyxih:services:send-request', (_event, id) =>
+    callServices(ctx.servicesSendRequest, String(id || ''))
+  );
+  ipcMain.handle('nyxih:services:request-action', (_event, payload) =>
+    callServices(ctx.servicesRequestAction, payload || {})
+  );
+  ipcMain.handle('nyxih:services:reviews', (_event, sellerId) =>
+    callServices(ctx.servicesReviews, String(sellerId || ''))
+  );
+  ipcMain.handle('nyxih:services:report', (_event, payload) =>
+    callServices(ctx.servicesReport, payload || {})
+  );
   ipcMain.handle('nyxih:services:incoming-state', () => ctx.servicesIncomingState?.() || null);
   ipcMain.handle('nyxih:services:incoming-sync', (_event, state) => {
     ctx.servicesIncomingSync?.(state || {});
     return true;
   });
-  ipcMain.handle('nyxih:incoming-request:open', (_event, payload) => {
-    ctx.openIncomingRequest?.(payload || {});
-    return true;
-  });
-  ipcMain.handle('nyxih:incoming-request:action', (_event, payload) => {
-    ctx.incomingRequestAction?.(payload || {});
-    return true;
-  });
+  ipcMain.handle('nyxih:incoming-request:open', (_event, payload) =>
+    callServices(ctx.openIncomingRequest, payload || {})
+  );
+  ipcMain.handle('nyxih:incoming-request:action', (_event, payload) =>
+    callServices(ctx.incomingRequestAction, payload || {})
+  );
   ipcMain.handle('nyxih:incoming-request:state', () => ctx.incomingRequestState?.() || null);
   ipcMain.handle('nyxih:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });

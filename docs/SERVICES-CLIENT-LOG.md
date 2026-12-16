@@ -1,8 +1,11 @@
 # Services auto-presence, party spots and posting data
 
-**Date:** 2026-12-15  
-**Scope:** Services preview (0.103.4) — local Client.txt bridge, open-spot
-automation, carry target lists and bulk item icons.
+**Date:** 2026-12-15 (updated 2026-12-16)  
+**Scope:** Client.txt bridge, open-spot automation, carry target lists and bulk
+item icons. Originally written during the 0.103.4 preview; since **0.108.0**
+the same passive log bridge feeds the live Services backend (presence/AFK,
+incoming request whispers, buyer reply whispers and open-spot sync) via the
+main-process bridge. See [SERVICES-ONLINE.md](SERVICES-ONLINE.md).
 
 This note records what the game actually writes to `Client.txt`, how Nyxih uses
 it passively, and where the preview stops before the backend is connected.

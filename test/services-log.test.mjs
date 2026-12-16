@@ -67,7 +67,6 @@ test('chat, global, trade and unrelated system lines are ignored', () => {
   const ignored = [
     '2026/12/15 17:29:09 201964609 3ef23181 [INFO Client 28968] $Gentleinthewater: WTS 4th Trial carry (1-8 points at once),3 div pay after->LINK THE CURRENCY FOR JOIN PARTY(CTRL+ALT+LMB)<-Without an invitation, it\'s already full',
     '2026/12/15 17:30:00 1 3ef23181 [INFO Client 28968] #Global: Astra has joined the area.',
-    '2026/12/15 17:31:00 1 3ef23181 [INFO Client 28968] @From Astra: Astra has joined the party.',
     '2026/12/15 17:32:00 1 3ef23181 [DEBUG Client 28968] Joined guild named Astra with 3 members',
     line('Astra has been slain.'),
     line('Astra: hello there'),
@@ -77,6 +76,41 @@ test('chat, global, trade and unrelated system lines are ignored', () => {
   for (const entry of ignored) {
     assert.deepEqual(parseServiceLogLine(entry), [], `should ignore: ${entry}`);
   }
+});
+
+test('whisper lines become passive whisper events and never presence/party events', () => {
+  const raw = (message) => `2026/12/15 17:31:00 1 3ef23181 [INFO Client 28968] ${message}`;
+  const incoming = parseServiceLogLine(
+    '2026/12/15 17:31:00 1 3ef23181 [INFO Client 28968] @From Astra: requests: Boss carry — The Arbiter & Xesht (T15+) — 2 divine'
+  );
+  assert.equal(incoming.length, 1);
+  assert.equal(incoming[0].type, 'whisper');
+  assert.equal(incoming[0].outgoing, false);
+  assert.equal(incoming[0].from, 'Astra');
+  assert.match(incoming[0].message, /^requests: Boss carry/);
+  assert.equal(typeof incoming[0].at, 'number');
+
+  const outgoing = parseServiceLogLine(
+    raw('@To VaalQueen: requests: Map carry — T16 Waystones (5 runs) — 30 chaos')
+  );
+  assert.equal(outgoing.length, 1);
+  assert.equal(outgoing[0].type, 'whisper');
+  assert.equal(outgoing[0].outgoing, true);
+  assert.equal(outgoing[0].from, 'VaalQueen');
+
+  // A guild tag is stripped from the whisper sender.
+  const guilded = parseServiceLogLine(raw('@From <TAG> Astra: Nyxih #NX-7K3F2AB accepted — invite coming'));
+  assert.equal(guilded[0].type, 'whisper');
+  assert.equal(guilded[0].from, 'Astra');
+  assert.match(guilded[0].message, /^Nyxih #NX-7K3F2AB accepted/);
+
+  // A party-looking sentence inside a whisper is still a whisper, not a party signal.
+  const chatty = parseServiceLogLine(raw('@From Astra: Astra has joined the party.'));
+  assert.deepEqual(
+    chatty.map((event) => ({ type: event.type, outgoing: event.outgoing })),
+    [{ type: 'whisper', outgoing: false }]
+  );
+  assert.equal(chatty.some((event) => event.type === 'party'), false);
 });
 
 test('latest AFK mode comes from the last AFK line in the primed tail', () => {

@@ -1,12 +1,15 @@
-# Nyxih Services — design draft
+# Nyxih Services — design and v1 launch notes
 
-**Status:** design draft (2026-12-15). Phase 0 local backend is scaffolded,
-tested and committed under [`services/`](../services/README.md); the Services
-menu and full preview window are implemented in Nyxih as a sample-data preview
-(see [`SERVICES-UI.md`](SERVICES-UI.md)). A passive local Client.txt bridge
-already feeds AFK/return and accepted-buyer area joins/leaves for the preview
-(see [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md)). Live backend wiring,
-remote game integration and Cloudflare deployment are not built yet.
+**Status:** v1 **live in 0.108.0** (2026-12-16). The Cloudflare Worker + D1
+backend (v0.1.1) is deployed at `https://services.nyxih.com` (fallback
+`nyxih-services.kyro-sohlen.workers.dev`; deploy record and 19/19 online check
+in [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
+bridge (token store, heartbeat/presence, board/listings, requests, incoming
+whisper matching + polling, one-action game sends), the live Services window /
+menu / popup and the offline smoke transport are wired in Nyxih; preview sample
+data and demo controls are gone. Contracts:
+[`SERVICES-ONLINE.md`](SERVICES-ONLINE.md); UI: [`SERVICES-UI.md`](SERVICES-UI.md);
+passive Client.txt bridge: [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md).
 
 Presence-aware listing board for in-game services: boss carries, trials, group
 runs, and bulk exchanges. Nyxih is a **listing board only** — no payments,
@@ -261,11 +264,11 @@ automatically in the game.
      invited buyer joins or leaves the seller's area, Client.txt area
      join/leave lines adjust the listing's open spots automatically.
    - **Decline** — marks declined and queues one whisper:
-     `/w Buyer Your request for "<listing>" was declined.` (preview queues and
-     shows it; live sends it as one game action).
+     `/w Buyer Your request for "<listing>" was declined.` (one game action on
+     that click; copy fallback if direct send fails).
    - The **request desk** keeps the detailed controls: Accept (reply whisper),
-     Invite, Decline, Copy reply, Copy `/invite`, Mark done, party-sync
-     previews and the request code.
+     Invite, Decline, Copy reply, Copy `/invite`, Mark done, open-spot sync
+     status and the request code.
    No auto-invite, no auto-accept, no timed game action; each game action is
    one user click. Closing the popup sends nothing.
 5. **Buyer's Nyxih** recognises the seller's reply whisper (matching code)
@@ -285,8 +288,9 @@ automatically in the game.
   `/w VaalQueen requests: Boss carry — The Arbiter & Xesht (T15+) — 2 Divine`.
   Seller replies include the request code and `accepted` / `declined` (e.g.
   `/w Astra Nyxih #NX-7K3F2A accepted — invite coming`). Because the first
-  whisper has no code, request matching must use sender character + listing
-  summary until the backend polling/incoming feed is wired.
+  whisper has no code, request matching uses sender character + listing
+  summary; the 5 s `GET /requests/incoming` poll is the safety net when a
+  Client.txt line is missed.
 - Codes are server-issued, single-use, unguessable and expiring. Validate the
   whisper sender character against the request's buyer character, and the
   seller's token/character; ignore arbitrary whispers, global/local/guild chat
@@ -409,7 +413,7 @@ Notes:
 - Presence is the only source of `online` / `afk` / `available`; user rows do
   not store a duplicate accepting flag or last-seen timestamp.
 
-## 8. API surface (implemented locally, root paths)
+## 8. API surface (deployed v0.1.1, root paths)
 
 All JSON, bearer service token except public board read. Renderer never calls
 this directly; the main process does, so no secrets/CSP surface is added to the
@@ -520,50 +524,54 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
 
 ## 11. Phases and open decisions
 
-### Phase 0 — backend scaffolded; preview UI built
+### Phase 0 — backend scaffolded; preview UI built (closed)
 
-- **Done locally (no Cloudflare account):** D1 migration, domain validation,
-  Worker-compatible API, local Node SQLite server, admin routes, and tests in
-  [`services/`](../services/README.md) (6 integration tests covering auth,
-  categories, presence/board, request lifecycle, completion/reviews,
-  expiry/cooldown, reports/admin/bans). Category tree is the user's:
-  Carries (Boss/Trial/Leveling/Map/Challenges/Other), Crafting services, Bulk
-  exchange.
-- **Next:** mock Services UI in Nyxih (online/AFK/offline sellers, Available now,
-  post form, minimal incoming New request popup, completion/review
-  prompt) against `services/dev-server.mjs`; then game integration.
-  - **Preview UI done (0.103.3):** Companion Services menu + tray entry, full
-    Services window (Board, Post a service, Requests, My listings, incoming
-    request popup, review prompt, report/reviews/help modals) using sample data.
-    Details: [`SERVICES-UI.md`](SERVICES-UI.md). Not yet wired to
-    `services/dev-server.mjs` or any cloud backend.
-  - **Preview UI round 2 (0.103.4):** readable type scale; whisper wording
+- **Done locally:** D1 migration, domain validation, Worker-compatible API,
+  local Node SQLite server, admin routes and tests in
+  [`services/`](../services/README.md). Category tree: Carries
+  (Boss/Trial/Leveling/Map/Challenges/Other), Crafting services, Bulk exchange.
+- **Preview UI rounds (history; sample data removed in 0.108.0):**
+  - **0.103.3:** Companion Services menu + tray entry, full Services window
+    (Board, Post a service, Requests, My listings, incoming request popup,
+    review prompt, report/reviews/help modals) using sample data.
+  - **0.103.4:** readable type scale; whisper wording
     `/w Character requests: …` with **Send request**; required title; boss/trial
     dropdowns from proper name lists; open-spot editing + auto join/leave sync
     (backend now accepts spots 0–6); bulk item + price icons from the cached
     trade catalog; passive Client.txt bridge for AFK/return and area
     joins/leaves; price-input caret fix. Details:
-    [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md) and
-    [`SERVICES-UI.md`](SERVICES-UI.md).
-  - **Preview UI round 3 (0.106.0):** seller popup reduced to the minimal
+    [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md).
+  - **0.106.0:** seller popup reduced to the minimal
     **New request** window, now a **standalone bottom-centre popup** that works
     with the Services window closed — title, Nyxih divider, one-line ask with
     buyer, service title and price, and **Invite / Decline**. Invite accepts +
     invites in one click; Decline queues `/w Buyer Your request for "…" was
     declined.` and closes the popup. The request desk keeps Accept, Copy, Mark
     done and party sync. Details: [`SERVICES-UI.md`](SERVICES-UI.md).
-  - **Next:** main-process bridge to the local backend (link identity, token,
-    heartbeat including auto AFK + open spots, board/listings, requests,
-    request matching without the initial code, one-action game sends), then
-    Cloudflare D1/Worker deployment and live two-account test.
+  - **0.107.x:** main-process bridge scaffolding (token store, API client,
+    incoming matching, deterministic smoke transport) landed behind the
+    preview UI.
+- **Closed 2026-12-16:** Cloudflare Worker + D1 deployed (v0.1.1) and verified
+  by the two-identity online check (19/19); main-process live bridge wired to
+  the window, menu and popup; one-action game sends recorded in SMOKE; preview
+  UI/sample data removed. See [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)
+  and [`SERVICES-ONLINE.md`](SERVICES-ONLINE.md).
 
-### Phase 1 — v1 launch
+### Phase 1 — v1 launch (delivered in 0.108.0)
 
-- Trade-login linking, listings CRUD, heartbeat/presence, Available now,
-  request + whisper detection + one-action Accept/Invite, buyer-confirmed
-  completion, request-bound votes + optional short reviews, reports/admin,
-  expiry, categories above, `services.nyxih.com` on the free plan. Copy fallback
-  is always present.
+- **Delivered:** token link via `POST /auth/link` (optional PoE 1 account name
+  from the local trade login; no cookies sent), DPAPI-encrypted token, listings
+  CRUD + bump/pause/resume/spots, presence heartbeat including auto-AFK and
+  open-spot sync, Available-now board, code-free initial whisper + `@From`
+  matching + incoming polling, one-action Accept/Invite/Decline + popup Invite,
+  buyer-confirmed completion, request-bound votes + optional short reviews,
+  reports/moderation, expiry/cooldown/limits, `services.nyxih.com` on the free
+  plan, copy fallback, live Services window/menu/popup and the offline startup
+  smoke.
+- **Follow-ups after launch:** Discord webhook or admin alerting for reports;
+  scheduled cleanup beyond read-time expiry; richer moderation/dispute tooling;
+  real-time presence via WebSocket/Durable Object only if load warrants;
+  optional seller replies/endorsements later.
 
 ### Phase 2 — later
 
@@ -572,7 +580,13 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
   endorsements; images (R2 + moderation) only if worth the risk; WebSocket
   presence via Durable Object if load warrants.
 
-### Open decisions before UI/game integration
+### Open decisions — resolved for v1
+
+All nine decisions below were settled for v1 along the recommended options:
+linked-via-trade-login identity, one action per click, buyer-confirmed
+completion, request-bound reviews, code-free initial whisper with whisper
+matching + polling, Services rail page + minimal standalone popup, and a
+Cloudflare Worker + D1 on the free plan.
 
 1. **Identity:** accept "linked via trade login" for now, with PoE 2 sellers
    confirming their IGN/character once? (Recommended; OAuth is closed.)

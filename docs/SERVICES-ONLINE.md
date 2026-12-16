@@ -1,7 +1,7 @@
 # Services online — deployment + live bridge contract
 
-**Status:** backend deployed 2026-12-16; desktop/client wiring in progress
-(v1). Feature spec: [SERVICES.md](SERVICES.md); preview history:
+**Status:** backend deployed 2026-12-16 and desktop/client wired live (v1, 0.108.0).
+Feature spec: [SERVICES.md](SERVICES.md); preview history:
 [SERVICES-UI.md](SERVICES-UI.md); backend notes: [../services/README.md](../services/README.md).
 
 ## Deployed backend
@@ -19,9 +19,9 @@
 - Health: `GET /health` → `{"ok":true,"service":"nyxih-services",...}`;
   metadata: `GET /meta`.
 
-> On the dev machine the custom domain may stay NXDOMAIN in the local resolver
-> for a while (Cloudflare DoH and the authoritative nameservers already return
-> the Worker IPs). The bridge therefore tries the custom domain first and falls
+> The custom domain resolved shortly after deployment; during rollout the local
+> resolver briefly returned NXDOMAIN (Cloudflare DoH/authoritative NS already
+> had the Worker IPs). The bridge still tries the custom domain first and falls
 > back to the workers.dev host on DNS/network failure. Tests can override the
 > base URL with `NYXIH_SERVICES_BASE_URL` (for example a local
 > `services/dev-server.mjs` on `http://127.0.0.1:8787`).
