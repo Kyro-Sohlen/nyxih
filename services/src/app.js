@@ -38,7 +38,7 @@ import {
   whisperText
 } from './domain.js';
 
-const SERVICE_VERSION = '0.1.0';
+const SERVICE_VERSION = '0.1.1';
 const MAX_ACTIVE_LISTINGS = 5;
 const MAX_BODY_BYTES = 32 * 1024;
 const TOKEN_RE = /^nxs_[a-f0-9]{64}$/;
@@ -670,6 +670,16 @@ export function createApp(env = {}, options = {}) {
     }
     if (method === 'DELETE') {
       const user = await requireUser(request);
+      await db
+        .prepare('DELETE FROM rate_limits WHERE key IN (?, ?, ?, ?, ?)')
+        .bind(
+          `listing-create:${user.id}`,
+          `listing-edit:${user.id}`,
+          `request-create:${user.id}`,
+          `review:${user.id}`,
+          `report:${user.id}`
+        )
+        .run();
       await db.prepare('DELETE FROM reviews WHERE buyer_user_id = ? OR seller_user_id = ?').bind(user.id, user.id).run();
       await db.prepare('DELETE FROM requests WHERE buyer_user_id = ? OR seller_user_id = ?').bind(user.id, user.id).run();
       await db.prepare('DELETE FROM listings WHERE user_id = ?').bind(user.id).run();
@@ -912,7 +922,9 @@ export function createApp(env = {}, options = {}) {
     const statsMap = await loadSellerStats([user.id]);
     const listings = (rows.results || []).map((row) => {
       const listing = serializeListing(row, statsMap.get(row.user_id) || emptyStats());
-      if (listing.status === 'open' && listing.expiresAt <= now()) listing.status = 'expired';
+      if (['open', 'paused'].includes(listing.status) && listing.expiresAt <= now()) {
+        listing.status = 'expired';
+      }
       return listing;
     });
     return jsonResponse({ ok: true, listings });
@@ -992,6 +1004,45 @@ export function createApp(env = {}, options = {}) {
       .prepare('UPDATE listings SET bumped_at = ?, expires_at = ?, updated_at = ? WHERE id = ?')
       .bind(ts, ts + LISTING_TTL, ts, id)
       .run();
+    return jsonResponse({ ok: true, listing: await fetchListingPublic(id) });
+  }
+
+  /**
+   * Seller-only pause/resume. A paused listing leaves the board (the feed only
+   * reads `open` rows) and rejects new requests, but keeps its details and
+   * expiry clock. Removed or expired listings cannot be paused/resumed; a
+   * paused listing that runs past its expires_at is expired, not resumable.
+   * Repeating pause/resume for the state the listing is already in is a no-op
+   * so the desktop bridge can call it optimistically.
+   */
+  async function handleListingPauseResume(request, id, action) {
+    const user = await requireUser(request);
+    const row = await db.prepare('SELECT * FROM listings WHERE id = ?').bind(id).first();
+    if (!row) throw new HttpError(404, 'not_found', 'Listing not found.');
+    if (row.user_id !== user.id) throw new HttpError(403, 'forbidden', 'Not your listing.');
+    const ts = now();
+    if (row.status === 'removed') {
+      throw new HttpError(409, 'listing_removed', 'This listing was removed.');
+    }
+    const expired = row.status === 'expired' || Number(row.expires_at) <= ts;
+    if (expired) {
+      if (row.status !== 'expired') {
+        await db
+          .prepare(
+            "UPDATE listings SET status = 'expired', updated_at = ? WHERE id = ? AND status IN ('open','paused')"
+          )
+          .bind(ts, id)
+          .run();
+      }
+      throw new HttpError(409, 'listing_expired', 'Listing has expired.');
+    }
+    const target = action === 'pause' ? 'paused' : 'open';
+    if (row.status !== target) {
+      await db
+        .prepare('UPDATE listings SET status = ?, updated_at = ? WHERE id = ?')
+        .bind(target, ts, id)
+        .run();
+    }
     return jsonResponse({ ok: true, listing: await fetchListingPublic(id) });
   }
 
@@ -1099,7 +1150,7 @@ export function createApp(env = {}, options = {}) {
       {
         ok: true,
         request: serializeRequest(row, buyer.id),
-        whisperText: whisperText(code, summary),
+        whisperText: whisperText(summary),
         sellerCharacter,
         buyerCharacter
       },
@@ -1616,6 +1667,8 @@ export function createApp(env = {}, options = {}) {
     }
     let match = /^\/listings\/([^/]+)\/bump$/.exec(path);
     if (method === 'POST' && match) return handleBump(request, match[1]);
+    match = /^\/listings\/([^/]+)\/(pause|resume)$/.exec(path);
+    if (method === 'POST' && match) return handleListingPauseResume(request, match[1], match[2]);
     match = /^\/listings\/([^/]+)\/request$/.exec(path);
     if (method === 'POST' && match) return handleCreateRequest(request, match[1]);
     if (method === 'GET' && path === '/requests/mine') return handleRequestsMine(request);

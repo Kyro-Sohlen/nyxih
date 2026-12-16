@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
+import { parseRequestCode, whisperText } from '../src/domain.js';
 import { createSqliteD1 } from '../src/node-d1.js';
 
 const LEAGUE = 'Conquerors of Wraeclast';
@@ -422,8 +423,11 @@ test('request -> accept -> invite -> done -> buyer complete -> review', async ()
   assert.equal(request.status, 'pending');
   assert.equal(request.buyerCharacter, 'BuyerChar');
   assert.equal(request.sellerCharacter, 'CarryChar');
-  assert.match(req.body.whisperText, /^Nyxih request #NX-[A-Z0-9]{8}: Boss carry — Maven — 80 divine$/);
-  assert.equal(req.body.whisperText.includes(request.code), true);
+  // Initial whisper has no code: `requests: <summary>` only.
+  assert.equal(req.body.whisperText, 'requests: Boss carry — Maven — 80 divine');
+  assert.equal(req.body.whisperText.includes(request.code), false);
+  assert.equal(req.body.whisperText.includes('Nyxih'), false);
+  assert.equal(parseRequestCode(req.body.whisperText), null);
   assert.equal(request.actions.canAccept, false);
   assert.equal(request.role, 'buyer');
 
@@ -451,6 +455,8 @@ test('request -> accept -> invite -> done -> buyer complete -> review', async ()
   assert.equal(accepted.status, 200);
   assert.equal(accepted.body.request.status, 'accepted');
   assert.equal(accepted.body.replyWhisper, `Nyxih #${request.code} accepted — invite coming`);
+  // Seller reply whispers carry the code and must parse back to it.
+  assert.equal(parseRequestCode(accepted.body.replyWhisper), request.code);
   assert.equal(accepted.body.request.actions.canInvite, true);
 
   const invited = await api(app, 'POST', `/requests/${request.id}/invite`, { token: seller.token });
@@ -539,6 +545,175 @@ test('request -> accept -> invite -> done -> buyer complete -> review', async ()
   assert.equal(review2.body.sellerReviews.positive, 1);
   assert.equal(review2.body.sellerReviews.negative, 1);
   assert.equal(review2.body.sellerReviews.positivePct, 50);
+});
+
+test('whisper text carries no code; request codes parse from replies and legacy text', () => {
+  const summary = 'Boss carry — Maven — 80 divine';
+  assert.equal(whisperText(summary), `requests: ${summary}`);
+  assert.equal(whisperText('x'.repeat(300)).length, 220);
+
+  // The code-free initial whisper is not a code-bearing message.
+  assert.equal(parseRequestCode(`requests: ${summary}`), null);
+  assert.equal(parseRequestCode('Boss carry — Maven — 80 divine'), null);
+  assert.equal(parseRequestCode('chat with NX-AB12CD34 in it'), null);
+
+  // Seller replies (`Nyxih #… accepted|declined`) parse to the request code.
+  assert.equal(parseRequestCode('Nyxih #NX-AB12CD34 accepted — invite coming'), 'NX-AB12CD34');
+  assert.equal(parseRequestCode('Nyxih #NX-AB12CD34 declined'), 'NX-AB12CD34');
+  assert.equal(parseRequestCode('nyxih #nx-ab12cd34 accepted'), 'NX-AB12CD34');
+  // The legacy initial format still parses for old logs/queued whispers.
+  assert.equal(
+    parseRequestCode('Nyxih request #NX-AB12CD34: Boss carry — Maven — 80 divine'),
+    'NX-AB12CD34'
+  );
+  assert.equal(parseRequestCode(null), null);
+});
+
+test('pause and resume: seller-only, board visibility, expiry and removed guards', async () => {
+  const { app, advance } = makeEnv();
+  const seller = await setupSeller(app, { character: 'PauseSeller' });
+  const buyer = await setupBuyer(app, { character: 'PauseBuyer' });
+  const listing = await createListing(app, seller, { title: 'Pausable carry' });
+  assert.equal(listing.status, 201);
+  const listingId = listing.body.listing.id;
+
+  // Seller-only: unauthenticated (401), buyer/stranger (403), admin token is not a service token.
+  const noAuth = await api(app, 'POST', `/listings/${listingId}/pause`, { ip: null });
+  assert.equal(noAuth.status, 401);
+  const buyerPause = await api(app, 'POST', `/listings/${listingId}/pause`, { token: buyer.token });
+  assert.equal(buyerPause.status, 403);
+  const stranger = await setupBuyer(app, { heartbeat: false });
+  const strangerResume = await api(app, 'POST', `/listings/${listingId}/resume`, { token: stranger.token });
+  assert.equal(strangerResume.status, 403);
+  const adminPause = await api(app, 'POST', `/listings/${listingId}/pause`, { token: ADMIN, ip: null });
+  assert.equal(adminPause.status, 401);
+  const missing = await api(app, 'POST', '/listings/lst_missing/pause', { token: seller.token });
+  assert.equal(missing.status, 404);
+
+  // open -> paused: leaves the board and rejects new requests; repeat pause is a no-op.
+  let board = await api(app, 'GET', '/board?available=1', { ip: null });
+  assert.equal(board.body.listings.some((item) => item.id === listingId), true);
+  const paused = await api(app, 'POST', `/listings/${listingId}/pause`, { token: seller.token });
+  assert.equal(paused.status, 200);
+  assert.equal(paused.body.ok, true);
+  assert.equal(paused.body.listing.id, listingId);
+  assert.equal(paused.body.listing.status, 'paused');
+  const pausedAgain = await api(app, 'POST', `/listings/${listingId}/pause`, { token: seller.token });
+  assert.equal(pausedAgain.status, 200);
+  assert.equal(pausedAgain.body.listing.status, 'paused');
+  board = await api(app, 'GET', '/board?available=1', { ip: null });
+  assert.equal(board.body.listings.some((item) => item.id === listingId), false);
+  board = await api(app, 'GET', '/board?available=0', { ip: null });
+  assert.equal(board.body.listings.some((item) => item.id === listingId), false);
+  const whilePaused = await api(app, 'POST', `/listings/${listingId}/request`, { token: buyer.token });
+  assert.equal(whilePaused.status, 409);
+  assert.equal(whilePaused.body.error.code, 'listing_unavailable');
+  const bumpPaused = await api(app, 'POST', `/listings/${listingId}/bump`, { token: seller.token });
+  assert.equal(bumpPaused.status, 409);
+  assert.equal(bumpPaused.body.error.code, 'listing_not_open');
+
+  // paused -> open: back on the board and requestable; repeat resume is a no-op.
+  const resumed = await api(app, 'POST', `/listings/${listingId}/resume`, { token: seller.token });
+  assert.equal(resumed.status, 200);
+  assert.equal(resumed.body.listing.status, 'open');
+  const resumedAgain = await api(app, 'POST', `/listings/${listingId}/resume`, { token: seller.token });
+  assert.equal(resumedAgain.status, 200);
+  assert.equal(resumedAgain.body.listing.status, 'open');
+  board = await api(app, 'GET', '/board?available=1', { ip: null });
+  assert.equal(board.body.listings.some((item) => item.id === listingId), true);
+  const request = await api(app, 'POST', `/listings/${listingId}/request`, { token: buyer.token });
+  assert.equal(request.status, 201, JSON.stringify(request.body));
+
+  // Pausing later keeps existing requests (the seller can still accept/decline).
+  const pausedWithRequest = await api(app, 'POST', `/listings/${listingId}/pause`, { token: seller.token });
+  assert.equal(pausedWithRequest.status, 200);
+  const mine = await api(app, 'GET', '/requests/mine?role=buyer', { token: buyer.token });
+  assert.equal(mine.body.requests[0].status, 'pending');
+
+  // Paused listings still expire after 48h: /me/listings reports expired and resume/pause are refused.
+  advance(48 * 60 * 60 + 1);
+  const mineListings = await api(app, 'GET', '/me/listings', { token: seller.token });
+  assert.equal(mineListings.body.listings.find((item) => item.id === listingId).status, 'expired');
+  const resumeExpired = await api(app, 'POST', `/listings/${listingId}/resume`, { token: seller.token });
+  assert.equal(resumeExpired.status, 409);
+  assert.equal(resumeExpired.body.error.code, 'listing_expired');
+  const pauseExpired = await api(app, 'POST', `/listings/${listingId}/pause`, { token: seller.token });
+  assert.equal(pauseExpired.status, 409);
+  assert.equal(pauseExpired.body.error.code, 'listing_expired');
+
+  // Removed listings reject both pause and resume.
+  const second = await createListing(app, seller, { title: 'Removable carry' });
+  assert.equal(second.status, 201);
+  const secondId = second.body.listing.id;
+  assert.equal((await api(app, 'DELETE', `/listings/${secondId}`, { token: seller.token })).status, 200);
+  const pauseRemoved = await api(app, 'POST', `/listings/${secondId}/pause`, { token: seller.token });
+  assert.equal(pauseRemoved.status, 409);
+  assert.equal(pauseRemoved.body.error.code, 'listing_removed');
+  const resumeRemoved = await api(app, 'POST', `/listings/${secondId}/resume`, { token: seller.token });
+  assert.equal(resumeRemoved.status, 409);
+  assert.equal(resumeRemoved.body.error.code, 'listing_removed');
+});
+
+test('DELETE /me removes identity data and per-user rate-limit rows', async () => {
+  const { app, db } = makeEnv();
+  const seller = await setupSeller(app, { character: 'CleanupSeller' });
+  const buyer = await setupBuyer(app, { character: 'CleanupBuyer' });
+  const listing = await createListing(app, seller);
+  assert.equal(listing.status, 201);
+  const listingId = listing.body.listing.id;
+  const request = await api(app, 'POST', `/listings/${listingId}/request`, { token: buyer.token });
+  assert.equal(request.status, 201);
+  const requestId = request.body.request.id;
+  await api(app, 'POST', `/requests/${requestId}/accept`, { token: seller.token });
+  await api(app, 'POST', `/requests/${requestId}/invite`, { token: seller.token });
+  await api(app, 'POST', `/requests/${requestId}/complete`, { token: buyer.token });
+  const review = await api(app, 'POST', `/requests/${requestId}/review`, {
+    token: buyer.token,
+    body: { value: 1, body: 'Cleanup review.' }
+  });
+  assert.equal(review.status, 201);
+  const report = await api(app, 'POST', '/reports', {
+    token: buyer.token,
+    body: { targetType: 'listing', targetId: listingId, reason: 'other', note: 'Cleanup check.' }
+  });
+  assert.equal(report.status, 201);
+
+  const count = (sql, ...params) => db._raw.prepare(sql).get(...params).n;
+  assert.ok(count("SELECT COUNT(*) AS n FROM rate_limits WHERE key NOT LIKE 'link:%'") >= 4);
+
+  const deletedSeller = await api(app, 'DELETE', '/me', { token: seller.token });
+  assert.equal(deletedSeller.status, 200);
+  assert.equal(deletedSeller.body.deleted, true);
+  const deletedBuyer = await api(app, 'DELETE', '/me', { token: buyer.token });
+  assert.equal(deletedBuyer.status, 200);
+  assert.equal(deletedBuyer.body.deleted, true);
+
+  for (const token of [seller.token, buyer.token]) {
+    const me = await api(app, 'GET', '/me', { token });
+    assert.equal(me.status, 401);
+    const write = await api(app, 'POST', '/presence', {
+      token,
+      body: {
+        game: 'poe2',
+        league: LEAGUE,
+        character: 'GoneChar',
+        class: 'Monk',
+        level: 90,
+        inGame: true,
+        accepting: true,
+        afk: false
+      }
+    });
+    assert.equal(write.status, 401);
+  }
+  for (const table of ['users', 'listings', 'presence', 'requests', 'reviews', 'reports']) {
+    assert.equal(count(`SELECT COUNT(*) AS n FROM ${table}`), 0, `${table} should be empty`);
+  }
+  // Link throttling is per IP hash and intentionally survives; per-user keys do not.
+  assert.equal(count("SELECT COUNT(*) AS n FROM rate_limits WHERE key NOT LIKE 'link:%'"), 0);
+  const board = await api(app, 'GET', '/board?available=0', { ip: null });
+  assert.equal(board.body.total, 0);
+  assert.equal(board.body.listings.length, 0);
 });
 
 test('request guards: own listing, offline/afk buyer/seller, expiry and cooldown', async () => {

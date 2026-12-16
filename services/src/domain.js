@@ -119,7 +119,9 @@ export const CARRY_SUBTYPES = Object.keys(CATEGORY_TREE.carries.subtypes);
 /** Request codes are easy to read in a game whisper and hard to guess. */
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CODE_LENGTH = 8;
-export const REQUEST_CODE_RE = /Nyxih request #(NX-[A-Z0-9]{8})/i;
+// Matches both the legacy initial whisper (`Nyxih request #NX-…`) and seller
+// replies (`Nyxih #NX-… accepted — invite coming` / `Nyxih #NX-… declined`).
+export const REQUEST_CODE_RE = /Nyxih (?:request )?#(NX-[A-Z0-9]{8})/i;
 
 export class ValidationError extends Error {
   constructor(message, field = '') {
@@ -395,8 +397,14 @@ export function listingSummary(listing, details) {
   return base.length > 140 ? `${base.slice(0, 137)}…` : base;
 }
 
-export function whisperText(code, summary) {
-  return `Nyxih request #${code}: ${summary}`.slice(0, 220);
+/**
+ * Initial player whisper body. Deliberately carries no request code: it is the
+ * first thing the seller sees in game, so it stays readable and human
+ * (`requests: Boss carry — … — 2 divine`). The code is returned separately on
+ * the request and used in seller replies (`replyWhisperText`).
+ */
+export function whisperText(summary) {
+  return `requests: ${summary}`.slice(0, 220);
 }
 
 export function replyWhisperText(code, action) {

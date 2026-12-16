@@ -1,8 +1,15 @@
-# Nyxih Services — backend (Phase 0)
+# Nyxih Services — backend
 
-Local, tested API for the presence-aware Services board. **No Cloudflare account
-is needed yet**: it runs against Node's built-in SQLite with zero npm
-dependencies. The full design is in [../docs/SERVICES.md](../docs/SERVICES.md).
+Deployed, tested API for the presence-aware Services board. **Live backend:**
+Worker `nyxih-services` + D1 `nyxih-services` in the existing free Cloudflare
+account — https://services.nyxih.com (custom domain) with
+https://nyxih-services.kyro-sohlen.workers.dev as fallback. Exact resources,
+deploy/rollback commands and verification evidence are in
+[../docs/SERVICES-DEPLOYMENT.md](../docs/SERVICES-DEPLOYMENT.md); the full
+design is in [../docs/SERVICES.md](../docs/SERVICES.md).
+
+Local development and tests still need **no Cloudflare account**: they run
+against Node's built-in SQLite with zero npm dependencies.
 
 Nothing here talks to GGG. The desktop client owns game input, log watching and
 one-action whispers/invites; this API stores listings, presence heartbeats,
@@ -34,7 +41,25 @@ cd services; npm test          # same tests
 Tests use in-memory SQLite and cover auth/link, category validation,
 presence/availability, request lifecycle (accept/invite/done/complete),
 request-bound reviews and edits, expiry/cooldowns, reports, admin actions and
-bans. The test suite is part of `npm run test:matrix`.
+bans, plus pause/resume listing guards, the code-free initial whisper and
+reply/legacy request-code parsing, and `DELETE /me` cleanup. The test suite is
+part of `npm run test:matrix`.
+
+Two-identity online smoke against the deployed backend (or a local
+`services/dev-server.mjs`):
+
+```powershell
+# from the repo root
+node scripts/services-online-check.mjs
+node scripts/services-online-check.mjs http://127.0.0.1:8787   # local dev server
+```
+
+It links two temporary identities, exercises presence, listing + pause/resume,
+board, request (code-free whisper), accept/invite/done/complete, review and
+report, then deletes both identities via `DELETE /me` and confirms the board is
+clean. It tries `services.nyxih.com` first and falls back to workers.dev when
+the custom domain cannot be resolved. Tokens are never printed; test data is
+cleaned up even on failure.
 
 ## What exists
 
@@ -44,11 +69,11 @@ bans. The test suite is part of `npm run test:matrix`.
   text/link/HTML limits, whisper/reply templates, request-code parsing.
 - `src/app.js` — fetch handler with routes for `/health`, `/meta`,
   `/auth/link`, `/me`, `/me/listings`, `/presence`, `/board`, listings CRUD/bump,
-  request create/lookup/actions, review create/edit/delete/list, reports, and
-  `/admin/*`.
+  pause/resume, request create/lookup/actions, review create/edit/delete/list,
+  reports, and `/admin/*`.
 - `src/index.js` — Cloudflare Worker entry (`env.DB` D1 binding).
 - `src/node-d1.js` / `dev-server.mjs` — local SQLite adapter + HTTP server.
-- `test/services.test.mjs` — local integration tests.
+- `test/services.test.mjs` — local integration tests (9).
 
 ### Endpoint summary
 
@@ -56,13 +81,21 @@ bans. The test suite is part of `npm run test:matrix`.
 - Auth: `POST /auth/link` (returns a service token **once**; bearer token for
   everything else), `GET/PATCH/DELETE /me`, `GET /me/listings`.
 - Seller: `POST/PATCH/DELETE /listings`, `POST /listings/:id/bump`,
+  `POST /listings/:id/pause` / `POST /listings/:id/resume` (seller-only
+  open↔paused; removed/expired rejected; returns `{ok, listing}`),
   `GET/POST /presence`.
-- Requests: `POST /listings/:id/request` (buyer; returns request + whisper text),
+- Requests: `POST /listings/:id/request` (buyer; returns the request, its code
+  and the code-free `whisperText` — `requests: <summary>` — which the client
+  sends as `/w <sellerCharacter> requests: <summary>`),
   `GET /requests/code/:code` (seller popup; marks seen),
   `GET /requests/mine` / `GET /requests/incoming`,
   `POST /requests/:id/{seen,accept,decline,invite,done,complete,cancel,review}`.
   The server never sends game input; Accept/Invite return the reply whisper and
-  `/invite` command for the client to send on the matching user click.
+  `/invite` command for the client to send on the matching user click. Seller
+  replies carry the code: `Nyxih #NX-… accepted — invite coming` /
+  `Nyxih #NX-… declined`; `REQUEST_CODE_RE` / `parseRequestCode()` in
+  `src/domain.js` parse those replies and the legacy
+  `Nyxih request #NX-…` form (not the code-free initial whisper).
 - Reviews: `POST /requests/:id/review` (buyer-only, completed request, once),
   `PATCH/DELETE /reviews/:id` (author within 24h).
 - Reports: `POST /reports`.
@@ -76,6 +109,9 @@ bans. The test suite is part of `npm run test:matrix`.
   link response shows the token once.
 - No PoE cookies/passwords, no IP history (the link rate-limit key is a hash),
   no chat logs, no images, no payment data.
+- The initial request whisper is code-free; the single-use request code stays on
+  the request/UI and in seller replies. Validation on the seller side uses the
+  buyer character + listing summary, with reply-code matching for status.
 - Plain text only: links, HTML and control characters are rejected; body sizes
   and field lengths are capped. Reviews are ≤ 200 chars and only from a
   completed request.
@@ -83,36 +119,47 @@ bans. The test suite is part of `npm run test:matrix`.
   one review per request; only one active request action per state transition.
 - Presence is one overwritten row per user; freshness is server time + 180 s
   TTL. Board rows are cached for 10 s. No heartbeat writes to D1 rate limits.
+- Paused listings leave the board and reject new requests/bumps but keep their
+  details and original 48 h expiry; resuming an expired listing is refused.
+  `DELETE /me` removes the user's listings, presence, requests, reviews,
+  reports and per-user rate-limit rows (the per-IP `link:` throttle stays).
 - Admin routes are hidden (404) unless `ADMIN_TOKEN` is configured; compare the
   bearer value against the secret. Do not commit secrets.
 
-## Deploying to Cloudflare (later, $0)
+## Deployed on Cloudflare ($0)
 
-Requires the existing free Cloudflare account and `nyxih.com` zone. Nothing
-below needs a paid plan or card.
+The Worker is live at **https://services.nyxih.com** and
+**https://nyxih-services.kyro-sohlen.workers.dev** on the free Cloudflare
+account and `nyxih.com` zone. `wrangler.toml` in this folder holds the real D1
+database id and custom-domain route; Wrangler auth uses the existing login (no
+API token or secret is committed). Deploy from this folder:
 
 ```powershell
-# 1. Install/run wrangler (not added to the root app dependencies)
-npx wrangler@latest login
-npx wrangler@latest d1 create nyxih-services
-# 2. Put the returned database_id into wrangler.toml
-npx wrangler@latest d1 migrations apply nyxih-services --remote
-npx wrangler@latest secret put ADMIN_TOKEN
-npx wrangler@latest deploy
+npx wrangler whoami
+npx wrangler deploy
 ```
 
-Then attach the custom domain `services.nyxih.com` (free Worker custom domain;
-the zone is already on Cloudflare) via the dashboard or the commented `routes`
-block in `wrangler.toml`. D1/Workers Free limits: 100k requests/day, 5M row
-reads/day, 100k row writes/day, 5 GB; Cron Triggers included. We intentionally
-do not use R2/images yet (R2 requires a billing profile).
+Only when `migrations/` changes:
+`npx wrangler d1 migrations apply nyxih-services --remote`. Rotate the admin
+secret with `npx wrangler secret put ADMIN_TOKEN` (local copy:
+`%APPDATA%\Nyxih\services-admin-token.txt`, never commit/print it).
+
+Resources, the 0.1.1 contract (pause/resume, code-free initial whisper, reply
+code parser), rollback (`npx wrangler rollback <version-id> --yes`), the local
+DNS caveat and the full verification log are in
+[../docs/SERVICES-DEPLOYMENT.md](../docs/SERVICES-DEPLOYMENT.md).
+
+D1/Workers Free limits: 100k requests/day, 5M row reads/day, 100k row writes/day,
+5 GB; Cron Triggers included. R2/images are intentionally not used yet (R2
+requires a billing profile).
 
 ## Not built yet
 
-- Nyxih renderer/main integration: Services rail page, trade-login → service
-  token bridge, presence heartbeat, Client.txt request/whisper watcher,
-  one-action whisper/invite sending, incoming-request popup.
-- Cloudflare resources/D1 id, deployment, custom domain, real two-account test.
+- Nyxih desktop bridge: trade-login → service token, presence heartbeat,
+  Client.txt request/whisper matching, one-action whisper/invite sending,
+  incoming-request popup wiring. Contract and progress:
+  [../docs/SERVICES-ONLINE.md](../docs/SERVICES-ONLINE.md).
 - Background cleanup cron for old presence/requests/listings (can be added in
   Worker `scheduled()`; expiry is already enforced lazily on read/action).
+- Report alerts (Discord webhook) and a small admin UI.
 - Open decisions in [docs/SERVICES.md](../docs/SERVICES.md) §11.
