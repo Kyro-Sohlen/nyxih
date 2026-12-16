@@ -38,8 +38,10 @@
   URLs from topbar, About, Services menu and Services sidebar; click-only;
   https-only; `http:`/`javascript:` blocked; no auto-open; no links in minimal
   overlays), 0 renderer errors, 0 hotkey failures.
-- Installed 0.108.1 auto-updated to 0.108.2; installed startup smoke recorded
-  after the release build.
+- Installed 0.108.1 auto-updated to 0.108.2. Installed startup smoke
+  `SMOKE_OK` — 27/27 Services flags plus `communityLinksOk` (0 failures), 0
+  renderer errors, 0 hotkey failures. Post-release online check 20/20 on the
+  custom domain; board empty.
 - Screenshots refreshed in `Documentation/media/`: Companion topbar buttons,
   Settings About, Services menu/window (community block).
 
