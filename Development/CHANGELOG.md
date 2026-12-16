@@ -48,7 +48,14 @@
   `timerOpenHotkeyOk`, `hotkeyRegistrationOk`, `miniRestoredOk`,
   `profileRestoredOk` and `priceCorruptedOk` all true; no renderer errors; i
   button absent; post-smoke profile `poe2` + auto `true`. Installed 0.107.0
-  update/smoke verification recorded below after the release build.
+  verification: 0.106.3 auto-updated to 0.107.0; the real launch log shows
+  `toggleGuide` (Control+Shift+G), `timerInstant` (Alt+T) and `timerOpen`
+  (Control+Shift+T) all registered `ok: true`; installed `Nyxih.exe --smoke`
+  returned `SMOKE_OK` with `guideHotkeyOk`, `timerHotkeyOk`,
+  `timerOpenHotkeyOk`, `hotkeyRegistrationOk`, `miniRestoredOk`,
+  `profileRestoredOk` and `priceCorruptedOk` true, no renderer errors;
+  post-smoke profile `poe2` + auto `true`; installed captures copied to
+  `Documentation/media` and the app left running.
 
 ## 0.106.3 - 2026-12-16 - Corrupted preview label is red
 
