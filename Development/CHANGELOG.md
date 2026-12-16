@@ -61,8 +61,14 @@
   110/119/19+presence → 0 at probe time; exact check after fix found the user's
   matching listing (1). Official trade supports filtering the corrupted fixed
   Spirit roll ≥ 119.
-- Installed 0.106.2 update/smoke verification recorded below after the release
-  build.
+- **Installed 0.106.2 verification:** installed 0.106.1 auto-updated to 0.106.2
+  (setup downloaded, restart, installed). Installed `Nyxih.exe --smoke` returned
+  `SMOKE_OK` with `priceCorruptedOk`, `priceTabletOk`, `profileRestoredOk`,
+  `searchOtherHintOk`, `searchProfileSwitchOk`, `searchGemCardOk` and Services
+  flags true and no renderer errors; post-smoke profile `poe2` + auto `true`.
+  The corrupted-unique capture was refreshed from the installed build
+  (`Documentation/media/price-corrupted-unique.png`); installed app left
+  running.
 
 ## 0.106.1 - 2026-12-16 - PoE2 trade profile, Trade Search game following, uncut gems
 
