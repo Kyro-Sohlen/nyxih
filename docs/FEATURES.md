@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.108.1 (2026-12-16)
+**Status:** current as of 0.108.2 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -183,6 +183,20 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Discord + Tip buttons (0.108.2):**
+  - Icon-only **Discord** and **Tip (Ko-fi)** buttons in the Companion topbar
+    next to the close control; tooltips “Join the Nyxih Discord” / “Tip Nyxih on
+    Ko-fi”; no visible text, no auto-open, no nagging.
+  - Full links in **Settings → About** (Join the Discord, Tip Nyxih on Ko-fi,
+    Repository) with “Nyxih is free and GPL-3.0. Tips are optional and unlock
+    nothing.”
+  - Both links in the **Services** menu footer and the Services window sidebar
+    (Community & support, below Stay safe), kept separate from requests/prices.
+  - **Tray** entries: Join the Nyxih Discord, Tip Nyxih on Ko-fi.
+  - Deliberately absent from the New request popup, live-search popup, Helper,
+    timer, price popup, request/identity modals and startup. External links use
+    the existing https-only open path; URLs:
+    `https://discord.gg/CnsBF6vJnN` and `https://ko-fi.com/nyxih`.
 - **Services identity from Client.txt (0.108.1):**
   - **Character + Level are required and read-only**, auto-read from the
     Client.txt/campaign profile; **Display name is optional** (blank defaults

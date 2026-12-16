@@ -1257,6 +1257,17 @@ check(
     read('src/main/main.js').includes('character_required') &&
     read('src/main/main.js').includes('level_required') &&
     read('src/main/main.js').includes('character_invalid') &&
+    read('src/main/main.js').includes('communityLinksOk') &&
+    read('src/main/main.js').includes('COMMUNITY_DISCORD_URL') &&
+    read('src/main/main.js').includes('COMMUNITY_KOFI_URL') &&
+    read('src/main/main.js').includes('COMMUNITY_REPO_URL') &&
+    read('src/main/main.js').includes('shellExternalStubbed') &&
+    read('src/main/main.js').includes('communityOpened') &&
+    read('src/main/main.js').includes('companion-topbar') &&
+    read('src/main/main.js').includes('companion-topbar-360') &&
+    read('src/main/main.js').includes('settings-about') &&
+    read('src/main/main.js').includes('checkNoCommunityLinks') &&
+    read('src/main/main.js').includes('communityLinkFailures') &&
     read('src/main/main.js').includes("'SMOKE_OK'") &&
     !read('src/main/main.js').includes('new-incoming') &&
     !read('src/main/main.js').includes('Preview incoming') &&
@@ -1270,7 +1281,7 @@ check(
     read('src/main/services/smoke-transport.js').includes('failSends') &&
     read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
     read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
-  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, offline/retry, token isolation and no preview-era checks or sample copy'
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, community/support links (recorded via a shell.openExternal stub, never a real browser), offline/retry, token isolation and no preview-era checks or sample copy'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
@@ -2215,6 +2226,131 @@ check(
     );
   })(),
   'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as a thin bar with no numeric values, and verified by smoke'
+);
+check(
+  'Community & support links (Discord + Ko-fi) are wired in the topbar, Settings About, Services menu/sidebar and tray only on explicit https clicks, never in minimal overlays',
+  (() => {
+    const index = read('src/renderer/index.html');
+    const app = read('src/renderer/js/app.js');
+    const baseCss = read('src/renderer/styles/base.css');
+    const settings = read('src/renderer/js/views/settings.js');
+    const servicesMenu = read('src/renderer/js/views/services.js');
+    const services = read('src/renderer/js/services-window.js');
+    const servicesHtml = read('src/renderer/services.html');
+    const tray = read('src/main/tray.js');
+    const ipc = read('src/main/ipc.js');
+    const preload = read('src/preload/preload.js');
+    const communityTest = read('test/community-links.test.mjs');
+    const uiDoc = read('docs/SERVICES-UI.md');
+    const designDoc = read('docs/SERVICES.md');
+    const discordButton = '<button class="btn btn-ghost topbar-icon-btn" id="btn-discord" type="button" data-open-url="https://discord.gg/CnsBF6vJnN" title="Join the Nyxih Discord" aria-label="Join the Nyxih Discord"><svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg></button>';
+    const tipButton = '<button class="btn btn-ghost topbar-icon-btn topbar-tip-btn" id="btn-tip" type="button" data-open-url="https://ko-fi.com/nyxih" title="Tip Nyxih on Ko-fi" aria-label="Tip Nyxih on Ko-fi"><svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg></button>';
+    const minimalSurfaces = [
+      'src/renderer/js/incoming-request.js',
+      'src/renderer/live-popup.html',
+      'src/renderer/js/live-popup.js',
+      'src/renderer/tasks.html',
+      'src/renderer/js/tasks.js',
+      'src/renderer/timer.html',
+      'src/renderer/js/timer.js',
+      'src/renderer/price.html',
+      'src/renderer/js/price-window.js',
+      'src/renderer/search.html',
+      'src/renderer/js/search.js',
+      'src/renderer/note.html',
+      'src/renderer/js/note-window.js',
+      'src/renderer/js/regex-palette.js',
+      'src/renderer/js/icon.js',
+      'src/renderer/js/overlay-host.js'
+    ];
+    return (
+      index.includes(discordButton) &&
+      index.includes(tipButton) &&
+      index.includes('<symbol id="i-discord"') &&
+      index.includes('<symbol id="i-heart"') &&
+      index.indexOf('id="btn-discord"') > 0 &&
+      index.indexOf('id="btn-discord"') < index.indexOf('id="btn-tip"') &&
+      index.indexOf('id="btn-tip"') < index.indexOf('id="btn-close-companion"') &&
+      baseCss.includes('padding: 16px 112px 10px 16px;') &&
+      baseCss.includes('.topbar-icon-btn {') &&
+      baseCss.includes('width: 30px;') &&
+      app.includes("event.target instanceof Element ? event.target.closest('[data-open-url]') : null") &&
+      app.includes('openExternal(trigger.dataset.openUrl);') &&
+      app.includes('event.preventDefault();') &&
+      (app.match(/closest\('\[data-open-url\]'\)/g) || []).length === 1 &&
+      !/openExternal\(\s*['"`]https:\/\/(discord\.gg|ko-fi\.com)/.test(app) &&
+      settings.includes("repository: 'https://github.com/Kyro-Sohlen/nyxih'") &&
+      settings.includes("discord: 'https://discord.gg/CnsBF6vJnN'") &&
+      settings.includes("support: 'https://ko-fi.com/nyxih'") &&
+      settings.includes('id="about-community"') &&
+      settings.includes('data-action="open-link" data-url="${esc(LINKS.discord)}" id="about-discord">Join the Discord') &&
+      settings.includes('data-action="open-link" data-url="${esc(LINKS.support)}" id="about-tip">Tip Nyxih on Ko-fi') &&
+      settings.includes('data-action="open-link" data-url="${esc(LINKS.repository)}" id="about-repository">Repository') &&
+      settings.includes('Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.') &&
+      settings.includes('ctx.openExternal(link.dataset.url)') &&
+      servicesMenu.includes('id="services-menu-community"') &&
+      servicesMenu.includes('data-open-url="https://discord.gg/CnsBF6vJnN">Join the Discord</button>') &&
+      servicesMenu.includes('data-open-url="https://ko-fi.com/nyxih">Tip Nyxih on Ko-fi</button>') &&
+      servicesMenu.indexOf('services-menu-note') < servicesMenu.indexOf('services-menu-community') &&
+      services.includes("discord: 'https://discord.gg/CnsBF6vJnN'") &&
+      services.includes("kofi: 'https://ko-fi.com/nyxih'") &&
+      services.includes('id="services-side-community"') &&
+      services.indexOf('class="services-side-safety"') < services.indexOf('id="services-side-community"') &&
+      services.includes('id="services-side-discord"') &&
+      services.includes('id="services-side-tip"') &&
+      (services.match(/data-action="open-url"/g) || []).length === 2 &&
+      services.includes('data-open-url') === false &&
+      services.includes("if (action === 'open-url') {") &&
+      services.includes('if (/^https:\\/\\//i.test(url)) window.nyxih?.openExternal?.(url);') &&
+      servicesHtml.includes('<symbol id="i-discord"') &&
+      servicesHtml.includes('<symbol id="i-heart"') &&
+      tray.includes("const COMMUNITY_URL = 'https://discord.gg/CnsBF6vJnN'") &&
+      tray.includes("const SUPPORT_URL = 'https://ko-fi.com/nyxih'") &&
+      tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }") &&
+      tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }") &&
+      ipc.includes("if (typeof url !== 'string' || !/^https:\\/\\/[^\\s]+$/i.test(url)) return { ok: false, reason: 'blocked' };") &&
+      preload.includes("openExternal: (url) => ipcRenderer.invoke('nyxih:open-external', url)") &&
+      minimalSurfaces.every((file) => !/discord\.gg|ko-fi\.com|data-open-url|data-action="open-url"|Community &amp; support|Community & support/.test(read(file))) &&
+      communityTest.includes('community links: Companion topbar has icon-only Discord then Tip buttons wired through one delegated app.js click handler') &&
+      communityTest.includes('community links: Settings About, Services menu footer and Services sidebar carry the exact links') &&
+      communityTest.includes('community links: minimal overlays, popups, helper/timer/price/search windows and Services modals carry no community links') &&
+      communityTest.includes('community links: external navigation stays https-only and nothing opens automatically') &&
+      uiDoc.includes('Community & support') &&
+      uiDoc.includes('https://discord.gg/CnsBF6vJnN') &&
+      uiDoc.includes('https://ko-fi.com/nyxih') &&
+      designDoc.includes('Community & support links (0.108.2)') &&
+      designDoc.includes('https://discord.gg/CnsBF6vJnN') &&
+      designDoc.includes('https://ko-fi.com/nyxih')
+    );
+  })(),
+  'Discord (https://discord.gg/CnsBF6vJnN) and Ko-fi (https://ko-fi.com/nyxih) must appear as icon-only topbar buttons (Discord then Tip before Hide), Settings About links, Services menu footer and Services sidebar links, and tray entries — opened only by explicit clicks through the https-only openExternal gate, never automatically and never in minimal overlays, popups, request/identity modals or forms'
+);
+check(
+  'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click',
+  (() => {
+    const tray = read('src/main/tray.js');
+    return (
+      tray.includes("const { app, Tray, Menu, nativeImage, shell } = require('electron')") &&
+      tray.includes("const COMMUNITY_URL = 'https://discord.gg/CnsBF6vJnN'") &&
+      tray.includes("const SUPPORT_URL = 'https://ko-fi.com/nyxih'") &&
+      tray.includes('function openExternal(url)') &&
+      tray.includes('Promise.resolve(shell.openExternal(url)).catch(() => {})') &&
+      tray.includes("{ label: 'Open Nyxih', click: onOpen }") &&
+      tray.includes("{ label: 'Services', click: onServices }") &&
+      tray.includes("{ label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) }") &&
+      tray.includes("{ label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) }") &&
+      tray.includes("{ label: 'Exit Nyxih', click: onExit }") &&
+      tray.indexOf("{ label: 'Join the Nyxih Discord'") > tray.indexOf("{ label: 'Services'") &&
+      tray.indexOf("{ label: 'Tip Nyxih on Ko-fi'") > tray.indexOf("{ label: 'Join the Nyxih Discord'") &&
+      tray.indexOf("{ label: 'Tip Nyxih on Ko-fi'") < tray.indexOf("{ label: 'Exit Nyxih'") &&
+      // The URL constants are only used inside menu click callbacks: never at tray creation.
+      (tray.match(/openExternal\(COMMUNITY_URL\)/g) || []).length === 1 &&
+      (tray.match(/openExternal\(SUPPORT_URL\)/g) || []).length === 1 &&
+      (tray.match(/function openExternal\(/g) || []).length === 1 &&
+      read('test/community-links.test.mjs').includes('community links: tray menu exposes Discord + Ko-fi through shell.openExternal (click-only)')
+    );
+  })(),
+  'The tray menu must add Join the Nyxih Discord and Tip Nyxih on Ko-fi between Services and Exit, each opening its exact https URL through shell.openExternal only when clicked (never on startup)'
 );
 
 for (const entry of checks) {

@@ -1,7 +1,14 @@
 'use strict';
 
-const { app, Tray, Menu, nativeImage } = require('electron');
+const { app, Tray, Menu, nativeImage, shell } = require('electron');
 const path = require('node:path');
+
+const COMMUNITY_URL = 'https://discord.gg/CnsBF6vJnN';
+const SUPPORT_URL = 'https://ko-fi.com/nyxih';
+
+function openExternal(url) {
+  Promise.resolve(shell.openExternal(url)).catch(() => {});
+}
 
 let tray = null;
 let lastStatus = { running: false, focused: false };
@@ -30,6 +37,9 @@ function rebuildMenu(onOpen, onExit, onServices) {
       { type: 'separator' },
       { label: 'Open Nyxih', click: onOpen },
       { label: 'Services', click: onServices },
+      { type: 'separator' },
+      { label: 'Join the Nyxih Discord', click: () => openExternal(COMMUNITY_URL) },
+      { label: 'Tip Nyxih on Ko-fi', click: () => openExternal(SUPPORT_URL) },
       { type: 'separator' },
       { label: 'Exit Nyxih', click: onExit }
     ])

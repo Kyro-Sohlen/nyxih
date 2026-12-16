@@ -1436,8 +1436,22 @@ function renderSidebar() {
       ${icon('i-shield')}
       <div><strong>Stay safe</strong>Listing board only — no payments, escrow or account access. Never share your login, and keep trades in game.</div>
     </div>
+
+    <div class="services-side-community" id="services-side-community">
+      <span class="services-side-title">${icon('i-heart')} Community &amp; support</span>
+      <div class="services-community-links">
+        <button class="services-community-link" id="services-side-discord" type="button" data-action="open-url" data-url="${COMMUNITY_LINKS.discord}">${icon('i-discord')} Join the Discord</button>
+        <button class="services-community-link" id="services-side-tip" type="button" data-action="open-url" data-url="${COMMUNITY_LINKS.kofi}">${icon('i-heart')} Tip Nyxih on Ko-fi</button>
+      </div>
+    </div>
   </aside>`;
 }
+
+/** Community & support links (hard-coded https; opened only on explicit click). */
+const COMMUNITY_LINKS = {
+  discord: 'https://discord.gg/CnsBF6vJnN',
+  kofi: 'https://ko-fi.com/nyxih'
+};
 
 /* ---------- board ---------- */
 
@@ -4086,6 +4100,11 @@ async function handleClick(event) {
   if (action === 'help') {
     state.modal = { type: 'help' };
     render({ keepScroll: true });
+    return;
+  }
+  if (action === 'open-url') {
+    const url = String(target.dataset.url || '');
+    if (/^https:\/\//i.test(url)) window.nyxih?.openExternal?.(url);
     return;
   }
   if (action === 'dismiss-notice') {

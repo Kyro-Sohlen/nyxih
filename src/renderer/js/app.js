@@ -558,6 +558,15 @@ function bindChrome() {
   document.getElementById('btn-close-companion')?.addEventListener('click', () => window.nyxih.hideWindow());
   document.getElementById('btn-refresh')?.addEventListener('click', () => refresh());
 
+  // Community & support links (topbar icon buttons, Services menu footer).
+  // Delegated so re-rendered views keep working; explicit clicks only.
+  document.addEventListener('click', (event) => {
+    const trigger = event.target instanceof Element ? event.target.closest('[data-open-url]') : null;
+    if (!trigger) return;
+    event.preventDefault();
+    openExternal(trigger.dataset.openUrl);
+  });
+
   // Escape is the panic hatch: whatever state you are in, hand the mouse back.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && document.activeElement === document.body) {

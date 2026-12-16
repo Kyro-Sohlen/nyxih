@@ -187,7 +187,8 @@ body.transparent-window {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px 52px 10px 16px;
+  /* Room for the three topbar actions (Discord, Tip, Hide) at 360–420px. */
+  padding: 16px 112px 10px 16px;
   -webkit-app-region: drag;
 }
 
@@ -216,6 +217,34 @@ body.transparent-window {
   top: 8px;
   right: 8px;
   z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.topbar-icon-btn {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.topbar-icon-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.topbar-icon-btn:hover {
+  border-color: var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.topbar-tip-btn:hover {
+  color: var(--brass-bright);
 }
 
 .topbar-rule {

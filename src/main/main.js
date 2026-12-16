@@ -4697,6 +4697,9 @@ async function runSmoke() {
   let livePopupBackToTopOk = false;
   let regexSplitOk = false;
   let regexClearOk = false;
+  let communityLinksOk = false;
+  let communityLinksDetails = {};
+  let communityLinkFailures = [];
 
   const capture = async (win, name) => {
     const image = await win.webContents.capturePage();
@@ -4741,12 +4744,263 @@ async function runSmoke() {
   // smoke mock), proving how many checks a click actually issued.
   const priceStartCount = () => priceCheckCallCount;
 
+  // ---- community & support links (Discord + Ko-fi, 0.108.2) ----
+  // Never launch a browser in smoke: stub main-process shell.openExternal and
+  // record the exact URLs clicked through the real renderer -> preload -> IPC ->
+  // https-only handler chain. Also asserts icon-only DOM, placements and that
+  // minimal overlays/modals carry no community links.
+  const COMMUNITY_DISCORD_URL = 'https://discord.gg/CnsBF6vJnN';
+  const COMMUNITY_KOFI_URL = 'https://ko-fi.com/nyxih';
+  const COMMUNITY_REPO_URL = 'https://github.com/Kyro-Sohlen/nyxih';
+  const communityOpened = [];
+  const electronShell = require('electron').shell;
+  const originalShellOpenExternal = electronShell.openExternal;
+  let shellExternalStubbed = false;
+  try {
+    electronShell.openExternal = (url) => {
+      communityOpened.push(String(url));
+      return Promise.resolve();
+    };
+    shellExternalStubbed = electronShell.openExternal !== originalShellOpenExternal;
+  } catch {
+    shellExternalStubbed = false;
+  }
+  const restoreShellOpenExternal = () => {
+    if (!shellExternalStubbed) return;
+    try {
+      electronShell.openExternal = originalShellOpenExternal;
+    } catch {
+      /* best effort */
+    }
+    shellExternalStubbed = false;
+  };
+  const community = {
+    topbar: false,
+    topbarCompact: false,
+    topbarClicks: false,
+    topbarTamper: false,
+    about: false,
+    aboutClicks: false,
+    menu: false,
+    menuClicks: false,
+    sidebar: false,
+    sidebarClicks: false,
+    sidebarTamper: false,
+    httpsOnly: false,
+    noAutoOpen: false,
+    minimal: true
+  };
+  const communityClick = async (label, win, selectors, expected) => {
+    const start = communityOpened.length;
+    for (const selector of selectors) {
+      const clicked = await win.webContents.executeJavaScript(
+        `(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`
+      );
+      if (!clicked) {
+        communityLinkFailures.push({ label, selector, reason: 'missing' });
+        return false;
+      }
+      await wait(300);
+    }
+    const got = communityOpened.slice(start);
+    if (got.join('|') !== expected.join('|')) {
+      communityLinkFailures.push({ label, expected, got });
+      return false;
+    }
+    return true;
+  };
+  const tamperCommunityLink = async (label, win, { selector, attribute, value, restoreTo }) => {
+    const start = communityOpened.length;
+    const original = await win.webContents.executeJavaScript(
+      `(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return null; const old = el.getAttribute(${JSON.stringify(attribute)}); el.setAttribute(${JSON.stringify(attribute)}, ${JSON.stringify(value)}); el.click(); el.setAttribute(${JSON.stringify(attribute)}, old); return old; })()`
+    );
+    await wait(340);
+    const recorded = communityOpened.slice(start);
+    if (original !== restoreTo || recorded.length !== 0) {
+      communityLinkFailures.push({ label, original, expectedOriginal: restoreTo, recorded });
+      return false;
+    }
+    return true;
+  };
+  const checkNoCommunityLinks = async (label, win, scope = '') => {
+    const selectors = [
+      `${scope}[data-open-url]`,
+      `${scope}[data-action="open-url"]`,
+      `${scope}.about-community`,
+      `${scope}.services-menu-community`,
+      `${scope}.services-side-community`
+    ].join(',');
+    try {
+      const count = await win.webContents.executeJavaScript(
+        `document.querySelectorAll(${JSON.stringify(selectors)}).length`
+      );
+      if (count !== 0) {
+        community.minimal = false;
+        communityLinkFailures.push({ label, reason: 'community controls found', count });
+        return false;
+      }
+      return true;
+    } catch {
+      community.minimal = false;
+      communityLinkFailures.push({ label, reason: 'query failed' });
+      return false;
+    }
+  };
+
   try {
     await wait(1200);
     await capture(iconWindow, 'icon');
 
-    showCompanion();
-    await wait(600);
+    // Community & support links: topbar Discord + Tip buttons are icon-only,
+    // ordered before Close, and open their exact https URLs through the app.js
+    // delegated handler and the main-process https-only openExternal gate.
+    const topbarState = await companionWindow.webContents.executeJavaScript(`(() => {
+      const actions = document.querySelector('.topbar-actions');
+      const topbar = document.querySelector('.topbar');
+      const meta = document.querySelector('.topbar-meta');
+      const buttons = actions ? [...actions.querySelectorAll('[data-open-url]')] : [];
+      const desc = (button) => ({
+        id: button.id,
+        tag: button.tagName,
+        type: button.getAttribute('type') || '',
+        url: button.getAttribute('data-open-url') || '',
+        title: button.getAttribute('title') || '',
+        aria: button.getAttribute('aria-label') || '',
+        visibleText: (button.textContent || '').trim(),
+        innerText: (button.innerText || '').trim(),
+        icons: [...button.querySelectorAll('svg use')].map((use) => use.getAttribute('href') || use.getAttribute('xlink:href') || ''),
+        autofocus: button.hasAttribute('autofocus')
+      });
+      const metaRect = meta ? meta.getBoundingClientRect() : null;
+      const actionsRect = actions ? actions.getBoundingClientRect() : null;
+      return {
+        hasActions: !!actions,
+        hasClose: !!actions?.querySelector('#btn-close-companion'),
+        order: actions ? [...actions.children].map((el) => el.id || '') : [],
+        buttons: buttons.map(desc),
+        anchors: actions ? actions.querySelectorAll('a[data-open-url]').length : -1,
+        titleGap: metaRect && actionsRect ? Math.round(actionsRect.left - metaRect.right) : null,
+        topbarPaddingRight: topbar ? getComputedStyle(topbar).paddingRight : '',
+        viewportWidth: innerWidth,
+        sprites: ['i-discord', 'i-heart'].map((id) => Boolean(document.getElementById(id)))
+      };
+    })()`);
+    const noAutoOpenAtStartup = communityOpened.length === 0;
+    const topbarOk = Boolean(
+      topbarState.hasActions &&
+        topbarState.hasClose &&
+        topbarState.order.join('|') === 'btn-discord|btn-tip|btn-close-companion' &&
+        topbarState.buttons.length === 2 &&
+        topbarState.buttons[0].id === 'btn-discord' &&
+        topbarState.buttons[0].tag === 'BUTTON' &&
+        topbarState.buttons[0].type === 'button' &&
+        topbarState.buttons[0].url === COMMUNITY_DISCORD_URL &&
+        topbarState.buttons[0].title === 'Join the Nyxih Discord' &&
+        topbarState.buttons[0].aria === 'Join the Nyxih Discord' &&
+        topbarState.buttons[0].icons.join('|') === '#i-discord' &&
+        topbarState.buttons[1].id === 'btn-tip' &&
+        topbarState.buttons[1].tag === 'BUTTON' &&
+        topbarState.buttons[1].type === 'button' &&
+        topbarState.buttons[1].url === COMMUNITY_KOFI_URL &&
+        topbarState.buttons[1].title === 'Tip Nyxih on Ko-fi' &&
+        topbarState.buttons[1].aria === 'Tip Nyxih on Ko-fi' &&
+        topbarState.buttons[1].icons.join('|') === '#i-heart' &&
+        topbarState.buttons.every((b) => b.visibleText === '' && b.innerText === '' && b.autofocus === false) &&
+        topbarState.anchors === 0 &&
+        topbarState.sprites[0] &&
+        topbarState.sprites[1] &&
+        topbarState.titleGap !== null &&
+        topbarState.titleGap >= 4 &&
+        topbarState.topbarPaddingRight === '112px'
+    );
+    community.topbar = topbarOk;
+    community.noAutoOpen = noAutoOpenAtStartup;
+    if (topbarOk) await capture(companionWindow, 'companion-topbar');
+    const companionBoundsBeforeTopbar = companionWindow.getBounds();
+    let topbarCompactOk = false;
+    let compactTopbarState = null;
+    let topbarClicksOk = false;
+    let topbarTamperOk = false;
+    let blockedOk = false;
+    let blockedIpc = null;
+    if (topbarOk && shellExternalStubbed) {
+      if (companionBoundsBeforeTopbar.width !== 360) {
+        companionWindow.setBounds({ ...companionBoundsBeforeTopbar, width: 360 });
+        await wait(450);
+        compactTopbarState = await companionWindow.webContents.executeJavaScript(`(() => {
+          const actions = document.querySelector('.topbar-actions');
+          const meta = document.querySelector('.topbar-meta');
+          const topbar = document.querySelector('.topbar');
+          const metaRect = meta ? meta.getBoundingClientRect() : null;
+          const actionsRect = actions ? actions.getBoundingClientRect() : null;
+          return {
+            width: innerWidth,
+            order: actions ? [...actions.children].map((el) => el.id || '') : [],
+            buttons: actions ? actions.querySelectorAll('[data-open-url]').length : -1,
+            metaRight: metaRect ? Math.round(metaRect.right) : null,
+            actionsLeft: actionsRect ? Math.round(actionsRect.left) : null,
+            gap: metaRect && actionsRect ? Math.round(actionsRect.left - metaRect.right) : null,
+            paddingRight: topbar ? getComputedStyle(topbar).paddingRight : ''
+          };
+        })()`);
+        await capture(companionWindow, 'companion-topbar-360');
+        topbarCompactOk = Boolean(
+          compactTopbarState.width === 360 &&
+            compactTopbarState.buttons === 2 &&
+            compactTopbarState.order.join('|') === 'btn-discord|btn-tip|btn-close-companion' &&
+            compactTopbarState.gap !== null &&
+            compactTopbarState.gap >= 4 &&
+            compactTopbarState.paddingRight === '112px' &&
+            compactTopbarState.metaRight !== null &&
+            compactTopbarState.metaRight <= compactTopbarState.actionsLeft
+        );
+        companionWindow.setBounds(companionBoundsBeforeTopbar);
+        await wait(400);
+      } else {
+        topbarCompactOk = true;
+      }
+      topbarClicksOk = await communityClick('topbar', companionWindow, ['#btn-discord', '#btn-tip'], [
+        COMMUNITY_DISCORD_URL,
+        COMMUNITY_KOFI_URL
+      ]);
+      topbarTamperOk = await tamperCommunityLink('topbar tamper', companionWindow, {
+        selector: '#btn-tip',
+        attribute: 'data-open-url',
+        value: 'http://example.com/tampered',
+        restoreTo: COMMUNITY_KOFI_URL
+      });
+      blockedIpc = await companionWindow.webContents.executeJavaScript(`(async () => ({
+        http: await window.nyxih.openExternal('http://example.com/not-https'),
+        javascript: await window.nyxih.openExternal('javascript:alert(1)'),
+        file: await window.nyxih.openExternal('file:///C:/Windows/win.ini')
+      }))()`);
+      blockedOk = Boolean(
+        blockedIpc.http?.ok === false &&
+          blockedIpc.http?.reason === 'blocked' &&
+          blockedIpc.javascript?.ok === false &&
+          blockedIpc.javascript?.reason === 'blocked' &&
+          blockedIpc.file?.ok === false &&
+          blockedIpc.file?.reason === 'blocked' &&
+          communityOpened.length === 2
+      );
+    }
+    community.topbarCompact = topbarCompactOk;
+    community.topbarClicks = topbarClicksOk;
+    community.topbarTamper = topbarTamperOk;
+    community.httpsOnly = blockedOk;
+    if (!topbarOk || !topbarCompactOk || !topbarClicksOk || !topbarTamperOk || !blockedOk || !noAutoOpenAtStartup) {
+      communityLinkFailures.push({
+        label: 'topbar/https',
+        topbarState,
+        compactTopbarState,
+        topbarClicksOk,
+        topbarTamperOk,
+        blockedIpc,
+        opened: communityOpened.slice(),
+        noAutoOpenAtStartup,
+        shellExternalStubbed
+      });
+    }
     const companionRuleOk = await companionWindow.webContents.executeJavaScript(
       "(() => { const r = document.querySelector('.topbar-rule'); const h = document.querySelector('.topbar'); return !!r && !!h && r.complete && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
@@ -4874,7 +5128,10 @@ async function runSmoke() {
         instantPanel.run === instantTimer.name &&
         instantPanel.preset === instantTimer.presetName
     );
-    if (timerPanelShown) await capture(timerWindow, 'timer-instant');
+    if (timerPanelShown) {
+      await capture(timerWindow, 'timer-instant');
+      await checkNoCommunityLinks('timer', timerWindow);
+    }
     if (instantTimer) {
       mini.command({ action: 'pause', id: instantTimer.id });
       await wait(300);
@@ -4932,7 +5189,10 @@ async function runSmoke() {
     setTasksPinned(true);
     await wait(700);
     tasksShown = Boolean(tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible());
-    if (tasksShown) await capture(tasksWindow, 'tasks');
+    if (tasksShown) {
+      await capture(tasksWindow, 'tasks');
+      await checkNoCommunityLinks('helper/tasks', tasksWindow);
+    }
     if (tasksShown && iconWindow && !iconWindow.isDestroyed()) {
       const guide = tasksWindow.getBounds();
       const icon = iconWindow.getBounds();
@@ -4953,7 +5213,10 @@ async function runSmoke() {
     regexShown = Boolean(
       regexPaletteWindow && !regexPaletteWindow.isDestroyed() && regexPaletteWindow.isVisible()
     );
-    if (regexShown) await capture(regexPaletteWindow, 'regex');
+    if (regexShown) {
+      await capture(regexPaletteWindow, 'regex');
+      await checkNoCommunityLinks('regex palette', regexPaletteWindow);
+    }
     closeRegexPalette();
     await wait(150);
 
@@ -4970,6 +5233,58 @@ async function runSmoke() {
     await click(companionWindow, '[data-view="settings"]');
     await wait(300);
     await capture(companionWindow, 'settings');
+    // Settings -> About: Community & support row with Discord, Ko-fi and Repository.
+    const aboutState = await companionWindow.webContents.executeJavaScript(`(() => {
+      const row = document.getElementById('about-community');
+      const links = row ? [...row.querySelectorAll('[data-action="open-link"]')] : [];
+      if (row && typeof row.scrollIntoView === 'function') row.scrollIntoView({ block: 'center' });
+      return {
+        exists: !!row,
+        title: row?.querySelector('.about-community-title')?.textContent.trim() || '',
+        links: links.map((a) => ({
+          id: a.id,
+          url: a.getAttribute('data-url') || '',
+          text: (a.textContent || '').trim(),
+          tag: a.tagName,
+          action: a.getAttribute('data-action') || ''
+        })),
+        order: links.map((a) => a.id || ''),
+        note: row?.querySelector('.about-community-note')?.textContent.trim() || '',
+        inSettings: !!row?.closest('#view-settings')
+      };
+    })()`);
+    await wait(450);
+    await capture(companionWindow, 'settings-about');
+    await companionWindow.webContents.executeJavaScript(
+      "(() => { window.scrollTo(0, 0); const v = document.querySelector('.views'); if (v) v.scrollTop = 0; return true; })()"
+    );
+    await wait(220);
+    const aboutOk = Boolean(
+      aboutState.exists &&
+        aboutState.inSettings &&
+        aboutState.title === 'Community & support' &&
+        aboutState.links.length === 3 &&
+        aboutState.order.join('|') === 'about-discord|about-tip|about-repository' &&
+        aboutState.links[0].url === COMMUNITY_DISCORD_URL &&
+        aboutState.links[0].text === 'Join the Discord' &&
+        aboutState.links[0].tag === 'A' &&
+        aboutState.links[0].action === 'open-link' &&
+        aboutState.links[1].url === COMMUNITY_KOFI_URL &&
+        aboutState.links[1].text === 'Tip Nyxih on Ko-fi' &&
+        aboutState.links[2].url === COMMUNITY_REPO_URL &&
+        aboutState.links[2].text === 'Repository' &&
+        aboutState.note === 'Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.'
+    );
+    const aboutClicksOk = aboutOk && shellExternalStubbed
+      ? await communityClick('about', companionWindow, ['#about-discord', '#about-tip', '#about-repository'], [
+          COMMUNITY_DISCORD_URL,
+          COMMUNITY_KOFI_URL,
+          COMMUNITY_REPO_URL
+        ])
+      : false;
+    community.about = aboutOk;
+    community.aboutClicks = aboutClicksOk;
+    if (!aboutOk || !aboutClicksOk) communityLinkFailures.push({ label: 'about', aboutState, aboutClicksOk });
 
     // A rebind must replace the live global shortcut, not only the saved text.
     const originalHotkey = settingsStore.get().hotkeys.refresh;
@@ -5014,6 +5329,7 @@ async function runSmoke() {
     // starve the reply and look exactly like a hung network request.
     await wait(6000);
     await capture(priceWin, 'price');
+    await checkNoCommunityLinks('price popup', priceWin);
     priceLocked = !priceWin.isResizable();
     // Ambient budget warning is hidden while comfortable; verify the thin bar,
     // its IPC data and the no-numeric-values rule without triggering a refusal.
@@ -5963,6 +6279,7 @@ async function runSmoke() {
       "(() => { const r = document.querySelector('.brand-rule'); const h = document.querySelector('.note-head'); return !!r && !!h && Math.abs(r.getBoundingClientRect().width - h.getBoundingClientRect().width) < 3; })()"
     );
     await capture(noteWin, 'note-brand');
+    await checkNoCommunityLinks('note', noteWin);
     noteWin.focus();
     await wait(400);
     const noteWasFocused = noteWin.isFocused();
@@ -6485,6 +6802,74 @@ async function runSmoke() {
     await openServicesWindow({ tab: 'board' });
     await svcWaitFor(servicesWindow, "document.querySelectorAll('.svc-card').length >= 3", { label: 'unlinked live board' });
     await wait(300);
+    // Services window sidebar: Community & support block sits below Stay safe,
+    // with both links handled renderer-side (https-only guard) -> openExternal.
+    const sideCommunity = await svcEval(
+      servicesWindow,
+      `(() => {
+        const side = document.querySelector('.services-side');
+        const safety = side?.querySelector('.services-side-safety');
+        const block = document.getElementById('services-side-community');
+        const links = block ? [...block.querySelectorAll('[data-action="open-url"]')] : [];
+        return {
+          exists: !!block,
+          inSide: !!block?.closest('.services-side'),
+          title: (block?.querySelector('.services-side-title')?.textContent || '').replace(/\\s+/g, ' ').trim(),
+          afterSafety: !!(safety && block && (safety.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          links: links.map((b) => ({
+            id: b.id,
+            url: b.getAttribute('data-url') || '',
+            text: (b.textContent || '').trim(),
+            tag: b.tagName,
+            action: b.getAttribute('data-action') || '',
+            icons: [...b.querySelectorAll('svg use')].map((u) => u.getAttribute('href') || '')
+          })),
+          sprites: ['i-discord', 'i-heart'].map((id) => Boolean(document.getElementById(id))),
+          linkCount: document.querySelectorAll('.services-side [data-action="open-url"]').length
+        };
+      })()`
+    );
+    const sideOk = Boolean(
+      sideCommunity.exists &&
+        sideCommunity.inSide &&
+        sideCommunity.afterSafety &&
+        sideCommunity.title.includes('Community & support') &&
+        sideCommunity.links.length === 2 &&
+        sideCommunity.linkCount === 2 &&
+        sideCommunity.links[0].id === 'services-side-discord' &&
+        sideCommunity.links[0].url === COMMUNITY_DISCORD_URL &&
+        sideCommunity.links[0].text === 'Join the Discord' &&
+        sideCommunity.links[0].tag === 'BUTTON' &&
+        sideCommunity.links[0].action === 'open-url' &&
+        sideCommunity.links[0].icons.includes('#i-discord') &&
+        sideCommunity.links[1].id === 'services-side-tip' &&
+        sideCommunity.links[1].url === COMMUNITY_KOFI_URL &&
+        sideCommunity.links[1].text === 'Tip Nyxih on Ko-fi' &&
+        sideCommunity.links[1].action === 'open-url' &&
+        sideCommunity.links[1].icons.includes('#i-heart') &&
+        sideCommunity.sprites[0] &&
+        sideCommunity.sprites[1]
+    );
+    let sideClicksOk = false;
+    let sideTamperOk = false;
+    if (sideOk && shellExternalStubbed) {
+      sideClicksOk = await communityClick('services sidebar', servicesWindow, ['#services-side-discord', '#services-side-tip'], [
+        COMMUNITY_DISCORD_URL,
+        COMMUNITY_KOFI_URL
+      ]);
+      sideTamperOk = await tamperCommunityLink('services sidebar tamper', servicesWindow, {
+        selector: '#services-side-tip',
+        attribute: 'data-url',
+        value: 'http://example.com/tampered',
+        restoreTo: COMMUNITY_KOFI_URL
+      });
+    }
+    community.sidebar = sideOk;
+    community.sidebarClicks = sideClicksOk;
+    community.sidebarTamper = sideTamperOk;
+    if (!sideOk || !sideClicksOk || !sideTamperOk) {
+      communityLinkFailures.push({ label: 'services sidebar', sideCommunity, sideClicksOk, sideTamperOk });
+    }
     servicesLogoOk = await svcEval(
       servicesWindow,
       "(() => { const i = document.querySelector('.services-brand-mark img'); return !!i && i.complete && i.naturalWidth > 0; })()"
@@ -6582,6 +6967,7 @@ async function runSmoke() {
     await svcClick(servicesWindow, '.services-me-card [data-action="open-identity"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Link Services identity\"]')", { label: 'link identity modal' });
     await wait(300);
+    await checkNoCommunityLinks('identity modal', servicesWindow, '.svc-modal ');
     const missingBoth = await readIdentityModal();
     await capture(servicesWindow, 'services-identity-missing');
     const tokensBeforeLink = Object.keys(svcTransportA.snapshot().tokens).length;
@@ -6967,6 +7353,7 @@ async function runSmoke() {
     await svcClick(servicesWindow, '.svc-card [data-action="request"][data-listing="lst_smoke_trial"]');
     await svcWaitFor(servicesWindow, "!!document.querySelector('.svc-modal[aria-label=\"Send request\"] .svc-whisper')", { label: 'request modal prepared' });
     await wait(220);
+    await checkNoCommunityLinks('request modal', servicesWindow, '.svc-modal ');
     const prepareState = await svcEval(
       servicesWindow,
       `(() => {
@@ -7142,6 +7529,7 @@ async function runSmoke() {
       console.log('SMOKE_INCOMING ' + JSON.stringify({ popupReady, popupState, popupBounds, popupArea, popupIndependent, servicesWindowClosed }, null, 2));
     }
     await capture(incomingRequestWindow, 'services-incoming');
+    await checkNoCommunityLinks('incoming popup', incomingRequestWindow);
     servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(incomingRequestWindow));
 
     // Popup Invite = exactly one recorded /invite, no retries, Services window stays closed.
@@ -7268,7 +7656,78 @@ async function runSmoke() {
     if (!servicesMenuOk) {
       console.log('SMOKE_MENU ' + JSON.stringify({ menuState, menuNote, popupHiddenAfterMenuClick, servicesClosedAtMenu }, null, 2));
     }
+    // Services menu footer: Community & support links via the delegated app.js
+    // [data-open-url] handler (no Services window needed).
+    const menuCommunity = await svcEval(
+      companionWindow,
+      `(() => {
+        const menu = document.querySelector('.services-menu-view');
+        const note = menu?.querySelector('.services-menu-note');
+        const block = document.getElementById('services-menu-community');
+        const links = block ? [...block.querySelectorAll('[data-open-url]')] : [];
+        return {
+          exists: !!block,
+          inMenu: !!block?.closest('.services-menu-view'),
+          afterNote: !!(note && block && (note.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          eyebrow: block?.querySelector('.eyebrow')?.textContent.trim() || '',
+          links: links.map((b) => ({
+            id: b.id,
+            url: b.getAttribute('data-open-url') || '',
+            text: (b.textContent || '').trim(),
+            tag: b.tagName,
+            action: b.getAttribute('data-action') || ''
+          })),
+          menuLinkCount: menu ? menu.querySelectorAll('[data-open-url]').length : -1
+        };
+      })()`
+    );
+    const menuCommunityOk = Boolean(
+      menuCommunity.exists &&
+        menuCommunity.inMenu &&
+        menuCommunity.afterNote &&
+        menuCommunity.eyebrow === 'Community & support' &&
+        menuCommunity.links.length === 2 &&
+        menuCommunity.menuLinkCount === 2 &&
+        menuCommunity.links[0].id === 'services-menu-discord' &&
+        menuCommunity.links[0].url === COMMUNITY_DISCORD_URL &&
+        menuCommunity.links[0].text === 'Join the Discord' &&
+        menuCommunity.links[0].tag === 'BUTTON' &&
+        menuCommunity.links[1].id === 'services-menu-tip' &&
+        menuCommunity.links[1].url === COMMUNITY_KOFI_URL &&
+        menuCommunity.links[1].text === 'Tip Nyxih on Ko-fi'
+    );
     await capture(companionWindow, 'services-menu');
+    // Scroll the menu to its Community & support footer for the release shot;
+    // explicit clicks below still go through the delegated handler.
+    const menuFooterScroll = await svcEval(
+      companionWindow,
+      `(() => {
+        const view = document.querySelector('#view-services');
+        const block = document.getElementById('services-menu-community');
+        if (!view || !block) return null;
+        const prev = view.scrollTop;
+        block.scrollIntoView({ block: 'center' });
+        const rect = block.getBoundingClientRect();
+        return { prev, top: Math.round(rect.top), bottom: Math.round(rect.bottom), visible: rect.top >= 0 && rect.bottom <= innerHeight };
+      })()`
+    );
+    await wait(450);
+    await capture(companionWindow, 'services-menu-community');
+    const menuScrollPrev = menuFooterScroll ? Number(menuFooterScroll.prev) || 0 : 0;
+    await svcEval(companionWindow, `(() => { const view = document.querySelector('#view-services'); if (view) view.scrollTop = ${menuScrollPrev}; return true; })()`);
+    await wait(260);
+    if (!menuFooterScroll || !menuFooterScroll.visible) {
+      communityLinkFailures.push({ label: 'services menu footer scroll', menuFooterScroll });
+    }
+    const menuClicksOk = menuCommunityOk && shellExternalStubbed
+      ? await communityClick('services menu', companionWindow, ['#services-menu-discord', '#services-menu-tip'], [
+          COMMUNITY_DISCORD_URL,
+          COMMUNITY_KOFI_URL
+        ])
+      : false;
+    community.menu = menuCommunityOk;
+    community.menuClicks = menuClicksOk;
+    if (!menuCommunityOk || !menuClicksOk) communityLinkFailures.push({ label: 'services menu', menuCommunity, menuClicksOk });
 
     await svcClick(companionWindow, '#services-open-board');
     for (let attempt = 0; attempt < 60; attempt += 1) {
@@ -7352,6 +7811,27 @@ async function runSmoke() {
     servicesNoDemoOk = servicesNoDemoOk && (await svcNoDemo(servicesWindow));
     await svcCleanCaptures(servicesWindow);
     await capture(servicesWindow, 'services-board');
+    // Scroll the sidebar to its Community & support block for the release shot.
+    const sideFooterScroll = await svcEval(
+      servicesWindow,
+      `(() => {
+        const side = document.querySelector('.services-side');
+        const block = document.getElementById('services-side-community');
+        if (!side || !block) return null;
+        const prev = side.scrollTop;
+        block.scrollIntoView({ block: 'center' });
+        const rect = block.getBoundingClientRect();
+        return { prev, top: Math.round(rect.top), bottom: Math.round(rect.bottom), visible: rect.top >= 0 && rect.bottom <= innerHeight };
+      })()`
+    );
+    await wait(450);
+    await capture(servicesWindow, 'services-sidebar-community');
+    const sideScrollPrev = sideFooterScroll ? Number(sideFooterScroll.prev) || 0 : 0;
+    await svcEval(servicesWindow, `(() => { const side = document.querySelector('.services-side'); if (side) side.scrollTop = ${sideScrollPrev}; return true; })()`);
+    await wait(260);
+    if (!sideFooterScroll || !sideFooterScroll.visible) {
+      communityLinkFailures.push({ label: 'services sidebar community scroll', sideFooterScroll });
+    }
 
     // Request desk: invited/declined states sync from the popup actions; review prompt only for completed.
     await svcClick(servicesWindow, '.services-tab[data-tab="requests"]');
@@ -8260,6 +8740,7 @@ async function runSmoke() {
         expandedLive.height === livePopupHeight(12, true)
     );
     await capture(liveSmokeWin, 'live-popup-expanded');
+    await checkNoCommunityLinks('live search popup', liveSmokeWin);
     const scrollBefore = await liveSmokeWin.webContents.executeJavaScript(`(() => {
       const list = document.getElementById('lp-rows');
       const rows = [...document.querySelectorAll('[data-row-id]')];
@@ -8340,6 +8821,49 @@ async function runSmoke() {
     await wait(250);
     sendLivePopupState();
 
+    // Community & support aggregate: every surface verified, clicks recorded the
+    // exact https URLs, non-https was blocked and minimal overlays stayed clean.
+    const communityStubWorked = shellExternalStubbed;
+    restoreShellOpenExternal();
+    communityLinksDetails = {
+      stubbed: communityStubWorked,
+      topbar: community.topbar,
+      topbarCompact: community.topbarCompact,
+      topbarClicks: community.topbarClicks,
+      topbarTamper: community.topbarTamper,
+      about: community.about,
+      aboutClicks: community.aboutClicks,
+      menu: community.menu,
+      menuClicks: community.menuClicks,
+      sidebar: community.sidebar,
+      sidebarClicks: community.sidebarClicks,
+      sidebarTamper: community.sidebarTamper,
+      httpsOnly: community.httpsOnly,
+      noAutoOpen: community.noAutoOpen,
+      minimal: community.minimal,
+      opened: communityOpened.slice(),
+      failures: communityLinkFailures.slice()
+    };
+    communityLinksOk = Boolean(
+      community.topbar &&
+        community.topbarCompact &&
+        community.topbarClicks &&
+        community.topbarTamper &&
+        community.about &&
+        community.aboutClicks &&
+        community.menu &&
+        community.menuClicks &&
+        community.sidebar &&
+        community.sidebarClicks &&
+        community.sidebarTamper &&
+        community.httpsOnly &&
+        community.noAutoOpen &&
+        community.minimal &&
+        communityLinkFailures.length === 0
+    );
+    if (!communityLinksOk) {
+      console.log('SMOKE_COMMUNITY_LINKS ' + JSON.stringify(communityLinksDetails, null, 2));
+    }
     const miniRestoredOk = restoreSmokeMini();
     const profileRestoredOk = restoreSmokeProfile();
     const report = {
@@ -8424,6 +8948,9 @@ async function runSmoke() {
       servicesOfflineOk,
       servicesIsolationOk,
       servicesNoDemoOk,
+      communityLinksOk,
+      communityLinksDetails,
+      communityLinkFailures,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -8495,6 +9022,7 @@ async function runSmoke() {
     if (!servicesOfflineOk) throw new Error('Services offline banner / retry recovery did not behave');
     if (!servicesIsolationOk) throw new Error('Services smoke touched real user data or left the memory token');
     if (!servicesNoDemoOk) throw new Error('Services live UI still shows preview/demo/sample markers');
+    if (!communityLinksOk) throw new Error('Community/support links (Discord + Ko-fi) are missing, mis-wired, opening without a click or leaking into minimal overlays');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');
@@ -8534,6 +9062,7 @@ async function runSmoke() {
     console.log('SMOKE_OK');
     quitNyxih('smoke');
   } catch (error) {
+    restoreShellOpenExternal();
     try {
       restoreSmokeProfile();
     } catch {

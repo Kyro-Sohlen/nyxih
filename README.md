@@ -10,6 +10,8 @@ covering your browser or other apps.
 
 **Repo:** https://github.com/Kyro-Sohlen/nyxih · **Licence:** GPL-3.0
 
+**Community:** [Discord](https://discord.gg/CnsBF6vJnN) · **Support Nyxih:** [Ko-fi](https://ko-fi.com/nyxih) — tips are optional and unlock nothing.
+
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
 **Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI](docs/SERVICES-UI.md) · [Services online](docs/SERVICES-ONLINE.md) · [Services deployment](docs/SERVICES-DEPLOYMENT.md) · [Services architecture & Cloudflare](docs/SERVICES-ARCHITECTURE.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Trade Search game profile](docs/TRADE-SEARCH-GAME-PROFILE.md) · [Corrupted unique rolls](docs/CORRUPTED-UNIQUE-ROLLS.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Price Check refusals](docs/PRICE-CHECK-REFUSALS.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
@@ -27,8 +29,8 @@ Download the latest `Nyxih-x.y.z-setup.exe` from
 | Window | When | Size | Behaviour |
 | --- | --- | --- | --- |
 | **Lens** | while Path of Exile is focused | 56×56 | Never hides while the game is focused. Press and drag the N mark to move it anywhere (position is remembered); a click without movement opens the companion. Alt-tab away and the lens hides; the tray icon remains. Opacity slider in Settings. |
-| **Tray** | always | — | Tray icon with **Open Nyxih** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
-| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
+| **Tray** | always | — | Tray icon with **Open Nyxih**, **Services**, **Join the Nyxih Discord**, **Tip Nyxih on Ko-fi** and **Exit Nyxih**; tooltip distinguishes focused / running / not running. |
+| **Companion** | on demand | 443×682 | Opens on **Nyxih Helper** (area guide options) or **Stopwatch** (panel, timers, categories, saved runs); the campaign feed, notes, regex and settings share the same panel. The topbar has icon-only **Discord** and **Tip (Ko-fi)** buttons; full links live in **Settings → About** and the **Services** menu/sidebar. Hidden until you click the lens or press `Ctrl+Shift+H`. Remembers its position. |
 | **Nyxih Helper** | while the current area has guide information | fits content | Compact per-area checklist pinned over the game. Move it from its header/grip. It appears only when the area has guide information (campaign zones, hideouts, towns) and stays hidden in maps or areas with no info. Click-through is controlled from Nyxih Helper. |
 | **Price check** | on `Alt+Q` | 520 wide, fits content | First open appears at the cursor; afterwards it remembers its position. Shows filters and listings. Closes when you click away or press `Esc`. |
 | **Services** | from the Companion rail or tray | 1180×820 | Live online listing board for in-game services (boss/trial/map/leveling carries, crafting services, bulk exchange): browse without linking, then link a lightweight identity to post listings, set presence, send requests and receive the standalone New request popup. Character and level are auto-read from Client.txt (required); display name is optional and defaults to the character. Served by `https://services.nyxih.com` (Cloudflare Worker + D1); AFK/return and accepted-buyer area join/leave are read passively from your Client.txt and update presence/open spots. No payments, escrow, chat or account access; one user click = at most one game action. |
@@ -62,7 +64,24 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.108.1
+## Status: 0.108.2
+
+- **Discord + Tip buttons (0.108.2).** Community and optional support links, with
+  no change to window/menu behaviour or the Services flow:
+  - **Companion topbar:** icon-only **Discord** and **Tip** buttons next to the
+    close control (tooltips “Join the Nyxih Discord” / “Tip Nyxih on Ko-fi”);
+    no visible text, no auto-open.
+  - **Settings → About:** full links — **Join the Discord**, **Tip Nyxih on
+    Ko-fi**, **Repository** — plus “Nyxih is free and GPL-3.0. Tips are optional
+    and unlock nothing.”
+  - **Services:** both links in a **Community & support** block in the Services
+    menu footer and the Services window sidebar (below Stay safe), kept clearly
+    separate from requests and prices.
+  - **Tray:** Join the Nyxih Discord · Tip Nyxih on Ko-fi.
+  - Deliberately **not** in the New request popup, live-search popup, Helper,
+    timer, price popup, request/identity modals or startup — those stay clean.
+  - Links use the existing https-only external-open path and exact URLs
+    (`https://discord.gg/CnsBF6vJnN`, `https://ko-fi.com/nyxih`).
 
 - **Services identity from Client.txt (0.108.1).** Window, menu, focus and
   hotkey behaviour is **unchanged from 0.108.0** — this release re-applies only

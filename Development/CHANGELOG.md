@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.108.2 - 2026-12-16 - Discord and Tip buttons
+
+### Added
+
+- **Companion topbar:** icon-only **Discord** and **Tip** buttons immediately
+  before the close control (`#btn-discord`, `#btn-tip`), using inline SVG marks
+  (Discord mark + heart) with no visible text. Tooltips/aria labels: “Join the
+  Nyxih Discord” / “Tip Nyxih on Ko-fi”. They use `data-open-url` with the exact
+  URLs and a single delegated click handler in `app.js` calling the existing
+  https-only `openExternal` path; nothing opens automatically.
+- **Settings → About:** new **Community & support** block with
+  **Join the Discord**, **Tip Nyxih on Ko-fi** and **Repository** links plus
+  “Nyxih is free and GPL-3.0. Tips are optional and unlock nothing.”
+- **Services:** **Community & support** block with both links in the Companion
+  Services menu footer and in the Services window sidebar directly below
+  *Stay safe*. They are rendered only in the sidebar, opened only on click with
+  an https guard, and kept separate from requests, listings and prices.
+- **Tray:** `Join the Nyxih Discord` and `Tip Nyxih on Ko-fi` entries between
+  Services and Exit (`shell.openExternal`, click-only).
+- Exact URLs: `https://discord.gg/CnsBF6vJnN` and `https://ko-fi.com/nyxih`.
+- **Deliberately unchanged/clean:** New request popup, live-search popup,
+  Helper, timer, price popup, Trade Search, Notes, Regex palette/builder,
+  Market, Compare, lens and request/identity/review modals carry no Discord or
+  Ko-fi links; no startup toast/banner/auto-open.
+- No window, menu, focus or Services-flow behaviour changes; window/focus
+  remains as 0.108.1/0.108.0 (the non-activating experiment is still not part
+  of main).
+
+### Verification
+
+- Automated checks: **452/452**; overlay audit: **125** checks.
+- QA suites: **99/99** (bridge 41, UI 31, log 8, catalog 7, live-smoke 7,
+  community-links 5); backend 10/10; online check 20/20.
+- Dev startup smoke: `SMOKE_OK` — 27/27 Services flags plus
+  `communityLinksOk` (stubbed `openExternal` recorded the exact Discord/Ko-fi
+  URLs from topbar, About, Services menu and Services sidebar; click-only;
+  https-only; `http:`/`javascript:` blocked; no auto-open; no links in minimal
+  overlays), 0 renderer errors, 0 hotkey failures.
+- Installed 0.108.1 auto-updated to 0.108.2; installed startup smoke recorded
+  after the release build.
+- Screenshots refreshed in `Documentation/media/`: Companion topbar buttons,
+  Settings About, Services menu/window (community block).
+
 ## 0.108.1 - 2026-12-16 - Services identity from Client.txt (window/menu unchanged)
 
 ### Context

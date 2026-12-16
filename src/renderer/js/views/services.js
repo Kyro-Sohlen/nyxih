@@ -75,6 +75,14 @@ export function render() {
     <div class="services-menu-note">
       <strong>Listing board only.</strong> No payments, escrow or account access. Leveling carries are group play only; crafting happens through in-game trades and collateral. Requests are confirmed by the buyer, and reviews are tied to completed requests.
     </div>
+
+    <div class="services-menu-community" id="services-menu-community">
+      <span class="eyebrow">Community &amp; support</span>
+      <div class="services-menu-links">
+        <button type="button" class="services-menu-link" id="services-menu-discord" data-open-url="https://discord.gg/CnsBF6vJnN">Join the Discord</button>
+        <button type="button" class="services-menu-link" id="services-menu-tip" data-open-url="https://ko-fi.com/nyxih">Tip Nyxih on Ko-fi</button>
+      </div>
+    </div>
   </section>`;
 }
 

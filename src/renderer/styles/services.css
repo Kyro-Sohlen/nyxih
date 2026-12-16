@@ -184,6 +184,19 @@ button { color: inherit; }
 }
 .services-side-safety .icon { width: 15px; height: 15px; color: var(--brass); margin-top: 1px; }
 .services-side-safety strong { display: block; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.services-side-community {
+  display: flex; flex-direction: column; gap: 4px; padding: 8px 10px;
+  border: 1px solid var(--stroke); border-radius: 9px; background: rgba(0,0,0,.12);
+}
+.services-side-community .services-side-title { padding: 0; font-size: 11px; letter-spacing: .1em; }
+.services-community-links { display: flex; flex-direction: column; gap: 1px; }
+.services-community-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--brass);
+  font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.services-community-link .icon { width: 14px; height: 14px; color: var(--brass); }
+.services-community-link:hover { color: var(--brass-bright); background: rgba(183,154,104,.08); }
 .services-presence-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--faint); }
 .services-presence-dot.is-available { background: #78ca8e; box-shadow: 0 0 7px rgba(120,202,142,.52); }
 .services-presence-dot.is-afk { background: #d8b26a; }

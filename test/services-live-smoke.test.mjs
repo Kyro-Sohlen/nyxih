@@ -655,9 +655,24 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'character_required',
     'level_required',
     'character_invalid',
+    'communityLinksOk',
+    'COMMUNITY_DISCORD_URL',
+    'COMMUNITY_KOFI_URL',
+    'COMMUNITY_REPO_URL',
+    'shellExternalStubbed',
+    'communityOpened',
+    'companion-topbar-360',
+    'settings-about',
+    'checkNoCommunityLinks',
+    'communityLinkFailures',
     "'SMOKE_OK'"
   ]) {
     assert.ok(main.includes(needle), `runSmoke should use ${needle}`);
+  }
+  // Community links are clicked through the DOM and recorded by a shell.openExternal
+  // stub; smoke never calls openExternal directly with a community URL.
+  for (const direct of ['openExternal(COMMUNITY_DISCORD_URL)', 'openExternal(COMMUNITY_KOFI_URL)', 'openExternal(COMMUNITY_REPO_URL)']) {
+    assert.equal(main.includes(direct), false, `smoke must not open community URLs directly: ${direct}`);
   }
   for (const needle of ['setOffline', 'requestIncomingWhisper', 'areaEvent', 'failSends', 'snapshot']) {
     assert.ok(smokeTransport.includes(needle), `smoke transport should expose ${needle}`);
@@ -716,7 +731,8 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'servicesEditSpotsOk',
     'servicesOfflineOk',
     'servicesIsolationOk',
-    'servicesNoDemoOk'
+    'servicesNoDemoOk',
+    'communityLinksOk'
   ];
   for (const flag of flags) {
     assert.ok(main.includes(`let ${flag} =`), `${flag} should be declared in runSmoke`);
@@ -740,6 +756,15 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
   assert.equal(/window.?focus|non-activating/i.test(uiDoc), false, 'SERVICES-UI.md must not bring back window-focus material');
   assert.equal(/window.?focus|non-activating/i.test(designDoc), false, 'SERVICES.md must not bring back window-focus material');
   assert.equal(fs.existsSync(new URL('../docs/WINDOW-FOCUS-POLICY.md', import.meta.url)), false);
+  // 0.108.2 community/support links: exact placements documented, no focus material added.
+  assert.ok(uiDoc.includes('Community & support'));
+  assert.ok(uiDoc.includes('https://discord.gg/CnsBF6vJnN'));
+  assert.ok(uiDoc.includes('https://ko-fi.com/nyxih'));
+  assert.ok(uiDoc.includes('0.108.2'));
+  assert.ok(designDoc.includes('Community & support links (0.108.2)'));
+  assert.ok(designDoc.includes('https://discord.gg/CnsBF6vJnN'));
+  assert.ok(designDoc.includes('https://ko-fi.com/nyxih'));
+  assert.ok(designDoc.includes('0.108.2'));
 });
 
 test('Services live smoke contract: audit encodes the live-wired Services checks', () => {
@@ -752,7 +777,9 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
     'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
     'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
-    'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback'
+    'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
+    'Community & support links (Discord + Ko-fi) are wired in the topbar, Settings About, Services menu/sidebar and tray only on explicit https clicks, never in minimal overlays',
+    'Tray exposes Discord and Ko-fi support links through shell.openExternal only on click'
   ]) {
     assert.ok(audit.includes(phrase), `audit should contain the live check: ${phrase}`);
   }

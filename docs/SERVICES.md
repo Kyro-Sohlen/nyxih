@@ -2,7 +2,9 @@
 
 **Status:** v1 **live in 0.108.0** (2026-12-16); **0.108.1** (2026-12-16) adds
 Client.txt auto-read character/level identity fields (display name optional,
-character fallback). The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
+character fallback); **0.108.2** (2026-12-16) adds Discord/Ko-fi community and
+support links (topbar, Settings → About, Services menu/sidebar, tray; click-only
+https `openExternal`). The Cloudflare Worker + D1 backend (v0.1.2) is deployed at
 `https://services.nyxih.com` (fallback `nyxih-services.kyro-sohlen.workers.dev`;
 deploy record and 20/20 online check in
 [`SERVICES-DEPLOYMENT.md`](SERVICES-DEPLOYMENT.md)). The main-process live
@@ -635,3 +637,34 @@ Cloudflare Worker + D1 on the free plan.
 9. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)
+
+## 12. Community & support links (0.108.2)
+
+Discord (`https://discord.gg/CnsBF6vJnN`) and Ko-fi (`https://ko-fi.com/nyxih`)
+are the only outbound community/support links; the repository remains
+`https://github.com/Kyro-Sohlen/nyxih`.
+
+- **Companion topbar:** two icon-only buttons before Hide — Discord (“Join the
+  Nyxih Discord”) first, Tip (“Tip Nyxih on Ko-fi”) second. The shared topbar
+  reserves 112 px on the right so the title clears all three actions at the
+  360–420 px widths.
+- **Settings → About:** a “Community & support” row with Join the Discord, Tip
+  Nyxih on Ko-fi and Repository, plus “Nyxih is free and GPL-3.0. Tips are
+  optional and unlock nothing.”
+- **Services menu footer** and **Services sidebar** (below Stay safe): the same
+  two links; **tray menu**: “Join the Nyxih Discord” and “Tip Nyxih on Ko-fi”
+  between Services and Exit.
+- All links are explicit clicks only; nothing opens automatically. They go
+  through the existing main-process `nyxih:open-external` handler, which accepts
+  only `https://` URLs (`http:`, `javascript:` and `file:` are blocked); the
+  Services sidebar also ignores non-https `data-url` values renderer-side. No
+  community links appear in popups, request/identity/report/review modals,
+  forms or minimal overlays.
+- Tips are optional and unlock nothing; Services stays a listing board only —
+  no payments, escrow, chat or account access, and no account-access/automation
+  services. Window/menu/focus behaviour is unchanged from 0.108.1.
+- Implementation: `.topbar-actions [data-open-url]` (`src/renderer/index.html`
+  + delegated handler in `src/renderer/js/app.js`), `#about-community`
+  (`views/settings.js`), `#services-menu-community` (`views/services.js`),
+  `#services-side-community` (`services-window.js`, `open-url` action with
+  renderer https guard) and `src/main/tray.js`.
