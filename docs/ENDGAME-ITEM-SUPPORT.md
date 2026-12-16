@@ -190,7 +190,7 @@ category-less broad search that could show unrelated items.
 - **Smoke:** `priceTabletOk` opens the Delirium Tablet fixture and asserts the
   pinned base, Uses remaining row (ticked, min 10), no mechanic/unmatched row,
   and listing cards. Capture: `Documentation/media/price-delirium-tablet.png`.
-- Full suite **361/361**; overlay audit **115** checks.
+- Full suite **362/362**; overlay audit **116** checks.
 - Live GGG trade searches were kept minimal and used a temporary rate budget;
   the other new endgame classes are covered by local parser/query tests and
   verified category mappings, not every class was live-searched.

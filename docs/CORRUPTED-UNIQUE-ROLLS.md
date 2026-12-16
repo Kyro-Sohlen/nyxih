@@ -70,6 +70,11 @@ but the post-fetch range pass and the presence fallback erased/clamped it.
   them, the fallback widens, but the boxes retain the corrupted rolls and stay
   editable; changing Spirit (e.g. to 100) and unticking/lowering other rows
   applies the new value on the next Search.
+- **Corrupted label color (0.106.3):** the expanded GGG listing preview's
+  `CORRUPTED` line now uses the in-game red (`#d20000`, `--ggg-corrupt`) instead
+  of the rune blue (`--ggg-rune`). This applies to both Trade Search cards and
+  Price Check's expanded listing detail. The compact listing row's corrupted
+  state was already red (`.listing-corrupted` / `.listing-state.is-corrupted`).
 
 ![Corrupted Enfolding Dawn price check with editable 110/119/19 rolls](C:/AI/Projects/Nyxih/Documentation/media/price-corrupted-unique.png)
 

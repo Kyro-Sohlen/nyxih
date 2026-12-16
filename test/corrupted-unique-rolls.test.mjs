@@ -230,3 +230,12 @@ test('renderer shows editable 110/119/19 minimums and the corrupted-roll hint af
     globalThis.window = previousWindow;
   }
 });
+
+test('expanded listing renders CORRUPTED in red like the in-game tooltip', () => {
+  const css = READ('src/renderer/styles/search-ggg.css');
+  assert.match(css, /--ggg-corrupt:\s*#d20000;/);
+  assert.match(css, /\.ggg-corrupt\s*\{[^}]*color:\s*var\(--ggg-corrupt\)/);
+  assert.doesNotMatch(css, /\.ggg-corrupt\s*\{[^}]*var\(--ggg-rune\)/);
+  assert.match(READ('src/renderer/js/views/price.js'), /<div class="ggg-corrupt">Corrupted<\/div>/);
+  assert.match(READ('src/renderer/js/search.js'), /class="ggg-corrupt"/);
+});

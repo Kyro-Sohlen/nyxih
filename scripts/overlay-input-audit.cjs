@@ -1791,6 +1791,26 @@ check(
   })(),
   'Corrupted unique fixed and ranged rolls must stay editable and outside-band (110/119/19), the fallback must not blank them, and post-fetch ranges must not clamp them'
 );
+check(
+  'Expanded listing CORRUPTED label uses the in-game red, not the rune blue',
+  (() => {
+    const css = read('src/renderer/styles/search-ggg.css');
+    const main = read('src/main/main.js');
+    const tests = read('test/corrupted-unique-rolls.test.mjs');
+    return (
+      css.includes('--ggg-corrupt: #d20000;') &&
+      css.includes('color: var(--ggg-corrupt)') &&
+      !/\.ggg-corrupt\s*\{[^}]*var\(--ggg-rune\)/.test(css) &&
+      read('src/renderer/js/views/price.js').includes('<div class="ggg-corrupt">Corrupted</div>') &&
+      read('src/renderer/js/search.js').includes('class="ggg-corrupt"') &&
+      main.includes("corruptedPreview.color === 'rgb(210, 0, 0)'") &&
+      main.includes("document.querySelector('.ggg-corrupt')") &&
+      tests.includes('expanded listing renders CORRUPTED in red') &&
+      read('docs/CORRUPTED-UNIQUE-ROLLS.md').includes('`#d20000`')
+    );
+  })(),
+  'The GGG preview CORRUPTED line must be red in both Trade Search and Price Check, verified by computed color in smoke'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

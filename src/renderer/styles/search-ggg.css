@@ -44,6 +44,7 @@
   --ggg-prefix: #e87070;
   --ggg-suffix: #78a8e8;
   --ggg-rune: #b0d8e8;
+  --ggg-corrupt: #d20000;
   display: block;
   max-width: 1070px;
   margin: 0 auto 8px;
@@ -155,6 +156,7 @@
   --ggg-prefix: #e87070;
   --ggg-suffix: #78a8e8;
   --ggg-rune: #b0d8e8;
+  --ggg-corrupt: #d20000;
   position: relative;
   margin-top: 6px;
   padding: 8px 10px 7px;
@@ -313,7 +315,7 @@
   overflow-wrap: anywhere;
 }
 .ggg-subtitle { color: var(--ggg-gold); font: 400 14px/1.2 var(--ggg-sc-font); letter-spacing: .02em; }
-.ggg-corrupt { margin-top: 1px; color: var(--ggg-rune); font: 400 11px/1.3 var(--ggg-sc-font); letter-spacing: .02em; }
+.ggg-corrupt { margin-top: 1px; color: var(--ggg-corrupt); font: 400 11px/1.3 var(--ggg-sc-font); letter-spacing: .02em; }
 
 .ggg-props { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 2px; }
 .ggg-prop {

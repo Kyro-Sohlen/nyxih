@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.106.3 - 2026-12-16 - Corrupted preview label is red
+
+### Report
+
+- In the expanded listing preview, **CORRUPTED** was rendered in rune blue.
+  The in-game tooltip shows it in red.
+
+### Fix
+
+- Added `--ggg-corrupt: #d20000` to both GGG card variable scopes (Trade Search
+  card + Price Check expanded detail) and pointed `.ggg-corrupt` at it instead
+  of `--ggg-rune`. The same red is already used by `.listing-corrupted`.
+- Startup smoke now expands the corrupted-unique fixture listing and asserts
+  `.ggg-corrupt` computed color is `rgb(210, 0, 0)`; capture refreshed.
+- `test/corrupted-unique-rolls.test.mjs`: added a red-not-blue CSS/source check.
+- 362/362 automated checks; 116 overlay audit checks (installed verification
+  recorded below after release).
+
 ## 0.106.2 - 2026-12-16 - PoE2 corrupted unique rolls (Vaal above/below range)
 
 ### Report

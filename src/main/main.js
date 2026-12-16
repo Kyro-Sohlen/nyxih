@@ -5222,6 +5222,19 @@ async function runSmoke() {
     const corruptRes = corruptedState.rows.find(
       (row) => row.text === '+19(10-20)% to all Elemental Resistances'
     );
+    // Expand the listing into the GGG item preview and check the CORRUPTED
+    // line uses the in-game red, not the rune blue.
+    await priceWin.webContents.executeJavaScript(
+      "document.querySelector('[data-listing-toggle]')?.click()"
+    );
+    await wait(350);
+    const corruptedPreview = await priceWin.webContents.executeJavaScript(`(() => {
+      const el = document.querySelector('.ggg-corrupt');
+      return {
+        text: (el?.textContent || '').trim(),
+        color: el ? getComputedStyle(el).color : ''
+      };
+    })()`);
     priceCorruptedOk = Boolean(
       corruptArmour &&
         corruptArmour.min === '110' &&
@@ -5237,10 +5250,14 @@ async function runSmoke() {
         corruptRes.max === '' &&
         corruptRes.disabled === false &&
         corruptedState.listingCards >= 1 &&
-        !corruptedState.relaxed
+        !corruptedState.relaxed &&
+        corruptedPreview.text === 'Corrupted' &&
+        corruptedPreview.color === 'rgb(210, 0, 0)'
     );
     if (!priceCorruptedOk) {
-      console.log('SMOKE_CORRUPTED ' + JSON.stringify(corruptedState, null, 2));
+      console.log(
+        'SMOKE_CORRUPTED ' + JSON.stringify({ ...corruptedState, preview: corruptedPreview }, null, 2)
+      );
     }
     await capture(priceWin, 'price-corrupted-unique');
     closePrice();
