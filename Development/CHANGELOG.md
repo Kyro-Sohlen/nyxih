@@ -86,7 +86,32 @@
 
 ### Release verification
 
-- (recorded after release)
+- Released as 0.105.0 (`871bc6c`, tag `v0.105.0`, workflow 49678349175,
+  https://github.com/Kyro-Sohlen/nyxih/releases/tag/v0.105.0). Auto-update
+  0.104.1 → 0.105.0 verified on first launch (~30 s).
+- Installed package checks: Tablet→`map.tablet`, `isEndgameClass`, tablet
+  detection, uses pseudo row, `unsupported-class` guard, waystone query,
+  Vault Keys currency, Delirium Tablet fixture present. Installed previews:
+  Delirium Tablet (`category: map.tablet`, `exactBase: true`, `unmatched: []`,
+  `tabletUses: 10`, only row `Uses remaining` enabled min 10); Twisted Amulet
+  (exact base, both Enchant filters, implicit min -1); Waystone (category
+  `map.waystone`, exact base, explicit filter enabled, unmatched []). Docs are
+  intentionally not bundled in the installed app.
+- App left running (8 processes): PoE2 / Automatic / Conquerors, mini clean
+  (v2, guideOn, maps), window 24,540 (420×780), live popup 1581,8, icon 46,368
+  on the primary display, Helper 12,120..260, Guide toggle 61,430, lens 46,368.
+  Path of Exile 2 window is present at 0,0,2560,1440; the user's Chrome window
+  was foreground during the final sample, so Nyxih's last `game-focus` event
+  was `focused:false` and focus was deliberately not stolen.
+- Startup smoke passed all flags including `priceTabletOk`: Uses remaining
+  ticked/min 10, `Exact base only: Delirium Tablet`, no unmatched/mechanic row,
+  listings rendered; capture `price-delirium-tablet`.
+- Live Delirium Tablet check used a temporary rate budget (5,056 listings, 10
+  fetched). Controlled probes hit GGG's server-side search limit; the waystone/
+  logbook/unique-tablet live re-check was rate-limited (337s remaining), so
+  those classes are verified by local parser/query checks and trade category
+  metadata rather than live listings. Normal-budget state was not used for
+  search requests.
 
 ## 0.104.1 - 2026-12-16 - PoE2 Enhancement allocations + exact jewellery bases
 
