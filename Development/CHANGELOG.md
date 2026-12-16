@@ -15,8 +15,11 @@
 - Startup smoke now expands the corrupted-unique fixture listing and asserts
   `.ggg-corrupt` computed color is `rgb(210, 0, 0)`; capture refreshed.
 - `test/corrupted-unique-rolls.test.mjs`: added a red-not-blue CSS/source check.
-- 362/362 automated checks; 116 overlay audit checks (installed verification
-  recorded below after release).
+- 362/362 automated checks; 116 overlay audit checks; dev and installed startup
+  smoke `SMOKE_OK` with `priceCorruptedOk` true (expanded preview
+  `.ggg-corrupt` computed `rgb(210, 0, 0)`), installed 0.106.2 auto-updated to
+  0.106.3, post-smoke profile `poe2` + auto `true`; capture refreshed from the
+  installed build.
 
 ## 0.106.2 - 2026-12-16 - PoE2 corrupted unique rolls (Vaal above/below range)
 
