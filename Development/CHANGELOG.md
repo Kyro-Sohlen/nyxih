@@ -47,8 +47,9 @@
 - Dev startup smoke `SMOKE_OK`: `rateBudgetOk`, `priceCorruptedOk`,
   `guideHotkeyOk`, `timerHotkeyOk`, `timerOpenHotkeyOk`,
   `hotkeyRegistrationOk`, `miniRestoredOk`, `profileRestoredOk` all true; no
-  renderer errors. Installed 0.107.2 verification recorded below after the
-  release build.
+  renderer errors. Installed verification: 0.107.1 auto-updated to 0.107.2;
+  installed `Nyxih.exe --smoke` returned `SMOKE_OK` with `rateBudgetOk` true,
+  no renderer errors, profile `poe2` + auto `true`; app left running.
 
 ## 0.107.1 - 2026-12-16 - Price Check: GGG temporary refusals (405)
 
