@@ -202,3 +202,60 @@ test('deleting a category reassigns timers and renaming updates them', () => {
     assert.equal(store.state().timers.find((t) => t.id === id).presetId, 'maps');
   });
 });
+
+test('instant-timer creates, starts and shows a timer in the active/default category', () => {
+  withStore(undefined, (store) => {
+    const first = store.command({ action: 'instant-timer' });
+    assert.equal(first.ok, true);
+    const state = store.state();
+    assert.equal(state.timers.length, 1);
+    assert.equal(state.panelTimerId, first.timerId);
+    assert.equal(state.timers[0].id, first.timerId);
+    assert.equal(state.timers[0].status, 'running');
+    assert.equal(state.timers[0].showInPanel, true);
+    assert.equal(state.timers[0].presetId, 'maps');
+    assert.equal(state.timerOn, true);
+    assert.match(state.timers[0].name, /Map runs/);
+
+    // Switch the current category; the next instant timer uses it and replaces
+    // the panel choice (only one timer may be shown in the panel).
+    store.command({ action: 'select-preset', id: 'leveling' });
+    const second = store.command({ action: 'instant-timer' });
+    const after = second.state;
+    assert.equal(after.activePresetId, 'leveling');
+    assert.equal(after.timers[0].id, second.timerId);
+    assert.equal(after.timers[0].presetId, 'leveling');
+    assert.equal(after.timers[0].status, 'running');
+    assert.equal(after.timers[0].showInPanel, true);
+    assert.equal(after.panelTimerId, second.timerId);
+    assert.equal(after.timers.filter((timer) => timer.showInPanel).length, 1);
+    assert.equal(after.timers.find((timer) => timer.id === first.timerId).showInPanel, false);
+    // The earlier running timer is not paused or stopped by starting a new one.
+    assert.equal(after.timers.find((timer) => timer.id === first.timerId).status, 'running');
+  });
+});
+
+test('snapshot/restore leaves existing running and paused timers exactly as they were', () => {
+  withStore(undefined, (store) => {
+    const running = store.command({ action: 'create-timer', name: 'Running', presetId: 'maps' });
+    store.command({ action: 'play', id: running.timerId });
+    const paused = store.command({ action: 'create-timer', name: 'Paused', presetId: 'maps' });
+    store.command({ action: 'play', id: paused.timerId });
+    store.command({ action: 'pause', id: paused.timerId });
+    store.command({ action: 'show-panel', id: paused.timerId, value: true });
+    const snapshot = store.snapshot();
+    const before = store.state();
+
+    // Simulate smoke hotkey checks mutating the store.
+    store.command({ action: 'instant-timer' });
+    store.command({ action: 'pause', id: before.timers[0].id });
+    store.restore(snapshot);
+    const after = store.state();
+    assert.equal(after.timers.find((timer) => timer.id === running.timerId).status, 'running');
+    assert.equal(after.timers.find((timer) => timer.id === paused.timerId).status, 'paused');
+    assert.equal(after.timers.find((timer) => timer.id === paused.timerId).showInPanel, true);
+    assert.equal(after.timers.find((timer) => timer.id === running.timerId).showInPanel, false);
+    assert.equal(after.panelTimerId, paused.timerId);
+    assert.equal(after.timers.length, before.timers.length);
+  });
+});

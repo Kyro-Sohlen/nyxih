@@ -63,8 +63,8 @@ resizeStyle.textContent =
   '.nyxih-resize[data-edge="tr"]{width:16px;height:16px;right:0;top:0;cursor:nesw-resize;}' +
   '.nyxih-resize[data-edge="tl"]{width:16px;height:16px;left:0;top:0;cursor:nwse-resize;}' +
   '.nyxih-resize[data-edge="br"]:hover,.nyxih-resize[data-edge="bl"]:hover,.nyxih-resize[data-edge="tr"]:hover,.nyxih-resize[data-edge="tl"]:hover{background:rgba(201,169,106,.18);}' +
-  // The lens and its i toggle are game controls; keep them above every panel.
-  '.nyxih-surface#nyxih-icon{z-index:10000!important}.nyxih-surface#nyxih-guide-toggle{z-index:10001!important}';
+  // The lens is a game control; keep it above every panel.
+  '.nyxih-surface#nyxih-icon{z-index:10000!important}';
 document.head.appendChild(resizeStyle);
 
 for (const [name, bundle] of Object.entries(bundles)) {
@@ -149,9 +149,9 @@ window.nyxih.onOverlaySurface((payload) => {
 });
 
 function attachSurfaceControls(host, name, body) {
-  // The lens and its little guide toggle are driven by the global mouse hook in
-  // the main process. They must never get resize handles or a drag strip.
-  if (name === 'icon' || name === 'guide-toggle') return;
+  // The lens is driven by the global mouse hook in the main process. It must
+  // never get resize handles or a drag strip.
+  if (name === 'icon') return;
   const handle =
     name === 'regex'
       ? body

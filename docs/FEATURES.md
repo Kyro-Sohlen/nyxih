@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.106.2 (2026-12-16)
+**Status:** current as of 0.107.0 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -32,9 +32,11 @@
   area has info (campaign guide steps, hideout *Home sweet home*, town note);
   maps, unknown areas and areas without info show no Helper panel. It is
   independent of the Stopwatch and never hides because a timer is running.
-- The round **i** button under the lens toggles the Helper once per click; the
-  Helper is hidden when off, and it shows a hand pointer rather than a text
-  cursor.
+- **Helper toggle (0.107.0):** the standalone round **i** button under the lens
+  was removed — it cluttered the lens and duplicated the Companion switch.
+  Toggle Helper from the Companion **Nyxih Helper** switch or the **Toggle
+  Helper / area guide** hotkey (`Ctrl+Shift+G` default). The Helper is hidden
+  when off.
 - The **N** lens follows the cursor while dragged (the game-aware mouse hook
   keeps the drag; the DOM fallback only takes over if the hook missed the
   press) and is not pushed away by the Helper overlap check mid-drag.
@@ -54,6 +56,14 @@
   the overlay Stopwatch panel at a time; its × hides the panel and turns the
   switch off. There is no map auto-start — map entry is not reliably detectable
   from Client.txt in both games, so timers are manual.
+- **Timer hotkeys (0.107.0):** **Start instant timer** (`Alt+T` default) — or
+  the **Instant** button on the Stopwatch page — creates and starts a timer in
+  the current/default category and shows it in the overlay panel immediately.
+  **Open in-progress timers** (`Ctrl+Shift+T` default) opens Companion on the
+  Stopwatch page with every existing timer, including the paused ones, so they
+  can be resumed or shown in the panel. The startup check snapshots and restores
+  the user's timers/guide state, so verification never loses or pauses an
+  existing timer.
 - **Area recognition:** the `Generating` area ID is paired with the entry line
   and looked up in `data/area-index/<game>.json`, resolving campaign/map/hideout
   name collisions without level or name-suffix heuristics.
@@ -154,6 +164,20 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Cleaner lens + Helper/Stopwatch hotkeys (0.107.0):**
+  - Removed the standalone round **i** guide toggle under the lens. Helper is
+    toggled from the Companion switch or **Ctrl+Shift+G**; Helper and Stopwatch
+    stay separate (no map-timer coupling).
+  - **Alt+T** starts a new timer in the default category and opens the overlay
+    Stopwatch panel immediately; the Stopwatch page also has an **Instant**
+    button.
+  - **Ctrl+Shift+T** opens Companion → Stopwatch with all existing/paused
+    in-progress timers.
+  - Startup smoke snapshots/restores `mini.json` state so running or paused
+    timers are never lost or paused by verification, and no longer looks for
+    the removed i window.
+  - 0.106.3 also corrected the expanded-preview **CORRUPTED** label to in-game
+    red (`#d20000`) instead of rune blue.
 - **Corrupted unique rolls (0.106.2):**
   - PoE2 Vaal rerolls on uniques can push values outside the printed ranges,
     including fixed-value mods such as `+100` Spirit → `+119`. Corrupted rows
@@ -298,6 +322,9 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - **Click-through mode:** clicks pass to the game; default hotkey `Ctrl+Shift+Space`.
 - **Show/hide overlay:** `Ctrl+Shift+H`.
 - **Refresh campaign:** `Ctrl+Shift+R`.
+- **Toggle Helper / area guide:** `Ctrl+Shift+G`.
+- **Start instant timer (default category):** `Alt+T`.
+- **Open in-progress timers (paused too):** `Ctrl+Shift+T`.
 - **Regex palette:** press `Alt+G` (default) for a small list of saved regex names. Click a name to copy it and paste it once into the game's focused search field.
 - **Screen check (OCR):** `Alt+S`.
 - Nyxih hides its windows while the Windows snipping overlay is active, so the S lens and companion do not block screenshots.
@@ -327,7 +354,7 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
 - Game `Client.txt` path.
 - Hotkey bindings.
 - Trade league.
-- Click-through/visibility/refresh/price/screen-check hotkeys.
+- Click-through/visibility/refresh/price/screen-check/Helper/timer hotkeys.
 - Companion click-away behavior.
 - Hide price popup on blur.
 - Notes & regex save folder.

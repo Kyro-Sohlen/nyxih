@@ -147,24 +147,20 @@ test('Companion renders Helper, Stopwatch entry and collapsed campaign guide', (
   assert.match(withTimers, /Show in panel/);
 });
 
-test('the Helper i button has exactly one toggle owner in each window mode', () => {
+test('Helper is toggled by the Companion switch or guide hotkey; the old i button window is gone', () => {
   const main = fs.readFileSync(new URL('../src/main/main.js', import.meta.url), 'utf8');
-  const guideToggle = fs.readFileSync(new URL('../src/renderer/js/guide-toggle.js', import.meta.url), 'utf8');
-  const guideToggleHtml = fs.readFileSync(new URL('../src/renderer/guide-toggle.html', import.meta.url), 'utf8');
-  // Snapshot tells the renderer which mode it is in.
-  assert.match(main, /overlayHost: overlayHostEnabled/);
-  // Default native windows: the i button's DOM click toggles; the global hook
-  // must not toggle a second time.
-  assert.match(guideToggle, /if \(latest\.overlayHost\) return;/);
-  assert.match(main, /if \(guideClick && overlayHostEnabled\) toggleMiniGuide\(\);/);
-  assert.match(main, /if \(\(event\.button === 0 \|\| event\.button === 1\) && overlayHostEnabled\) toggleMiniGuide\(\);/);
-  assert.doesNotMatch(main, /if \(guideClick\) toggleMiniGuide\(\);/);
+  const settings = fs.readFileSync(new URL('../src/main/settings.js', import.meta.url), 'utf8');
+  const miniView = fs.readFileSync(new URL('../src/renderer/js/views/mini.js', import.meta.url), 'utf8');
+  assert.equal(fs.existsSync(new URL('../src/renderer/guide-toggle.html', import.meta.url)), false);
+  assert.equal(fs.existsSync(new URL('../src/renderer/js/guide-toggle.js', import.meta.url)), false);
+  assert.doesNotMatch(main, /guideToggleWindow|createGuideToggleWindow|GUIDE_TOGGLE/);
+  // The menu switch stays the visible control; the global hotkey shares the
+  // same toggleMiniGuide path.
+  assert.match(miniView, /id="mini-guide-toggle"/);
+  assert.match(main, /function toggleMiniGuide\(\)/);
+  assert.match(main, /toggleGuide: \(\) => \{/);
+  assert.match(main, /runHotkeyAction\('toggleGuide'\)|HOTKEY_ACTIONS/);
+  assert.match(settings, /toggleGuide: 'Control\+Shift\+G'/);
   // The first visible Helper frame is forced after a hide so it cannot flash empty.
   assert.match(main, /win\.webContents\.invalidate\(\)/);
-  // One-DOM experiment: the global hook owns the click, so the DOM handler
-  // backs off instead of toggling twice.
-  assert.match(guideToggle, /window\.nyxih\.miniCommand\(\{ action: 'guide', value: !latest\.mini\.guideOn \}\);/);
-  // The round i is a button, not selectable text: no I-beam typing cursor.
-  assert.match(guideToggleHtml, /\.guide-i\s*\{[\s\S]*?cursor:\s*pointer;[\s\S]*?user-select:\s*none;/);
-  assert.match(guideToggleHtml, /html,\s*\n\s*body\s*\{[\s\S]*?cursor:\s*default;/);
 });

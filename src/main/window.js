@@ -68,7 +68,6 @@ function surface(html, preloadPath, bounds, name, interactive = true) {
 
 const COMPANION = { width: 420, height: 780, minWidth: 360, minHeight: 460 };
 const ICON_SIZE = 56;
-const GUIDE_TOGGLE_SIZE = 26;
 // First-run mini layout: guide sits bottom-left above the PoE chat, lens above it.
 const MINI_DEFAULT = { guideHeight: 310, chatReserve: 200, gap: 12, x: 12 };
 const PRICE = { width: 520, height: 840, minHeight: 560 };
@@ -275,44 +274,6 @@ function createIconWindow({ preloadPath, settings, onBoundsChange, autoShow = tr
     if (autoShow && !win.isDestroyed() && !win.isVisible()) win.showInactive();
   }, 1500).unref?.();
 
-  return win;
-}
-
-function createGuideToggleWindow({ preloadPath, bounds }) {
-  if (overlayEnabled) {
-    return surface(
-      'guide-toggle.html',
-      preloadPath,
-      { x: bounds.x, y: bounds.y, width: GUIDE_TOGGLE_SIZE, height: GUIDE_TOGGLE_SIZE },
-      'guide-toggle',
-      false
-    );
-  }
-  const win = nativeWindow({
-    x: bounds.x,
-    y: bounds.y,
-    width: GUIDE_TOGGLE_SIZE,
-    height: GUIDE_TOGGLE_SIZE,
-    frame: false,
-    transparent: true,
-    backgroundColor: '#00000000',
-    hasShadow: false,
-    resizable: false,
-    movable: false,
-    minimizable: false,
-    maximizable: false,
-    fullscreenable: false,
-    skipTaskbar: true,
-    alwaysOnTop: false,
-    focusable: false,
-    show: false,
-    title: 'Nyxih Guide Toggle',
-    webPreferences: webPreferences(preloadPath)
-  });
-  win.setAlwaysOnTop(false);
-  win.loadFile(path.join(__dirname, '..', 'renderer', 'guide-toggle.html'));
-  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  win.webContents.on('will-navigate', (event) => event.preventDefault());
   return win;
 }
 
@@ -1081,7 +1042,6 @@ module.exports = {
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
-  createGuideToggleWindow,
   createTimerWindow,
   createNoteWindow,
   createSearchWindow,

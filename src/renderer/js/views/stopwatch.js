@@ -106,6 +106,7 @@ export function render(ctx) {
       </p>
       <div class="mini-start-actions">
         <button class="btn btn-primary" id="mini-create" type="button">Create</button>
+        <button class="btn btn-ghost" id="mini-instant" type="button" title="Create and start a timer in the default category">Instant</button>
         <button class="btn btn-ghost" id="mini-categories-open" type="button">Categories</button>
         <button class="btn btn-ghost" id="mini-runs-open" type="button">Saved timers</button>
       </div>
@@ -160,6 +161,9 @@ export function bind(panel, ctx) {
         input.focus();
       }
     }, 40);
+  });
+  panel.querySelector('#mini-instant')?.addEventListener('click', () => {
+    command(ctx, 'instant-timer');
   });
   panel.querySelector('#mini-create-cancel')?.addEventListener('click', () => {
     ctx.miniDialogOpen = false;

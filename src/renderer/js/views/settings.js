@@ -13,7 +13,10 @@ const HOTKEY_LABELS = {
   compareItems: 'Compare two items',
   screenCheck: 'Screen check (select area)',
   regexSearch: 'Regex palette',
-  tradeSearch: 'Trade search'
+  tradeSearch: 'Trade search',
+  toggleGuide: 'Toggle Helper / area guide',
+  timerInstant: 'Start instant timer (default category)',
+  timerOpen: 'Open in-progress timers (paused too)'
 };
 
 let updateUnsubscribe = null;

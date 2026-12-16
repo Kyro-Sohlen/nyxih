@@ -48,7 +48,10 @@ const HOTKEY_NAMES = {
   refresh: 'refresh',
   priceCheck: 'price check',
   screenCheck: 'screen check',
-  regexSearch: 'regex palette'
+  regexSearch: 'regex palette',
+  toggleGuide: 'Helper / area guide',
+  timerInstant: 'instant timer',
+  timerOpen: 'open timers'
 };
 
 const panels = {

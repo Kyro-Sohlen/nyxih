@@ -299,13 +299,13 @@ check(
   'boot still awaits campaign/tracker before binding navigation'
 );
 
-// 7. The lens must always beat the little i toggle.
+// 7. The lens must always beat Helper click-through (the old i toggle is gone).
 const lensIndex = main.indexOf('pointInWindow(iconWindow, cursor)');
-const toggleIndex = main.indexOf('pointInWindow(guideToggleWindow, cursor)');
+const passthroughIndex = main.indexOf('if (guideClickThroughAt(cursor))');
 check(
-  'lens click is checked before the i toggle',
-  lensIndex !== -1 && toggleIndex !== -1 && lensIndex < toggleIndex,
-  'guide toggle is still checked before the lens'
+  'lens click is checked before Helper click-through',
+  lensIndex !== -1 && passthroughIndex !== -1 && lensIndex < passthroughIndex,
+  'Helper click-through is checked before the lens'
 );
 check(
   'lens drag is renderer-owned with pointer capture',
@@ -361,8 +361,8 @@ check(
   'mini guide and S cannot overlap',
   main.includes('resolveLensGuideOverlap') &&
     main.includes('guideLensOverlapResolved') &&
-    main.includes('placeGuideToggle'),
-  'lens/i must be pushed clear when the guide covers them'
+    !main.includes('placeGuideToggle'),
+  'lens must be pushed clear when the Helper covers it; no third i window remains'
 );
 
 check(
@@ -1194,12 +1194,12 @@ check(
     read('src/main/main.js').includes('const helperInfo = Boolean(review?.ok && review.hasInfo)') &&
     read('src/main/main.js').includes('if (state.guideOn && active && (helperInfo || reviewPending)) showTasks()') &&
     read('src/main/main.js').includes('overlayHost: overlayHostEnabled') &&
-    read('src/main/main.js').includes('if (guideClick && overlayHostEnabled) toggleMiniGuide()') &&
     read('src/main/main.js').includes('win.webContents.invalidate()') &&
-    read('src/renderer/js/guide-toggle.js').includes('if (latest.overlayHost) return;') &&
-    read('src/renderer/guide-toggle.html').includes('cursor: pointer;') &&
-    read('src/renderer/guide-toggle.html').includes('-webkit-user-select: none;') &&
-    read('test/guide-timer.test.mjs').includes('the Helper i button has exactly one toggle owner in each window mode') &&
+    read('src/main/main.js').includes('toggleGuide: () =>') &&
+    read('src/renderer/js/views/mini.js').includes('id="mini-guide-toggle"') &&
+    fs.existsSync(path.join(ROOT, 'src/renderer/guide-toggle.html')) === false &&
+    fs.existsSync(path.join(ROOT, 'src/renderer/js/guide-toggle.js')) === false &&
+    read('test/guide-timer.test.mjs').includes('the old i button window is gone') &&
     read('src/main/main.js').includes('if (state.timerOn && active) showTimer()') &&
     read('src/main/main.js').includes('mapTimerDismissed') === false &&
     read('src/main/main.js').includes('mapMode') === false &&
@@ -1810,6 +1810,57 @@ check(
     );
   })(),
   'The GGG preview CORRUPTED line must be red in both Trade Search and Price Check, verified by computed color in smoke'
+);
+check(
+  'The i toggle is gone; Helper/instant-timer/open-timers hotkeys work through settings, actions and smoke; timers survive smoke',
+  (() => {
+    const main = read('src/main/main.js');
+    const settings = read('src/main/settings.js');
+    const settingsView = read('src/renderer/js/views/settings.js');
+    const mini = read('src/main/mini.js');
+    const stopwatch = read('src/renderer/js/views/stopwatch.js');
+    const windowSource = read('src/main/window.js');
+    const build = read('scripts/build-overlay-bundles.mjs');
+    return (
+      settings.includes("toggleGuide: 'Control+Shift+G'") &&
+      settings.includes("timerInstant: 'Alt+T'") &&
+      settings.includes("timerOpen: 'Control+Shift+T'") &&
+      settingsView.includes("toggleGuide: 'Toggle Helper / area guide'") &&
+      settingsView.includes("timerInstant: 'Start instant timer (default category)'") &&
+      settingsView.includes("timerOpen: 'Open in-progress timers (paused too)'") &&
+      main.includes('const HOTKEY_ACTIONS = {') &&
+      main.includes('function runHotkeyAction(action)') &&
+      main.includes('toggleGuide: () => {') &&
+      main.includes('timerInstant: () => {') &&
+      main.includes('timerOpen: () => {') &&
+      main.includes('function startInstantTimer()') &&
+      main.includes('function openStopwatchView()') &&
+      main.includes("mini.command({ action: 'instant-timer' })") &&
+      main.includes('miniBackup = mini.snapshot()') &&
+      main.includes('mini.restore(miniBackup)') &&
+      main.includes('miniRestoredOk') &&
+      main.includes('guideHotkeyOk') &&
+      main.includes('timerHotkeyOk') &&
+      main.includes('timerOpenHotkeyOk') &&
+      main.includes('hotkeyRegistrationOk') &&
+      main.includes('const actions = HOTKEY_ACTIONS;') &&
+      mini.includes('instantTimer({ name, presetId } = {})') &&
+      mini.includes("case 'instant-timer'") &&
+      mini.includes('snapshot() {') &&
+      mini.includes('restore(snapshot) {') &&
+      stopwatch.includes('id="mini-instant"') &&
+      stopwatch.includes("command(ctx, 'instant-timer')") &&
+      !windowSource.includes('createGuideToggleWindow') &&
+      !build.includes('guide-toggle') &&
+      fs.existsSync(path.join(ROOT, 'src/renderer/guide-toggle.html')) === false &&
+      read('test/hotkeys-timers.test.mjs').includes('new default hotkeys: Helper toggle, instant timer, open timers') &&
+      read('test/stopwatch.test.mjs').includes('instant-timer creates, starts and shows a timer') &&
+      read('test/stopwatch.test.mjs').includes('snapshot/restore leaves existing running and paused timers') &&
+      read('docs/FEATURES.md').includes('Start instant timer') &&
+      read('docs/FEATURES.md').includes('Open in-progress timers')
+    );
+  })(),
+  'The i button must be removed; helper toggle, instant timer and open-timers hotkeys must be wired through shared actions, and smoke must restore the user timer/guide state'
 );
 
 for (const entry of checks) {

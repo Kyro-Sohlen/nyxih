@@ -67,7 +67,6 @@ const {
   findOverlayTitle,
   createCompanionWindow,
   createIconWindow,
-  createGuideToggleWindow,
   createTasksWindow,
   createTimerWindow,
   createNoteWindow,
@@ -153,7 +152,6 @@ const POE2_MATRIX = readPoe2MatrixManifest();
 
 let companionWindow = null;
 let iconWindow = null;
-let guideToggleWindow = null;
 let gameRunning = SMOKE;
 let gameFocused = SMOKE;
 let lastDetectedGame = '';
@@ -344,7 +342,6 @@ let clickThrough = false;
 let lensDrag = null;
 let iconDomDrag = null;
 let lastCompanionToggleAt = 0;
-let guideTogglePress = false;
 let surfaceDrag = null;
 let lastButtonProbeAt = 0;
 let hotkeyFailures = [];
@@ -383,7 +380,7 @@ function snapshot() {
 
 function liveWindows() {
   return [
-    companionWindow, iconWindow, guideToggleWindow, priceWindow, tasksWindow, timerWindow,
+    companionWindow, iconWindow, priceWindow, tasksWindow, timerWindow,
     noteWindow, searchWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow, compareWindow, regexPaletteWindow
   ].filter((win) => win && !win.isDestroyed());
@@ -663,7 +660,7 @@ function presentCompanion() {
 
 function overlayVisible() {
   return [companionWindow, tasksWindow, priceWindow, noteWindow, regexPaletteWindow, timerWindow,
-    searchWindow, compareWindow, guideToggleWindow, marketWindow, servicesWindow, marketFavoritesWindow,
+    searchWindow, compareWindow, marketWindow, servicesWindow, marketFavoritesWindow,
     regexBuilderWindow].some(
     (win) => win && !win.isDestroyed() && win.isVisible()
   );
@@ -858,7 +855,7 @@ function setGuidePassthrough(value) {
 
 function guideClickThroughAt(cursor, hit = null) {
   if (!mini.state().tasksClickThrough) return false;
-  if (pointInWindow(iconWindow, cursor) || pointInWindow(guideToggleWindow, cursor)) return false;
+  if (pointInWindow(iconWindow, cursor)) return false;
   const surface = hit || overlay.surfaceAtPoint(cursor.x, cursor.y, true);
   if (surface) return surface.name === 'tasks';
   // Shaped hit-testing can briefly miss while the pointer is still inside the
@@ -996,7 +993,6 @@ function hideLensNow() {
     lensHideTimer = null;
   }
   if (iconWindow && !iconWindow.isDestroyed() && iconWindow.isVisible()) iconWindow.hide();
-  hideGuideToggle();
 }
 
 // Windows' snipping overlay must own the mouse. While a capture front end is
@@ -1044,8 +1040,6 @@ function repaintLens() {
   }
 }
 
-const GUIDE_TOGGLE_SIZE = 26;
-const GUIDE_TOGGLE_GAP = 6;
 const LENS_GUIDE_GAP = 8;
 
 function rectsOverlap(a, b, pad = 0) {
@@ -1058,30 +1052,21 @@ function rectsOverlap(a, b, pad = 0) {
 }
 
 /**
- * The mini guide and the S are both user-movable. Never let them cover each
- * other: when the guide overlaps the lens, move the lens to the nearest free
- * edge (and keep the i toggle out of the guide too).
+ * The mini Helper guide and the S are both user-movable. Never let them cover
+ * each other: when the Helper overlaps the lens, move the lens to the nearest
+ * free edge (or nudge the Helper if there is no room).
  */
 function resolveLensGuideOverlapInner({ allowMoveLens = true } = {}) {
   if (!iconWindow || iconWindow.isDestroyed() || !iconWindow.isVisible()) return;
-  if (!tasksWindow || tasksWindow.isDestroyed() || !tasksWindow.isVisible()) {
-    placeGuideToggle();
-    return;
-  }
+  if (!tasksWindow || tasksWindow.isDestroyed() || !tasksWindow.isVisible()) return;
   const guide = tasksWindow.getBounds();
   const icon = iconWindow.getBounds();
-  if (!rectsOverlap(icon, guide, 6)) {
-    placeGuideToggle();
-    return;
-  }
+  if (!rectsOverlap(icon, guide, 6)) return;
   // While the user is actively dragging the lens, never yank it away from the
   // cursor because it crossed the Helper: let the drag track the pointer and
   // settle on release. Moving it mid-drag looked like the lens was lagging or
   // fighting the mouse.
-  if (!allowMoveLens) {
-    placeGuideToggle();
-    return;
-  }
+  if (!allowMoveLens) return;
   const area = screen.getDisplayMatching(guide).workArea;
   const clamp = (x, y) => ({
     x: Math.max(area.x, Math.min(Math.round(x), area.x + area.width - ICON_SIZE)),
@@ -1125,7 +1110,6 @@ function resolveLensGuideOverlapInner({ allowMoveLens = true } = {}) {
       tasksWindow.setBounds({ ...guide, x: guideFree[0].x, y: guideFree[0].y });
     }
   }
-  placeGuideToggle();
 }
 
 let resolvingLensOverlap = false;
@@ -1139,59 +1123,8 @@ function resolveLensGuideOverlap(options = {}) {
   }
 }
 
-function placeGuideToggle() {
-  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
-  if (!iconWindow || iconWindow.isDestroyed()) return;
-  const icon = iconWindow.getBounds();
-  const area = screen.getDisplayNearestPoint({
-    x: icon.x + ICON_SIZE / 2,
-    y: icon.y + ICON_SIZE / 2
-  }).workArea;
-  const guide =
-    tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible()
-      ? tasksWindow.getBounds()
-      : null;
-  const candidates = [
-    { x: icon.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2), y: icon.y + ICON_SIZE + GUIDE_TOGGLE_GAP },
-    { x: icon.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2), y: icon.y - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE },
-    { x: icon.x - GUIDE_TOGGLE_GAP - GUIDE_TOGGLE_SIZE, y: icon.y + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2) },
-    { x: icon.x + ICON_SIZE + GUIDE_TOGGLE_GAP, y: icon.y + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2) }
-  ].map((candidate) => ({
-    x: Math.max(area.x, Math.min(candidate.x, area.x + area.width - GUIDE_TOGGLE_SIZE)),
-    y: Math.max(area.y, Math.min(candidate.y, area.y + area.height - GUIDE_TOGGLE_SIZE)),
-    width: GUIDE_TOGGLE_SIZE,
-    height: GUIDE_TOGGLE_SIZE
-  }));
-  const next =
-    candidates.find((candidate) => !guide || !rectsOverlap(candidate, guide, 4)) ||
-    candidates[0];
-  const current = guideToggleWindow.getBounds();
-  if (
-    current.x === next.x &&
-    current.y === next.y &&
-    current.width === next.width &&
-    current.height === next.height
-  ) {
-    return;
-  }
-  guideToggleWindow.setBounds(next);
-}
-
-function showGuideToggle() {
-  ensureGuideToggleWindow();
-  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
-  if (!gameRunning && !overlayVisible()) return;
-  placeGuideToggle();
-  if (!guideToggleWindow.isVisible()) guideToggleWindow.showInactive();
-}
-
-function hideGuideToggle() {
-  if (!guideToggleWindow || guideToggleWindow.isDestroyed()) return;
-  if (guideToggleWindow.isVisible()) guideToggleWindow.hide();
-}
-
 function toggleMiniGuide() {
-  // Helper and Stopwatch are separate: the guide toggle only controls the
+  // Helper and Stopwatch are separate: the guide hotkey only controls the
   // Helper's enabled state; map visibility is decided by area information.
   mini.setGuide(!mini.state().guideOn);
   applyMiniSurfaces();
@@ -1209,10 +1142,7 @@ function revealLens(force = false) {
   }
   // Companion open/close and game-focus changes call this repeatedly. Repainting
   // an already-visible lens makes it visibly vibrate for one frame.
-  if (iconWindow.isVisible()) {
-    showGuideToggle();
-    return;
-  }
+  if (iconWindow.isVisible()) return;
   iconWindow.showInactive();
   // Force a fresh frame after showInactive; Windows can otherwise present the
   // transparent lens as an empty white circle until the next paint.
@@ -1225,7 +1155,6 @@ function revealLens(force = false) {
     /* not fatal */
   }
   keepLensOnTop();
-  showGuideToggle();
   resolveLensGuideOverlap();
 }
 
@@ -1286,6 +1215,14 @@ function showCompanion() {
   syncLensVisibility();
   applyMiniSurfaces();
   broadcast();
+}
+
+/** Open Companion directly on the Stopwatch view (the in-progress timer list). */
+function openStopwatchView() {
+  showCompanion();
+  if (companionWindow && !companionWindow.isDestroyed()) {
+    sendWhenReady(companionWindow, 'nyxih:mini:open');
+  }
 }
 
 /** Show the lens if something hid it; never destroys the only way back in. */
@@ -1425,30 +1362,9 @@ function ensureLensPlacementMigration() {
   writeHotkeyDebug({ event: 'lens-placement-migrated', x, y });
 }
 
-function ensureGuideToggleWindow() {
-  if (guideToggleWindow && !guideToggleWindow.isDestroyed()) return guideToggleWindow;
-  const icon = ensureIconWindow();
-  const iconPos = icon && !icon.isDestroyed()
-    ? icon.getBounds()
-    : { x: 24, y: 24 };
-  guideToggleWindow = createGuideToggleWindow({
-    preloadPath: PRELOAD,
-    bounds: {
-      x: iconPos.x + Math.round((ICON_SIZE - GUIDE_TOGGLE_SIZE) / 2),
-      y: iconPos.y + ICON_SIZE + GUIDE_TOGGLE_GAP
-    }
-  });
-  watchRenderer(guideToggleWindow, 'guide-toggle');
-  guideToggleWindow.on('closed', () => {
-    guideToggleWindow = null;
-  });
-  return guideToggleWindow;
-}
-
 function ensureCoreWindows() {
   ensureCompanionWindow();
   ensureIconWindow();
-  ensureGuideToggleWindow();
   applyNativeThemeBackgrounds();
 }
 
@@ -1701,6 +1617,22 @@ function showTimer() {
 
 function hideTimer() {
   if (timerWindow && !timerWindow.isDestroyed()) timerWindow.hide();
+}
+
+/** Hotkey / Instant button: new timer in the default category, started, shown in the panel. */
+function startInstantTimer() {
+  const result = mini.command({ action: 'instant-timer' });
+  if (!result || result.ok === false) return result;
+  const state = mini.state();
+  writeHotkeyDebug({
+    event: 'timer-instant',
+    timerId: result.timerId,
+    presetId: state.activePresetId
+  });
+  // In game the mini window opens through applyMiniSurfaces(); outside the game
+  // show the Stopwatch list so the new running timer is still visible.
+  if (!gameRunning) openStopwatchView();
+  return result;
 }
 
 function miniPanelActive() {
@@ -3001,6 +2933,53 @@ async function runCustomHotkey(entry) {
   }
 }
 
+/**
+ * One shared action map for global hotkeys and the startup smoke check.
+ * Keeping it in one place means the smoke exercises the same handler as the
+ * real accelerator.
+ */
+const HOTKEY_ACTIONS = {
+  toggleClickThrough: () => setClickThrough(!clickThrough),
+  toggleVisibility: toggleCompanion,
+  refresh: () => companionWindow?.webContents.send('nyxih:refresh'),
+  priceCheck: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'priceCheck' });
+    openPriceCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
+  },
+  compareItems: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'compareItems' });
+    openCompareAndCapture().catch((error) =>
+      writeHotkeyDebug({ event: 'fired-error', error: error.message })
+    );
+  },
+  screenCheck: () => {
+    openSnipCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
+  },
+  tradeSearch: () => {
+    if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) closeSearchWindow();
+    else openSearchWindow();
+  },
+  regexSearch: () => openRegexPalette(),
+  toggleGuide: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'toggleGuide' });
+    toggleMiniGuide();
+  },
+  timerInstant: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'timerInstant' });
+    startInstantTimer();
+  },
+  timerOpen: () => {
+    writeHotkeyDebug({ event: 'fired', action: 'timerOpen' });
+    openStopwatchView();
+  }
+};
+function runHotkeyAction(action) {
+  const run = HOTKEY_ACTIONS[action];
+  if (typeof run !== 'function') return false;
+  run();
+  return true;
+}
+
 function registerHotkeys() {
   if (hotkeyCaptureActive) {
     // The renderer is recording a new combination. Do not let existing global
@@ -3022,29 +3001,7 @@ function registerHotkeys() {
   globalShortcut.unregisterAll();
   hotkeyFailures = [];
 
-  const actions = {
-    toggleClickThrough: () => setClickThrough(!clickThrough),
-    toggleVisibility: toggleCompanion,
-    refresh: () => companionWindow?.webContents.send('nyxih:refresh'),
-    priceCheck: () => {
-      writeHotkeyDebug({ event: 'fired', action: 'priceCheck' });
-      openPriceCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
-    },
-    compareItems: () => {
-      writeHotkeyDebug({ event: 'fired', action: 'compareItems' });
-      openCompareAndCapture().catch((error) =>
-        writeHotkeyDebug({ event: 'fired-error', error: error.message })
-      );
-    },
-    screenCheck: () => {
-      openSnipCheck().catch((error) => writeHotkeyDebug({ event: 'fired-error', error: error.message }));
-    },
-    tradeSearch: () => {
-      if (searchWindow && !searchWindow.isDestroyed() && searchWindow.isVisible()) closeSearchWindow();
-      else openSearchWindow();
-    },
-    regexSearch: () => openRegexPalette()
-  };
+  const actions = HOTKEY_ACTIONS;
 
   for (const [action, accelerator] of Object.entries(hotkeys)) {
     const run = actions[action];
@@ -3368,14 +3325,13 @@ function startCursorPoll() {
   cursorPollTimer = setInterval(() => {
     // Low-level mouse-up events can be dropped while a fullscreen game renders.
     // A stale gesture then eats the next click or keeps dragging a surface.
-    if ((lensDrag || surfaceDrag || guideTogglePress) && Date.now() - lastButtonProbeAt > 200) {
+    if ((lensDrag || surfaceDrag) && Date.now() - lastButtonProbeAt > 200) {
       lastButtonProbeAt = Date.now();
       overlay.isLeftButtonDown().then((down) => {
         if (down) return;
         const pendingLens = lensDrag && lensDrag.verifying && !lensDrag.allowed ? lensDrag : null;
         const lensClick = Boolean(lensDrag && !lensDrag.moved && !pendingLens);
         const lensMoved = Boolean(lensDrag && lensDrag.moved && !pendingLens);
-        const guideClick = guideTogglePress;
         if (pendingLens) {
           // Wait for the click-time hit test; it decides on release.
           pendingLens.released = true;
@@ -3387,10 +3343,6 @@ function startCursorPoll() {
           if (lensMoved) resolveLensGuideOverlap();
         }
         surfaceDrag = null;
-        guideTogglePress = false;
-        // In the default native-window mode the i button's own DOM click owns
-        // the toggle; only the one-DOM experiment needs the global hook here.
-        if (guideClick && overlayHostEnabled) toggleMiniGuide();
         overlay.setShapeSuppressed(false);
       }).catch(() => {});
     }
@@ -3441,9 +3393,6 @@ function startCursorPoll() {
     // game is in fact foreground. Without this the S and every panel can stay
     // invisible until some unrelated event happens to reveal them.
     if (gameFocused && !overlay.debugState().hostVisible) overlay.showHost();
-      if (gameFocused && iconWindow && !iconWindow.isDestroyed() && iconWindow.isVisible()) {
-        showGuideToggle();
-      }
     setGuidePassthrough(false);
     if (hit) overlay.hoverInteractive();
     else if (overlay.isInteractive()) overlay.setPassive();
@@ -3569,10 +3518,6 @@ async function start() {
     }
     // Any new press outside the lens invalidates an unresolved click-time check.
     if (lensDrag && lensDrag.verifying) lensDrag = null;
-    if ((event.button === 0 || event.button === 1) && pointInWindow(guideToggleWindow, cursor) && lensInputAllowed()) {
-      guideTogglePress = true;
-      return;
-    }
     if (guideClickThroughAt(cursor)) {
       setGuidePassthrough(true);
       return;
@@ -3642,7 +3587,6 @@ async function start() {
     // A missed mouse-up from a previous gesture must not eat this click.
     lensDrag = null;
     surfaceDrag = null;
-    guideTogglePress = false;
     overlay.setShapeSuppressed(false);
     // A click outside every Nyxih surface must immediately make the full-screen
     // host click-through, even if no window is currently marked visible. This is
@@ -3721,11 +3665,6 @@ async function start() {
     // The renderer normally sends this too, but a drag can end over the game
     // after the shaped host moved; restore the surface-only shape regardless.
     if (event.button === 0 || event.button === 1) overlay.endDomDrag();
-    if (guideTogglePress) {
-      guideTogglePress = false;
-      if ((event.button === 0 || event.button === 1) && overlayHostEnabled) toggleMiniGuide();
-      return;
-    }
     if (!lensDrag) return;
     if (event.button !== 0 && event.button !== 1) return;
     lensDrag.lastCursor = hookPointer(event);
@@ -3818,12 +3757,7 @@ async function start() {
       }
       return result && typeof result === 'object' ? { ...result, state: mini.state() } : result;
     },
-    openMini: () => {
-      showCompanion();
-      if (companionWindow && !companionWindow.isDestroyed()) {
-        companionWindow.webContents.send('nyxih:mini:open');
-      }
-    },
+    openMini: () => openStopwatchView(),
     tradeSearchMeta: async () => {
       const game = settingsStore.get().gameProfile || 'poe2';
       const meta = await searchService.loadMeta(game);
@@ -4097,14 +4031,10 @@ async function start() {
   servicesLogBridge.start();
   ensureLensPlacementMigration();
   ensureIconWindow();
-  ensureGuideToggleWindow();
   // Start the metadata/league warm-up soon after the first paint so a price
   // check or Trade Search opened shortly after launch does not wait for it.
   schedulePriceWarmup(600);
-  if (gameRunning) {
-    placeGuideToggle();
-    if (iconWindow.isVisible()) showGuideToggle();
-  }
+  if (gameRunning && iconWindow && iconWindow.isVisible()) resolveLensGuideOverlap();
 
   if (!SMOKE) {
     stopGameWatch = startGameWatch((status) => {
@@ -4133,11 +4063,6 @@ async function start() {
       // with its own X or the trade-search hotkey.
       if (status.focused) externalFocusHold = 0;
       if (status.focused && !overlay.debugState().hostVisible) overlay.showHost();
-      if (status.focused) {
-        if (guideToggleWindow && !guideToggleWindow.isDestroyed()) {
-          if (iconWindow && iconWindow.isVisible()) showGuideToggle();
-        }
-      }
       // Another app owns the foreground: immediately stop the fullscreen host
       // from intercepting desktop/taskbar clicks. Text editing is the one time
       // Nyxih intentionally needs focus.
@@ -4289,10 +4214,29 @@ async function runSmoke() {
       return false;
     }
   };
+  // Timers/guide state are user data too: the hotkey checks create a temporary
+  // timer and toggle the Helper, then this snapshot is put back verbatim (so an
+  // existing running/paused timer is not lost or paused by a smoke run).
+  const miniBackup = mini.snapshot();
+  let smokeMiniRestored = false;
+  const restoreSmokeMini = () => {
+    if (smokeMiniRestored) return true;
+    try {
+      mini.restore(miniBackup);
+      smokeMiniRestored = true;
+      return true;
+    } catch {
+      return false;
+    }
+  };
   let priceListings = false;
   let homeReady = false;
   let companionLayoutOk = false;
   let guideToggleWorks = false;
+  let guideHotkeyOk = false;
+  let timerHotkeyOk = false;
+  let timerOpenHotkeyOk = false;
+  let hotkeyRegistrationOk = false;
   let helperPageOk = false;
   let stopwatchPageOk = false;
   let tasksShown = false;
@@ -4435,6 +4379,117 @@ async function runSmoke() {
     await click(companionWindow, '#stopwatch-back');
     await wait(150);
 
+    // New hotkeys replace the removed i button:
+    //  - toggleGuide controls the Helper (same as the Companion switch);
+    //  - timerInstant creates+starts a timer in the default category and shows
+    //    the panel;
+    //  - timerOpen opens Stopwatch with existing/paused timers.
+    // Re-assert registration after the Companion navigation so a transient
+    // startup conflict gets the normal retry treatment before checking.
+    registerHotkeys();
+    await wait(220);
+    hotkeyRegistrationOk = ['toggleGuide', 'timerInstant', 'timerOpen'].every((action) => {
+      const accelerator = settingsStore.get().hotkeys?.[action];
+      return Boolean(accelerator) && globalShortcut.isRegistered(accelerator);
+    });
+    if (!hotkeyRegistrationOk) {
+      console.log(
+        'SMOKE_HOTKEY_REG ' +
+          JSON.stringify(
+            {
+              hotkeys: settingsStore.get().hotkeys,
+              failures: hotkeyFailures,
+              states: Object.fromEntries(
+                ['toggleGuide', 'timerInstant', 'timerOpen'].map((action) => [
+                  action,
+                  globalShortcut.isRegistered(settingsStore.get().hotkeys?.[action] || '')
+                ])
+              )
+            },
+            null,
+            2
+          )
+      );
+    }
+    const guideBefore = mini.state().guideOn;
+    runHotkeyAction('toggleGuide');
+    await wait(320);
+    const guideAfter = mini.state().guideOn;
+    const guideSwitchUi = await companionWindow.webContents.executeJavaScript(
+      "Boolean(document.querySelector('#view-mini #mini-guide-toggle')?.checked)"
+    );
+    guideHotkeyOk = guideAfter === !guideBefore && guideSwitchUi === guideAfter;
+    runHotkeyAction('toggleGuide');
+    await wait(250);
+    guideHotkeyOk = Boolean(guideHotkeyOk && mini.state().guideOn === guideBefore);
+
+    const timersBefore = mini.state().timers.length;
+    const presetBefore = mini.state().activePresetId;
+    runHotkeyAction('timerInstant');
+    await wait(750);
+    const instantState = mini.state();
+    const instantTimer = instantState.timers.find((timer) => timer.id === instantState.panelTimerId);
+    const timerPanelShown = Boolean(
+      timerWindow && !timerWindow.isDestroyed() && timerWindow.isVisible()
+    );
+    const instantPanel = timerPanelShown
+      ? await timerWindow.webContents.executeJavaScript(`(() => ({
+          status: document.getElementById('timer-status')?.textContent || '',
+          run: document.getElementById('timer-run')?.textContent || '',
+          preset: document.getElementById('timer-preset')?.textContent || ''
+        }))()`)
+      : null;
+    timerHotkeyOk = Boolean(
+      instantTimer &&
+        instantState.timers.length === timersBefore + 1 &&
+        instantTimer.status === 'running' &&
+        instantTimer.showInPanel === true &&
+        instantTimer.presetId === presetBefore &&
+        timerPanelShown &&
+        instantPanel &&
+        instantPanel.status === 'Running' &&
+        instantPanel.run === instantTimer.name &&
+        instantPanel.preset === instantTimer.presetName
+    );
+    if (timerPanelShown) await capture(timerWindow, 'timer-instant');
+    if (instantTimer) {
+      mini.command({ action: 'pause', id: instantTimer.id });
+      await wait(300);
+    }
+    runHotkeyAction('timerOpen');
+    await wait(750);
+    const openTimersState = await companionWindow.webContents.executeJavaScript(`(() => ({
+      visible: true,
+      stopwatch: !!document.querySelector('#view-stopwatch #mini-create'),
+      back: !!document.querySelector('#view-stopwatch #stopwatch-back'),
+      cards: [...document.querySelectorAll('#view-stopwatch .mini-timer-card')].map((card) => card.innerText),
+      instantButton: !!document.querySelector('#view-stopwatch #mini-instant')
+    }))()`);
+    const companionShown = Boolean(
+      companionWindow && !companionWindow.isDestroyed() && companionWindow.isVisible()
+    );
+    timerOpenHotkeyOk = Boolean(
+      companionShown &&
+        openTimersState.stopwatch &&
+        openTimersState.back &&
+        openTimersState.instantButton &&
+        instantTimer &&
+        openTimersState.cards.some(
+          (text) => text.includes(instantTimer.name) && text.includes('Paused')
+        )
+    );
+    if (openTimersState.stopwatch) await capture(companionWindow, 'timers-open');
+    if (!timerHotkeyOk || !timerOpenHotkeyOk) {
+      console.log(
+        'SMOKE_TIMER_HOTKEYS ' +
+          JSON.stringify({ instantTimer, instantPanel, timerPanelShown, openTimersState, companionShown }, null, 2)
+      );
+    }
+    // Put the user's real timers/guide state back before the remaining checks.
+    restoreSmokeMini();
+    await click(companionWindow, '#stopwatch-back');
+    await wait(300);
+
     // Manual tick path: IPC toggle must round-trip and persist, then be undone.
     taskToggleWorks = await companionWindow.webContents.executeJavaScript(`(async () => {
       const before = await window.nyxih.campaignState();
@@ -4462,10 +4517,7 @@ async function runSmoke() {
       await wait(400);
       const movedGuide = tasksWindow.getBounds();
       const movedIcon = iconWindow.getBounds();
-      guideLensOverlapResolved =
-        !rectsOverlap(movedIcon, movedGuide, 0) &&
-        !(guideToggleWindow && !guideToggleWindow.isDestroyed() &&
-          rectsOverlap(guideToggleWindow.getBounds(), movedGuide, 0));
+      guideLensOverlapResolved = !rectsOverlap(movedIcon, movedGuide, 0);
       tasksWindow.setBounds(guide);
       await wait(250);
     }
@@ -6587,10 +6639,12 @@ async function runSmoke() {
     await wait(250);
     sendLivePopupState();
 
+    const miniRestoredOk = restoreSmokeMini();
     const profileRestoredOk = restoreSmokeProfile();
     const report = {
       shots,
       profileRestoredOk,
+      miniRestoredOk,
       priceListings,
       lensVisibleWithPanel,
       panelHiddenByButton,
@@ -6601,6 +6655,10 @@ async function runSmoke() {
       homeReady,
       companionLayoutOk,
       guideToggleWorks,
+      guideHotkeyOk,
+      timerHotkeyOk,
+      timerOpenHotkeyOk,
+      hotkeyRegistrationOk,
       helperPageOk,
       stopwatchPageOk,
       tasksShown,
@@ -6680,6 +6738,7 @@ async function runSmoke() {
     }
     if (rendererErrors.length) throw new Error(`renderer reported ${rendererErrors.length} error(s)`);
     if (!profileRestoredOk) throw new Error('smoke did not restore the original game profile');
+    if (!miniRestoredOk) throw new Error('smoke did not restore the user timer/guide state');
     if (!lensVisibleWithPanel) throw new Error('lens disappeared when the panel opened');
     if (!panelStaysInactive) throw new Error('opening the panel stole focus from the game');
     if (!panelHiddenByButton) throw new Error('hide button did not hide the panel');
@@ -6688,6 +6747,10 @@ async function runSmoke() {
     if (!homeReady) throw new Error('companion home did not render');
     if (!companionLayoutOk) throw new Error('Companion layout is missing the merged rail/guide bar');
     if (!guideToggleWorks) throw new Error('Companion campaign guide did not expand');
+    if (!guideHotkeyOk) throw new Error('Helper/guide hotkey did not toggle the Helper and Companion switch');
+    if (!timerHotkeyOk) throw new Error('instant timer hotkey did not create/start the timer in the default category and show the panel');
+    if (!timerOpenHotkeyOk) throw new Error('open-timers hotkey did not open Stopwatch with the paused in-progress timer');
+    if (!hotkeyRegistrationOk) throw new Error('new guide/timer hotkeys were not registered');
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
@@ -6755,6 +6818,11 @@ async function runSmoke() {
   } catch (error) {
     try {
       restoreSmokeProfile();
+    } catch {
+      /* restore is best effort on failure */
+    }
+    try {
+      restoreSmokeMini();
     } catch {
       /* restore is best effort on failure */
     }

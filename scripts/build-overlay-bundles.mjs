@@ -5,7 +5,6 @@ import * as esbuild from 'esbuild';
 const root = path.resolve('src/renderer');
 const surfaces = [
   ['icon', 'icon.html'],
-  ['guide-toggle', 'guide-toggle.html'],
   ['regex', 'regex-palette.html'],
   ['tasks', 'tasks.html'],
   ['timer', 'timer.html'],

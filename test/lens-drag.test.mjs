@@ -24,7 +24,8 @@ test('the global mouse hook keeps ownership of a lens drag once it starts', () =
 
 test('overlap resolution never yanks the lens away while it is being dragged', () => {
   assert.match(main, /function resolveLensGuideOverlapInner\(\{ allowMoveLens = true \} = \{\}\)/);
-  assert.match(main, /if \(!allowMoveLens\) \{\s*placeGuideToggle\(\);\s*return;\s*\}/);
+  assert.match(main, /if \(!allowMoveLens\) return;/);
+  assert.doesNotMatch(main, /placeGuideToggle|guideToggleWindow/);
   assert.match(main, /const dragging = Boolean\(lensDrag \|\| iconDomDrag \|\| surfaceDrag\);/);
   assert.match(main, /resolveLensGuideOverlap\(\{ allowMoveLens: !dragging \}\);/);
   // Settle on release through every drag path (hook, cursor fallback, DOM).

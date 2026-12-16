@@ -62,7 +62,21 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.106.2
+## Status: 0.107.0
+
+- **Cleaner lens + Helper / timer hotkeys (0.107.0).**
+  - The small round **i** button under the lens is gone — it cluttered the lens
+    and duplicated the Companion switch. Toggle Helper from Companion or the
+    new **Toggle Helper / area guide** hotkey (`Ctrl+Shift+G` default).
+  - **Start instant timer** (`Alt+T` default) creates and starts a timer in the
+    current/default category and opens the overlay Stopwatch panel at once; the
+    Stopwatch page also has an **Instant** button.
+  - **Open in-progress timers** (`Ctrl+Shift+T` default) opens Companion →
+    Stopwatch with all existing timers, including paused ones.
+  - The startup check now snapshots/restores the user's timer/guide state so
+    running or paused timers survive verification untouched.
+  - 0.106.3 also fixed the expanded-preview **CORRUPTED** label to in-game red
+    instead of blue.
 
 - **Corrupted unique rolls (0.106.2).**
   - PoE2 Vaal corruption can reroll unique values above/below normal ranges,
@@ -526,7 +540,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
 

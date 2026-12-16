@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.107.0 - 2026-12-16 - Cleaner lens + Helper/timer hotkeys
+
+### Report
+
+- The little round **i** button under the lens looked ugly and broke the lens's
+  overall effect. Helper can be switched from the Companion menu anyway, and a
+  hotkey would be enough.
+- Wanted a hotkey for a **new default-category instant timer** in the panel,
+  and a hotkey to open **existing in-progress timers that are currently paused**.
+
+### Changes
+
+- **Removed the i guide toggle window** (`guide-toggle.html`,
+  `guide-toggle.js`, `createGuideToggleWindow`, placement/hover/mouse-hook code,
+  overlay-host surface, smoke overlap branch). The lens is a clean single
+  control again.
+- **Helper hotkey:** `toggleGuide` (default `Ctrl+Shift+G`) toggles the same
+  `mini.guideOn` state as the Companion **Nyxih Helper** switch; Helper and
+  Stopwatch remain independent.
+- **Instant timer hotkey:** `timerInstant` (default `Alt+T`) creates and starts
+  a timer in the current/default category, makes it the panel timer and opens
+  the overlay Stopwatch panel. `MiniStore.instantTimer()` does create+play+show
+  in one atomic state change; the Stopwatch page also has an **Instant** button.
+- **Open timers hotkey:** `timerOpen` (default `Ctrl+Shift+T`) opens Companion
+  directly on the Stopwatch page, listing every existing timer including paused
+  ones (with Play / Stop / Show in panel).
+- **Shared hotkey action map:** `HOTKEY_ACTIONS` + `runHotkeyAction` are used by
+  both `registerHotkeys()` and startup smoke, so smoke exercises the real
+  handlers. New labels appear in Settings and conflict messages; defaults are
+  materialised for existing profiles through the normal settings merge.
+- **Smoke protects user timers:** snapshots `mini.json` state at start and
+  restores it verbatim (including running/paused timers, panel choice and
+  Helper state). New flags: `guideHotkeyOk`, `timerHotkeyOk`,
+  `timerOpenHotkeyOk`, `hotkeyRegistrationOk`, `miniRestoredOk`. Removed the i
+  toggle from the overlap check.
+- 0.106.3 corrected the expanded-preview **CORRUPTED** label to in-game red
+  (`#d20000`); this release includes it.
+
+### Verification
+
+- 368/368 automated checks; 117 overlay audit checks.
+- New/updated tests: `hotkeys-timers.test.mjs`, `stopwatch.test.mjs`
+  (instant-timer, snapshot/restore), `guide-timer.test.mjs` (i button gone),
+  `lens-drag.test.mjs`.
+- Dev startup smoke `SMOKE_OK`: `guideHotkeyOk`, `timerHotkeyOk`,
+  `timerOpenHotkeyOk`, `hotkeyRegistrationOk`, `miniRestoredOk`,
+  `profileRestoredOk` and `priceCorruptedOk` all true; no renderer errors; i
+  button absent; post-smoke profile `poe2` + auto `true`. Installed 0.107.0
+  update/smoke verification recorded below after the release build.
+
 ## 0.106.3 - 2026-12-16 - Corrupted preview label is red
 
 ### Report

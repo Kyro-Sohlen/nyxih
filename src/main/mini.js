@@ -350,6 +350,45 @@ class MiniStore extends EventEmitter {
     return { ok: true, state, timerId: timer.id };
   }
 
+  /**
+   * One-press "instant timer": create a new timer in the current/default
+   * category, start it immediately, and make it the panel timer.
+   */
+  instantTimer({ name, presetId } = {}) {
+    const preset =
+      this.data.presets.find((entry) => entry.id === presetId) || this.currentPreset();
+    const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timer = {
+      id: uid('timer'),
+      name: (String(name || '').trim() || `${preset ? preset.name : 'Timer'} ${stamp}`).slice(0, 120),
+      presetId: preset ? preset.id : null,
+      presetName: preset ? preset.name : '',
+      accumulatedMs: 0,
+      startedAt: now(),
+      status: 'running',
+      showInPanel: true,
+      createdAt: isoNow()
+    };
+    for (const entry of this.data.timers) entry.showInPanel = false;
+    this.data.timers.unshift(timer);
+    this.data.panelTimerId = timer.id;
+    if (preset) this.data.activePresetId = preset.id;
+    this.lastTickKey = '';
+    return { ok: true, state: this.changed(), timerId: timer.id };
+  }
+
+  /** Exact in-memory snapshot for the startup smoke check (restored verbatim). */
+  snapshot() {
+    return JSON.parse(JSON.stringify(this.data));
+  }
+
+  restore(snapshot) {
+    if (!snapshot || typeof snapshot !== 'object') return this.state();
+    this.data = JSON.parse(JSON.stringify(snapshot));
+    this.lastTickKey = '';
+    return this.changed();
+  }
+
   playTimer(id) {
     const timer = this.targetTimer(id);
     if (!timer) return { ok: false, reason: 'missing', state: this.state() };
@@ -499,6 +538,8 @@ class MiniStore extends EventEmitter {
         return { ok: true, state: this.setTasksClickThrough(payload.value) };
       case 'create-timer':
         return this.createTimer(payload);
+      case 'instant-timer':
+        return this.instantTimer(payload);
       case 'play':
       case 'start':
       case 'resume':
