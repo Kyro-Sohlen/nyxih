@@ -123,7 +123,12 @@ function modRowsHtml(listing) {
 function listingHtml(listing, openSet, game = 'poe1') {
   const isOpen = openSet.has(listing.id);
   const gggDetail = Boolean(
-    listing.preview && Array.isArray(listing.displayMods) && listing.displayMods.length
+    listing.preview &&
+      ((Array.isArray(listing.displayMods) && listing.displayMods.length) ||
+        (Array.isArray(listing.preview.properties) && listing.preview.properties.length) ||
+        (Array.isArray(listing.preview.tags) && listing.preview.tags.length) ||
+        listing.preview.description ||
+        (Array.isArray(listing.preview.requirements) && listing.preview.requirements.length))
   );
   const corruptedChip = listing.corrupted ? `<span class="chip chip-warn">corrupted</span>` : '';
   const age = listedAgo(listing.indexed);
@@ -449,11 +454,19 @@ function gggModRowsHtml(mods) {
  */
 function gggListingDetailHtml(listing) {
   const rarity = gggRarity(listing.rarity);
+  const preview = listing.preview || {};
+  const isGem =
+    Boolean(preview.gem) ||
+    listing.rarity === 'gem' ||
+    /gem/i.test(String(listing.itemClass || ''));
+  const gemSockets = Array.isArray(preview.gemSockets) ? preview.gemSockets : [];
+  const tags = Array.isArray(preview.tags) ? preview.tags : [];
+  const description = String(preview.description || '');
   const fullName = String(listing.name || '').trim();
   const typeLine = String(listing.typeLine || listing.baseType || '').trim();
   const title = fullName && fullName !== typeLine ? fullName : typeLine || fullName || 'Unknown item';
   const subtitle = typeLine && typeLine !== title ? typeLine : '';
-  const propertyRows = (listing.preview?.properties || [])
+  const propertyRows = (preview.properties || [])
     .map((property) => {
       const values = (property.values || [])
         .map(
@@ -464,7 +477,7 @@ function gggListingDetailHtml(listing) {
       return `<div class="ggg-prop"><span class="ggg-prop-label">${esc(property.name)}:</span>${values}</div>`;
     })
     .join('');
-  const requirementText = (listing.preview?.requirements || [])
+  const requirementText = (preview.requirements || [])
     .map((requirement) =>
       /^Level$/i.test(requirement.name)
         ? `Level: ${requirement.values.join(', ')}`
@@ -472,8 +485,24 @@ function gggListingDetailHtml(listing) {
     )
     .join(', ');
   const metaLines = [];
-  if (Number.isFinite(Number(listing.ilvl))) metaLines.push(`Item Level: <strong>${esc(listing.ilvl)}</strong>`);
+  if (!(isGem && !(Number(listing.ilvl) > 0)) && Number.isFinite(Number(listing.ilvl))) {
+    metaLines.push(`Item Level: <strong>${esc(listing.ilvl)}</strong>`);
+  }
   if (requirementText) metaLines.push(`Requires: <strong>${esc(requirementText)}</strong>`);
+  const socketsHtml = gemSockets.length
+    ? `<div class="ggg-gem-sockets" aria-label="Gem sockets">${gemSockets
+        .map(
+          (socket) =>
+            `<span class="ggg-gem-socket" title="Gem socket${socket && socket !== 'W' ? ` (${esc(socket)})` : ''}"></span>`
+        )
+        .join('')}</div>`
+    : '';
+  const tagsHtml = tags.length
+    ? `<div class="ggg-tags">${tags.map((tag) => `<span class="ggg-tag">${esc(tag)}</span>`).join('')}</div>`
+    : '';
+  const descriptionHtml = description
+    ? `<div class="ggg-description">${esc(description)}</div>`
+    : '';
   const mods = gggModRowsHtml(listing.displayMods || []);
   const priceAmount = Number.isFinite(Number(listing.price?.amount))
     ? Number(listing.price.amount)
@@ -500,9 +529,12 @@ function gggListingDetailHtml(listing) {
       ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
       ${listing.corrupted ? '<div class="ggg-corrupt">Corrupted</div>' : ''}
     </div>
+    ${socketsHtml}
+    ${tagsHtml}
     ${propertyRows ? `<div class="ggg-props">${propertyRows}</div>` : ''}
     ${metaLines.length ? `<div class="ggg-divider ggg-divider-props"></div><div class="ggg-meta">${metaLines.map((line) => `<div class="ggg-meta-line">${line}</div>`).join('')}</div>` : ''}
     ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
+    ${descriptionHtml}
     ${buyout}
     ${stats ? `<div class="ggg-stats">${stats}</div>` : ''}
   </div>`;

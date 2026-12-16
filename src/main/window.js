@@ -891,6 +891,60 @@ function createServicesWindow({ preloadPath, settings = {}, onBoundsChange = nul
   return win;
 }
 
+/* ---------------- incoming request popup ---------------- */
+
+const INCOMING_REQUEST = { width: 468, height: 188, bottomGap: 18 };
+
+/**
+ * Small standalone "New request" notification, bottom-centre of the primary
+ * screen. It is game-owned (above the game, below normal apps) and independent
+ * of the Services window, so the seller can Invite or Decline while the big
+ * window is closed. The main process positions it on every show.
+ */
+function createIncomingRequestWindow({ preloadPath }) {
+  const area = screen.getPrimaryDisplay().workArea;
+  const position = placeWindow({
+    width: INCOMING_REQUEST.width,
+    height: INCOMING_REQUEST.height,
+    area,
+    // Bottom-centre of the display work area; offsets are relative, placeWindow
+    // adds the work-area origin (including negative-x secondary displays).
+    fallback: (workArea) => ({
+      x: Math.round((workArea.width - INCOMING_REQUEST.width) / 2),
+      y: workArea.height - INCOMING_REQUEST.height - INCOMING_REQUEST.bottomGap
+    })
+  });
+  const win = nativeWindow({
+    ...position,
+    width: INCOMING_REQUEST.width,
+    height: INCOMING_REQUEST.height,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    roundedCorners: false,
+    hasShadow: false,
+    resizable: false,
+    movable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: true,
+    alwaysOnTop: false,
+    // Clickable buttons, but showInactive() means opening it does not steal
+    // focus from the game until the seller intentionally clicks it.
+    focusable: true,
+    show: false,
+    title: 'Nyxih — New request',
+    webPreferences: webPreferences(preloadPath)
+  });
+  disableWindowAnimations(win.getNativeWindowHandle());
+  win.setAlwaysOnTop(false);
+  win.loadFile(path.join(__dirname, '..', 'renderer', 'incoming-request.html'));
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
+  return win;
+}
+
 function createMarketFavoritesWindow({ preloadPath, settings = {}, onBoundsChange = null }) {  const stored = settings.marketFavorites || {};
   const position = placeOnDisplay({
     x: stored.x,
@@ -1034,6 +1088,7 @@ module.exports = {
   createLivePopupWindow,
   createMarketWindow,
   createServicesWindow,
+  createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,
   createCompareWindow,
@@ -1050,5 +1105,6 @@ module.exports = {
   LIVE_POPUP_WIDTH,
   LIVE_POPUP_CHROME_HEIGHT,
   LIVE_POPUP_ROW_HEIGHT,
-  livePopupHeight
+  livePopupHeight,
+  INCOMING_REQUEST
 };

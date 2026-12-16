@@ -98,17 +98,21 @@ const POE1_UNSUPPORTED = new Set([
   'Archnemesis Mods',
   'Atlas Upgrade Items',
   'GiftBox',
+  'Gold',
   'Hidden Items',
   'Incursion Items',
   'Instance Local Items',
   'Labyrinth Items',
   'Labyrinth Trinkets',
+  'Memories',
+  'Metamorph Samples',
   'Microtransactions',
   'Pantheon Souls',
-  'Pieces',
   'Quest Items',
   'RemovedItem',
-  'Sentinels'
+  'Sanctified Relics',
+  'Sentinels',
+  'Vault Keys'
 ]);
 
 const POE1_CURRENCY = new Set([
@@ -117,13 +121,10 @@ const POE1_CURRENCY = new Set([
   'Divination Cards',
   'Map Fragments',
   'Misc Map Items',
-  'Gold',
   'Delve Socketable Currency',
   'Incubators',
   'Cursed Ducat',
-  'Embers of the Allflame',
-  'Metamorph Samples',
-  'Vault Keys'
+  'Embers of the Allflame'
 ]);
 
 const POE2_CURRENCY = new Set([
@@ -170,7 +171,7 @@ test('every matrix item class is accounted for: tradeable classes supported, leg
   assert.deepEqual(unsupportedPoe2.sort(), [...POE2_UNSUPPORTED].sort());
   assert.deepEqual(unsupportedPoe1.sort(), [...POE1_UNSUPPORTED].sort());
   assert.equal(poe2.length - unsupportedPoe2.length, 69, 'PoE2 supported classes');
-  assert.equal(poe1.length - unsupportedPoe1.length, 66, 'PoE1 supported classes');
+  assert.equal(poe1.length - unsupportedPoe1.length, 62, 'PoE1 supported classes');
 });
 
 test('endgame classes map to the verified trade categories (including plural/singular clipboard forms)', () => {
@@ -200,7 +201,8 @@ test('endgame classes map to the verified trade categories (including plural/sin
     ['poe1', 'Expedition Logbooks', 'logbook'],
     ['poe1', 'Breachstones', 'map.breachstone'],
     ['poe1', 'Relics', 'sanctum.relic'],
-    ['poe1', 'Sanctified Relics', 'sanctum.relic'],
+    ['poe1', 'Sanctum Research', 'sanctum.research'],
+    ['poe1', 'Pieces', 'currency.piece'],
     ['poe1', 'Charts', 'chart'],
     ['poe1', 'Enshrouded Items', 'enshrouded'],
     ['poe1', 'Blueprints', 'heistmission.blueprint'],
@@ -214,7 +216,6 @@ test('endgame classes map to the verified trade categories (including plural/sin
     ['poe1', 'Idols', 'idol'],
     ['poe1', 'Corpses', 'corpse'],
     ['poe1', 'Leaguestones', 'leaguestone'],
-    ['poe1', 'Memories', 'memoryline'],
     ['poe1', 'Fishing Rod', 'weapon.rod']
   ];
   for (const [game, itemClass, category] of expected) {
@@ -362,7 +363,7 @@ Item Level: 80`;
   }
 });
 
-test('PoE1 logbooks and blueprints are mapped, base-pinned, and default-tick their searchable mods', async () => {
+test('PoE1 logbooks pin area/faction/Underground identity; blueprints pin level + jobs', async () => {
   const logbook = await priceCheck({
     itemText: read('test/fixtures/poe1-logbook.txt'),
     league: 'Covens',
@@ -375,8 +376,54 @@ test('PoE1 logbooks and blueprints are mapped, base-pinned, and default-tick the
   assert.equal(logbook.exactBase, true);
   assert.deepEqual(logbook.unmatched, []);
   assert.ok(logbook.filters.some((filter) => filter.id.startsWith('explicit.') && filter.enabled));
-  // PoE1 multi-area implicits stay available but unticked by default.
+  // PoE1 multi-area rolled implicits stay available but unticked by default.
   assert.ok(logbook.filters.some((filter) => filter.label === 'implicit' && filter.enabled === false));
+  assert.ok(logbook.filters.some((filter) => filter.id === 'implicit.stat_1160596338' && filter.enabled));
+  assert.ok(
+    logbook.filters.some(
+      (filter) => filter.id === 'pseudo.pseudo_logbook_area_rotting_temple' && filter.enabled
+    )
+  );
+  assert.ok(
+    logbook.filters.some(
+      (filter) => filter.id === 'pseudo.pseudo_logbook_faction_druids' && filter.enabled
+    )
+  );
+  assert.ok(
+    logbook.filters.some(
+      (filter) => filter.id === 'pseudo.pseudo_logbook_area_sarn_slums' && filter.enabled
+    )
+  );
+  assert.ok(
+    logbook.filters.some(
+      (filter) => filter.id === 'pseudo.pseudo_logbook_faction_order' && filter.enabled
+    )
+  );
+  // Plural "Chest Markers" now resolves to GGG's singular stat; it is a rolled
+  // regional implicit, so it stays unticked like the other region rolls.
+  const chestMarker = logbook.filters.find((filter) => filter.id === 'implicit.stat_4160330571');
+  assert.ok(chestMarker);
+  assert.equal(chestMarker.display, 'Area contains 8 additional Chest Marker');
+  assert.equal(chestMarker.enabled, false);
+  assert.equal(logbook.item.areaLevel, 69);
+  const logbookQuery = buildQuery(
+    logbook.item,
+    logbook.filters
+      .filter((filter) => filter.enabled)
+      .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })),
+    { game: 'poe1', category: logbook.category, exactBase: logbook.exactBase }
+  );
+  assert.match(logbookQuery.query.type, /Expedition Logbook/);
+  assert.equal(logbookQuery.query.filters.map_filters.filters.area_level.min, 69);
+  assert.equal(logbookQuery.query.filters.map_filters.filters.area_level.max, 69);
+  const logbookIds = logbookQuery.query.stats[0].filters.map((filter) => filter.id);
+  assert.ok(logbookIds.includes('pseudo.pseudo_logbook_area_rotting_temple'));
+  assert.ok(logbookIds.includes('pseudo.pseudo_logbook_area_sarn_slums'));
+  assert.ok(logbookIds.includes('pseudo.pseudo_logbook_area_scrublands'));
+  assert.ok(logbookIds.includes('pseudo.pseudo_logbook_faction_druids'));
+  assert.ok(logbookIds.includes('pseudo.pseudo_logbook_faction_order'));
+  assert.ok(logbookIds.includes('implicit.stat_1160596338'));
+  assert.ok(logbookIds.includes('explicit.stat_3183973644'));
 
   const blueprint = await priceCheck({
     itemText: read('test/fixtures/blueprint-tunnels.txt'),
@@ -390,6 +437,170 @@ test('PoE1 logbooks and blueprints are mapped, base-pinned, and default-tick the
   assert.equal(blueprint.exactBase, true);
   assert.deepEqual(blueprint.unmatched, []);
   assert.ok(blueprint.filters.some((filter) => /^heist_/.test(filter.id) && filter.enabled));
+  assert.ok(blueprint.filters.some((filter) => filter.id === 'heist_demolition' && filter.enabled));
+  assert.equal(blueprint.item.areaLevel, 83);
+  const blueprintQuery = buildQuery(
+    blueprint.item,
+    blueprint.filters
+      .filter((filter) => filter.enabled)
+      .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })),
+    { game: 'poe1', category: blueprint.category, exactBase: blueprint.exactBase }
+  );
+  assert.equal(blueprintQuery.query.type, 'Blueprint: Tunnels');
+  assert.equal(blueprintQuery.query.filters.map_filters.filters.area_level.min, 83);
+  assert.ok(blueprintQuery.query.filters.heist_filters.filters.heist_demolition);
+  assert.ok(blueprintQuery.query.filters.heist_filters.filters.heist_wings);
+});
+
+test('PoE1 rolled implicits tick by default; fixed base implicits stay optional', async () => {
+  const tincture = `Item Class: Tinctures
+Rarity: Normal
+Prismatic Tincture
+--------
+Item Level: 80
+--------
+85% increased Elemental Damage with Melee Weapons`;
+  const tinctureResult = await preview(tincture, 'poe1');
+  assert.equal(tinctureResult.ok, true);
+  assert.equal(tinctureResult.category, 'tincture');
+  assert.equal(tinctureResult.exactBase, true);
+  const tinctureImplicit = tinctureResult.filters.find((filter) => filter.id === 'implicit.stat_503138266');
+  assert.ok(tinctureImplicit);
+  assert.equal(tinctureImplicit.enabled, true);
+  assert.equal(tinctureImplicit.min, 76);
+
+  const heistGear = `Item Class: Heist Gear
+Rarity: Normal
+Rough Sharpening Stone
+--------
+Item Level: 80
+--------
+13% increased Melee Damage`;
+  const heist = await preview(heistGear, 'poe1');
+  assert.equal(heist.ok, true);
+  assert.equal(heist.category, 'heistequipment.heistweapon');
+  const heistImplicit = heist.filters.find((filter) => filter.id === 'implicit.stat_1002362373');
+  assert.ok(heistImplicit);
+  assert.equal(heistImplicit.enabled, true);
+
+  const graft = `Item Class: Graft
+Rarity: Normal
+Aegis Tulgraft
+--------
+Item Level: 80
+--------
++5% to all Elemental Resistances`;
+  const graftResult = await preview(graft, 'poe1');
+  assert.equal(graftResult.ok, true);
+  assert.equal(graftResult.category, 'graft');
+  assert.ok(graftResult.filters.some((filter) => filter.enabled));
+
+  // Fixed base implicits (Idols/Charts) are not rolled; base pin covers them.
+  const idol = `Item Class: Idols
+Rarity: Normal
+Minor Idol
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+2% increased Maps found in your Maps`;
+  const idolResult = await preview(idol, 'poe1');
+  assert.equal(idolResult.ok, true);
+  assert.equal(idolResult.category, 'idol');
+  assert.equal(idolResult.exactBase, true);
+  const idolImplicit = idolResult.filters.find((filter) => filter.id === 'implicit.stat_2777224821');
+  assert.ok(idolImplicit);
+  assert.equal(idolImplicit.enabled, false);
+});
+
+test('PoE1 Relic random implicits default-tick and Sanctum Research pins the base', async () => {
+  const relic = `Item Class: Relics
+Rarity: Magic
+Urn Relic
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+10% increased maximum Life`;
+  const relicResult = await preview(relic, 'poe1');
+  assert.equal(relicResult.ok, true);
+  assert.equal(relicResult.category, 'sanctum.relic');
+  assert.equal(relicResult.exactBase, true);
+  const relicImplicit = relicResult.filters.find((filter) => filter.id === 'implicit.stat_983749596');
+  assert.ok(relicImplicit);
+  assert.equal(relicImplicit.enabled, true);
+
+  const sanctum = `Item Class: Sanctum Research
+Rarity: Normal
+Forbidden Tome
+--------
+Area Level: 80
+--------
+Item Level: 80`;
+  const sanctumResult = await preview(sanctum, 'poe1');
+  assert.equal(sanctumResult.ok, true);
+  assert.equal(sanctumResult.category, 'sanctum.research');
+  assert.equal(sanctumResult.exactBase, true);
+  const sanctumBody = buildQuery(
+    sanctumResult.item,
+    [],
+    { game: 'poe1', category: sanctumResult.category, exactBase: sanctumResult.exactBase }
+  );
+  assert.equal(sanctumBody.query.type, 'Forbidden Tome');
+  assert.equal(sanctumBody.query.filters.map_filters.filters.area_level.min, 80);
+});
+
+test('PoE1 Contracts send area level + default-ticked job requirements; new charts resolve their trade type', async () => {
+  const contract = `Item Class: Contracts
+Rarity: Rare
+Onslaught Oath
+Contract: Tunnels
+--------
+Area Level: 83
+Requires Lockpicking (Level 4 (unmet))
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Test" (Tier: 1) }
+Monsters' skills Chain 2 additional times`;
+  const contractResult = await preview(contract, 'poe1');
+  assert.equal(contractResult.ok, true);
+  assert.equal(contractResult.category, 'heistmission.contract');
+  assert.equal(contractResult.exactBase, true);
+  assert.equal(contractResult.item.areaLevel, 83);
+  const lockpicking = contractResult.filters.find((filter) => filter.id === 'heist_lockpicking');
+  assert.ok(lockpicking);
+  assert.equal(lockpicking.enabled, true);
+  const contractBody = buildQuery(
+    contractResult.item,
+    contractResult.filters
+      .filter((filter) => filter.enabled)
+      .map((filter) => ({ id: filter.id, min: filter.min, max: filter.max })),
+    { game: 'poe1', category: contractResult.category, exactBase: contractResult.exactBase }
+  );
+  assert.equal(contractBody.query.type, 'Contract: Tunnels');
+  assert.equal(contractBody.query.filters.map_filters.filters.area_level.min, 83);
+  assert.equal(contractBody.query.filters.heist_filters.filters.heist_lockpicking.min, 4);
+
+  const chart = `Item Class: Charts
+Rarity: Normal
+Chart (Abyssal Plain)
+--------
+Area Level: 80
+--------
+Item Level: 80`;
+  const chartResult = await preview(chart, 'poe1');
+  assert.equal(chartResult.ok, true);
+  assert.equal(chartResult.category, 'chart');
+  assert.equal(chartResult.exactBase, true);
+  assert.equal(chartResult.item.tradeBase, 'AbyssalPlain');
+  const chartBody = buildQuery(
+    chartResult.item,
+    [],
+    { game: 'poe1', category: chartResult.category, exactBase: chartResult.exactBase }
+  );
+  assert.equal(chartBody.query.type, 'AbyssalPlain');
+  assert.equal(chartBody.query.filters.map_filters.filters.area_level.min, 80);
 });
 
 test('unknown item classes fail clearly instead of falling back to an unrelated search', async () => {
@@ -408,7 +619,7 @@ Item Level: 10
   assert.ok(result.filters.length >= 1, 'parsed filters are preserved for the card');
 });
 
-test('currency/bulk classes include PoE2 Vault Keys, Idols, Omens, Runes and Augments', () => {
+test('currency/bulk routing covers PoE2 Vault Keys/Idols/Omens/Runes/Augments and PoE1 class-based currencies', () => {
   for (const itemClass of ['Vault Keys', 'Idols', 'Omen', 'Runes', 'Augment', 'Soul Cores', 'Map Fragments', 'Misc Map Items']) {
     assert.equal(
       shouldPriceAsCurrency({ itemClass, rarity: 'normal' }, 'poe2'),
@@ -418,6 +629,20 @@ test('currency/bulk classes include PoE2 Vault Keys, Idols, Omens, Runes and Aug
   }
   assert.equal(shouldPriceAsCurrency({ itemClass: 'Tablet', rarity: 'normal' }, 'poe2'), false);
   assert.equal(shouldPriceAsCurrency({ itemClass: 'Expedition Logbook', rarity: 'normal' }, 'poe2'), false);
+  // PoE1 currency classes can print Rarity: Normal; route them by class.
+  for (const itemClass of ['Cursed Ducat', 'Embers of the Allflame', 'Delve Socketable Currency', 'Incubators']) {
+    assert.equal(
+      shouldPriceAsCurrency({ itemClass, rarity: 'normal' }, 'poe1'),
+      true,
+      itemClass
+    );
+  }
+  // Legacy/untradeable classes must NOT claim a currency route or category.
+  for (const itemClass of ['Gold', 'Metamorph Samples', 'Vault Keys', 'Sanctified Relics', 'Memories']) {
+    assert.equal(shouldPriceAsCurrency({ itemClass, rarity: 'normal' }, 'poe1'), false, itemClass);
+    assert.equal(categoryFor(itemClass, null, 'poe1'), null, itemClass);
+    assert.equal(isEndgameClass(itemClass, 'poe1'), false, itemClass);
+  }
 });
 
 test('Delirium Tablet fixture: pinned base + uses filter produced 5,056 listings', () => {

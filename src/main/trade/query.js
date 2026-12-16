@@ -143,6 +143,10 @@ function buildQuery(
   const isWaystone =
     /^waystones?$/i.test(item.itemClass || '') ||
     /^waystone\s*\(tier\s+\d+\)/i.test(String(tradeBase || ''));
+  const isLogbook = /^(?:expedition\s+)?logbooks?$/i.test(item.itemClass || '');
+  const isHeistMission = /^(?:blueprints?|contracts?)$/i.test(item.itemClass || '');
+  const isChart = /^charts?$/i.test(item.itemClass || '');
+  const isSanctumResearch = /^sanctum research$/i.test(item.itemClass || '');
 
   if (item.rarity === 'unique') {
     // The unique name is fixed and the official trade site matches it even on
@@ -189,9 +193,15 @@ function buildQuery(
 
   // Maps are their tier and their rolls. The printed "Map (Tier N)" line is not a trade
   // type; tier and bonuses live under map_filters.
-  if (isMap || isWaystone) {
+  if (isMap || isWaystone || isLogbook || isHeistMission || isChart || isSanctumResearch) {
     const mapFilters = {};
     if (Number.isFinite(item.mapTier)) mapFilters.map_tier = { min: item.mapTier, max: item.mapTier };
+    if (
+      (isLogbook || isHeistMission || isChart || isSanctumResearch) &&
+      Number.isFinite(item.areaLevel)
+    ) {
+      mapFilters.area_level = { min: item.areaLevel, max: item.areaLevel };
+    }
     // Waystones are pinned by type ("Waystone (Tier N)") and every explicit
     // mod is ticked; sending their derived Packsize/IIR/Drop Chance/Revives
     // properties as extra map_filters duplicated those mods and made an exact

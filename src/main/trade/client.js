@@ -359,8 +359,68 @@ function blueprintGroups(item) {
       max: null,
       bounds: { roll: level, min: 0, max: 5 },
       heist: true,
-      enabledByDefault: false
+      // Job requirements are part of what the contract/blueprint offers; tick
+      // them by default. Individual rows can still be unticked.
+      enabledByDefault: true
     });
+  }
+  return groups;
+}
+
+/**
+ * PoE1 Expedition Logbooks print several areas, each with an area name,
+ * faction and implicit rolls. The trade site models area/faction identity as
+ * pseudo filters ("Has Logbook Area: …", "Has Logbook Faction: …") and the
+ * extra Underground Area as a presence implicit. Extract those so the search
+ * scopes the right logbook instead of mixing every area with the same rolls.
+ */
+function poe1LogbookGroups(item, stats) {
+  if (
+    !/logbook/i.test(String(item.itemClass || '')) &&
+    !/expedition logbook/i.test(String(item.baseType || ''))
+  ) {
+    return [];
+  }
+  const raw = String(item.rawText || '');
+  const lines = new Set(
+    raw
+      .split(/\r?\n/)
+      .map((line) => line.trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const groups = [];
+  const seen = new Set();
+  for (const statGroup of stats?.groups || []) {
+    for (const entry of statGroup.entries || []) {
+      const id = String(entry.id || '');
+      const text = String(entry.text || '');
+      const isArea = /^pseudo\.pseudo_logbook_area_/i.test(id);
+      const isFaction = /^pseudo\.pseudo_logbook_faction_/i.test(id);
+      if (!isArea && !isFaction) continue;
+      const label = text
+        .replace(/^Has Logbook (?:Area|Faction):\s*/i, '')
+        .trim()
+        .toLowerCase();
+      if (!label || !lines.has(label)) continue;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      groups.push({
+        id,
+        key: id,
+        text,
+        display: text,
+        tier: null,
+        pseudo: true,
+        mercenary: null,
+        linkGroup: null,
+        mods: [{ type: 'implicit', text }],
+        roll: 0,
+        bounds: null,
+        presence: true,
+        heist: false,
+        label: 'pseudo'
+      });
+    }
   }
   return groups;
 }
@@ -3335,6 +3395,18 @@ async function priceCheck({
       if (Number.isFinite(uses) && uses >= 0) item.tabletUses = uses;
     }
   }
+  // Logbooks print "Area contains N additional Chest Markers" (plural) while
+  // GGG's implicit stat is singular ("… additional Chest Marker").
+  if (game === 'poe1' && /logbook/i.test(String(item.itemClass || ''))) {
+    for (const mod of item.mods || []) {
+      if (/additional Chest Markers\b/i.test(mod.text || '')) {
+        mod.text = mod.text.replace(/additional Chest Markers\b/i, 'additional Chest Marker');
+        if (mod.display) {
+          mod.display = mod.display.replace(/additional Chest Markers\b/i, 'additional Chest Marker');
+        }
+      }
+    }
+  }
 
   // Unidentified uniques: the unique name is fixed, and the official trade site
   // accepts it as a name filter even for unidentified listings. The clipboard
@@ -3653,6 +3725,22 @@ async function priceCheck({
       /* item index is optional; base type stays as parsed */
     }
   }
+  // New PoE1 charts print "Chart (Abyssal Plain)" while the trade base is
+  // "AbyssalPlain" (disc: chart). Resolve the display name through GGG's item
+  // list so the exact-base query uses the real type.
+  if (game === 'poe1' && /^charts?$/i.test(item.itemClass || '')) {
+    try {
+      const items = await loadItems({ cacheDir, game });
+      onProgress('items-ready');
+      const wanted = String(item.baseType || item.typeLine || '').trim();
+      const mapped =
+        items.displayToType?.get(wanted.toLowerCase()) ||
+        (items.bases.has(wanted) ? wanted : null);
+      if (mapped) item.tradeBase = mapped;
+    } catch {
+      /* item index is optional; base type stays as parsed */
+    }
+  }
 
   // A Mercenary Warrant has no affixes at all: its skills and support gems are the
   // only meaningful lines, so skip the affix pipeline entirely for it.
@@ -3892,6 +3980,8 @@ async function priceCheck({
   });
   const heistGroups = blueprintGroups(item);
   grouped.push(...heistGroups);
+  const logbookGroups = game === 'poe1' ? poe1LogbookGroups(item, stats) : [];
+  grouped.push(...logbookGroups);
   // Match the in-game reading order: implicit, prefixes, suffixes, crafted.
   // Unique modifiers have no affix side, so they stay in their original order.
   const groupRank = (group) => {
@@ -3940,16 +4030,38 @@ async function priceCheck({
     );
   };
   // PoE2 endgame implicits (relic rolls, logbook level lines, ultimatum/trial
-  // lines, breachstone level) are part of the searchable item. PoE1 logbooks
-  // print several areas' implicits on one item; ticking all of those would
-  // over-constrain the query, so PoE1 keeps implicit rows available but uses
-  // base pin + explicit defaults.
+  // lines, breachstone level) and PoE1 rolled implicits (relic rolls, heist
+  // equipment, grafts, tinctures) are part of the searchable item. PoE1
+  // logbooks print several areas' implicits on one item, so those stay
+  // available but optional; area/faction/Underground defaults are added above.
+  const poe1ImplicitItem =
+    game === 'poe1' &&
+    !isMap &&
+    !/logbook/i.test(String(item.itemClass || '')) &&
+    (endgameItem || /tincture|charm/i.test(String(item.itemClass || '')));
   const randomImplicitIds =
-    game === 'poe2' && endgameItem
+    (game === 'poe2' && endgameItem) || poe1ImplicitItem
       ? grouped
           .filter((group) =>
             (group.mods || []).some(
               (mod) => mod.type === 'implicit' && !isBaseImplicit(mod.text)
+            )
+          )
+          .map((group) => group.id)
+      : [];
+  // A ranged base implicit (e.g. "(70-100)% increased Elemental Damage with
+  // Melee Weapons", Heist equipment, Grafts) is rolled per item even though
+  // the base is pinned; tick it so the search constrains the roll.
+  const baseImplicitSource = effectiveBaseImplicit || baseImplicitLines.join('\n');
+  const baseImplicitRolled =
+    /(?:\d+(?:\.\d+)?)\s*[-\u2013]\s*(?:\d+(?:\.\d+)?)/.test(baseImplicitSource) ||
+    baseImplicitSource.includes('#');
+  const rolledBaseImplicitIds =
+    poe1ImplicitItem && baseImplicitRolled
+      ? grouped
+          .filter((group) =>
+            (group.mods || []).some(
+              (mod) => mod.type === 'implicit' && isBaseImplicit(mod.text)
             )
           )
           .map((group) => group.id)
@@ -4012,6 +4124,20 @@ async function priceCheck({
   }
   if (enabledIds === undefined && randomImplicitIds.length) {
     defaultIds = [...new Set([...defaultIds, ...randomImplicitIds])];
+  }
+  if (enabledIds === undefined && rolledBaseImplicitIds.length) {
+    defaultIds = [...new Set([...defaultIds, ...rolledBaseImplicitIds])];
+  }
+  // Logbook area/faction identity and the extra Underground Area are what the
+  // buyer is shopping for; tick them by default. Rolled regional implicits stay
+  // optional (a logbook prints several areas' rolls at once).
+  if (enabledIds === undefined && logbookGroups.length) {
+    const undergroundIds = grouped
+      .filter((group) => group.id === 'implicit.stat_1160596338')
+      .map((group) => group.id);
+    defaultIds = [
+      ...new Set([...defaultIds, ...logbookGroups.map((group) => group.id), ...undergroundIds])
+    ];
   }
   // Elemental resistance is a default price dimension for every non-unique
   // item (magic rings included), even when the only roll is an implicit.

@@ -51,11 +51,11 @@ export function render() {
       </button>
       <button class="services-menu-card" type="button" data-open-tab="requests">
         <span class="services-menu-card-icon"><svg class="icon"><use href="#i-feed" /></svg></span>
-        <span class="services-menu-card-copy"><strong>Requests</strong><span>Incoming, Accept / Invite, completion and reviews.</span></span>
+        <span class="services-menu-card-copy"><strong>Requests</strong><span>Incoming, Invite / Decline, completion and reviews.</span></span>
       </button>
       <button class="services-menu-card services-menu-card-wide" type="button" data-open-tab="requests" data-open-incoming="1">
         <span class="services-menu-card-icon is-live"><svg class="icon"><use href="#i-spark" /></svg></span>
-        <span class="services-menu-card-copy"><strong>Preview incoming request</strong><span>See the seller popup: Accept, Invite, Decline and Copy.</span></span>
+        <span class="services-menu-card-copy"><strong>Preview incoming request</strong><span>See the minimal New request popup: Invite or Decline.</span></span>
         <span class="services-menu-arrow">›</span>
       </button>
     </div>
@@ -81,6 +81,12 @@ export function render() {
 export function bind(panel) {
   panel.querySelectorAll('[data-open-tab]').forEach((button) => {
     button.addEventListener('click', () => {
+      // The incoming preview is a standalone bottom-centre popup — it must open
+      // even while the big Services window stays closed.
+      if (button.dataset.openIncoming === '1') {
+        window.nyxih.openIncomingRequest?.({ reset: true });
+        return;
+      }
       window.nyxih.openServices?.(openPayload(button));
     });
   });

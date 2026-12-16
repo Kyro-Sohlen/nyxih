@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.105.0 (2026-12-16)
+**Status:** current as of 0.106.0 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -154,6 +154,25 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Standalone New request popup, gem tooltips, PoE1 edge-case pass (0.106.0):**
+  - The Services incoming request is now a **standalone bottom-centre window**
+    (not a modal inside Services) that opens even while the big Services window
+    is closed. It shows only **New request**, the Nyxih divider, one line
+    `@From Astra: Requested to join "<service>" for "<price>"`, and
+    **Invite / Decline**; Invite accepts + queues one `/invite`, Decline queues
+    `/w Buyer Your request for "…" was declined.`. The request desk keeps
+    Accept, Copy, Mark done and party sync. See [SERVICES-UI.md](SERVICES-UI.md).
+  - Trade Search and Price Check listing details now show gem **sockets**,
+    **keyword tags**, Level/Cost/Cooldown/Requires and the cleaned **skill
+    description**, without the bogus `Item Level: 0`. See
+    [GEM-TOOLTIP.md](GEM-TOOLTIP.md).
+  - **PoE1 edge cases:** logbook area/faction/Underground identity + area level
+    + Chest Marker plural fix; Blueprint/Contract area level + default-ticked
+    jobs; rolled Tincture/Heist/Graft/Relic implicits default-tick; Sanctum
+    Research pinned; new chart display names resolve to trade types; currency/
+    legacy ledger corrected. PoE1 **62/80** supported (18 legacy/unverified;
+    Charms missing from local data, one stale chart type). Details:
+    [ENDGAME-ITEM-SUPPORT.md](ENDGAME-ITEM-SUPPORT.md).
 - **Endgame item classes + Tablets (0.105.0):**
   - **PoE2 Tablets** pin their exact base, read `N uses remaining` into an
     editable default-ticked **Uses remaining** filter, and expose unique tablet
@@ -163,15 +182,15 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     Relics/Sanctified Relics, Wombgifts, Coin, Uncut Skill/Spirit/Support Gems,
     Meta Skill Gem, plus PoE1 Breachstones, Logbooks, Relics, Charts, Enshrouded
     Items, Blueprints, Contracts, Heist equipment, Grafts, Idols, Corpses,
-    Leaguestones, Memories and Fishing Rods.
+    Leaguestones, Fishing Rods and Pieces.
   - Every explicit endgame modifier is ticked by default; magic items default-
     tick their valuable mods; PoE2 endgame random implicits default-tick when
     trade indexes them.
   - Unknown/untradeable classes now say so clearly (`unsupported-class`) instead
     of running a category-less fallback search. See
     [ENDGAME-ITEM-SUPPORT.md](ENDGAME-ITEM-SUPPORT.md) for the full class audit
-    (96 PoE2 classes: 69 supported, 27 legacy/untradeable; 80 PoE1 classes: 66
-    supported, 14 legacy/untradeable).
+    (96 PoE2 classes: 69 supported, 27 legacy/untradeable; 80 PoE1 classes: 62
+    supported, 18 legacy/untradeable; PoE1 pass completed in 0.106.0).
 - **Roll source → search family:** normal rolls — natural explicit, crafted,
   fractured, desecrated, essence and sanctified — search the normal explicit
   stat (GGG's explicit family already includes crafted, fractured and
@@ -210,8 +229,9 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   Companion rail or tray. Includes a listing board with presence (Available /
   AFK / Offline), the fixed category tree (Carries: Boss, Trial, Leveling, Map,
   Challenges, Other; Crafting services; Bulk exchange), structured post form
-  with live card preview, request desk (incoming popup with separate Accept /
-  Invite / Decline / Copy, outgoing confirmation and review prompt), My
+  with live card preview, request desk (minimal New request popup with
+  Invite / Decline; detailed Accept / Copy / Mark done controls and outgoing
+  confirmation + review prompt), My
   listings, reviews, reports and safety rules.
   - **0.103.4:** readable type scale; request whisper is
     `/w Character requests: …` with a **Send request** button; title required;
@@ -226,6 +246,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
     **Beasts** bulk type (PoE1 only), a `Beast` search that returns all 51, a
     **Show Beasts (51)** shortcut, a shared Bestiary icon, and automatic
     Beasts type when one is picked. See [SERVICES-BEASTS-BOSSES.md](SERVICES-BEASTS-BOSSES.md).
+  - **0.106.0:** the seller popup is now a **standalone bottom-centre
+    window** (not a Services modal) and opens even while the big Services
+    window is closed — **New request**, Nyxih divider, one line
+    `@From Astra: Requested to join "<service>" for "<price>"`, and
+    **Invite / Decline**. Invite accepts + queues one `/invite`; Decline queues
+    `/w Buyer Your request for "…" was declined.` The request desk keeps
+    Accept, Copy, Mark done and party sync.
+    See [SERVICES-UI.md](SERVICES-UI.md).
   - Preview sellers, listings and requests are still sample data with no
     backend, game input or payments. See
     [docs/SERVICES-UI.md](SERVICES-UI.md) and

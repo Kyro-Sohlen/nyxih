@@ -51,7 +51,6 @@ const CATEGORY_BY_CLASS = {
 
   Maps: 'map',
   Tinctures: 'tincture',
-  Charms: 'azmeri.charm',
   'Sanctum Relics': 'sanctum.relic',
   Wombgifts: 'wombgift',
 
@@ -63,7 +62,6 @@ const CATEGORY_BY_CLASS = {
   'Expedition Logbook': 'logbook',
   Logbooks: 'logbook',
   Relics: 'sanctum.relic',
-  'Sanctified Relics': 'sanctum.relic',
   'Sanctum Research': 'sanctum.research',
   Charts: 'chart',
   'Enshrouded Items': 'enshrouded',
@@ -79,9 +77,9 @@ const CATEGORY_BY_CLASS = {
   Idols: 'idol',
   Corpses: 'corpse',
   Leaguestones: 'leaguestone',
-  Memories: 'memoryline',
   'Fishing Rod': 'weapon.rod',
-  'Fishing Rods': 'weapon.rod'
+  'Fishing Rods': 'weapon.rod',
+  Pieces: 'currency.piece'
 };
 
 const VISCERA_CATEGORY = {
@@ -249,7 +247,7 @@ function categoryFor(itemClass, visceraSlot, game = 'poe1') {
 const POE2_IDENTITY_CLASS =
   /^(?:tablets?|waystones?|(?:expedition\s+)?logbooks?|breachstones?|baryas?|trial coins?|pinnacle keys?|inscribed ultimatums?|(?:sanctified\s+)?relics?|wombgifts?|coins?|uncut\s+(?:skill|spirit|support)\s+gems?)$/i;
 const POE1_IDENTITY_CLASS =
-  /^(?:breachstones?|(?:expedition\s+)?logbooks?|(?:sanctified\s+)?relics?|charts?|enshrouded items?|blueprints?|contracts?|heist (?:gear|tools?|cloaks?|brooches?|targets?)|grafts?|idols?|corpses?|leaguestones?|memories?|fishing rods?)$/i;
+  /^(?:breachstones?|(?:expedition\s+)?logbooks?|relics?|charts?|enshrouded items?|blueprints?|contracts?|heist (?:gear|tools?|cloaks?|brooches?|targets?)|grafts?|idols?|corpses?|leaguestones?|fishing rods?|sanctum research)$/i;
 
 function isEndgameClass(itemClass, game = 'poe1') {
   const normalized = normalizeClass(itemClass);

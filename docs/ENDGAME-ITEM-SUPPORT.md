@@ -97,26 +97,54 @@ legacy.**
   Quest Items, Sentinels, Transcendent Arm, Transcendent Leg,
   UncutReservationGem_OLD, UncutSkillGem_OLD, UncutSupportGem_OLD.
 
-**PoE1 — 80 classes in local data: 66 supported, 14 explicitly unsupported /
-legacy.**
+**PoE1 — 80 classes in local data: 62 supported, 18 explicitly unsupported /
+legacy / unverified.**
 
-- **Newly mapped:** Breachstones (`map.breachstone`), Expedition Logbooks
-  (`logbook`), Relics/Sanctified Relics (`sanctum.relic`), Charts (`chart`),
-  Enshrouded Items (`enshrouded`), Blueprints (`heistmission.blueprint`),
-  Contracts (`heistmission.contract`), Heist Gear/Tools/Cloaks/Brooches/Targets,
-  Graft (`graft`), Idols (`idol`), Corpses (`corpse`), Leaguestones
-  (`leaguestone`), Memories (`memoryline`), Fishing Rod (`weapon.rod`).
-- **Defaults:** PoE1 logbooks/blueprints/other mapped endgame items pin their
-  base and default-tick explicit + heist rows. PoE1 multi-area logbook
-  implicits stay available but unticked, since one logbook prints several
-  areas' implicits and ticking all of them would over-constrain the search.
+- **Mapped:** Breachstones (`map.breachstone`), Expedition Logbooks (`logbook`),
+  Relics (`sanctum.relic`), Sanctum Research (`sanctum.research`), Charts
+  (`chart`), Enshrouded Items (`enshrouded`), Blueprints
+  (`heistmission.blueprint`), Contracts (`heistmission.contract`), Heist
+  Gear/Tools/Cloaks/Brooches/Targets, Graft (`graft`), Idols (`idol`), Corpses
+  (`corpse`), Leaguestones (`leaguestone`), Fishing Rod (`weapon.rod`), and
+  Pieces (`currency.piece`, unique fragments).
+- **Logbooks (edge-case pass):**
+  - area/faction identity now maps to GGG's `pseudo_logbook_area_*` /
+    `pseudo_logbook_faction_*` presence filters and default-ticks them;
+  - `Area contains an additional Underground Area` is parsed and sent as
+    `implicit.stat_1160596338`;
+  - plural `Area contains N additional Chest Markers` is normalised to GGG's
+    singular `implicit.stat_4160330571` (a rolled regional implicit, optional);
+  - `Area Level` is sent as `map_filters.area_level`; rolled area implicits stay
+    unticked because one logbook prints several areas' rolls.
+- **Blueprints / Contracts:** `Area Level` is sent as
+  `map_filters.area_level`; revealed wing/escape/reward and job requirement
+  rows are default-ticked (e.g. `heist_lockpicking`, `heist_demolition`).
+- **Rolled implicits:** ranged base implicits now default-tick for Tinctures,
+  Heist equipment and Grafts; Relic/Breachstone/Enshrouded random implicits
+  default-tick. Fixed base implicits (Idols, Charts' "Voyage Modifier…") stay
+  optional because the base pin covers them.
+- **Sanctum Research:** base pinned (`Forbidden Tome` vs the other research
+  items) with `type: "Forbidden Tome"` + category `sanctum.research`; live
+  probe: 2,396 listings.
+- **Charts:** new display names like `Chart (Abyssal Plain)` resolve through
+  GGG's item list to the real trade type (`AbyssalPlain`) and carry
+  `area_level`. Caveat: the cached trade types do not contain `Thermal Vents
+  Chart`; that chart needs a data refresh before it can be searched.
+- **Currency classes:** Stackable Currency, Currency, Divination Cards, Map
+  Fragments, Misc Map Items, Delve Socketable Currency, Incubators, Cursed
+  Ducat and Embers of the Allflame route by class/rarity to the currency path.
 - **Explicitly unsupported PoE1 classes:** Archnemesis Mods, Atlas Upgrade
-  Items, GiftBox, Hidden Items, Incursion Items, Instance Local Items,
-  Labyrinth Items, Labyrinth Trinkets, Microtransactions, Pantheon Souls,
-  Pieces, Quest Items, RemovedItem, Sentinels.
-- Currency/bulk classes (stackable currency, fragments, divination cards,
-  incubators, Delve socketables, Cursed Ducat/Allflame/Metamorph samples, Vault
-  Keys) stay on the currency path when their rarity/class routes there.
+  Items, GiftBox, Gold, Hidden Items, Incursion Items, Instance Local Items,
+  Labyrinth Items, Labyrinth Trinkets, Memories, Metamorph Samples,
+  Microtransactions, Pantheon Souls, Quest Items, RemovedItem, Sanctified
+  Relics, Sentinels, Vault Keys.
+  - `Gold`, `Metamorph Samples` are not tradeable; `Vault Keys`, `Sanctified
+    Relics` and `Memories` had no matching trade types in the cached data/live
+    probes; `RemovedItem` is internal (Fleshgraft/Growing Wombgift print as
+    Graft/Wombgifts and are handled under those classes).
+  - PoE1 **Charms** are absent from the local 80-class matrix and have no trade
+    category in the current filter metadata; they are not supported until the
+    PoE1 data refresh adds them.
 
 ### No silent fallback
 
@@ -138,12 +166,20 @@ category-less broad search that could show unrelated items.
   Breachstone, Pinnacle Key, Wombgift, Coin, PoE1 logbook/blueprint, plus
   unsupported-class guard and currency routing.
 - **Class coverage lock:** `test/endgame-classes.test.mjs` enumerates every
-  local matrix class for both games; 69/96 PoE2 and 66/80 PoE1 are supported and
-  the remainder exactly matches the documented unsupported lists.
+  local matrix class for both games; **69/96 PoE2** and **62/80 PoE1** are
+  supported and the remainder exactly matches the documented unsupported lists.
+- **PoE1 live probes** (temporary rate budget, Covens): Forbidden Tome in
+  `sanctum.research` → 2,396; Prismatic Tincture in `tincture` → 4,028.
+  `Sanctified Relic`, `Kirac's Memory`, `Timeworn Reliquary Key` and the
+  `Aegis Tulgraft` probe returned 0, matching their unmapped/legacy handling.
+- **PoE1 preview/query tests:** logbook area/faction/Underground/area-level,
+  chest-marker singularisation, blueprint/contract area level + jobs, tincture/
+  heist equipment/Graft rolled implicits, Idol fixed implicit stays optional,
+  Relic random implicit, Sanctum Research base pin, new-chart trade type.
 - **Smoke:** `priceTabletOk` opens the Delirium Tablet fixture and asserts the
   pinned base, Uses remaining row (ticked, min 10), no mechanic/unmatched row,
   and listing cards. Capture: `Documentation/media/price-delirium-tablet.png`.
-- Full suite **342/342**; overlay audit **109** checks.
+- Full suite **353/353**; overlay audit **112** checks.
 - Live GGG trade searches were kept minimal and used a temporary rate budget;
   the other new endgame classes are covered by local parser/query tests and
   verified category mappings, not every class was live-searched.

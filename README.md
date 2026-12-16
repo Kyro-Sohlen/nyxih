@@ -12,7 +12,7 @@ covering your browser or other apps.
 
 > Nyxih was called **Sarn** through 0.96.x. Releases up to v0.96.9 remain in the repo history under the old name.
 
-**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
+**Feature specification:** [docs/FEATURES.md](docs/FEATURES.md) · [Stat-handling audit](docs/STAT-HANDLING-AUDIT.md) · [PoE1 audit](docs/POE1-OVERLAY-AUDIT.md) · [Guide research](docs/GUIDE-RESEARCH.md) · [PoE2 data refresh](docs/POE2-DATA-REFRESH-2026-12-14.md) · [Area classification](docs/AREA-CLASSIFICATION-AUDIT.md) · [Game detection](docs/GAME-DETECTION.md) · [Regex builder parity](docs/REGEX-BUILDER-PARITY.md) · [Services UI preview](docs/SERVICES-UI.md) · [Services Client.txt sync](docs/SERVICES-CLIENT-LOG.md) · [Services bosses & Beasts](docs/SERVICES-BEASTS-BOSSES.md) · [Bulk item pricing](docs/BULK-PRICING.md) · [Bulk item details](docs/BULK-ITEM-INFO.md) · [Gem tooltips](docs/GEM-TOOLTIP.md) · [Endgame item support](docs/ENDGAME-ITEM-SUPPORT.md) · [Enhancement filters](docs/ENHANCEMENT-FILTERS.md) · [Price Check performance](docs/PRICE-CHECK-PERFORMANCE.md) · [Lens after alt-tab](docs/LENS-ALT-TAB.md) · [Live Search popup](docs/LIVE-SEARCH-POPUP.md) · [Regex Builder split](docs/REGEX-BUILDER-SPLIT.md) · [Exact +level rolls](docs/level-roll-exactness.md) — the authoritative list of what Nyxih does and does not do.
 
 ## Install on Windows
 
@@ -62,7 +62,24 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.105.0
+## Status: 0.106.0
+
+- **Standalone request popup + gem tooltips + PoE1 edge-case pass (0.106.0).**
+  - **New request popup** is its own small bottom-centre window: title, Nyxih
+    divider, one line `@From Astra: Requested to join "…" for "…"`, and
+    **Invite / Decline**. It opens even while the big Services window is closed;
+    Invite accepts + invites, Decline queues a “your request was declined”
+    whisper. The request desk keeps Accept, Copy, Mark done and party sync.
+    See [docs/SERVICES-UI.md](docs/SERVICES-UI.md).
+  - **Gem trade tooltips** now show gem sockets, keyword tags, Level/Cost/
+    Cooldown/Requires and the skill description, without the bogus
+    `Item Level: 0`. See [docs/GEM-TOOLTIP.md](docs/GEM-TOOLTIP.md).
+  - **PoE1 edge cases:** logbook area/faction/Underground + area level + Chest
+    Marker fix; Blueprint/Contract area level + jobs; rolled Tincture/Heist/
+    Graft/Relic implicits; Sanctum Research base pin; new chart type
+    resolution; corrected **62/80** supported class ledger (Charms absent from
+    local data, legacy classes listed). See
+    [docs/ENDGAME-ITEM-SUPPORT.md](docs/ENDGAME-ITEM-SUPPORT.md).
 
 - **Tablets + endgame class coverage (0.105.0).**
   - **PoE2 Tablets** now pin their base, read `10 uses remaining` into an
@@ -74,11 +91,11 @@ Updates** also lets you check and install manually at any time.
     Relics/Sanctified Relics, Wombgifts, Coin, Uncut Skill/Spirit/Support Gems,
     Meta Skill Gem; PoE1 Breachstones, Logbooks, Relics, Charts, Enshrouded
     Items, Blueprints, Contracts, Heist gear, Grafts, Idols, Corpses,
-    Leaguestones, Memories, Fishing Rods.
+    Leaguestones, Fishing Rods, Pieces.
   - Every explicit endgame mod defaults ticked; magic items default-tick their
     valuable mods; PoE2 endgame implicits default-tick when trade indexes them.
   - Full audit: PoE2 **69/96** classes supported (27 legacy/untradeable); PoE1
-    **66/80** (14 legacy/untradeable). Unknown classes now fail with a clear
+    **62/80** (18 legacy/untradeable). Unknown classes now fail with a clear
     message instead of a broad fallback search.
   - See [docs/ENDGAME-ITEM-SUPPORT.md](docs/ENDGAME-ITEM-SUPPORT.md).
 
@@ -203,8 +220,9 @@ Updates** also lets you check and install manually at any time.
 - **Services menu + preview window (0.103.3).** The Companion rail and tray now
   open a Services menu and full preview window: Board (Available/AFK/Offline
   presence, categories, search, sample sellers), Post a service (structured
-  form + live card preview), Requests (incoming popup with separate
-  Accept/Invite/Decline/Copy, buyer confirmation and review prompt), My
+  form + live card preview), Requests (minimal New request popup with
+  Invite / Decline; detailed request desk with Accept/Copy/Mark done, buyer
+  confirmation and review prompt), My
   listings, reviews, reports and safety rules. It is a clearly marked
   sample-data preview; the local backend is built, cloud wiring/deploy is next.
   See [docs/SERVICES-UI.md](docs/SERVICES-UI.md) and the screenshots in
@@ -483,9 +501,6 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
-
-
 
 
 

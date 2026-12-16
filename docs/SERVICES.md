@@ -251,20 +251,23 @@ automatically in the game.
    character + summary). The request code stays in UI/status and seller
    replies (`Nyxih #<code> accepted`). Detection is passive: it shows UI and
    sends nothing.
-4. **Incoming request popup** (seller side): buyer character, class/level (if
-   shared), listing/service, price, short message, code, and buttons:
-   - **Accept** — marks accepted; on that same user click, optionally sends one
-     prewritten reply whisper (`/w Buyer Nyxih #NX-7K3F2A accepted — invite
-     coming`) so the buyer sees confirmation in game. One game action.
-   - **Invite** — on a separate click, sends exactly one
-     `/invite BuyerCharacter` command. The buyer accepts the in-game party
-     invite manually. When the accepted/invited buyer joins or leaves the
-     seller's area, Client.txt area join/leave lines adjust the listing's open
-     spots automatically (party lines are accepted too when present).
-   - **Decline** — marks declined; no game input (optional Copy reply).
-   - **Dismiss / Copy** — no game input.
-   No Accept+Invite combo, no auto-invite, no auto-accept. The seller must
-   click each action.
+4. **Incoming request popup** (seller side): a **standalone bottom-centre
+   window** owned by the main process, independent of the Services window (it
+   opens even when the big window is closed). It shows only the **New request**
+   title, Nyxih divider, one line
+   `@From Buyer: Requested to join "<listing>" for "<price>"`, then two buttons:
+   - **Invite** — accepts and queues exactly one `/invite BuyerCharacter`
+     command. The buyer accepts the in-game party invite manually. When the
+     invited buyer joins or leaves the seller's area, Client.txt area
+     join/leave lines adjust the listing's open spots automatically.
+   - **Decline** — marks declined and queues one whisper:
+     `/w Buyer Your request for "<listing>" was declined.` (preview queues and
+     shows it; live sends it as one game action).
+   - The **request desk** keeps the detailed controls: Accept (reply whisper),
+     Invite, Decline, Copy reply, Copy `/invite`, Mark done, party-sync
+     previews and the request code.
+   No auto-invite, no auto-accept, no timed game action; each game action is
+   one user click. Closing the popup sends nothing.
 5. **Buyer's Nyxih** recognises the seller's reply whisper (matching code)
    and/or polls the active request; it shows **Accepted — party invite coming**
    or **Invited**. The buyer accepts the in-game invite manually; no auto-join.
@@ -527,7 +530,7 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
   Carries (Boss/Trial/Leveling/Map/Challenges/Other), Crafting services, Bulk
   exchange.
 - **Next:** mock Services UI in Nyxih (online/AFK/offline sellers, Available now,
-  post form, incoming-request popup, Accept/Invite buttons, completion/review
+  post form, minimal incoming New request popup, completion/review
   prompt) against `services/dev-server.mjs`; then game integration.
   - **Preview UI done (0.103.3):** Companion Services menu + tray entry, full
     Services window (Board, Post a service, Requests, My listings, incoming
@@ -542,6 +545,13 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
     joins/leaves; price-input caret fix. Details:
     [`SERVICES-CLIENT-LOG.md`](SERVICES-CLIENT-LOG.md) and
     [`SERVICES-UI.md`](SERVICES-UI.md).
+  - **Preview UI round 3 (0.106.0):** seller popup reduced to the minimal
+    **New request** window, now a **standalone bottom-centre popup** that works
+    with the Services window closed — title, Nyxih divider, one-line ask with
+    buyer, service title and price, and **Invite / Decline**. Invite accepts +
+    invites in one click; Decline queues `/w Buyer Your request for "…" was
+    declined.` and closes the popup. The request desk keeps Accept, Copy, Mark
+    done and party sync. Details: [`SERVICES-UI.md`](SERVICES-UI.md).
   - **Next:** main-process bridge to the local backend (link identity, token,
     heartbeat including auto AFK + open spots, board/listings, requests,
     request matching without the initial code, one-action game sends), then
@@ -585,9 +595,8 @@ Budget math (60 s heartbeat, 20–30 s board refresh only while tab open):
    product name or code (user request); code stays in replies/UI. Backend
    matching by buyer character + summary, with copy fallback and
    incoming-request polling as a safety net, is the remaining piece.
-8. **UI location:** new top-level **Services** rail page + an incoming-request
-   popup styled like the Live Search popup (top of screen), with Accept /
-   Invite / Decline / Copy. (Recommended.)
+8. **UI location:** new top-level **Services** rail page + a minimal incoming
+   **New request** popup with Invite / Decline. (Recommended.)
 9. **Do we make one Cloudflare Worker + D1 now under the existing account**, or
    keep working fully local until the spec/UI is approved? (Recommended: local
    `wrangler dev` first, deploy when the UI is ready.)

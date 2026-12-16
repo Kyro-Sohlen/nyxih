@@ -235,6 +235,20 @@ function registerIpc(ctx) {
     clipboard.writeText(String(text || '').slice(0, 2000));
     return true;
   });
+  ipcMain.handle('nyxih:services:incoming-state', () => ctx.servicesIncomingState?.() || null);
+  ipcMain.handle('nyxih:services:incoming-sync', (_event, state) => {
+    ctx.servicesIncomingSync?.(state || {});
+    return true;
+  });
+  ipcMain.handle('nyxih:incoming-request:open', (_event, payload) => {
+    ctx.openIncomingRequest?.(payload || {});
+    return true;
+  });
+  ipcMain.handle('nyxih:incoming-request:action', (_event, payload) => {
+    ctx.incomingRequestAction?.(payload || {});
+    return true;
+  });
+  ipcMain.handle('nyxih:incoming-request:state', () => ctx.incomingRequestState?.() || null);
   ipcMain.handle('nyxih:regex-builder:open', () => { ctx.openRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:regex-builder:close', () => { ctx.closeRegexBuilder?.(); return true; });
   ipcMain.handle('nyxih:trader:open', () => {

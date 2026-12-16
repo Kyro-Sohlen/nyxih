@@ -75,6 +75,7 @@ const {
   createLivePopupWindow,
   createMarketWindow,
   createServicesWindow,
+  createIncomingRequestWindow,
   createMarketFavoritesWindow,
   createRegexBuilderWindow,  createPriceWindow,
   createCompareWindow,
@@ -181,6 +182,8 @@ let marketWindow = null;
 let servicesWindow = null;
 let servicesLogBridge = null;
 let servicesMetaCache = null;
+let incomingRequestWindow = null;
+let incomingRequestState = null;
 let priceCheckCallCount = 0;
 let marketFavoritesWindow = null;
 let regexBuilderWindow = null;
@@ -2581,6 +2584,206 @@ async function buildServicesMeta() {
   return { ...meta, log };
 }
 
+/* ---------- incoming request popup (standalone, works with Services closed) ---------- */
+
+const INCOMING_POPUP_MARGIN = 18;
+
+function demoIncomingRequestState() {
+  return {
+    id: 'req-in-1',
+    code: 'NX-7K3F2A',
+    buyerAccount: 'AstraVale',
+    buyerCharacter: 'Astra',
+    buyerClass: 'Deadeye',
+    buyerLevel: 88,
+    listingId: 'l-own',
+    listingTitle: 'T16 Waystone carry — 5 runs',
+    displayPrice: '30 Chaos',
+    summary: 'Map carry — T16 Waystones (5 runs) — 30 Chaos',
+    priceAmount: 30,
+    priceCurrency: 'chaos',
+    game: 'poe2',
+    message: 'Ready when you are — I can join right now.',
+    status: 'pending',
+    sellerDone: false,
+    declineMessage: '',
+    createdAtLabel: 'just now'
+  };
+}
+
+if (!incomingRequestState) incomingRequestState = demoIncomingRequestState();
+
+function incomingDeclineWhisper(state = incomingRequestState) {
+  return `/w ${state.buyerCharacter} Your request for "${state.listingTitle}" was declined.`;
+}
+
+/** Full preview state for the Services request desk. */
+function incomingStateForServices(state = incomingRequestState) {
+  return {
+    id: state.id,
+    code: state.code,
+    buyerAccount: state.buyerAccount,
+    buyerCharacter: state.buyerCharacter,
+    buyerClass: state.buyerClass,
+    buyerLevel: state.buyerLevel,
+    listingId: state.listingId,
+    summary: state.summary,
+    priceAmount: state.priceAmount,
+    priceCurrency: state.priceCurrency,
+    game: state.game,
+    message: state.message,
+    status: state.status,
+    sellerDone: Boolean(state.sellerDone),
+    declineMessage: state.declineMessage || '',
+    createdAtLabel: state.createdAtLabel
+  };
+}
+
+/** Minimal data rendered by the standalone bottom-centre popup window. */
+function incomingPopupData(state = incomingRequestState) {
+  return {
+    buyerCharacter: state.buyerCharacter,
+    listingTitle: state.listingTitle,
+    displayPrice: state.displayPrice,
+    declineMessage: state.declineMessage || incomingDeclineWhisper(state),
+    code: state.code
+  };
+}
+
+function sendIncomingStateToServices() {
+  if (!servicesWindow || servicesWindow.isDestroyed()) return;
+  try {
+    servicesWindow.webContents.send('nyxih:services:incoming-state', incomingStateForServices());
+  } catch {
+    /* window is closing */
+  }
+}
+
+function hideIncomingRequestWindow() {
+  if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) return;
+  try {
+    incomingRequestWindow.hide();
+  } catch {
+    /* closing */
+  }
+}
+
+function repositionIncomingRequestWindow() {
+  if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) return;
+  try {
+    const bounds = incomingRequestWindow.getBounds();
+    const area = screen.getPrimaryDisplay().workArea;
+    incomingRequestWindow.setBounds({
+      x: Math.round(area.x + (area.width - bounds.width) / 2),
+      y: Math.round(area.y + area.height - bounds.height - INCOMING_POPUP_MARGIN),
+      width: bounds.width,
+      height: bounds.height
+    });
+  } catch {
+    /* display query unavailable */
+  }
+}
+
+async function openIncomingRequestWindow({ reset = false } = {}) {
+  if (reset || !['pending', 'seen'].includes(incomingRequestState.status)) {
+    incomingRequestState = demoIncomingRequestState();
+    sendIncomingStateToServices();
+  }
+  if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) {
+    incomingRequestWindow = createIncomingRequestWindow({ preloadPath: PRELOAD });
+    incomingRequestWindow.on('closed', () => {
+      incomingRequestWindow = null;
+    });
+  }
+  repositionIncomingRequestWindow();
+  const sendData = () => {
+    if (!incomingRequestWindow || incomingRequestWindow.isDestroyed()) return;
+    incomingRequestWindow.webContents.send('nyxih:incoming-request:data', incomingPopupData());
+  };
+  if (incomingRequestWindow.webContents.isLoading()) {
+    incomingRequestWindow.webContents.once('did-finish-load', sendData);
+  } else {
+    sendData();
+  }
+  await showNativeGameWindow(incomingRequestWindow);
+  return incomingRequestWindow;
+}
+
+function handleIncomingRequestAction(payload = {}) {
+  const action = String(payload.action || '');
+  if (action !== 'invite' && action !== 'decline') {
+    hideIncomingRequestWindow();
+    return true;
+  }
+  if (!['pending', 'seen'].includes(incomingRequestState.status)) {
+    hideIncomingRequestWindow();
+    return true;
+  }
+  let message = '';
+  if (action === 'invite') {
+    message = `/invite ${incomingRequestState.buyerCharacter}`;
+    incomingRequestState = {
+      ...incomingRequestState,
+      status: 'invited',
+      sellerDone: false,
+      declineMessage: ''
+    };
+  } else {
+    message = incomingDeclineWhisper();
+    incomingRequestState = {
+      ...incomingRequestState,
+      status: 'declined',
+      sellerDone: false,
+      declineMessage: message
+    };
+  }
+  hideIncomingRequestWindow();
+  if (servicesWindow && !servicesWindow.isDestroyed()) {
+    try {
+      servicesWindow.webContents.send('nyxih:services:incoming-action', {
+        action,
+        message,
+        state: incomingStateForServices()
+      });
+    } catch {
+      /* window is closing; state stays in main for the next open */
+    }
+  }
+  return true;
+}
+
+/** Full request-desk buttons keep the standalone popup and main state in sync. */
+function syncIncomingFromServices(patch = {}) {
+  if (!patch || typeof patch !== 'object') return;
+  const allowed = [
+    'id',
+    'code',
+    'buyerAccount',
+    'buyerCharacter',
+    'buyerClass',
+    'buyerLevel',
+    'listingId',
+    'summary',
+    'priceAmount',
+    'priceCurrency',
+    'game',
+    'message',
+    'status',
+    'sellerDone',
+    'declineMessage',
+    'createdAtLabel'
+  ];
+  const next = { ...incomingRequestState };
+  for (const key of allowed) {
+    if (key in patch) next[key] = patch[key];
+  }
+  if (!next.declineMessage && next.status === 'declined') {
+    next.declineMessage = incomingDeclineWhisper(next);
+  }
+  incomingRequestState = next;
+  hideIncomingRequestWindow();
+}
+
 async function openServicesWindow(payload = {}) {
   servicesLogBridge?.restartIfNeeded();
   if (!servicesWindow || servicesWindow.isDestroyed()) {
@@ -3678,6 +3881,11 @@ async function start() {
     openServices: (payload) => openServicesWindow(payload || {}),
     closeServices: () => closeServicesWindow(),
     servicesMeta: () => buildServicesMeta(),
+    openIncomingRequest: (payload = {}) => openIncomingRequestWindow(payload || {}),
+    incomingRequestAction: (payload = {}) => handleIncomingRequestAction(payload || {}),
+    incomingRequestState: () => incomingPopupData(),
+    servicesIncomingState: () => incomingStateForServices(),
+    servicesIncomingSync: (state = {}) => syncIncomingFromServices(state || {}),
     openMarketFavorites: () => openMarketFavorites(),
     closeMarket: () => closeMarketWindow(),
     closeMarketFavorites: () => closeMarketFavorites(),
@@ -4065,6 +4273,7 @@ async function runSmoke() {
   let compareRuleOk = false;
   let searchSortOk = false;
   let searchCardOk = false;
+  let searchGemCardOk = false;
   let searchHoverOk = false;
   let searchFeedbackOk = false;
   let servicesLogoOk = false;
@@ -4087,6 +4296,7 @@ async function runSmoke() {
   let servicesBeastsOk = false;
   let servicesPoe1BossesOk = false;
   let servicesEditSpotsOk = false;
+  let servicesPopupStandaloneOk = false;
   let priceFirstClickOk = false;
   let priceToggleDeferredOk = false;
   let priceBulkOk = false;
@@ -5329,6 +5539,71 @@ async function runSmoke() {
       return busyOk && idleOk && errorOk && strip.hidden;
     })()`);
     await capture(searchWindow, 'search-brand');
+    // Gem listings: sockets, keyword tags and the skill description; no bogus
+    // "Item Level: 0" line. Matches the in-game trade tooltip for Rain of Blades.
+    searchGemCardOk = await searchWindow.webContents.executeJavaScript(`(() => {
+      renderResults({
+        id: 'gem-test',
+        total: 1,
+        url: 'https://example.test',
+        travelReady: 1,
+        listings: [{
+          id: 'gem-1',
+          account: 'GemSeller#1234',
+          price: { amount: 1, currency: 'exalted', icon: null },
+          indexed: new Date().toISOString(),
+          goldFee: null,
+          rarity: 'gem',
+          gem: true,
+          name: '',
+          typeLine: 'Rain of Blades',
+          baseType: 'Rain of Blades',
+          itemClass: 'Skill Gems',
+          icon: null,
+          ilvl: 0,
+          corrupted: false,
+          quality: null,
+          sockets: 2,
+          whisper: 'whisper-gem',
+          hideoutToken: 'token-gem',
+          stats: {},
+          preview: {
+            itemClass: 'Gem',
+            gem: true,
+            gemSockets: ['W', 'W'],
+            tags: ['Attack', 'Buff', 'Trigger', 'AoE', 'Duration'],
+            description: 'Pour your Runic Ward into conjuring blades. For the duration of the Buff, these blades fall on enemies Hit by your Projectile Attacks.',
+            helpText: 'Skills can be managed in the Skills Panel.',
+            properties: [
+              { name: 'Level', values: ['20 (Max)'], key: 'level', value: 20 },
+              { name: 'Cost', values: ['59 Ward'], key: 'cost', value: 59 },
+              { name: 'Cooldown Time', values: ['10.00s'], key: 'cooldown-time', value: 10 }
+            ],
+            requirements: [{ name: 'Level', values: ['90'] }]
+          },
+          runes: [],
+          mods: []
+        }]
+      });
+      const card = document.querySelector('.ggg-card');
+      if (!card) return false;
+      return card.querySelectorAll('.ggg-gem-socket').length === 2 &&
+        [...card.querySelectorAll('.ggg-tag')].map((el) => el.textContent.trim()).join('|') === 'Attack|Buff|Trigger|AoE|Duration' &&
+        (card.querySelector('.ggg-description')?.textContent || '').includes('Pour your Runic Ward into conjuring blades') &&
+        card.querySelector('.ggg-title')?.textContent.includes('Rain of Blades') &&
+        !card.textContent.includes('Item Level:') &&
+        card.textContent.includes('20 (Max)') &&
+        card.textContent.includes('59 Ward') &&
+        card.textContent.includes('10.00s') &&
+        card.textContent.includes('Requires:') &&
+        card.textContent.includes('Level: 90');
+    })()`);
+    if (searchGemCardOk) {
+      await wait(250);
+      await capture(searchWindow, 'search-gem-card');
+    } else {
+      console.log('SMOKE_SEARCH_GEM failed');
+    }
     closeSearchWindow({ focusGame: false });
     await wait(350);
 
@@ -5382,55 +5657,141 @@ async function runSmoke() {
         !!document.querySelector('.svc-card-own');
     })()`);
     servicesAutoOk = Boolean(afkOn && afkOff);
+    // Let the AFK/return toast clear before capturing the minimal New request popup.
+    await wait(2500);
 
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-icon-btn[data-action=\"open-incoming\"]')?.click()");
-    await wait(450);
-    servicesIncomingOk = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal-incoming');
-      if (!modal) return false;
-      return modal.textContent.includes('NX-7K3F2A') && modal.textContent.includes('Accept') && modal.textContent.includes('Invite') && modal.textContent.includes('One action per click');
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"accept\"]')?.click()");
-    await wait(250);
-    const inviteReady = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const invite = document.querySelector('.svc-modal-incoming [data-action="invite"]');
-      return !!invite && !invite.disabled;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"invite\"]')?.click()");
-    await wait(250);
-    const invited = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal-incoming');
-      return !!modal && modal.textContent.includes('Invited') && modal.textContent.includes('Mark done');
-    })()`);
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
+      await wait(150);
+    }
+    await wait(350);
+    const popupIndependent = Boolean(
+      incomingRequestWindow &&
+        !incomingRequestWindow.isDestroyed() &&
+        incomingRequestWindow !== servicesWindow &&
+        incomingRequestWindow.isVisible()
+    );
+    const popupBounds = popupIndependent ? incomingRequestWindow.getBounds() : null;
+    const popupArea = screen.getPrimaryDisplay().workArea;
+    const incomingState = popupIndependent
+      ? await incomingRequestWindow.webContents.executeJavaScript(`(() => {
+          const popup = document.querySelector('.incoming-popup');
+          if (!popup) return null;
+          const rule = popup.querySelector('img.brand-rule');
+          return {
+            title: popup.querySelector('.incoming-title')?.textContent.trim() || '',
+            ruleLoaded: !!rule && rule.complete && rule.naturalWidth > 0,
+            text: popup.querySelector('.incoming-line')?.textContent.trim() || '',
+            buttons: [...popup.querySelectorAll('.incoming-actions .svc-btn')].map((b) => b.textContent.trim()),
+            width: Math.round(popup.getBoundingClientRect().width),
+            body: popup.innerText
+          };
+        })()`)
+      : null;
+    const servicesModalOpen = await servicesWindow.webContents.executeJavaScript(
+      "Boolean(document.querySelector('.svc-modal-mini, .svc-modal-incoming'))"
+    );
+    servicesIncomingOk = Boolean(
+      popupIndependent &&
+        incomingState &&
+        incomingState.title === 'New request' &&
+        incomingState.ruleLoaded &&
+        incomingState.text === '@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"' &&
+        incomingState.buttons.length === 2 &&
+        incomingState.buttons[0] === 'Invite' &&
+        incomingState.buttons[1] === 'Decline' &&
+        incomingState.width <= 460 &&
+        !/Accept|One action per click|Copy reply|NX-7K3F2A|Ready when you are/.test(incomingState.body) &&
+        !servicesModalOpen &&
+        popupBounds &&
+        Math.abs(popupBounds.x + popupBounds.width / 2 - (popupArea.x + popupArea.width / 2)) <= 2 &&
+        Math.abs(popupBounds.y + popupBounds.height - (popupArea.y + popupArea.height - 18)) <= 2
+    );
+    if (!servicesIncomingOk) {
+      console.log(
+        'SMOKE_INCOMING ' +
+          JSON.stringify(
+            { incomingState, popupBounds, popupArea, popupIndependent, servicesModalOpen },
+            null,
+            2
+          )
+      );
+    }
+    await capture(incomingRequestWindow, 'services-incoming');
 
-    // Party/area sync: accepted buyer joins -> one open spot held; leaves -> back.
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-join\"]')?.click()");
-    await wait(420);
-    const joined = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal-incoming');
-      const sync = modal?.querySelector('.svc-party-sync');
-      return !!sync && sync.classList.contains('is-joined') && modal.textContent.includes('1 open left') &&
-        !modal.querySelector('[data-action="demo-party-leave"]')?.disabled;
-    })()`);
-    await capture(servicesWindow, 'services-incoming');
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-leave\"]')?.click()");
-    await wait(420);
-    const partyLeft = await servicesWindow.webContents.executeJavaScript(`(() => {
-      const modal = document.querySelector('.svc-modal-incoming');
-      const sync = modal?.querySelector('.svc-party-sync');
-      return !!sync && !sync.classList.contains('is-joined') &&
-        !modal.querySelector('[data-action="demo-party-join"]')?.disabled;
-    })()`);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"demo-party-join\"]')?.click()");
-    await wait(420);
-    const partyRejoined = await servicesWindow.webContents.executeJavaScript(`(() => {
-      return !!document.querySelector('.svc-modal-incoming .svc-party-sync.is-joined');
-    })()`);
-    servicesSpotSyncOk = Boolean(joined && partyLeft && partyRejoined);
-    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-modal-incoming [data-action=\"close-modal\"]')?.click()");
-    await wait(250);
+    // Decline: closes the popup, queues the "your request was declined" whisper.
+    await incomingRequestWindow.webContents.executeJavaScript(
+      "document.querySelector('.incoming-actions [data-action=\"decline\"]')?.click()"
+    );
+    await wait(450);
+    const popupHiddenAfterDecline = Boolean(
+      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
+    );
+    const declineToast = await servicesWindow.webContents.executeJavaScript(
+      "document.querySelector('.svc-toast')?.textContent || ''"
+    );
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"requests\"]')?.click()");
     await wait(350);
+    const declineMessage = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const card = document.querySelector('.svc-req-card');
+      return { text: card?.innerText || '', message: card?.querySelector('code')?.textContent || '' };
+    })()`);
+    const declineOk = Boolean(
+      popupHiddenAfterDecline &&
+        declineToast.includes('Declined — message queued') &&
+        declineMessage.message === '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.'
+    );
+
+    // Fresh sample request -> standalone popup; Invite accepts + invites in one click.
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('[data-action=\"new-incoming\"]')?.click()");
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
+      await wait(150);
+    }
+    await wait(300);
+    await incomingRequestWindow.webContents.executeJavaScript(
+      "document.querySelector('.incoming-actions [data-action=\"invite\"]')?.click()"
+    );
+    await wait(450);
+    const popupHiddenAfterInvite = Boolean(
+      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
+    );
+    const invitedState = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const toast = document.querySelector('.svc-toast')?.textContent || '';
+      const card = document.querySelector('.svc-req-card');
+      return { toast, cardText: card?.innerText || '' };
+    })()`);
+    const invited = Boolean(
+      popupHiddenAfterInvite &&
+        invitedState.toast.includes('Invite queued: /invite Astra') &&
+        invitedState.cardText.includes('Invited')
+    );
+
+    // Party/area sync on the request desk card: buyer joins -> one open spot held; leaves -> back.
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-join\"]')?.click()");
+    await wait(420);
+    const joined = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const card = document.querySelector('.svc-req-card');
+      const sync = card?.querySelector('.svc-party-sync');
+      return !!sync && sync.classList.contains('is-joined') && card.innerText.includes('1 open left') &&
+        !card.querySelector('[data-action="demo-party-leave"]')?.disabled;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-leave\"]')?.click()");
+    await wait(420);
+    const partyLeft = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const card = document.querySelector('.svc-req-card');
+      const sync = card?.querySelector('.svc-party-sync');
+      return !!sync && !sync.classList.contains('is-joined') &&
+        !card.querySelector('[data-action="demo-party-join"]')?.disabled;
+    })()`);
+    await servicesWindow.webContents.executeJavaScript("document.querySelector('.svc-req-card [data-action=\"demo-party-join\"]')?.click()");
+    await wait(420);
+    const partyRejoined = await servicesWindow.webContents.executeJavaScript(`(() => {
+      return !!document.querySelector('.svc-req-card .svc-party-sync.is-joined');
+    })()`);
+    servicesSpotSyncOk = Boolean(joined && partyLeft && partyRejoined);
+
     const requestsReady = await servicesWindow.webContents.executeJavaScript(`(() => {
       return document.querySelectorAll('.svc-req-card').length >= 2 && !!document.querySelector('[data-action="buyer-complete"]');
     })()`);
@@ -5449,7 +5810,7 @@ async function runSmoke() {
       const done = document.querySelector('.svc-review-done');
       return !!done && done.textContent.includes('Good') && document.querySelector('.svc-review')?.textContent.includes('Review posted');
     })()`);
-    servicesActionsOk = Boolean(inviteReady && invited && requestsReady);
+    servicesActionsOk = Boolean(invited && declineOk && requestsReady);
 
     await servicesWindow.webContents.executeJavaScript("document.querySelector('.services-tab[data-tab=\"post\"]')?.click()");
     await wait(450);
@@ -5701,6 +6062,76 @@ async function runSmoke() {
       await companionWindow.webContents.executeJavaScript("document.querySelector('.rail-btn[data-view=\"mini\"]')?.click()");
       await wait(350);
     }
+
+    // Standalone New request popup: works with the big Services window closed,
+    // sits bottom-centre, and Decline queues the message; reopening Services
+    // shows the declined request in the desk.
+    if (servicesWindow && !servicesWindow.isDestroyed()) closeServicesWindow();
+    await wait(300);
+    await openIncomingRequestWindow({ reset: true });
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (incomingRequestWindow && !incomingRequestWindow.isDestroyed() && incomingRequestWindow.isVisible()) break;
+      await wait(150);
+    }
+    await wait(350);
+    const standaloneVisible = Boolean(
+      incomingRequestWindow &&
+        !incomingRequestWindow.isDestroyed() &&
+        incomingRequestWindow.isVisible() &&
+        (!servicesWindow || servicesWindow.isDestroyed() || !servicesWindow.isVisible())
+    );
+    const standalonePopup = standaloneVisible
+      ? await incomingRequestWindow.webContents.executeJavaScript(`(() => {
+          const popup = document.querySelector('.incoming-popup');
+          if (!popup) return null;
+          const rule = popup.querySelector('img.brand-rule');
+          return {
+            title: popup.querySelector('.incoming-title')?.textContent.trim() || '',
+            ruleLoaded: !!rule && rule.complete && rule.naturalWidth > 0,
+            text: popup.querySelector('.incoming-line')?.textContent.trim() || '',
+            buttons: [...popup.querySelectorAll('.incoming-actions .svc-btn')].map((b) => b.textContent.trim())
+          };
+        })()`)
+      : null;
+    await capture(incomingRequestWindow, 'services-incoming-standalone');
+    await incomingRequestWindow.webContents.executeJavaScript(
+      "document.querySelector('.incoming-actions [data-action=\"decline\"]')?.click()"
+    );
+    await wait(450);
+    const standaloneHidden = Boolean(
+      !incomingRequestWindow || incomingRequestWindow.isDestroyed() || !incomingRequestWindow.isVisible()
+    );
+    await openServicesWindow({ tab: 'requests' });
+    await wait(1200);
+    const standaloneDesk = await servicesWindow.webContents.executeJavaScript(`(() => {
+      const card = document.querySelector('.svc-req-card');
+      return {
+        text: card?.innerText || '',
+        message: card?.querySelector('code')?.textContent || '',
+        modal: Boolean(document.querySelector('.svc-modal-mini, .svc-modal-incoming'))
+      };
+    })()`);
+    servicesPopupStandaloneOk = Boolean(
+      standaloneVisible &&
+        standalonePopup &&
+        standalonePopup.title === 'New request' &&
+        standalonePopup.ruleLoaded &&
+        standalonePopup.text === '@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"' &&
+        standalonePopup.buttons.join('|') === 'Invite|Decline' &&
+        standaloneHidden &&
+        standaloneDesk.text.includes('Request declined') &&
+        standaloneDesk.message === '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.' &&
+        !standaloneDesk.modal
+    );
+    if (!servicesPopupStandaloneOk) {
+      console.log(
+        'SMOKE_STANDALONE ' +
+          JSON.stringify({ standaloneVisible, standalonePopup, standaloneHidden, standaloneDesk }, null, 2)
+      );
+    }
+    closeServicesWindow();
+    await wait(250);
+    hideIncomingRequestWindow();
 
     await openRegexBuilderWindow();
     await wait(900);
@@ -5993,6 +6424,7 @@ async function runSmoke() {
       dividerOk,
       searchSortOk,
       searchCardOk,
+      searchGemCardOk,
       searchHoverOk,
       searchFeedbackOk,
       servicesLogoOk,
@@ -6015,6 +6447,7 @@ async function runSmoke() {
       servicesBeastsOk,
       servicesPoe1BossesOk,
       servicesEditSpotsOk,
+      servicesPopupStandaloneOk,
       lensRestored,
       iconMovedPersisted,
       moveIconWorks,
@@ -6047,12 +6480,13 @@ async function runSmoke() {
     if (!stopwatchPageOk) throw new Error('Stopwatch sub-view inside Companion did not render');
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
+    if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!servicesLogoOk) throw new Error('Services brand logo did not load');
     if (!servicesBoardOk) throw new Error('Services board did not render sample listings and navigation');
-    if (!servicesIncomingOk) throw new Error('Services incoming request popup did not render');
-    if (!servicesActionsOk) throw new Error('Services Accept / Invite or requests desk did not behave');
+    if (!servicesIncomingOk) throw new Error('Services New request was not the standalone bottom-centre minimal popup');
+    if (!servicesActionsOk) throw new Error('Services popup Invite / Decline or the requests desk did not behave');
     if (!servicesReviewOk) throw new Error('Services buyer completion did not unlock the review prompt');
     if (!servicesReviewSubmitOk) throw new Error('Services review did not submit');
     if (!servicesPostOk) throw new Error('Services post form and live preview did not render');
@@ -6067,6 +6501,7 @@ async function runSmoke() {
     if (!servicesPoe1BossesOk) throw new Error('Services PoE1 boss list is missing The Black Barya or Zorath');
     if (!servicesAutoOk) throw new Error('Services AFK auto-presence preview did not update');
     if (!servicesSpotSyncOk) throw new Error('Services party/area sync did not update open spots');
+    if (!servicesPopupStandaloneOk) throw new Error('Standalone New request popup did not work with Services closed or did not sync its Decline');
     if (!priceFirstClickOk) throw new Error('Price Check first Search click after an edit was ignored');
     if (!priceToggleDeferredOk) throw new Error('Price Check filter toggle auto-searched or lost the Search click');
     if (!priceBulkOk) throw new Error('PoE1 bulk Runic Astrolabe check did not show poe.ninja value/trend without listings');

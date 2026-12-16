@@ -883,13 +883,21 @@ function validatePostDraft() {
 function incomingReplyText() {
   const incoming = state.incoming;
   if (incoming.status === 'declined') {
-    return `/w ${incoming.buyerCharacter} Nyxih #${incoming.code} declined — sorry, I can't take it right now`;
+    return incomingDeclineText();
   }
   return `/w ${incoming.buyerCharacter} Nyxih #${incoming.code} accepted — invite coming`;
 }
 
 function incomingInviteText() {
   return `/invite ${state.incoming.buyerCharacter}`;
+}
+
+/** Decline whisper sent/queued when the seller says no. */
+function incomingDeclineText() {
+  const incoming = state.incoming;
+  const listing = currentListingForIncoming();
+  const title = listing?.title || 'your service';
+  return `/w ${incoming.buyerCharacter} Your request for "${title}" was declined.`;
 }
 
 function requestWhisper(listing) {
@@ -1471,11 +1479,12 @@ function renderIncomingCard({ popup = false } = {}) {
       ${status === 'accepted' || status === 'invited' ? `<button class="svc-btn svc-btn-sm" type="button" data-action="mark-done" ${incoming.sellerDone ? 'disabled' : ''}>${incoming.sellerDone ? 'Done — waiting' : 'Mark done'}</button>` : ''}
       ${popup ? '' : `<button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="open-incoming">Open popup</button>`}
     </div>
-    <p class="svc-req-note"><strong>One action per click.</strong> Accept queues one reply whisper; Invite is a separate <code>/invite ${esc(incoming.buyerCharacter)}</code> click. When the buyer joins or leaves your area, Client.txt updates open spots automatically (Preview join/leave above simulates those lines). Copy is always available; nothing is sent automatically.</p>
+    <p class="svc-req-note"><strong>One action per click.</strong> Accept queues one reply whisper; Invite is a separate <code>/invite ${esc(incoming.buyerCharacter)}</code> click; Decline queues a decline whisper. The New request popup can Invite or Decline directly. When the buyer joins or leaves your area, Client.txt updates open spots automatically (Preview join/leave above simulates those lines). Copy is always available; nothing is sent automatically.</p>
   </article>`;
 }
 
 function renderIncomingDeclined() {
+  const message = state.incoming.declineMessage || incomingDeclineText();
   return `<article class="svc-req-card">
     <div class="svc-req-head">
       <div>
@@ -1484,7 +1493,7 @@ function renderIncomingDeclined() {
       </div>
       <span class="svc-code">${esc(state.incoming.code)}</span>
     </div>
-    <p class="svc-req-summary">The sample request was declined. Declining sends no game input.</p>
+    <p class="svc-req-summary">Request declined. Message queued for ${esc(state.incoming.buyerCharacter)}: <code>${esc(message)}</code></p>
     <div class="svc-req-actions">
       <button class="svc-btn svc-btn-primary svc-btn-sm" type="button" data-action="new-incoming">${icon('i-inbox')} Simulate new incoming request</button>
     </div>
@@ -1573,7 +1582,7 @@ function renderRequests() {
     <div>
       <span class="services-eyebrow">Requests</span>
       <h1 class="services-title">Request desk</h1>
-      <p class="services-sub">Seller side: accept, invite and mark done as separate clicks; open spots follow the buyer joining/leaving your area. Buyer side: confirm you got the service, then leave a short review.</p>
+      <p class="services-sub">Seller side: the New request popup gives one-click Invite or Decline; the desk keeps Accept, Copy, Mark done and open-spot sync. Buyer side: confirm you got the service, then leave a short review.</p>
     </div>
     <div class="services-page-actions">
       <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="new-incoming">${icon('i-inbox')} New sample request</button>
@@ -1593,7 +1602,7 @@ function renderRequests() {
   </div>
   <div class="svc-form-note" style="margin-top:12px">
     ${icon('i-shield')}
-    <div><strong>One click, one game action.</strong> Accept queues one reply whisper; Invite sends one <code>/invite</code>; Mark done, completion and reviews are server state changes with no game input. Open spots follow Client.txt area join/leave lines and the seller can edit them at any time. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
+    <div><strong>One click, one game action.</strong> Accept queues one reply whisper; Invite sends one <code>/invite</code>; Decline queues a decline whisper; Mark done, completion and reviews are server state changes with no game input. Open spots follow Client.txt area join/leave lines and the seller can edit them at any time. Nyxih never auto-accepts, auto-invites or retries. Copy is always available as a fallback.</div>
   </div>`;
 }
 
@@ -1667,58 +1676,6 @@ function renderMyListings() {
 
 /* ---------- modals ---------- */
 
-function renderIncomingModal() {
-  const incoming = state.incoming;
-  const listing = currentListingForIncoming();
-  const active = activeIncoming();
-  const status = incoming.status;
-  const buyer = {
-    id: 'buyer',
-    account: incoming.buyerAccount,
-    character: incoming.buyerCharacter,
-    className: incoming.buyerClass,
-    level: incoming.buyerLevel
-  };
-  if (!active && status !== 'declined') return '';
-  return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
-    <div class="svc-modal svc-modal-incoming" role="dialog" aria-modal="true" aria-label="Incoming request">
-      <div class="svc-modal-head">
-        <div>
-          <span class="svc-modal-kicker">${icon('i-inbox')} Incoming request</span>
-          <h2 class="svc-modal-title">${esc(buyer.account)} wants to book your service</h2>
-          <p class="svc-modal-sub">${esc(listing?.title || 'Your listing')} · ${esc(incoming.createdAtLabel)}</p>
-        </div>
-        <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close">×</button>
-      </div>
-      <div class="svc-modal-body">
-        <div class="svc-req-party">
-          ${avatarFor(buyer)}
-          <span class="svc-req-party-copy"><strong>${esc(buyer.account)}</strong><span>${esc(buyer.character)} · L${esc(buyer.level)} ${esc(buyer.className)}</span></span>
-          ${priceMarkup(incoming.priceAmount, incoming.priceCurrency, listing?.game || incoming.game)}
-        </div>
-        <div class="svc-req-actions" style="justify-content:space-between">
-          <span class="svc-status svc-status-${esc(status)}">${esc(INCOMING_STATUS_LABEL[status] || status)}</span>
-          <span class="svc-code">${esc(incoming.code)}</span>
-        </div>
-        ${incomingPartyMarkup()}
-        ${incoming.message ? `<div class="svc-whisper">${icon('i-copy')}<span><b>@From ${esc(incoming.buyerCharacter)}:</b> ${esc(incoming.message)}</span></div>` : ''}
-        <div class="svc-modal-info">${icon('i-shield')}<div><strong>One action per click.</strong> Accept sends one reply whisper; Invite sends one <code>/invite ${esc(incoming.buyerCharacter)}</code>; Decline sends no game input. When the buyer joins or leaves your area, Client.txt updates open spots automatically. Nothing is sent automatically; preview mode sends nothing at all.</div></div>
-        <div class="svc-whisper">${icon('i-copy')}<span><b>Reply:</b> ${esc(incomingReplyText())}</span></div>
-        <div class="svc-whisper">${icon('i-copy')}<span><b>Invite:</b> ${esc(incomingInviteText())}</span></div>
-      </div>
-      <div class="svc-modal-actions">
-        <button class="svc-btn svc-btn-primary" type="button" data-action="accept" ${status === 'pending' || status === 'seen' ? '' : 'disabled'}>${icon('i-check')} ${status === 'pending' || status === 'seen' ? 'Accept' : 'Accepted'}</button>
-        <button class="svc-btn" type="button" data-action="invite" ${status === 'accepted' ? '' : 'disabled'} title="${status === 'accepted' ? 'Send /invite (one game action)' : status === 'invited' ? 'Already invited' : 'Accept first — one game action per click'}">${icon('i-users')} ${status === 'invited' ? 'Invited' : 'Invite'}</button>
-        <button class="svc-btn svc-btn-danger" type="button" data-action="decline" ${status === 'pending' || status === 'seen' ? '' : 'disabled'}>${icon('i-close')} Decline</button>
-        <button class="svc-btn svc-btn-ghost" type="button" data-action="copy-reply">${icon('i-copy')} Copy reply</button>
-        <button class="svc-btn svc-btn-ghost" type="button" data-action="copy-invite" ${status === 'accepted' || status === 'invited' ? '' : 'disabled'}>${icon('i-copy')} Copy /invite</button>
-        ${status === 'accepted' || status === 'invited' ? `<button class="svc-btn" type="button" data-action="mark-done" ${incoming.sellerDone ? 'disabled' : ''}>${incoming.sellerDone ? 'Done — awaiting buyer' : 'Mark done'}</button>` : ''}
-        <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal">Dismiss</button>
-      </div>
-    </div>
-  </div>`;
-}
-
 function renderRequestModal() {
   if (!state.modal || state.modal.type !== 'request') return '';
   const listing = listingById(state.modal.listingId);
@@ -1770,7 +1727,7 @@ function renderHelpModal() {
       <div class="svc-modal-body">
         <ul class="svc-help-list">
           <li>${icon('i-users')}<span><strong>Presence:</strong> sellers show Available, AFK or Offline. While you are in game, AFK and return are read from Client.txt; “Available now” hides AFK/offline sellers. Listings are not deleted when someone goes offline.</span></li>
-          <li>${icon('i-inbox')}<span><strong>Requests:</strong> clicking Request sends one whisper — <code>/w Name requests: …</code>. The seller sees an incoming request and can Accept, Invite or Decline — each its own click, never combined and never automatic.</span></li>
+          <li>${icon('i-inbox')}<span><strong>Requests:</strong> clicking Request sends one whisper — <code>/w Name requests: …</code>. The seller sees a minimal <strong>New request</strong> popup with Invite / Decline. Invite sends one <code>/invite</code>; Decline queues a polite “your request was declined” whisper. The desk keeps Accept, Copy, Mark done and open-spot sync.</span></li>
           <li>${icon('i-users')}<span><strong>Open spots:</strong> the advertiser sets them and can edit them at any time. When an accepted buyer joins or leaves your area, Client.txt updates the open spots automatically.</span></li>
           <li>${icon('i-check')}<span><strong>Completion:</strong> the buyer confirms “I got the service”; only that unlocks a review. Unconfirmed requests auto-close after about a day.</span></li>
           <li>${icon('i-star')}<span><strong>Reviews:</strong> one Good or Bad vote plus optional short text per completed request; no open voting or star ratings. Self-reported signal, not proof.</span></li>
@@ -1897,7 +1854,6 @@ function renderSpotsModal() {
 
 function renderModal() {
   if (!state.modal) return '';
-  if (state.modal.type === 'incoming') return renderIncomingModal();
   if (state.modal.type === 'request') return renderRequestModal();
   if (state.modal.type === 'help') return renderHelpModal();
   if (state.modal.type === 'report') return renderReportModal();
@@ -1983,7 +1939,7 @@ async function copyWithToast(text, message) {
 function setTab(tab, { fresh = true } = {}) {
   if (!['board', 'post', 'requests', 'my'].includes(tab)) return;
   state.tab = tab;
-  state.modal = state.modal?.type === 'incoming' && tab === 'requests' ? state.modal : null;
+  state.modal = null;
   state.postError = '';
   if (fresh) renderFresh(); else render();
 }
@@ -2018,13 +1974,28 @@ function ensureAvailableListing(listingId) {
   return listing;
 }
 
-function openIncomingModal() {
-  if (!state.incoming || !activeIncoming()) {
+function openIncomingPopup({ reset = false } = {}) {
+  if (reset) {
     clearIncomingParty();
     state.incoming = defaultIncoming();
+    state.modal = null;
+    render({ keepScroll: true });
   }
-  state.modal = { type: 'incoming' };
-  render({ keepScroll: true });
+  // The popup is its own bottom-centre window owned by the main process, so it
+  // can open and act even while this Services window is closed.
+  void window.nyxih?.openIncomingRequest?.({ reset });
+}
+
+function openIncomingModal() {
+  const status = state.incoming?.status;
+  // Once accepted/invited, the request desk owns the flow.
+  if (['accepted', 'invited'].includes(status)) {
+    state.modal = null;
+    state.tab = 'requests';
+    renderFresh();
+    return;
+  }
+  openIncomingPopup({ reset: !['pending', 'seen'].includes(status) });
 }
 
 function openRequestModal(listingId) {
@@ -2034,37 +2005,89 @@ function openRequestModal(listingId) {
   render({ keepScroll: true });
 }
 
+function syncIncomingToMain() {
+  const incoming = state.incoming;
+  if (!incoming) return;
+  void window.nyxih?.servicesIncomingSync?.({
+    id: incoming.id,
+    code: incoming.code,
+    buyerAccount: incoming.buyerAccount,
+    buyerCharacter: incoming.buyerCharacter,
+    buyerClass: incoming.buyerClass,
+    buyerLevel: incoming.buyerLevel,
+    listingId: incoming.listingId,
+    summary: incoming.summary,
+    priceAmount: incoming.priceAmount,
+    priceCurrency: incoming.priceCurrency,
+    game: incoming.game,
+    message: incoming.message,
+    status: incoming.status,
+    sellerDone: Boolean(incoming.sellerDone),
+    declineMessage: incoming.declineMessage || '',
+    createdAtLabel: incoming.createdAtLabel
+  });
+}
+
+function applyIncomingStateFromMain(incoming, { renderNow = true } = {}) {
+  if (!incoming || typeof incoming !== 'object') return;
+  state.incoming = { ...state.incoming, ...incoming };
+  if (incoming.status === 'pending') clearIncomingParty();
+  if (renderNow) render({ keepScroll: true });
+}
+
+function applyIncomingActionFromMain(payload = {}) {
+  if (payload?.state) state.incoming = { ...state.incoming, ...payload.state };
+  if (payload.action === 'invite') {
+    showToast(`Invite queued: /invite ${state.incoming.buyerCharacter} (demo, one game action).`);
+  } else if (payload.action === 'decline') {
+    const message =
+      payload.message || state.incoming.declineMessage || incomingDeclineText();
+    state.incoming.declineMessage = message;
+    showToast(`Declined — message queued: ${message}`);
+  }
+}
+
 function acceptIncoming() {
   if (!['pending', 'seen'].includes(state.incoming.status)) return;
   state.incoming.status = 'accepted';
+  state.incoming.declineMessage = '';
+  syncIncomingToMain();
   showToast('Accepted — reply whisper queued (demo, one game action).');
 }
 
 function inviteIncoming() {
   if (state.incoming.status !== 'accepted') return;
   state.incoming.status = 'invited';
+  state.incoming.declineMessage = '';
+  syncIncomingToMain();
   showToast(`Invite queued: /invite ${state.incoming.buyerCharacter} (demo, one game action).`);
 }
 
 function declineIncoming() {
   if (!['pending', 'seen'].includes(state.incoming.status)) return;
+  const message = incomingDeclineText();
   state.incoming.status = 'declined';
   state.incoming.sellerDone = false;
-  showToast('Declined — no game input sent.');
+  state.incoming.declineMessage = message;
+  syncIncomingToMain();
+  showToast(`Declined — message queued: ${message}`);
 }
 
 function markDone() {
   if (!['accepted', 'invited'].includes(state.incoming.status)) return;
   state.incoming.sellerDone = true;
+  syncIncomingToMain();
   showToast('Marked done — waiting for the buyer to confirm.');
 }
 
 function resetIncoming() {
   clearIncomingParty();
   state.incoming = defaultIncoming();
-  state.modal = { type: 'incoming' };
+  state.modal = null;
   state.tab = 'requests';
   renderFresh();
+  syncIncomingToMain();
+  void window.nyxih?.openIncomingRequest?.({ reset: true });
 }
 
 function completeOutgoing() {
@@ -2702,7 +2725,8 @@ function applyPayload(payload) {
     state.tab = 'requests';
     clearIncomingParty();
     state.incoming = defaultIncoming();
-    state.modal = { type: 'incoming' };
+    state.modal = null;
+    void window.nyxih?.openIncomingRequest?.({ reset: true });
   }
 }
 
@@ -2743,6 +2767,8 @@ async function init() {
       renderFresh();
     });
     window.nyxih?.onServicesLog?.((event) => handleLogEvent(event));
+    window.nyxih?.onServicesIncomingState?.((incoming) => applyIncomingStateFromMain(incoming));
+    window.nyxih?.onServicesIncomingAction?.((payload) => applyIncomingActionFromMain(payload));
     renderFresh();
     try {
       const meta = await window.nyxih?.servicesMeta?.();
@@ -2760,6 +2786,12 @@ async function init() {
     }
     if (state.logStatus.afk && !state.user.autoPresence) {
       applyAutoPresence(true, { silent: true, initial: true });
+    }
+    try {
+      const incoming = await window.nyxih?.servicesIncomingState?.();
+      if (incoming) applyIncomingStateFromMain(incoming, { renderNow: false });
+    } catch {
+      /* preview fallback: keep the local sample request */
     }
     renderFresh();
     return;

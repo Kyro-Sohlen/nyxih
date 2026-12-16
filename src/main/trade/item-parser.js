@@ -427,6 +427,8 @@ function parseItem(raw, { game = 'poe1' } = {}) {
     if (mapTier && /map|waystone/i.test(item.itemClass || '')) item.mapTier = Number(mapTier[1]);
     const waystoneTier = /^Waystone Tier:\s*(\d+)/i.exec(trimmed);
     if (waystoneTier) item.mapTier = Number(waystoneTier[1]);
+    const areaLevel = /^Area Level:\s*(\d+)/i.exec(trimmed);
+    if (areaLevel) item.areaLevel = Number(areaLevel[1]);
     const revives = /^Revives:\s*(\d+)/i.exec(trimmed);
     if (revives) item.mapRevives = Number(revives[1]);
     const stack = /^Stack Size:\s*(\d+)\s*\/\s*(\d+)$/i.exec(trimmed);
@@ -596,7 +598,19 @@ function parseItem(raw, { game = 'poe1' } = {}) {
       if (!advanced && !/\d/.test(trimmed) && !/^[+-]/.test(trimmed)) {
         const knownPoe1Mod = game === 'poe1' && poeDb.classifyText(trimmed).length > 0;
         const corruptedImplicitBlock = Boolean(item.corrupted) && index === modStart;
-        if (!NUMBERLESS_MOD.test(trimmed) && !knownPoe1Mod && !corruptedImplicitBlock) continue;
+        // Logbook areas can print numberless identity lines such as
+        // "Area contains an additional Underground Area"; keep those so the
+        // trade presence filter can be built.
+        const logbookNumberless =
+          game === 'poe1' && /^Area contains an additional .+/i.test(trimmed);
+        if (
+          !NUMBERLESS_MOD.test(trimmed) &&
+          !knownPoe1Mod &&
+          !corruptedImplicitBlock &&
+          !logbookNumberless
+        ) {
+          continue;
+        }
       }
 
       const suffixMatch = trimmed.match(MOD_SUFFIX);
@@ -776,7 +790,10 @@ function shouldPriceAsCurrency(item, game = 'poe1') {
       item.itemClass || ''
     );
   }
-  return false;
+  // PoE1 currency classes that do not always print Rarity: Currency.
+  return /^(?:cursed ducat|embers of the allflame|delve socketable currency|incubators?)$/i.test(
+    item.itemClass || ''
+  );
 }
 
 module.exports = {

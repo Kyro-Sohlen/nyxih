@@ -17,7 +17,8 @@ to your own Client.txt for AFK and area join/leave lines (see
    - **Open Services** — the full board;
    - **Post a service** — the create-listing form;
    - **Requests** — incoming / outgoing request desk and reviews;
-   - **Preview incoming request** — opens the board and the seller request popup;
+   - **Preview incoming request** — opens the standalone seller request popup
+     directly (the big Services window stays closed);
    - category shortcuts (Boss/Trial/Leveling/Map/Challenges/Crafting/Bulk).
 2. **Tray → Services** opens the board directly.
 3. Inside the window, the top tabs switch between **Board**, **Post a service**,
@@ -30,9 +31,9 @@ to your own Client.txt for AFK and area join/leave lines (see
 | --- | --- |
 | Board | Available-now sellers (default) or all open listings; presence dots; category menu; search; game/league filter; cards with category-colour accent, seller character/class/level, rating, price, structured details, Request / Report / Your-listing actions. Own listing appears first with a “Your listing” flag and an incoming-request shortcut. |
 | Post a service | Category cards (Carries, Crafting services, Bulk exchange), subtype pills for carries, **required boss / trial dropdowns** (with Other fallback), **required title**, open spots, live card preview, icon-picked bulk item, currency icon, contact fields, safety rules and publish/reset. Publishing adds a sample listing to My listings and the board. |
-| Requests | Seller-side incoming request card (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done) with **Preview join / Preview leave** party sync, and buyer-side outgoing request card with status track, “I got the service”, Cancel, and the review prompt with Good / Bad, optional short text, Post review and Skip. |
+| Requests | Seller-side incoming request card (Accept / Invite / Decline / Copy reply / Copy `/invite` / Mark done) with **Preview join / Preview leave** party sync, and buyer-side outgoing request card with status track, “I got the service”, Cancel, and the review prompt with Good / Bad, optional short text, Post review and Skip. The desk is the detailed control surface; the popup stays minimal. |
 | My listings | Own open/paused sample listings with **Edit spots**, Bump and Pause/Resume, open/in-party counts, posting shortcut, linked-identity panel, rating totals, reviews modal and help. |
-| Incoming request popup | The seller popup: buyer, class/level, listing, price, message, request code, status, party sync controls, generated reply whisper and `/invite` command, Accept, Invite, Decline, Copy reply, Copy `/invite`, Mark done and Dismiss. Accept and Invite are separate buttons; Invite stays disabled until accepted. |
+| Incoming request popup | A **standalone bottom-centre window** (its own BrowserWindow, 468×188) — not a modal in Services, and it opens even while the big Services window is closed. It shows only: **New request**, the Nyxih divider, one line `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`, then **Invite** and **Decline**. Invite accepts + queues `/invite Astra`; Decline closes the popup and queues `/w Astra Your request for "…" was declined.`. No cards, message, code, reply/invite copy blocks or explanatory copy. |
 | Request modal | Buyer-side modal showing the exact product-name-free wording `/w Character requests: …`, Copy whisper and **Send request** (preview sends nothing). |
 | Reviews / Report / How it works | Seller review history (completed-request-only rule), report reasons/note, and the safety/flow explanation. |
 
@@ -65,9 +66,11 @@ Sample screenshots live in `Documentation/media/`:
   icon picker, price currency icons, live validation and preview card.
 - Readable type scale: Services text is at least 10.5 px and body copy is
   12.5–13 px (the 0.103.3 pass was too small).
-- Request lifecycle presentation and the one-action-per-click separation:
-  Accept queues one reply whisper; Invite is a separate `/invite`; Mark done
-  and completion are state changes; Copy is always available.
+- Minimal **New request** popup as a standalone bottom-centre window (title,
+  Nyxih divider, one-line ask, Invite / Decline), usable with Services closed.
+  Invite accepts + queues one `/invite`; Decline queues one “your request was
+  declined” whisper. The request desk keeps Accept, Copy, Mark done and
+  completion as separate state/action controls.
 - Buyer confirmation → review prompt → Good/Bad + optional text → Skip
   remembered; review tied to the completed request.
 - Report flow, seller reviews, safety/help copy, preview-mode notice.
@@ -112,8 +115,14 @@ data for IPC-backed calls will not change the layout.
 - Crafting copy: in-game trades/collateral only; never account access;
   collateral/materials are seller-declared.
 - No links/HTML/images/full item dumps; plain text and length caps.
-- Incoming request: Accept and Invite are separate clicks; no auto-accept,
-  auto-invite, retry or timed game action.
+- Incoming request popup: **Invite** and **Decline** are the two actions. Invite
+  accepts + queues one `/invite`; Decline queues one decline whisper. Each is
+  one user click; no auto-accept, auto-invite, retry or timed game action. The
+  request desk keeps the detailed Accept / Copy / Mark done controls.
+- The popup is main-process owned (demo state in the main process), so it opens
+  from the Companion menu's **Preview incoming request** without opening the
+  Services window. Popup actions sync back to the request desk when Services is
+  open, or are waiting there when it is opened later.
 - Reviews: one per completed request, buyer-confirmed completion only, optional
   ≤200-char text, no open votes or stars, Skip remembered.
 - Banned services (account sharing, piloting, RMT, botting, scripts) are called

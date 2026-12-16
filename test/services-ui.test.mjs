@@ -20,7 +20,7 @@ function loadServicesWindow() {
     console,
     setTimeout,
     clearTimeout,
-    window: {},
+    window: { nyxih: {} },
     document: {
       readyState: 'loading',
       activeElement: null,
@@ -32,7 +32,7 @@ function loadServicesWindow() {
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    `${source}\n;globalThis.__servicesWindow = { state, BULK_TYPES, defaultPostDraft, bulkItemIsBeast, bulkTypeOptions, beastBulkCount, bulkDisplayItems, bulkPickerMatches, bulkCountLabel, bulkGridMarkup, renderBulkItemPicker, renderPost, handleClick, handleChange };`,
+    `${source}\n;globalThis.__servicesWindow = { state, window, BULK_TYPES, defaultPostDraft, defaultIncoming, bulkItemIsBeast, bulkTypeOptions, beastBulkCount, bulkDisplayItems, bulkPickerMatches, bulkCountLabel, bulkGridMarkup, renderBulkItemPicker, renderPost, renderIncomingDeclined, incomingDeclineText, declineIncoming, applyIncomingStateFromMain, applyIncomingActionFromMain, syncIncomingToMain, openIncomingModal, acceptIncoming, inviteIncoming, handleClick, handleChange };`,
     sandbox,
     { filename: 'services-window.js' }
   );
@@ -72,7 +72,33 @@ test('Services window is a self-contained preview for the intended service flows
   assert.match(js, /function defaultOutgoing\(\)/);
   assert.match(js, /The Arbiter/);
   assert.match(js, /One action per click/);
-  assert.match(js, /Accept queues one reply whisper; Invite is a separate/);
+  assert.match(js, /Decline queues a decline whisper/);
+  assert.match(js, /New request/);
+  assert.match(js, /function incomingDeclineText/);
+  assert.match(js, /was declined\./);
+  assert.match(js, /window\.nyxih\?\.openIncomingRequest\?\./);
+  assert.doesNotMatch(js, /function renderIncomingModal/);
+  assert.doesNotMatch(js, /svc-modal-mini/);
+  assert.doesNotMatch(js, /data-action="popup-/);
+
+  // The popup is its own bottom-centre window, not a modal inside Services.
+  const incomingHtml = read('src/renderer/incoming-request.html');
+  const incomingJs = read('src/renderer/js/incoming-request.js');
+  const incomingCss = read('src/renderer/styles/incoming-request.css');
+  assert.match(incomingHtml, /id="incoming-root"/);
+  assert.match(incomingHtml, /incoming-request\.js/);
+  assert.match(incomingHtml, /incoming-request\.css/);
+  assert.match(incomingJs, /New request/);
+  assert.match(incomingJs, /@From \$\{buyer\}: Requested to join/);
+  assert.match(incomingJs, /brand-rule incoming-rule/);
+  assert.match(incomingJs, /src = '\.\/assets\/div\.png'/);
+  assert.match(incomingJs, /incomingRequestAction/);
+  assert.match(incomingJs, /data-action = 'invite'|dataset\.action = 'invite'/);
+  assert.match(incomingJs, /dataset\.action = 'decline'/);
+  assert.match(incomingCss, /\.incoming-popup/);
+  assert.match(incomingCss, /border-radius: 13px/);
+  assert.match(read('src/renderer/js/views/services.js'), /openIncomingRequest\?\.\(\{ reset: true \}\)/);
+  assert.match(read('src/renderer/js/views/services.js'), /data-open-incoming="1"/);
   assert.match(js, /Review request/);
   assert.match(js, /Mark done/);
   assert.match(js, /Report listing/);
@@ -447,4 +473,85 @@ test('Picking a Bestiary beast auto-selects the Beasts bulk type', () => {
   click({ action: 'pick-bulk-item', itemId: 'exalted', itemName: 'Exalted Orb' });
   assert.equal(svc.state.postDraft.unit, 'Exalted Orb');
   assert.equal(svc.state.postDraft.bulkType, 'currency');
+});
+
+test('Incoming request opens the standalone bottom-centre popup, never a Services modal', () => {
+  const svc = loadServicesWindow();
+  svc.state.incoming = svc.defaultIncoming();
+  const calls = [];
+  svc.window.nyxih = { openIncomingRequest: (payload) => calls.push(payload) };
+  svc.openIncomingModal();
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].reset, false);
+  assert.equal(svc.state.modal, null);
+
+  // Once accepted/invited, the desk owns the flow; no new-request popup.
+  svc.state.incoming = { ...svc.state.incoming, status: 'invited' };
+  calls.length = 0;
+  svc.openIncomingModal();
+  assert.equal(calls.length, 0);
+  assert.equal(svc.state.tab, 'requests');
+});
+
+test('Decline queues a clear "your request was declined" whisper and syncs to the popup/main state', () => {
+  const svc = loadServicesWindow();
+  svc.state.incoming = svc.defaultIncoming();
+  const syncs = [];
+  svc.window.nyxih = { servicesIncomingSync: (state) => syncs.push(state) };
+  svc.declineIncoming();
+  assert.equal(svc.state.incoming.status, 'declined');
+  assert.equal(
+    svc.state.incoming.declineMessage,
+    '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.'
+  );
+  assert.match(svc.state.toast, /Declined — message queued/);
+  assert.equal(syncs.length, 1);
+  assert.equal(syncs[0].status, 'declined');
+  assert.equal(syncs[0].declineMessage, svc.state.incoming.declineMessage);
+  const declined = svc.renderIncomingDeclined();
+  assert.match(declined, /Request declined/);
+  assert.match(declined, /Message queued for Astra/);
+  assert.match(declined, /Your request for/);
+  clearTimeout(svc.state.toastTimer);
+});
+
+test('Popup actions update the request desk: Invite accepts+invites; Decline shows the queued message', () => {
+  const svc = loadServicesWindow();
+  svc.state.incoming = svc.defaultIncoming();
+  svc.applyIncomingActionFromMain({
+    action: 'invite',
+    message: '/invite Astra',
+    state: { status: 'invited', sellerDone: false }
+  });
+  assert.equal(svc.state.incoming.status, 'invited');
+  assert.match(svc.state.toast, /Invite queued: \/invite Astra/);
+  clearTimeout(svc.state.toastTimer);
+
+  const declined = loadServicesWindow();
+  declined.state.incoming = declined.defaultIncoming();
+  const message = '/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.';
+  declined.applyIncomingActionFromMain({
+    action: 'decline',
+    message,
+    state: { status: 'declined', declineMessage: message, sellerDone: false }
+  });
+  assert.equal(declined.state.incoming.status, 'declined');
+  assert.equal(declined.state.incoming.declineMessage, message);
+  assert.match(declined.state.toast, /Declined — message queued/);
+  assert.match(declined.renderIncomingDeclined(), /Message queued for Astra/);
+  clearTimeout(declined.state.toastTimer);
+});
+
+test('Request-desk Accept/Invite keep the standalone popup state in sync', () => {
+  const svc = loadServicesWindow();
+  svc.state.incoming = svc.defaultIncoming();
+  const syncs = [];
+  svc.window.nyxih = { servicesIncomingSync: (state) => syncs.push(state) };
+  svc.acceptIncoming();
+  assert.equal(svc.state.incoming.status, 'accepted');
+  assert.equal(syncs.at(-1).status, 'accepted');
+  svc.inviteIncoming();
+  assert.equal(svc.state.incoming.status, 'invited');
+  assert.equal(syncs.at(-1).status, 'invited');
+  clearTimeout(svc.state.toastTimer);
 });

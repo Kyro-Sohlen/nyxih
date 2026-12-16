@@ -1,5 +1,93 @@
 # Changelog
 
+## 0.106.0 - 2026-12-16 - Standalone request popup, gem tooltips, PoE1 edge cases
+
+### Report
+
+- Services incoming request was a modal inside the big Services window; the
+  requested design is a small, non-harassing **independent window at the bottom
+  edge of the screen**, with only title, Nyxih divider, the one-line request and
+  **Invite / Decline**, still usable when Services is closed.
+- In-game trade shows a gem's **two sockets**, keyword tags, Level/Cost/Cooldown,
+  Requires and the skill description; Nyxih showed only Level/Cost/Cooldown,
+  `Item Level: 0`, Requires and price.
+- User asked whether the PoE1 item data already handles the same kind of edge
+  cases as the PoE2 pass.
+
+### Standalone New request popup
+
+- New frameless 468×188 `incoming-request` window (own renderer/CSS/JS),
+  positioned bottom-centre of the primary work area with an 18 px gap.
+- Content only: **New request**, `assets/div.png` brand rule, line
+  `@From Astra: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"`,
+  **Invite** and **Decline** (plus close ×). No Accept/Copy/code/card/explanatory
+  copy.
+- Main-process owned incoming state (`demoIncomingRequestState`,
+  `openIncomingRequestWindow`, `handleIncomingRequestAction`,
+  `syncIncomingFromServices`); Services and the popup sync both ways through
+  IPC. Invite accepts + queues `/invite Astra`; Decline queues
+  `/w Astra Your request for "T16 Waystone carry — 5 runs" was declined.`.
+- Companion **Preview incoming request** opens the popup only — the Services
+  window stays closed. Opening Services later shows the resulting state/message
+  on the request desk.
+- Removed the old in-window `.svc-modal-mini` (and renderer JS/CSS).
+- Startup smoke covers Services open + Services closed standalone popup,
+  bottom-centre bounds, 468×188, exact one-line text, two buttons, decline
+  whisper, invite → party sync, and the desk decline card.
+
+### Gem tooltips (Trade Search + Price Check)
+
+- `search-service.js` `buildPreview`: tag-only property
+  (`[Attack], [Buff], [Trigger], [AoESkill|AoE], [DurationSkill|Duration]`)
+  becomes `tags`; `gemSockets` (falling back to `sockets` for PoE1),
+  `description` (`secDescrText`), `helpText` (`descrText`) and `gem` are
+  carried; item class stays `Gem`.
+- `mapFetchedListings` carries `gem`, `gemLevel`, `gemLevelMax`.
+- Trade Search card and Price Check GGG detail render socket circles,
+  underlined uppercase tags and the description; hide `Item Level` for gems
+  with no item level.
+- Price Check now also expands preview-only listings (no `displayMods`) into
+  the GGG detail, fixing gems (which have no mods) showing "No mod lines
+  returned".
+- New `test/gem-detail.test.mjs`; Trade Search startup smoke renders a Rain of
+  Blades gem card and asserts sockets/tags/description/stats/no Item Level.
+
+### PoE1 edge-case pass
+
+- **Logbooks:** map area/faction lines to `pseudo_logbook_area_*` /
+  `pseudo_logbook_faction_*` presence filters and default-tick them; parse
+  numberless `Area contains an additional Underground Area`
+  (`implicit.stat_1160596338`, default-ticked); normalise plural
+  `Chest Markers` to GGG's singular `implicit.stat_4160330571`; send
+  `map_filters.area_level`; keep rolled regional implicits optional.
+- **Blueprints / Contracts:** parse `Area Level` and send
+  `map_filters.area_level`; default-tick revealed heist/job requirement rows.
+- **Rolled implicits:** ranged base implicits default-tick for Tinctures, Heist
+  equipment and Grafts; Relic/Breachstone/Enshrouded random implicits
+  default-tick; fixed base implicits (Idols, Charts) stay optional.
+- **Sanctum Research:** map to `sanctum.research` and pin `Forbidden Tome`
+  (live: 2,396 listings). **Charts:** resolve display names
+  (`Chart (Abyssal Plain)`) to GGG trade types (`AbyssalPlain`) and send area
+  level. **Pieces:** map to `currency.piece`.
+- **Ledger corrected:** `Sanctified Relics`, `Memories`, `Gold`,
+  `Metamorph Samples` and `Vault Keys` removed from supported/currency claims
+  (no live trade type/market; untradeable/legacy); `Charms` (absent from the
+  local 80-class list) and `RemovedItem` (internal) documented. PoE1
+  **62/80** supported, **18** explicitly unsupported; PoE2 stays 69/96.
+- Currency class routing extended for PoE1 `Cursed Ducat`,
+  `Embers of the Allflame`, `Delve Socketable Currency`, `Incubators`.
+- New tests cover logbook identity/level/query, blueprint/contract level+jobs,
+  tincture/heist/graft/idol/relic implicits, Sanctum Research, chart type
+  resolution, and the updated class ledger.
+
+### Verification
+
+- 353/353 automated checks; 112 overlay audit checks; startup smoke `SMOKE_OK`.
+- Live probes (temporary budget): Rain of Blades gem fetch; Forbidden Tome
+  `sanctum.research` 2,396; Prismatic Tincture `tincture` 4,028.
+- Installed 0.106.0 self-update from 0.105.0 + feature/state verification
+  recorded in release notes.
+
 ## 0.105.0 - 2026-12-16 - PoE2 Tablets + endgame item-class coverage
 
 ### Report

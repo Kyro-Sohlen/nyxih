@@ -1538,14 +1538,148 @@ check(
       coverageTest.includes('POE2_UNSUPPORTED') &&
       coverageTest.includes('POE1_UNSUPPORTED') &&
       coverageTest.includes('69, \'PoE2 supported classes\'') &&
-      coverageTest.includes('66, \'PoE1 supported classes\'') &&
+      coverageTest.includes('62, \'PoE1 supported classes\'') &&
       coverageTest.includes('unsupported-class') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('69 supported') &&
-      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('66 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('62 supported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('18 explicitly unsupported') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Logbooks (edge-case pass)') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charms') &&
       read('docs/ENDGAME-ITEM-SUPPORT.md').includes('No silent fallback')
     );
   })(),
   'Tradeable classes (Tablets, Waystones, Logbooks, Relics, Baryas, Ultimatums, Breachstones, uncut/meta gems, PoE1 heist/league items) must map; untradeable/legacy classes must be listed; unknown classes must fail clearly'
+);
+check(
+  'Services New request is a standalone bottom-centre popup (not a Services modal), works with Services closed, and queues the decline whisper',
+  (() => {
+    const js = read('src/renderer/js/services-window.js');
+    const popup = read('src/renderer/js/incoming-request.js');
+    const popupHtml = read('src/renderer/incoming-request.html');
+    const popupCss = read('src/renderer/styles/incoming-request.css');
+    const windowSrc = read('src/main/window.js');
+    const main = read('src/main/main.js');
+    const menu = read('src/renderer/js/views/services.js');
+    return (
+      windowSrc.includes('function createIncomingRequestWindow') &&
+      windowSrc.includes('INCOMING_REQUEST') &&
+      windowSrc.includes('workArea') &&
+      main.includes('function openIncomingRequestWindow') &&
+      main.includes('function incomingDeclineWhisper') &&
+      main.includes('function handleIncomingRequestAction') &&
+      main.includes('servicesPopupStandaloneOk') &&
+      main.includes('openIncomingRequestWindow({ reset: true })') &&
+      main.includes('incomingRequestWindow.getBounds()') &&
+      main.includes("services-incoming") &&
+      js.includes('window.nyxih?.openIncomingRequest?.') &&
+      !js.includes('function renderIncomingModal') &&
+      !js.includes('svc-modal-mini') &&
+      !js.includes('data-action="popup-') &&
+      js.includes('function incomingDeclineText') &&
+      js.includes('was declined.') &&
+      js.includes('Message queued for') &&
+      js.includes('state.incoming.declineMessage = message') &&
+      popup.includes('New request') &&
+      popup.includes('Requested to join') &&
+      popup.includes('brand-rule incoming-rule') &&
+      popup.includes("src = './assets/div.png'") &&
+      popup.includes('incomingRequestAction') &&
+      popup.includes("dataset.action = 'invite'") &&
+      popup.includes("dataset.action = 'decline'") &&
+      popupHtml.includes('incoming-root') &&
+      popupCss.includes('.incoming-popup') &&
+      menu.includes("button.dataset.openIncoming === '1'") &&
+      menu.includes('openIncomingRequest?.({ reset: true })') &&
+      menu.includes('data-open-incoming="1"') &&
+      read('test/services-ui.test.mjs').includes('standalone bottom-centre popup') &&
+      read('docs/SERVICES-UI.md').includes('standalone bottom-centre window') &&
+      read('docs/SERVICES.md').includes('standalone bottom-centre') &&
+      read('src/renderer/assets/div.png').length > 0
+    );
+  })(),
+  'The seller popup must be its own bottom-centre window: New request, Nyxih divider, one ask line, Invite/Decline; opens with Services closed; detailed actions stay in the desk; Decline queues a clear whisper'
+);
+check(
+  'PoE1 edge cases: logbook area/faction/Underground, blueprint/contract level + jobs, rolled implicits, Sanctum Research pin, chart type mapping, corrected currency/legacy ledger',
+  (() => {
+    const client = read('src/main/trade/client.js');
+    const query = read('src/main/trade/query.js');
+    const parser = read('src/main/trade/item-parser.js');
+    const categories = read('src/main/trade/categories.js');
+    const tests = read('test/endgame-classes.test.mjs');
+    return (
+      client.includes('function poe1LogbookGroups') &&
+      client.includes('pseudo_logbook_area_') &&
+      client.includes('pseudo_logbook_faction_') &&
+      client.includes('implicit.stat_1160596338') &&
+      client.includes('additional Chest Markers') &&
+      client.includes('baseImplicitRolled') &&
+      client.includes('rolledBaseImplicitIds') &&
+      client.includes('poe1ImplicitItem') &&
+      client.includes('enabledByDefault: true') &&
+      parser.includes('logbookNumberless') &&
+      parser.includes('const areaLevel') &&
+      parser.includes('cursed ducat|embers of the allflame|delve socketable currency|incubators?') &&
+      query.includes('const isLogbook') &&
+      query.includes('const isHeistMission') &&
+      query.includes('const isChart') &&
+      query.includes('const isSanctumResearch') &&
+      query.includes('mapFilters.area_level') &&
+      categories.includes("'Sanctum Research': 'sanctum.research'") &&
+      categories.includes("Pieces: 'currency.piece'") &&
+      !categories.includes("Memories: 'memoryline'") &&
+      !categories.includes("Sanctified Relics: 'sanctum.relic'") &&
+      read('src/main/trade/items-data.js').includes('displayToType') &&
+      client.includes('displayToType') &&
+      tests.includes('PoE1 logbooks pin area/faction/Underground identity') &&
+      tests.includes('PoE1 rolled implicits tick by default') &&
+      tests.includes('PoE1 Relic random implicits default-tick') &&
+      tests.includes('PoE1 Contracts send area level') &&
+      tests.includes('62, \'PoE1 supported classes\'') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Logbooks (edge-case pass)') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charts:') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Charms')
+    );
+  })(),
+  'PoE1 must handle logbook identity, blueprint/contract level+jobs, rolled implicits, Sanctum Research, chart type mapping, and list its true unsupported/legacy classes'
+);
+check(
+  'Gem listing detail shows sockets, tags, Level/Cost/Cooldown, Requires and description, and hides bogus Item Level 0 in Trade Search and Price Check',
+  (() => {
+    const service = read('src/main/trade/search-service.js');
+    const search = read('src/renderer/js/search.js');
+    const price = read('src/renderer/js/views/price.js');
+    const css = read('src/renderer/styles/search-ggg.css');
+    const main = read('src/main/main.js');
+    return (
+      service.includes('const tagOnly') &&
+      service.includes('const gemSockets') &&
+      service.includes('item.secDescrText') &&
+      service.includes('gemSockets') &&
+      service.includes('gem: Boolean(listing.gem)') &&
+      search.includes('const gemSockets = Array.isArray(preview.gemSockets)') &&
+      search.includes('const tags = Array.isArray(preview.tags)') &&
+      search.includes('const showIlvl') &&
+      search.includes('class="ggg-gem-sockets"') &&
+      search.includes('class="ggg-tags"') &&
+      search.includes('class="ggg-description"') &&
+      price.includes('const gemSockets = Array.isArray(preview.gemSockets)') &&
+      price.includes('const tags = Array.isArray(preview.tags)') &&
+      price.includes('class="ggg-gem-sockets"') &&
+      price.includes('class="ggg-tags"') &&
+      price.includes('class="ggg-description"') &&
+      price.includes('listing.preview.tags') &&
+      css.includes('.ggg-gem-socket') &&
+      css.includes('.ggg-tag') &&
+      css.includes('.ggg-description') &&
+      main.includes('searchGemCardOk') &&
+      read('test/gem-detail.test.mjs').includes('Rain of Blades') &&
+      read('docs/GEM-TOOLTIP.md').includes('Item Level: 0') &&
+      read('docs/FEATURES.md').includes('GEM-TOOLTIP.md') &&
+      read('README.md').includes('GEM-TOOLTIP.md')
+    );
+  })(),
+  'Gem tooltips must show two sockets, keyword tags, skill description, Level/Cost/Cooldown/Requires and no Item Level 0; both listing views must render them'
 );
 
 for (const entry of checks) {

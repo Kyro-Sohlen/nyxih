@@ -978,6 +978,15 @@ function renderResults(result) {
     const typeLine = (listing.typeLine || listing.baseType || '').trim();
     const title = fullName && fullName !== typeLine ? fullName : typeLine || fullName || 'Unknown item';
     const subtitle = typeLine && typeLine !== title ? typeLine : '';
+    const preview = listing.preview || {};
+    const isGem =
+      Boolean(preview.gem) ||
+      Boolean(listing.gem) ||
+      listing.rarity === 'gem' ||
+      /gem/i.test(String(listing.itemClass || ''));
+    const gemSockets = Array.isArray(preview.gemSockets) ? preview.gemSockets : [];
+    const tags = Array.isArray(preview.tags) ? preview.tags : [];
+    const description = String(preview.description || '');
     const icon = listing.icon
       ? `<span class="result-icon-frame rarity-border-${rarity}"><img class="result-icon" src="${esc(listing.icon)}" alt="" loading="lazy" /></span>`
       : `<span class="result-icon-frame result-icon-empty"></span>`;
@@ -1090,6 +1099,21 @@ function renderResults(result) {
         ? `Level: ${requirement.values.join(', ')}`
         : `${requirement.values.join(', ')} ${requirement.name}`)
       .join(', ');
+    const showIlvl = !(isGem && !(Number(listing.ilvl) > 0));
+    const socketsHtml = gemSockets.length
+      ? `<div class="ggg-gem-sockets" aria-label="Gem sockets">${gemSockets
+          .map(
+            (socket) =>
+              `<span class="ggg-gem-socket" title="Gem socket${socket && socket !== 'W' ? ` (${esc(socket)})` : ''}"></span>`
+          )
+          .join('')}</div>`
+      : '';
+    const tagsHtml = tags.length
+      ? `<div class="ggg-tags">${tags.map((tag) => `<span class="ggg-tag">${esc(tag)}</span>`).join('')}</div>`
+      : '';
+    const descriptionHtml = description
+      ? `<div class="ggg-description">${esc(description)}</div>`
+      : '';
     const listed = listedAgo(listing.indexed);
     const buyoutLine =
       Number.isFinite(Number(listing.price?.amount)) && listing.price?.currency
@@ -1114,13 +1138,24 @@ function renderResults(result) {
             ${subtitle ? `<div class="ggg-subtitle">${esc(subtitle)}</div>` : ''}
             ${listing.corrupted ? `<div class="ggg-corrupt">${esc('Corrupted')}</div>` : ''}
           </div>
+          ${socketsHtml}
+          ${tagsHtml}
           ${propertyRows ? `<div class="ggg-props">${propertyRows}</div>` : ''}
           ${propertyRows ? '<div class="ggg-divider ggg-divider-props"></div>' : ''}
-          <div class="ggg-meta">
-            <button class="ggg-meta-line is-sortable ${itemLevelActive ? 'is-sorted' : ''}" type="button" data-sort-key="ilvl" title="Sort by item level">${esc('Item Level:')} <strong>${esc(listing.ilvl ?? '—')}</strong>${itemLevelArrow}</button>
+          ${
+            showIlvl || requirementText
+              ? `<div class="ggg-meta">
+            ${
+              showIlvl
+                ? `<button class="ggg-meta-line is-sortable ${itemLevelActive ? 'is-sorted' : ''}" type="button" data-sort-key="ilvl" title="Sort by item level">${esc('Item Level:')} <strong>${esc(listing.ilvl ?? '—')}</strong>${itemLevelArrow}</button>`
+                : ''
+            }
             ${requirementText ? `<div class="ggg-meta-line">${esc('Requires:')} <strong>${esc(requirementText)}</strong></div>` : ''}
-          </div>
+          </div>`
+              : ''
+          }
           ${mods ? `<div class="ggg-divider"></div><div class="ggg-mods">${mods}</div>` : ''}
+          ${descriptionHtml}
           ${buyoutLine}
           ${statChips ? `<div class="ggg-stats">${statChips}</div>` : ''}
         </div>

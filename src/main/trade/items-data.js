@@ -73,6 +73,7 @@ function build(groups, fetchedAt) {
   const uniques = new Set();
   const uniquesByBase = new Map();
   const baseDisplay = new Map();
+  const displayToType = new Map();
   const gemBaseTypes = new Map();
   const gemVariants = new Map();
   const meta = new Map();
@@ -82,6 +83,7 @@ function build(groups, fetchedAt) {
       if (type) {
         bases.add(type);
         baseDisplay.set(type.toLowerCase(), type);
+        if (entry.text) displayToType.set(String(entry.text).toLowerCase(), type);
         if (!meta.has(type.toLowerCase())) {
           meta.set(type.toLowerCase(), { group: group.id, label: group.label || group.id });
         }
@@ -103,7 +105,17 @@ function build(groups, fetchedAt) {
       }
     }
   }
-  return { bases, uniques, uniquesByBase, baseDisplay, gemBaseTypes, gemVariants, meta, fetchedAt };
+  return {
+    bases,
+    uniques,
+    uniquesByBase,
+    baseDisplay,
+    displayToType,
+    gemBaseTypes,
+    gemVariants,
+    meta,
+    fetchedAt
+  };
 }
 
 /**

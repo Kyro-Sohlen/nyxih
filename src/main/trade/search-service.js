@@ -309,11 +309,26 @@ function buildPreview(item = {}) {
       .filter((value) => value !== null && value !== undefined && value !== '')
       .map((value) => cleanTradeTokens(value));
   const properties = [];
+  const tags = [];
   let itemClass = '';
+  const gem =
+    String(item.frameTypeId || '').toLowerCase() === 'gem' || Number(item.frameType) === 4;
   for (const property of item.properties || []) {
-    const name = cleanTradeTokens(property.name);
+    const rawName = String(property.name || '');
+    const name = cleanTradeTokens(rawName);
     const propertyValues = values(property);
     if (!propertyValues.length) {
+      // Gems put their keyword tags in a value-less property whose name is the
+      // raw "[Attack], [Buff], [Trigger], [AoESkill|AoE], …" markup. Extract
+      // those as tags instead of mistaking it for the item class.
+      const tagOnly = /^(?:\s*\[[^\]]+\]\s*[,/]?\s*)+$/i.test(rawName);
+      const tagTokens = [...rawName.matchAll(/\[([^\]|]+)(?:\|([^\]]+))?\]/g)].map((match) =>
+        cleanTradeTokens(match[2] || match[1])
+      );
+      if (tagOnly && tagTokens.length) {
+        tags.push(...tagTokens);
+        continue;
+      }
       if (!itemClass && name) itemClass = name;
       continue;
     }
@@ -324,12 +339,28 @@ function buildPreview(item = {}) {
       value: propertyNumberValue(propertyValues)
     });
   }
+  const gemSockets = gem
+    ? Array.isArray(item.gemSockets) && item.gemSockets.length
+      ? item.gemSockets.map((socket) => cleanTradeTokens(String(socket || 'W')))
+      : Array.isArray(item.sockets)
+        ? item.sockets.map((socket) =>
+            cleanTradeTokens(String(socket?.type || socket?.colour || socket?.color || 'W'))
+          )
+        : []
+    : [];
+  const description = cleanTradeTokens(item.secDescrText || item.descrText || '');
+  const helpText = item.secDescrText ? cleanTradeTokens(item.descrText || '') : '';
   return {
-    itemClass,
+    itemClass: itemClass || (gem ? 'Gem' : ''),
     properties,
     requirements: (item.requirements || [])
       .map((requirement) => ({ name: cleanTradeTokens(requirement.name), values: values(requirement) }))
-      .filter((requirement) => requirement.name && requirement.values.length)
+      .filter((requirement) => requirement.name && requirement.values.length),
+    tags: [...new Set(tags)],
+    description,
+    helpText,
+    gem,
+    gemSockets
   };
 }
 
@@ -419,6 +450,9 @@ async function mapFetchedListings(fetched, { normalized, league, cacheDir }) {
       account: listing.account,
       indexed: listing.indexed,
       rarity: listing.rarity,
+      gem: Boolean(listing.gem),
+      gemLevel: listing.gemLevel ?? null,
+      gemLevelMax: Boolean(listing.gemLevelMax),
       name: listing.name,
       typeLine: listing.typeLine,
       baseType: listing.baseType,
