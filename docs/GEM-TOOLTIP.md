@@ -86,7 +86,13 @@ fetch, temporary rate budget):
   Trade Search follows the profile to **Path of Exile 2** (header `PATH OF
   EXILE 2`, league `Conquerors of Wraeclast`), and startup smoke additionally
   verifies that typing `rain of blades` finds the gem in PoE2 autocomplete.
-  The listing itself is still a deterministic smoke fixture; the live PoE2
-  search (`type: "Rain of Blades"`) was probed separately (973 listings).
+  The listing in that capture is still a deterministic smoke fixture; the live
+  PoE2 search (`type: "Rain of Blades"`) was probed separately (973 listings)
+  and then run end-to-end in the installed 0.106.1 build: typing `rain of
+  blades` under the **Path of Exile 2 / Conquerors of Wraeclast** header found
+  the gem and the live search returned **972** listings with real gem cards
+  (two sockets, ATTACK/BUFF/TRIGGER/AOE/DURATION, Level 20 (Max), Cost 59 Ward,
+  Cooldown Time 10.00s, Requires Level 90, description) — see
+  [search-rain-of-blades.png](../Documentation/media/search-rain-of-blades.png).
   See [TRADE-SEARCH-GAME-PROFILE.md](TRADE-SEARCH-GAME-PROFILE.md).
 - Full suite and overlay audit counts are recorded in the release notes.

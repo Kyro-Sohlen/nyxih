@@ -68,7 +68,18 @@
   in-person uncut listings exist (Uncut Spirit Gem L4 `any` → 531); all 42
   uncut levels priced; `Forbidden Tome` and `Prismatic Tincture` probes from
   0.106.0 remain valid.
-- Installed verification recorded below after the 0.106.1 update.
+- **Installed 0.106.1 verification:** installed 0.106.0 auto-updated to 0.106.1
+  (setup downloaded, restart, installed). Installed `Nyxih.exe --smoke`
+  returned `SMOKE_OK` with `profileRestoredOk`, `searchOtherHintOk`,
+  `searchProfileSwitchOk`, `searchGemCardOk`, Services popup/standalone and
+  tablet flags true and no renderer errors; post-smoke profile `poe2` + auto
+  `true` (the profile is no longer overwritten). End-to-end installed Trade
+  Search: header `PATH OF EXILE 2`, league `Conquerors of Wraeclast`,
+  autocomplete found `Rain of Blades`, Search returned **972** live listings
+  with sockets/tags/stats/description; capture
+  `Documentation/media/search-rain-of-blades.png`. Installed app left running
+  with automatic PoE2 detection; installed-build captures copied to
+  `Documentation/media`.
 
 ## 0.106.0 - 2026-12-16 - Standalone request popup, gem tooltips, PoE1 edge cases
 

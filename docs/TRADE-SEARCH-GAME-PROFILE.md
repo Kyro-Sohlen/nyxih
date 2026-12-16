@@ -110,6 +110,11 @@ just PoE1. Confirm with a live probe: `type: "Rain of Blades"` on
 - Live probes used a temporary rate budget: PoE2 `Rain of Blades` item search
   (973), PoE2 uncut searches (in-person listings exist), all 42 uncut currency
   levels priced through poe.ninja.
+- **Installed 0.106.1 end-to-end:** Trade Search opened with header `PATH OF
+  EXILE 2` and league `Conquerors of Wraeclast`; typing `rain of blades` showed
+  the Gems suggestion; selecting it and pressing Search returned **972** live
+  listings with the full gem cards. Capture:
+  [search-rain-of-blades.png](../Documentation/media/search-rain-of-blades.png).
 
 ## Operating note
 
