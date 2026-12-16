@@ -262,7 +262,9 @@ function registerIpc(ctx) {
   ipcMain.handle('nyxih:trade-search:save', (_event, payload) => ctx.tradeSearchSave?.(payload) || { ok: false });
   ipcMain.handle('nyxih:trade-search:delete', (_event, id) => ctx.tradeSearchDelete?.(id) || false);
   ipcMain.handle('nyxih:trade-search:category', (_event, payload) => ctx.tradeSearchSetCategory?.(payload) || { ok: false });
-  ipcMain.handle('nyxih:trade-search:suggest', (_event, term) => ctx.tradeSearchSuggest?.(String(term || '')) || []);
+  ipcMain.handle('nyxih:trade-search:suggest', (_event, term, game) =>
+    ctx.tradeSearchSuggest?.(String(term || ''), game) || []
+  );
   ipcMain.handle('nyxih:trade-search:icons', () => ctx.tradeSearchIcons?.() || []);
   ipcMain.handle('nyxih:trade-search:close', () => {
     ctx.tradeSearchClose?.();

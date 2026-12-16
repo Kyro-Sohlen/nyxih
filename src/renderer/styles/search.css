@@ -62,6 +62,10 @@ button, input, select { font-family: var(--font); }
 .item-suggestion span { color: var(--faint);  }
 .item-suggestion.kind-unique { color: #d08a4a; }
 .item-suggestion.kind-base { color: #c9ccd1; }
+.item-suggestion.is-other-game { cursor: default; color: var(--muted); }
+.item-suggestion.is-other-game:hover { background: transparent; }
+.item-suggestion.is-other-game span { color: var(--faint); }
+.item-suggest-other { color: var(--muted); }
 #query-type { display: none; }
 #query-status { width: 190px; }
 #query-league { width: 145px; }

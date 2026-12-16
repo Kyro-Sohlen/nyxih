@@ -162,6 +162,30 @@ function unsupportedKind(item) {
   return null;
 }
 
+/**
+ * A profile/game mismatch is the usual reason a perfectly tradeable item is
+ * "unsupported": e.g. the PoE2 Uncut Spirit Gem being checked while the profile
+ * is still Path of Exile 1 (league Covens). Detect the other game's classes so
+ * the popup can say what is wrong instead of "no trade market".
+ */
+function gameMismatchFor(item, game) {
+  const other = game === 'poe2' ? 'poe1' : 'poe2';
+  const itemClass = String(item?.itemClass || '');
+  if (!itemClass) return null;
+  const knownInOther =
+    Boolean(categoryFor(itemClass, item.rarity, other)) ||
+    isEndgameClass(itemClass, other) ||
+    (other === 'poe2' && /^uncut\s+(?:skill|spirit|support)\s+gems?$/i.test(itemClass));
+  if (!knownInOther) return null;
+  const activeName = game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile 1';
+  const itemName = other === 'poe2' ? 'Path of Exile 2' : 'Path of Exile 1';
+  return {
+    activeGame: game,
+    itemGame: other,
+    message: `This looks like a ${itemName} item, but Nyxih is using the ${activeName} profile. Switch to ${itemName} in Settings → Game profile (or use Automatic detection) to price it.`
+  };
+}
+
 /** Defence/weapon properties are trade filters, not stat ids. */
 function propertyFilterRows(item, { enabledIds, mins = {}, maxs = {}, ocr = false, game = 'poe1' } = {}) {
   const rows = [];
@@ -2699,7 +2723,19 @@ async function priceCurrency(item, { league, cacheDir, onProgress = () => {}, ga
   // Meta is only used for display/exchange metadata; the id is enough to query
   // the live exchange. New cards may not be in the static meta list yet.
   if (!id) {
-    return { ...base, ok: false, reason: 'unsupported-kind', kind: 'currency' };
+    const mismatch = gameMismatchFor(item, game);
+    return {
+      ...base,
+      ok: false,
+      reason: 'unsupported-kind',
+      kind: 'currency',
+      ...(mismatch
+        ? {
+            message: mismatch.message,
+            gameMismatch: { activeGame: mismatch.activeGame, itemGame: mismatch.itemGame }
+          }
+        : {})
+    };
   }
   const exchangeWait = cooldownFor('exchange');
   if (exchangeWait > 5000) {
@@ -3678,7 +3714,19 @@ async function priceCheck({
   // and burned requests to learn it was wrong.
   const unsupported = isWarrant ? null : unsupportedKind(item);
   if (unsupported) {
-    return { ok: false, reason: 'unsupported-kind', item, kind: unsupported };
+    const mismatch = gameMismatchFor(item, game);
+    return {
+      ok: false,
+      reason: 'unsupported-kind',
+      item,
+      kind: unsupported,
+      ...(mismatch
+        ? {
+            message: mismatch.message,
+            gameMismatch: { activeGame: mismatch.activeGame, itemGame: mismatch.itemGame }
+          }
+        : {})
+    };
   }
 
   const waitBeforeStart = cooldownFor(SEARCH_POLICY);
@@ -4417,13 +4465,19 @@ async function priceCheck({
     !heistGroups.length &&
     !(game === 'poe2' && /wombgift/i.test(item.itemClass || ''))
   ) {
+    const mismatch = gameMismatchFor(item, game);
     return {
       ok: false,
       reason: 'unsupported-class',
       item,
       filters,
       unmatched: unmatched.map((entry) => entry.mod.text),
-      message: `No trade category is mapped for item class "${item.itemClass || 'unknown'}" yet.`
+      message:
+        mismatch?.message ||
+        `No trade category is mapped for item class "${item.itemClass || 'unknown'}" yet.`,
+      ...(mismatch
+        ? { gameMismatch: { activeGame: mismatch.activeGame, itemGame: mismatch.itemGame } }
+        : {})
     };
   }
 

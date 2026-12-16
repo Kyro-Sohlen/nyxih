@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.106.0 (2026-12-16)
+**Status:** current as of 0.106.1 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -154,6 +154,21 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **PoE2 trade profile/Trade Search follow-up (0.106.1):**
+  - **Trade Search follows the active game profile live** and labels its header
+    (`Path of Exile 1` / `Path of Exile 2`); PoE2 uses `/api/trade2/...` and
+    `pathofexile2.com/trade` with the PoE2 league. Switching profile while the
+    window is open clears the old game's results and reloads the new game's
+    filters/leagues/items.
+  - Autocomplete that has no match in the active game now checks the other game
+    and says e.g. *No match in Path of Exile 1. Found in Path of Exile 2:
+    Rain of Blades*; switch profile in Settings to search it.
+  - **Price Check explains game mismatches** (PoE2 item in the PoE1 profile)
+    instead of "no trade market", and **all 42 Uncut Skill/Spirit/Support Gem
+    levels price under PoE2** through the poe.ninja UncutGems family.
+  - Startup smoke now restores the user's real game profile/auto setting and
+    no longer leaves the app locked to PoE1. See
+    [TRADE-SEARCH-GAME-PROFILE.md](TRADE-SEARCH-GAME-PROFILE.md).
 - **Standalone New request popup, gem tooltips, PoE1 edge-case pass (0.106.0):**
   - The Services incoming request is now a **standalone bottom-centre window**
     (not a modal inside Services) that opens even while the big Services window

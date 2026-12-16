@@ -60,6 +60,17 @@ silent "not supported" gaps or broad fallback searches.
   **5,056** listings, 10 fetched (first 2 exalted); `exactBase: true`,
   `unmatched: []`.
 
+### Uncut gems (0.106.1)
+
+All **42** PoE2 Uncut Skill/Spirit/Support Gem levels (`uncut-skill-gem-1..20`,
+`uncut-spirit-gem-4..20`, `uncut-support-gem-1..5`) have trade/currency ids and
+price through the currency path (poe.ninja `UncutGems` family / exchange
+fallback) when the profile is Path of Exile 2. They are in-person trades, not
+Instant Buyout, so an item search with `status: securable` returns 0; Price
+Check does not depend on that. A PoE2 uncut gem checked in the PoE1 profile now
+explains the game mismatch. See
+[TRADE-SEARCH-GAME-PROFILE.md](TRADE-SEARCH-GAME-PROFILE.md).
+
 ### Every other item class
 
 The audit compared every class in the local PoE2/PoE1 matrices against GGG's
@@ -179,7 +190,7 @@ category-less broad search that could show unrelated items.
 - **Smoke:** `priceTabletOk` opens the Delirium Tablet fixture and asserts the
   pinned base, Uses remaining row (ticked, min 10), no mechanic/unmatched row,
   and listing cards. Capture: `Documentation/media/price-delirium-tablet.png`.
-- Full suite **353/353**; overlay audit **112** checks.
+- Full suite **357/357**; overlay audit **114** checks.
 - Live GGG trade searches were kept minimal and used a temporary rate budget;
   the other new endgame classes are covered by local parser/query tests and
   verified category mappings, not every class was live-searched.

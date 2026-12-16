@@ -2141,9 +2141,42 @@ queryNameEl.addEventListener('input', () => {
   }
   queryNameEl._timer = setTimeout(async () => {
     try {
-      const items = await window.nyxih.tradeSearchSuggest(term);
+      const items = (await window.nyxih.tradeSearchSuggest(term)) || [];
       if (document.activeElement !== queryNameEl) return;
-      itemSuggestionsEl.innerHTML = (items || []).map((item) => `<button class="item-suggestion kind-${esc(item.kind)}" type="button" data-item-name="${esc(item.name)}" data-item-kind="${esc(item.kind)}">${esc(item.name)}<span>${esc(item.group)}</span></button>`).join('') || '<p class="muted small" style="padding:7px">No item match.</p>';
+      let suggestionHtml = items
+        .map(
+          (item) =>
+            `<button class="item-suggestion kind-${esc(item.kind)}" type="button" data-item-name="${esc(item.name)}" data-item-kind="${esc(item.kind)}">${esc(item.name)}<span>${esc(item.group)}</span></button>`
+        )
+        .join('');
+      if (!suggestionHtml) {
+        // The same term can be valid for the other game. Say so instead of a
+        // bare "No item match." (e.g. Rain of Blades is a PoE2 gem; in PoE1 the
+        // item list has no such entry).
+        const other = state.game === 'poe2' ? 'poe1' : 'poe2';
+        let otherItems = [];
+        try {
+          otherItems = (await window.nyxih.tradeSearchSuggest(term, other)) || [];
+        } catch {
+          otherItems = [];
+        }
+        if (document.activeElement !== queryNameEl) return;
+        if (otherItems.length) {
+          suggestionHtml =
+            `<p class="muted small item-suggest-other" style="padding:7px 7px 3px;margin:0">No match in ${esc(gameDisplayName(state.game))}. Found in ${esc(gameDisplayName(other))}:</p>` +
+            otherItems
+              .slice(0, 6)
+              .map(
+                (item) =>
+                  `<div class="item-suggestion is-other-game">${esc(item.name)}<span>${esc(item.group)} · ${esc(gameDisplayName(other))}</span></div>`
+              )
+              .join('') +
+            `<p class="muted small" style="padding:5px 7px 7px;margin:0">Switch the game profile in Settings to search ${esc(gameDisplayName(other))} items.</p>`;
+        } else {
+          suggestionHtml = `<p class="muted small" style="padding:7px;margin:0">No item match in ${esc(gameDisplayName(state.game))}.</p>`;
+        }
+      }
+      itemSuggestionsEl.innerHTML = suggestionHtml;
       itemSuggestionsEl.hidden = false;
       itemSuggestionsEl.querySelectorAll('[data-item-name]').forEach((button) => {
         button.addEventListener('click', () => {
@@ -2579,6 +2612,56 @@ async function handleTradeOpen(payload) {
   await syncLiveFromBackend();
 }
 
+let pendingGameSwitch = null;
+function gameDisplayName(game) {
+  return game === 'poe2' ? 'Path of Exile 2' : 'Path of Exile 1';
+}
+function syncGameBranding() {
+  const label = document.getElementById('search-game-label');
+  if (label) label.textContent = gameDisplayName(state.game);
+  document.title = `Nyxih — Trade Search (${gameDisplayName(state.game)})`;
+}
+async function switchSearchGame(next) {
+  if (next !== 'poe1' && next !== 'poe2') return;
+  if (next === state.game && searchInitialized) return;
+  if (state.searchInitializing) {
+    pendingGameSwitch = next;
+    return;
+  }
+  searchInitialized = false;
+  if (state.live.active || state.live.visible) {
+    try {
+      await stopLive({ silent: true });
+    } catch {
+      /* switching still proceeds */
+    }
+  }
+  state.meta = null;
+  state.game = next;
+  state.league = '';
+  state.filters = {};
+  state.stats = [];
+  state.itemKind = null;
+  state.lastResult = null;
+  state.lastUrl = null;
+  state.lastListings = [];
+  state.lastPayloadKey = '';
+  state.lastSearchLabel = '';
+  state.importedQuery = null;
+  state.sortKey = '';
+  state.sortDir = -1;
+  state.sortModKey = '';
+  state.live = freshLiveState();
+  state.liveHitIds.clear();
+  if (queryNameEl) queryNameEl.value = '';
+  if (itemSuggestionsEl) itemSuggestionsEl.hidden = true;
+  clearSearchError();
+  syncGameBranding();
+  renderEmptyResults();
+  await initializeSearch();
+  note(`Switched to ${gameDisplayName(next)} trade.`);
+}
+
 let searchInitialized = false;
 async function initializeSearch(payload = null) {
   if (searchInitialized) return;
@@ -2591,6 +2674,7 @@ async function initializeSearch(payload = null) {
     const meta = await window.nyxih.tradeSearchMeta();
     state.meta = meta;
     state.game = meta.game || 'poe2';
+    syncGameBranding();
     const saved = await window.nyxih.getState();
     const settings = saved?.settings || {};
     // No saved choice yet -> loadLeagues picks the first (current challenge)
@@ -2628,6 +2712,15 @@ async function initializeSearch(payload = null) {
     }
     updateDirtyIndicator();
     setLiveUi();
+    if (searchInitialized && pendingGameSwitch && pendingGameSwitch !== state.game) {
+      const queued = pendingGameSwitch;
+      pendingGameSwitch = null;
+      setTimeout(() => {
+        void switchSearchGame(queued);
+      }, 0);
+    } else {
+      pendingGameSwitch = null;
+    }
   }
 }
 
@@ -2635,5 +2728,20 @@ if (window.nyxih.onTradeSearchOpen) {
   window.nyxih.onTradeSearchOpen((payload) => {
     if (!searchInitialized) initializeSearch(payload);
     else handleTradeOpen(payload);
+  });
+}
+// A profile change (automatic game detection, or a manual switch in Settings)
+// must move Trade Search to that game's site/league/items too — otherwise it
+// keeps searching the old game's database and a PoE2 gem looks "not found".
+if (window.nyxih.onState) {
+  window.nyxih.onState((snapshot) => {
+    const next = snapshot?.settings?.gameProfile;
+    if (next !== 'poe1' && next !== 'poe2') return;
+    if (next === state.game) return;
+    if (!searchInitialized || state.searchInitializing) {
+      pendingGameSwitch = next;
+      return;
+    }
+    void switchSearchGame(next);
   });
 }

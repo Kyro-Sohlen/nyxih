@@ -149,7 +149,8 @@ contextBridge.exposeInMainWorld('nyxih', {
   tradeSearchSave: (payload) => ipcRenderer.invoke('nyxih:trade-search:save', payload || {}),
   tradeSearchDelete: (id) => ipcRenderer.invoke('nyxih:trade-search:delete', id),
   tradeSearchSetCategory: (payload) => ipcRenderer.invoke('nyxih:trade-search:category', payload),
-  tradeSearchSuggest: (term) => ipcRenderer.invoke('nyxih:trade-search:suggest', String(term || '')),
+  tradeSearchSuggest: (term, game) =>
+    ipcRenderer.invoke('nyxih:trade-search:suggest', String(term || ''), game || ''),
   tradeSearchIcons: () => ipcRenderer.invoke('nyxih:trade-search:icons'),
   tradeSearchClose: () => ipcRenderer.invoke('nyxih:trade-search:close'),
   onTradeSearchOpen: listen('nyxih:trade-search:open'),

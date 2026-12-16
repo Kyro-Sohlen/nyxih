@@ -1681,6 +1681,74 @@ check(
   })(),
   'Gem tooltips must show two sockets, keyword tags, skill description, Level/Cost/Cooldown/Requires and no Item Level 0; both listing views must render them'
 );
+check(
+  'Trade Search follows the active game profile: PoE2 header/league/trade2, live profile switch, other-game autocomplete hint, and smoke restores the user profile',
+  (() => {
+    const html = read('src/renderer/search.html');
+    const search = read('src/renderer/js/search.js');
+    const preload = read('src/preload/preload.js');
+    const ipc = read('src/main/ipc.js');
+    const main = read('src/main/main.js');
+    const css = read('src/renderer/styles/search.css');
+    const tests = read('test/trade-game-profile.test.mjs');
+    return (
+      html.includes('id="search-game-label"') &&
+      search.includes('function gameDisplayName') &&
+      search.includes('function syncGameBranding') &&
+      search.includes('function switchSearchGame') &&
+      search.includes('syncGameBranding();') &&
+      search.includes('window.nyxih.onState') &&
+      search.includes('void switchSearchGame(next)') &&
+      search.includes('No match in ${esc(gameDisplayName(state.game))}') &&
+      search.includes('Found in ${esc(gameDisplayName(other))}') &&
+      search.includes('Switch the game profile in Settings to search') &&
+      search.includes('window.nyxih.tradeSearchSuggest(term, other)') &&
+      css.includes('.item-suggestion.is-other-game') &&
+      preload.includes('tradeSearchSuggest: (term, game)') &&
+      ipc.includes("nyxih:trade-search:suggest', (_event, term, game)") &&
+      main.includes('tradeSearchSuggest: (term, game)') &&
+      main.includes('profileRestoredOk') &&
+      main.includes('smoke-restore-profile') &&
+      main.includes('searchOtherHintOk') &&
+      main.includes('searchProfileSwitchOk') &&
+      main.includes('smokeForceHelper') &&
+      read('src/main/trade/game.js').includes("pathofexile2.com/trade") &&
+      read('src/main/trade/query.js').includes('pathofexile2.com/trade/search/poe2') &&
+      tests.includes('PoE2 item search finds Rain of Blades') &&
+      tests.includes('Trade Search follows the active game profile') &&
+      read('docs/TRADE-SEARCH-GAME-PROFILE.md').includes('gameProfileAuto') &&
+      read('docs/TRADE-SEARCH-GAME-PROFILE.md').includes('42') &&
+      read('docs/GEM-TOOLTIP.md').includes('TRADE-SEARCH-GAME-PROFILE.md') &&
+      read('docs/FEATURES.md').includes('TRADE-SEARCH-GAME-PROFILE.md')
+    );
+  })(),
+  'Trade Search must label and use the active game, follow profile switches while open, hint at other-game items, and smoke must restore the user profile instead of locking PoE1'
+);
+check(
+  'PoE2 uncut gems (all 42 levels) price under the PoE2 profile; checking one in the PoE1 profile explains the mismatch instead of "no trade market"',
+  (() => {
+    const client = read('src/main/trade/client.js');
+    const price = read('src/renderer/js/views/price.js');
+    const categories = read('src/main/trade/categories.js');
+    const tests = read('test/trade-game-profile.test.mjs');
+    return (
+      client.includes('function gameMismatchFor') &&
+      client.includes('This looks like a ${itemName} item') &&
+      client.includes('gameMismatch: { activeGame: mismatch.activeGame, itemGame: mismatch.itemGame }') &&
+      client.includes("reason: 'unsupported-kind'") &&
+      price.includes("'unsupported-kind': result.message ||") &&
+      categories.includes("'Uncut Spirit Gems': 'gem'") &&
+      categories.includes("'Uncut Skill Gems': 'gem'") &&
+      categories.includes("'Uncut Support Gems': 'gem'") &&
+      read('src/main/trade/ninja.js').includes("['UncutGems', 'Currency']") &&
+      tests.includes('every uncut gem level has a PoE2 trade/currency id') &&
+      tests.includes('gameMismatch') &&
+      read('docs/TRADE-SEARCH-GAME-PROFILE.md').includes('All **42**') &&
+      read('docs/ENDGAME-ITEM-SUPPORT.md').includes('Uncut')
+    );
+  })(),
+  'PoE2 uncut gems must price on the currency path under PoE2, and a PoE1-profile check must explain the game mismatch rather than claiming no market exists'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

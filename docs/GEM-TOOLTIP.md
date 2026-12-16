@@ -79,4 +79,14 @@ fetch, temporary rate budget):
 - Startup smoke renders a gem listing in Trade Search and asserts sockets, tags,
   description, stats, `Requires: Level 90` and the absence of `Item Level:`;
   capture `Documentation/media/search-gem-card.png`.
+- **Game-profile clarification (0.106.1):** the 0.106.0 gem capture was rendered
+  by the smoke harness inside a **PoE1-mode** Trade Search window (header `PATH
+  OF EXILE`, league `Covens`), so it proved the layout but not that a live PoE2
+  search/autocomplete could find the gem. The 0.106.1 capture is rendered after
+  Trade Search follows the profile to **Path of Exile 2** (header `PATH OF
+  EXILE 2`, league `Conquerors of Wraeclast`), and startup smoke additionally
+  verifies that typing `rain of blades` finds the gem in PoE2 autocomplete.
+  The listing itself is still a deterministic smoke fixture; the live PoE2
+  search (`type: "Rain of Blades"`) was probed separately (973 listings).
+  See [TRADE-SEARCH-GAME-PROFILE.md](TRADE-SEARCH-GAME-PROFILE.md).
 - Full suite and overlay audit counts are recorded in the release notes.

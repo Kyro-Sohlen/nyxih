@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.106.1 - 2026-12-16 - PoE2 trade profile, Trade Search game following, uncut gems
+
+### Report
+
+- Trade Search autocomplete said **"No item match."** for `rain of blades`, even
+  though the in-game PoE2 trade site finds it.
+- Price Check on **Uncut Spirit Gem (Level 4)** showed league **Covens** and
+  `NOT PRICED — unsupported-kind: That item kind has no trade market Nyxih can
+  read.` The user tried **all uncut gems**; all failed the same way.
+- User asked whether PoE2 can properly use the PoE2 trade website.
+
+### Root cause
+
+- `settings.json` had `gameProfile: "poe1"` with `gameProfileAuto: false` while
+  `gameWatch` detected PoE2. Trade Search therefore used the PoE1 item list
+  (which has no Rain of Blades), the PoE1 league (Covens) and `/api/trade`; Price
+  Check used the PoE1 currency exchange (which has no uncut gems).
+- The startup smoke check clicked **PoE2 → PoE1** and never restored the
+  previous profile; running it on the installed build left the profile on manual
+  PoE1. The 0.106.0 gem capture was also rendered by smoke inside a PoE1-mode
+  window (`PATH OF EXILE`, `Covens`), so it showed the layout but not live PoE2
+  item search.
+- Trade Search's subtitle was hard-coded `Path of Exile`, and the window did not
+  follow profile switches after its first initialization.
+
+### Fixes
+
+- **Trade Search follows the active game profile live** (`search.js` listens to
+  `nyxih:state`): stops Live Search for the old game, clears old results,
+  filters, query and league, updates the header (`Path of Exile 1` /
+  `Path of Exile 2`) and re-initializes against the new game's filters, league
+  and item list. PoE2 uses `/api/trade2/...` and `pathofexile2.com/trade` (both
+  already in `game.js`/`query.js`).
+- **Other-game autocomplete hint:** when there is no match in the active game,
+  `tradeSearchSuggest(term, otherGame)` checks the other game's list and renders
+  *No match in Path of Exile 1. Found in Path of Exile 2: Rain of Blades* plus
+  a "switch the game profile in Settings" hint. Preload → IPC → `suggestItems`
+  now pass the optional game.
+- **Price Check game-mismatch message:** `gameMismatchFor()` detects a class
+  from the other game and returns a clear message + `gameMismatch`
+  (`activeGame`, `itemGame`) instead of "no trade market". `price.js` uses
+  `result.message` for `unsupported-kind`.
+- **All uncut gems under PoE2:** all 42 Uncut Skill/Spirit/Support Gem levels
+  have PoE2 ids (`uncut-skill-gem-1..20`, `uncut-spirit-gem-4..20`,
+  `uncut-support-gem-1..5`) and price through poe.ninja's `UncutGems` family /
+  exchange fallback (e.g. Uncut Spirit Gem (Level 4) ≈ 7.43 exalted). They are
+  in-person trades, not Instant Buyout; Price Check does not depend on that.
+- **Smoke restores the user's profile:** snapshots `gameProfile`,
+  `gameProfileAuto` and `trade` before the PoE2→PoE1 checks and restores them
+  before the report (and on failure); auto mode restores the detected running
+  game. Report flag `profileRestoredOk`; failure path also restores.
+- **Smoke is deterministic in a map:** the pinned Helper/task check forces
+  helper info during the check (`smokeForceHelper`), instead of depending on the
+  current area having campaign guide rows.
+- Smoke now verifies PoE1 other-game hint, a live profile switch while Trade
+  Search is open (PoE2 header, PoE2 league, Rain of Blades + Uncut Spirit Gem
+  autocomplete), renders the gem card under the PoE2 header/league, and switches
+  back; `searchOtherHintOk`, `searchProfileSwitchOk`, `profileRestoredOk`.
+
+### Verification
+
+- 357/357 automated checks; 114 overlay audit checks; dev startup smoke
+  `SMOKE_OK` with all new flags true and post-smoke profile `poe2` / auto =
+  true (the installed state was repaired from manual PoE1 to auto PoE2).
+- Live probes (temporary budget): PoE2 `type: "Rain of Blades"` → 973;
+  in-person uncut listings exist (Uncut Spirit Gem L4 `any` → 531); all 42
+  uncut levels priced; `Forbidden Tome` and `Prismatic Tincture` probes from
+  0.106.0 remain valid.
+- Installed verification recorded below after the 0.106.1 update.
+
 ## 0.106.0 - 2026-12-16 - Standalone request popup, gem tooltips, PoE1 edge cases
 
 ### Report

@@ -190,6 +190,7 @@ let regexBuilderWindow = null;
 let compareWindow = null;
 let noteWindow = null;
 let tasksPinned = false;
+let smokeForceHelper = false;
 let lastTasksStateJson = null;
 let externalFocusHold = 0;
 let priceWindow = null;
@@ -1723,7 +1724,7 @@ function applyMiniSurfaces() {
   // Helper is a guide: it appears only when the current area has information
   // (campaign steps, hideout/town state) or a campaign review is pending.
   // Maps and unknown areas with no guide info show no Helper panel.
-  const helperInfo = Boolean(review?.ok && review.hasInfo);
+  const helperInfo = Boolean(review?.ok && review.hasInfo) || (SMOKE && smokeForceHelper);
   if (state.guideOn && active && (helperInfo || reviewPending)) showTasks();
   else hideTasks();
   // Default: normal interactive window, matching PoE Overlay's guide. Optional
@@ -3992,8 +3993,8 @@ async function start() {
     tradeSearchDelete: (id) => searchService.deleteSearch(app.getPath('userData'), id),
     tradeSearchSetCategory: (payload) => searchService.setCategory(app.getPath('userData'), payload),
     tradeSearchClose: () => closeSearchWindow(),
-    tradeSearchSuggest: (term) => searchService.suggestItems({
-      game: settingsStore.get().gameProfile || 'poe2',
+    tradeSearchSuggest: (term, game) => searchService.suggestItems({
+      game: game === 'poe1' || game === 'poe2' ? game : settingsStore.get().gameProfile || 'poe2',
       userDataDir: app.getPath('userData'),
       cacheDir: path.join(app.getPath('userData'), 'cache'),
       term
@@ -4252,6 +4253,42 @@ async function start() {
 async function runSmoke() {
   const shots = [];
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // Running the startup check must never leave the user locked to a different
+  // game profile than the one they had. The profile switches below are part of
+  // the check (PoE2 then PoE1), so remember the real profile + trade choice and
+  // put them back at the end (and on failure).
+  const profileBackup = {
+    gameProfile: settingsStore.get().gameProfile === 'poe2' ? 'poe2' : 'poe1',
+    gameProfileAuto: settingsStore.get().gameProfileAuto !== false,
+    trade: JSON.parse(JSON.stringify(settingsStore.get().trade || {}))
+  };
+  let smokeProfileRestored = false;
+  const restoreSmokeProfile = () => {
+    if (smokeProfileRestored) return true;
+    try {
+      const auto = profileBackup.gameProfileAuto;
+      const detected =
+        lastDetectedGame === 'poe1' || lastDetectedGame === 'poe2' ? lastDetectedGame : '';
+      const target = auto && gameRunning && detected ? detected : profileBackup.gameProfile;
+      settingsStore.update({ gameProfileAuto: auto, gameProfile: target });
+      if (profileBackup.trade && Object.keys(profileBackup.trade).length) {
+        settingsStore.update({ trade: profileBackup.trade });
+      }
+      manualProfileGame = auto ? null : target;
+      registerHotkeys();
+      campaignService?.restartIfNeeded();
+      servicesLogBridge?.restartIfNeeded();
+      broadcast();
+      writeHotkeyDebug({ event: 'smoke-restore-profile', game: target, auto });
+      smokeProfileRestored =
+        (settingsStore.get().gameProfileAuto !== false) === auto &&
+        (auto ||
+          settingsStore.get().gameProfile === profileBackup.gameProfile);
+      return smokeProfileRestored;
+    } catch {
+      return false;
+    }
+  };
   let priceListings = false;
   let homeReady = false;
   let companionLayoutOk = false;
@@ -4275,6 +4312,8 @@ async function runSmoke() {
   let searchCardOk = false;
   let searchGemCardOk = false;
   let searchHoverOk = false;
+  let searchOtherHintOk = false;
+  let searchProfileSwitchOk = false;
   let searchFeedbackOk = false;
   let servicesLogoOk = false;
   let servicesBoardOk = false;
@@ -4407,6 +4446,10 @@ async function runSmoke() {
     })()`);
 
     // Pinned mini task panel: opens, renders, and unpins again.
+    // Force helper info for the check: the user's current area may be a map with
+    // no campaign helper rows, which would otherwise make this environment-
+    // dependent instead of testing the panel itself.
+    smokeForceHelper = true;
     setTasksPinned(true);
     await wait(700);
     tasksShown = Boolean(tasksWindow && !tasksWindow.isDestroyed() && tasksWindow.isVisible());
@@ -4426,6 +4469,7 @@ async function runSmoke() {
       await wait(250);
     }
     setTasksPinned(false);
+    smokeForceHelper = false;
     await wait(250);
 
     openRegexPalette();
@@ -5539,8 +5583,58 @@ async function runSmoke() {
       return busyOk && idleOk && errorOk && strip.hidden;
     })()`);
     await capture(searchWindow, 'search-brand');
+    // PoE1-mode autocomplete: Rain of Blades is a PoE2 gem, so the PoE1 item
+    // list has no entry. Instead of a bare "No item match.", the dropdown names
+    // the other game and tells the user to switch profile.
+    searchOtherHintOk = await searchWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const input = document.getElementById('query-name');
+      input.focus();
+      input.value = 'rain of blades';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await wait(900);
+      const box = document.getElementById('item-suggestions');
+      const text = box?.textContent || '';
+      const ok = !box.hidden &&
+        text.includes('No match in Path of Exile 1') &&
+        text.includes('Found in Path of Exile 2') &&
+        text.includes('Rain of Blades');
+      return ok;
+    })()`);
+    if (!searchOtherHintOk) console.log('SMOKE_SEARCH_OTHER_HINT failed');
+    if (searchOtherHintOk) await capture(searchWindow, 'search-other-game');
+    // Switch the profile while Trade Search is open: the header, league, item
+    // list and suggestions must follow to Path of Exile 2 (this is the user's
+    // exact failure: PoE2 gems not found because the window stayed on PoE1).
+    searchProfileSwitchOk = await searchWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const label = () => document.getElementById('search-game-label')?.textContent || '';
+      await window.nyxih.updateSettings({ gameProfile: 'poe2', gameProfileAuto: false });
+      for (let i = 0; i < 50 && label() !== 'Path of Exile 2'; i += 1) await wait(120);
+      await wait(1800);
+      const input = document.getElementById('query-name');
+      input.focus();
+      input.value = 'rain of blades';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await wait(900);
+      const box = document.getElementById('item-suggestions');
+      const names = [...(box?.querySelectorAll('[data-item-name]') || [])].map((button) => button.dataset.itemName);
+      const league = document.getElementById('query-league');
+      const uncutItems = await window.nyxih.tradeSearchSuggest('uncut spirit gem');
+      const uncutOk = (uncutItems || []).some((item) => item.name === 'Uncut Spirit Gem (Level 4)');
+      const ok = label() === 'Path of Exile 2' &&
+        names.includes('Rain of Blades') &&
+        uncutOk &&
+        !(box?.textContent || '').includes('Found in Path of Exile 1') &&
+        Boolean(league && league.options.length > 0);
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (box) box.hidden = true;
+      return ok;
+    })()`);
     // Gem listings: sockets, keyword tags and the skill description; no bogus
-    // "Item Level: 0" line. Matches the in-game trade tooltip for Rain of Blades.
+    // "Item Level: 0" line. Matches the in-game PoE2 trade tooltip for Rain of
+    // Blades; rendered here while the profile is Path of Exile 2.
     searchGemCardOk = await searchWindow.webContents.executeJavaScript(`(() => {
       renderResults({
         id: 'gem-test',
@@ -5604,6 +5698,18 @@ async function runSmoke() {
     } else {
       console.log('SMOKE_SEARCH_GEM failed');
     }
+    // Return the profile to PoE1 for the remaining checks; the smoke harness
+    // restores the user's actual profile (and auto setting) before it exits.
+    const switchedBack = await searchWindow.webContents.executeJavaScript(`(async () => {
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const label = () => document.getElementById('search-game-label')?.textContent || '';
+      await window.nyxih.updateSettings({ gameProfile: 'poe1', gameProfileAuto: false });
+      for (let i = 0; i < 50 && label() !== 'Path of Exile 1'; i += 1) await wait(120);
+      await wait(1200);
+      return label() === 'Path of Exile 1';
+    })()`);
+    searchProfileSwitchOk = Boolean(searchProfileSwitchOk && switchedBack);
+    if (!searchProfileSwitchOk) console.log('SMOKE_SEARCH_PROFILE failed');
     closeSearchWindow({ focusGame: false });
     await wait(350);
 
@@ -6382,8 +6488,10 @@ async function runSmoke() {
     await wait(250);
     sendLivePopupState();
 
+    const profileRestoredOk = restoreSmokeProfile();
     const report = {
       shots,
+      profileRestoredOk,
       priceListings,
       lensVisibleWithPanel,
       panelHiddenByButton,
@@ -6426,6 +6534,8 @@ async function runSmoke() {
       searchCardOk,
       searchGemCardOk,
       searchHoverOk,
+      searchOtherHintOk,
+      searchProfileSwitchOk,
       searchFeedbackOk,
       servicesLogoOk,
       servicesBoardOk,
@@ -6469,6 +6579,7 @@ async function runSmoke() {
       if (shot.opaquePixels < 500) throw new Error(`${shot.name}: window appears blank`);
     }
     if (rendererErrors.length) throw new Error(`renderer reported ${rendererErrors.length} error(s)`);
+    if (!profileRestoredOk) throw new Error('smoke did not restore the original game profile');
     if (!lensVisibleWithPanel) throw new Error('lens disappeared when the panel opened');
     if (!panelStaysInactive) throw new Error('opening the panel stole focus from the game');
     if (!panelHiddenByButton) throw new Error('hide button did not hide the panel');
@@ -6481,6 +6592,8 @@ async function runSmoke() {
     if (!searchSortOk) throw new Error('trade search sorting helpers failed to load');
     if (!searchCardOk) throw new Error('trade search listing cards did not render in the GGG-style layout');
     if (!searchGemCardOk) throw new Error('gem listing card did not show sockets, tags, description and proper stats');
+    if (!searchOtherHintOk) throw new Error('PoE1 item search did not point out that Rain of Blades exists in PoE2');
+    if (!searchProfileSwitchOk) throw new Error('Trade Search did not follow the game profile switch to PoE2 and back');
     if (!searchHoverOk) throw new Error('trade search mod hover changed the card layout');
     if (!searchFeedbackOk) throw new Error('trade search activity feedback did not render');
     if (!servicesLogoOk) throw new Error('Services brand logo did not load');
@@ -6539,6 +6652,11 @@ async function runSmoke() {
     console.log('SMOKE_OK');
     quitNyxih('smoke');
   } catch (error) {
+    try {
+      restoreSmokeProfile();
+    } catch {
+      /* restore is best effort on failure */
+    }
     console.error('SMOKE_FAIL ' + error.message);
     console.error(error.stack);
     quitRequested = false;

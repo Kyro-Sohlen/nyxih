@@ -1302,7 +1302,7 @@ export function render(ctx) {
     const reasons = {
       'not-an-item': 'That clipboard text is not an item. Hover an item in game and press the hotkey again.',
       'no-mods': 'That item has no mods to compare — nothing to search for.',
-      'unsupported-kind': 'That item kind has no trade market Nyxih can read.',
+      'unsupported-kind': result.message || 'That item kind has no trade market Nyxih can read.',
       'unsupported-class': result.message || 'That item class has no trade category mapped yet — send the item text and it can be added.',
       'unsupported-base': 'GGG has no trade category for this item type, so there is nothing to search.',
       'unknown-item': result.message || 'GGG does not know this item — it may be untradeable or renamed.',
