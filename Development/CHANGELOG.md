@@ -49,8 +49,13 @@
 - Live probes after the block lifted confirmed PoE2 and PoE1 search POSTs
   returned 200 with listings again. Dev startup smoke `SMOKE_OK` (all 0.107.0
   hotkey/timer/i-button checks and `priceCorruptedOk` still true, profile
-  `poe2` + auto `true`). Installed 0.107.1 verification recorded below after
-  the release build.
+  `poe2` + auto `true`). A live end-to-end Price Check through the updated
+  client (temporary rate state) completed normally in ~1.6 s (`ok: true`,
+  search accepted; current public header `Ip: 5:10:60,15:60:300,30:300:1800,600:21600:3600`).
+  Installed verification: 0.107.0 auto-updated to 0.107.1; real launch log
+  registered the Helper/timer hotkeys `ok: true`; installed `Nyxih.exe --smoke`
+  returned `SMOKE_OK` with all hotkey/timer/i-button/corrupted checks true, no
+  renderer errors; post-smoke profile `poe2` + auto `true`; app left running.
 
 ## 0.107.0 - 2026-12-16 - Cleaner lens + Helper/timer hotkeys
 
