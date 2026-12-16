@@ -121,10 +121,11 @@
   (`servicesLogoOk` … `servicesNoDemoOk`, 27 checks), `servicesOfflineOk`,
   `servicesIsolationOk`, zero renderer errors, zero hotkey failures; isolated
   smoke profile used so the real Services token/profile were untouched.
-- Installed 0.107.2 auto-updated to 0.108.0; installed startup smoke recorded
-  below after the release build.
-- Screenshots: live board, requests desk, incoming popup, post/My listings,
-  identity/link, offline/AFK, services menu in `Documentation/media/`.
+- Installed update: 0.107.2 auto-updated to 0.108.0. Installed startup smoke
+  `SMOKE_OK` — 27/27 Services flags, `servicesIsolationOk` true, profile
+  restored, 0 renderer errors, 0 hotkey failures; the live board, requests,
+  incoming popup, post/My listings, identity/link, offline/AFK and Services
+  menu screenshots in `Documentation/media/` are from the installed build.
 
 ### Known limits / follow-ups
 
