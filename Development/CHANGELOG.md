@@ -51,8 +51,10 @@
   link, zero Services-window links, tray entries, https-only/tamper blocking,
   click-only, no links in minimal overlays), 0 renderer errors, 0 hotkey
   failures.
-- Installed 0.108.2 auto-updated to 0.108.3; installed startup smoke recorded
-  after the release build.
+- Installed 0.108.2 auto-updated to 0.108.3. Installed startup smoke
+  `SMOKE_OK` — 27/27 Services flags plus `communityLinksOk` (0 failures), 0
+  renderer errors, 0 hotkey failures. Post-release online check 20/20 on the
+  custom domain; board empty.
 - Screenshots refreshed: `companion-topbar.png`, `companion-topbar-360.png`,
   `settings-about.png`, `services-menu.png`; obsolete
   `services-menu-community.png` / `services-sidebar-community.png` removed.
