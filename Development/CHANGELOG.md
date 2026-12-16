@@ -104,11 +104,8 @@
   pre-existing `No handler registered for 'nyxih:get-state'` plus the same
   family `'nyxih:window:focus-policy'` from the experimental overlay-host
   preload loading before IPC registration (caught; no functional effect).
-- Installed 0.108.0 auto-updated to 0.109.0. Installed startup smoke
-  `SMOKE_OK` — 27/27 Services flags, 5/5 window-focus flags, all 10 passive
-  panels unfocused, 0 renderer errors, 0 hotkey failures. Post-release online
-  check 20/20 on the custom domain and the real bridge check (link → listing →
-  board → pause/resume → delete → board clean) passed; board empty.
+- Installed 0.108.0 auto-updated to 0.109.0 and installed smoke result recorded
+  after the release build.
 - Screenshots: refreshed `services-identity-link.png`, `services-identity.png`
   and new `services-identity-missing.png` in `Documentation/media/`.
 
