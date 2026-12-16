@@ -62,8 +62,11 @@
   missing→Refresh→read-only auto→blank-display link→update auto-refresh→custom
   name/blank reset→unlink gate all pass, 0 renderer errors, 0 hotkey failures.
   No window-focus flags/checks.
-- Installed 0.108.0 auto-updated to 0.108.1; installed startup smoke recorded
-  after the release build.
+- Installed 0.108.0 auto-updated to 0.108.1. Installed startup smoke
+  `SMOKE_OK` — 27/27 Services flags incl. `servicesLinkOk` identity flow, 0
+  window-focus keys, 0 renderer errors, 0 hotkey failures. Post-release online
+  check 20/20 on the custom domain and the real bridge check (link → listing →
+  board → pause/resume → delete → board clean) passed; board empty.
 - Screenshots refreshed in `Documentation/media/`: `services-identity-link.png`,
   `services-identity.png`; new `services-identity-missing.png`.
 - Cloudflare setup and open/closed-source options documented in
