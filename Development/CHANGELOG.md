@@ -85,8 +85,15 @@
 - 353/353 automated checks; 112 overlay audit checks; startup smoke `SMOKE_OK`.
 - Live probes (temporary budget): Rain of Blades gem fetch; Forbidden Tome
   `sanctum.research` 2,396; Prismatic Tincture `tincture` 4,028.
-- Installed 0.106.0 self-update from 0.105.0 + feature/state verification
-  recorded in release notes.
+- **Installed verification (0.106.0):** auto-update from installed 0.105.0 to
+  0.106.0 downloaded `Nyxih-0.106.0-setup.exe`, restarted, and installed
+  0.106.0 (installed `package.json` = 0.106.0). Installed `Nyxih.exe --smoke`
+  returned `SMOKE_OK` with `searchGemCardOk`, `servicesIncomingOk`,
+  `servicesPopupStandaloneOk` and `priceTabletOk` all true and no renderer
+  errors; installed-build captures (`services-incoming.png`,
+  `services-requests.png`, `search-gem-card.png`) are in
+  `Documentation/media`. State survived the update: PoE1 profile, mini view,
+  window 24,588, lens 16,470; installed app left running.
 
 ## 0.105.0 - 2026-12-16 - PoE2 Tablets + endgame item-class coverage
 
