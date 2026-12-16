@@ -65,6 +65,35 @@ the same connection/account.
    IP/account budget.
 3. After the pause, a normal check should return listings again.
 
+## Quiet budget warning (0.107.2)
+
+Price Check now keeps a low-key warning for when the shared trade budget is
+almost gone, without showing a permanent bar or any numbers:
+
+- **Hidden while comfortable.** A fresh check (or one or two searches with
+  room to spare) shows nothing extra — no permanent line, no percentage, no
+  request count.
+- **Near (one request or fewer left in the tightest window):** a compact amber
+  strip appears above the results: a 2 px bar filled to the current usage and
+  the note **GGG request budget almost full — pause before new requests.**
+  For example, an authenticated account with the reported `3 per 5 s` rule
+  reaches near after two searches; the IP `5 per 10 s` window reaches near
+  after four.
+- **Full / paused:** the strip turns red and the note reads **Budget full —
+  wait a moment before new requests.** This also covers a 405/429 pause.
+- **How it is calculated:** the main process reports `used` as the fullest of
+  the `search`, `fetch` and `exchange` policies across every adopted GGG scope
+  (`Ip`, `Account`) plus the local safety window. Near means the smallest
+  remaining count across those rules is 0 or 1. A blocked policy reads as
+  full. The renderer only polls this local value while the Price Check window
+  is visible; it never sends a trade request to update the bar.
+- **No numeric values** are rendered in the strip (no percentages, counts or
+  seconds); the wait countdown remains only in the existing rate-limit/error
+  text when a check is already blocked.
+
+The warning clears on its own as the sliding windows drain. A blocked window
+clears when the local pause (180 s after 405/403) ends.
+
 ## Diagnostics
 
 - `%APPDATA%\Nyxih\price-debug.log` (rotates to 120 entries): `start`, `search`,

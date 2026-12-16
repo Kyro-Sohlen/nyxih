@@ -183,6 +183,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   listingUrl: (payload) => ipcRenderer.invoke('nyxih:trade:listing-url', payload || {}),
   openInTrade: (payload) => ipcRenderer.invoke('nyxih:trade:open-in-trade', payload || {}),
   tradeCooldown: () => ipcRenderer.invoke('nyxih:trade:cooldown'),
+  tradeBudget: () => ipcRenderer.invoke('nyxih:trade:budget'),
   tradeLimits: () => ipcRenderer.invoke('nyxih:trade:limits'),
   updateState: () => ipcRenderer.invoke('nyxih:update:get'),
   updateCheck: () => ipcRenderer.invoke('nyxih:update:check'),

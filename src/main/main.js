@@ -4230,6 +4230,7 @@ async function runSmoke() {
     }
   };
   let priceListings = false;
+  let rateBudgetOk = false;
   let homeReady = false;
   let companionLayoutOk = false;
   let guideToggleWorks = false;
@@ -4592,6 +4593,44 @@ async function runSmoke() {
     await wait(6000);
     await capture(priceWin, 'price');
     priceLocked = !priceWin.isResizable();
+    // Ambient budget warning is hidden while comfortable; verify the thin bar,
+    // its IPC data and the no-numeric-values rule without triggering a refusal.
+    const budgetState = await priceWin.webContents.executeJavaScript(`(async () => {
+      const row = document.getElementById('rate-budget-row');
+      const bar = document.getElementById('rate-budget');
+      const fill = document.getElementById('rate-budget-fill');
+      const note = document.getElementById('rate-budget-note');
+      const api = await window.nyxih.tradeBudget();
+      return {
+        exists: Boolean(row && bar && fill && note),
+        hidden: row ? row.hidden : null,
+        state: row ? row.dataset.state : '',
+        role: bar ? bar.getAttribute('role') : '',
+        label: bar ? bar.getAttribute('aria-label') : '',
+        height: bar ? getComputedStyle(bar).height : '',
+        note: note ? note.textContent.trim() : '',
+        visibleText: row ? row.innerText.trim() : '',
+        tooltip: row ? row.title : '',
+        used: api ? api.used : null,
+        near: api ? api.near : null,
+        policies: api && api.policies ? Object.keys(api.policies) : []
+      };
+    })()`);
+    rateBudgetOk = Boolean(
+      budgetState.exists &&
+        budgetState.role === 'progressbar' &&
+        budgetState.label === 'GGG trade request budget' &&
+        budgetState.height === '2px' &&
+        budgetState.policies.includes('search') &&
+        Number.isFinite(budgetState.used) &&
+        budgetState.used >= 0 &&
+        budgetState.used <= 1 &&
+        ['ok', 'near', 'full'].includes(budgetState.state) &&
+        /budget/i.test(budgetState.tooltip) &&
+        /^\D*$/.test(budgetState.visibleText) &&
+        (budgetState.hidden ? budgetState.note === '' : budgetState.note.length > 0)
+    );
+    if (!rateBudgetOk) console.log('SMOKE_RATE_BUDGET ' + JSON.stringify(budgetState, null, 2));
 
     // Search click after editing a stat: the old blur/change handler redrew the
     // whole form while the Search button was under the mouse, so the click never
@@ -6646,6 +6685,7 @@ async function runSmoke() {
       profileRestoredOk,
       miniRestoredOk,
       priceListings,
+      rateBudgetOk,
       lensVisibleWithPanel,
       panelHiddenByButton,
       panelReopened,
@@ -6786,6 +6826,7 @@ async function runSmoke() {
     if (!priceEnhancementOk) throw new Error('Twisted Amulet Enhancement allocations were not filterable/ticked with a relaxed-pair fallback');
     if (!priceTabletOk) throw new Error('Delirium Tablet did not pin its base and expose the Uses remaining filter');
     if (!priceCorruptedOk) throw new Error('Corrupted unique Vaal rolls were clamped or the +119(100) Spirit row was not editable');
+    if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');
     if (!lensHitTestOk) throw new Error('N lens WindowFromPoint did not resolve to the lens');
     if (!lensStaleFocusClickOk) throw new Error('N lens ignored a real click while the focus poll was stale');
     if (!livePopupExpandOk) throw new Error('Live Search minipanel did not expand into a scrollable hit list');

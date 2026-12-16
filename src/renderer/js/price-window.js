@@ -9,10 +9,16 @@ import {
   bindManualResults
 } from './views/manual.js';
 import { toast, esc } from './lib.js';
+import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';
 
 const root = document.getElementById('price-root');
 const leagueChip = document.getElementById('league-chip');
 const manualButton = document.getElementById('btn-manual');
+const budgetRow = document.getElementById('rate-budget-row');
+const budgetBar = document.getElementById('rate-budget');
+const budgetFill = document.getElementById('rate-budget-fill');
+const budgetNote = document.getElementById('rate-budget-note');
+if (budgetRow) budgetRow.title = RATE_BUDGET_TOOLTIP;
 
 window.addEventListener('unhandledrejection', (event) => {
   const reason = event.reason;
@@ -104,6 +110,45 @@ function signalPriceReady() {
     }, 150);
   });
 }
+
+/**
+ * Quiet budget warning: the row stays hidden while there is plenty of room and
+ * only appears when one request or fewer is left, or the budget is full /
+ * paused. The bar fills with the most-consumed GGG-reported window; no numeric
+ * values are rendered.
+ */
+let budgetPoll = null;
+
+function applyRateBudget(budget) {
+  if (!budgetRow || !budgetBar || !budgetFill || !budgetNote) return;
+  const view = budgetDisplay(budget);
+  budgetRow.hidden = view.hidden;
+  budgetRow.dataset.state = view.state;
+  budgetFill.style.width = `${view.width}%`;
+  budgetBar.setAttribute('aria-valuenow', String(view.width));
+  if (budgetNote.textContent !== view.note) budgetNote.textContent = view.note;
+}
+
+async function refreshRateBudget() {
+  try {
+    const budget = await window.nyxih.tradeBudget?.();
+    if (budget) applyRateBudget(budget);
+  } catch {
+    /* the warning is advisory only */
+  }
+}
+
+function startRateBudgetWatch() {
+  void refreshRateBudget();
+  if (budgetPoll) return;
+  budgetPoll = setInterval(() => {
+    if (!document.hidden) void refreshRateBudget();
+  }, 1000);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) void refreshRateBudget();
+});
 
 function newManual() {
   return {
@@ -1228,6 +1273,7 @@ async function runCheck({ force = false, exactSelection = false } = {}) {
       checkInFlight = false;
       ctx.busy = null;
       draw();
+      void refreshRateBudget();
     }
   }
 }
@@ -1478,6 +1524,7 @@ window.nyxih.onPriceParsed((preview) => {
   ctx.tradeStatus = 'idle';
   ctx.tradeError = null;
   draw();
+  void refreshRateBudget();
 });
 
 window.nyxih.onPriceBegin((payload) => {
@@ -1488,6 +1535,7 @@ window.nyxih.onPriceBegin((payload) => {
     ctx.tradeError = '';
     root.scrollTop = 0;
     draw();
+    void refreshRateBudget();
     return;
   }
 
@@ -1543,6 +1591,7 @@ window.nyxih.onPriceBegin((payload) => {
   // Tell the main process the first frame is painted so it can show the window
   // already filled — avoids the empty flash when it appears.
   signalPriceReady();
+  void refreshRateBudget();
 });window.nyxih.onState((state) => {
   const previousGame = ctx.state && ctx.state.settings && ctx.state.settings.gameProfile;
   const nextGame = state && state.settings && state.settings.gameProfile;
@@ -1573,7 +1622,9 @@ window.nyxih
   .then((state) => {
     ctx.state = state;
     draw();
+    startRateBudgetWatch();
   })
   .catch((error) => {
     window.nyxih.reportError({ type: 'price-window-boot', message: error.message });
+    startRateBudgetWatch();
   });

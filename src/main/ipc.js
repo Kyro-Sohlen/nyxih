@@ -12,7 +12,7 @@ const { inspect } = require('./log/tail');
 const campaigns = require('./data/campaigns');
 const { priceCheck, getLeagues, resolveLeague, listingSearchUrl, listingSearchQuery } = require('./trade/client');
 const { fetchItemInfo } = require('./trade/item-info');
-const { cooldownFor, lastRateFor } = require('./trade/http');
+const { cooldownFor, lastRateFor, tradeBudget } = require('./trade/http');
 const library = require('./library');
 const { getEngine: getMatrixEngine } = require('./data/matrix/engine');
 
@@ -759,6 +759,8 @@ function registerIpc(ctx) {
     search: cooldownFor('search'),
     fetch: cooldownFor('fetch')
   }));
+
+  ipcMain.handle('nyxih:trade:budget', () => tradeBudget());
 
   ipcMain.handle('nyxih:trade:limits', () => ({
     search: describePolicy('search'),

@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.107.2 - 2026-12-16 - Quiet GGG request-budget warning
+
+### Report
+
+- Noticed other PoE overlays show a thin request-budget bar in the price checker.
+  Clarified: no permanent bar and no numeric values — only warn when the limit
+  is reached or very nearly reached; otherwise leave the player alone.
+
+### Changes
+
+- **`RateLimiter.budgetFor(policy)`** reports the fullest reported window:
+  `used` (0..1), `remaining` (smallest requests-left count), `exhausted`,
+  `blocked` and per-scope rule counts. Rules come from GGG's adopted `Ip` /
+  `Account` headers plus the local `IpSafety` window; a 405/429 pause reads as
+  full.
+- **`http.tradeBudget()`** combines `search`, `fetch` and `exchange` and marks
+  `near` when the tightest window has **one request or fewer** left. New IPC
+  `nyxih:trade:budget` + preload `tradeBudget()`; no network request is made to
+  read it.
+- **Warning strip, hidden by default:** `price.html` has a hidden
+  `#rate-budget-row` with a 2 px progressbar and an empty note. It stays
+  `hidden` while the budget is comfortable. Near shows an amber strip + `GGG
+  request budget almost full — pause before new requests.`; full/blocked shows
+  a red strip + `Budget full — wait a moment before new requests.` Near/full
+  clear automatically as the sliding windows drain.
+- **No numeric values** are rendered in the strip (no percentages, counts or
+  seconds). `aria-valuenow` is kept internally for accessibility.
+- The renderer polls the local IPC value once per second only while Price Check
+  is visible (`document.hidden` guard); it also refreshes after checks/errors.
+  Examples: reported account `3 per 5 s` reaches near after two searches; IP
+  `5 per 10 s` reaches near after four.
+- Docs: `PRICE-CHECK-REFUSALS.md` has a "Quiet budget warning (0.107.2)"
+  section; FEATURES/README updated.
+
+### Verification
+
+- 377/377 automated checks; 119 overlay audit checks.
+- `test/rate-limit.test.mjs`: budget fills to the tightest GGG-reported window
+  (account 1/3, near at 2/3, full at 3/3) and drains as it ages; hidden while
+  comfortable; near/full notes contain no digits/percent; IPC/preload/HTML/CSS/
+  renderer wiring; no permanent bar.
+- Startup smoke verifies the strip exists, is hidden while comfortable, has a
+  2 px bar, `progressbar` role, GGG budget label, no digits in visible text and
+  the correct IPC policy data (`rateBudgetOk`).
+- Dev startup smoke `SMOKE_OK`: `rateBudgetOk`, `priceCorruptedOk`,
+  `guideHotkeyOk`, `timerHotkeyOk`, `timerOpenHotkeyOk`,
+  `hotkeyRegistrationOk`, `miniRestoredOk`, `profileRestoredOk` all true; no
+  renderer errors. Installed 0.107.2 verification recorded below after the
+  release build.
+
 ## 0.107.1 - 2026-12-16 - Price Check: GGG temporary refusals (405)
 
 ### Report

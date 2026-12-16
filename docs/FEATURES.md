@@ -1,6 +1,6 @@
 # Nyxih — Features
 
-**Status:** current as of 0.107.1 (2026-12-16)
+**Status:** current as of 0.107.2 (2026-12-16)
 **Repo:** `C:\AI\Projects\Nyxih`
 **Purpose:** Path of Exile 1 & 2 overlay with two jobs: **campaign guidance companion** and **manual/on-demand price checker**. It is not a build planner.
 
@@ -121,6 +121,14 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   **5/10 s, 15/60 s, 30/300 s, 600/6 h** safety window on top of GGG's headers
   (the account rule still applies). See
   [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md).
+- **Quiet request-budget warning (0.107.2):** Price Check stays clean while the
+  GGG trade budget is comfortable. Only when one request or fewer remains in
+  the tightest reported window (or the budget is full/paused) does a compact
+  strip show a thin 2 px usage line and a short wait note — no permanent bar and
+  **no numeric values** (no percentages, counts or seconds). The bar is computed
+  from GGG's adopted `Ip`/`Account` limits, the local safety window and
+  refusals, and polls locally only while the popup is visible. See
+  [PRICE-CHECK-REFUSALS.md](PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 - Automatically picks the current challenge league; remembers a league per game.
 - Parses rare/magic/normal/unique items, maps, gems, currency, fragments, runes, soul cores, essences, omens and similar tradeable items.
 - Auto-selects useful stat filters, respects tiers and roll ranges, and lets every row be toggled or edited.
@@ -175,6 +183,16 @@ Triggered by **Alt+Q** (default), or by the price-check button. It sends the gam
   as `-1 Prefix Modifier allowed` keep their sign; when a two-allocation pair
   has no listings the check falls back to one allocation and shows an
   **allocation relaxed** chip. See [ENHANCEMENT-FILTERS.md](ENHANCEMENT-FILTERS.md).
+- **Quiet GGG request-budget warning (0.107.2):**
+  - No permanent bar and no numeric values. A compact warning strip appears
+    only when **one request or fewer** is left in the tightest GGG-reported
+    window, or the budget is full/paused; otherwise the popup is unchanged.
+  - Near: amber 2 px usage line + `GGG request budget almost full — pause
+    before new requests.` Full: red line + `Budget full — wait a moment before
+    new requests.` It clears as the sliding windows drain.
+  - Computed from GGG's adopted `Ip`/`Account` limits, the local safety window
+    and any 405/429 pause (the fullest of search/fetch/exchange); the renderer
+    polls locally while visible and never sends a request for the bar.
 - **Price Check survives GGG temporary refusals (0.107.1):**
   - GGG's trade edge can return a plain **405** (or 403) when the IP/account
     trade budget is spent. It is now a clear temporary refusal with a 180 s

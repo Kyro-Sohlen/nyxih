@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { render as renderPrice } from '../src/renderer/js/views/price.js';
+import {
+  budgetDisplay,
+  RATE_BUDGET_TOOLTIP,
+  RATE_BUDGET_NEAR_NOTE,
+  RATE_BUDGET_FULL_NOTE
+} from '../src/renderer/js/rate-budget.js';
 
 const require = createRequire(import.meta.url);
 const { RateLimiter, SEARCH_SAFETY_RULES } = require('../src/main/trade/limiter.js');
@@ -48,6 +54,9 @@ test('a refusal blocks every trade policy locally so an old ladder cannot keep r
   restored.restore(limiter.snapshotState());
   assert.ok(restored.waitFor('search') >= REFUSAL_BLOCK_MS - 1, 'block survives a restart');
   assert.ok(restored.waitFor('fetch') >= REFUSAL_BLOCK_MS - 1);
+  assert.equal(limiter.budgetFor('search').blocked, true);
+  assert.equal(limiter.budgetFor('search').used, 1, 'a refusal reads as a full budget');
+  assert.equal(limiter.budgetFor('search').remaining, 0);
 });
 
 test('conservative search safety caps stay below GGG IP quotas even when headers are looser', () => {
@@ -96,6 +105,113 @@ test('the account search rule still applies on top of the IP safety caps', () =>
   }
   now = start + 800;
   assert.equal(limiter.waitFor('search'), 4_200, '4th search waits for the 3-per-5s account rule');
+});
+
+test('budget usage fills to the tightest GGG-reported window and drains back down', () => {
+  let now = 4_000_000;
+  const limiter = new RateLimiter({ clock: () => now, floorMs: 0, safetyMs: 0 });
+  limiter.adopt('search', {
+    rules: ['Ip', 'Account'],
+    limits: { Ip: '8:10:60,15:60:300,60:300:1800,600:10800:3600', Account: '3:5:0' },
+    states: { Ip: '0:10:0,0:60:0,0:300:0,0:10800:0', Account: '0:5:0' }
+  });
+  assert.equal(limiter.budgetFor('search').used, 0);
+  assert.equal(limiter.budgetFor('search').remaining, 3);
+
+  limiter.record('search');
+  now += 400;
+  const one = limiter.budgetFor('search');
+  assert.ok(Math.abs(one.used - 1 / 3) < 0.01, 'account 1/3 is the tightest window');
+  assert.equal(one.remaining, 2, 'two requests left');
+  assert.equal(one.exhausted, false);
+
+  limiter.record('search');
+  now += 400;
+  const two = limiter.budgetFor('search');
+  assert.equal(two.remaining, 1, 'one request left = near the limit');
+  assert.equal(two.exhausted, false);
+
+  limiter.record('search');
+  now += 400;
+  const full = limiter.budgetFor('search');
+  assert.equal(full.used, 1);
+  assert.equal(full.exhausted, true);
+  assert.equal(full.remaining, 0);
+  assert.ok(full.cooldownMs > 0);
+
+  // The 3-per-5s account window ages out; only two of the three remain in it.
+  now = 4_000_000 + 5_100;
+  const drained = limiter.budgetFor('search');
+  assert.ok(drained.used < 1);
+  assert.equal(drained.exhausted, false);
+  assert.ok(drained.remaining >= 1);
+});
+
+test('budget warning is hidden while comfortable and shows a numeric-free note only when near or full', () => {
+  const ok = budgetDisplay({ used: 0.33, near: false, exhausted: false, blocked: false });
+  assert.equal(ok.hidden, true);
+  assert.equal(ok.state, 'ok');
+  assert.equal(ok.note, '');
+  assert.equal(ok.width, 33);
+
+  const near = budgetDisplay({ used: 0.667, near: true, exhausted: false, blocked: false });
+  assert.equal(near.hidden, false);
+  assert.equal(near.state, 'near');
+  assert.equal(near.note, RATE_BUDGET_NEAR_NOTE);
+  assert.equal(near.width, 67);
+
+  const full = budgetDisplay({ used: 1, exhausted: true, blocked: false });
+  assert.equal(full.hidden, false);
+  assert.equal(full.state, 'full');
+  assert.equal(full.note, RATE_BUDGET_FULL_NOTE);
+  assert.equal(full.width, 100);
+
+  const blocked = budgetDisplay({ used: 0, blocked: true });
+  assert.equal(blocked.hidden, false);
+  assert.equal(blocked.state, 'full');
+  assert.equal(blocked.width, 100);
+
+  assert.doesNotMatch(RATE_BUDGET_TOOLTIP, /\d/);
+  assert.doesNotMatch(RATE_BUDGET_NEAR_NOTE, /\d/);
+  assert.doesNotMatch(RATE_BUDGET_FULL_NOTE, /\d/);
+  assert.equal(RATE_BUDGET_NEAR_NOTE.includes('%'), false);
+  assert.equal(RATE_BUDGET_FULL_NOTE.includes('%'), false);
+});
+
+test('the budget warning is wired through GGG limits, IPC and a hidden-by-default strip', () => {
+  const limiter = read('src/main/trade/limiter.js');
+  const http = read('src/main/trade/http.js');
+  const ipc = read('src/main/ipc.js');
+  const preload = read('src/preload/preload.js');
+  const html = read('src/renderer/price.html');
+  const js = read('src/renderer/js/price-window.js');
+  const css = read('src/renderer/styles/windows.css');
+  const main = read('src/main/main.js');
+  assert.match(limiter, /budgetFor\(policy, now = this\.clock\(\)\)/);
+  assert.match(limiter, /remaining: Number\.isFinite\(remaining\) \? remaining : null/);
+  assert.match(http, /function budgetFor\(policy\)/);
+  assert.match(http, /function tradeBudget\(\)/);
+  assert.match(http, /near: !exhausted && !blocked && remaining <= 1/);
+  assert.match(http, /const policies = \['search', 'fetch', 'exchange'\];/);
+  assert.match(ipc, /ipcMain\.handle\('nyxih:trade:budget', \(\) => tradeBudget\(\)\);/);
+  assert.match(preload, /tradeBudget: \(\) => ipcRenderer\.invoke\('nyxih:trade:budget'\)/);
+  assert.match(html, /id="rate-budget-row"[^>]*hidden/);
+  assert.match(html, /role="progressbar"/);
+  assert.match(html, /aria-label="GGG trade request budget"/);
+  // No numeric values inside the warning markup.
+  const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('id="price-root"'));
+  assert.doesNotMatch(row.replace(/aria-valuenow="0"|aria-valuemin="0"|aria-valuemax="100"/g, ''), /\d/);
+  assert.match(js, /import \{ budgetDisplay, RATE_BUDGET_TOOLTIP \} from '\.\/rate-budget\.js';/);
+  assert.match(js, /budgetRow\.hidden = view\.hidden;/);
+  assert.match(js, /budgetFill\.style\.width = `\$\{view\.width\}%`;/);
+  assert.match(js, /window\.nyxih\.tradeBudget\?\.\(\)/);
+  assert.match(js, /setInterval\(\(\) => \{\s*\n\s*if \(!document\.hidden\) void refreshRateBudget\(\);\s*\n\s*\}, 1000\);/);
+  assert.match(css, /\.rate-budget-row\[hidden\] \{\s*\n\s*display: none;/);
+  assert.match(css, /\.rate-budget \{\s*\n\s*flex: 1 1 auto;\s*\n\s*height: 2px;/);
+  assert.match(css, /\.rate-budget-row\[data-state="full"\] \.rate-budget-fill/);
+  assert.match(main, /let rateBudgetOk = false;/);
+  assert.match(main, /window\.nyxih\.tradeBudget\(\)/);
+  assert.match(main, /if \(!rateBudgetOk\) throw new Error/);
 });
 
 test('a superseded price check stops at the next progress point', () => {

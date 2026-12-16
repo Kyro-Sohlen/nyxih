@@ -143,6 +143,46 @@ function cooldownFor(policy) {
   return limiter.waitFor(policy);
 }
 
+/** Per-policy budget usage for the Price Check ambient bar. */
+function budgetFor(policy) {
+  return {
+    ...limiter.budgetFor(policy),
+    cooldownMs: cooldownFor(policy),
+    reported: Boolean(lastRateFor(policy))
+  };
+}
+
+/**
+ * Overall trade-request budget: the fullest of the policies Price Check uses.
+ * `used` is 0..1; the UI renders it as a thin bar and shows a wait note only
+ * when it is full. GGG's reported limits (Ip/Account scopes) drive the rules;
+ * the local IpSafety window and any 405/429 pause are included as well.
+ */
+function tradeBudget() {
+  const policies = ['search', 'fetch', 'exchange'];
+  const detail = {};
+  for (const policy of policies) detail[policy] = budgetFor(policy);
+  const exhausted = policies.some((policy) => detail[policy].exhausted);
+  const blocked = policies.some((policy) => detail[policy].blocked);
+  const remaining = Math.min(
+    ...policies.map((policy) =>
+      Number.isFinite(detail[policy].remaining) ? detail[policy].remaining : Infinity
+    )
+  );
+  return {
+    used: Math.max(...policies.map((policy) => detail[policy].used)),
+    exhausted,
+    blocked,
+    // Near = one request or fewer left in the tightest reported window; the
+    // renderer shows a warning only for near/full and stays out of the way
+    // otherwise.
+    near: !exhausted && !blocked && remaining <= 1,
+    remaining: Number.isFinite(remaining) ? remaining : null,
+    cooldownMs: Math.max(...policies.map((policy) => detail[policy].cooldownMs)),
+    policies: detail
+  };
+}
+
 function serialize(task) {
   const run = chain.then(task, task);
   chain = run.then(
@@ -428,6 +468,8 @@ module.exports = {
   request,
   configure,
   cooldownFor,
+  budgetFor,
+  tradeBudget,
   lastRateFor,
   HttpError,
   USER_AGENT,

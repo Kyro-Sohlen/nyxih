@@ -209,6 +209,64 @@
   font-size: 9px;
 }
 
+/* Quiet GGG request-budget warning: hidden while comfortable; only near/full
+   states show this strip (a thin usage line + one short wait note). */
+.rate-budget-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin: 0 12px 6px;
+  padding: 5px 8px;
+  border: 1px solid rgba(216, 178, 106, 0.26);
+  border-radius: 6px;
+  background: rgba(216, 178, 106, 0.07);
+  -webkit-app-region: no-drag;
+}
+
+.rate-budget-row[hidden] {
+  display: none;
+}
+
+.rate-budget {
+  flex: 1 1 auto;
+  height: 2px;
+  min-width: 80px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rate-budget-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--warn);
+  transition: width 0.35s linear;
+}
+
+.rate-budget-note {
+  flex: 0 0 auto;
+  color: var(--warn);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.rate-budget-row[data-state="full"] {
+  border-color: rgba(217, 112, 112, 0.34);
+  background: rgba(217, 112, 112, 0.08);
+}
+
+.rate-budget-row[data-state="full"] .rate-budget-fill {
+  background: var(--danger);
+}
+
+.rate-budget-row[data-state="full"] .rate-budget-note {
+  color: var(--danger);
+}
+
 .popup-actions #league-chip::after {
   margin-left: 3px;
   font-size: 8px;

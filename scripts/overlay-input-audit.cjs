@@ -1907,6 +1907,58 @@ check(
   })(),
   'A 405/403 refusal must become a temporary block with no ladder retries, old price checks must stop when superseded, and search pacing must stay within the conservative IP safety window'
 );
+check(
+  'Price Check shows a quiet GGG request-budget warning only when one request or fewer remains or the budget is full/paused, with no numeric values',
+  (() => {
+    const limiter = read('src/main/trade/limiter.js');
+    const http = read('src/main/trade/http.js');
+    const ipc = read('src/main/ipc.js');
+    const preload = read('src/preload/preload.js');
+    const html = read('src/renderer/price.html');
+    const js = read('src/renderer/js/price-window.js');
+    const helper = read('src/renderer/js/rate-budget.js');
+    const css = read('src/renderer/styles/windows.css');
+    const main = read('src/main/main.js');
+    const tests = read('test/rate-limit.test.mjs');
+    const row = html.slice(html.indexOf('id="rate-budget-row"'), html.indexOf('id="price-root"'));
+    return (
+      limiter.includes('budgetFor(policy, now = this.clock())') &&
+      limiter.includes('remaining = Math.min(remaining, Math.max(0, rule.hits - count));') &&
+      limiter.includes('blocked = true;') &&
+      http.includes('function budgetFor(policy)') &&
+      http.includes('function tradeBudget()') &&
+      http.includes("const policies = ['search', 'fetch', 'exchange'];") &&
+      http.includes('near: !exhausted && !blocked && remaining <= 1') &&
+      ipc.includes("ipcMain.handle('nyxih:trade:budget', () => tradeBudget());") &&
+      preload.includes("tradeBudget: () => ipcRenderer.invoke('nyxih:trade:budget')") &&
+      helper.includes("export const RATE_BUDGET_NEAR_NOTE = 'GGG request budget almost full — pause before new requests.';") &&
+      helper.includes("export const RATE_BUDGET_FULL_NOTE = 'Budget full — wait a moment before new requests.';") &&
+      helper.includes('const near = !full && (Boolean(budget && budget.near) || used >= 0.8);') &&
+      helper.includes('hidden: !full && !near') &&
+      html.includes('id="rate-budget-row" data-state="ok" hidden') &&
+      html.includes('role="progressbar"') &&
+      html.includes('aria-label="GGG trade request budget"') &&
+      !/\d/.test(row.replace(/aria-valuenow="0"|aria-valuemin="0"|aria-valuemax="100"/g, '')) &&
+      js.includes("import { budgetDisplay, RATE_BUDGET_TOOLTIP } from './rate-budget.js';") &&
+      js.includes('budgetRow.hidden = view.hidden;') &&
+      js.includes("budgetFill.style.width = `${view.width}%`;") &&
+      js.includes('window.nyxih.tradeBudget?.()') &&
+      js.includes('if (!document.hidden) void refreshRateBudget();') &&
+      css.includes('.rate-budget-row[hidden] {') &&
+      css.includes('height: 2px;') &&
+      css.includes('.rate-budget-row[data-state="full"] .rate-budget-note') &&
+      main.includes('let rateBudgetOk = false;') &&
+      main.includes('window.nyxih.tradeBudget()') &&
+      main.includes("if (!rateBudgetOk) throw new Error('Price Check request-budget warning strip is missing or showing while comfortable');") &&
+      tests.includes('budget warning is hidden while comfortable and shows a numeric-free note only when near or full') &&
+      tests.includes('the budget warning is wired through GGG limits, IPC and a hidden-by-default strip') &&
+      read('docs/PRICE-CHECK-REFUSALS.md').includes('Quiet budget warning') &&
+      read('docs/FEATURES.md').includes('request-budget warning') &&
+      read('README.md').includes('request-budget warning')
+    );
+  })(),
+  'The warning must be absent while the budget is comfortable; near/full must be computed from GGG-reported limits plus safety/refusal state, shown as a thin bar with no numeric values, and verified by smoke'
+);
 
 for (const entry of checks) {
   console.log(`${entry.ok ? 'ok  ' : 'FAIL'} ${entry.name}`);

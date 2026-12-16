@@ -172,6 +172,56 @@ class RateLimiter {
     return Math.max(0, Math.ceil(wait));
   }
 
+  /**
+   * How full the budget is, for an ambient usage bar (no numeric values in the
+   * UI). `used` is the highest utilization across every scope and window, so a
+   * three-per-five-seconds account rule can make the bar full before the larger
+   * IP window is. A block (429/405 refusal) reads as completely full.
+   */
+  budgetFor(policy, now = this.clock()) {
+    let used = 0;
+    let exhausted = false;
+    let blocked = false;
+    let cooldownMs = 0;
+    let remaining = Infinity;
+    const rules = [];
+
+    for (const [scope, bucket] of this.buckets.get(policy) || []) {
+      if (bucket.blockedUntil > now) {
+        blocked = true;
+        exhausted = true;
+        used = 1;
+        remaining = 0;
+      }
+      cooldownMs = Math.max(cooldownMs, this.bucketWait(bucket, now));
+      for (const rule of bucket.rules) {
+        const windowMs = rule.period * 1000;
+        const count = bucket.times.filter((timestamp) => now - timestamp < windowMs).length;
+        const ratio = rule.hits > 0 ? Math.min(1, count / rule.hits) : 0;
+        used = Math.max(used, ratio);
+        if (count >= rule.hits) exhausted = true;
+        remaining = Math.min(remaining, Math.max(0, rule.hits - count));
+        rules.push({
+          scope,
+          hits: rule.hits,
+          period: rule.period,
+          count,
+          used: Number(ratio.toFixed(3))
+        });
+      }
+    }
+
+    return {
+      policy,
+      used: Number(used.toFixed(3)),
+      exhausted,
+      blocked,
+      remaining: Number.isFinite(remaining) ? remaining : null,
+      cooldownMs: Math.ceil(cooldownMs),
+      rules
+    };
+  }
+
   /** Record a request attempt against every scope for this policy. */
   record(policy) {
     const now = this.clock();

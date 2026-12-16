@@ -62,7 +62,20 @@ Updates** also lets you check and install manually at any time.
 - Full contract: [docs/game-data.md](docs/game-data.md),
   [docs/item-coverage.md](docs/item-coverage.md), [docs/matrix-database.md](docs/matrix-database.md).
 
-## Status: 0.107.1
+## Status: 0.107.2
+
+- **Quiet GGG request-budget warning (0.107.2).**
+  - Price Check has no permanent rate bar and shows no numeric values. A small
+    warning strip appears only when **one request or fewer** remains in the
+    tightest GGG-reported window, or when the budget is full/paused; otherwise
+    the popup is left alone.
+  - Near shows a thin amber usage line + `GGG request budget almost full —
+    pause before new requests.`; full shows a red line + `Budget full — wait a
+    moment before new requests.` It clears as windows drain.
+  - Computed from GGG's adopted IP/account limits, the local safety window and
+    any refusal pause (fullest of search/fetch/exchange); polled locally while
+    the popup is visible. See
+    [docs/PRICE-CHECK-REFUSALS.md](docs/PRICE-CHECK-REFUSALS.md#quiet-budget-warning-01072).
 
 - **Price Check: GGG temporary refusals (0.107.1).**
   - If GGG's trade edge refuses requests with a plain **405** (or 403), Price
@@ -552,6 +565,5 @@ replace files in `%APPDATA%\Nyxih\data\`; binary updates only ever *notify*. See
 [Documentation/UPDATES.md](Documentation/UPDATES.md).
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-
 
 
