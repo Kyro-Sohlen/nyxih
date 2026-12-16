@@ -59,6 +59,9 @@ const DEFAULT_POE_ACCOUNT_TIMEOUT_MS = 1_500;
 const PRESENCE_MODES = new Set(['available', 'afk', 'offline']);
 const MAX_SHOWN_INCOMING = 500;
 const NOT_LINKED = { code: 'not_linked', message: 'Link a Services identity first.' };
+// Same character rules the Worker enforces (`cleanCharacter`): 2–32 letters,
+// numbers, spaces, apostrophes, dots, dashes or underscores.
+const CHARACTER_RE = /^[\p{L}\p{N}_' .-]{2,32}$/u;
 const ACTIVE_LISTING_FIELDS = [
   'game',
   'league',
@@ -89,6 +92,56 @@ function profileSignature(profile) {
 function validLevel(value) {
   const number = Number(value);
   return Number.isInteger(number) && number >= 1 && number <= 100 ? number : null;
+}
+
+/** A character name the Services backend will accept, or ''. */
+function validCharacterName(value) {
+  if (typeof value !== 'string') return '';
+  const name = value.trim();
+  return name && CHARACTER_RE.test(name) ? name : '';
+}
+
+function identityError(code, field, message) {
+  return { ok: false, error: { code, field, message }, message };
+}
+
+/**
+ * Resolve the identity character + level from the Client.txt profile.
+ *
+ * The profile is authoritative: a client-sent character/level can never override
+ * it. `fallbackCharacter` lets an update keep the already-linked character when
+ * Client.txt has no character right now. Missing/invalid data returns an
+ * actionable structured error before any API call.
+ */
+function resolveIdentityProfile(profile, { fallbackCharacter = '' } = {}) {
+  const rawCharacter =
+    profile && typeof profile.character === 'string' ? profile.character.trim() : '';
+  const profileCharacter = validCharacterName(rawCharacter);
+  const existingCharacter = validCharacterName(fallbackCharacter);
+  if (!profileCharacter && rawCharacter && !existingCharacter) {
+    return identityError(
+      'character_invalid',
+      'poeCharacter',
+      `The character name read from Client.txt (${rawCharacter.slice(0, 40)}) can't be used for Services. Log in with a character name using letters, numbers, spaces, apostrophes, dots, dashes or underscores.`
+    );
+  }
+  const character = profileCharacter || existingCharacter;
+  if (!character) {
+    return identityError(
+      'character_required',
+      'poeCharacter',
+      'No character found in Client.txt. Log in to the game once so Nyxih can read your character, then try again.'
+    );
+  }
+  const level = validLevel(profile && profile.level);
+  if (!level) {
+    return identityError(
+      'level_required',
+      'level',
+      `No character level found in Client.txt for ${character} yet. Log in to the game with that character once so Nyxih can read your level, then try again.`
+    );
+  }
+  return { ok: true, character, level };
 }
 
 function clampSpots(value) {
@@ -429,10 +482,9 @@ function createLiveBridge(options = {}) {
         : typeof stored.poeCharacter === 'string'
           ? stored.poeCharacter.trim()
           : '';
-    const level =
-      source.level !== undefined && source.level !== null
-        ? validLevel(source.level)
-        : validLevel(stored.level);
+    // A missing/invalid Client.txt level falls back to the local stored level;
+    // the identity methods then require the result to be a valid 1–100.
+    const level = validLevel(source.level) ?? validLevel(stored.level);
     return {
       game: source.game === 'poe2' ? 'poe2' : source.game === 'poe1' ? 'poe1' : fallbackGame,
       league: typeof source.league === 'string' ? source.league.trim() : '',
@@ -760,12 +812,19 @@ function createLiveBridge(options = {}) {
       );
     }
     const input = payload && typeof payload === 'object' ? payload : {};
-    const displayName = typeof input.displayName === 'string' ? input.displayName.trim() : '';
-    if (!displayName) return fail('invalid_display_name', 'Enter a display name before linking.');
+    // Client.txt/campaign profile is authoritative for character + level; a
+    // client-sent poeCharacter/level can never spoof the linked identity.
+    const profile = await ensureProfile({ force: true });
+    const identity = resolveIdentityProfile(profile);
+    if (!identity.ok) return identity;
+    const requestedDisplayName = typeof input.displayName === 'string' ? input.displayName.trim() : '';
+    // Display name is optional: blank falls back to the character (the server
+    // applies the same fallback for older/newer clients).
+    const displayName = requestedDisplayName || identity.character;
     const poeAccount = await resolvePoeAccount();
     const body = {
       displayName,
-      poeCharacter: typeof input.poeCharacter === 'string' ? input.poeCharacter.trim() : '',
+      poeCharacter: identity.character,
       contactDiscord: typeof input.contactDiscord === 'string' ? input.contactDiscord.trim() : '',
       contactIgn: typeof input.contactIgn === 'string' ? input.contactIgn.trim() : '',
       region: typeof input.region === 'string' ? input.region.trim() : '',
@@ -799,9 +858,14 @@ function createLiveBridge(options = {}) {
     preparedRequests.clear();
     buyerRequests = [];
     partyMembers.clear();
-    const storedLevel = 'level' in input ? input.level : settingsProfile().level;
-    saveProfileSettings(profileFromUser(user, storedLevel));
-    const profile = await ensureProfile({ force: true });
+    // Keep the auto values locally even if an older Worker response omitted them.
+    const linkedUser = user && typeof user === 'object' ? user : {};
+    user = {
+      ...linkedUser,
+      displayName: linkedUser.displayName || displayName,
+      poeCharacter: linkedUser.poeCharacter || identity.character
+    };
+    saveProfileSettings(profileFromUser(user, identity.level));
     lastProfileSig = profileSignature(profile);
     startTimers();
     if (isGameRunning() && presenceMode !== 'offline') {
@@ -816,23 +880,96 @@ function createLiveBridge(options = {}) {
   async function updateProfile(payload = {}) {
     if (!linked()) return fail(NOT_LINKED.code, NOT_LINKED.message);
     const input = payload && typeof payload === 'object' ? payload : {};
-    const body = {};
-    for (const key of ['displayName', 'poeCharacter', 'contactDiscord', 'contactIgn', 'region', 'showLevel']) {
-      if (key in input) body[key] = input[key];
-    }
-    if (!Object.keys(body).length && !('level' in input)) {
+    const editableKeys = ['displayName', 'contactDiscord', 'contactIgn', 'region', 'showLevel'];
+    if (!editableKeys.some((key) => key in input) && !('level' in input)) {
       return fail('empty_update', 'Nothing to update.');
     }
-    let nextUser = user;
-    if (Object.keys(body).length) {
-      const res = await callApi('PATCH', '/me', { body, timeoutMs: requestTimeoutMs });
-      if (!res.ok) return failFrom(res);
-      nextUser = res.data && res.data.user ? res.data.user : nextUser;
-      user = nextUser;
+    // Character + level are always auto-read from Client.txt; the linked user's
+    // existing character is the fallback when the log currently has none.
+    const profile = await ensureProfile({ force: true });
+    const identity = resolveIdentityProfile(profile, {
+      fallbackCharacter: user && user.poeCharacter
+    });
+    if (!identity.ok) return identity;
+    const existingDisplayName =
+      user && typeof user.displayName === 'string' ? user.displayName.trim() : '';
+    const requestedDisplayName =
+      'displayName' in input && typeof input.displayName === 'string' ? input.displayName.trim() : null;
+    // Blank display name resets to the character; omitting it keeps the current one.
+    const displayName =
+      requestedDisplayName === null
+        ? existingDisplayName || identity.character
+        : requestedDisplayName || identity.character;
+    const body = {
+      displayName,
+      poeCharacter: identity.character
+    };
+    for (const key of ['contactDiscord', 'contactIgn', 'region', 'showLevel']) {
+      if (key in input) body[key] = input[key];
     }
+    const res = await callApi('PATCH', '/me', { body, timeoutMs: requestTimeoutMs });
+    if (!res.ok) return failFrom(res);
+    const nextUser = res.data && res.data.user ? res.data.user : user || {};
+    user = {
+      ...nextUser,
+      displayName: nextUser.displayName || displayName,
+      poeCharacter: nextUser.poeCharacter || identity.character
+    };
+    cachedProfile = { ...cachedProfile, character: identity.character, level: identity.level };
+    profileResolvedAt = now();
+    lastProfileSig = profileSignature({ ...profile, character: identity.character, level: identity.level });
+    saveProfileSettings(profileFromUser(user, identity.level));
+    const status = await getStatus();
+    await emitStatus();
+    return { ok: true, status };
+  }
+
+  /**
+   * Keep the server's stored character in step with Client.txt while linked.
+   * Best effort: a failed PATCH never fails presence, and the local profile
+   * still follows the log. `displayName` only follows the character when it was
+   * still the old character (a custom display name is kept).
+   */
+  async function syncProfileCharacter(profile) {
+    const nextCharacter = validCharacterName(profile && profile.character);
+    // Nothing usable in Client.txt (log missing / not logged in): keep the
+    // stored profile and linked character untouched; presence uses its fallback.
+    if (!nextCharacter) return { ok: true, skipped: true, patched: false, character: '' };
     const stored = settingsProfile();
-    const level = 'level' in input ? input.level : stored.level;
-    saveProfileSettings(profileFromUser(nextUser || stored, level));
+    const level = validLevel(profile && profile.level) ?? validLevel(stored.level);
+    const existingUser = user && typeof user === 'object' ? user : null;
+    const oldCharacter = existingUser
+      ? String(existingUser.poeCharacter || '').trim()
+      : String(stored.poeCharacter || '').trim();
+    const oldDisplayName = existingUser
+      ? String(existingUser.displayName || '').trim()
+      : String(stored.displayName || '').trim();
+    let patched = false;
+    if (nextCharacter && existingUser && oldCharacter !== nextCharacter) {
+      const body = { poeCharacter: nextCharacter };
+      if (oldDisplayName === oldCharacter) body.displayName = nextCharacter;
+      const res = await callApi('PATCH', '/me', { body, timeoutMs: requestTimeoutMs });
+      if (res.ok) {
+        user = res.data && res.data.user ? res.data.user : { ...existingUser, ...body };
+        patched = true;
+      }
+      // A failed PATCH is logged as the last background error only by callApi's
+      // reachability toggle; presence continues with the fresh profile.
+    }
+    const base = user && typeof user === 'object' ? user : stored;
+    const merged = profileFromUser(base, level == null ? undefined : level);
+    if (nextCharacter) merged.poeCharacter = nextCharacter;
+    if (nextCharacter && (!merged.displayName || merged.displayName === oldCharacter)) {
+      merged.displayName = nextCharacter;
+    }
+    if (merged.level == null && stored.level != null) merged.level = validLevel(stored.level);
+    saveProfileSettings(merged);
+    return { ok: true, patched, character: nextCharacter || oldCharacter };
+  }
+
+  /** Force-read the Client.txt profile and return a fresh status (Refresh button). */
+  async function refreshProfile() {
+    await ensureProfile({ force: true });
     const status = await getStatus();
     await emitStatus();
     return { ok: true, status };
@@ -2035,6 +2172,15 @@ function createLiveBridge(options = {}) {
     }
     if (sig === lastProfileSig) return { ok: true, changed: false };
     lastProfileSig = sig;
+    // Auto-sync the stored character from Client.txt while linked. This is
+    // best effort and must never block/fail the presence heartbeat or status.
+    if (linked() && !shuttingDown) {
+      try {
+        await syncProfileCharacter(profile);
+      } catch {
+        /* best effort: presence still uses the fresh profile */
+      }
+    }
     if (linked() && isGameRunning() && presenceMode !== 'offline' && !shuttingDown) {
       await heartbeat('profile');
     } else {
@@ -2175,6 +2321,7 @@ function createLiveBridge(options = {}) {
     whenIdle,
     // identity + status
     getStatus,
+    refreshProfile,
     emitStatus,
     link,
     updateProfile,

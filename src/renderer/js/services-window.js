@@ -2418,11 +2418,25 @@ function renderIdentityModal() {
   const linked = state.linked;
   const user = ownUser() || {};
   const confirm = identity.confirm;
+  const autoIssue = identityAutoIssue();
+  const missing = autoIssue.missing.length > 0;
+  const log = state.logStatus || {};
   const regionOptions = REGIONS.map(([key, label]) => `<option value="${key}" ${fields.region === key ? 'selected' : ''}>${key} — ${esc(label)}</option>`).join('');
   const field = (label, control, hint = '') => `<label class="svc-field">
     <span class="svc-field-label">${esc(label)}${hint ? `<em>${esc(hint)}</em>` : ''}</span>
     ${control}
   </label>`;
+  const autoStatusText = state.statusError
+    ? 'Services status is unavailable right now.'
+    : log.error
+      ? `Client.txt error — ${String(log.error)}`
+      : log.watching
+        ? 'Client.txt connected — character and level are read automatically while you play.'
+        : 'Client.txt not watched — open the game so Nyxih can read your character and level.';
+  const submitDisabled = identity.busy || missing;
+  const submitTitle = missing
+    ? 'Character and level are required from Client.txt — open the game and choose Refresh from Client.txt'
+    : '';
   return `<div class="svc-modal-backdrop" data-modal-backdrop="1">
     <div class="svc-modal" role="dialog" aria-modal="true" aria-label="${linked ? 'Services identity' : 'Link Services identity'}">
       <div class="svc-modal-head">
@@ -2430,8 +2444,8 @@ function renderIdentityModal() {
           <span class="svc-modal-kicker">${icon('i-shield')} ${linked ? 'Services identity' : 'Link identity'}</span>
           <h2 class="svc-modal-title">${linked ? esc(user.displayName || 'Your Services identity') : 'Link a Services identity'}</h2>
           <p class="svc-modal-sub">${linked
-            ? 'Update how you appear on the board, or unlink this PC.'
-            : 'Browsing is open to everyone. Linking lets you post listings, send requests, set presence and receive incoming request popups.'}</p>
+            ? 'Update how you appear on the board, or unlink this PC. Character and level are read from Client.txt.'
+            : 'Browsing is open to everyone. Linking lets you post listings, send requests, set presence and receive incoming request popups; character and level come from Client.txt.'}</p>
         </div>
         <button class="svc-modal-close" type="button" data-action="close-modal" aria-label="Close" ${identity.busy ? 'disabled' : ''}>×</button>
       </div>
@@ -2460,15 +2474,26 @@ function renderIdentityModal() {
                 </div>
               </div>`
             : `<div class="svc-form-grid">
-                ${field('Display name / IGN', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Shown on your listings" autocomplete="off" />`, 'required · 2–32 chars')}
-                ${field('Character', `<input class="svc-input" id="identity-poeCharacter" data-identity-field="poeCharacter" type="text" maxlength="32" value="${esc(fields.poeCharacter)}" placeholder="In-game character" autocomplete="off" />`, 'optional')}
-                ${field('Level', `<input class="svc-input" id="identity-level" data-identity-field="level" type="number" min="1" max="100" value="${esc(fields.level)}" placeholder="e.g. 92" />`, 'optional · local only')}
-                ${field('In-game name (IGN)', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact shown to buyers" autocomplete="off" />`, 'optional')}
+                ${field('Display name', `<input class="svc-input" id="identity-displayName" data-identity-field="displayName" type="text" maxlength="32" value="${esc(fields.displayName)}" placeholder="Optional — defaults to your character name" autocomplete="off" />`, 'optional · defaults to character')}
+                ${field('Character', `<input class="svc-input svc-input-readonly" id="identity-poeCharacter" data-identity-auto="character" data-identity-readonly="1" type="text" value="${esc(fields.poeCharacter)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt · required')}
+                ${field('Level', `<input class="svc-input svc-input-readonly" id="identity-level" data-identity-auto="level" data-identity-readonly="1" type="text" inputmode="numeric" value="${esc(fields.level)}" placeholder="Read from Client.txt" readonly aria-readonly="true" tabindex="-1" />`, 'auto from Client.txt')}
+                ${field('Contact IGN', `<input class="svc-input" id="identity-contactIgn" data-identity-field="contactIgn" type="text" maxlength="32" value="${esc(fields.contactIgn)}" placeholder="Contact IGN shown to buyers" autocomplete="off" />`, 'optional · shown to buyers')}
                 ${field('Discord', `<input class="svc-input" id="identity-contactDiscord" data-identity-field="contactDiscord" type="text" maxlength="48" value="${esc(fields.contactDiscord)}" placeholder="Name or handle — no invite links" autocomplete="off" />`, 'optional')}
-                ${field('Region', `<select class="svc-select" id="identity-region" data-identity-field="region">${regionOptions}</select>`)}
+                ${field('Region', `<select class="svc-select" id="identity-region" data-identity-field="region">${regionOptions}</select>`, 'used for party play')}
               </div>
+              <div class="svc-auto-row ${missing ? 'is-missing' : ''}">
+                <div class="svc-auto-copy">
+                  ${icon('i-refresh')}
+                  <div>
+                    <strong>Character &amp; level come from Client.txt</strong>
+                    <span>${esc(autoStatusText)}${missing ? ' Character and level are required before you can link or save.' : ''}</span>
+                  </div>
+                </div>
+                <button class="svc-btn svc-btn-ghost svc-btn-sm" type="button" data-action="identity-refresh" ${identity.refreshing || identity.busy ? 'disabled' : ''}>${icon('i-refresh')} ${identity.refreshing ? 'Refreshing…' : 'Refresh from Client.txt'}</button>
+              </div>
+              ${missing ? `<div class="svc-form-error" role="alert" data-identity-missing="${esc(autoIssue.missing.join(' '))}">${esc(autoIssue.message)}</div>` : ''}
               <label class="svc-check-row"><input id="identity-showLevel" data-identity-field="showLevel" type="checkbox" ${fields.showLevel ? 'checked' : ''} /> Show my level and class to other players</label>
-              <div class="svc-modal-info">${icon('i-shield')}<div>Linking creates a random Services token on this PC; the server stores only its hash. Your PoE 1 account name is read from the local trade session when available. No PoE passwords or session cookies are sent to the Services backend. ${user.banned ? '<strong>This Services account is banned; posting and requests are blocked.</strong>' : ''}</div></div>`
+              <div class="svc-modal-info">${icon('i-shield')}<div><strong>Read from Client.txt:</strong> character and level come from your game log automatically; display name is optional and defaults to your character name. Linking creates a random Services token on this PC; the server stores only its hash. Your PoE 1 account name is read from the local trade session when available. No PoE passwords or session cookies are sent to the Services backend. ${user.banned ? '<strong>This Services account is banned; posting and requests are blocked.</strong>' : ''}</div></div>`
         }
         ${identity.error ? `<div class="svc-form-error" role="alert">${esc(identity.error)}</div>` : ''}
       </div>
@@ -2476,11 +2501,11 @@ function renderIdentityModal() {
         ${confirm
           ? `<button class="svc-btn svc-btn-ghost" type="button" data-action="identity-confirm-cancel" ${identity.busy ? 'disabled' : ''}>Back</button>`
           : linked
-            ? `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${identity.busy ? 'disabled' : ''}>${icon('i-check')} ${identity.busy ? 'Saving…' : 'Save changes'}</button>
+            ? `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${submitDisabled ? 'disabled' : ''} title="${esc(submitTitle)}">${icon('i-check')} ${identity.busy ? 'Saving…' : 'Save changes'}</button>
                <button class="svc-btn svc-btn-ghost" type="button" data-action="identity-unlink" ${identity.busy ? 'disabled' : ''}>Unlink this PC</button>
                <button class="svc-btn svc-btn-danger" type="button" data-action="identity-delete" ${identity.busy ? 'disabled' : ''}>Delete Services data</button>
                <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${identity.busy ? 'disabled' : ''}>Close</button>`
-            : `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${identity.busy ? 'disabled' : ''}>${icon('i-shield')} ${identity.busy ? 'Linking…' : 'Link identity'}</button>
+            : `<button class="svc-btn svc-btn-primary" type="button" data-action="identity-submit" ${submitDisabled ? 'disabled' : ''} title="${esc(submitTitle)}">${icon('i-shield')} ${identity.busy ? 'Linking…' : 'Link identity'}</button>
                <button class="svc-btn svc-btn-ghost" type="button" data-action="close-modal" ${identity.busy ? 'disabled' : ''}>Cancel</button>`}
       </div>
     </div>
@@ -2621,7 +2646,7 @@ function applyStatusPayload(payload) {
     state.statusLoaded = true;
     state.statusError = errorMessage(payload, 'Services status unavailable.');
     state.online = false;
-    return { status: null, changed: true };
+    return { status: null, changed: true, identityChanged: false };
   }
   const st = payload.status && typeof payload.status === 'object' ? payload.status : payload;
   if (typeof st.linked !== 'boolean' && typeof st.online !== 'boolean' && !st.user && !st.backend) return null;
@@ -2661,7 +2686,10 @@ function applyStatusPayload(payload) {
       state.boardSig = '';
     }
   }
-  return { status: st, changed };
+  // Character/level auto values are derived from this status; keep an open
+  // identity modal in sync and make sure callers re-render when they change.
+  const identityChanged = syncIdentityAutoFields();
+  return { status: st, changed: changed || identityChanged, identityChanged };
 }
 
 async function loadStatus({ silent = false } = {}) {
@@ -2681,7 +2709,10 @@ async function loadStatus({ silent = false } = {}) {
     return false;
   }
   if (!silent) render({ keepScroll: true });
-  else if (applied.changed) renderIfIdle();
+  else if (applied.changed) {
+    if (state.modal?.type === 'identity') render({ keepScroll: true });
+    else renderIfIdle();
+  }
   return true;
 }
 
@@ -2945,14 +2976,19 @@ function handleStatusEvent(payload) {
     scheduleRequestsRefresh();
     if (state.online) void loadBoard({ silent: true });
   }
-  renderIfIdle();
+  // While the identity modal is open a status/profile update re-syncs the
+  // read-only Character/Level fields (and Client.txt status copy) and re-renders
+  // even if the user is typing Display name or Contact IGN.
+  if (state.modal?.type === 'identity') render({ keepScroll: true });
+  else renderIfIdle();
 }
 
 function handleLogEvent(event) {
   if (!event || typeof event !== 'object') return;
   if (event.type === 'status') {
     state.logStatus = { ...state.logStatus, ...(event.status || {}) };
-    renderIfIdle();
+    if (state.modal?.type === 'identity') render({ keepScroll: true });
+    else renderIfIdle();
     return;
   }
   if (event.type === 'reset') {
@@ -3011,19 +3047,89 @@ async function openIncomingModal() {
 
 /* ---------- identity modal ---------- */
 
+const IDENTITY_NAME_RE = /^[\p{L}\p{N}_' .-]{2,32}$/u;
+
+function validAutoLevel(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const level = Number(value);
+  return Number.isInteger(level) && level >= 1 && level <= 100 ? level : null;
+}
+
+/**
+ * Character and level are read from Client.txt by the main process and arrive
+ * through `servicesStatus().profile` (presence is a fallback; linked updates can
+ * fall back to the stored identity character). They are never typed by hand.
+ */
+function identityAutoValues() {
+  const profile = ownProfile() || {};
+  const presence = ownPresence() || {};
+  const user = ownUser() || {};
+  const linked = state.linked;
+  // Profile first, then the live presence character, then (for linked updates
+  // only) the stored identity character; skip any invalid value on the way.
+  const candidates = [
+    profile.character,
+    presence.character,
+    linked ? user.poeCharacter : ''
+  ].map((value) => String(value || '').trim());
+  const character = candidates.find((value) => IDENTITY_NAME_RE.test(value)) || '';
+  const level = validAutoLevel(profile.level) ?? validAutoLevel(presence.level);
+  return { character, level };
+}
+
+/** Missing-field message for the read-only Character/Level fields. */
+function identityAutoIssue() {
+  const auto = identityAutoValues();
+  const missing = [];
+  if (!auto.character) missing.push('character');
+  if (auto.level == null) missing.push('level');
+  if (!missing.length) return { missing, message: '', auto };
+  let message;
+  if (missing.length === 2) {
+    message = 'Character and level are not available from Client.txt yet. Open the game, log in and level once (or enter an area), then choose Refresh from Client.txt.';
+  } else if (missing[0] === 'character') {
+    message = 'Character is not available from Client.txt yet. Open the game and log in, then choose Refresh from Client.txt.';
+  } else {
+    message = 'Level is not available from Client.txt yet. Open the game, log in and level once (or enter an area), then choose Refresh from Client.txt.';
+  }
+  const log = state.logStatus || {};
+  if (state.statusError) message += ` Services status could not be refreshed (${state.statusError}).`;
+  else if (log.error) message += ` Client.txt: ${String(log.error)}`;
+  else if (!log.watching) message += ' Client.txt is not watched right now.';
+  return { missing, message, auto };
+}
+
+/** Re-sync the read-only identity fields from the latest status/profile. */
+function syncIdentityAutoFields() {
+  if (!state.identity || state.modal?.type !== 'identity') return false;
+  const auto = identityAutoValues();
+  const nextCharacter = auto.character;
+  const nextLevel = auto.level == null ? '' : String(auto.level);
+  let changed = false;
+  if (state.identity.fields.poeCharacter !== nextCharacter) {
+    state.identity.fields.poeCharacter = nextCharacter;
+    changed = true;
+  }
+  if (state.identity.fields.level !== nextLevel) {
+    state.identity.fields.level = nextLevel;
+    changed = true;
+  }
+  return changed;
+}
+
 function openIdentityModal({ intent = null } = {}) {
   const linked = state.linked;
   const user = ownUser() || {};
-  const profile = ownProfile() || {};
-  const presence = ownPresence() || {};
-  const level = profile.level ?? presence.level ?? '';
+  const auto = identityAutoValues();
   state.pendingIntent = intent || null;
   state.identity = {
     mode: linked ? 'update' : 'link',
     fields: {
-      displayName: user.displayName || presence.character || '',
-      poeCharacter: user.poeCharacter || presence.character || profile.character || '',
-      level: level === null || level === undefined ? '' : String(level),
+      // Display name is optional: blank means main/server fall back to the
+      // character name (and on update, a blank value resets it to the character).
+      displayName: linked ? (user.displayName || '') : '',
+      poeCharacter: auto.character,
+      level: auto.level == null ? '' : String(auto.level),
       contactIgn: user.contactIgn || '',
       contactDiscord: user.contactDiscord || '',
       region: REGIONS.some(([key]) => key === user.region) ? user.region : 'EU',
@@ -3031,48 +3137,91 @@ function openIdentityModal({ intent = null } = {}) {
     },
     error: '',
     busy: false,
-    confirm: ''
+    confirm: '',
+    refreshing: false
   };
   state.modal = { type: 'identity' };
   render({ keepScroll: true });
 }
 
 function validateIdentityFields() {
+  const issue = identityAutoIssue();
+  if (issue.missing.length) return issue.message;
   const fields = state.identity?.fields || {};
   const displayName = String(fields.displayName || '').trim();
-  if (!displayName) return 'Give a display name or IGN.';
-  if (!/^[\p{L}\p{N}_' .-]{2,32}$/u.test(displayName)) {
-    return 'Display name must be 2–32 characters: letters, numbers, spaces, and _ \' . - only.';
+  if (displayName && !IDENTITY_NAME_RE.test(displayName)) {
+    return 'Display name must be 2–32 characters: letters, numbers, spaces, and _ \' . - only — or leave it blank to use your character name.';
   }
-  const character = String(fields.poeCharacter || '').trim();
-  if (character && !/^[\p{L}\p{N}_' .-]{2,32}$/u.test(character)) {
-    return 'Character must be 2–32 characters: letters, numbers, spaces, and _ \' . - only.';
-  }
-  if (String(fields.level || '').trim() !== '') {
-    const level = Number(fields.level);
-    if (!Number.isInteger(level) || level < 1 || level > 100) return 'Level must be a whole number from 1 to 100, or leave it blank.';
-  }
-  if (String(fields.contactIgn || '').trim().length > 32) return 'In-game name must be 32 characters or fewer.';
+  if (String(fields.contactIgn || '').trim().length > 32) return 'Contact IGN must be 32 characters or fewer.';
   if (String(fields.contactDiscord || '').trim().length > 48) return 'Discord contact must be 48 characters or fewer.';
   return '';
 }
 
 function identityPayload() {
   const fields = state.identity.fields;
-  const rawLevel = String(fields.level ?? '').trim();
+  const auto = identityAutoValues();
   return {
+    // Blank displayName is sent as-is: main/server fall back to the character
+    // (and reset the stored display name to the character on update).
     displayName: String(fields.displayName || '').trim(),
-    poeCharacter: String(fields.poeCharacter || '').trim(),
+    poeCharacter: auto.character,
     contactDiscord: String(fields.contactDiscord || '').trim(),
     contactIgn: String(fields.contactIgn || '').trim(),
     region: fields.region || 'EU',
     showLevel: Boolean(fields.showLevel),
-    level: rawLevel === '' ? null : Number(rawLevel)
+    level: auto.level
   };
+}
+
+/**
+ * Reload status. `servicesRefreshProfile()` force-reads the Client.txt profile
+ * (bypassing the bridge's short profile cache); older builds fall back to
+ * `servicesStatus()`.
+ */
+async function reloadStatusForIdentity() {
+  if (typeof window.nyxih?.servicesRefreshProfile === 'function') {
+    let res;
+    try {
+      res = await window.nyxih.servicesRefreshProfile();
+    } catch (error) {
+      res = { ok: false, error: { code: 'bridge_error', message: String(error?.message || error) } };
+    }
+    if (res && res.ok !== false) {
+      const applied = applyStatusPayload(res.status || res);
+      if (applied) return true;
+    } else {
+      state.statusLoaded = true;
+      state.statusError = errorMessage(res, 'Could not refresh from Client.txt.');
+    }
+  }
+  return loadStatus({ silent: true });
+}
+
+/** Reload status and re-read the auto Character/Level values from Client.txt. */
+async function refreshIdentityFromClient() {
+  if (!state.identity || state.identity.refreshing || state.identity.busy) return false;
+  state.identity.refreshing = true;
+  state.identity.error = '';
+  render({ keepScroll: true });
+  await reloadStatusForIdentity();
+  if (!state.identity || state.modal?.type !== 'identity') return false;
+  syncIdentityAutoFields();
+  state.identity.refreshing = false;
+  render({ keepScroll: true });
+  return true;
 }
 
 async function submitIdentity() {
   if (!state.identity || state.identity.busy) return;
+  const issue = identityAutoIssue();
+  if (issue.missing.length) {
+    // The inline missing-field message is already shown; never submit without a
+    // character and level read from Client.txt.
+    state.identity.error = '';
+    syncIdentityAutoFields();
+    render({ keepScroll: true });
+    return;
+  }
   const error = validateIdentityFields();
   state.identity.error = error;
   if (error) {
@@ -3094,6 +3243,13 @@ async function submitIdentity() {
   if (!res || res.ok === false) {
     state.identity.busy = false;
     state.identity.error = errorMessage(res, mode === 'link' ? 'Could not link the Services identity.' : 'Could not update the identity.');
+    // The bridge refused because Client.txt does not currently provide a
+    // character/level even though the modal had stale values: force a profile
+    // refresh so the read-only fields and missing-field state match.
+    if (['character_required', 'character_invalid', 'level_required'].includes(errorCode(res))) {
+      await reloadStatusForIdentity();
+      if (state.identity) syncIdentityAutoFields();
+    }
     render({ keepScroll: true });
     return;
   }
@@ -3940,6 +4096,10 @@ async function handleClick(event) {
     openIdentityModal();
     return;
   }
+  if (action === 'identity-refresh') {
+    void refreshIdentityFromClient();
+    return;
+  }
   if (action === 'identity-submit') {
     void submitIdentity();
     return;
@@ -4221,6 +4381,8 @@ function handleInput(event) {
   }
   if (target.dataset.identityField) {
     const field = target.dataset.identityField;
+    // Character and level are read-only auto values from Client.txt.
+    if (field === 'poeCharacter' || field === 'level') return;
     if (state.identity?.fields) {
       state.identity.fields[field] = target.type === 'checkbox' ? Boolean(target.checked) : target.value;
       state.identity.error = '';
@@ -4231,6 +4393,12 @@ function handleInput(event) {
 function handleChange(event) {
   const target = event.target;
   if (!target) return;
+  // Native selects take keyboard focus while open; once a choice is made let the
+  // main process drop the temporary focusable state (and hand focus back to the
+  // game in non-activating windows).
+  if (String(target.tagName || '').toUpperCase() === 'SELECT') {
+    window.nyxih?.releaseWindowInputFocus?.();
+  }
   if (target.id === 'services-game-filter') {
     state.gameFilter = ['poe2', 'poe1', 'all'].includes(target.value) ? target.value : 'poe2';
     state.category = 'all';
@@ -4254,6 +4422,7 @@ function handleChange(event) {
   }
   if (target.dataset.identityField) {
     const field = target.dataset.identityField;
+    if (field === 'poeCharacter' || field === 'level') return;
     if (state.identity?.fields) {
       state.identity.fields[field] = target.type === 'checkbox' ? Boolean(target.checked) : target.value;
       state.identity.error = '';

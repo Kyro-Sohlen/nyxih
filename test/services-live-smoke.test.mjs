@@ -41,11 +41,31 @@ const ASTRA_LINE = '@From Astra: Requested to join "T16 Waystone carry — 5 run
 const KAEL_LINE = '@From Kael: Requested to join "T16 Waystone carry — 5 runs" for "30 Chaos"';
 const KAEL_DECLINE = '/w Kael Your request for "T16 Waystone carry — 5 runs" was declined.';
 
-function createHarness({ seedToken = true, existingTransport = null, existingGame = null } = {}) {
+function createHarness({ seedToken = true, existingTransport = null, existingGame = null, getProfile = null } = {}) {
   const transport = existingTransport || createSmokeTransport();
   const game = existingGame || createSmokeGameAdapter();
   const tokenStore = createTokenStore({ safeStorage: null, userDataDir: '', env: {}, memoryOnly: true });
   if (seedToken) tokenStore.setMemoryToken(transport.token);
+  const requests = [];
+  const rawFetch = transport.fetchImpl;
+  const fetchImpl = (url, init = {}) => {
+    let path = '';
+    try {
+      path = new URL(String(url)).pathname;
+    } catch {
+      path = String(url);
+    }
+    let body = null;
+    if (init && init.body) {
+      try {
+        body = JSON.parse(String(init.body));
+      } catch {
+        body = String(init.body);
+      }
+    }
+    requests.push({ method: String((init && init.method) || 'GET').toUpperCase(), path, body });
+    return rawFetch(url, init);
+  };
   const state = {
     gameProfile: 'poe2',
     trade: {
@@ -71,9 +91,9 @@ function createHarness({ seedToken = true, existingTransport = null, existingGam
       }
     },
     tokenStore,
-    fetchImpl: transport.fetchImpl,
+    fetchImpl,
     env: {},
-    getProfile: () => transport.profile,
+    getProfile: getProfile || (() => transport.profile),
     getGameState: () => ({ running: true, focused: true }),
     getLogStatus: () => ({ watching: false, path: null, error: null, afk: false }),
     game,
@@ -92,7 +112,7 @@ function createHarness({ seedToken = true, existingTransport = null, existingGam
     onListingsChanged: (info) => events.listings.push(info),
     log: () => {}
   });
-  return { bridge, transport, game, tokenStore, state, events };
+  return { bridge, transport, game, tokenStore, state, events, requests };
 }
 
 async function direct(transport, routePath, { method = 'GET', token = '', body } = {}) {
@@ -475,6 +495,130 @@ test('Services live smoke contract: review, report, listings lifecycle, party sy
   }
 });
 
+test('Services identity contract: display name optional, character+level required and auto-read from the game profile', async () => {
+  // Link requires the character + level the app reads from the game profile
+  // (Client.txt via the campaign tracker in the real app; injectable here).
+  const profile = {
+    game: 'poe2',
+    league: 'Conquerors of Wraeclast',
+    character: '',
+    className: 'Stormweaver',
+    level: 87
+  };
+  const h = createHarness({ seedToken: false, getProfile: () => ({ ...profile }) });
+  const linkCalls = () => h.requests.filter((entry) => entry.method === 'POST' && entry.path === '/auth/link');
+  try {
+    h.bridge.start();
+    await h.bridge.whenIdle();
+    const tokensBefore = Object.keys(h.transport.snapshot().tokens).length;
+
+    // Missing character: actionable error, no auth/link call, still unlinked.
+    const noCharacter = await h.bridge.link({ displayName: 'Ignored', poeCharacter: 'Spoofed', level: 90 });
+    assert.equal(noCharacter.ok, false);
+    assert.equal(noCharacter.error.code, 'character_required');
+    assert.match(noCharacter.error.message, /character/i);
+    assert.equal(linkCalls().length, 0, 'no auth/link call when the character is missing');
+    assert.equal(h.bridge.isLinked(), false);
+    assert.equal(Object.keys(h.transport.snapshot().tokens).length, tokensBefore);
+
+    // Invalid character read from the log: explicit character_invalid, no API call.
+    profile.character = 'Bad!Name';
+    const badCharacter = await h.bridge.link({ displayName: 'Ignored' });
+    assert.equal(badCharacter.ok, false);
+    assert.equal(badCharacter.error.code, 'character_invalid');
+    assert.equal(badCharacter.error.field, 'poeCharacter');
+    assert.equal(linkCalls().length, 0, 'no auth/link call when the character name is invalid');
+    assert.equal(h.bridge.isLinked(), false);
+
+    // Character present but level missing: actionable level error, still no API call.
+    profile.character = 'AutoChar';
+    profile.level = null;
+    const noLevel = await h.bridge.link({ displayName: '', poeCharacter: 'Ignored', level: 90 });
+    assert.equal(noLevel.ok, false);
+    assert.equal(noLevel.error.code, 'level_required');
+    assert.match(noLevel.error.message, /level/i);
+    assert.equal(linkCalls().length, 0, 'no auth/link call when the level is missing');
+    assert.equal(h.bridge.isLinked(), false);
+
+    // Blank display name links with the character fallback; character + level come from the game profile.
+    profile.character = 'AutoChar';
+    profile.level = 91;
+    const linked = await h.bridge.link({ displayName: '  ', poeCharacter: 'Spoofed', level: 5 });
+    assert.equal(linked.ok, true, JSON.stringify(linked));
+    assert.equal(linked.status.linked, true);
+    assert.equal(linked.status.user.displayName, 'AutoChar', 'blank display name falls back to the character');
+    assert.equal(linked.status.user.poeCharacter, 'AutoChar', 'client-sent character is overridden by the auto-read profile');
+    const linkCall = linkCalls()[0];
+    assert.equal(linkCall.body.poeCharacter, 'AutoChar');
+    assert.equal(linkCall.body.displayName, 'AutoChar');
+    assert.equal('level' in linkCall.body, false, 'level is local-only and never sent to /auth/link');
+    const linkSnap = h.transport.snapshot();
+    const created = Object.values(linkSnap.users).find((user) => user.id !== SMOKE_IDS.user && user.displayName === 'AutoChar');
+    assert.ok(created, 'the link call created the auto-named identity');
+    assert.equal(created.poeCharacter, 'AutoChar');
+    assert.equal(linkSnap.presence[created.id].character, 'AutoChar');
+    assert.equal(linkSnap.presence[created.id].level, 91, 'the heartbeat uses the auto-read level');
+    assert.equal(h.state.services.profile.poeCharacter, 'AutoChar');
+    assert.equal(h.state.services.profile.displayName, 'AutoChar');
+    assert.equal(h.state.services.profile.level, 91, 'the auto-read level is saved locally');
+
+    // Update: character/level stay auto-read; client payload cannot spoof them; level stays local.
+    const setDisplay = await h.bridge.updateProfile({ displayName: 'SmokeLinker', poeCharacter: 'Spoofed', level: 1 });
+    assert.equal(setDisplay.ok, true, JSON.stringify(setDisplay));
+    assert.equal(setDisplay.status.user.displayName, 'SmokeLinker');
+    assert.equal(setDisplay.status.user.poeCharacter, 'AutoChar');
+    let patchCall = h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me').pop();
+    assert.equal(patchCall.body.displayName, 'SmokeLinker');
+    assert.equal(patchCall.body.poeCharacter, 'AutoChar');
+    assert.equal('level' in patchCall.body, false, 'level stays local, never PATCHed');
+
+    // Blank display name on update resets to the character.
+    const resetDisplay = await h.bridge.updateProfile({ displayName: '   ' });
+    assert.equal(resetDisplay.ok, true, JSON.stringify(resetDisplay));
+    assert.equal(resetDisplay.status.user.displayName, 'AutoChar', 'blank update resets displayName to the character');
+    patchCall = h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me').pop();
+    assert.equal(patchCall.body.displayName, 'AutoChar');
+    assert.equal(patchCall.body.poeCharacter, 'AutoChar');
+
+    // A profile change while linked PATCHes the new character; displayName follows only when it matched the old character.
+    profile.character = 'MovedChar';
+    profile.level = 92;
+    await h.bridge.handleProfileChange();
+    await waitFor(
+      () => h.requests.some((entry) => entry.method === 'PATCH' && entry.path === '/me' && entry.body && entry.body.poeCharacter === 'MovedChar'),
+      2500,
+      'profile-change character PATCH'
+    );
+    const movedStatus = await h.bridge.getStatus();
+    assert.equal(movedStatus.user.poeCharacter, 'MovedChar');
+    assert.equal(movedStatus.user.displayName, 'MovedChar', 'displayName tracked the old character, so it follows');
+    const movedCall = h.requests.filter((entry) => entry.method === 'PATCH' && entry.path === '/me' && entry.body && entry.body.poeCharacter === 'MovedChar').pop();
+    assert.equal(movedCall.body.displayName, 'MovedChar');
+    assert.equal(movedStatus.presence.character, 'MovedChar');
+    assert.equal(movedStatus.presence.level, 92);
+
+    // A customised display name is kept; only poeCharacter follows the game profile.
+    await h.bridge.updateProfile({ displayName: 'CustomName' });
+    profile.character = 'FinalChar';
+    profile.level = 93;
+    await h.bridge.handleProfileChange();
+    await waitFor(
+      () => h.requests.some((entry) => entry.method === 'PATCH' && entry.path === '/me' && entry.body && entry.body.poeCharacter === 'FinalChar'),
+      2500,
+      'second profile-change PATCH'
+    );
+    const finalStatus = await h.bridge.getStatus();
+    assert.equal(finalStatus.user.poeCharacter, 'FinalChar');
+    assert.equal(finalStatus.user.displayName, 'CustomName', 'a custom display name is preserved on profile change');
+    const finalCall = h.requests
+      .filter((entry) => entry.method === 'PATCH' && entry.path === '/me' && entry.body && entry.body.poeCharacter === 'FinalChar')
+      .pop();
+    assert.equal('displayName' in finalCall.body, false);
+  } finally {
+    h.bridge.stop();
+  }
+});
+
 test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no preview-era checks', () => {
   const main = read('src/main/main.js');
   const smokeTransport = read('src/main/services/smoke-transport.js');
@@ -503,6 +647,25 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'servicesNoDemoOk',
     'refreshIncoming({ showNew: true',
     "servicesWindow.webContents.send('nyxih:services:log-event'",
+    'linkProfile',
+    'getProfile: () => ({ ...linkProfile })',
+    'identity-refresh',
+    'services-identity-missing',
+    'handleProfileChange',
+    'character_required',
+    'level_required',
+    'character_invalid',
+    'windowFocusState',
+    'windowFocusPolicyOk',
+    'windowFocusInactiveOk',
+    'windowFocusTypingOk',
+    'windowFocusArmOk',
+    'windowFocusPopupOk',
+    'armWindowInputFocus',
+    'activateWindowInputFocus',
+    'releaseWindowInputFocus',
+    'openMarketFavorites',
+    'windowFocusFailures',
     "'SMOKE_OK'"
   ]) {
     assert.ok(main.includes(needle), `runSmoke should use ${needle}`);
@@ -519,6 +682,9 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'data-action="demo-afk"',
     'data-action="demo-party-join"',
     'reset: true',
+    'empty display name must be rejected',
+    'Display name / IGN',
+    'Give a display name or IGN.',
     'servicesPopupStandaloneOk',
     'servicesTitleRequiredOk',
     'servicesBulkIconsOk',
@@ -561,7 +727,12 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
     'servicesEditSpotsOk',
     'servicesOfflineOk',
     'servicesIsolationOk',
-    'servicesNoDemoOk'
+    'servicesNoDemoOk',
+    'windowFocusPolicyOk',
+    'windowFocusInactiveOk',
+    'windowFocusTypingOk',
+    'windowFocusArmOk',
+    'windowFocusPopupOk'
   ];
   for (const flag of flags) {
     assert.ok(main.includes(`let ${flag} =`), `${flag} should be declared in runSmoke`);
@@ -577,6 +748,58 @@ test('Services live smoke contract: runSmoke uses the live SMOKE hooks and no pr
   assert.match(designDoc, /live in 0\.108\.0/);
   assert.ok(designDoc.includes('Phase 1 — v1 launch (delivered in 0.108.0)'));
   assert.ok(designDoc.includes('Closed 2026-12-16'));
+  assert.ok(designDoc.includes('Display name is optional'));
+  assert.ok(designDoc.includes('Window focus behaviour (0.109.0)'));
+  assert.ok(designDoc.includes('WINDOW-FOCUS-POLICY.md'));
+  assert.ok(uiDoc.includes('Window focus (0.109.0)'));
+  assert.ok(uiDoc.includes('WINDOW-FOCUS-POLICY.md'));
+  assert.ok(fs.existsSync(new URL('../docs/WINDOW-FOCUS-POLICY.md', import.meta.url)));
+});
+
+test('Services live smoke contract: window focus coverage includes every non-activating panel and typing-first window', () => {
+  const main = read('src/main/main.js');
+  const observedPanels = [
+    ["recordFocus('companion', companionWindow, 'companion')", 'companion'],
+    ["recordFocus('services', servicesWindow, 'services')", 'services'],
+    ["recordFocus('incoming popup', incomingRequestWindow, 'incomingRequest')", 'incoming popup'],
+    ["recordFocus('price', priceWin, 'price')", 'price'],
+    ["recordFocus('market', marketWindow, 'market')", 'market'],
+    ["recordFocus('market favorites', marketFavoritesWindow, 'marketFavorites')", 'market favorites'],
+    ["recordFocus('compare', compareWindow, 'compare')", 'compare'],
+    ["recordFocus('regex palette', regexPaletteWindow, 'regexPalette')", 'regex palette'],
+    ["recordFocus('helper/tasks', tasksWindow, 'tasks')", 'helper'],
+    ["recordFocus('timer', timerWindow, 'timer')", 'timer']
+  ];
+  for (const [call, label] of observedPanels) {
+    assert.ok(main.includes(call), `smoke must record the ${label} window without focus`);
+  }
+  for (const call of [
+    "checkTypingWindow('note', noteWin, 'note')",
+    "checkTypingWindow('search', searchWindow, 'search')",
+    "checkTypingWindow('regex builder', regexBuilderWindow, 'regexBuilder')"
+  ]) {
+    assert.ok(main.includes(call), `smoke must assert the typing-first window: ${call}`);
+  }
+  // Every non-activating panel must be part of the aggregate check.
+  for (const kind of [
+    'companion', 'services', 'incomingRequest', 'price', 'market', 'compare',
+    'marketFavorites', 'regexPalette', 'tasks', 'timer'
+  ]) {
+    assert.ok(main.includes(`'${kind}'`), `the non-activating aggregate must include ${kind}`);
+  }
+  for (const kind of ['search', 'note', 'regexBuilder', 'tradeLogin']) {
+    assert.ok(main.includes(`'${kind}'`), `the focus policy table must cover ${kind}`);
+  }
+  // Arm/activate/release and the popup-actions-without-focus check.
+  assert.ok(main.includes("window.nyxih.armWindowInputFocus?.()"));
+  assert.ok(main.includes("window.nyxih.activateWindowInputFocus?.()"));
+  assert.ok(main.includes("window.nyxih.releaseWindowInputFocus?.()"));
+  assert.ok(main.includes('windowFocusPopupOk = Boolean(popupFocusOk && kaelPopupFocusOk && servicesIncomingOk && servicesInviteOk && servicesDeclineOk)'));
+  // The old check that the Companion gets focus (pre-0.109.0) is gone, and the
+  // lens-with-note case now asserts the note keeps focus while the Companion shows.
+  assert.equal(main.includes('noteLensOk = Boolean(noteWasFocused) && companionWindow.isVisible() && companionWindow.isFocused()'), false);
+  assert.ok(main.includes('noteLensOk ='));
+  assert.ok(main.includes('!companionWindow.isFocused() &&'));
 });
 
 test('Services live smoke contract: audit encodes the live-wired Services checks', () => {
@@ -586,9 +809,12 @@ test('Services live smoke contract: audit encodes the live-wired Services checks
     'Services live request wording, carry pickers, spot editing, title validation and icon pickers are in place',
     'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
     'Services token and network stay in the main process; renderers never see the token or call the API',
-    'Services live backend, deployment record and two-identity online check are present (v0.1.1)',
+    'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
     'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
-    'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action'
+    'Services New request is a standalone bottom-centre live popup (not a Services modal), works with Services closed, and records one Invite/Decline game action',
+    'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
+    'Window focus policy: non-activating panels can be clicked without stealing focus; typing-first windows stay activating',
+    'Window focus hooks: preload arms/activates text controls, keyboard markers + release paths are wired, and smoke asserts non-activating opens + popup actions'
   ]) {
     assert.ok(audit.includes(phrase), `audit should contain the live check: ${phrase}`);
   }

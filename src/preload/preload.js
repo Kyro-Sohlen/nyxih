@@ -33,6 +33,260 @@ function applyTheme(state) {
 ipcRenderer.invoke('nyxih:get-state').then(applyTheme).catch(() => {});
 ipcRenderer.on('nyxih:state', (_event, state) => applyTheme(state));
 
+/* ---------- on-demand keyboard focus for non-activating windows ---------- */
+
+/**
+ * Non-activating panels (Companion, Services, popup, price, …) are created with
+ * `focusable: false` so clicking them never pulls focus from the game. A text
+ * control still needs a real keyboard: hovering/clicking one arms the window
+ * (main flips `focusable` true without activating), and a focusin that follows
+ * a trusted pointerdown asks main to activate the window for natural typing.
+ * Buttons/checkboxes/drags keep working without ever focusing the window.
+ *
+ * Sandboxed preloads cannot require local modules, so the selector mirrors
+ * FOCUSABLE_CONTROL_SELECTOR in src/main/window-focus.js (kept in sync by
+ * test/window-focus.test.mjs).
+ */
+const FOCUS_CONTROL_SELECTOR = [
+  'input:not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="reset"]):not([type="color"]):not([type="hidden"]):not([type="image"])',
+  'textarea',
+  'select',
+  '[contenteditable]:not([contenteditable="false"])',
+  '[data-nyxih-keyboard]'
+].join(', ');
+const FOCUS_RECENT_POINTER_MS = 900;
+const FOCUS_RELEASE_DELAY_MS = 160;
+
+function initWindowKeyboardFocus() {
+  const noop = {
+    arm: () => false,
+    activate: () => Promise.resolve(null),
+    release: () => false,
+    isNonActivating: () => false
+  };
+  if (
+    typeof document === 'undefined' ||
+    typeof window === 'undefined' ||
+    !document.addEventListener ||
+    typeof ipcRenderer === 'undefined'
+  ) {
+    return noop;
+  }
+  let enabled = false;
+  try {
+    enabled =
+      typeof process !== 'undefined' &&
+      Array.isArray(process.argv) &&
+      process.argv.includes('--nyxih-non-activating');
+  } catch {
+    enabled = false;
+  }
+  let armed = false;
+  let keyboardActive = false;
+  let activating = false;
+  let lastPointerDownAt = 0;
+  let lastActivateAt = 0;
+  let releaseTimer = null;
+
+  function clearReleaseTimer() {
+    if (!releaseTimer) return;
+    clearTimeout(releaseTimer);
+    releaseTimer = null;
+  }
+
+  function controlFor(target) {
+    if (!target || typeof target.closest !== 'function') return null;
+    const control = target.closest(FOCUS_CONTROL_SELECTOR);
+    return control || null;
+  }
+
+  function sendArm() {
+    if (!enabled || armed) return;
+    armed = true;
+    ipcRenderer.send('nyxih:window:arm-input');
+  }
+
+  function sendRelease() {
+    if (!enabled) return;
+    if (!armed && !keyboardActive) return;
+    clearReleaseTimer();
+    armed = false;
+    keyboardActive = false;
+    ipcRenderer.send('nyxih:window:release-input');
+  }
+
+  function armNow() {
+    if (!enabled) return;
+    clearReleaseTimer();
+    sendArm();
+  }
+
+  function onPointerOver(event) {
+    if (!enabled || !event || !event.isTrusted) return;
+    if (controlFor(event.target)) armNow();
+  }
+
+  /**
+   * Ask main to make the window focusable + foreground so a text control can be
+   * typed into. Called directly from a trusted pointerdown on a control (Windows
+   * can defer DOM focusin events while a WS_EX_NOACTIVATE window is inactive, so
+   * waiting for focusin alone is not reliable) and from a click-driven focusin
+   * (button-to-text flows, keyboard targets).
+   */
+  function requestActivation(control) {
+    if (!enabled) return;
+    keyboardActive = true;
+    clearReleaseTimer();
+    sendArm();
+    if (activating) return;
+    // pointerdown followed by focusin on the same control must not double-invoke
+    // activate, but a fresh click after a release must activate again even within
+    // the debounce window (the page no longer has focus then).
+    const pageFocused =
+      typeof document.hasFocus === 'function' ? document.hasFocus() : document.activeElement === control;
+    if (Date.now() - lastActivateAt < 500 && pageFocused) return;
+    activating = true;
+    lastActivateAt = Date.now();
+    Promise.resolve(ipcRenderer.invoke('nyxih:window:activate-input'))
+      .catch(() => null)
+      .then(() => {
+        activating = false;
+        if (!keyboardActive) return;
+        // Keep DOM focus on the control once the native window is focusable
+        // (button-to-text flows may have moved focus while we waited).
+        if (document.activeElement === control && typeof control.focus === 'function') {
+          try {
+            control.focus({ preventScroll: true });
+          } catch {
+            /* best effort */
+          }
+        }
+      });
+  }
+
+  function onPointerDown(event) {
+    if (!enabled || !event || !event.isTrusted) return;
+    lastPointerDownAt = Date.now();
+    // Hover already armed most clicks; pointerdown also covers touch/pen and a
+    // fast move straight onto the control.
+    const control = controlFor(event.target);
+    if (control) {
+      armNow();
+      // Activate immediately on the trusted click: do not rely on focusin,
+      // which Chromium may defer while the window is inactive.
+      requestActivation(control);
+    }
+    else if (releaseTimer && !controlFor(document.activeElement)) sendRelease();
+  }
+
+  function onPointerOut(event) {
+    if (!enabled || !event || !event.isTrusted) return;
+    if (!controlFor(event.target)) return;
+    if (keyboardActive || activating) return;
+    if (controlFor(event.relatedTarget)) return;
+    // Leaving a text control without focusing it: drop the hover arm right away
+    // so a following click on a button stays non-activating.
+    if (controlFor(document.activeElement)) return;
+    clearReleaseTimer();
+    sendRelease();
+  }
+
+  function onFocusIn(event) {
+    if (!enabled) return;
+    const control = controlFor(event.target);
+    if (!control) return;
+    const recentPointer = Date.now() - lastPointerDownAt <= FOCUS_RECENT_POINTER_MS;
+    // Programmatic autofocus (e.g. on window open) must never activate the window.
+    if (!recentPointer && !armed) return;
+    requestActivation(control);
+  }
+
+  function onFocusOut(event) {
+    if (!enabled || !event) return;
+    if (!controlFor(event.target)) return;
+    clearReleaseTimer();
+    releaseTimer = setTimeout(() => {
+      releaseTimer = null;
+      if (activating) return;
+      if (controlFor(document.activeElement)) return;
+      keyboardActive = false;
+      sendRelease();
+    }, 0);
+  }
+
+  function onSelectChange(event) {
+    if (!enabled || !event || !event.isTrusted) return;
+    const target = event.target;
+    if (!target || typeof target.matches !== 'function' || !target.matches('select')) return;
+    // A native select keeps DOM focus after choosing; release shortly after the
+    // choice so the panel goes back to non-activating unless another field took
+    // focus (e.g. a button-to-text flow right after the change).
+    clearReleaseTimer();
+    releaseTimer = setTimeout(() => {
+      releaseTimer = null;
+      if (activating) return;
+      const active = document.activeElement;
+      if (active && active !== target && controlFor(active)) return;
+      keyboardActive = false;
+      sendRelease();
+    }, FOCUS_RELEASE_DELAY_MS);
+  }
+
+  function onWindowBlur() {
+    clearReleaseTimer();
+    armed = false;
+    keyboardActive = false;
+    activating = false;
+  }
+
+  document.addEventListener('pointerover', onPointerOver, true);
+  document.addEventListener('pointerdown', onPointerDown, true);
+  document.addEventListener('pointerout', onPointerOut, true);
+  document.addEventListener('focusin', onFocusIn, true);
+  document.addEventListener('focusout', onFocusOut, true);
+  document.addEventListener('change', onSelectChange, true);
+  window.addEventListener('blur', onWindowBlur);
+
+  // Ask main whether this window is non-activating. `additionalArguments` is the
+  // synchronous hint; this IPC lookup covers sandboxed preloads where argv is not
+  // forwarded and keeps the shim off for activating editors.
+  try {
+    Promise.resolve(ipcRenderer.invoke('nyxih:window:focus-policy'))
+      .then((policy) => {
+        if (policy && policy.nonActivating) enabled = true;
+      })
+      .catch(() => {});
+  } catch {
+    /* older main process: no focus policy */
+  }
+
+  return {
+    // Explicit hooks for smoke tests / renderer release points (hotkey capture,
+    // select changes). The trusted-event listeners above do the real work.
+    arm() {
+      clearReleaseTimer();
+      armed = true;
+      ipcRenderer.send('nyxih:window:arm-input');
+      return true;
+    },
+    activate() {
+      keyboardActive = true;
+      lastPointerDownAt = Date.now();
+      return Promise.resolve(ipcRenderer.invoke('nyxih:window:activate-input')).catch(() => null);
+    },
+    release() {
+      clearReleaseTimer();
+      armed = false;
+      keyboardActive = false;
+      ipcRenderer.send('nyxih:window:release-input');
+      return true;
+    },
+    isNonActivating: () => enabled
+  };
+}
+
+const windowKeyboardFocus = initWindowKeyboardFocus();
+
 contextBridge.exposeInMainWorld('nyxih', {
   platform: process.platform || 'win32',
   getState: () =>
@@ -127,6 +381,7 @@ contextBridge.exposeInMainWorld('nyxih', {
   servicesUpdateProfile: (payload) => ipcRenderer.invoke('nyxih:services:update-profile', payload || {}),
   servicesUnlink: (payload) => ipcRenderer.invoke('nyxih:services:unlink', payload || {}),
   servicesSetPresence: (payload) => ipcRenderer.invoke('nyxih:services:set-presence', payload || {}),
+  servicesRefreshProfile: () => ipcRenderer.invoke('nyxih:services:refresh-profile'),
   servicesBoard: (query) => ipcRenderer.invoke('nyxih:services:board', query || {}),
   servicesMyListings: () => ipcRenderer.invoke('nyxih:services:my-listings'),
   servicesCreateListing: (payload) => ipcRenderer.invoke('nyxih:services:create-listing', payload || {}),
@@ -181,6 +436,9 @@ contextBridge.exposeInMainWorld('nyxih', {
   tradeSearchClose: () => ipcRenderer.invoke('nyxih:trade-search:close'),
   onTradeSearchOpen: listen('nyxih:trade-search:open'),
   windowControl: (action) => ipcRenderer.invoke('nyxih:window:control', action),
+  armWindowInputFocus: () => windowKeyboardFocus.arm(),
+  activateWindowInputFocus: () => windowKeyboardFocus.activate(),
+  releaseWindowInputFocus: () => windowKeyboardFocus.release(),
   readClipboard: () => ipcRenderer.invoke('nyxih:clipboard:read'),
   openExternal: (url) => ipcRenderer.invoke('nyxih:open-external', url),
   hideWindow: () => ipcRenderer.invoke('nyxih:window:hide'),

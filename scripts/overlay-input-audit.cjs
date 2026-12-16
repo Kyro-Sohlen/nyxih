@@ -1060,6 +1060,68 @@ check(
   'Request copy comes from the bridge whisper (code-free requests: …), required title/dropdown carries/editable spots/icon pickers must stay, and an empty SMOKE catalog falls back to a custom unit name'
 );
 check(
+  'Services identity modal auto-reads Client.txt character/level (read-only, required) and keeps display name optional with a character fallback',
+  (() => {
+    const js = read('src/renderer/js/services-window.js');
+    const main = read('src/main/main.js');
+    const ipc = read('src/main/ipc.js');
+    const preload = read('src/preload/preload.js');
+    const bridge = read('src/main/services/live-bridge.js');
+    const ui = read('docs/SERVICES-UI.md');
+    const design = read('docs/SERVICES.md');
+    return (
+      js.includes('function identityAutoValues()') &&
+      js.includes('function identityAutoIssue()') &&
+      js.includes('function syncIdentityAutoFields()') &&
+      js.includes('function refreshIdentityFromClient()') &&
+      js.includes('function reloadStatusForIdentity()') &&
+      js.includes('servicesRefreshProfile') &&
+      js.includes('data-action="identity-refresh"') &&
+      js.includes('Refresh from Client.txt') &&
+      js.includes('data-identity-readonly="1"') &&
+      js.includes('readonly aria-readonly="true"') &&
+      js.includes('data-identity-auto="character"') &&
+      js.includes('data-identity-auto="level"') &&
+      js.includes('optional · defaults to character') &&
+      js.includes('Optional — defaults to your character name') &&
+      js.includes('auto from Client.txt · required') &&
+      js.includes('not available from Client.txt yet') &&
+      js.includes('data-identity-missing') &&
+      js.includes('Character &amp; level come from Client.txt') &&
+      js.includes('Contact IGN') &&
+      js.includes('optional · shown to buyers') &&
+      js.includes('used for party play') &&
+      !js.includes('Display name / IGN') &&
+      !js.includes('In-game name (IGN)') &&
+      !js.includes('Give a display name or IGN.') &&
+      !js.includes('Shown on your listings') &&
+      !js.includes('optional · local only') &&
+      bridge.includes('CHARACTER_RE') &&
+      bridge.includes('function validCharacterName') &&
+      bridge.includes('function resolveIdentityProfile') &&
+      bridge.includes('character_required') &&
+      bridge.includes('level_required') &&
+      bridge.includes('character_invalid') &&
+      bridge.includes('async function syncProfileCharacter') &&
+      bridge.includes('async function refreshProfile') &&
+      main.includes('servicesRefreshProfile') &&
+      ipc.includes('nyxih:services:refresh-profile') &&
+      preload.includes('servicesRefreshProfile:') &&
+      read('test/services-bridge.test.mjs').includes('link auto-reads character and level from Client.txt; missing/invalid data returns actionable errors with no API call') &&
+      read('test/services-bridge.test.mjs').includes('updateProfile auto-fills character/level, resets blank display names and keeps existing-character fallbacks') &&
+      read('test/services-ui.test.mjs').includes('data-identity-readonly="1"') &&
+      read('test/services-ui.test.mjs').includes('Refresh from Client.txt') &&
+      read('test/services-live-smoke.test.mjs').includes('Services identity contract: display name optional, character+level required and auto-read from the game profile') &&
+      ui.includes('Character** and **Level** are read-only fields auto-read from Client.txt') &&
+      ui.includes('Display name** is optional') &&
+      design.includes('Display name is optional') &&
+      design.includes('Refresh from Client.txt') &&
+      design.includes('auto-read from Client.txt')
+    );
+  })(),
+  'The identity modal must read character+level from Client.txt as read-only required fields (with Refresh from Client.txt and missing-field gating), keep display name optional with a character fallback, and let the main bridge reject spoofed/missing values before any API call'
+);
+check(
   'Services AFK and party/area auto-sync run through the live Client.txt bridge without sending game input',
   read('src/main/services/log-bridge.js').includes('AFK mode is now') &&
     read('src/main/services/log-bridge.js').includes('has joined the area') &&
@@ -1126,12 +1188,15 @@ check(
   'The service token is encrypted with safeStorage/DPAPI in userData and API calls stay in the main bridge; the Services renderer keeps CSP connect-src none and never touches a token'
 );
 check(
-  'Services live backend, deployment record and two-identity online check are present (v0.1.1)',
+  'Services live backend, deployment record and two-identity online check are present (v0.1.2: character required, optional display name)',
   read('services/wrangler.toml').includes('name = "nyxih-services"') &&
     read('services/wrangler.toml').includes('custom_domain = true') &&
     read('services/wrangler.toml').includes('e8ec6f3e-e720-4c81-999b-62c904f0b45c') &&
     read('services/migrations/0001_init.sql').includes('CREATE TABLE') &&
-    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.1'") &&
+    read('services/src/app.js').includes("SERVICE_VERSION = '0.1.2'") &&
+    read('services/src/app.js').includes('const poeCharacter = cleanCharacter(body.poeCharacter, {') &&
+    read('services/src/app.js').includes("field: 'poeCharacter',") &&
+    read('services/src/app.js').includes("cleanCharacter(body.displayName, { field: 'displayName' }) || poeCharacter") &&
     read('services/src/app.js').includes('function handleListingPauseResume') &&
     read('services/src/app.js').includes('(pause|resume)') &&
     read('services/src/app.js').includes("'/requests/incoming'") &&
@@ -1140,13 +1205,19 @@ check(
     read('services/src/domain.js').includes('function parseRequestCode') &&
     read('services/src/domain.js').includes('function whisperText') &&
     read('services/test/services.test.mjs').includes('pause and resume: seller-only, board visibility, expiry and removed guards') &&
+    read('services/test/services.test.mjs').includes('auth/link requires a character; display name is optional and falls back to it') &&
     read('services/README.md').includes('POST /listings/:id/pause') &&
     read('scripts/services-online-check.mjs').includes("const CUSTOM_DOMAIN = 'https://services.nyxih.com'") &&
     read('scripts/services-online-check.mjs').includes("const FALLBACK_BASE_URL = 'https://nyxih-services.kyro-sohlen.workers.dev'") &&
+    read('scripts/services-online-check.mjs').includes('link requires poeCharacter (400)') &&
+    read('scripts/services-online-check.mjs').includes('displayName') &&
     read('scripts/services-online-check.mjs').includes('DELETE /me') &&
     read('scripts/services-online-check.mjs').includes('Tokens are never printed') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.1') &&
-    read('docs/SERVICES-DEPLOYMENT.md').includes('19/19') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('0.1.2') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('b5e74094-b88a-4be3-ae9c-fec8843b4a46') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('API changes in 0.1.2') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('20/20') &&
+    read('docs/SERVICES-DEPLOYMENT.md').includes('10/10') &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('services.nyxih.com') &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('nyxih-services.kyro-sohlen.workers.dev') &&
     read('docs/SERVICES-DEPLOYMENT.md').includes('Rollback') &&
@@ -1154,7 +1225,7 @@ check(
     read('docs/SERVICES-ONLINE.md').includes('https://services.nyxih.com') &&
     read('package.json').includes('"services:check": "node scripts/services-online-check.mjs"') &&
     read('package.json').includes('"test:services": "node --test services/test/services.test.mjs"'),
-  'The Cloudflare Worker/D1 v0.1.1 backend (pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
+  'The Cloudflare Worker/D1 v0.1.2 backend (character-required link + optional display name fallback, pause/resume, code-free whisper, beasts bulk type, rate-limit cleanup), deploy/rollback docs and the two-identity online check must stay in the repo'
 );
 check(
   'Services startup smoke runs live-wired on the deterministic SMOKE transport with recorded game sends and no preview-era checks',
@@ -1176,6 +1247,25 @@ check(
     read('src/main/main.js').includes('realServicesTokenPath') &&
     read('src/main/main.js').includes('servicesIsolationOk') &&
     read('src/main/main.js').includes('servicesNoDemoOk') &&
+    read('src/main/main.js').includes('linkProfile') &&
+    read('src/main/main.js').includes('getProfile: () => ({ ...linkProfile })') &&
+    read('src/main/main.js').includes('identity-refresh') &&
+    read('src/main/main.js').includes('services-identity-missing') &&
+    read('src/main/main.js').includes('handleProfileChange') &&
+    read('src/main/main.js').includes('character_required') &&
+    read('src/main/main.js').includes('level_required') &&
+    read('src/main/main.js').includes('character_invalid') &&
+    read('src/main/main.js').includes('windowFocusState') &&
+    read('src/main/main.js').includes('windowFocusPolicyOk') &&
+    read('src/main/main.js').includes('windowFocusInactiveOk') &&
+    read('src/main/main.js').includes('windowFocusTypingOk') &&
+    read('src/main/main.js').includes('windowFocusArmOk') &&
+    read('src/main/main.js').includes('windowFocusPopupOk') &&
+    read('src/main/main.js').includes('armWindowInputFocus') &&
+    read('src/main/main.js').includes('activateWindowInputFocus') &&
+    read('src/main/main.js').includes('releaseWindowInputFocus') &&
+    read('src/main/main.js').includes('openMarketFavorites') &&
+    read('src/main/main.js').includes('windowFocusFailures') &&
     read('src/main/main.js').includes("'SMOKE_OK'") &&
     !read('src/main/main.js').includes('new-incoming') &&
     !read('src/main/main.js').includes('Preview incoming') &&
@@ -1189,7 +1279,153 @@ check(
     read('src/main/services/smoke-transport.js').includes('failSends') &&
     read('test/services-bridge.test.mjs').includes('smoke transport offline switch: board fails offline, recovers online, reset clears it') &&
     read('test/services-live-smoke.test.mjs').includes('Services live smoke contract'),
-  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), offline/retry, token isolation and no preview-era checks or sample copy'
+  'Startup smoke must exercise the live bridge/UI with the in-process fake transport and recorded game action (one click = one recorded send, no retry), identity auto-fields/missing-field gating, non-activating window focus + popup actions, offline/retry, token isolation and no preview-era checks or sample copy'
+);
+check(
+  'Window focus policy: non-activating panels can be clicked without stealing focus; typing-first windows stay activating',
+  (() => {
+    const focus = read('src/main/window-focus.js');
+    const windowSource = read('src/main/window.js');
+    const test = read('test/window-focus.test.mjs');
+    const doc = read('docs/WINDOW-FOCUS-POLICY.md');
+    const nonActivating = [
+      'companion', 'services', 'incomingRequest', 'price', 'market', 'compare',
+      'marketFavorites', 'regexPalette', 'tasks', 'timer', 'icon', 'livePopup'
+    ];
+    const activating = ['search', 'note', 'regexBuilder', 'tradeLogin'];
+    const factories = [
+      'companion', 'icon', 'tasks', 'timer', 'note', 'price', 'regexPalette', 'search',
+      'livePopup', 'market', 'services', 'incomingRequest', 'marketFavorites', 'regexBuilder', 'compare'
+    ];
+    const docsMention = (label) => new RegExp(label, 'i').test(doc);
+    return (
+      nonActivating.every((kind) => focus.includes(`'${kind}'`)) &&
+      activating.every((kind) => focus.includes(`'${kind}'`)) &&
+      focus.includes('NON_ACTIVATING_KINDS') &&
+      focus.includes('ACTIVATING_KINDS') &&
+      focus.includes('WINDOW_FOCUS_POLICY') &&
+      focus.includes('function focusPolicyFor') &&
+      focus.includes('function createWindowFocusController') &&
+      focus.includes('FOCUSABLE_CONTROL_SELECTOR') &&
+      focus.includes('RECENT_POINTER_MS') &&
+      focus.includes("policy: 'non-activating'") &&
+      focus.includes("policy: 'activating'") &&
+      focus.includes('data-nyxih-keyboard') &&
+      focus.includes('contenteditable') &&
+      focus.includes('input:not([type="button"]):not([type="checkbox"]):not([type="radio"])') &&
+      focus.includes("policy: 'activating', nonActivating: false, focusable: true") &&
+      windowSource.includes("require('./window-focus')") &&
+      windowSource.includes('function setWindowFocusRegistrar') &&
+      windowSource.includes('focusPolicyFor(kind)') &&
+      windowSource.includes('focusable: policy.focusable') &&
+      windowSource.includes('--nyxih-non-activating') &&
+      windowSource.includes('const canActivate = !win.__nyxihNonActivating') &&
+      windowSource.includes('if (focus && canActivate) win.show()') &&
+      !/focusable:\s*true/.test(windowSource) &&
+      factories.every((kind) => windowSource.includes(`}, '${kind}');`)) &&
+      test.includes('focus policy: passive panels vs typing-first editors') &&
+      test.includes('attach: passive windows start non-focusable, activating windows keep focus; nothing is shown or focused') &&
+      test.includes('arm makes a passive window focusable without activating it, idempotently') &&
+      test.includes('arm/activate are refused for activating, hidden or destroyed windows') &&
+      test.includes('activate focuses an armed/clicked window and marks keyboard activity') &&
+      test.includes('release: unfocusable again; returns focus to the game only if the window still owns focus and the game is running') &&
+      test.includes('window.js gives every factory its focus kind and sets focusable from the policy') &&
+      test.includes('controller only touches focusable/focus: no show/hide, z-order or per-mousemove native churn') &&
+      docsMention('non-activating') &&
+      docsMention('Companion') &&
+      docsMention('Services') &&
+      docsMention('Incoming') &&
+      docsMention('Price') &&
+      docsMention('Market') &&
+      docsMention('Compare') &&
+      docsMention('Favorites') &&
+      docsMention('Regex Palette') &&
+      docsMention('Helper') &&
+      docsMention('Timer') &&
+      docsMention('Trade Search') &&
+      docsMention('Note') &&
+      docsMention('Regex Builder') &&
+      docsMention('Trade Login') &&
+      docsMention('focusable') &&
+      docsMention('data-nyxih-keyboard') &&
+      docsMention('manual') &&
+      docsMention('physical')
+    );
+  })(),
+  'Non-activating windows (Companion, Services, incoming popup, Price, Market, Compare, Favorites, Regex Palette, Helper/Tasks, Timer) must be created non-focusable and clickable without activation; Trade Search, Note, Regex Builder and Trade Login must stay focusable; no native factory may hard-code focusable:true and policy/controller/manual steps must be documented and unit-tested'
+);
+check(
+  'Window focus hooks: preload arms/activates text controls, keyboard markers + release paths are wired, and smoke asserts non-activating opens + popup actions',
+  (() => {
+    const preload = read('src/preload/preload.js');
+    const ipc = read('src/main/ipc.js');
+    const main = read('src/main/main.js');
+    const app = read('src/renderer/js/app.js');
+    const servicesJs = read('src/renderer/js/services-window.js');
+    const settingsJs = read('src/renderer/js/views/settings.js');
+    const customHotkeysJs = read('src/renderer/js/views/custom-hotkeys.js');
+    const test = read('test/window-focus.test.mjs');
+    const uiDoc = read('docs/SERVICES-UI.md');
+    const designDoc = read('docs/SERVICES.md');
+    return (
+      preload.includes('function initWindowKeyboardFocus') &&
+      preload.includes('armWindowInputFocus:') &&
+      preload.includes('activateWindowInputFocus:') &&
+      preload.includes('releaseWindowInputFocus:') &&
+      preload.includes('nyxih:window:arm-input') &&
+      preload.includes('nyxih:window:activate-input') &&
+      preload.includes('nyxih:window:release-input') &&
+      preload.includes('nyxih:window:focus-policy') &&
+      preload.includes('--nyxih-non-activating') &&
+      preload.includes('event.isTrusted') &&
+      !preload.includes("addEventListener('mousemove'") &&
+      !preload.includes('sendChatCommand') &&
+      ['pointerover', 'pointerdown', 'pointerout', 'focusin', 'focusout', 'change'].every((event) =>
+        preload.includes(`document.addEventListener('${event}'`)
+      ) &&
+      ['[data-nyxih-keyboard]', 'textarea', 'select', '[contenteditable]', 'input:not([type="button"])'].every((token) =>
+        preload.includes(token)
+      ) &&
+      ipc.includes('nyxih:window:focus-policy') &&
+      ipc.includes('nyxih:window:arm-input') &&
+      ipc.includes('nyxih:window:activate-input') &&
+      ipc.includes('nyxih:window:release-input') &&
+      main.includes('createWindowFocusController') &&
+      main.includes('setWindowFocusRegistrar(') &&
+      main.includes('function windowFocusState(') &&
+      main.includes('windowFocusPolicy: (event) => windowFocusController.policyFor(event)') &&
+      main.includes('windowFocusArm: (event) => windowFocusController.arm(event)') &&
+      main.includes('windowFocusActivate: (event) => windowFocusController.activate(event)') &&
+      main.includes('windowFocusRelease: (event) => windowFocusController.release(event)') &&
+      main.includes("windowFocusController.attach(tradeLoginWindow, 'tradeLogin')") &&
+      !main.includes('companionWindow.focus()') &&
+      app.includes('releaseWindowInputFocus') &&
+      servicesJs.includes('releaseWindowInputFocus') &&
+      settingsJs.includes('data-nyxih-keyboard="1"') &&
+      customHotkeysJs.includes('data-nyxih-keyboard="1"') &&
+      test.includes('preload: pointerover/pointerdown arm text controls only (trusted, no checkbox/radio/button)') &&
+      test.includes('preload: click-driven focusin activates; programmatic autofocus never does; focusout releases') &&
+      test.includes('preload: [data-nyxih-keyboard] targets activate for hotkey capture; select change and explicit release release') &&
+      test.includes('preload: activating windows never auto-arm or auto-activate') &&
+      test.includes('main/preload/ipc wire the focus controller, hooks and debug state') &&
+      test.includes('preload shim stays sandbox-safe: only electron is required, no Node APIs') &&
+      main.includes('windowFocusInactiveOk') &&
+      main.includes('windowFocusTypingOk') &&
+      main.includes('windowFocusArmOk') &&
+      main.includes('windowFocusPopupOk') &&
+      main.includes('windowFocusObserved') &&
+      main.includes('windowFocusFailures') &&
+      main.includes('recordFocus(') &&
+      main.includes('checkTypingWindow(') &&
+      main.includes('checkFocusPolicyTable()') &&
+      main.includes('openMarketFavorites()') &&
+      uiDoc.includes('Window focus (0.109.0)') &&
+      uiDoc.includes('WINDOW-FOCUS-POLICY.md') &&
+      designDoc.includes('Window focus behaviour (0.109.0)') &&
+      designDoc.includes('WINDOW-FOCUS-POLICY.md')
+    );
+  })(),
+  'Text controls must arm keyboard focus through trusted hover/press events and release on focusout/select-change/capture-end; hotkey-capture buttons need data-nyxih-keyboard; smoke must assert non-activating opens, arm/activate/release and that popup Invite/Decline still work'
 );
 check(
   'Price Check first Search click works after edits and filter toggles wait for Search',
@@ -1428,10 +1664,12 @@ check(
     read('src/renderer/tasks.html').includes('tasks-tips') === false &&
     read('src/renderer/tasks.html').includes('id="tasks-game"') === false &&
     read('src/main/window.js').includes("title: 'Nyxih — Timer'") &&
-    read('src/main/window.js').includes('focusable: true') &&
+    read('src/main/window.js').includes("}, 'timer');") &&
+    read('src/main/window-focus.js').includes("'timer'") &&
+    read('src/main/window.js').includes('focusable: true') === false &&
     read('src/main/window.js').includes('setIgnoreMouseEvents(false)') &&
     read('test/guide-timer.test.mjs').includes('no area tips or campaign reminders'),
-  'hideout must show only Home sweet home, maps only You are mapping, campaign only objectives; no leveling/area reminders in the pinned guide; mini timer clicks work'
+  'hideout must show only Home sweet home, maps only You are mapping, campaign only objectives; no leveling/area reminders in the pinned guide; mini timer clicks work (the Timer window is a non-activating focus-policy window)'
 );
 check(
   'the guide toggle only controls the Helper (no map-timer coupling)',

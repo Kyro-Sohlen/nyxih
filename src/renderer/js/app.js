@@ -398,6 +398,7 @@ function startCapture(action) {
 function stopCapture() {
   ctx.capturing = null;
   window.nyxih.endHotkeyCapture?.();
+  window.nyxih.releaseWindowInputFocus?.();
   renderActive();
 }
 
@@ -412,6 +413,7 @@ function startCustomCapture(id) {
 function stopCustomCapture() {
   ctx.customCapturing = null;
   window.nyxih.endHotkeyCapture?.();
+  window.nyxih.releaseWindowInputFocus?.();
   renderActive();
 }
 
@@ -473,6 +475,7 @@ document.addEventListener('keydown', async (event) => {
     await save({ customHotkeys: next });
     window.nyxih.endHotkeyCapture?.();
     window.nyxih.releaseTextFocus?.();
+    window.nyxih.releaseWindowInputFocus?.();
     toast(`${accelerator} saved for ${entry.name}`);
     renderActive();
     return;
@@ -532,6 +535,7 @@ document.addEventListener('keydown', async (event) => {
   await save({ hotkeys: { [action]: accelerator } });
   window.nyxih.endHotkeyCapture?.();
   window.nyxih.releaseTextFocus?.();
+  window.nyxih.releaseWindowInputFocus?.();
 
   const failure = (ctx.state.hotkeyFailures || []).find((item) => item.action === action);
   toast(
@@ -635,6 +639,7 @@ window.nyxih.onHotkeyCaptured((result) => {
   ctx.capturing = null;
   ctx.customCapturing = null;
   if (!wasCapturing) return;
+  window.nyxih.releaseWindowInputFocus?.();
   renderActive();
   if (result.canceled) {
     toast('Hotkey capture canceled');

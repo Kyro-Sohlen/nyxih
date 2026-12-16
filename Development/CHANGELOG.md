@@ -1,5 +1,124 @@
 # Changelog
 
+## 0.109.0 - 2026-12-16 - Non-activating windows + Client.txt identity
+
+### Goals
+
+- Stop Nyxih panels from pulling Windows foreground away from the game when
+  clicked, so the game keeps full frame rate and audio even with in-game
+  "background FPS" / "mute in background" enabled.
+- Make Services identity data trustworthy: **Character and Level are required and
+  read automatically from Client.txt**; **Display name is optional** and
+  defaults to the character.
+- Keep a full rollback snapshot of 0.108.0 before changing window behaviour.
+
+### Rollback backup
+
+- `C:\AI\Projects\Nyxih-backups\0.108.0-stable-2026-12-16\` (~2.2 GB):
+  installed app copy, release installers, source archive, full git bundle, D1
+  SQL snapshot, Worker deployment history, non-secret user settings, restore
+  guide and SHA-256 manifest. See [STABLE-BACKUPS.md](docs/STABLE-BACKUPS.md).
+- Git refs: branch `stable/0.108.0`, annotated tag `stable-0.108.0` (commit
+  `92b4d7b`); release tag `v0.108.0` unchanged. Backend rollback target:
+  Worker `dd1d22c6-47c5-427d-a6f0-e0533c9ce851` (0.1.1 + Bestiary/unit fix).
+
+### Non-activating windows
+
+- New `src/main/window-focus.js` focus controller + policy, wired through
+  `window.js`, `main.js`, `ipc.js`, `preload.js`; policy doc:
+  [WINDOW-FOCUS-POLICY.md](docs/WINDOW-FOCUS-POLICY.md).
+- **Non-activating** (`focusable:false` / `WS_EX_NOACTIVATE`): Companion,
+  Services, incoming request popup, Price Check, Market Info, Compare, Market
+  Favourites, Regex palette, Helper/Tasks and Timer (plus the existing lens and
+  Live Search popup). Clicking buttons, checkboxes, selects, close controls and
+  drag headers no longer activates the window; the game stays foreground.
+- **Typing-first activating windows** keep normal focus/keyboard behaviour:
+  Trade Search, Note, Regex Builder and Trade Login (they still open
+  `showInactive()`; they can take focus when clicked/`.focus()`ed, not
+  auto-focused on open).
+- **On-demand keyboard focus:** preload arms a passive window when the pointer
+  is over/clicking a text-like control (`input` text types, `textarea`,
+  `select`, `contenteditable`, `[data-nyxih-keyboard]`). A trusted pointerdown
+  activates it immediately so the first click focuses and types; button-to-text
+  flows and hotkey-capture controls use a recent trusted pointerdown +
+  `focusin`. Programmatic autofocus never activates. Focusout, select change,
+  blur, hide/close or `releaseWindowInputFocus()` returns the window to
+  non-focusable and hands focus back to the game only when the window still
+  owned it and the game is running.
+- No always-on-top/moveTop/show churn and no per-mousemove native calls; game
+  ownership and `showInactive()` stay as before. `revealWindow(..., focus:true)`
+  can never activate a passive window; Companion focus calls removed.
+- Physical Win32 probe above a running Path of Exile verified: button and
+  checkbox clicks with foreground staying on `PathOfExileSteam`; text click →
+  focus → typing → leave → release + return focus; `[data-nyxih-keyboard]`
+  capture; native select change + release; passive header click/drag does not
+  activate the panel.
+- Known verification gap: synthetic drag failed on a normal framed window too,
+  so **header drag movement is the one manual post-update check**; Chromium
+  confirms native `app-region: drag` hit-testing (no page pointer events) and
+  fallbacks are documented in [WINDOW-FOCUS-POLICY.md](docs/WINDOW-FOCUS-POLICY.md).
+- Known trade-off: keyboard shortcuts (e.g. Esc) in passive windows only work
+  while a field/control is focused; use the close button otherwise.
+
+### Client.txt identity
+
+- **Backend 0.1.2 deployed** (`b5e74094-b88a-4be3-ae9c-fec8843b4a46`):
+  `POST /auth/link` requires `poeCharacter` (400 field `poeCharacter` when
+  missing/blank/invalid); display name is optional and falls back to the
+  character; `PATCH /me` still rejects an empty supplied display name; health
+  and meta both report 0.1.2. No schema change. 0.108.0 clients that send a
+  character still link.
+- **Bridge:** `link()` force-reads the Client.txt/campaign profile, requires a
+  valid character (2–32) and level (1–100), ignores client-supplied
+  character/level and fails before any API call with `character_required`,
+  `character_invalid` or `level_required`; blank display name → character.
+  `updateProfile()` auto-fills character/level (existing character / stored
+  level fallbacks), blank display name resets to character, and PATCHes a
+  non-empty display name + auto character (never level). A character change
+  while linked best-effort PATCHes `/me` (display name follows only when it
+  still matched the old character; custom names preserved; failure never breaks
+  presence). Added `servicesRefreshProfile()`.
+- **Modal:** Character and Level are read-only, required, auto-filled from
+  Client.txt and auto-refresh while open; **Refresh from Client.txt** forces a
+  fresh read; missing fields show an inline message and disable Link/Save while
+  Unlink/Delete/Close stay usable. Display name is optional. Region stays with a
+  party-play hint; the separate contact field is renamed **Contact IGN**
+  (optional, shown to buyers). Addresses the user's screenshot feedback.
+- Tests: bridge 41/41 (identity, spoof override, errors, auto-update, profile
+  sync, refresh), renderer 29/29, live-smoke 8/8, window-focus 20/20, backend
+  10/10.
+
+### Verification
+
+- Automated checks: **466/466**; overlay audit: **125** checks.
+- Backend: 10/10; online check **20/20** on `services.nyxih.com` (v0.1.2;
+  link rejects missing character, seller explicit name, buyer blank-name
+  fallback, full request/review/report lifecycle, cleanup; board empty after).
+- Dev startup smoke: `SMOKE_OK` — 27/27 Services flags, 5/5 window-focus flags
+  (`windowFocusPolicyOk/InactiveOk/TypingOk/ArmOk/PopupOk`), 10/10 passive
+  panels observed open + unfocused, arm→activate→release on Companion, 0
+  renderer errors, 0 hotkey failures. Identity smoke covers empty profile →
+  missing fields → Refresh → blank-display link → auto-refresh/custom name/
+  blank reset → unlink gate.
+- Physical Windows probe as above; stderr still prints the harmless
+  pre-existing `No handler registered for 'nyxih:get-state'` plus the same
+  family `'nyxih:window:focus-policy'` from the experimental overlay-host
+  preload loading before IPC registration (caught; no functional effect).
+- Installed 0.108.0 auto-updated to 0.109.0 and installed smoke result recorded
+  after the release build.
+- Screenshots: refreshed `services-identity-link.png`, `services-identity.png`
+  and new `services-identity-missing.png` in `Documentation/media/`.
+
+### Limits / follow-ups
+
+- Manual header-drag check with the game running is required; if any passive
+  panel does not move, fallback is documented (keep that window activating or
+  add custom drag) and can ship as a quick follow-up.
+- Typing-first windows (Search, Note, Regex Builder, Trade Login) still activate
+  on click by design; Trade Login remains always-on-top.
+- No WebSockets, no admin UI, no image uploads; a real two-human-account game
+  session is still the remaining end-to-end human check.
+
 ## 0.108.0 - 2026-12-16 - Services is online (live v1)
 
 ### Goal
